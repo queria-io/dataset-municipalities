@@ -1,0 +1,15 @@
+name: "open_data_coverage"
+version: "1.0.0"
+profile: "open_data_coverage"
+model-paths: ["models"]
+macro-paths: ["../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  open_data_coverage:
+    +database: open_data_coverage
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

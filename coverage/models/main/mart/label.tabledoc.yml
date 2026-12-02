@@ -1,0 +1,15 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 不備のラベル
+description: |-
+  不備の種類です。1 行が 1 つのラベルです。text の { } の中は、判定のたびに列名や件数が入ります。
+
+  requirement は、整理されたオープンデータの 4 要件（レコードの単位・項目の統一・共通コード・バージョン）のどれに当たるかです。共通コードの不備は段階 2 と 3 を分け、それ以外の不備（バージョンを除く）は段階 1 にします。
+columns:
+  - name: label
+    title: ラベルのコード
+  - name: text
+    title: 文言
+  - name: fixable
+    title: Queria が直せるか
+  - name: requirement
+    title: 4 要件のどれか

@@ -1,0 +1,116 @@
+"""Build one municipality's dataset. Run in cities/<dataset>/ (its main.py runs this).
+
+1. Find each item's file in the municipality's catalog and download it
+2. Judge it against the definition (municipalities/judge.py) and fix what can be fixed
+3. Write build/ods_<item>.parquet and build/checks_<table>.parquet
+4. Build the tables with dbt (models/ods, models/checks)
+"""
+
+import csv
+import json
+import logging
+from datetime import date
+from pathlib import Path
+
+import duckdb
+import yaml
+from dbt.cli.main import dbtRunner
+
+from municipalities import catalog, judge, read
+
+logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
+log = logging.getLogger(__name__)
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = Path("build")
+
+
+def load_items() -> list[dict]:
+    return [
+        item | {"columns": list(csv.DictReader(open(ROOT / f"items/{item['id']}.columns.csv")))}
+        for item in yaml.safe_load((ROOT / "items/items.yml").read_text())
+    ]
+
+
+def load_labels() -> dict[str, dict]:
+    return {label["code"]: label for label in yaml.safe_load((ROOT / "labels.yml").read_text())}
+
+
+def load_aliases() -> dict[str, str]:
+    return yaml.safe_load((ROOT / "items/aliases.yml").read_text())
+
+
+def municipality(dataset: str) -> dict:
+    return next(m for m in csv.DictReader(open(ROOT / "municipalities.csv")) if m["dataset"] == dataset)
+
+
+def message(label: dict, issue: judge.Issue) -> str:
+    return label["text"].format(column=issue.column, original=issue.original, count=issue.count,
+                                date=issue.original, present=issue.original)
+
+
+def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None, judge.Result | None]:
+    source = catalog.find(m["portal"], m["portal_organization"], item)
+    if source is None:
+        return None, None
+    table = read.read(read.download(source.url), source.format)
+    return source, judge.judge(item, item["columns"], load_aliases(), table.rows, m["lg_code"],
+                               source.modified, today)
+
+
+def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
+    """Write rows of strings (lists for the last column of ods tables) with every column named."""
+    con = duckdb.connect()
+    cols = ", ".join(f'"{c}" {"VARCHAR[]" if c == "直した不備" else "VARCHAR"}' for c in columns)
+    con.execute(f"CREATE TABLE t ({cols})")
+    if rows:
+        con.executemany(f"INSERT INTO t VALUES ({', '.join('?' for _ in columns)})", rows)
+    con.execute(f"COPY t TO '{BUILD / name}.parquet' (FORMAT parquet)")
+
+
+def text(value) -> str | None:
+    return None if value is None else str(value)
+
+
+def main() -> None:
+    dataset = Path.cwd().name
+    m = municipality(dataset)
+    labels = load_labels()
+    today = date.today()
+    BUILD.mkdir(exist_ok=True)
+    results = [(item, *judge_item(m, item, today)) for item in load_items()]
+
+    sources, issues, coverage = [], [], []
+    for item, source, result in results:
+        found = result.issues if result else []
+        if source:
+            sources.append([m["lg_code"], item["id"], source.package_title, source.resource_name,
+                            source.url, source.page_url, source.format, source.license, source.modified])
+        issues += [[m["lg_code"], item["id"], i.label, i.column, text(i.count or None),
+                    message(labels[i.label], i), text(i.fixed).lower()] for i in found]
+        coverage.append([m["lg_code"], item["id"], text(judge.stage(source is not None, found, labels)),
+                         text(any(i.label == "stale" for i in found)).lower(),
+                         source and source.url, source and source.modified,
+                         text(len(result.rows) if result else 0)])
+        names = [c["name"] for c in item["columns"]]
+        write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した不備"],
+                      [[r[n] for n in names] + [source.url, r["_fixes"]]
+                       for r in (result.rows if result else [])])
+        log.info(json.dumps({"item": item["id"], "file": source and source.resource_name,
+                             "issues": [i.label for i in found],
+                             "rows": len(result.rows) if result else 0}, ensure_ascii=False))
+
+    write_parquet("checks_source", ["lg_code", "item", "title", "file_name", "url", "page_url",
+                                    "format", "license", "modified"], sources)
+    write_parquet("checks_issue", ["lg_code", "item", "label", "column_name", "count", "message",
+                                   "fixed"], issues)
+    write_parquet("checks_coverage", ["lg_code", "item", "stage", "stale", "url", "modified", "rows"],
+                  coverage)
+
+    result = dbtRunner().invoke(["build", "--profiles-dir", "."])
+    if not result.success:
+        raise SystemExit("dbt build failed")
+
+
+if __name__ == "__main__":
+    main()
