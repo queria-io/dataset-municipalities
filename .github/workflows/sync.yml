@@ -1,0 +1,103 @@
+name: Apply
+
+# 市区町村ごとのデータセット (cities/<dataset>) を 1 つずつ作り、最後に open_data_coverage を作る。
+# 各データセットのビルドは dataset-shared の build-fdl.sh をそのディレクトリで実行する。
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 毎月 2 日 06:00 JST
+    - cron: "0 21 1 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cities: ${{ steps.cities.outputs.cities }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: cities
+        run: echo "cities=$(ls cities | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  city:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # data.queria.io への書き込みは順に行う
+      max-parallel: 1
+      matrix:
+        city: ${{ fromJson(needs.plan.outputs.cities) }}
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: queria-io/dataset-shared
+          path: shared
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync
+      - name: Build and push
+        working-directory: cities/${{ matrix.city }}
+        run: ../../shared/scripts/build-fdl.sh
+
+  coverage:
+    needs: city
+    # 作れなかった市区町村があっても、作れた市区町村の分で集める
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: queria-io/dataset-shared
+          path: shared
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv python install 3.13
+      - run: uv sync
+      - name: Build and push
+        working-directory: coverage
+        run: ../shared/scripts/build-fdl.sh
+
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs: [city, coverage]
+    if: ${{ !cancelled() && (needs.city.result == 'failure' || needs.coverage.result == 'failure') }}
+    steps:
+      - name: Notify Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$WEBHOOK" ] || exit 0
+          jq -n --arg url "$URL" '{embeds: [{title: "Apply Failed", url: $url, color: 15158332}]}' |
+            curl -s -H "Content-Type: application/json" -d @- "$WEBHOOK"

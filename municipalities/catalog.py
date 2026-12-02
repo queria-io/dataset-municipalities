@@ -16,6 +16,7 @@ class Source:
     format: str
     modified: str  # ISO date of the resource (or its package)
     page_url: str
+    license: str  # the catalog's license id of the package
 
 
 def _get(url: str) -> dict:
@@ -84,5 +85,6 @@ def find(portal: str, organization: str, item: dict) -> Source | None:
                 format=(resource.get("format") or "").upper(),
                 modified=(resource.get("last_modified") or package["metadata_modified"])[:10],
                 page_url=f"{portal}/dataset/{package['name']}",
+                license=package.get("license_id") or "",
             )
     return None

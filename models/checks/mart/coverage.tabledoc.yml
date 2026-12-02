@@ -1,0 +1,25 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 項目ごとの段階
+description: |-
+  項目ごとに、公開されたファイルの段階を判定した結果です。1 行が 1 つの項目です。
+
+  - 0: カタログにファイルが無い
+  - 1: レコードの単位・項目の統一の不備がある
+  - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）の不備だけがある
+  - 3: 定義書どおりで、共通コードも埋まっている
+columns:
+  - name: lg_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: stage
+    title: 段階
+  - name: stale
+    title: 最終更新から 1 年以上たっているか
+  - name: url
+    title: 判定したファイルの URL
+  - name: modified
+    title: ファイルの最終更新日
+  - name: rows
+    title: 直したあとの行数

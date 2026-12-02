@@ -1,0 +1,153 @@
+"""Write the files every dataset of this repository is built from.
+
+    uv run python scripts/generate.py
+
+Run it after changing municipalities.csv or items/. It writes
+  models/ods/*       one table per item, shared by every municipality's dataset
+  cities/<dataset>/  each municipality's dbt project, profile and description
+The files it writes are committed; edit this script, not them.
+"""
+
+import csv
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADER = "{# scripts/generate.py が書いたファイル。直すときはスクリプトを直す #}\n"
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def items() -> list[dict]:
+    return [
+        item | {"columns": list(csv.DictReader(open(ROOT / f"items/{item['id']}.columns.csv")))}
+        for item in yaml.safe_load((ROOT / "items/items.yml").read_text())
+    ]
+
+
+def item_models(item: dict) -> None:
+    i = item["id"]
+    base = ROOT / "models/ods"
+    write(base / f"raw/raw_{i}.sql",
+          HEADER + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
+          f"select * from read_parquet('build/ods_{i}.parquet')\n")
+    write(base / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
+    write(base / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    doc = {
+        "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
+        "title": f"{item['name']}（標準形式）",
+        "description": (
+            f"市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
+            "列名・並びにそろえたものです。Queria が直した不備は、行ごとに「直した不備」の列にラベルのコードで記録しています。"
+            "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
+            "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
+        ),
+        "topics": ["自治体標準オープンデータセット", item["name"]],
+        "columns": [
+            *({"name": c["name"]} for c in item["columns"]),
+            {"name": "出典URL", "description": "元のファイルの URL"},
+            {"name": "直した不備", "description": "この行で Queria が直した不備のラベルのコード"},
+        ],
+    }
+    write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    # open_data_coverage holds the same table for every municipality
+    everyone = doc | {
+        "title": f"{item['name']}（標準形式、全市区町村）",
+        "description": doc["description"].replace("市区町村が公開した", "各市区町村が公開した")
+        + "\n\n全市区町村の行をまとめたテーブルです。",
+    }
+    write(ROOT / f"coverage/models/main/mart/{i}.tabledoc.yml",
+          yaml.safe_dump(everyone, allow_unicode=True, sort_keys=False))
+
+
+def city(m: dict, item_names: list[str]) -> None:
+    name = m["dataset"]
+    base = ROOT / f"cities/{name}"
+    write(base / "dbt_project.yml", f"""# scripts/generate.py が書いたファイル
+name: "{name}"
+version: "1.0.0"
+profile: "{name}"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  {name}:
+    +database: {name}
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+""")
+    write(base / "profiles.yml", f"""# scripts/generate.py が書いたファイル
+{name}:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: ":memory:"
+      database: {name}
+      schema: main
+      threads: 1
+      extensions: [httpfs, ducklake, sqlite]
+      attach:
+        - path: "ducklake:{{{{ env_var('FDL_WORKING') }}}}"
+          alias: {name}
+          is_ducklake: true
+          options:
+            DATA_PATH: "{{{{ env_var('FDL_DATA_PATH') }}}}"
+            OVERRIDE_DATA_PATH: true
+            META_TYPE: "'sqlite'"
+            DATA_INLINING_ROW_LIMIT: 0
+""")
+    doc = {
+        "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
+        "name": name,
+        "title": f"{m['name']}のオープンデータ",
+        "description": (
+            f"{m['prefecture']}{m['name']}が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。"
+            f"対象は{'・'.join(item_names)}です。\n\n"
+            "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と不備）を持ちます。"
+            "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
+            f"出典：{m['name']}（各ファイルの URL は checks.source にあります）。Queria が加工したものです。"
+        ),
+        "topics": ["自治体標準オープンデータセット", "オープンデータ", m["prefecture"], m["name"]],
+        "language": "ja",
+        "licenses": ["CC-BY-4.0"],
+        "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
+    }
+    write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
+
+import runpy
+import sys
+
+sys.path.insert(0, "../..")
+runpy.run_path("../../scripts/build_city.py", run_name="__main__")
+''')
+    write(base / ".dbtignore", "*.tabledoc.yml\n")
+    link = base / "models"
+    if not link.exists():
+        link.symlink_to("../../models")
+
+
+def main() -> None:
+    all_items = items()
+    for item in all_items:
+        item_models(item)
+    for m in csv.DictReader(open(ROOT / "municipalities.csv")):
+        city(m, [i["name"] for i in all_items])
+
+
+if __name__ == "__main__":
+    main()

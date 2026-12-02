@@ -1,0 +1,13 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 市区町村
+description: 判定の対象にしている市区町村と、そのデータセットの名前です。1 行が 1 つの市区町村です。
+columns:
+  - name: lg_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: name
+    title: 市区町村名
+  - name: prefecture
+    title: 都道府県名
+  - name: dataset
+    title: データセットの名前

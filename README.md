@@ -2,7 +2,7 @@
 
 市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、不備をラベルで記録します。Queria が直せる不備は直したテーブルも作ります。
 
-このリポジトリは試作の段階です。今は BODIK の 3 市（久留米市・大津市・宮崎市）と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。Queria への書き込みはまだ行いません。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）と、全市区町村の結果を集めた `open_data_coverage`（`coverage/`）です。今は BODIK の 3 市（久留米市・大津市・宮崎市）と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
 
 ## 構成
 
@@ -14,8 +14,13 @@
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
 | `labels.yml` | 不備のラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
-| `scripts/build.py` | 1 つの市区町村のデータセットを作る |
-| `scripts/collect.py` | 全市区町村の結果を集めたデータセットを作る |
+| `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
+| `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
+| `coverage/` | open_data_coverage のビルド、モデル、説明 |
+| `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
+| `scripts/generate.py` | `municipalities.csv` と `items/` から `models/ods` と `cities/` を書く |
+
+市区町村を追加するときは、`municipalities.csv` に 1 行足して `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
 ## 判定の段階
 
@@ -28,14 +33,17 @@
 
 段階は公開されたファイルで決めます。Queria が直したテーブルでは段階を変えません。最終更新から 1 年以上たったファイルには `stale` を付けますが、段階は下げません。
 
-## 使い方
+## ビルド
 
 ```bash
 uv sync
-uv run python scripts/build.py otsu     # out/otsu/otsu.duckdb
-uv run python scripts/collect.py        # out/coverage/coverage.duckdb
+git clone https://github.com/queria-io/dataset-shared.git shared
+(cd cities/otsu && ../../shared/scripts/build-fdl.sh)   # 大津市のデータセット
+(cd coverage && ../shared/scripts/build-fdl.sh)          # open_data_coverage
 uv run pytest
 ```
+
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 1 つずつ作り、最後に open_data_coverage を作ります。
 
 市区町村のデータセットのテーブル:
 
@@ -46,4 +54,4 @@ uv run pytest
 | `checks.issue` | ファイルの不備 1 件 |
 | `checks.coverage` | 項目ごとの段階 |
 
-集めたデータセットは、`coverage`（市区町村×項目の段階）、`issue`、`label`、`item`、`municipality` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
+open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`、`source`、`label`、`item`、`municipality` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。

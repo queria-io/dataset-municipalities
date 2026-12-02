@@ -1,0 +1,10 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 項目
+description: 判定している自治体標準オープンデータセットの項目です。1 行が 1 つの項目です。
+columns:
+  - name: item
+    title: 項目
+  - name: ods_no
+    title: デジタル庁の一覧での番号
+  - name: name
+    title: 項目名

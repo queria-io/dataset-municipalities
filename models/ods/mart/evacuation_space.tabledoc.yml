@@ -1,0 +1,54 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 指定緊急避難場所一覧（標準形式）
+description: '市区町村が公開した「指定緊急避難場所一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえたものです。Queria
+  が直した不備は、行ごとに「直した不備」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+
+  元のファイルが定義書の形式から大きく外れているときは、行がありません。'
+topics:
+- 自治体標準オープンデータセット
+- 指定緊急避難場所一覧
+columns:
+- name: 全国地方公共団体コード
+- name: ID
+- name: 名称
+- name: 名称_カナ
+- name: 名称_英字
+- name: 所在地_全国地方公共団体コード
+- name: 町字ID
+- name: 所在地_連結表記
+- name: 所在地_都道府県
+- name: 所在地_市区町村
+- name: 所在地_町字
+- name: 所在地_番地以下
+- name: 建物名等(方書)
+- name: 緯度
+- name: 経度
+- name: 標高
+- name: 電話番号
+- name: 内線番号
+- name: 連絡先メールアドレス
+- name: 連絡先FormURL
+- name: 連絡先備考（その他、SNSなど）
+- name: 郵便番号
+- name: 市区町村コード
+- name: 地方公共団体名
+- name: 災害種別_洪水
+- name: 災害種別_崖崩れ、土石流及び地滑り
+- name: 災害種別_高潮
+- name: 災害種別_地震
+- name: 災害種別_津波
+- name: 災害種別_大規模な火事
+- name: 災害種別_内水氾濫
+- name: 災害種別_火山現象
+- name: 指定避難所との重複
+- name: 想定収容人数
+- name: 対象となる町会・自治会
+- name: URL
+- name: 画像
+- name: 画像_ライセンス
+- name: 備考
+- name: 出典URL
+  description: 元のファイルの URL
+- name: 直した不備
+  description: この行で Queria が直した不備のラベルのコード
