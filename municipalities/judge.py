@@ -136,6 +136,14 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     fixed = [dict(r, _fixes=[]) for r in unique]
 
+    # An identifier column left out of the file; only the publisher's own code can be filled in
+    for col in [c for c in item["identifiers"] if c in names and c not in found]:
+        fill = col == "全国地方公共団体コード" and bool(publisher)
+        issues.append(Issue("missing_code", column=col, fixed=fill))
+        for r in fixed if fill else []:
+            r[col] = publisher
+            r["_fixes"].append("missing_code")
+
     for col in ("全国地方公共団体コード", "所在地_全国地方公共団体コード"):
         if col not in found:
             continue

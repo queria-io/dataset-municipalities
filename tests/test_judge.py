@@ -92,3 +92,17 @@ def test_another_layout_gets_one_label_and_no_rows():
 
 def test_not_published_is_stage_0():
     assert judge.stage(False, [], LABELS) == 0
+
+
+def test_missing_lg_code_column_is_filled_with_the_publisher():
+    rows = [
+        ["名称", "所在地_連結表記", "緯度", "経度"],
+        ["A小学校", "滋賀県大津市1", "35.0", "135.9"],
+    ]
+    result = run(rows)
+    assert [(i.label, i.column, i.fixed) for i in result.issues] == [
+        ("missing_code", "全国地方公共団体コード", True),
+    ]
+    assert result.rows[0]["全国地方公共団体コード"] == "252018"
+    assert result.rows[0]["_fixes"] == ["missing_code"]
+    assert judge.stage(True, result.issues, LABELS | {"missing_code": {"requirement": "共通コード"}}) == 2

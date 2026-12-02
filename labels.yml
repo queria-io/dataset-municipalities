@@ -39,6 +39,10 @@
   text: 「{column}」の列が {count} 件空いています
   fixable: false
   requirement: 共通コード
+- code: missing_code
+  text: 定義書の「{column}」の列がありません
+  fixable: true
+  requirement: 共通コード
 - code: invalid_lg_code
   text: 「{column}」に正しくない全国地方公共団体コードがあります（{count} 件）
   fixable: true
