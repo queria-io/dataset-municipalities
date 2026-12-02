@@ -1,0 +1,29 @@
+# 自治体標準オープンデータセットの項目。列の定義は <id>.columns.csv
+# （デジタル庁 データセット定義書A 2025-05 版から写したもの）
+- id: aed
+  ods_no: 18
+  name: AED設置箇所一覧
+  # カタログのデータセット名にこれを含めば、この項目の候補にする
+  keywords: [AED]
+  excludes: []
+  # 1 行が何の 1 件か。合計行を探す列
+  row_name: 名称
+  # 段階 3 の判定で埋まっているかを見る識別子の列
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+- id: evacuation_space
+  ods_no: 3
+  name: 指定緊急避難場所一覧
+  keywords: [避難場所, 避難所]
+  excludes: [福祉避難所, マニュアル, 運営]
+  prefer: [緊急避難場所, 避難場所]
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+- id: population
+  ods_no: 4
+  name: 地域・年齢別人口
+  keywords: [年齢別人口, 年齢別]
+  excludes: [国勢調査, 配偶関係]
+  row_name: 地域名
+  identifiers: [全国地方公共団体コード]
+  # 候補が複数あるとき、地域の単位が細かい名前のデータセットを先に選ぶ
+  prefer: [町丁, 町字, 校区, 地区, 地域]
