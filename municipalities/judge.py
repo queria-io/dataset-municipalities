@@ -1,0 +1,207 @@
+"""Judge a published file against the item's definition, and fix what can be fixed.
+
+The judgement is made on the file as published. The fixed rows are a separate
+result: fixing never changes the stage the file is judged at.
+"""
+
+import re
+import unicodedata
+from dataclasses import dataclass
+from datetime import date
+
+TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
+NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
+STALE_DAYS = 365
+
+
+@dataclass(frozen=True)
+class Issue:
+    label: str
+    column: str = ""
+    original: str = ""
+    count: int = 0
+    fixed: bool = False
+
+
+@dataclass(frozen=True)
+class Result:
+    issues: list[Issue]
+    header: list[str]  # the definition's column names, in its order
+    rows: list[dict]  # the fixed rows: definition column -> value, plus "_fixes"
+
+
+def normalize(name: str) -> str:
+    return re.sub(r"\s", "", unicodedata.normalize("NFKC", name))
+
+
+def _score(row: list[str], names: set[str]) -> int:
+    return sum(normalize(c) in names for c in row)
+
+
+def find_header(rows: list[list[str]], columns: list[dict]) -> int:
+    """The row among the first 20 that holds the most of the definition's column names."""
+    names = {normalize(c["name"]) for c in columns}
+    scores = [_score(r, names) for r in rows[:20]]
+    return max(range(len(scores)), key=lambda i: (scores[i], -i)) if scores else 0
+
+
+def map_columns(header: list[str], columns: list[dict], aliases: dict[str, str]) -> dict[str, int]:
+    """Definition column -> index in the file, by its name (normalized) or an earlier name."""
+    by_normal = {normalize(h): i for i, h in reversed(list(enumerate(header))) if normalize(h)}
+    earlier = {new: normalize(old) for old, new in aliases.items()}
+
+    def index(name: str) -> int | None:
+        if normalize(name) in by_normal:
+            return by_normal[normalize(name)]
+        return by_normal.get(earlier[name]) if name in earlier else None
+
+    return {c["name"]: i for c in columns if (i := index(c["name"])) is not None}
+
+
+def check_digit(code5: str) -> str:
+    total = sum(int(d) * w for d, w in zip(code5, (6, 5, 4, 3, 2)))
+    return code5 + str((11 - total % 11) % 10)
+
+
+def valid_lg_code(value: str) -> bool:
+    return bool(re.fullmatch(r"\d{6}", value)) and check_digit(value[:5]) == value
+
+
+def _fix_lg_code(value: str, publisher: str) -> str:
+    v = unicodedata.normalize("NFKC", value).strip()
+    if v == "" or (publisher and not valid_lg_code(v)):
+        return publisher
+    if re.fullmatch(r"\d{5}", v):
+        return check_digit(v)
+    return v
+
+
+def _fix_date(value: str) -> str:
+    m = LOOSE_DATE.match(unicodedata.normalize("NFKC", value).strip())
+    return f"{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}" if m else value
+
+
+def _float(value: str) -> float | None:
+    try:
+        return float(unicodedata.normalize("NFKC", value))
+    except ValueError:
+        return None
+
+
+def _swapped(lat: str, lng: str) -> bool:
+    a, b = _float(lat), _float(lng)
+    return a is not None and b is not None and 122 <= a <= 154 and 20 <= b <= 46
+
+
+def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
+          publisher: str, modified: str, today: date) -> Result:
+    names = [c["name"] for c in columns]
+    header_at = find_header(rows, columns)
+    header = rows[header_at] if rows else []
+    found = map_columns(header, columns, aliases)
+    stale = (
+        [Issue("stale", original=modified)]
+        if modified and (today - date.fromisoformat(modified)).days > STALE_DAYS
+        else []
+    )
+    required = [c["name"] for c in columns if c["requirement"] == "必須"]
+    present = [n for n in required if n in found]
+    # A file in another layout altogether gets one label instead of one per column
+    if len(present) * 2 < len(required):
+        return Result([Issue("other_format", count=len(required), original=str(len(present)))] + stale,
+                      names, [])
+    body = [r for r in rows[header_at + 1:] if any(v.strip() for v in r)]
+    records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
+
+    issues: list[Issue] = []
+    if header_at:
+        issues.append(Issue("rows_before_header", count=header_at, fixed=True))
+    issues += [
+        Issue("renamed_column", column=n, original=header[i], fixed=True)
+        for n, i in found.items()
+        if header[i] != n
+    ]
+    issues += [Issue("missing_column", column=n) for n in required if n not in found]
+
+    row_name = item["row_name"]
+    totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
+    if totals:
+        issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
+    kept = [r for r in records if r not in totals]
+    unique = list({tuple(r.items()): r for r in kept}.values())
+    if len(unique) < len(kept):
+        issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
+
+    fixed = [dict(r, _fixes=[]) for r in unique]
+
+    for col in ("全国地方公共団体コード", "所在地_全国地方公共団体コード"):
+        if col not in found:
+            continue
+        empty = sum(r[col].strip() == "" for r in fixed)
+        # The publisher's own code is known; a facility's location code is not
+        if empty:
+            issues.append(Issue("empty_code", column=col, count=empty,
+                                fixed=col == "全国地方公共団体コード"))
+        bad = [r for r in fixed if r[col].strip() and not valid_lg_code(r[col].strip())]
+        if bad:
+            issues.append(Issue("invalid_lg_code", column=col, count=len(bad),
+                                fixed=col == "全国地方公共団体コード"))
+        fill = publisher if col == "全国地方公共団体コード" else ""
+        for r in fixed:
+            old = r[col].strip()
+            new = _fix_lg_code(r[col], fill) if (old or fill) else r[col]
+            if new != r[col]:
+                r["_fixes"].append("invalid_lg_code" if old else "empty_code")
+                r[col] = new
+
+    for col in [c for c in item["identifiers"] if c in ("緯度", "経度") and c in found]:
+        empty = sum(r[col].strip() == "" for r in fixed)
+        if empty:
+            issues.append(Issue("empty_code", column=col, count=empty))
+    if "緯度" in found and "経度" in found:
+        swapped = [r for r in fixed if _swapped(r["緯度"], r["経度"])]
+        if swapped:
+            issues.append(Issue("latlng_swapped", count=len(swapped), fixed=True))
+        for r in swapped:
+            r["緯度"], r["経度"] = r["経度"], r["緯度"]
+            r["_fixes"].append("latlng_swapped")
+
+    for col in [c["name"] for c in columns if c["format"].startswith("日付") and c["name"] in found]:
+        loose = [r for r in fixed if r[col].strip() and not DATE.match(r[col].strip())]
+        if loose:
+            issues.append(Issue("date_format", column=col, count=len(loose), fixed=True))
+        for r in loose:
+            new = _fix_date(r[col])
+            if new != r[col]:
+                r[col] = new
+                r["_fixes"].append("date_format")
+
+    for col in [c["name"] for c in columns if c["format"].startswith("数値") and c["name"] in found]:
+        commas = [r for r in fixed if "," in r[col] and NUMBER.match(r[col].replace(",", "").strip())]
+        if commas:
+            issues.append(Issue("number_format", column=col, count=len(commas), fixed=True))
+        for r in commas:
+            r[col] = r[col].replace(",", "").strip()
+            r["_fixes"].append("number_format")
+
+    issues += stale
+
+    complete = not any(i.label == "missing_column" for i in issues)
+    return Result(issues, names, [{n: r.get(n, "") for n in names} | {"_fixes": r["_fixes"]}
+                                   for r in fixed] if complete else [])
+
+
+def stage(found: bool, issues: list[Issue], labels: dict[str, dict]) -> int:
+    """0 not published, 1 has issues, 2 as the definition says, 3 with every identifier filled.
+
+    Judged on the file as published, so an issue counts whether Queria fixed it or not.
+    stale is shown on the map and does not lower the stage.
+    """
+    if not found:
+        return 0
+    kinds = {labels[i.label]["requirement"] for i in issues if i.label != "stale"}
+    if kinds - {"共通コード"}:
+        return 1
+    return 2 if "共通コード" in kinds else 3

@@ -1,0 +1,53 @@
+# 不備のラベル。文言は固定し、{ } の中だけを判定のたびに差し込む。
+# fixable: Queria が元のファイルから正しい値を導けるか
+# requirement: 整理されたオープンデータの 4 要件のどれに当たるか
+# （レコードの単位・項目の統一・共通コード・バージョン）。
+# 共通コードの不備は段階 2 と 3 を分け、それ以外の不備は段階 1 にする。
+- code: rows_before_header
+  text: 見出しの前に表題などの行が {count} 行あります
+  fixable: true
+  requirement: レコードの単位
+- code: total_row
+  text: 合計の行が含まれています（{count} 行）
+  fixable: true
+  requirement: レコードの単位
+- code: duplicate_row
+  text: 同じ内容の行が複数あります（{count} 行）
+  fixable: true
+  requirement: レコードの単位
+- code: other_format
+  text: 定義書の形式になっていません（必須の列 {count} 列のうち {present} 列だけがあります）
+  fixable: false
+  requirement: 項目の統一
+- code: missing_column
+  text: 定義書の必須の列「{column}」がありません
+  fixable: false
+  requirement: 項目の統一
+- code: renamed_column
+  text: 列「{original}」は定義書では「{column}」です
+  fixable: true
+  requirement: 項目の統一
+- code: date_format
+  text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
+  fixable: true
+  requirement: 項目の統一
+- code: number_format
+  text: 「{column}」の数値に桁区切りのカンマが入っています（{count} 件）
+  fixable: true
+  requirement: 項目の統一
+- code: empty_code
+  text: 「{column}」の列が {count} 件空いています
+  fixable: false
+  requirement: 共通コード
+- code: invalid_lg_code
+  text: 「{column}」に正しくない全国地方公共団体コードがあります（{count} 件）
+  fixable: true
+  requirement: 共通コード
+- code: latlng_swapped
+  text: 緯度と経度が入れ替わっています（{count} 件）
+  fixable: true
+  requirement: 共通コード
+- code: stale
+  text: 最終更新から 1 年以上たっています（{date}）
+  fixable: false
+  requirement: バージョン
