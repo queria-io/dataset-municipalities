@@ -3,7 +3,7 @@
 Three kinds of catalog, told apart by the portal's URL:
 - CKAN (BODIK and most catalogs): the organization is the CKAN organization's name
 - dataeye (*.dataeye.jp and DATAEYE_HOSTS): the organization is the catalog's organization_id
-- ArcGIS (https://hub.arcgis.com): the organization is the ArcGIS organization's orgId
+- ArcGIS Hub (https://hub.arcgis.com, or one municipality's Hub site): the organization is the orgId
 - SHIRASAGI (SHIRASAGI_HOSTS): the organization is the dataset's author (the municipality's name)
 Each gives packages with their files; choosing the package and the file is the same for all.
 """
@@ -22,13 +22,15 @@ from datetime import datetime, timezone
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
 # dataeye catalogs on their own domains
-DATAEYE_HOSTS = {"opendata.pref.saitama.lg.jp", "shimane-opendata.jp", "www.okayama-opendata.jp"}
+DATAEYE_HOSTS = {"opendata.pref.saitama.lg.jp", "opendata.pref.chiba.lg.jp", "shimane-opendata.jp", "www.okayama-opendata.jp"}
 # SHIRASAGI (prefectures' shared catalogs)
 SHIRASAGI_HOSTS = {
     "opendata.pref.shizuoka.jp",
     "opendata.pref.aomori.lg.jp",
     "opendata.pref.tokushima.lg.jp",
     "odp-pref-tottori.tori-info.co.jp",
+    "opendata.pref.kagawa.lg.jp",
+    "dos-green-ci-tea.com",
 }
 READABLE = ("CSV", "XLSX", "XLS", "GEOJSON")
 
@@ -93,7 +95,7 @@ def _get(url: str) -> dict:
 
 def kind(portal: str) -> str:
     host = urllib.parse.urlparse(portal).netloc
-    if portal.rstrip("/") == ARCGIS:
+    if host == "hub.arcgis.com" or host.endswith(".arcgis.com"):
         return "arcgis"
     if host in SHIRASAGI_HOSTS:
         return "shirasagi"
@@ -250,13 +252,14 @@ def _shirasagi(portal: str, organization: str, keyword: str) -> list[Package]:
 # ArcGIS Online: items of the organization, found through the Hub search
 
 
-def arcgis_search(keyword: str, organization: str = "") -> list[dict]:
+def arcgis_search(portal: str, keyword: str, organization: str = "") -> list[dict]:
+    """Items of the whole Hub (hub.arcgis.com, by orgid) or of one Hub site (its own domain)."""
     out: list[dict] = []
     while True:
         q = urllib.parse.urlencode(
             {"q": keyword, "limit": 100, "startindex": len(out) + 1, **({"orgid": organization} if organization else {})}
         )
-        d = _get(f"{ARCGIS}/api/search/v1/collections/dataset/items?{q}")
+        d = _get(f"{portal.rstrip('/')}/api/search/v1/collections/dataset/items?{q}")
         out += [f["properties"] for f in d["features"]]
         if not d["features"] or len(out) >= d.get("numberMatched", 0):
             return out
@@ -277,7 +280,7 @@ def _arcgis_resource(p: dict) -> Resource | None:
     return None
 
 
-def _arcgis(organization: str, keyword: str) -> list[Package]:
+def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
     return [
         Package(
             id=p["id"],
@@ -289,7 +292,7 @@ def _arcgis(organization: str, keyword: str) -> list[Package]:
             organization=p.get("orgId") or "",
             organization_name=p.get("source") or "",
         )
-        for p in arcgis_search(keyword, organization)
+        for p in arcgis_search(portal, keyword, organization)
     ]
 
 
@@ -321,7 +324,7 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
     by_kind = {
         "ckan": lambda k: _ckan(portal, organization, k),
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
-        "arcgis": lambda k: _arcgis(organization, k),
+        "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k),
     }[kind(portal)]
     return list({p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}.values())

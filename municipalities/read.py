@@ -95,9 +95,10 @@ def _geojson(data: bytes) -> list[list[str]]:
 def read(data: bytes, format: str) -> Table:
     if format == "GEOJSON":
         return Table(_geojson(data), "")
-    if format == "XLS":
-        return Table(_xls(data), "")
-    if format == "XLSX":
+    # A catalog's format can name the other Excel format, so the file's own signature decides
+    if format in ("XLS", "XLSX") and data[:2] == b"PK":
         return Table(_xlsx(data), "")
+    if format in ("XLS", "XLSX"):
+        return Table(_xls(data), "")
     text, encoding = _decode(data)
     return Table([row for row in csv.reader(io.StringIO(text))], encoding)

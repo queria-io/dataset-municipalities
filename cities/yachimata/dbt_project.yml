@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "yachimata"
+version: "1.0.0"
+profile: "yachimata"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  yachimata:
+    +database: yachimata
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

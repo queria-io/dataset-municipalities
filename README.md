@@ -12,6 +12,7 @@
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
 | `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む |
+| `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書A 2025-05 版） |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
@@ -21,6 +22,7 @@
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
+| `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL と公式サイトのトップページから、オープンデータのページとカタログを探して `catalogs.csv` を書く |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods` と `cities/` を書く |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する |
@@ -28,6 +30,8 @@
 データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
 
 カタログで組織が市区町村と対応しないもの（都道府県がまとめて載せたファイルなど）は対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
+
+カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
 
 市区町村を追加するときは、`uv run python scripts/targets.py` と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
