@@ -1,9 +1,9 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 不備
+title: 定義書との違い
 description: |-
-  公開されたファイルを定義書と照らして見つけた不備です。1 行が 1 件の不備です。文言はラベルごとに決まっていて、列名と件数だけが変わります。
+  公開されたファイルを定義書と照らして見つけた違いです。1 行が 1 件の違いです。文言はラベルごとに決まっていて、列名と件数だけが変わります。
 
-  fixed が true の不備は、Queria が ods スキーマのテーブルで直しています。元のファイルは直っていません。
+  fixed が true の違いは、Queria が ods スキーマのテーブルで直しています。元のファイルは変えていません。
 columns:
   - name: lg_code
     title: 全国地方公共団体コード

@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 指定緊急避難場所一覧（標準形式、全市区町村）
 description: '各市区町村が公開した「指定緊急避難場所一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえたものです。Queria
-  が直した不備は、行ごとに「直した不備」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+  が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
 
 
   元のファイルが定義書の形式から大きく外れているときは、行がありません。
@@ -53,5 +53,5 @@ columns:
 - name: 備考
 - name: 出典URL
   description: 元のファイルの URL
-- name: 直した不備
-  description: この行で Queria が直した不備のラベルのコード
+- name: 直した箇所
+  description: この行で Queria が直した箇所のラベルのコード
