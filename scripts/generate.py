@@ -46,7 +46,7 @@ def item_models(item: dict) -> None:
         "title": f"{item['name']}（標準形式）",
         "description": (
             f"市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
-            "列名・並びにそろえたものです。Queria が直した不備は、行ごとに「直した不備」の列にラベルのコードで記録しています。"
+            "列名・並びにそろえたものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
             "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
             "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
         ),
@@ -54,7 +54,7 @@ def item_models(item: dict) -> None:
         "columns": [
             *({"name": c["name"]} for c in item["columns"]),
             {"name": "出典URL", "description": "元のファイルの URL"},
-            {"name": "直した不備", "description": "この行で Queria が直した不備のラベルのコード"},
+            {"name": "直した箇所", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],
     }
     write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
@@ -88,7 +88,7 @@ def theme(item: dict, table_doc: dict) -> None:
             f"各市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
             "列名・並びにそろえ、全国分を 1 つのテーブルにまとめたデータセットです。"
             "市区町村ごとのデータセット（kurume など）から作っています。\n\n"
-            "どの市区町村が公開しているか、ファイルにどんな不備があるかは open_data_coverage にあります。\n\n"
+            "どの市区町村が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
             "出典：各市区町村が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
         ),
         "topics": ["自治体標準オープンデータセット", "オープンデータ", item["name"]],
@@ -161,7 +161,7 @@ def city(m: dict, item_names: list[str]) -> None:
         "description": (
             f"{m['prefecture']}{m['name']}が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。"
             f"対象は{'・'.join(item_names)}です。\n\n"
-            "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と不備）を持ちます。"
+            "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。"
             "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
             f"出典：{m['name']}（各ファイルの URL は checks.source にあります）。Queria が加工したものです。"
         ),
