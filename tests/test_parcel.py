@@ -1,0 +1,71 @@
+import io
+import json
+import zipfile
+
+import shapefile
+
+from municipalities import parcel
+
+ITEM = {"columns": [{"name": n} for n in ("全国地方公共団体コード", "町字", "地番", "形状")]}
+SQUARE = [[(-28000, -36000), (-28000, -35990), (-27990, -35990), (-27990, -36000), (-28000, -36000)]]
+ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATUM["Japanese_Geodetic_Datum_2011",'
+         'SPHEROID["GRS 1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433]],'
+         'PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",36],PARAMETER["central_meridian",139.833333333333],'
+         'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
+
+
+def shp_zip(fields, records, prj=ZONE9, labels=False):
+    """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        layers = [("fude", shapefile.POLYGON)] + ([("label", shapefile.POINT)] if labels else [])
+        for name, kind in layers:
+            shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
+            with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=kind, encoding="cp932") as w:
+                for f in fields:
+                    w.field(f, "C", 20)
+                for r in (records * 3 if kind == shapefile.POINT else records):
+                    w.point(-27995, -35995) if kind == shapefile.POINT else w.poly(SQUARE)
+                    w.record(*r)
+            for ext, buf in (("shp", shp), ("shx", shx), ("dbf", dbf)):
+                z.writestr(f"{name}.{ext}", buf.getvalue())
+            if prj:
+                z.writestr(f"{name}.prj", prj)
+    return out.getvalue()
+
+
+def test_shapefile_to_wgs84_and_chiban_normalized():
+    r = parcel.judge(ITEM, shp_zip(["大字名", "表示地番"], [["東１丁目", "１２－３"]]), "ZIP", "132152")
+    assert [i.label for i in r.issues] == ["chiban_format"]
+    row = r.rows[0]
+    assert (row["町字"], row["地番"], row["_fixes"]) == ("東１丁目", "12-3", ["chiban_format"])
+    lng, lat = map(float, row["形状"].split("((")[1].split(",")[0].split())
+    assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
+
+
+def test_polygons_are_chosen_over_label_points():
+    data = shp_zip(["町字名", "地番"], [["東", "1"]], labels=True)
+    assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
+
+
+def test_no_prj_uses_the_prefecture_zone():
+    r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
+    assert [(i.label, i.original, i.fixed) for i in r.issues] == [("no_crs", "EPSG:6677", True)]
+    assert len(r.rows) == 1
+
+
+def test_geojson_in_degrees():
+    doc = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"AZANAME": "内幸町1丁目", "表示地番": "33"},
+           "geometry": {"type": "Polygon", "coordinates": [[[139.75, 35.66], [139.76, 35.66], [139.76, 35.67], [139.75, 35.66]]]}}]}
+    r = parcel.judge(ITEM, json.dumps(doc).encode(), "GEOJSON", "131016")
+    assert r.issues == [] and r.rows[0]["形状"].startswith("POLYGON ((139.75 35.66")
+
+
+def test_missing_town_column_gives_no_rows():
+    r = parcel.judge(ITEM, shp_zip(["CODE", "地番"], [["35", "1"]]), "ZIP", "132136")
+    assert [i.label for i in r.issues] == ["missing_column"] and r.rows == []
+
+
+def test_pdf_is_not_vector():
+    r = parcel.judge(ITEM, b"", "PDF", "132152")
+    assert [(i.label, i.original) for i in r.issues] == [("not_vector", "PDF")]

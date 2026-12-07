@@ -9,6 +9,7 @@
 import csv
 import json
 import logging
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -16,7 +17,7 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, read, registry
+from municipalities import catalog, judge, parcel, read, registry
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -49,10 +50,34 @@ def message(label: dict, issue: judge.Issue) -> str:
                                 date=issue.original, present=issue.original)
 
 
+def listed_source(entry: dict) -> catalog.Source:
+    """A file the item names in items.yml (sources, exclude) instead of finding it in the catalog."""
+    return catalog.Source(package_title=entry.get("title", ""), resource_name=entry.get("title", ""),
+                          url=entry.get("url") or entry["page_url"], format=entry.get("format", ""),
+                          modified=entry.get("modified", ""), page_url=entry["page_url"],
+                          license=entry.get("license", ""))
+
+
 def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None, judge.Result | None]:
-    source = catalog.find(m["portal"], m["portal_organization"], item)
+    names = [c["name"] for c in item["columns"]]
+    excluded = {e["lg_code"]: e for e in item.get("exclude", [])}
+    if m["lg_code"] in excluded:
+        e = excluded[m["lg_code"]]
+        return listed_source(e), judge.Result([judge.Issue("license_restricted", original=e["reason"])], names, [])
+    listed = {s["lg_code"]: s for s in item.get("sources", [])}
+    source = (listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed
+              else catalog.find(m["portal"], m["portal_organization"], item))
     if source is None:
         return None, None
+    if item.get("kind") == "parcel_map":
+        if source.format not in parcel.VECTOR:
+            return source, parcel.judge(item, b"", source.format, m["lg_code"])
+        try:
+            return source, parcel.judge(item, read.download(source.url, source.format), source.format,
+                                        m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""))
+        except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+            log.warning("%s: %s not read (%s)", item["id"], source.url, e)
+            return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
     try:
         table = read.read(read.download(source.url, source.format), source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
@@ -69,13 +94,18 @@ def _reason(e: Exception) -> str:
 
 
 def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
-    """Write rows of strings (lists for the last column of ods tables) with every column named."""
-    con = duckdb.connect()
-    cols = ", ".join(f'"{c}" {"VARCHAR[]" if c == "直した箇所" else "VARCHAR"}' for c in columns)
-    con.execute(f"CREATE TABLE t ({cols})")
-    if rows:
-        con.executemany(f"INSERT INTO t VALUES ({', '.join('?' for _ in columns)})", rows)
-    con.execute(f"COPY t TO '{BUILD / name}.parquet' (FORMAT parquet)")
+    """Write rows of strings (lists for the last column of ods tables) with every column named.
+    The rows go through a JSON lines file: inserting them one by one is slow for large items."""
+    types = {c: "VARCHAR[]" if c == "直した箇所" else "VARCHAR" for c in columns}
+    spec = "{" + ", ".join(f"'{c}': '{t}'" for c, t in types.items()) + "}"
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(dict(zip(columns, row)), ensure_ascii=False) + "\n")
+        f.flush()
+        duckdb.connect().execute(
+            f"COPY (SELECT * FROM read_json('{f.name}', format='newline_delimited', columns={spec})) "
+            f"TO '{BUILD / name}.parquet' (FORMAT parquet)"
+        )
 
 
 def text(value) -> str | None:

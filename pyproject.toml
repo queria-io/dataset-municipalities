@@ -10,6 +10,9 @@ dependencies = [
     "dbt-core>=1.11.2",
     "dbt-duckdb>=1.10.0",
     "fdl-cli>=0.44",
+    "pyshp>=3.1.12",
+    "pyproj>=3.7.2",
+    "shapely>=2.2.0",
 ]
 
 [dependency-groups]

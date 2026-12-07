@@ -33,6 +33,15 @@ def items() -> list[dict]:
     ]
 
 
+def basis(item: dict) -> str:
+    """How the rows are made uniform: the national definition, or the item's own columns."""
+    return item.get("basis", "デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえ")
+
+
+def topics(item: dict) -> list[str]:
+    return item.get("topics", ["自治体標準オープンデータセット"])
+
+
 def item_models(item: dict) -> None:
     i = item["id"]
     base = ROOT / "models/ods"
@@ -45,12 +54,11 @@ def item_models(item: dict) -> None:
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
         "title": f"{item['name']}（標準形式）",
         "description": (
-            f"市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
-            "列名・並びにそろえたものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
+            f"市区町村が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
             "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
             "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
         ),
-        "topics": ["自治体標準オープンデータセット", item["name"]],
+        "topics": [*topics(item), item["name"]],
         "columns": [
             *({"name": c["name"]} for c in item["columns"]),
             {"name": "出典URL", "description": "元のファイルの URL"},
@@ -85,15 +93,14 @@ def theme(item: dict, table_doc: dict) -> None:
         "name": name,
         "title": f"{item['name']}（全国の市区町村）",
         "description": (
-            f"各市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
-            "列名・並びにそろえ、全国分を 1 つのテーブルにまとめたデータセットです。"
+            f"各市区町村が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
             "市区町村ごとのデータセット（kurume など）から作っています。\n\n"
             "どの市区町村が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
             "出典：各市区町村が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
         ),
-        "topics": ["自治体標準オープンデータセット", "オープンデータ", item["name"]],
+        "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
-        "licenses": ["CC-BY-4.0"],
+        "licenses": item.get("licenses", ["CC-BY-4.0"]),
     }
     write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""

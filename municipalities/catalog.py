@@ -374,12 +374,12 @@ def _preference(item: dict, package: Package) -> int:
     return next((i for i, p in enumerate(prefer) if p in normalize(package.title)), len(prefer))
 
 
-def _resource(package: Package) -> Resource | None:
-    readable = [r for r in package.resources if r.format in READABLE]
+def _resource(package: Package, formats: tuple[str, ...] = READABLE) -> Resource | None:
+    readable = [r for r in package.resources if r.format in formats]
     if not readable:
         return None
-    # The newest file of the package; CSV before spreadsheets and GeoJSON on the same day
-    first = sorted(readable, key=lambda r: READABLE.index(r.format))
+    # The newest file of the package; on the same day, in the order of formats
+    first = sorted(readable, key=lambda r: formats.index(r.format))
     return sorted(first, key=lambda r: r.modified, reverse=True)[0]
 
 
@@ -402,8 +402,12 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     """The file of the item among one municipality's packages."""
     # Finer areas first (item's prefer), then the newest
     newest = sorted(candidates, key=lambda p: p.modified, reverse=True)
-    for package in sorted(newest, key=lambda p: _preference(item, p)):
-        resource = _resource(package)
+    formats = tuple(item.get("formats", READABLE))
+    # An item that names its formats also takes a file in another format (a PDF), to judge it
+    anyway = tuple(sorted({r.format for p in candidates for r in p.resources} - set(formats)))
+    passes = (formats, anyway) if "formats" in item else (formats,)
+    for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
+        resource = _resource(package, wanted)
         if resource:
             return Source(
                 package_title=package.title,

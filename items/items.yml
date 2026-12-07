@@ -31,3 +31,49 @@
   identifiers: [全国地方公共団体コード]
   # 候補が複数あるとき、地域の単位が細かい名前のデータセットを先に選ぶ
   prefer: [町丁, 町字, 校区, 地区, 地域]
+- id: chiban
+  dataset: municipal_chiban
+  name: 地番参考図
+  # 定義書の無い項目。GIS のデータ（Shapefile・GeoJSON）を municipalities/parcel.py で読んで判定する
+  kind: parcel_map
+  basis: 共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし
+  topics: [地番, 固定資産税]
+  licenses: [CC-BY-4.0, CC-BY-2.1-JP, LicenseRef-PDL-1.0]
+  keywords: [地番]
+  excludes: [対照, 路線価, 住居番号, 申請, 様式]
+  prefer: [地番参考図, 地番図, 地番現況図, 地籍図]
+  # この順で探し、無ければ PDF なども拾って not_vector にする
+  formats: [ZIP, SHP, GEOJSON]
+  row_name: 地番
+  identifiers: []
+  # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
+  sources:
+    - {lg_code: '131016', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chiyoda.zip, format: ZIP, title: 東京都23区 地番参考データ（千代田区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131024', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuuou.zip, format: ZIP, title: 東京都23区 地番参考データ（中央区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131032', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/minato.zip, format: ZIP, title: 東京都23区 地番参考データ（港区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131041', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/shinjuku.zip, format: ZIP, title: 東京都23区 地番参考データ（新宿区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131059', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/bunkyo.zip, format: ZIP, title: 東京都23区 地番参考データ（文京区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131067', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/taitou.zip, format: ZIP, title: 東京都23区 地番参考データ（台東区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131075', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/sumida.zip, format: ZIP, title: 東京都23区 地番参考データ（墨田区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131083', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/koutou.zip, format: ZIP, title: 東京都23区 地番参考データ（江東区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131091', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/shinagawa.zip, format: ZIP, title: 東京都23区 地番参考データ（品川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131105', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/meguro.zip, format: ZIP, title: 東京都23区 地番参考データ（目黒区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131113', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/oota.zip, format: ZIP, title: 東京都23区 地番参考データ（大田区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131121', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/setagaya.zip, format: ZIP, title: 東京都23区 地番参考データ（世田谷区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131130', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/shibuya.zip, format: ZIP, title: 東京都23区 地番参考データ（渋谷区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131148', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/nakano.zip, format: ZIP, title: 東京都23区 地番参考データ（中野区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131156', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/suginami.zip, format: ZIP, title: 東京都23区 地番参考データ（杉並区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131164', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/toshima.zip, format: ZIP, title: 東京都23区 地番参考データ（豊島区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131172', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/kita.zip, format: ZIP, title: 東京都23区 地番参考データ（北区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131181', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/arakawa.zip, format: ZIP, title: 東京都23区 地番参考データ（荒川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131199', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/itabashi.zip, format: ZIP, title: 東京都23区 地番参考データ（板橋区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131202', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/nerima.zip, format: ZIP, title: 東京都23区 地番参考データ（練馬区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131211', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/adachi.zip, format: ZIP, title: 東京都23区 地番参考データ（足立区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131229', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/katsushika.zip, format: ZIP, title: 東京都23区 地番参考データ（葛飾区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '131237', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/edogawa.zip, format: ZIP, title: 東京都23区 地番参考データ（江戸川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '102016', url: 'https://data.bodik.jp/dataset/d7ecd30d-0c6c-4e83-b18f-bf9fc85343eb/resource/6117303b-5c27-4f19-b4f2-9bb43f64b6a6/download/r8tisekizu.zip', format: ZIP, title: 地籍図(地番現況図), page_url: 'https://data.bodik.jp/dataset/102016_tisekizu', license: CC BY 4.0}
+    - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
+  # 利用条件で使えないもの。公開状況には license_restricted として出す
+  exclude:
+    - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
+    - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}

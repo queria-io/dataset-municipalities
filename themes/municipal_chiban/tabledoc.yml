@@ -1,0 +1,21 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_chiban
+title: 地番参考図（全国の市区町村）
+description: '各市区町村が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし、全国分を 1
+  つのテーブルにまとめたデータセットです。市区町村ごとのデータセット（kurume など）から作っています。
+
+
+  どの市区町村が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
+
+
+  出典：各市区町村が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。'
+topics:
+- 地番
+- 固定資産税
+- オープンデータ
+- 地番参考図
+language: ja
+licenses:
+- CC-BY-4.0
+- CC-BY-2.1-JP
+- LicenseRef-PDL-1.0

@@ -1,0 +1,23 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 地番参考図（標準形式、全市区町村）
+description: '各市区町村が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にしたものです。Queria
+  が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+
+  元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+
+  全市区町村の行をまとめたテーブルです。'
+topics:
+- 地番
+- 固定資産税
+- 地番参考図
+columns:
+- name: 全国地方公共団体コード
+- name: 町字
+- name: 地番
+- name: 形状
+- name: 出典URL
+  description: 元のファイルの URL
+- name: 直した箇所
+  description: この行で Queria が直した箇所のラベルのコード

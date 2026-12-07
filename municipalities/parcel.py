@@ -1,0 +1,151 @@
+"""Read and judge a parcel map (地番参考図): every parcel's shape and 地番, as GIS data.
+
+There is no national definition of the file, so the judgement is whether the file is
+GIS data (Shapefile or GeoJSON), whether its terms allow use, and whether it has the
+columns of the town and the 地番. Shapes are returned as WKT in longitude and latitude.
+"""
+
+import io
+import json
+import re
+import tempfile
+import unicodedata
+import zipfile
+from pathlib import Path
+
+from municipalities.judge import Issue, Result
+
+VECTOR = ("ZIP", "SHP", "GEOJSON")
+# Column names publishers use, in the order they are tried
+TOWN = ["町字", "町字名", "AZANAME", "大字名", "町丁目名", "町名", "ooaza", "大字コード"]
+CHIBAN = ["地番", "表示地番", "表示文字列", "Chiban", "CHIBAN", "TXTCD"]
+DASHES = re.compile(r"[‐‑‒–—―−－ｰ]")
+# The plane rectangular zone most of each prefecture uses (Hokkaido spans three: not guessed)
+ZONE = {"02": 10, "03": 10, "04": 10, "05": 10, "06": 10, "07": 9, "08": 9, "09": 9, "10": 9,
+        "11": 9, "12": 9, "13": 9, "14": 9, "15": 8, "16": 7, "17": 7, "18": 6, "19": 8, "20": 8,
+        "21": 7, "22": 8, "23": 7, "24": 6, "25": 6, "26": 6, "27": 6, "28": 5, "29": 6, "30": 6,
+        "31": 5, "32": 3, "33": 5, "34": 3, "35": 3, "36": 4, "37": 4, "38": 4, "39": 4, "40": 2,
+        "41": 2, "42": 1, "43": 2, "44": 2, "45": 2, "46": 2, "47": 15}
+
+
+def zone_crs(lg_code: str) -> str:
+    """JGD2011's plane rectangular zone of the prefecture, as an EPSG code ('' when unknown)."""
+    zone = ZONE.get(lg_code[:2])
+    return f"EPSG:{6668 + zone}" if zone else ""
+
+
+def normalize_chiban(value: str) -> str:
+    return DASHES.sub("-", re.sub(r"\s", "", unicodedata.normalize("NFKC", value)))
+
+
+def _column(names: list[str], candidates: list[str]) -> str | None:
+    by_normal = {unicodedata.normalize("NFKC", n).lower(): n for n in names}
+    return next((by_normal[c.lower()] for c in candidates if c.lower() in by_normal), None)
+
+
+def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Fields, (record, geometry) pairs and the .prj text of a Shapefile."""
+    import shapefile
+
+    for encoding in ("utf-8", "cp932"):
+        try:
+            with shapefile.Reader(str(path), encoding=encoding) as r:
+                names = [f[0] for f in r.fields[1:]]
+                rows = [(list(sr.record), sr.shape.__geo_interface__) for sr in r.iterShapeRecords()]
+            break
+        except (UnicodeDecodeError, shapefile.ShapefileException):
+            continue
+    prj = path.with_suffix(".prj")
+    return names, rows, prj.read_text(errors="replace") if prj.exists() else ""
+
+
+def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], str]:
+    doc = json.loads(data)
+    features = doc.get("features") or []
+    names = list(dict.fromkeys(k for f in features for k in (f.get("properties") or {})))
+    rows = [([(f.get("properties") or {}).get(n) for n in names], f.get("geometry")) for f in features]
+    crs = ((doc.get("crs") or {}).get("properties") or {}).get("name", "")
+    return names, rows, crs or "EPSG:4326"
+
+
+def _layers(data: bytes, format: str, workdir: Path) -> list[tuple[list[str], list, str]]:
+    """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
+    if format == "GEOJSON" and data[:2] != b"PK":
+        return [_records_geojson(data)]
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        z.extractall(workdir)
+    paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
+    return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
+            for p in paths]
+
+
+def _to_wgs84(geometries: list[dict], crs: str) -> list[str]:
+    import numpy as np
+    import pyproj
+    import shapely
+    from shapely.geometry import shape
+
+    shapes = [shape(g) if g and g.get("coordinates") else None for g in geometries]
+    source = pyproj.CRS.from_user_input(crs)
+    if not source.equals(pyproj.CRS.from_epsg(4326), ignore_axis_order=True):
+        t = pyproj.Transformer.from_crs(source, 4326, always_xy=True)
+        shapes = [shapely.transform(s, lambda a: np.column_stack(t.transform(a[:, 0], a[:, 1])))
+                  if s is not None else None for s in shapes]
+    return [shapely.to_wkt(s, rounding_precision=7) if s is not None else "" for s in shapes]
+
+
+def _degrees(geometries: list[dict]) -> bool:
+    """Whether the coordinates look like longitude and latitude rather than metres."""
+    from shapely.geometry import shape
+
+    sample = [shape(g).centroid for g in geometries[:100] if g and g.get("coordinates")]
+    return bool(sample) and all(abs(p.x) <= 180 and abs(p.y) <= 90 for p in sample)
+
+
+def _polygons(rows: list[tuple[list, dict]]) -> bool:
+    return any((g or {}).get("type") in ("Polygon", "MultiPolygon") for _, g in rows[:100])
+
+
+def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "") -> Result:
+    """Judge a published parcel map. crs is the source's coordinate system when its file has none."""
+    names = [c["name"] for c in item["columns"]]
+    if format not in VECTOR:
+        return Result([Issue("not_vector", original=format or "不明")], names, [])
+    with tempfile.TemporaryDirectory() as tmp:
+        layers = _layers(data, format, Path(tmp))
+    # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
+    # and the most features among those
+    usable = [(fields, rows, prj) for fields, rows, prj in layers if _column(fields, CHIBAN)]
+    usable = [layer for layer in usable if _polygons(layer[1])] or usable
+    if not usable:
+        issue = Issue("other_format", count=2, original="0") if layers else Issue("not_vector", original=format)
+        return Result([issue], names, [])
+    fields, rows, prj = max(usable, key=lambda layer: len(layer[1]))
+    town, chiban = _column(fields, TOWN), _column(fields, CHIBAN)
+    issues = [] if town else [Issue("missing_column", column="町字")]
+    geometries = [g for _, g in rows]
+    if prj or crs:
+        used = prj or crs
+    elif _degrees(geometries):
+        used = "EPSG:4326"
+    elif zone_crs(publisher):
+        used = zone_crs(publisher)
+        issues.append(Issue("no_crs", original=used, fixed=True))
+    else:
+        return Result(issues + [Issue("no_crs")], names, [])
+    if town is None:
+        return Result(issues, names, [])
+    wkt = _to_wgs84(geometries, used)
+    i_town, i_chiban = fields.index(town), fields.index(chiban)
+    out = []
+    for (record, _), shape in zip(rows, wkt):
+        original = "" if record[i_chiban] is None else str(record[i_chiban])
+        value = normalize_chiban(original)
+        out.append({"全国地方公共団体コード": publisher,
+                    "町字": "" if record[i_town] is None else str(record[i_town]).strip(),
+                    "地番": value, "形状": shape,
+                    "_fixes": ["chiban_format"] if value != original else []})
+    changed = sum(bool(r["_fixes"]) for r in out)
+    if changed:
+        issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
+    return Result(issues, names, out)
