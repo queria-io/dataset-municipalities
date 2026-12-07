@@ -1,7 +1,8 @@
 name: Apply
 
-# 市区町村ごとのデータセット (cities/<dataset>) を 1 つずつ作り、最後に open_data_coverage を作る。
+# 市区町村ごとのデータセット (cities/<dataset>) を作り、最後に open_data_coverage を作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
+# 市区町村は数百あり matrix の上限 (256) を超えるので、50 ずつの組にして 1 つの job で順に作る。
 
 on:
   push:
@@ -19,13 +20,15 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      cities: ${{ steps.cities.outputs.cities }}
+      groups: ${{ steps.cities.outputs.groups }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - id: cities
-        run: echo "cities=$(ls cities | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+        run: |
+          groups=$(ls cities | sed 's|^|cities/|' | jq -R . | jq -cs '[_nwise(50) | join(" ")]')
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
 
   city:
     needs: plan
@@ -37,11 +40,11 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        city: ${{ fromJson(needs.plan.outputs.cities) }}
+        group: ${{ fromJson(needs.plan.outputs.groups) }}
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
-      directory: cities/${{ matrix.city }}
-      timeout_minutes: 30
+      directory: ${{ matrix.group }}
+      timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 

@@ -16,7 +16,7 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, read
+from municipalities import catalog, judge, read, registry
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -41,7 +41,7 @@ def load_aliases() -> dict[str, str]:
 
 
 def municipality(dataset: str) -> dict:
-    return next(m for m in csv.DictReader(open(ROOT / "municipalities.csv")) if m["dataset"] == dataset)
+    return next(m for m in registry.targets() if m["dataset"] == dataset)
 
 
 def message(label: dict, issue: judge.Issue) -> str:
