@@ -2,7 +2,7 @@
 
 市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、不備をラベルで記録します。Queria が直せる不備は直したテーブルも作ります。
 
-データセットは市区町村ごとに 1 つ（`cities/<データセット>`）と、全市区町村の結果を集めた `open_data_coverage`（`coverage/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
 
 ## 構成
 
@@ -20,10 +20,12 @@
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
+| `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
-| `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods` と `cities/` を書く |
+| `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
+| `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
 
@@ -56,7 +58,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 50 ずつの組にして作り、最後に open_data_coverage を作ります。open_data_coverage の市区町村の表は全国の市区町村を持ち、データセットの無い市区町村は段階 0 になります。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の市区町村の表は全国の市区町村を持ち、データセットの無い市区町村は段階 0 になります。
 
 市区町村のデータセットのテーブル:
 

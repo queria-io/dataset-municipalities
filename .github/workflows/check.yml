@@ -22,7 +22,7 @@ jobs:
         run: uv run python scripts/generate.py && git diff --exit-code
       - name: Models follow the layers
         run: |
-          for d in cities/* coverage; do (cd "$d" && uv run python "$GITHUB_WORKSPACE/shared/scripts/check_models.py" models); done
+          for d in cities/* themes/* coverage; do (cd "$d" && uv run python "$GITHUB_WORKSPACE/shared/scripts/check_models.py" models); done
       - name: Descriptions
         run: |
-          for d in cities/* coverage; do (cd "$d" && uvx --from "tabledoc==0.10.0" tabledoc validate); done
+          for d in cities/* themes/* coverage; do (cd "$d" && uvx --from "tabledoc==0.10.0" tabledoc validate); done

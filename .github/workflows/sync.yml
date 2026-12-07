@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       groups: ${{ steps.cities.outputs.groups }}
+      themes: ${{ steps.cities.outputs.themes }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -29,6 +30,7 @@ jobs:
         run: |
           groups=$(ls cities | sed 's|^|cities/|' | jq -R . | jq -cs '[_nwise(50) | join(" ")]')
           echo "groups=$groups" >> "$GITHUB_OUTPUT"
+          echo "themes=$(ls themes | sed 's|^|themes/|' | xargs)" >> "$GITHUB_OUTPUT"
 
   city:
     needs: plan
@@ -59,5 +61,19 @@ jobs:
     with:
       directory: coverage
       timeout_minutes: 30
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+  themes:
+    needs: [plan, city]
+    # 項目ごとに全市区町村の行をまとめたデータセット（themes/<dataset>）
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: ${{ needs.plan.outputs.themes }}
+      timeout_minutes: 60
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
