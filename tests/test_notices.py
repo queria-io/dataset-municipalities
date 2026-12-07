@@ -1,0 +1,44 @@
+from municipalities import notices
+
+
+def test_rules_decide_the_kind_in_order():
+    assert notices.kind_of("令和8年度入札結果（工事案件）") == ("tender_result", "tender_result:結果")
+    assert notices.kind_of("自動販売機の設置に係る一般競争入札の結果について")[0] == "tender_result"
+    assert notices.kind_of("地域防災計画改定支援業務委託の公募型プロポーザルの実施について")[0] == "proposal"
+    assert notices.kind_of("一般競争入札（令和8年11月16日公告分）のお知らせ")[0] == "tender_notice"
+    assert notices.kind_of("住宅防犯対策補助金")[0] == "subsidy"
+    # Rules and forms are not collected, even when they name a tender
+    assert notices.kind_of("指名競争入札における業者の指名停止等措置要綱")[0] == "rule"
+    assert notices.kind_of("補助金交付申請書[PDF：80.4KB]")[0] == "rule"
+    assert notices.kind_of("ごみの分別")[0] == "other"
+
+
+def test_dates_read_era_and_western_years():
+    assert notices.first_date(notices.PUBLISHED, "更新日：令和8年11月26日") == "2026-11-26"
+    assert notices.first_date(notices.PUBLISHED, "掲載日 2026年4月1日") == "2026-04-01"
+    assert notices.first_date(notices.DEADLINE, "提出期限 令和元年5月7日（火）17時") == "2019-05-07"
+    assert notices.first_date(notices.DEADLINE, "受付期間：令和8年4月1日から") == "2026-04-01"
+
+
+def test_the_site_name_and_breadcrumb_are_read():
+    page = (
+        "<title>入札情報｜日野市公式ホームページ</title>"
+        '<div class="pankuzu"><a href="/">ホーム</a> &gt; <a href="/shisei/">市政</a> &gt; 入札情報</div>'
+    )
+    assert notices.page_title(page) == "入札情報"
+    assert notices.breadcrumb(page) == "ホーム > 市政 > 入札情報"
+    assert notices.in_section(page)
+
+
+def test_a_list_page_gives_its_links():
+    links = "".join(f'<a href="/p/{i}.html">第{i}号 公募型プロポーザルの実施</a>' for i in range(5))
+    page = f"<title>プロポーザル｜綾部市</title>{links}<a href='https://other.example/x'>補助金</a>"
+    found = notices.notices("262030", "https://www.city.ayabe.lg.jp/category/p.html", page)
+    assert [n.page_type for n in found] == ["list"] + ["link"] * 5
+    assert {n.kind for n in found} == {"proposal"}
+
+
+def test_flat_urls_are_followed_only_by_their_text():
+    assert notices.follows("https://a.jp/nyusatsu/index.html", "https://a.jp/nyusatsu/1.html", "工事")
+    assert not notices.follows("https://a.jp/0000004665.html", "https://a.jp/0000004666.html", "ごみ")
+    assert notices.follows("https://a.jp/0000004665.html", "https://a.jp/0000004666.html", "入札結果")

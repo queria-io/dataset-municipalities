@@ -29,6 +29,8 @@
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
+| `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類（試作。データセットはまだ作らない） |
+| `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
 データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
 
@@ -71,3 +73,14 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 | `checks.coverage` | 項目ごとの段階 |
 
 open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`、`source`、`label`、`item`、`municipality` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
+
+## 入札・プロポーザル・補助金の巡回（試作）
+
+`scripts/notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを集めます。まだデータセットにはしていません。
+
+- トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
+- 題名かパンくずにその語を含むページだけを辿る。リンクは、語を含むものか、そのページと同じディレクトリの下にあるものだけを開く
+- 題名を `RULES` のキーワードで順に判定し、最初に一致した規則を `rule` 列に残す。要綱・様式・申請書などは集めない
+- 集める種類へのリンクを 5 つ以上持つページは一覧（`list`）とし、そのリンクも 1 件ずつ（`link`）にする。8 文字未満のリンク（「公告文」など）は除く
+- 公開日と締切日は本文の「更新日」「提出期限」「受付期間」などに続く日付から取る
+- robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。1 市区町村あたり 300 ページまで
