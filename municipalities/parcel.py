@@ -17,8 +17,8 @@ from municipalities.judge import Issue, Result
 
 VECTOR = ("ZIP", "SHP", "GEOJSON")
 # Column names publishers use, in the order they are tried
-TOWN = ["町字", "町字名", "AZANAME", "大字名", "町丁目名", "町名", "ooaza", "大字コード"]
-CHIBAN = ["地番", "表示地番", "表示文字列", "Chiban", "CHIBAN", "TXTCD"]
+TOWN = ["町字", "町字名", "AZANAME", "大字名", "町丁目名", "町名", "ooaza", "azastring", "大字コード"]
+CHIBAN = ["地番", "表示地番", "表示文字列", "Chiban", "CHIBAN", "chibanstring", "chibanstri", "TXTCD"]
 DASHES = re.compile(r"[‐‑‒–—―−－ｰ]")
 # The plane rectangular zone most of each prefecture uses (Hokkaido spans three: not guessed)
 ZONE = {"02": 10, "03": 10, "04": 10, "05": 10, "06": 10, "07": 9, "08": 9, "09": 9, "10": 9,
