@@ -106,8 +106,37 @@ def _polygons(rows: list[tuple[list, dict]]) -> bool:
     return any((g or {}).get("type") in ("Polygon", "MultiPolygon") for _, g in rows[:100])
 
 
-def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "") -> Result:
-    """Judge a published parcel map. crs is the source's coordinate system when its file has none."""
+def _text(value) -> str:
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return "" if value is None else str(value).strip()
+
+
+def _code(value) -> str:
+    return unicodedata.normalize("NFKC", _text(value))
+
+
+def town_names(data: bytes, format: str, code: str, name: str) -> dict[str, str]:
+    """Town code -> name, from a table (CSV, Excel) or the town layer of a parcel map's ZIP."""
+    from municipalities import read
+
+    if format in ("ZIP", "SHP"):
+        with tempfile.TemporaryDirectory() as tmp:
+            layers = [(f, r) for f, r, _ in _layers(data, format, Path(tmp)) if code in f and name in f]
+        fields, rows = layers[0]
+        return {_code(rec[fields.index(code)]): str(rec[fields.index(name)]).strip() for rec, _ in rows}
+    rows = read.read(data, format).rows
+    header = rows[0]
+    return {_code(r[header.index(code)]): r[header.index(name)].strip() for r in rows[1:] if len(r) > 1}
+
+
+def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
+          layout: dict | None = None) -> Result:
+    """Judge a published parcel map. crs is the source's coordinate system when its file has none.
+
+    layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
+    town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-')."""
+    layout = layout or {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
@@ -115,13 +144,14 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "") -
         layers = _layers(data, format, Path(tmp))
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
     # and the most features among those
-    usable = [(fields, rows, prj) for fields, rows, prj in layers if _column(fields, CHIBAN)]
+    has_chiban = (lambda f: set(layout["chiban"]) <= set(f)) if "chiban" in layout else (lambda f: _column(f, CHIBAN))
+    usable = [(fields, rows, prj) for fields, rows, prj in layers if has_chiban(fields)]
     usable = [layer for layer in usable if _polygons(layer[1])] or usable
     if not usable:
         issue = Issue("other_format", count=2, original="0") if layers else Issue("not_vector", original=format)
         return Result([issue], names, [])
     fields, rows, prj = max(usable, key=lambda layer: len(layer[1]))
-    town, chiban = _column(fields, TOWN), _column(fields, CHIBAN)
+    town = layout.get("town_code") if layout.get("town_code") in fields else _column(fields, TOWN)
     issues = [] if town else [Issue("missing_column", column="町字")]
     geometries = [g for _, g in rows]
     if prj or crs:
@@ -136,13 +166,19 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "") -
     if town is None:
         return Result(issues, names, [])
     wkt = _to_wgs84(geometries, used)
-    i_town, i_chiban = fields.index(town), fields.index(chiban)
+    i_town = fields.index(town)
+    i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
+    towns = layout.get("towns")
     out = []
     for (record, _), shape in zip(rows, wkt):
-        original = "" if record[i_chiban] is None else str(record[i_chiban])
+        parts = [_text(record[i]) for i in i_chiban]
+        original = "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
         value = normalize_chiban(original)
+        if not re.search(r"\d", value):  # roads, water and the like carry no 地番
+            continue
+        name = towns.get(_code(record[i_town]), "") if towns is not None else _text(record[i_town])
         out.append({"全国地方公共団体コード": publisher,
-                    "町字": "" if record[i_town] is None else str(record[i_town]).strip(),
+                    "町字": name,
                     "地番": value, "形状": shape,
                     "_fixes": ["chiban_format"] if value != original else []})
     changed = sum(bool(r["_fixes"]) for r in out)
