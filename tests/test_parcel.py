@@ -69,3 +69,10 @@ def test_missing_town_column_gives_no_rows():
 def test_pdf_is_not_vector():
     r = parcel.judge(ITEM, b"", "PDF", "132152")
     assert [(i.label, i.original) for i in r.issues] == [("not_vector", "PDF")]
+
+
+def test_layout_names_coded_towns_and_joins_split_chiban():
+    data = shp_zip(["CYOU_NO", "TIBAN", "EDABAN"], [["1001", "540", "13"], ["1001", "541", "0"], ["1001", "", ""]])
+    layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}
+    r = parcel.judge(ITEM, data, "ZIP", "272035", layout=layout)
+    assert [(x["町字"], x["地番"]) for x in r.rows] == [("清風荘1丁目", "540-13"), ("清風荘1丁目", "541")]
