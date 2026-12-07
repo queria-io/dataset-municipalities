@@ -69,3 +69,12 @@ def test_missing_town_column_gives_no_rows():
 def test_pdf_is_not_vector():
     r = parcel.judge(ITEM, b"", "PDF", "132152")
     assert [(i.label, i.original) for i in r.issues] == [("not_vector", "PDF")]
+
+
+def test_license_gate():
+    assert parcel.license_issue("cc-by-40-intl") is None
+    assert parcel.license_issue("CC BY 4.0") is None
+    assert parcel.license_issue("公共データ利用規約 1.0") is None
+    assert parcel.license_issue("CC-BY-SA-4.0").label == "license_restricted"
+    assert parcel.license_issue("").label == "license_unknown"
+    assert parcel.license_issue("none").label == "license_unknown"

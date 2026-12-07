@@ -76,3 +76,7 @@
   text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角にそろえました
   fixable: true
   requirement: 項目の統一
+- code: license_unknown
+  text: カタログの利用条件（{original}）からは取り込んでよいか分からないため、Queria では取り込んでいません
+  fixable: false
+  requirement: 利用条件

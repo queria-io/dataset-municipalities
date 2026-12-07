@@ -34,6 +34,19 @@ def zone_crs(lg_code: str) -> str:
     return f"EPSG:{6668 + zone}" if zone else ""
 
 
+def license_issue(license: str) -> Issue | None:
+    """An issue when the catalog's license does not let the rows be gathered into a CC BY dataset:
+    share-alike, non-commercial or no-derivatives terms, or no license given."""
+    key = re.sub(r"[\s_.\-]", "", unicodedata.normalize("NFKC", license)).lower()
+    if key in ("", "none", "notspecified", "other"):
+        return Issue("license_unknown", original="記載なし")
+    if any(t in key.removeprefix("ccby") for t in ("sa", "nc", "nd")) and key.startswith("ccby"):
+        return Issue("license_restricted", original=license)
+    if key.startswith(("ccby", "cc0", "odcby", "pdl", "公共データ利用規約")):
+        return None
+    return Issue("license_unknown", original=license)
+
+
 def normalize_chiban(value: str) -> str:
     return DASHES.sub("-", re.sub(r"\s", "", unicodedata.normalize("NFKC", value)))
 

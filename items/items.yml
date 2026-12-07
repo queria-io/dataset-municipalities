@@ -40,7 +40,7 @@
   topics: [地番, 固定資産税]
   licenses: [CC-BY-4.0, CC-BY-2.1-JP, LicenseRef-PDL-1.0]
   keywords: [地番]
-  excludes: [対照, 路線価, 住居番号, 申請, 様式]
+  excludes: [対照, 路線価, 住居番号, 申請, 様式, 通学, 公会堂, コード表, 一覧表, 所在符号]
   prefer: [地番参考図, 地番図, 地番現況図, 地籍図]
   # この順で探し、無ければ PDF なども拾って not_vector にする
   formats: [ZIP, SHP, GEOJSON]

@@ -70,6 +70,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
     if source is None:
         return None, None
     if item.get("kind") == "parcel_map":
+        if (issue := parcel.license_issue(source.license)) is not None:
+            return source, judge.Result([issue], names, [])
         if source.format not in parcel.VECTOR:
             return source, parcel.judge(item, b"", source.format, m["lg_code"])
         try:
