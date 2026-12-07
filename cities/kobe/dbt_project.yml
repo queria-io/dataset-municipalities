@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kobe"
+version: "1.0.0"
+profile: "kobe"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kobe:
+    +database: kobe
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

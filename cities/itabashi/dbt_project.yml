@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "itabashi"
+version: "1.0.0"
+profile: "itabashi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  itabashi:
+    +database: itabashi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

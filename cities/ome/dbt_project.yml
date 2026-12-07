@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "ome"
+version: "1.0.0"
+profile: "ome"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  ome:
+    +database: ome
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

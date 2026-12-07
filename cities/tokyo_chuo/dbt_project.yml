@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "tokyo_chuo"
+version: "1.0.0"
+profile: "tokyo_chuo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  tokyo_chuo:
+    +database: tokyo_chuo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

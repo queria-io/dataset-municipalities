@@ -10,6 +10,7 @@ def test_kind_follows_the_portal():
     assert catalog.kind("https://miyagi.dataeye.jp") == "dataeye"
     assert catalog.kind("https://opendata.pref.saitama.lg.jp") == "dataeye"
     assert catalog.kind("https://hub.arcgis.com") == "arcgis"
+    assert catalog.kind("https://city-shibuya-data.opendata.arcgis.com") == "arcgis"
 
 
 def test_titles_match_in_full_width_too():
@@ -37,3 +38,13 @@ def test_dates_in_either_style():
     assert catalog._japanese_date("2026年2月9日") == "2026-02-09"
     assert catalog._japanese_date("2017-07-06") == "2017-07-06"
     assert catalog._japanese_date("") == ""
+
+
+def test_excel_by_signature():
+    import io
+    import openpyxl
+    book = openpyxl.Workbook()
+    book.active.append(["施設名", "緯度"])
+    out = io.BytesIO()
+    book.save(out)
+    assert read.read(out.getvalue(), "XLS").rows[0] == ["施設名", "緯度"]
