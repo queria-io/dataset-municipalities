@@ -1,0 +1,8 @@
+version: 2
+
+models:
+- name: raw_geocode
+- name: raw_evacuation_base
+- name: raw_homecoming_support_station
+- name: raw_emergency_water_station
+- name: raw_disaster_well

@@ -78,3 +78,8 @@ def test_license_gate():
     assert parcel.license_issue("CC-BY-SA-4.0").label == "license_restricted"
     assert parcel.license_issue("").label == "license_unknown"
     assert parcel.license_issue("none").label == "license_unknown"
+def test_layout_names_coded_towns_and_joins_split_chiban():
+    data = shp_zip(["CYOU_NO", "TIBAN", "EDABAN"], [["1001", "540", "13"], ["1001", "541", "0"], ["1001", "", ""]])
+    layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}
+    r = parcel.judge(ITEM, data, "ZIP", "272035", layout=layout)
+    assert [(x["町字"], x["地番"]) for x in r.rows] == [("清風荘1丁目", "540-13"), ("清風荘1丁目", "541")]

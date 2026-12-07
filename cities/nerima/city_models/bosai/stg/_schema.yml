@@ -1,0 +1,13 @@
+version: 2
+
+models:
+- name: stg_geocode
+  columns:
+  - name: address
+    data_tests:
+    - not_null
+    - unique
+- name: stg_evacuation_base
+- name: stg_homecoming_support_station
+- name: stg_emergency_water_station
+- name: stg_disaster_well

@@ -71,8 +71,16 @@
     - {lg_code: '131211', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/adachi.zip, format: ZIP, title: 東京都23区 地番参考データ（足立区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131229', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/katsushika.zip, format: ZIP, title: 東京都23区 地番参考データ（葛飾区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131237', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/edogawa.zip, format: ZIP, title: 東京都23区 地番参考データ（江戸川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
+    - {lg_code: '132136', url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Tochi_poly.zip', format: ZIP, title: 地形図（筆界）, page_url: 'https://catalog.data.metro.tokyo.lg.jp/dataset/t132136d0000000005', license: CC BY 4.0}
     - {lg_code: '102016', url: 'https://data.bodik.jp/dataset/d7ecd30d-0c6c-4e83-b18f-bf9fc85343eb/resource/6117303b-5c27-4f19-b4f2-9bb43f64b6a6/download/r8tisekizu.zip', format: ZIP, title: 地籍図(地番現況図), page_url: 'https://data.bodik.jp/dataset/102016_tisekizu', license: CC BY 4.0}
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
+  # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
+  # chiban の列を「-」でつなぐ（0 と空は飛ばす）
+  layouts:
+    - {lg_code: '272035', town_code: CYOU_NO, chiban: [TIBAN, EDABAN, KOBAN],
+       towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
+    - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
+       towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}

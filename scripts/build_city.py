@@ -74,9 +74,14 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, judge.Result([issue], names, [])
         if source.format not in parcel.VECTOR:
             return source, parcel.judge(item, b"", source.format, m["lg_code"])
+        layout = next((dict(x) for x in item.get("layouts", []) if x["lg_code"] == m["lg_code"]), {})
         try:
+            if "towns" in layout:
+                t = layout["towns"]
+                layout["towns"] = parcel.town_names(read.download(t["url"], t["format"]), t["format"],
+                                                    t["code"], t["name"])
             return source, parcel.judge(item, read.download(source.url, source.format), source.format,
-                                        m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""))
+                                        m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
