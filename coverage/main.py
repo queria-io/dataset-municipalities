@@ -34,7 +34,7 @@ def copy_reference(con: duckdb.DuckDBPyConnection) -> None:
     items = yaml.safe_load((ROOT / "items/items.yml").read_text())
     labels = yaml.safe_load((ROOT / "labels.yml").read_text())
     con.execute("CREATE TABLE item (item VARCHAR, ods_no INTEGER, name VARCHAR)")
-    con.executemany("INSERT INTO item VALUES (?, ?, ?)", [[i["id"], i["ods_no"], i["name"]] for i in items])
+    con.executemany("INSERT INTO item VALUES (?, ?, ?)", [[i["id"], i.get("ods_no"), i["name"]] for i in items])
     con.execute("CREATE TABLE label (label VARCHAR, text VARCHAR, fixable BOOLEAN, requirement VARCHAR)")
     con.executemany("INSERT INTO label VALUES (?, ?, ?, ?)",
                     [[x["code"], x["text"], x["fixable"], x["requirement"]] for x in labels])
@@ -59,7 +59,9 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
 
 
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
-    items = [i["id"] for i in yaml.safe_load((ROOT / "items/items.yml").read_text())]
+    # Only the items open_data_coverage has a table for; later items are in themes/
+    items = [i["id"] for i in yaml.safe_load((ROOT / "items/items.yml").read_text())
+             if (ROOT / f"coverage/models/main/mart/{i['id']}.sql").exists()]
     cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
     for table in ["checks.coverage", "checks.issue", "checks.source"] + [f"ods.{i}" for i in items]:
         union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.{table}" for d in cities)

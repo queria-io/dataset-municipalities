@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - id: cities
         run: |
-          groups=$(ls cities | sed 's|^|cities/|' | jq -R . | jq -cs '[_nwise(50) | join(" ")]')
+          groups=$(ls cities | sed 's|^|cities/|' | jq -R . | jq -cs '[range(0; length; 50) as $i | .[$i:$i+50] | join(" ")]')
           echo "groups=$groups" >> "$GITHUB_OUTPUT"
           echo "themes=$(ls themes | sed 's|^|themes/|' | xargs)" >> "$GITHUB_OUTPUT"
 
