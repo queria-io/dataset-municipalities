@@ -7,6 +7,8 @@ municipalities.csv: the municipalities built, and the catalog that holds their f
 import csv
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -19,7 +21,20 @@ def names() -> list[dict]:
     return _read("names.csv")
 
 
+def listed() -> list[dict]:
+    """Municipalities no catalog search found, but an item names a file of (items.yml sources).
+    They are built with no catalog: only the listed files are read. Those another repository
+    builds (names_manual.csv elsewhere) are left to it."""
+    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    elsewhere = {r["lg_code"] for r in _read("names_manual.csv") if r["elsewhere"]}
+    codes = {s["lg_code"] for item in items for s in item.get("sources", [])} - elsewhere
+    return [{"lg_code": c, "portal": "", "portal_organization": ""} for c in sorted(codes)]
+
+
 def targets() -> list[dict]:
     """The municipalities built, with lg_code, name, prefecture, dataset, portal and portal_organization."""
     by_code = {n["lg_code"]: n for n in names()}
-    return [by_code[t["lg_code"]] | t for t in _read("municipalities.csv")]
+    found = _read("municipalities.csv")
+    have = {t["lg_code"] for t in found}
+    extra = [t for t in listed() if t["lg_code"] not in have and by_code.get(t["lg_code"], {}).get("dataset")]
+    return sorted((by_code[t["lg_code"]] | t for t in found + extra), key=lambda t: t["lg_code"])

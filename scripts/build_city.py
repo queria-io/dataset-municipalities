@@ -66,7 +66,7 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         return listed_source(e), judge.Result([judge.Issue("license_restricted", original=e["reason"])], names, [])
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
     source = (listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed
-              else catalog.find(m["portal"], m["portal_organization"], item))
+              else catalog.find(m["portal"], m["portal_organization"], item) if m["portal"] else None)
     if source is None:
         return None, None
     if item.get("kind") == "parcel_map":
