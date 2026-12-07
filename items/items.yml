@@ -75,5 +75,5 @@
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
-    - {lg_code: '231002', reason: 同梱の利用上の注意で営利目的の利用と加工を禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
-    - {lg_code: '302015', reason: 無断の複製・転用を禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
+    - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
+    - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
