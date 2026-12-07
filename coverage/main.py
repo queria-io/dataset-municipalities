@@ -8,9 +8,9 @@
 （{dataset} がデータセットの名前になる。手元で試すときに使う）。
 """
 
-import csv
 import logging
 import os
+import sys
 from pathlib import Path
 
 import duckdb
@@ -21,6 +21,9 @@ logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from municipalities import registry  # noqa: E402
+
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
     "CITY_CATALOG", "ducklake:https://data.queria.io/datasets/queria/{dataset}/metadata.db"
@@ -35,8 +38,12 @@ def copy_reference(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("CREATE TABLE label (label VARCHAR, text VARCHAR, fixable BOOLEAN, requirement VARCHAR)")
     con.executemany("INSERT INTO label VALUES (?, ?, ?, ?)",
                     [[x["code"], x["text"], x["fixable"], x["requirement"]] for x in labels])
-    con.execute(f"CREATE TABLE municipality AS SELECT lg_code, name, prefecture, dataset "
-                f"FROM read_csv('{ROOT}/municipalities.csv', all_varchar = true)")
+    # Every municipality in Japan; dataset is set only for the ones built
+    built = {m["lg_code"] for m in registry.targets()}
+    con.execute("CREATE TABLE municipality (lg_code VARCHAR, name VARCHAR, prefecture VARCHAR, dataset VARCHAR)")
+    con.executemany("INSERT INTO municipality VALUES (?, ?, ?, ?)",
+                    [[n["lg_code"], n["name"], n["prefecture"], (n["dataset"] or None) if n["lg_code"] in built else None]
+                     for n in registry.names()])
     for table in ("item", "label", "municipality"):
         con.execute(f"COPY {table} TO '{BUILD}/{table}.parquet' (FORMAT parquet)")
 
@@ -53,8 +60,7 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
 
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
     items = [i["id"] for i in yaml.safe_load((ROOT / "items/items.yml").read_text())]
-    cities = [d for d in (m["dataset"] for m in csv.DictReader(open(ROOT / "municipalities.csv")))
-              if attach(con, d)]
+    cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
     for table in ["checks.coverage", "checks.issue", "checks.source"] + [f"ods.{i}" for i in items]:
         union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.{table}" for d in cities)
         name = table.replace(".", "_")

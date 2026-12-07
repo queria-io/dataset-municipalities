@@ -8,7 +8,10 @@
 
 | パス | 内容 |
 | --- | --- |
-| `municipalities.csv` | 市区町村の一覧。全国地方公共団体コード、データセットの名前、カタログの場所 |
+| `names.csv` | 全国の市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
+| `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
+| `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
+| `portals.csv` | 探すカタログ（CKAN）。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書A 2025-05 版） |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
@@ -18,9 +21,13 @@
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
-| `scripts/generate.py` | `municipalities.csv` と `items/` から `models/ods` と `cities/` を書く |
+| `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods` と `cities/` を書く |
+| `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
+| `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する |
 
-市区町村を追加するときは、`municipalities.csv` に 1 行足して `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
+データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
+
+市区町村を追加するときは、`uv run python scripts/targets.py` と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
 ## 判定の段階
 
@@ -43,7 +50,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 1 つずつ作り、最後に open_data_coverage を作ります。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 50 ずつの組にして作り、最後に open_data_coverage を作ります。open_data_coverage の市区町村の表は全国の市区町村を持ち、データセットの無い市区町村は段階 0 になります。
 
 市区町村のデータセットのテーブル:
 

@@ -2,18 +2,21 @@
 
     uv run python scripts/generate.py
 
-Run it after changing municipalities.csv or items/. It writes
+Run it after changing municipalities.csv, names.csv or items/. It writes
   models/ods/*       one table per item, shared by every municipality's dataset
   cities/<dataset>/  each municipality's dbt project, profile and description
 The files it writes are committed; edit this script, not them.
 """
 
 import csv
+import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from municipalities import registry  # noqa: E402
 HEADER = "{# scripts/generate.py が書いたファイル。直すときはスクリプトを直す #}\n"
 
 
@@ -145,7 +148,7 @@ def main() -> None:
     all_items = items()
     for item in all_items:
         item_models(item)
-    for m in csv.DictReader(open(ROOT / "municipalities.csv")):
+    for m in registry.targets():
         city(m, [i["name"] for i in all_items])
 
 

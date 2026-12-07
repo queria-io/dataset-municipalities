@@ -1,6 +1,8 @@
 """Find each item's file in a municipality's CKAN catalog."""
 
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -19,10 +21,21 @@ class Source:
     license: str  # the catalog's license id of the package
 
 
+# A catalog that refuses a client sending many requests answers 403 or 429 for a while
+RETRY_WAITS = (30, 60, 120, 240)
+
+
 def _get(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for wait in RETRY_WAITS + (None,):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
+                raise
+            time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def search(portal: str, organization: str, keyword: str, start: int = 0) -> list[dict]:
@@ -30,7 +43,8 @@ def search(portal: str, organization: str, keyword: str, start: int = 0) -> list
     q = urllib.parse.urlencode(
         {
             "q": f'title:"{keyword}"',
-            "fq": f"organization:{organization}",
+            # A catalog of one municipality has no organization to filter by
+            **({"fq": f"organization:{organization}"} if organization else {}),
             "rows": rows,
             "start": start,
         }
