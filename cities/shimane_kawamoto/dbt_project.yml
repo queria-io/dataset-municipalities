@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "shimane_kawamoto"
+version: "1.0.0"
+profile: "shimane_kawamoto"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  shimane_kawamoto:
+    +database: shimane_kawamoto
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

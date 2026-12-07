@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "aomori_nanbu"
+version: "1.0.0"
+profile: "aomori_nanbu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  aomori_nanbu:
+    +database: aomori_nanbu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

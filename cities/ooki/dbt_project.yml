@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "ooki"
+version: "1.0.0"
+profile: "ooki"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  ooki:
+    +database: ooki
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

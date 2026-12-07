@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "iwade"
+version: "1.0.0"
+profile: "iwade"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  iwade:
+    +database: iwade
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

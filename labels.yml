@@ -15,6 +15,10 @@
   text: 同じ内容の行が複数あります（{count} 行）
   fixable: true
   requirement: レコードの単位
+- code: unreachable
+  text: ファイルを取得できません（{present}）
+  fixable: false
+  requirement: 項目の統一
 - code: other_format
   text: 定義書の形式になっていません（必須の列 {count} 列のうち {present} 列だけがあります）
   fixable: false

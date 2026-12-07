@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "maizuru"
+version: "1.0.0"
+profile: "maizuru"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  maizuru:
+    +database: maizuru
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

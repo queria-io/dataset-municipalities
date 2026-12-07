@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "ibara"
+version: "1.0.0"
+profile: "ibara"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  ibara:
+    +database: ibara
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

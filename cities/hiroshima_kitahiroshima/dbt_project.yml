@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hiroshima_kitahiroshima"
+version: "1.0.0"
+profile: "hiroshima_kitahiroshima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hiroshima_kitahiroshima:
+    +database: hiroshima_kitahiroshima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

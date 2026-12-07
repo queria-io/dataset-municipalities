@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "saitama_ogawa"
+version: "1.0.0"
+profile: "saitama_ogawa"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  saitama_ogawa:
+    +database: saitama_ogawa
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

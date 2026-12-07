@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "shizuoka_mishima"
+version: "1.0.0"
+profile: "shizuoka_mishima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  shizuoka_mishima:
+    +database: shizuoka_mishima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

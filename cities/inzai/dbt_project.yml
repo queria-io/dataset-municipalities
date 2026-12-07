@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "inzai"
+version: "1.0.0"
+profile: "inzai"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  inzai:
+    +database: inzai
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "ritto"
+version: "1.0.0"
+profile: "ritto"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  ritto:
+    +database: ritto
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

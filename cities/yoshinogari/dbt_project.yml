@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "yoshinogari"
+version: "1.0.0"
+profile: "yoshinogari"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  yoshinogari:
+    +database: yoshinogari
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kumiyama"
+version: "1.0.0"
+profile: "kumiyama"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kumiyama:
+    +database: kumiyama
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

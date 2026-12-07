@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "aso"
+version: "1.0.0"
+profile: "aso"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  aso:
+    +database: aso
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

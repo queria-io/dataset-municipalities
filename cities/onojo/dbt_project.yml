@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "onojo"
+version: "1.0.0"
+profile: "onojo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  onojo:
+    +database: onojo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

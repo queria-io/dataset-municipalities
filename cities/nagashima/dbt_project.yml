@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "nagashima"
+version: "1.0.0"
+profile: "nagashima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  nagashima:
+    +database: nagashima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

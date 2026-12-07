@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "mikata_kami"
+version: "1.0.0"
+profile: "mikata_kami"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  mikata_kami:
+    +database: mikata_kami
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

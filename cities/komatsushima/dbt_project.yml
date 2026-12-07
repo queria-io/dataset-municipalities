@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "komatsushima"
+version: "1.0.0"
+profile: "komatsushima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  komatsushima:
+    +database: komatsushima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

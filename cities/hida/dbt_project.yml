@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hida"
+version: "1.0.0"
+profile: "hida"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hida:
+    +database: hida
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

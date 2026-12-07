@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "tagajo"
+version: "1.0.0"
+profile: "tagajo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  tagajo:
+    +database: tagajo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
