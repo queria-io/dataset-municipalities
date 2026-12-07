@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "tobetsu"
+version: "1.0.0"
+profile: "tobetsu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  tobetsu:
+    +database: tobetsu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

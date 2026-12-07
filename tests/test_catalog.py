@@ -48,3 +48,8 @@ def test_excel_by_signature():
     out = io.BytesIO()
     book.save(out)
     assert read.read(out.getvalue(), "XLS").rows[0] == ["施設名", "緯度"]
+
+
+def test_site_kind_and_link_text():
+    assert catalog.kind("site+https://www.city.example.lg.jp/opendata/") == "site"
+    assert catalog._text("<td>AED\n  一覧</td> <td>2025年5月1日</td>") == "AED 一覧 2025年5月1日"

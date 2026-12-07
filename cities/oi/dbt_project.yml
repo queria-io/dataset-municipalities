@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "oi"
+version: "1.0.0"
+profile: "oi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  oi:
+    +database: oi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "chiba"
+version: "1.0.0"
+profile: "chiba"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  chiba:
+    +database: chiba
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

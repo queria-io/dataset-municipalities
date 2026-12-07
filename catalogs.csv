@@ -52,17 +52,21 @@ lg_code,name,kind,url,title,via
 052078,湯沢市,site,https://www.city-yuzawa.jp/site/opendata/,湯沢市オープンデータ - 湯沢市ホームページ,list
 052078,湯沢市,other,https://5stardata.info/ja/,5つ星オープンデータ,https://www.city-yuzawa.jp/site/opendata/
 072010,福島市,unreachable,https://www.city.fukushima.fukushima.jp/jouhouka-seisaku/shise/opendate.html,,list
+072010,福島市,site,https://www.city.fukushima.fukushima.jp/shisei/johokokai-kojinjohohogo/10461.html,福島市オープンデータ／福島市公式ホームページ,section
+072010,福島市,site,https://www.city.fukushima.fukushima.jp/faq/shisei/4/index.html,オープンデータ／福島市公式ホームページ,section
+072010,福島市,site,https://www.city.fukushima.fukushima.jp/faq/shisei/4/3042.html,「福島市オープンデータ」として公開してほしいデータがあるのですが、どうすればよいですか。／福島市公式ホームページ,section
 073628,下郷町,site,https://www.town.shimogo.fukushima.jp/organization/sougouseisaku/kikakuseisaku/1284.html,下郷町オープンデータ／いで湯と渓谷の里 下郷町,list
 073644,檜枝岐村,site,https://www.vill.hinoemata.lg.jp/soumu/gaiyo/000285.html,オープンデータ|福島県檜枝岐村役場,list
 074080,猪苗代町,unreachable,https://www.town.inawashiro.fukushima.jp/cb/hpc/Article-16715.html,,list
 074659,中島村,site,http://www.vill-nakajima.jp/page/page000740.html,オープンデータ | 中島村公式ホームページ,list
 074667,矢吹町,site,http://www.town.yabuki.fukushima.jp/page/dir004387.html,オープンデータの取り組み | 矢吹町公式ホームページ,list
 075418,広野町,unreachable,https://www.town.hirono.fukushima.jp/soumu/tokei.html,,list
+075418,広野町,site,https://www.town.hirono.fukushima.jp/opendata/,オープンデータ｜広野町公式ウェブサイト,path
 075426,楢葉町,site,https://www.town.naraha.lg.jp/admin/cat343/007048.html,楢葉町のオープンデータについて｜楢葉町公式ホームページ,list
 075426,楢葉町,site,http://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html,オープンデータライブラリ - 福島県ホームページ,list
 075434,富岡町,unreachable,https://www.tomioka-town.jp/jigyosha/opendata/3730.html,,list
 075442,川内村,site,http://www.kawauchimura.jp/opendata.php,オープンデータ | 川内村公式ホームページ,list
-084476,河内町,unreachable,https://www.town.ibaraki-kawachi.lg.jp/opendata.php,,list
+084476,河内町,unreachable,https://www.town.ibaraki-kawachi.lg.jp/opendata.php,,section
 085219,八千代町,site,https://www.town.ibaraki-yachiyo.lg.jp/page/page007019.html,八千代町オープンデータ | 八千代町公式ホームページ,list
 093840,塩谷町,site,https://www.town.shioya.tochigi.jp/Info/2240,- 栃木県塩谷町 -塩谷町オープンデータ - 栃木県塩谷町 -,list
 104647,玉村町,site,https://www.town.tamamura.lg.jp/docs/2022063000016/,玉村町のオープンデータについて | 玉村町,list
@@ -91,6 +95,7 @@ lg_code,name,kind,url,title,via
 124249,白子町,site,https://www.town.shirako.lg.jp/0000003117.html,オープンデータ | 白子町,list
 124265,長柄町,unreachable,https://www.pref.chiba.lg.jp/seisaku/toukeidata/opendata/,,list
 124265,長柄町,site,https://www.town.nagara.chiba.jp/soshiki/2/7944.html,オープンデータ - 長柄町,list
+124273,長南町,site,https://www.town.chonan.chiba.jp/chousei/koukai/29649/,長南町公式ホームページ,section
 131105,目黒区,site,https://www.city.meguro.tokyo.jp/gyosei/hirakareta/opendata/index.html,目黒区オープンデータ | 目黒区,list
 131113,大田区,unreachable,http://opendata-portal.metro.tokyo.jp/www/index.html,,list
 131113,大田区,ckan,https://catalog.data.metro.tokyo.lg.jp,大田区ホームページ：大田区オープンデータ,list
@@ -127,6 +132,7 @@ lg_code,name,kind,url,title,via
 142077,茅ヶ崎市,unreachable,http://www.city.chigasaki.kanagawa.jp/jyohosuishin/1009746.html,,list
 142077,茅ヶ崎市,site,https://www.city.chigasaki.kanagawa.jp/jyohosuishin/1045355/1045139.html,茅ヶ崎市オープンデータライブラリ｜茅ヶ崎市,top
 142085,逗子市,unreachable,https://www.city.zushi.kanagawa.jp/syokan/jouhou/opendata.html,,list
+142085,逗子市,site,https://www.city.zushi.kanagawa.jp/shisei/johokokai/1006645/index.html,オープンデータ｜逗子市公式サイト,section
 172090,かほく市,site,https://www.city.kahoku.lg.jp/006/603/605/d001483.html,オープンデータについて | 石川県かほく市公式サイト,list
 172090,かほく市,ckan,https://catalog-data.city.kanazawa.ishikawa.jp,かほく市 - 組織 - 金沢市オープンデータポータル,list
 183229,永平寺町,site,https://www.town.eiheiji.lg.jp/900/905/p002092.html,オープンデータ | 永平寺町,list
@@ -202,6 +208,7 @@ lg_code,name,kind,url,title,via
 282022,尼崎市,site,https://www.city.amagasaki.hyogo.jp/opendata/,オープンデータ｜尼崎市公式ホームページ,list
 282138,西脇市,site,https://www.city.nishiwaki.lg.jp/kakukanogoannai/soumubu/joho/j_suishin/opendata.html,オープンデータ／西脇市,list
 282146,宝塚市,unreachable,http://www.city.takarazuka.hyogo.jp/1014984/index.html,,list
+282146,宝塚市,ckan,https://www.geospatial.jp/ckan,オープンデータ｜宝塚市公式ホームページ,section
 282154,三木市,unreachable,https://www.city.miki.lg.jp/soshiki/8/30924.html,,list
 282162,高砂市,site,https://www.city.takasago.lg.jp/gyoseisite/benrinaservice/opendata_category/index.html,オープンデータ／高砂市,list
 282278,宍粟市,unreachable,https://www.city.shiso.lg.jp/soshiki/kikakusomu/hishokoho/tantojoho/opendata/15129.html,,list
@@ -214,7 +221,7 @@ lg_code,name,kind,url,title,via
 292095,生駒市,unreachable,https://www.city.ikoma.lg.jp/0000024987.html,,list
 292095,生駒市,ckan,https://data.bodik.jp,生駒市,list
 293440,斑鳩町,unreachable,http://www.town.ikaruga.nara.jp/0000001682.html,,list
-294471,野迫川村,unreachable,https://www.vill.nosegawa.nara.jp/top/village_government/opendata/index.html,,list
+294471,野迫川村,site,https://www.vill.nosegawa.nara.jp/top/village_government/opendata/index.html,オープンデータ／野迫川村,list
 313297,八頭町,unreachable,http://www.town.yazu.tottori.jp/2805.htm,,list
 313297,八頭町,unreachable,https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html,,list
 320005,島根県,dataeye,https://shimane-opendata.jp,島根県,list
@@ -235,6 +242,7 @@ lg_code,name,kind,url,title,via
 353418,上関町,site,http://www.town.kaminoseki.lg.jp/%E4%B8%8A%E9%96%A2%E7%94%BA%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF%E3%82%B5%E3%82%A4%E3%83%88.html,上関町オープンデータサイト | 上関町役場,list
 353434,田布施町,unreachable,https://www.town.tabuse.lg.jp/www/contents/1585196662102/index.html,,list
 353434,田布施町,unreachable,https://yamaguchi-opendata.jp/www/index.html,,list
+353434,田布施町,site,https://www.town.tabuse.lg.jp/soshiki/3/1882.html,田布施町オープンデータについて - 田布施町役場（企画財政課）,section
 353442,平生町,unreachable,https://yamaguchi-opendata.jp/www/index.html,,list
 353442,平生町,site,https://www.town.hirao.lg.jp/soshiki/digital/digital/opendata.html,平生町オープンデータ／平生町ホームページ,list
 363219,佐那河内村,unreachable,https://ouropendata.jp/,,list
@@ -385,6 +393,8 @@ lg_code,name,kind,url,title,via
 083097,大洗町,other,https://www.ibaraki-opendata.jp/,茨城オープンデータポータルサイト,list
 083097,大洗町,other,https://www.ibaraki-opendata.jp/page/page000008.html,利用規約 | 茨城オープンデータポータルサイト公式ホームページ,https://www.town.oarai.lg.jp/chouseijouhou/jyuuminnkatudou/4807/
 083411,東海村,unreachable,http://www.vill.tokai.ibaraki.jp/viewer/genre2.html?id=94,,list
+083411,東海村,site,https://www.vill.tokai.ibaraki.jp/sonseijoho/opendata/index.html,オープンデータ／東海村,section
+083411,東海村,site,https://www.vill.tokai.ibaraki.jp/sonseijoho/opendata/2569.html,東海十二景／東海村,section
 094111,那珂川町,unreachable,http://www.town.tochigi-nakagawa.lg.jp/30section/005kikaku/02news/2018-1219-1051-103.html,,list
 094111,那珂川町,ckan,https://opendata-nasu.opendatastack.jp,ようこそ - OpenData 那須 | 那須地域定住自立圏オープンデータカタログ,list
 102113,安中市,site,https://www.city.annaka.lg.jp/page/1209.html,安中市オープンデータサイト - 安中市ホームページ,list
@@ -435,6 +445,7 @@ lg_code,name,kind,url,title,via
 172057,珠洲市,site,https://www.city.suzu.lg.jp/soumu/opendata_index.html,オープンデータへの取組 - 珠洲市ホームページ,list
 172065,加賀市,unreachable,http://opendata-portal.city.kaga.ishikawa.jp/www/index.html,,list
 172073,羽咋市,unreachable,https://www.city.hakui.lg.jp/shiseijouhou/hakuishinoshiseijyouhou/2/8198.html,,list
+172073,羽咋市,site,https://www.city.hakui.lg.jp/shiseijouhou/digital_dx_security/1/index.html,オープンデータ／羽咋市公式ホームページ,section
 183822,池田町,site,http://www.town.ikeda.fukui.jp/gyousei/gyousei/1937/p001503.html,オープンデータライブラリ | 福井県池田町,list
 183822,池田町,ckan,https://ckan.odp.jig.jp,ようこそ - オープンデータプラットフォーム | データカタログサイト,http://www.town.ikeda.fukui.jp/gyousei/gyousei/1937/p001503.html
 184837,おおい町,site,http://www.town.ohi.fukui.jp/1002/1210/101/p13346.html,オープンデータの利用について | おおい町公式ホームページ,list
@@ -463,6 +474,7 @@ lg_code,name,kind,url,title,via
 203076,北相木村,site,http://vill.kitaaiki.nagano.jp/docs/3383.html,北相木村におけるオープンデータの公開について - 北相木村,list
 203092,佐久穂町,unreachable,https://www.town.sakuho.nagano.jp/oshirase/kakuka/sogoseisakuka/sogoseisakuka_1914.html,,list
 203092,佐久穂町,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
+203092,佐久穂町,site,https://www.town.sakuho.nagano.jp/choseijoho/gyoseijoho/johokokai/sogoseisaku_7424.html,佐久穂町 | 佐久穂町オープンデータ公開について,section
 204099,平谷村,site,http://hirayamura.jp/publics/index/127/,オープンデータについて｜平谷村役場（公式ホームページ）,list
 204099,平谷村,other,https://sena-opendata.jp/,三遠南信 オープンデータポータルサイト,list
 205907,飯綱町,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
@@ -472,6 +484,8 @@ lg_code,name,kind,url,title,via
 222241,菊川市,site,https://www.city.kikugawa.shizuoka.jp/hishokoho/opendata.html,菊川市／オープンデータ,list
 222241,菊川市,shirasagi,https://opendata.pref.shizuoka.jp,静岡県オープンデータ,list
 224618,森町,unreachable,https://www.town.morimachi.shizuoka.jp/gyosei/choseijoho/opendata/2610.html,,list
+224618,森町,site,https://www.town.morimachi.shizuoka.jp/gyosei/choseijoho/digital/2610.html,オープンデータ／静岡県森町,sitemap
+224618,森町,shirasagi,https://opendata.pref.shizuoka.jp,森町 - 静岡県オープンデータ,https://www.town.morimachi.shizuoka.jp/gyosei/choseijoho/digital/2610.html
 252107,野洲市,site,https://www.city.yasu.lg.jp/gyoseijoho/yasushinogaiyo/tokei-opendata/5233.html,野洲市オープンデータサイト／野洲市,list
 252115,湖南市,unreachable,https://www.city.shiga-konan.lg.jp/soshiki/somu/gyouzaisei/ict/26721.html,,list
 252115,湖南市,ckan,https://data.bodik.jp,湖南市,list
@@ -500,10 +514,12 @@ lg_code,name,kind,url,title,via
 294438,下市町,unreachable,https://www.town.shimoichi.lg.jp/0000000978.html,,list
 294446,黒滝村,unreachable,https://www.vill.kurotaki.nara.jp/profile/open_data/,,list
 294462,天川村,unreachable,http://www.vill.tenkawa.nara.jp/office/news/7332,,list
+303909,印南町,site,https://www.town.wakayama-inami.lg.jp/opendata/,Index of /opendata,path
 303917,みなべ町,site,https://www.town.minabe.lg.jp/tyousei/01/2025-0210-1144-1.html,みなべ町オープンデータについて｜みなべ町,list
 303925,日高川町,site,https://www.town.hidakagawa.lg.jp/tyousei/jouhoukoukai/opendata.html,日高川町オープンデータサイト｜日高川町,list
 313726,北栄町,unreachable,http://www.e-hokuei.net/item/14079.htm,,list
 313726,北栄町,shirasagi,https://odp-pref-tottori.tori-info.co.jp,鳥取県オープンデータ,list
+313866,大山町,site,https://www.daisen.jp/chosei/3/1/,オープンデータ｜鳥取県大山町,section
 314030,江府町,other,https://town-kofu.varygoodkun.net/,江府町公文書オープンデータサイト,list
 322041,益田市,site,https://www.city.masuda.lg.jp/soshikikarasagasu/seisakukikakukyoku/johosystemka/2491.html,益田市オープンデータ／益田市,list
 322041,益田市,dataeye,https://shimane-opendata.jp,島根県,list
@@ -562,7 +578,7 @@ lg_code,name,kind,url,title,via
 435058,多良木町,unreachable,https://www.town.taragi.lg.jp/gyousei/soshiki/soumu/news/3546.html,,list
 435058,多良木町,ckan,https://data.bodik.jp,多良木町,list
 435066,湯前町,site,https://www.town.yunomae.lg.jp/kiji0033190/index.html,湯前町オープンデータサイト / 湯前町,list
-435074,水上村,unreachable,https://www.vill.mizukami.lg.jp/q/aview/46/2795.html,,list
+435074,水上村,site,https://www.vill.mizukami.lg.jp/q/aview/46/2795.html,水上村オープンデータサイト / 熊本県水上村公式サイト,list
 442038,中津市,site,https://www.city-nakatsu.jp/doc/2019072200063/,中津市オープンデータ | 大分県中津市,list
 442038,中津市,ckan,https://data.bodik.jp,中津市 - 組織 - CKAN,https://www.city-nakatsu.jp/doc/2019072200063/
 442046,日田市,site,https://www.city.hita.oita.jp/soshiki/somubu/johotokeika/johotokei/kouhoukoutyoujyouhoukoukai/16437.html,日田市 オープンデータ - 日田市,list
@@ -592,6 +608,7 @@ lg_code,name,kind,url,title,via
 013714,せたな町,site,https://www.town.setana.lg.jp/kurashi/cat1/,オープンデータ | せたな町公式サイト － 北海道久遠郡せたな町,list
 013978,留寿都村,site,http://www.vill.rusutsu.lg.jp/hotnews/detail/00002924.html,オープンデータの公開について | 北海道留寿都村,list
 013986,喜茂別町,unreachable,http://www.town.kimobetsu.hokkaido.jp/soshiki_shigoto/somuka/soumu_kikaku/2018-1207-1309-133.html,,list
+013986,喜茂別町,site,https://www.town.kimobetsu.hokkaido.jp/town/detail.php?content=191,喜茂別町 オープンデータ | 行政・まちづくり | 喜茂別町,section
 013994,京極町,unreachable,https://www.town-kyogoku.jp/choseijyouhou/sonota/opendata/,,list
 013994,京極町,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 014010,共和町,unreachable,https://www.town.kyowa.hokkaido.jp/soshiki/soumuka/news/2023-0220-1054-66.html,,list
@@ -644,6 +661,7 @@ lg_code,name,kind,url,title,via
 052043,大館市,site,https://www.city.odate.lg.jp/city/soshiki/johoseiri/p8495,大館市オープンデータを公開します | 大館市公式サイト｜観光・市政・暮らし情報｜大館というところ。,list
 052159,仙北市,site,https://www.city.semboku.akita.jp/government/opendata/index.html,オープンデータ 行政情報 | 仙北市,list
 074021,北塩原村,unreachable,https://www.vill.kitashiobara.fukushima.jp/docs/2020120900019/,,list
+074021,北塩原村,site,https://www.vill.kitashiobara.fukushima.jp/soshiki/somukikaku/1203.html,オープンデータ - 北塩原村ホームページ,section
 074616,西郷村,site,https://www.vill.nishigo.fukushima.jp/sonseijoho/tokeijoho/3246.html,西郷村オープンデータライブラリ／西郷村,list
 075647,飯舘村,site,https://www.vill.iitate.fukushima.jp/soshiki/14/7673.html,飯舘村オープンデータ - 飯舘村ホームページ,list
 082040,古河市,site,https://www.city.ibaraki-koga.lg.jp/lifetop/soshiki/ITsenryaku/jyohoseisaku/14028.html,古河市オープンデータ／古河市公式ホームページ,list
@@ -652,6 +670,7 @@ lg_code,name,kind,url,title,via
 084433,阿見町,unreachable,https://www.ibaraki-opendata.jp/opendata.php?code=40,,list
 084433,阿見町,site,https://www.town.ami.lg.jp/0000006924.html,オープンデータの公開について | 茨城県阿見町ホームページ,list
 085464,境町,site,https://www.town.ibaraki-sakai.lg.jp/page/page002514.html,境町オープンデータ | 境町公式ホームページ,list
+093459,芳賀町,site,https://www.town.tochigi-haga.lg.jp/kurashi/mynumber/opendeta.html,芳賀町／オープンデータについて,section
 103829,下仁田町,site,https://www.town.shimonita.lg.jp/soumu/m03/m02/shimonita_opendata.html,下仁田町ホームページ ： 下仁田町オープンデータサイト,list
 103837,南牧村,other,http://www.nanmoku.ne.jp/modules/profile/index.php?content_id=62,削除されました With HD,list
 103837,南牧村,site,https://www.pref.gunma.jp/07/b2700057.html,群馬県オープンデータサイト - 群馬県ホームページ(デジタルトランスフォーメーション課),list
@@ -684,7 +703,9 @@ lg_code,name,kind,url,title,via
 132225,東久留米市,ckan,https://catalog.data.metro.tokyo.lg.jp,オープンデータ｜東久留米市ホームページ,list
 132233,武蔵村山市,site,http://www.city.musashimurayama.lg.jp/opendata/index.html,オープンデータ｜武蔵村山市 公式ホームページ,list
 132241,多摩市,unreachable,http://www.city.tama.lg.jp/opendata.html,,list
+132241,多摩市,site,https://www.city.tama.lg.jp/opendata/,オープンデータ｜多摩市公式ホームページ,path
 134015,八丈町,unreachable,http://www.town.hachijo.tokyo.jp/kakuka/kikaku_zaisei/kizai_opendata.html,,list
+134015,八丈町,site,https://www.town.hachijo.tokyo.jp/chousei/hachijojima-g/opendata/,八丈町のオープンデータ – 八丈町公式サイト,section
 141003,横浜市,site,https://www.city.yokohama.lg.jp/city-info/seisaku/torikumi/data/opendata/opendata.html,オープンデータの推進 横浜市,list
 141003,横浜市,ckan,https://data.city.yokohama.lg.jp,横浜市オープンデータポータル,list
 142018,横須賀市,site,https://www.city.yokosuka.kanagawa.jp/shisei/opendata/index.html,オープンデータ｜横須賀市,list
@@ -698,6 +719,8 @@ lg_code,name,kind,url,title,via
 152099,加茂市,unreachable,http://www.city.kamo.niigata.jp/section/joho/opendata/,,list
 152099,加茂市,other,http://linkdata.org/,Link and Publish your data｜Open data sharing & Download｜LinkData,list
 172031,小松市,unreachable,https://www.city.komatsu.lg.jp/shiseijoho/16/1/8551.html,,list
+172031,小松市,site,https://www.city.komatsu.lg.jp/shiseijoho/tokeijoho/8551.html,オープンデータに係る取組み／小松市ホームページ,section
+172031,小松市,other,https://front.opendata.pref.ishikawa.lg.jp/,いしかわオープンデータカタログ,https://www.city.komatsu.lg.jp/shiseijoho/tokeijoho/8551.html
 173657,内灘町,site,https://www.town.uchinada.lg.jp/soshiki/soumu/opendata.html,オープンデータ - 内灘町公式ホームページ,list
 173657,内灘町,other,https://front.opendata.pref.ishikawa.lg.jp/,いしかわオープンデータカタログ,https://www.town.uchinada.lg.jp/soshiki/soumu/opendata.html
 184233,越前町,site,https://www.town.echizen.fukui.jp/chousei/08/p007826.html,越前町オープンデータ｜越前町公式ホームページ,list
@@ -707,6 +730,7 @@ lg_code,name,kind,url,title,via
 192104,甲斐市,unreachable,https://www.city.kai.yamanashi.jp/soshikinogoannai/seisakusenryaku/dx-suishin/1_2/12735.html,,list
 192112,笛吹市,site,https://www.city.fuefuki.yamanashi.jp/joho/shisejoho/kocho/opendata.html,笛吹市／笛吹市オープンデータライブラリ,list
 194298,鳴沢村,unreachable,https://www.vill.narusawa.yamanashi.jp/forms/info/info.aspx?info_id=46267,,list
+194298,鳴沢村,site,https://www.vill.narusawa.yamanashi.jp/gyosei/muragyosei/keikaku_seisaku/narusawamuraopendata/sitemap.dir.xml,,sitemap
 202011,長野市,site,https://www.city.nagano.nagano.jp/n023500/contents/p004876.html,長野市オープンデータ - 長野市公式ホームページ,list
 202151,塩尻市,site,https://www.city.shiojiri.lg.jp/soshiki/9/2344.html,オープンデータの取り組みについて／塩尻市公式ホームページ,list
 202151,塩尻市,other,http://linkdata.org,Link and Publish your data｜Open data sharing & Download｜LinkData,list
@@ -714,6 +738,7 @@ lg_code,name,kind,url,title,via
 203050,南牧村,site,http://www.minamimakimura.jp/main/gov/soumu/news/1013.html,南牧村におけるオープンデータの公開について｜信州・みなみまき村（長野県南佐久郡南牧村）ホームページ,list
 203505,長和町,unreachable,http://town.nagawa.nagano.jp/life/2020031900016/,,list
 203505,長和町,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
+203505,長和町,site,https://www.town.nagawa.nagano.jp/gyoseijoho/gaiyo/tokei_opendeta/index.html,統計・オープンデータ／長和町公式ホームページ,section
 203629,富士見町,site,https://www.town.fujimi.lg.jp/site/toukei/list16-710.html,17.オープンデータ - 統計ふじみ - 富士見町ホームページ,list
 203637,原村,site,https://www.vill.hara.lg.jp/docs/3972.html,原村オープンデータ - 原村,list
 204528,筑北村,unreachable,http://www.vill.chikuhoku.lg.jp/government/8611,,list
@@ -754,7 +779,6 @@ lg_code,name,kind,url,title,via
 263672,南山城村,site,http://www.vill.minamiyamashiro.lg.jp/contents_detail.php?co=new&frmId=1791,南山城村におけるオープンデータの公開について | 南山城村役場,list
 263672,南山城村,ckan,https://data.bodik.jp,南山城村,list
 271403,堺市,unreachable,http://www.city.sakai.lg.jp/shisei/gyosei/open_data/index.html,,list
-271403,堺市,unreachable,https://www.city.sakai.lg.jp/shisei/gyosei/open_data/index.html,,top
 272302,交野市,unreachable,https://www.city.katano.osaka.jp/docs/2021032600035/,,list
 272302,交野市,ckan,https://data.bodik.jp,交野市,list
 282103,加古川市,ckan,https://opendata-api-kakogawa.jp/ckan,加古川市オープンデータカタログサイト,list
@@ -790,6 +814,7 @@ lg_code,name,kind,url,title,via
 332097,高梁市,other,https://dataeye.jp/,オープンデータプラットフォームサービス「data eye」,list
 352021,宇部市,unreachable,https://www.city.ube.yamaguchi.jp/shisei/keikaku/opendata/index.html,,list
 352021,宇部市,unreachable,http://odcs.bodik.jp/352021/,,list
+352021,宇部市,site,https://www.city.ube.yamaguchi.jp/shisei/toukei/opendata/index.html,宇部市オープンデータ｜宇部市公式ウェブサイト,section
 352161,山陽小野田市,site,https://www.city.sanyo-onoda.lg.jp/soshiki/9/open-data.html,山陽小野田市オープンデータ - 山口県山陽小野田市公式ホームページ,list
 373249,小豆島町,site,https://www.town.shodoshima.lg.jp/gyousei/choseijoho/opendeta/5455.html,小豆島町オープンデータ／小豆島町,list
 373249,小豆島町,shirasagi,https://opendata.pref.kagawa.lg.jp,香川県オープンデータ,https://www.town.shodoshima.lg.jp/gyousei/choseijoho/opendeta/5455.html
@@ -797,6 +822,8 @@ lg_code,name,kind,url,title,via
 382019,松山市,site,http://www.city.matsuyama.ehime.jp/shisei/opendata/top.html,松山市オープンデータサイト 松山市公式ホームページ PCサイト,list
 382027,今治市,site,http://www.city.imabari.ehime.jp/opendata/data.html,今治市オープンデータ一覧 | 未来デジタル課 オープンデータ | 今治市,list
 382035,宇和島市,unreachable,https://www.city.uwajima.ehime.jp/soshiki/3/opendata.html,,list
+382035,宇和島市,site,https://www.city.uwajima.ehime.jp/site/opendata-catalog/population.html,地域・年齢別人口 - 宇和島市オープンデータカタログ - 宇和島市ホームページ ｜ 四国・愛媛 伊達十万石の城下町（市民課）,section
+382035,宇和島市,other,https://public.tableau.com/views/uwajima_open-data_jinko/sheet4?:language=ja-JP&publish=yes?:showVizHome%3Dno&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link?:showVizHome=no,Tableau,https://www.city.uwajima.ehime.jp/site/opendata-catalog/population.html
 382043,八幡浜市,site,http://www.city.yawatahama.ehime.jp/docs/2020121500041/,八幡浜市オープンデータ | 八幡浜市,list
 382051,新居浜市,site,http://www.city.niihama.lg.jp/site/opendata/,オープンデータのご利用にあたって - 愛媛県新居浜市ホームページ｜四国屈指の臨海工業都市,list
 382159,東温市,site,https://www.city.toon.ehime.jp/life/4/26/93/,オープンデータ - 東温市公式ホームページ,list
@@ -807,6 +834,7 @@ lg_code,name,kind,url,title,via
 402214,太宰府市,ckan,https://data.bodik.jp,太宰府市,list
 403831,岡垣町,site,https://www.town.okagaki.lg.jp/s022/060/030/20200313141333.html,岡垣町オープンデータカタログサイト - 岡垣町,list
 403831,岡垣町,ckan,https://data.bodik.jp,岡垣町,list
+404012,小竹町,site,https://town.kotake.lg.jp/hpkiji/pub/detail.aspx?c_id=3&id=167&class_set_id=1&class_id=622,福岡県オープンデータサイト（県のホームページへのリンク） / 小竹町,section
 405035,大刀洗町,site,https://www.town.tachiarai.fukuoka.jp/kiji00394/index.html,オープンデータの概要 / 大刀洗町公式サイト,list
 405035,大刀洗町,ckan,https://data.bodik.jp,大刀洗町,list
 406058,川崎町,site,https://www.town-kawasaki.com/?p=13548,川崎町のオープンデータ ｜ ReBorn！KAWASAKIMACHI：福岡県田川郡川崎町,list
@@ -821,6 +849,8 @@ lg_code,name,kind,url,title,via
 423912,佐々町,site,https://www.sazacho-nagasaki.jp/kiji0033496/index.html,「佐々町オープンデータサイト」を開設しました / 佐々町ホームページ,list
 423912,佐々町,ckan,https://data.bodik.jp,佐々町,list
 442020,別府市,unreachable,https://www.city.beppu.oita.jp/sisei/opendata/,,list
+442020,別府市,site,https://www.city.beppu.oita.jp/sisei/df/henkaku/list.html,オープンデータ｜別府市,section
+442020,別府市,ckan,https://data.bodik.jp,別府市,https://www.city.beppu.oita.jp/sisei/df/henkaku/list.html
 454214,門川町,other,https://odcs.bodik.jp/454214/about/,サイトについて - 門川町,list
 462101,指宿市,site,https://www.city.ibusuki.lg.jp/main/shisei/page026473.html,オープンデータ - デジタル戦略課,list
 462209,南さつま市,site,https://www.city.minamisatsuma.lg.jp/goshokai/tokei/e028765.html,オープンデータの取組みについて | 南さつま市,list
@@ -860,9 +890,13 @@ lg_code,name,kind,url,title,via
 014257,上砂川町,ckan,https://ckan.hoda.jp,空知総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://town.kamisunagawa.hokkaido.jp/chosei/koho/476.html
 014273,由仁町,site,https://www.town.yuni.lg.jp/newstopics/7612,オープンデータの取り組み – 由仁町,list
 014281,長沼町,unreachable,https://www.maoi-net.jp/shokai/gaiyo/opendata.html,,list
+014281,長沼町,site,https://www.maoi-net.jp/gyosei/IT/opendata.html,長沼町のオープンデータについて｜北海道長沼町[まおいネット],section
+014281,長沼町,ckan,https://ckan.hoda.jp,空知総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.maoi-net.jp/gyosei/IT/opendata.html
 014389,沼田町,unreachable,https://www.town.numata.hokkaido.jp/mobile/section/seisaku/h0opp20000008zzr.html,,list
 014389,沼田町,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 014711,中川町,unreachable,https://www.town.nakagawa.hokkaido.jp/section/soumuchousei/ngt2s4000003a1di.html,,list
+014711,中川町,site,https://www.town.nakagawa.hokkaido.jp/section/kikakuzaisei/ngt2s4000003a1di.html,オープンデータの取組について | 総務課 | 中川町,section
+014711,中川町,ckan,https://ckan.hoda.jp,上川総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.town.nakagawa.hokkaido.jp/section/kikakuzaisei/ngt2s4000003a1di.html
 014851,初山別村,site,https://www.vill.shosanbetsu.lg.jp/gyosei/gyoseijoho/opendata.html,オープンデータ｜北海道初山別村,list
 014851,初山別村,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 015148,枝幸町,site,https://www.esashi.jp/town/document/opendata.html,オープンデータ | 枝幸町 ESASHI TOWN,list
@@ -872,6 +906,7 @@ lg_code,name,kind,url,title,via
 015172,礼文町,site,http://www.town.rebun.hokkaido.jp/hotnews/detail/00001741.html,オープンデータの取り組みを開始しました | 北海道礼文町,list
 015172,礼文町,other,https://pf.hoda.jp/,北海道オープンデータプラットフォーム,list
 015172,礼文町,other,https://pf.hoda.jp/terms/,北海道オープンデータプラットフォーム利用規約 – 北海道オープンデータプラットフォーム,http://www.town.rebun.hokkaido.jp/hotnews/detail/00001741.html
+015610,興部町,site,https://www.town.okoppe.lg.jp/cms/section/soumu/lgdqf50000004o26.html?cp=nbm3tm0000001tkm&cs=city02s5,オープンデータの取組について | 総務課 | 北海道興部町,section
 015750,壮瞥町,site,https://www.town.sobetsu.lg.jp/kurashi/joho/open-data.html,オープンデータの取組について｜壮瞥町ホームページ,list
 015750,壮瞥町,ckan,https://ckan.hoda.jp,胆振総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.town.sobetsu.lg.jp/kurashi/joho/open-data.html
 016047,新冠町,site,https://www.niikappu.jp/gyose/2020-0714-1252-31.html,オープンデータ｜新冠町,list
@@ -903,15 +938,21 @@ lg_code,name,kind,url,title,via
 043231,柴田町,other,http://user.linkdata.org/user/shibata001/work,宮城県柴田町｜LinkData,list
 046060,南三陸町,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
 052141,にかほ市,unreachable,https://www.city.nikaho.akita.jp/administration/detail.html?id=3189,,list
+052141,にかほ市,site,https://www.city.nikaho.akita.jp/gyosei/gyoseijoho/nikahoshinogaiyo/tokei_opendata/sitemap.dir.xml,,sitemap
+053619,五城目町,site,https://www.town.gojome.akita.jp/town/toukei/1443,五城目町オープンデータ - 五城目町,section
 062090,長井市,unreachable,https://www.city.nagai.yamagata.jp/administration_information/6/index.html,,list
+062090,長井市,site,https://www.city.nagai.yamagata.jp/event_shisei/nagaishinoshokai/4/index.html,オープンデータ／長井市ホームページ,section
 073229,大玉村,site,https://www.vill.otama.fukushima.jp/gyousei_jouhou/opendate/,エラーページ | 福島県大玉村ホームページ,list
 073229,大玉村,site,https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html,オープンデータライブラリ - 福島県ホームページ,list
 075019,石川町,site,http://www.town.ishikawa.fukushima.jp/opendata/index.html,石川町オープンデータ｜石川町,list
 075027,玉川村,site,https://www.vill.tamakawa.fukushima.jp/opendata/,玉川村,list
 075035,平田村,unreachable,https://www.vill.hirata.fukushima.jp/sonsei/ooendate,,list
+075035,平田村,site,https://www.vill.hirata.fukushima.jp/soshiki/1/520.html,オープンデータ - 平田村公式ホームページ,section
 075043,浅川町,site,http://www.town.asakawa.fukushima.jp/outline/opendata/,浅川町オープンデータ | 浅川町役場公式ホームページ,list
 075051,古殿町,site,https://www.town.furudono.fukushima.jp/machinoshoukai/open-data/2707,オープンデータ | 町の紹介 | 古殿町,list
 082015,水戸市,unreachable,https://www.city.mito.lg.jp/opendata_lib/,,list
+082015,水戸市,site,https://www.city.mito.lg.jp/life/6/43/,情報公開・個人情報保護・オープンデータ - 水戸市ホームページ,section
+082015,水戸市,site,https://www.city.mito.lg.jp/site/open-data/,水戸市オープンデータライブラリ - 水戸市ホームページ,section
 082023,日立市,site,https://www.city.hitachi.lg.jp/opendata/index.html,オープンデータ・統計データ｜日立市公式ウェブサイト,list
 082031,土浦市,site,https://www.city.tsuchiura.lg.jp/opendata.php,オープンデータ | 土浦市公式ホームページ,list
 082147,高萩市,site,https://www.city.takahagi.ibaraki.jp/opendata.php,オープンデータ | 高萩市公式ホームページ,list
@@ -927,6 +968,7 @@ lg_code,name,kind,url,title,via
 092088,小山市,site,https://www.city.oyama.tochigi.jp/opendata.php,オープンデータ | 小山市公式ホームページ,list
 092096,真岡市,unreachable,https://www.city.moka.lg.jp/opendata/digitalseisaku/opendatagaiyou/24993.html,,list
 092096,真岡市,ckan,https://data.bodik.jp,真岡市,list
+093441,市貝町,site,https://www.town.ichikai.tochigi.jp/info/1874,栃木県市貝町 栃木県市貝町市貝町オープンデータ,section
 104248,長野原町,site,https://www.town.naganohara.gunma.jp/www/contents/1721710460821/index.html,長野原町役場-群馬県長野原町役場のホームページです,list
 104256,嬬恋村,site,https://www.vill.tsumagoi.gunma.jp/mura/siryou/2021-1125-1759-12.html,むらの情報 | 嬬恋村役場,list
 104256,嬬恋村,site,https://www.pref.gunma.jp/07/b2700057.html,群馬県オープンデータサイト - 群馬県ホームページ(デジタルトランスフォーメーション課),list
@@ -968,6 +1010,8 @@ lg_code,name,kind,url,title,via
 122076,松戸市,site,https://www.city.matsudo.chiba.jp/shisei/keikaku-kousou/opendata/index.html,松戸市オープンデータ｜松戸市,list
 122084,野田市,site,http://www.city.noda.chiba.jp/shisei/johokoukai/opendata/index.html,オープンデータ｜野田市ホームページ,list
 123421,神崎町,unreachable,http://www.town.kozaki.chiba.jp/08government/johokokai/2021-0330-0959-32.html,,list
+123421,神崎町,site,https://www.town.kozaki.chiba.jp/profile/johokokai/open_data.html,オープンデータ｜千葉県神崎町役場ウェブサイト,section
+123421,神崎町,dataeye,https://opendata.pref.chiba.lg.jp,千葉県オープンデータサイト,https://www.town.kozaki.chiba.jp/profile/johokokai/open_data.html
 142140,伊勢原市,site,https://www.city.isehara.kanagawa.jp/docs/2019020600020/,伊勢原市オープンデータ | 伊勢原市,list
 143618,中井町,unreachable,https://www.town.nakai.kanagawa.jp/forms/info/info.aspx?info_id=11617,,list
 143618,中井町,unreachable,http://www.pref.kanagawa.jp/docs/b8k/cnt/f534212/,,list
@@ -986,6 +1030,7 @@ lg_code,name,kind,url,title,via
 152081,小千谷市,site,https://www.city.ojiya.niigata.jp/soshiki/kikakuseisaku/opendata.html,小千谷市のオープンデータ - 小千谷市ホームページ,list
 153427,弥彦村,unreachable,http://www.vill.yahiko.niigata.jp/assembly/open_data/,,list
 153427,弥彦村,unreachable,https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html,,list
+153427,弥彦村,site,https://www.vill.yahiko.niigata.jp/administration/?content=17,弥彦村オープンデータ｜情報公開｜弥彦村,section
 163228,上市町,unreachable,http://www.town.kamiichi.toyama.jp/guide/svGuideDtl.aspx?servno=3606,,list
 163236,立山町,unreachable,https://www.town.tateyama.toyama.jp/soshikikarasagasu/kikakuseisakuka/johokanrigakari/1/1/3577.html,,list
 163236,立山町,unreachable,http://opendata.pref.toyama.jp/,,list
@@ -1001,6 +1046,8 @@ lg_code,name,kind,url,title,via
 182087,あわら市,site,http://www.pref.fukui.lg.jp/doc/toukei-jouhou/opendata/list_ct.html,リダイレクト設定（県・県内１７市町共同公開データ） | 福井県ホームページ,list
 182095,越前市,site,https://www.city.echizen.lg.jp/office/030/021/open-data-echizen.html,オープンデータ越前 - 越前市,list
 193844,昭和町,unreachable,https://www.town.showa.yamanashi.jp/guide/benri.php?cat_id=67,,list
+193844,昭和町,site,https://www.town.showa.yamanashi.jp/soshiki/4/1863.html,オープンデータについて - 人が集まるまち昭和町公式ホームページ,section
+193844,昭和町,site,https://www.town.showa.yamanashi.jp/soshiki/4/1559.html,オープンデータ - 人が集まるまち昭和町公式ホームページ,section
 202118,中野市,site,https://www.city.nakano.nagano.jp/docs/opendata/,中野市オープンデータ一覧 | 長野県中野市,list
 202126,大町市,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
 202126,大町市,site,https://www.city.omachi.nagano.jp/00003000/00002400/open_data/open_data.html,大町市におけるオープンデータの公開について | 大町市公式サイト,list
@@ -1028,6 +1075,8 @@ lg_code,name,kind,url,title,via
 212075,美濃市,ckan,https://gifu-opendata.pref.gifu.lg.jp,美濃市 - 組織 - 岐阜県オープンデータカタログサイト,http://www.city.mino.gifu.jp/pages/40263
 212083,瑞浪市,unreachable,https://www.city.mizunami.lg.jp/docs/2019030700031/,,list
 212083,瑞浪市,unreachable,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40080,,list
+212083,瑞浪市,site,https://www.city.mizunami.lg.jp/shisei/toukei_houkoku/index.html,統計データ・オープンデータ｜瑞浪市公式ホームページ,section
+212083,瑞浪市,site,https://www.city.mizunami.lg.jp/shisei/toukei_houkoku/1001314/index.html,オープンデータ｜瑞浪市公式ホームページ,section
 212091,羽島市,site,https://www.city.hashima.lg.jp/1399.html,オープンデータ/羽島市公式Webサイト,list
 212091,羽島市,ckan,https://gifu-opendata.pref.gifu.lg.jp,羽島市 - 組織 - 岐阜県オープンデータカタログサイト,list
 212199,郡上市,site,https://www.city.gujo.gifu.jp/admin/info_data/,郡上市のデータ | 郡上市 Gujo City,list
@@ -1040,6 +1089,7 @@ lg_code,name,kind,url,title,via
 243418,菰野町,other,https://openphoto.app/c/komono,三重県菰野町 | OpenPhoto,list
 243434,朝日町,site,https://www2.town.asahi.mie.jp/www/contents/1678670670845/index.html,オープンデータ - 朝日町,list
 243442,川越町,unreachable,http://www.town.kawagoe.mie.jp/index.php/opendata/,,list
+243442,川越町,site,https://www.town.kawagoe.mie.jp/gyousei/e-services/1002132/index.html,オープンデータ｜三重県川越町公式サイト,section
 254258,愛荘町,site,https://www.town.aisho.shiga.jp/soshiki/keiei/1/opendate/8673.html,オープンデータ／愛荘町,list
 254258,愛荘町,ckan,https://data.bodik.jp,愛荘町 公共施設一覧 - データセット - CKAN,list
 262013,福知山市,site,https://www.city.fukuchiyama.lg.jp/soshiki/19/10234.html,福知山市におけるオープンデータ - 福知山市オフィシャルホームページ,list
@@ -1066,15 +1116,17 @@ lg_code,name,kind,url,title,via
 283819,稲美町,site,https://www.town.hyogo-inami.lg.jp/0000005034.html,稲美町オープンデータ | 稲美町ホームページ,list
 292010,奈良市,unreachable,http://www.city.nara.lg.jp/www/contents/1400827150843/index.html,,list
 293628,三宅町,unreachable,https://www.town.miyake.lg.jp/opendata/opendata.html,,list
+293628,三宅町,site,https://www.town.miyake.lg.jp/soshiki/10/1056.html,オープンデータについて - 三宅町ホームページ,top
 293636,田原本町,unreachable,http://www.town.tawaramoto.nara.jp/gyosei/open_data/index.html,,list
 294411,吉野町,unreachable,http://www.town.yoshino.nara.jp/chosei/open-data/,,list
 294527,川上村,unreachable,http://www.vill.kawakami.nara.jp/life/docs/2020040100025/,,list
-294535,東吉野村,unreachable,http://www.vill.higashiyoshino.nara.jp/life/opendata/,,list
+294535,東吉野村,site,http://www.vill.higashiyoshino.nara.jp/life/opendata/,オープンデータ | 暮らし | 東吉野村,list
 300004,和歌山県,unreachable,https://www.pref.wakayama.lg.jp/prefg/020400/opendata/d00207954.html,,list
 300004,和歌山県,ckan,https://data.bodik.jp,和歌山県,list
 302058,御坊市,site,https://www.city.gobo.lg.jp/sosiki/somu/johoka/tanto/opendata/index.html,オープンデータ／御坊市ホームページ,list
 302058,御坊市,ckan,https://data.bodik.jp,御坊市,list
 302066,田辺市,unreachable,http://www.city.tanabe.lg.jp/jyouhou/opendata.html,,list
+302066,田辺市,site,https://www.city.tanabe.lg.jp/soshiki/kikaku/1/1_2/index.html,統計・オープンデータ／和歌山県 田辺市ホームページ｜未来へつながる道 田辺市,section
 302074,新宮市,site,https://www.city.shingu.lg.jp/info/2628,和歌山県新宮市 新宮市オープンデータカタログサイトを開設しました,list
 302074,新宮市,ckan,https://data.bodik.jp,新宮市,list
 302082,紀の川市,site,http://www.city.kinokawa.lg.jp/kikaku/opendata.html,オープンデータ｜紀の川市,list
@@ -1163,11 +1215,13 @@ lg_code,name,kind,url,title,via
 013927,寿都町,ckan,https://ckan.hoda.jp,後志総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,http://www.town.suttu.lg.jp/town/detail.php?id=231
 013935,黒松内町,other,http://kuromatsunai-news.sblo.jp/article/190134394.html,�I�[�v���f�[�^�̎�g�ɂ���: ������������̂��m�点,list
 013935,黒松内町,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
+013943,蘭越町,site,https://www.town.rankoshi.hokkaido.jp/administration/town/category/?category=67,オープンデータ｜行政情報｜蘭越町,section
 013951,ニセコ町,ckan,https://www.geospatial.jp/ckan,ニセコ町オープンデータ | 町政・まちづくり | 北海道ニセコ町,list
 013951,ニセコ町,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 014231,南幌町,site,https://www.town.nanporo.hokkaido.jp/about/politics/,行政 – 南幌町,list
 014231,南幌町,ckan,https://ckan.hoda.jp,空知総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.town.nanporo.hokkaido.jp/about/politics/
 014371,北竜町,unreachable,http://www.town.hokuryu.hokkaido.jp/tyousei/hokuryunituite/opendata/,,list
+014371,北竜町,site,https://www.town.hokuryu.hokkaido.jp/chosei/open-data/,オープンデータ | 北竜町公式ホームページ,section
 014702,音威子府村,site,https://www.vill.otoineppu.hokkaido.jp/kakuka/soumuzaisei/oshirase/2023-0221-2118-15.html,オープンデータの取組について｜各課｜音威子府村,list
 014702,音威子府村,ckan,https://ckan.hoda.jp,上川総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.vill.otoineppu.hokkaido.jp/kakuka/soumuzaisei/oshirase/2023-0221-2118-15.html
 014818,増毛町,site,https://www.town.mashike.hokkaido.jp/division/opendata/index.html,増毛町のオープンデータの取組 | 増毛町,list
@@ -1215,6 +1269,7 @@ lg_code,name,kind,url,title,via
 052116,潟上市,unreachable,https://www.city.katagami.lg.jp/soshiki/somu/somu/gyoseijoho/4484.html,,list
 052124,大仙市,unreachable,https://www.city.daisen.lg.jp/open-data.html,,list
 052124,大仙市,site,https://www.city.daisen.lg.jp/open-data/dataset/,データセット - CKAN,top
+052132,北秋田市,site,https://www.city.kitaakita.akita.jp/archive/p12617,北秋田市オープンデータ | 北秋田市ホームページ 森と歴史が息づき、幸せを紡ぐまち 北秋田,section
 060003,山形県,site,http://www.pref.yamagata.jp/ou/kikakushinko/020051/opendata.html,山形県オープンデータカタログ | 山形県,list
 062049,酒田市,site,http://www.city.sakata.lg.jp/shisei/opendata/index.html,オープンデータ：酒田市公式ウェブサイト,list
 062065,寒河江市,unreachable,http://www.city.sagae.yamagata.jp/shisei/open_data/sagae_open_data.html,,list
@@ -1239,6 +1294,8 @@ lg_code,name,kind,url,title,via
 090000,栃木県,ckan,https://data.bodik.jp,栃木県 オープンデータサイト,https://www.pref.tochigi.lg.jp/a04/opendata.html
 090000,栃木県,other,https://odcs.bodik.jp/090000/tos/,栃木県オープンデータ利用規約 - 栃木県 オープンデータサイト,https://www.pref.tochigi.lg.jp/a04/opendata.html
 090000,栃木県,other,https://odcs.bodik.jp/090000/tochigi-opendata-dashboard/,栃木県オープンデータダッシュボード - 栃木県 オープンデータサイト,https://www.pref.tochigi.lg.jp/a04/opendata.html
+093424,益子町,site,https://www.town.mashiko.lg.jp/page/dir004905.html,オープンデータ | 益子町公式ホームページ,section
+093424,益子町,site,https://www.town.mashiko.lg.jp/page/page004638.html,オープンデータ | 益子町公式ホームページ,section
 093432,茂木町,site,https://www.town.motegi.tochigi.jp/motegi/nextpage.php?cd=6161&syurui=2,茂木町ホームページ | 茂木町オープンデータ,list
 112101,加須市,dataeye,https://opendata.pref.saitama.lg.jp,埼玉県オープンデータポータルサイト,list
 112241,戸田市,site,http://www.city.toda.saitama.jp/site/opendata/,データで見る戸田市のくらし - 戸田市公式サイト,list
@@ -1252,6 +1309,7 @@ lg_code,name,kind,url,title,via
 114642,杉戸町,site,https://www.town.sugito.lg.jp/page/21413.html,オープンデータについて（デジタル推進室） - 杉戸町公式ホームページ,list
 114642,杉戸町,dataeye,https://opendata.pref.saitama.lg.jp,埼玉県オープンデータポータルサイト,list
 122050,館山市,unreachable,https://www.city.tateyama.chiba.jp/jouhou/page100139.html,,list
+122050,館山市,site,https://www.city.tateyama.chiba.jp/jouhou/page111005.html,館山市オープンデータ | 館山市役所,section
 122190,市原市,site,http://www.city.ichihara.chiba.jp/joho/toukei/opendata/opendatacatalog.html,市原市ウェブサイト,list
 124419,大多喜町,unreachable,"https://www.town.otaki.chiba.jp/index.cfm/11,0,70,188,html",,list
 124435,御宿町,site,https://www.town.onjuku.chiba.jp/sub5/5/32.html,オープンデータについて - 御宿町役場,list
@@ -1294,6 +1352,7 @@ lg_code,name,kind,url,title,via
 203882,宮田村,site,https://www.vill.miyada.nagano.jp/government/pages/root/archive/r203opendate,宮田村公式サイト,list
 203882,宮田村,other,https://sena-opendata.jp/,三遠南信 オープンデータポータルサイト,list
 204030,高森町,unreachable,https://www.town.nagano-takamori.lg.jp/opendata/index.html,,list
+204030,高森町,site,https://www.town.nagano-takamori.lg.jp/chosei/open-data/,オープンデータ - 長野県高森町,section
 204170,大鹿村,unreachable,http://www.vill.ooshika.nagano.jp/2020/02/18/opendata/,,list
 204170,大鹿村,other,https://sena-opendata.jp/,三遠南信 オープンデータポータルサイト,list
 204501,山形村,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
@@ -1324,9 +1383,9 @@ lg_code,name,kind,url,title,via
 264636,伊根町,ckan,https://data.bodik.jp,伊根町,list
 264652,与謝野町,other,https://www.town-yosano.jp/wwwg/,低金利で借りられるおすすめカードローン10選！銀行なら金利を抑えて借りられる – あなたにピッタリのカードローンはこれ！与謝野町ナビ,list
 264652,与謝野町,ckan,https://data.bodik.jp,与謝野町,list
-272060,泉大津市,unreachable,http://www.city.izumiotsu.lg.jp/shisei/opendata/index.html,,list
+272060,泉大津市,site,http://www.city.izumiotsu.lg.jp/shisei/opendata/index.html,オープンデータ／泉大津市,list
 292109,香芝市,unreachable,http://www.city.kashiba.lg.jp/shisei/0000013014.html,,list
-292117,葛城市,unreachable,https://www.city.katsuragi.nara.jp/soshiki/johosuishinka/2/1064.html,,list
+292117,葛城市,site,https://www.city.katsuragi.nara.jp/soshiki/johosuishinka/2/1064.html,葛城市オープンデータ／葛城市,list
 293610,川西町,unreachable,https://www.town.nara-kawanishi.lg.jp/category_list.php?frmCd=19-17-2-0-0,,list
 294501,下北山村,unreachable,http://www.vill.shimokitayama.nara.jp/about/post.html,,list
 302040,有田市,site,https://www.city.arida.lg.jp/shisei/shokai/1003080.html,有田市オープンデータ｜有田市公式ウェブサイト,list
@@ -1354,6 +1413,7 @@ lg_code,name,kind,url,title,via
 363413,石井町,site,https://www.town.ishii.lg.jp/docs/2020012000025/,石井町におけるオープンデータの公開について | 石井町,list
 363413,石井町,shirasagi,https://opendata.pref.tokushima.lg.jp,Our Open Data,https://www.town.ishii.lg.jp/docs/2020012000025/
 363421,神山町,unreachable,https://www.town.kamiyama.lg.jp/office/soumu/info/2021/03/post-117.html,,list
+363421,神山町,site,https://www.town.kamiyama.lg.jp/docs/2025070300292/,神山町オープンデータを公開しています。 | 神山町,section
 363685,那賀町,site,https://www.town.tokushima-naka.lg.jp/soshiki/1003/opendata.html,那賀町オープンデータ／那賀町公式ホームページ,list
 363685,那賀町,shirasagi,https://opendata.pref.tokushima.lg.jp,Our Open Data,list
 373222,土庄町,site,https://www.town.tonosho.kagawa.jp/gyosei/soshiki/somu/opendate/2258.html,土庄町オープンデータ／土庄町,list
@@ -1375,6 +1435,7 @@ lg_code,name,kind,url,title,via
 403458,新宮町,unreachable,http://shingu.bodik.jp,,list
 403482,久山町,unreachable,http://www.town.hisayama.fukuoka.jp/tyousei/gyousei/opendata/index.html,,list
 403482,久山町,unreachable,http://hisayama.bodik.jp,,list
+403482,久山町,site,https://www.town.hisayama.fukuoka.jp/gyosei/gyosei_joho/gaiyo/tokei/index.html,統計・オープンデータ／久山町,section
 404217,桂川町,site,http://www.town.keisen.fukuoka.jp/tyousei/opendata/open.php,オープンデータ-オープンデータ-町政情報-福岡県嘉穂郡桂川町公式ホームページ,list
 404217,桂川町,ckan,https://data.bodik.jp,桂川町,list
 406015,香春町,site,https://www.town.kawara.fukuoka.jp/s004/010/030/010/20200722192714.html,オープンデータカタログサイトを公開しました｜福岡県香春町,list
@@ -1457,6 +1518,9 @@ lg_code,name,kind,url,title,via
 014362,雨竜町,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 015113,猿払村,site,https://www.vill.sarufutsu.hokkaido.jp/hotnews/detail/00004380.html,オープンデータの取り組みについて | 北海道猿払村,list
 015113,猿払村,ckan,https://ckan.hoda.jp,留萌振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,https://www.vill.sarufutsu.hokkaido.jp/hotnews/detail/00004380.html
+015121,浜頓別町,site,http://www.town.hamatonbetsu.hokkaido.jp/town/detail.php?content=786,オープンデータの公開について | 行政・まちづくり | 浜頓別町,section
+015121,浜頓別町,ckan,https://ckan.hoda.jp,宗谷総合振興局管内の避難場所、避難所【北海道】 - 北海道オープンデータポータルサイト,http://www.town.hamatonbetsu.hokkaido.jp/town/detail.php?content=786
+016012,日高町,site,https://www.town.hidaka.hokkaido.jp/administration/?content=964,オープンデータの取組について｜情報公開｜北海道日高町,section
 022101,平川市,site,https://www.city.hirakawa.lg.jp/jouhou/koukai/2020-1125-1339-8.html,平川市オープンデータ | 平川市,list
 022101,平川市,shirasagi,https://opendata.pref.aomori.lg.jp,青い森オープンデータカタログAoi Mori Open Data Catalog,list
 024015,野辺地町,site,http://www.town.noheji.aomori.jp/life/news/1634,お知らせ :: 1634 | 野辺地町,list
@@ -1464,13 +1528,19 @@ lg_code,name,kind,url,title,via
 024023,七戸町,unreachable,http://shichinoheprd0101.powercms.hosting/gyosei/zaisei/kaikaku/post-269.html,,list
 024023,七戸町,shirasagi,https://opendata.pref.aomori.lg.jp,七戸町 - 青い森オープンデータカタログAoi Mori Open Data Catalog,list
 032018,盛岡市,unreachable,https://www.city.morioka.iwate.jp/shisei/johokokai/1024522/index.html,,list
+032018,盛岡市,site,https://www.city.morioka.iwate.jp/shisei/toukei/jinko_setai_opendata/index.html,人口と世帯数のオープンデータ｜盛岡市公式ホームページ,section
+032018,盛岡市,ckan,https://www.geospatial.jp/ckan,盛岡市オープンデータサイト｜盛岡市公式ホームページ,section
 032026,宮古市,unreachable,https://www.city.miyako.iwate.jp/gyosei/soshiki/digital_suishin/5/1/3193.html,,list
 032158,奥州市,site,https://www.city.oshu.iwate.jp/opendata/index.html,奥州市オープンデータサイト／奥州市公式ホームページ,list
 032158,奥州市,dataeye,https://iwate.dataeye.jp,岩手県及び市町村共同オープンデータポータルサイト,list
 042099,多賀城市,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
 044211,大和町,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
 062031,鶴岡市,site,https://www.city.tsuruoka.lg.jp/shisei/gaiyo/tokei/open_data.html,鶴岡市オープンデータ 鶴岡市,list
+063657,大蔵村,site,https://www.vill.ohkura.yamagata.jp/gyoseijoho/okuramuranogaiyo/tokei_opendata/index.html,統計・オープンデータ／大蔵村,section
+063665,鮭川村,site,https://www.vill.sakegawa.yamagata.jp/government/jigyo-keikaku/1247,オープンデータ | 鮭川村,section
 074217,会津坂下町,unreachable,https://www.town.aizubange.fukushima.jp/soshiki/2/11794.html,,list
+074217,会津坂下町,site,https://www.town.aizubange.fukushima.jp/life/6/36/178/,オープンデータ関連 - 会津坂下町,section
+074217,会津坂下町,site,https://www.town.aizubange.fukushima.jp/soshiki/26/11794.html,オープンデータ公開ページ - 会津坂下町,section
 074225,湯川村,unreachable,https://www.vill.yugawa.fukushima.jp/seisakuzaimu/yugawa_opendata.html,,list
 074233,柳津町,site,http://www.town.yanaizu.fukushima.jp/docs/2021012600017/,柳津町オープンデータ | 赤べこ伝説発祥の地柳津町,list
 074811,棚倉町,site,http://www.town.tanagura.fukushima.jp/page/page001912.html,,list
@@ -1491,6 +1561,7 @@ lg_code,name,kind,url,title,via
 092061,日光市,site,https://www.city.nikko.lg.jp/soshiki/1/5/10/982.html,オープンデータ／日光市公式ホームページ,list
 092169,下野市,unreachable,http://www.city.shimotsuke.lg.jp/0017/info-0000006947-4.html,,list
 103446,榛東村,unreachable,http://www.vill.shinto.gunma.jp/gyousei/opendate_01.htm,,list
+103446,榛東村,site,https://www.vill.shinto.gunma.jp/administration/000388/000393/index.html,榛東村オープンデータ | 榛東村公式ホームページ,section
 104213,中之条町,site,https://www.town.nakanojo.gunma.jp/site/jouhou/1020.html,中之条町オープンデータサイト - 情報政策・DX - 中之条町公式サイト,list
 104485,昭和村,site,https://www.vill.showa.gunma.jp/kurashi/gyousei/publicinfo/2024-0313-0957-12.html,オープンデータについて｜行政 ｜群馬県昭和村公式ホームページ,list
 104485,昭和村,site,https://toukei.pref.gunma.jp/index.html,群馬県統計情報提供システム／オープンデータサイト,list
@@ -1536,6 +1607,7 @@ lg_code,name,kind,url,title,via
 131075,墨田区,site,http://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/index.html,オープンデータポータルサイト 墨田区公式ホームページ,list
 131083,江東区,ckan,https://catalog.data.metro.tokyo.lg.jp,江東区オープンデータ｜江東区,list
 131091,品川区,unreachable,https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-opendate/index.html,,list
+131091,品川区,ckan,https://catalog.data.metro.tokyo.lg.jp,オープンデータ｜品川区公式ウェブサイト,section
 131199,板橋区,site,https://www.city.itabashi.tokyo.jp/kusei/joho/1035613/1035617.html,オープンデータ公開｜板橋区公式ホームページ,list
 131199,板橋区,ckan,https://catalog.data.metro.tokyo.lg.jp,東京都オープンデータカタログサイトホームページ,https://www.city.itabashi.tokyo.jp/kusei/joho/1035613/1035617.html
 132098,町田市,site,https://www.city.machida.tokyo.jp/shisei/opendata/,オープンデータ/町田市ホームページ,list
@@ -1561,6 +1633,8 @@ lg_code,name,kind,url,title,via
 172111,能美市,other,https://ultraart.jp/,ウルトラアート,list
 173860,宝達志水町,unreachable,https://www.hodatsushimizu.jp/soshiki/johosuishinka/4/1113.html,,list
 173860,宝達志水町,unreachable,https://hinan.gsi.go.jp/hinanjocjp/defaultFtpData/csv/17386.csv,,list
+173860,宝達志水町,site,https://www.hodatsushimizu.jp/gyosei/gyosei/12/2423.html,宝達志水町オープンデータ／宝達志水町,section
+173860,宝達志水町,other,https://front.opendata.pref.ishikawa.lg.jp/,いしかわオープンデータカタログ,https://www.hodatsushimizu.jp/gyosei/gyosei/12/2423.html
 174611,穴水町,unreachable,https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17461,,list
 174611,穴水町,site,https://www.town.anamizu.lg.jp/page/100119.html,穴水町オープンデータについて｜穴水町（総務課）,list
 174611,穴水町,other,https://front.opendata.pref.ishikawa.lg.jp/,いしかわオープンデータカタログ,https://www.town.anamizu.lg.jp/page/100119.html
@@ -1579,6 +1653,7 @@ lg_code,name,kind,url,title,via
 203246,立科町,unreachable,http://www.town.tateshina.nagano.jp/0000001341.html,,list
 203840,飯島町,unreachable,https://www.town.iijima.lg.jp/soshikiichiran/somuka/bunshojohogakari/opendata/1337.html,,list
 203840,飯島町,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
+203840,飯島町,site,https://www.town.iijima.lg.jp/administration/?content=83,飯島町におけるオープンデータの取組｜個人情報保護と情報公開｜飯島町公式ホームページ～ふたつのアルプスが見えるまち～,section
 204021,松川町,site,https://www.vill.matsukawa.nagano.jp/administration/?content=58,松川村におけるオープンデータの公開について｜情報公開｜松川村,list
 204129,売木村,unreachable,http://www.urugi.jp/g/shiryou/post-5.html,,list
 204129,売木村,other,https://sena-opendata.jp/,三遠南信 オープンデータポータルサイト,list
@@ -1634,8 +1709,6 @@ lg_code,name,kind,url,title,via
 271004,大阪市,unreachable,https://www.city.osaka.lg.jp/ictsenryakushitsu/page/0000348055.html,,list
 271004,大阪市,unreachable,https://www.city.osaka.lg.jp/contents/wdu290/opendata/,,list
 272027,岸和田市,unreachable,https://www.city.kishiwada.osaka.jp/life/7/,,list
-272027,岸和田市,unreachable,https://www.city.kishiwada.lg.jp/life/7/,,top
-272027,岸和田市,unreachable,https://www.city.kishiwada.lg.jp/life/7/40/,,top
 272035,豊中市,site,https://www.city.toyonaka.osaka.jp/joho/keikaku/degital_government/torikumi/open_data/index.html,オープンデータ 豊中市,list
 272035,豊中市,ckan,https://data.bodik.jp,豊中市,list
 272043,池田市,unreachable,https://www.city.ikeda.osaka.jp/opendata/index.html,,list
@@ -1645,9 +1718,11 @@ lg_code,name,kind,url,title,via
 272175,松原市,unreachable,https://www.city.matsubara.lg.jp/soshiki/digital_suishin/1/2/14920.html,,list
 272175,松原市,ckan,https://data.bodik.jp,松原市,list
 272183,大東市,unreachable,http://www.city.daito.lg.jp/kakukakaranoosirase/senryakukikaku/senryakukikakusitu/joho/opendata/,,list
-272299,四條畷市,unreachable,https://www.city.shijonawate.lg.jp/site/opendata/,,list
+272299,四條畷市,site,https://www.city.shijonawate.lg.jp/site/opendata/,オープンデータ - 四條畷市ホームページ,list
+272299,四條畷市,ckan,https://data.bodik.jp,四條畷市,https://www.city.shijonawate.lg.jp/site/opendata/
 273660,岬町,unreachable,http://www.town.misaki.osaka.jp/kurashi/bousai/shitei/1701.html,,list
 273660,岬町,ckan,https://data.bodik.jp,岬町,list
+284815,上郡町,site,https://www.town.kamigori.hyogo.jp/tyoseizyoho/kamigorichonogaiyo/tokei_opendata/sitemap.dir.xml,,sitemap
 285854,香美町,unreachable,https://www.town.mikata-kami.lg.jp/www/contents/1611316301933/index.html,,list
 285854,香美町,ckan,https://data.bodik.jp,香美町,list
 285862,新温泉町,site,https://www.town.shinonsen.hyogo.jp/page/index.php?mode=detail&page_id=11af08fd321c24319b24e40295771b09,新温泉町オープンデータ | オープンデータ | 行政情報 | 新温泉町,list
@@ -1685,6 +1760,7 @@ lg_code,name,kind,url,title,via
 383864,久万高原町,site,https://www.kumakogen.jp/soshiki/2/15143.html,久万高原町オープンデータの取り組みについて - 久万高原町ホームページ,top
 383864,久万高原町,ckan,https://data.bodik.jp,久万高原町,https://www.kumakogen.jp/soshiki/2/15143.html
 384020,砥部町,unreachable,https://www.town.tobe.ehime.jp/soshikikarasagasu/sougou/opendata/1136.html,,list
+384020,砥部町,site,https://www.town.tobe.ehime.jp/gyoseijoho/tokei_opendata/index.html,統計・オープンデータ／砥部町公式ホームページ,section
 384887,鬼北町,site,https://www.town.kihoku.ehime.jp/soshiki/bousai/17934.html,鬼北町オープンデータ - 鬼北町ホームページ | き（ほ）おくにのこるまち,list
 392031,安芸市,unreachable,https://www.pref.kochi.lg.jp/opendata/docs/bosai_anzen_machizukuri/,,list
 392031,安芸市,site,https://www.city.aki.kochi.jp/life/dtl.php?hdnKey=5900,安芸市 : 安芸市オープンデータについて,list
@@ -1722,6 +1798,7 @@ lg_code,name,kind,url,title,via
 010006,北海道,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
 012068,釧路市,site,https://www.city.kushiro.lg.jp/opendata/index.html,オープンデータ｜釧路市ホームページ,list
 012076,帯広市,unreachable,https://www.city.obihiro.hokkaido.jp/soumubu/jouhoushisutemuka/opendata.html,,list
+012076,帯広市,site,https://www.city.obihiro.hokkaido.jp/opendata/,オープンデータ｜ 帯広市ホームページ 十勝,path
 012084,北見市,site,https://www.city.kitami.lg.jp/administration/town/detail.php?content=11475,オープンデータの取り組みについて | 北見市,list
 012092,夕張市,unreachable,https://www.city.yubari.lg.jp/gyoseijoho/shisakukeikaku/johoseisakuit/opendata.html,,list
 012092,夕張市,site,https://www.harp.lg.jp/opendata/,北海道オープンデータポータルサイト,list
@@ -1749,9 +1826,11 @@ lg_code,name,kind,url,title,via
 062014,山形市,site,https://www.city.yamagata-yamagata.lg.jp/opendata/index.html,オープンデータ｜山形市公式ホームページ,list
 062022,米沢市,site,https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/69.html,オープンデータ／米沢市,list
 062138,南陽市,site,http://www.city.nanyo.yamagata.jp/jouhou/3622,オープンデータの公開について＿南陽市,list
+063029,中山町,site,https://www.town.nakayama.yamagata.jp/gyoseijoho/OpenData/index.html,オープンデータ／『いも煮会発祥のまち』山形県中山町ホームページ,section
 063631,舟形町,site,https://www.town.funagata.yamagata.jp/li/sugata/110/index.html,オープンデータ｜舟形町,list
 070009,福島県,site,https://www.pref.fukushima.lg.jp/sec/11045a/open-data-top.html,福島県オープンデータ推進コーナー - 福島県ホームページ,list
 072079,須賀川市,unreachable,https://www.city.sukagawa.fukushima.jp/opendata/open_data/index.html,,list
+072079,須賀川市,site,https://www.city.sukagawa.fukushima.jp/shisei/gaiyo/opendata/index.html,オープンデータ／須賀川市公式ホームページ,section
 072087,喜多方市,site,https://www.city.kitakata.fukushima.jp/soshiki/kikaku/291.html,オープンデータに関する取組 - 喜多方市ホームページ（企画調整課）,list
 072095,相馬市,site,https://www.city.soma.fukushima.jp/shinososhiki/kikakuseisakuka/9810.html,相馬市オープンデータ／相馬市公式ホームページ,list
 073440,天栄村,site,https://www.vill.tenei.fukushima.jp/site/opnedata/,オープンデータ - 天栄村ホームページ,list
@@ -1770,7 +1849,10 @@ lg_code,name,kind,url,title,via
 102067,沼田市,site,https://www.city.numata.gunma.jp/shisei/1011114/1012935.html,沼田市におけるオープンデータについて｜沼田市公式ホームページ,list
 102075,館林市,site,https://www.city.tatebayashi.gunma.jp/s004/shisei/140/080/20211125155647.html,館林市のオープンデータについて｜館林市,list
 102083,渋川市,unreachable,https://www.city.shibukawa.lg.jp/shisei/jyouhoukoukai/opendata/p006227.html,,list
+102083,渋川市,site,https://www.city.shibukawa.lg.jp/shisei/000296/000301/index.html,オープンデータ | 渋川市公式ホームページ,section
+102083,渋川市,site,https://www.city.shibukawa.lg.jp/shisei/000296/000301/p006227.html,渋川市オープンデータライブラリー | 渋川市公式ホームページ,section
 102091,藤岡市,unreachable,https://www.city.fujioka.gunma.jp/kakuka/f_somu/opendata.html,,list
+102091,藤岡市,site,https://www.city.fujioka.gunma.jp/shiseijoho/machizukuri_keikaku_kyotei/10676.html,藤岡市オープンデータサイト／藤岡市,section
 105210,板倉町,site,http://www.town.itakura.gunma.jp/cont/s003000/d003010/20211129155026.html,板倉町におけるオープンデータについて - 板倉町,list
 105210,板倉町,site,https://www.pref.gunma.jp/07/b2700057.html,群馬県オープンデータサイト - 群馬県ホームページ(デジタルトランスフォーメーション課),list
 113816,美里町,site,https://www.town.saitama-misato.lg.jp/0000001069.html,美里町オープンデータ | 埼玉県児玉郡美里町 ～美しい里の町～,list
@@ -1802,6 +1884,7 @@ lg_code,name,kind,url,title,via
 162078,黒部市,site,https://www.city.kurobe.toyama.jp/category/page.aspx?servno=10951,黒部市オープンデータ｜黒部市,list
 162086,砺波市,site,https://www.city.tonami.toyama.jp/info/1411533258.html,砺波市オープンデータ ～ オープンデータで描く明るい未来 ～ - 砺波市役所,list
 162094,小矢部市,unreachable,http://www.city.oyabe.toyama.jp/soshiki/soumubu/soumuka/opendata/1551664952101.html,,list
+162094,小矢部市,site,https://www.city.oyabe.toyama.jp/shiseijyouhou/1001969/1003260.html,小矢部市オープンデータ｜小矢部市公式ホームページ,section
 163431,朝日町,site,https://www.town.asahi.toyama.jp/soshiki/somu/opendata.html,朝日町オープンデータ／朝日町ホームページ - 下新川郡,list
 173240,川北町,unreachable,https://www.gsi.go.jp/bousaichiri/hinanbasho.html,,list
 173240,川北町,site,http://www.town.kawakita.ishikawa.jp/gyosei1/soumu/entry-522.html,川北町オープンデータ | 総務課 ℡076-277-1111 | 川北町役場,list
@@ -1813,6 +1896,8 @@ lg_code,name,kind,url,title,via
 193461,市川三郷町,unreachable,http://www.town.ichikawamisato.yamanashi.jp/40administration/14soumu/2020-1030-1628-23.html,,list
 203823,辰野町,unreachable,http://www.town.tatsuno.lg.jp/opendata.html,,list
 203831,箕輪町,unreachable,http://www.town.minowa.lg.jp/soumu/somu_opendata.html,,list
+203831,箕輪町,site,https://www.town.minowa.lg.jp/gyoseijoho/minowamachinogaiyo/tokei-opendata/sitemap.dir.xml,,sitemap
+203831,箕輪町,site,https://www.town.minowa.lg.jp/gyoseijoho/minowamachinogaiyo/tokei-opendata/1/sitemap.dir.xml,,sitemap
 204111,下條村,site,http://www.vill-shimojo.jp/gyousei/gyousei-info/kakuka/soumu_osirase/2020-0218-1401-1.html,オープンデータについて｜行政情報｜下條村,list
 204111,下條村,other,https://sena-opendata.jp/,三遠南信 オープンデータポータルサイト,list
 204251,木祖村,unreachable,http://www.vill.kiso.nagano.jp/lifestage/category/gorvernment/plan/opendata_information.html,,list
@@ -1831,6 +1916,8 @@ lg_code,name,kind,url,title,via
 212130,各務原市,ckan,https://gifu-opendata.pref.gifu.lg.jp,各務原市 - 組織 - 岐阜県オープンデータカタログサイト,https://www.city.kakamigahara.lg.jp/shisei/torikumi/1008746.html
 213021,岐南町,unreachable,https://www.town.ginan.lg.jp/docs/2019020500016/,,list
 213021,岐南町,unreachable,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40220,,list
+213021,岐南町,site,https://www.town.ginan.lg.jp/1581.htm,岐南町のオープンデータの取り組みについて/ 岐南町公式ホームページ ぎなんねっと,section
+213021,岐南町,ckan,https://gifu-opendata.pref.gifu.lg.jp,羽島郡岐南町 - 組織 - 岐阜県オープンデータカタログサイト,https://www.town.ginan.lg.jp/1581.htm
 213616,垂井町,site,https://www.town.tarui.lg.jp/site/dx/1084.html,オープンデータの取り組みについて - ＤＸに関する取組 - 岐阜県垂井町公式ホームページ（企画調整課）,list
 213616,垂井町,ckan,https://gifu-opendata.pref.gifu.lg.jp,不破郡垂井町 - 組織 - 岐阜県オープンデータカタログサイト,list
 213624,関ケ原町,site,https://www.town.sekigahara.gifu.jp/4691.htm,関ケ原町のオープンデータの取り組みについて/関ケ原町,list
@@ -1889,7 +1976,9 @@ lg_code,name,kind,url,title,via
 342076,福山市,ckan,https://data.city.fukuyama.hiroshima.jp,ようこそ - オープンデータカタログサイト,list
 342084,府中市,site,https://www.city.fuchu.hiroshima.jp/soshiki/soumubu/johoseisaku/6147.html,府中市オープンデータカタログサイト／広島県府中市,list
 342084,府中市,dataeye,https://hiroshima-opendata.dataeye.jp,広島広域都市圏・広島県オープンデータポータルサイト,list
+342092,三次市,site,https://www.city.miyoshi.hiroshima.jp/life/6/40/188/,オープンデータ - 三次市ホームページ,section
 343099,坂町,dataeye,https://hiroshima-opendata.dataeye.jp,データカタログ | 広島広域都市圏・広島県オープンデータポータルサイト,list
+355020,阿武町,site,https://www.town.abu.lg.jp/opendata/,阿武町オープンデータ｜山口県阿武町役場,path
 364681,つるぎ町,site,https://www.town.tokushima-tsurugi.lg.jp/docs/1823437.html,オープンデータ - つるぎ町,list
 364681,つるぎ町,shirasagi,https://opendata.pref.tokushima.lg.jp,Our Open Data,https://www.town.tokushima-tsurugi.lg.jp/docs/1823437.html
 372081,三豊市,site,https://www.city.mitoyo.lg.jp/kakuka/soumu/somu/3/8134.html,三豊市オープンデータ／三豊市,list
@@ -1921,6 +2010,7 @@ lg_code,name,kind,url,title,via
 406104,福智町,ckan,https://data.bodik.jp,福智町,list
 406252,みやこ町,unreachable,http://www.town.miyako.lg.jp/gyouseikeiei/koho/opendate.html,,list
 406252,みやこ町,ckan,https://data.bodik.jp,みやこ町,list
+414239,大町町,site,https://www.town.omachi.lg.jp/list00303.html,オープンデータ / 大町町,section
 422118,五島市,site,https://www.city.goto.nagasaki.jp/s013/010/010/020/20210225143044.html,オープンデータ｜五島市 まるごとう,list
 422118,五島市,ckan,https://data.bodik.jp,五島市,list
 422126,西海市,unreachable,https://www.city.saikai.nagasaki.jp/shisei/joho/5750.html,,list
@@ -1929,6 +2019,8 @@ lg_code,name,kind,url,title,via
 422134,雲仙市,ckan,https://data.bodik.jp,雲仙市,list
 422142,南島原市,ckan,https://data.bodik.jp,南島原市 - 組織 - CKAN,list
 430005,熊本県,unreachable,http://www.pref.kumamoto.jp/kiji_22038.html,,list
+430005,熊本県,site,https://www.pref.kumamoto.jp/soshiki/211/82808.html,熊本県オープンデータサイト - 熊本県ホームページ,section
+430005,熊本県,ckan,https://datacatalogportal.dlp-kumamoto.jp/ckan,くまもとデータ連携基盤データカタログポータルサイト,https://www.pref.kumamoto.jp/soshiki/211/82808.html
 432059,水俣市,site,https://www.city.minamata.lg.jp/list01166.html,オープンデータ / 水俣市,list
 432067,玉名市,unreachable,https://www.city.tamana.lg.jp/q/aview/135/27516.html,,list
 432067,玉名市,ckan,https://data.bodik.jp,玉名市,list
@@ -2007,6 +2099,7 @@ lg_code,name,kind,url,title,via
 032131,二戸市,dataeye,https://iwate.dataeye.jp,岩手県及び市町村共同オープンデータポータルサイト,list
 033022,葛巻町,site,https://www.town.kuzumaki.iwate.jp/docs/2021030900014/,オープンデータ | 葛巻町,list
 034029,平泉町,unreachable,"https://www.town.hiraizumi.iwate.jp/index.cfm/24,7483,130,323,html",,list
+034029,平泉町,site,https://www.town.hiraizumi.iwate.jp/category/town-administration/personal-info-disclosure/open-data/,オープンデータ | 平泉町ホームページ,sitemap
 040002,宮城県,site,http://www.pref.miyagi.jp/site/opendata-miyagi/,オープンデータ - 宮城県公式ウェブサイト,list
 040002,宮城県,other,https://miyagi.dataeye.jp:443/,宮城県及び市町村共同オープンデータポータルサイト,http://www.pref.miyagi.jp/site/opendata-miyagi/
 040002,宮城県,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
@@ -2019,9 +2112,12 @@ lg_code,name,kind,url,title,via
 042072,名取市,other,http://user.linkdata.org/user/natoricity_opendata/work,名取市｜LinkData,list
 044440,色麻町,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
 063614,金山町,unreachable,https://www.town.kaneyama.yamagata.jp/chosei_machizukuri/machinosugata/3721.html,,list
+063614,金山町,site,https://www.town.kaneyama.yamagata.jp/kurashi/chosei/machinosugata/3721.html,オープンデータ／四季奏でるまち。金山 - 山形県金山町公式ウェブサイト,section
 073423,鏡石町,unreachable,https://www.town.kagamiishi.fukushima.jp/kurashi/kurashi_guide/cat2/007827.php,,list
 073679,只見町,site,https://www.town.tadami.lg.jp/open/index.html,オープンデータ｜只見町公式ホームページ｜福島県,list
 074446,三島町,unreachable,http://www.town.mishima.fukushima.jp/soumuka/50035,,list
+074446,三島町,site,https://www.town.mishima.fukushima.jp/life/4/20/64/,オープンデータ - 三島町ホームページ,section
+074446,三島町,site,https://www.town.mishima.fukushima.jp/soshiki/soumu/257.html,三島町オープンデータを公表します。 - 三島町ホームページ,section
 074454,金山町,site,https://www.town.kaneyama.fukushima.jp/site/opendate/,金山町オープンデータの概要 - 福島県金山町公式ホームページ 自然の恵みと笑顔あふれる かねやま,list
 074462,昭和村,unreachable,http://www.vill.showa.fukushima.jp/opendata.stm,,list
 075213,三春町,site,https://www.town.miharu.fukushima.jp/soshiki/2/opendata.html,オープンデータ | 三春町公式ホームページ【福島県三春町】Miharu Town,list
@@ -2084,6 +2180,8 @@ lg_code,name,kind,url,title,via
 122262,富津市,site,https://www.city.futtsu.lg.jp/0000005388.html,オープンデータの公開 | 富津市,list
 122262,富津市,dataeye,https://opendata.pref.chiba.lg.jp,千葉県オープンデータサイト,https://www.city.futtsu.lg.jp/0000005388.html
 122262,富津市,other,http://ja.linkdata.org/home,オープンデータを加工して共有しよう｜オープンデータ共有＆ダウンロード｜LinkData,list
+122378,山武市,site,https://www.city.sammu.lg.jp/shisei/toukei/sammuopendata.html,山武市のオープンデータの利用について | 山武市公式ホームページ,section
+122378,山武市,dataeye,https://opendata.pref.chiba.lg.jp,千葉県オープンデータサイト,https://www.city.sammu.lg.jp/shisei/toukei/sammuopendata.html
 122386,いすみ市,unreachable,https://www.city.isumi.lg.jp/soshikikarasagasu/kikikanrika/johokikikanrihan/1750.html,,list
 122386,いすみ市,site,https://www.pref.chiba.lg.jp/gyoukaku/opendata/index.html,千葉県オープンデータサイトのページは移動しました。／千葉県,list
 122386,いすみ市,dataeye,https://opendata.pref.chiba.lg.jp,千葉県オープンデータサイト,https://www.pref.chiba.lg.jp/gyoukaku/opendata/index.html
@@ -2121,6 +2219,7 @@ lg_code,name,kind,url,title,via
 132195,狛江市,site,"https://www.city.komae.tokyo.jp/index.cfm/46,0,568,html",情報政策 - 狛江市役所,list
 133086,奥多摩町,site,https://www.town.okutama.tokyo.jp/gyosei/8/johokanri/denshigyoseisurvice/2397.html,オープンデータ／奥多摩町,list
 152111,見附市,unreachable,http://www.city.mitsuke.niigata.jp/11721.htm,,list
+152111,見附市,site,https://www.city.mitsuke.niigata.jp/life/6/30/183/,オープンデータカタログ - 見附市ホームページ,section
 152251,魚沼市,site,https://www.city.uonuma.lg.jp/page/1341.html,魚沼市オープンデータ - 魚沼市ホームページ（企画政策課）,list
 152251,魚沼市,other,https://citydata.jp/,地域資源の情報をオープンデータとして共有していくためのデータベースサイト | CityData,list
 153613,田上町,unreachable,https://www.gsi.go.jp/bousaichiri/hinanbasho.html,,list
@@ -2128,12 +2227,14 @@ lg_code,name,kind,url,title,via
 162060,滑川市,site,https://www.city.namerikawa.toyama.jp/shisei/10/4414.html,滑川市オープンデータ／滑川市,list
 163422,入善町,site,https://www.town.nyuzen.toyama.jp/gyosei/chosei/joho/2611.html,入善町オープンデータ／入善町,list
 182109,坂井市,unreachable,https://www.city.fukui-sakai.lg.jp/kikaku/shisei/joho/opendata/sakaishi-opendata.html,,list
+182109,坂井市,site,https://www.city.fukui-sakai.lg.jp/shisei/ict/open-date/index.html,福井県坂井市／坂井市オープンデータ,section
 184047,南越前町,site,http://www.town.minamiechizen.lg.jp/tyousei/709/p001855.html,オープンデータをご利用ください | 南越前町ホームページ,list
 184047,南越前町,site,http://www.pref.fukui.lg.jp/doc/toukei-jouhou/opendata/list_ct.html,リダイレクト設定（県・県内１７市町共同公開データ） | 福井県ホームページ,list
 190004,山梨県,site,https://www.pref.yamanashi.jp/opendata/,山梨県／山梨県オープンデータサイト,list
 192058,山梨市,site,https://www.city.yamanashi.yamanashi.jp/life/sub/10/,オープンデータ（データ資源活用） - 山梨市公式ホームページ,top
 192074,韮崎市,unreachable,https://www.city.nirasaki.lg.jp/soshikiichiran/somuka/johosuishintanto/1/opendata.html,,list
 192074,韮崎市,site,https://www.city.nirasaki.lg.jp/soshikiichiran/digitalsenryakuka/dx/1/opendata.html,オープンデータ／韮崎市,top
+192082,南アルプス市,site,https://www.city.minami-alps.yamanashi.jp/docs/population.html,人口・世帯（オープンデータ） - 山梨県 南アルプス市 -人がつどい 次世代につなぐ 活力あふれるまち-,section
 203211,軽井沢町,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
 203211,軽井沢町,site,https://www.town.karuizawa.lg.jp/www/contents/1583385942315/index.html,軽井沢町におけるオープンデータ公開について - 軽井沢町公式ホームページ（情報推進課）,list
 203491,青木村,site,http://www.vill.aoki.nagano.jp/opendata.html,オープンデータ | 青木村役場,list
@@ -2146,10 +2247,13 @@ lg_code,name,kind,url,title,via
 204234,南木曽町,site,http://www.town.nagiso.nagano.jp/soumu/090430soumu_2.html,南木曽町オープンデータ | 南木曽町役場,list
 204820,松川村,unreachable,http://www.vill.matsukawa.nagano.jp/gyousei-joho/archives/002805.php,,list
 204820,松川村,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
+204820,松川村,site,https://www.vill.matsukawa.nagano.jp/administration/?content=58,松川村におけるオープンデータの公開について｜情報公開｜松川村,section
 206024,栄村,unreachable,http://wwwgis.pref.nagano.lg.jp/pref-nagano/Portal,,list
 206024,栄村,site,http://www.vill.sakae.nagano.jp/docs/1781.html,栄村におけるオープンデータの公開について - 長野県 栄村,list
 212105,恵那市,unreachable,https://www.city.ena.lg.jp/shisei/administration/jyorei_jyouhou/si-o-punnde-ta/,,list
 212105,恵那市,unreachable,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40100,,list
+212105,恵那市,site,https://www.city.ena.lg.jp/shiseijoho/jorei_johokokai/3907.html,オープンデータ／ようこそ恵那市へ｜恵那市公式ウェブサイト,section
+212105,恵那市,ckan,https://gifu-opendata.pref.gifu.lg.jp,恵那市 - 組織 - 岐阜県オープンデータカタログサイト,https://www.city.ena.lg.jp/shiseijoho/jorei_johokokai/3907.html
 212113,美濃加茂市,unreachable,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40110,,list
 212113,美濃加茂市,site,https://www.city.minokamo.gifu.jp/shimin/contents.cfm?base_id=10534&mi_id=5&g1_id=16&g2_id=76#guide,美濃加茂市公式ホームページ トップページ,list
 212121,土岐市,site,https://www.city.toki.lg.jp/shisei/shisaku/1004198.html,土岐市のオープンデータの取り組み｜土岐市公式ウェブサイト,list
@@ -2182,6 +2286,7 @@ lg_code,name,kind,url,title,via
 223069,西伊豆町,unreachable,https://www.town.nishiizu.shizuoka.jp/kakuka/kikaku/jyouho/opendate.html,,list
 223069,西伊豆町,shirasagi,https://opendata.pref.shizuoka.jp,静岡県オープンデータ,list
 242110,鳥羽市,unreachable,https://www.city.toba.mie.jp/shisei/opendate/tobashiopendate.html,,list
+242110,鳥羽市,site,https://www.city.toba.mie.jp/gyosei_joho/gaiyo/2/index.html,統計・オープンデータ／鳥羽市ホームページ,section
 244619,玉城町,site,https://www.pref.mie.lg.jp/IT/HP/87579000001.htm,三重県｜三重県オープンデータカタログサイト,list
 244619,玉城町,ckan,https://data.bodik.jp,大紀町,https://www.pref.mie.lg.jp/IT/HP/87579000001.htm
 254436,多賀町,site,https://www.town.taga.lg.jp,ホーム／多賀町役場,list
@@ -2189,7 +2294,6 @@ lg_code,name,kind,url,title,via
 263222,久御山町,ckan,https://data.bodik.jp,久御山町,list
 272108,枚方市,unreachable,http://www.city.hirakata.osaka.jp/category/6-15-0-0-0.html,,list
 272116,茨木市,unreachable,http://www.city.ibaraki.osaka.jp/opendata/opendata.html,,list
-272116,茨木市,unreachable,https://www.city.ibaraki.osaka.jp/online_service/index.html,,top
 272124,八尾市,unreachable,https://www.city.yao.osaka.jp/0000055634.html,,list
 272132,泉佐野市,unreachable,http://www.city.izumisano.lg.jp/kakuka/koushitsu/seisaku/menu/1616547203916.html,,list
 272132,泉佐野市,ckan,https://data.bodik.jp,泉佐野市,list
@@ -2203,6 +2307,7 @@ lg_code,name,kind,url,title,via
 273015,島本町,ckan,https://data.bodik.jp,島本町,list
 280003,兵庫県,site,https://web.pref.hyogo.lg.jp/opendata/index.php,オープンデータカタログページ | 兵庫県,list
 282049,西宮市,unreachable,http://opendata.nishi.or.jp/opendata/Menu.aspx,,list
+282049,西宮市,site,https://www.nishi.or.jp/shisei/johokokai/opendata.html,オープンデータ｜西宮市ホームページ,section
 282057,洲本市,site,https://www.city.sumoto.lg.jp/soshiki/8/16741.html,洲本市オープンデータ - 洲本市ホームページ,list
 282057,洲本市,ckan,https://data.city.sumoto.lg.jp,洲本市オープンデータポータル,https://www.city.sumoto.lg.jp/soshiki/8/16741.html
 282065,芦屋市,site,http://www.city.ashiya.lg.jp/jouhou/opendata.html,芦屋市／オープンデータ,list
@@ -2213,6 +2318,7 @@ lg_code,name,kind,url,title,via
 282197,三田市,ckan,https://data.bodik.jp,三田市,list
 294250,王寺町,unreachable,https://www.town.oji.nara.jp/cyoseijyoho/3862.html,,list
 304018,白浜町,other,https://shirahama.elcompath.com/sightseeingMap,elcompath,list
+304042,上富田町,site,https://www.town.kamitonda.lg.jp/soshiki/soumu/gyosei/opendata/sitemap.dir.xml,,sitemap
 312029,米子市,shirasagi,https://odp-pref-tottori.tori-info.co.jp,鳥取県オープンデータ,https://www.city.yonago.lg.jp/26031.htm
 312029,米子市,site,https://www.city.yonago.lg.jp/26031.htm,オープンデータ/米子市ホームページ,list
 312045,境港市,site,https://www.city.sakaiminato.lg.jp/index.php?view=108828,オープンデータ：さかなと鬼太郎のまち境港市 Sakaiminato City Official Web Site,list
@@ -2223,6 +2329,7 @@ lg_code,name,kind,url,title,via
 334618,矢掛町,site,http://www.town.yakage.okayama.jp,矢掛町公式ホームページ,list
 334618,矢掛町,dataeye,https://yakage.dataeye.jp,矢掛町,list
 336432,西粟倉村,site,http://www.vill.nishiawakura.okayama.jp/wp/%e8%a5%bf%e7%b2%9f%e5%80%89%e6%9d%91%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e3%83%87%e3%83%bc%e3%82%bf/,西粟倉村オープンデータ – 西粟倉村役場,list
+342050,尾道市,site,https://www.city.onomichi.hiroshima.jp/site/opendata/,オープンデータカタログサイト - オープンデータカタログサイト - 尾道市ホームページ,path
 343684,安芸太田町,site,https://www.akiota.jp/soshiki/5/1301.html,安芸太田町オープンデータライブラリ - 安芸太田町公式サイト,list
 343684,安芸太田町,dataeye,https://hiroshima-opendata.dataeye.jp,広島広域都市圏・広島県オープンデータポータルサイト,list
 343692,北広島町,site,https://www.town.kitahiroshima.lg.jp/soshiki/3/10965.html,北広島町オープンデータライブラリ - 北広島町ホームページ,list
@@ -2248,6 +2355,7 @@ lg_code,name,kind,url,title,via
 372056,観音寺市,site,https://www.city.kanonji.kagawa.jp/soshiki/2/44667.html,観音寺市オープンデータ - 観音寺市,list
 372056,観音寺市,shirasagi,https://opendata.pref.kagawa.lg.jp,香川県オープンデータ,list
 372072,東かがわ市,unreachable,http://www.higashikagawa.jp/itwinfo/i7512/,,list
+372072,東かがわ市,site,https://www.higashikagawa.jp/shiseijoho/shinogaiyo/tokei_opendata/index.html,統計・オープンデータ／東かがわ市ホームページ,section
 384844,松野町,site,https://www.town.matsuno.ehime.jp/soshiki/1/10371.html,松野町オープンデータ - 松野町公式ホームページ,list
 392120,香美市,site,https://www.city.kami.lg.jp/soshiki/3/opendata.html,オープンデータ - 香美市公式ホームページ（総務係（旧・秘書広報班））,list
 393878,仁淀川町,site,https://www.town.niyodogawa.lg.jp/life/life_dtl.php?hdnKey=2697,仁淀川町オープンデータ｜仁淀川町,list
@@ -2352,6 +2460,7 @@ lg_code,name,kind,url,title,via
 022098,つがる市,shirasagi,https://opendata.pref.aomori.lg.jp,青い森オープンデータカタログAoi Mori Open Data Catalog,list
 042030,塩竈市,dataeye,https://miyagi.dataeye.jp,宮城県及び市町村共同オープンデータポータルサイト,list
 053481,三種町,site,https://www.town.mitane.akita.jp/open_date/,オープンデータ／秋田県三種町【公式】,list
+054348,美郷町,site,https://www.town.misato.akita.jp/archive/p20260217165415,秋田県美郷町オープンデータカタログサイト | 秋田県美郷町,section
 062103,天童市,site,https://www.city.tendo.yamagata.jp/municipal/toukei/opendata.html,山形県天童市／オープンデータ,list
 062111,東根市,site,https://www.city.higashine.yamagata.jp/section_list/section001/library,東根市オープンデータライブラリ | 東根市 「ようこそ果樹王国ひがしねへ」,list
 064289,庄内町,site,https://www.town.shonai.lg.jp/kurashi/dx/kikaku0520231208153252047.html,庄内町オープンデータ：庄内町公式ホームページ,list
@@ -2375,22 +2484,32 @@ lg_code,name,kind,url,title,via
 112089,所沢市,dataeye,https://opendata.pref.saitama.lg.jp,埼玉県オープンデータポータルサイト,list
 112097,飯能市,site,https://www.city.hanno.lg.jp/shiseijoho/jinko_tokei_opendata/tokei_opendata/3409.html,オープンデータ／飯能市-Hanno City-,list
 112097,飯能市,dataeye,https://opendata.pref.saitama.lg.jp,埼玉県オープンデータポータルサイト,https://www.city.hanno.lg.jp/shiseijoho/jinko_tokei_opendata/tokei_opendata/3409.html
-112411,鶴ヶ島市,unreachable,https://www.city.tsurugashima.lg.jp/opendata.php,,list
+112411,鶴ヶ島市,unreachable,https://www.city.tsurugashima.lg.jp/opendata.php,,sitemap
 122220,我孫子市,site,http://www.city.abiko.chiba.jp/shisei/opendata/opendata.html,我孫子市のオープンデータ：我孫子市公式ウェブサイト,list
 122360,香取市,site,http://www.city.katori.lg.jp/government/jinko_tokei/open-date/opendata.html,香取市オープンデータ：香取市ウェブサイト,list
 131130,渋谷区,unreachable,https://www.city.shibuya.tokyo.jp/kusei/tokei/opendata/index1.html,,list
+131130,渋谷区,site,https://www.city.shibuya.tokyo.jp/kusei/tokei_shibuya/kusei/open-data.html,オープンデータ | 区政のデータ | 渋谷区ポータル,sitemap
+131130,渋谷区,arcgis,https://city-shibuya-data.opendata.arcgis.com,SHIBUYA OPEN DATA,https://www.city.shibuya.tokyo.jp/kusei/tokei_shibuya/kusei/open-data.html
 132021,立川市,unreachable,https://www.city.tachikawa.lg.jp/shise/toke/opendata/,,list
 132021,立川市,site,https://www.city.tachikawa.lg.jp/shisei/tokei/1007009/index.html,オープンデータ｜立川市,top
 152102,十日町市,other,https://user.linkdata.org/user/opendata_tokamachi/work,新潟県十日町市｜LinkData,list
 152226,上越市,site,https://www.city.joetsu.niigata.jp/soshiki/gyoukaku/open-data-portal.html,オープンデータポータルサイト - 上越市ホームページ,list
 152234,阿賀野市,unreachable,https://www.city.agano.niigata.jp/soshiki/kikakuzaiseika/shinogaiyo/9869.html,,list
+152234,阿賀野市,site,https://www.city.agano.niigata.jp/soshiki/somuka/1_2/index.html,統計・オープンデータ／阿賀野市,section
+152234,阿賀野市,site,https://www.city.agano.niigata.jp/shisei_machizukuri/shinogaiyo/tokei_opundata/index.html,統計・オープンデータ／阿賀野市,section
 153851,阿賀町,unreachable,http://www.town.aga.niigata.jp/gyousei/about/01opendata/index.html,,list
 153851,阿賀町,site,https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html,県内公共施設での公衆無線LANサービス提供状況 - 新潟県ホームページ,list
+154610,湯沢町,site,https://www.town.yuzawa.lg.jp/kurashinojoho/machinitsuiteshiritai/opendata/sitemap.dir.xml,,sitemap
+154610,湯沢町,site,https://www.town.yuzawa.lg.jp/kurashinojoho/machinitsuiteshiritai/opendata/1/sitemap.dir.xml,,sitemap
+154610,湯沢町,site,https://www.town.yuzawa.lg.jp/kurashinojoho/machinitsuiteshiritai/opendata/4/sitemap.dir.xml,,sitemap
 162019,富山市,ckan,https://opdt.city.toyama.lg.jp,ようこそ - 富山市オープンデータ,list
 162027,高岡市,site,https://www.city.takaoka.toyama.jp/gyosei/gyoseijoho/takaokashinogaiyo/3/1/index.html,オープンデータ／高岡市公式ホームページ,list
 162043,魚津市,site,https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=13031&cdkb=ctg&cd=4701&topkb=C,���Îs�I�[�v���f�[�^�b���Îs,list
 162051,氷見市,unreachable,https://www.city.himi.toyama.jp/hp/page/list/49261,,list
 192040,都留市,unreachable,https://www.city.tsuru.yamanashi.jp/soshiki/kikaku/johoseisaku_t/opendeta/index.html,,list
+192040,都留市,site,https://www.city.tsuru.yamanashi.jp/jigyoshamuke/opendata/sitemap.dir.xml,,sitemap
+192040,都留市,site,https://www.city.tsuru.yamanashi.jp/shimin/shisei/10/opendata/sitemap.dir.xml,,sitemap
+192040,都留市,site,https://www.city.tsuru.yamanashi.jp/shigai/tsurushinoshokai/opendata/sitemap.dir.xml,,sitemap
 193658,身延町,unreachable,https://www.town.minobu.lg.jp/chosei/kouhou/opendata.html,,list
 193666,南部町,ckan,https://catalog.dataplatform-yamanashi.jp,南部町オープンデータライブラリ｜オープンデータ｜山梨県南部町ホームページ,list
 193682,富士川町,unreachable,https://www.town.fujikawa.yamanashi.jp/chosei/jouhoukoukai/opendata.html,,list
@@ -2409,6 +2528,8 @@ lg_code,name,kind,url,title,via
 213829,輪之内町,site,http://town.wanouchi.gifu.jp/organization/rules/opendata/,輪之内町のオープンデータの取り組みについて | 輪之内町（わのうちちょう）,list
 213837,安八町,unreachable,http://www.town.anpachi.gifu.jp/2019/11/12/%e5%ae%89%e5%85%ab%e7%94%ba%e3%81%ae%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e3%83%87%e3%83%bc%e3%82%bf%e3%81%ae%e5%8f%96%e3%82%8a%e7%b5%84%e3%81%bf%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/,,list
 213837,安八町,unreachable,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40290,,list
+213837,安八町,site,https://www.town.anpachi.lg.jp/0000000576.html,安八町のオープンデータの取り組みについて | 安八町,section
+213837,安八町,ckan,https://gifu-opendata.pref.gifu.lg.jp,安八郡安八町 - 組織 - 岐阜県オープンデータカタログサイト,https://www.town.anpachi.lg.jp/0000000576.html
 215040,七宗町,other,https://7so.awe.jp/fpage/disaster/opendata/,七宗町のオープンデータの取り組みについて | 七宗町公式ウエブサイト ( official site),list
 215040,七宗町,ckan,https://gifu-opendata.pref.gifu.lg.jp,加茂郡七宗町 - 組織 - 岐阜県オープンデータカタログサイト,list
 222160,袋井市,site,https://www.city.fukuroi.shizuoka.jp/opendata/opendata/index.html,オープンデータとは／袋井市,list
@@ -2441,8 +2562,12 @@ lg_code,name,kind,url,title,via
 294241,上牧町,unreachable,https://www.town.kanmaki.nara.jp/town/opendata,,list
 294497,十津川村,unreachable,https://www.vill.totsukawa.lg.jp/administration/gyousei/#a06,,list
 303836,由良町,unreachable,http://www.town.yura.wakayama.jp/docs/2020091500010/,,list
+303836,由良町,site,https://www.town.yura.lg.jp/tyousei/09/2020091500010.html,由良町オープンデータサイト｜由良町,section
 304280,串本町,site,https://www.town.kushimoto.wakayama.jp/gyosei/opendata/,オープンデータ｜串本町,list
 312011,鳥取市,unreachable,http://www.city.tottori.lg.jp/www/contents/1484885510512/index.html,,list
+312011,鳥取市,site,https://www.city.tottori.lg.jp/life/7/52/237/,オープンデータ - 鳥取市公式ウェブサイト,section
+312011,鳥取市,site,https://www.city.tottori.lg.jp/page/3245.html,鳥取市保有のオープンデータを公開しました - 鳥取市公式ウェブサイト（デジタル戦略課）,section
+312011,鳥取市,other,https://odp-pref-tottori.tori-info.co.jp/dataset/search/?utf8=%E2%9C%93&s%5Bkeyword%5D=&s%5Bcategory_id%5D=&s%5Barea_id%5D=312&s%5Btag%5D=&s%5Bformat%5D=&s%5Blicense_id%5D=&s%5Bdataset_group%5D=&sort=released&s%5Boption%5D=all_keywords&search=%E6%A4%9C%E7%B4%A2,データセット検索 - 鳥取県オープンデータ,https://www.city.tottori.lg.jp/page/3245.html
 313645,三朝町,site,http://www.town.misasa.tottori.jp/315/319/1387/28150.html,オープンデータ | 鳥取県三朝町役場,list
 313645,三朝町,shirasagi,https://odp-pref-tottori.tori-info.co.jp,鳥取県オープンデータ,list
 323438,奥出雲町,unreachable,https://www.town.okuizumo.shimane.jp/www/contents/1555917492161/,,list
@@ -2455,6 +2580,7 @@ lg_code,name,kind,url,title,via
 325252,海士町,dataeye,https://shimane-opendata.jp,島根県,list
 336068,鏡野町,site,http://www.town.kagamino.lg.jp/?p=85331,鏡野町公式ホームページ トップページ,list
 341002,広島市,unreachable,https://www.city.hiroshima.lg.jp/site/opendata/,,list
+341002,広島市,site,https://www.city.hiroshima.lg.jp/shisei/gyosei/1021856/1006054/index.html,オープンデータ｜広島市公式ウェブサイト,section
 342025,呉市,site,https://www.city.kure.lg.jp/soshiki/36/opendata-index.html,呉市オープンデータ - 呉市ホームページ,list
 342025,呉市,other,https://www.expolis.cloud/guides/opendata/t/kure/,データプラットフォームくれ,https://www.city.kure.lg.jp/soshiki/36/opendata-index.html
 342041,三原市,unreachable,https://www.city.mihara.hiroshima.jp/soshiki/5/156453.html,,list
@@ -2475,7 +2601,9 @@ lg_code,name,kind,url,title,via
 372030,坂出市,site,https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html,坂出市オープンデータ - 坂出市ホームページ,list
 373648,直島町,shirasagi,https://opendata.pref.kagawa.lg.jp,【直島町】避難施設 - 香川県オープンデータ,list
 384224,内子町,site,https://www.town.uchiko.ehime.jp/site/open-data/,内子町オープンデータサイト - 内子町ホームページ,list
+392103,四万十市,unreachable,https://www.city.shimanto.lg.jp/soshiki/3/20187.html,,section
 392111,香南市,unreachable,https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/8164.html,,list
+392111,香南市,site,https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/sitemap.dir.xml,,sitemap
 393860,いの町,site,https://www.town.ino.kochi.jp/chosei/kohokocho/6919/,オープンデータ 一覧 | 町政・議会 | 広報・広聴 | いの町,list
 394017,中土佐町,site,https://www.town.nakatosa.lg.jp/opendata/,オープンデータ｜中土佐町,list
 394025,佐川町,site,https://www.town.sakawa.lg.jp/life/dtl.php?hdnKey=2488,佐川町オープンデータ | 佐川町役場,list
@@ -2513,6 +2641,8 @@ lg_code,name,kind,url,title,via
 442097,豊後高田市,ckan,https://data.bodik.jp,豊後高田市,list
 454010,高鍋町,site,https://www.town.takanabe.lg.jp/soshiki/somu/3/1/jouhoukoukai/3604.html,高鍋町オープンデータ／高鍋町,list
 454010,高鍋町,ckan,https://data.bodik.jp,高鍋町,list
+462161,日置市,site,https://www.city.hioki.kagoshima.jp/johoseisaku/shisejoho/opendata.html,オープンデータ｜鹿児島県日置市,section
+462161,日置市,ckan,https://data.bodik.jp,日置市,https://www.city.hioki.kagoshima.jp/johoseisaku/shisejoho/opendata.html
 464686,大崎町,unreachable,https://www.town.kagoshima-osaki.lg.jp/so_densan/opendate.html,,list
 464686,大崎町,ckan,https://data.bodik.jp,大崎町,list
 473588,北大東村,site,https://vill.kitadaito.okinawa.jp/kitadaitou/opendata.html,北大東村オープンデータ | 北大東村,list

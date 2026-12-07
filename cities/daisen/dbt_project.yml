@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "daisen"
+version: "1.0.0"
+profile: "daisen"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  daisen:
+    +database: daisen
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

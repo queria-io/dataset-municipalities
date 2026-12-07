@@ -5,9 +5,11 @@ Three kinds of catalog, told apart by the portal's URL:
 - dataeye (*.dataeye.jp and DATAEYE_HOSTS): the organization is the catalog's organization_id
 - ArcGIS Hub (https://hub.arcgis.com, or one municipality's Hub site): the organization is the orgId
 - SHIRASAGI (SHIRASAGI_HOSTS): the organization is the dataset's author (the municipality's name)
+- site (site+<URL>): the open data page on a municipality's own website, and the pages below it
 Each gives packages with their files; choosing the package and the file is the same for all.
 """
 
+import functools
 import html
 import json
 import re
@@ -93,7 +95,12 @@ def _get(url: str) -> dict:
     return json.loads(_fetch(url))
 
 
+SITE = "site+"
+
+
 def kind(portal: str) -> str:
+    if portal.startswith(SITE):
+        return "site"
     host = urllib.parse.urlparse(portal).netloc
     if host == "hub.arcgis.com" or host.endswith(".arcgis.com"):
         return "arcgis"
@@ -160,7 +167,7 @@ def _ckan(portal: str, organization: str, keyword: str) -> list[Package]:
 
 
 def _text(fragment: str) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
 def _japanese_date(text: str) -> str:
@@ -296,6 +303,62 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
     ]
 
 
+# A municipality's own website: the open data page (portal is "site+<its URL>"),
+# the files it links to, and the files on the pages it links to under the same path
+
+
+FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
+ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
+
+
+@functools.cache
+def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
+    """The page's title and its links, each with the text of the row, item or paragraph around it
+    (a table often names the data in one cell and links it from another)."""
+    # A website's page is read once, without the waits a catalog's API is given
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            page = r.read(5_000_000).decode("utf-8", errors="replace")
+    except Exception:
+        return "", []
+    title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
+    links = [
+        (urllib.parse.urljoin(url, html.unescape(h.strip())), _text(block))
+        for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
+        for h, _ in ANCHOR.findall(block)
+    ]
+    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
+
+
+def _site(portal: str, keyword: str) -> list[Package]:
+    """The files named by the keyword on the open data page, on the pages it links to under
+    its own path, and on the pages those link to by the keyword."""
+    top = portal.removeprefix(SITE)
+    word = normalize(keyword)
+    host = urllib.parse.urlparse(top).netloc
+    base = top.rsplit("/", 1)[0] + "/"
+
+    def follow(links: list[tuple[str, str]], also) -> list[str]:
+        return list(dict.fromkeys(
+            u for u, t in links
+            if urllib.parse.urlparse(u).netloc == host and not FILE.search(u) and (word in normalize(t) or also(u))
+        ))[:50]
+
+    title, links = _page(top)
+    first = [(top, title, links)] + [(u, *_page(u)) for u in follow(links, lambda u: u.startswith(base))]
+    second = [(u, *_page(u)) for _, _, page_links in first for u in follow(page_links, lambda u: False)]
+    return list({
+        # The date written next to the link, when there is one
+        url: Package(id=url, title=f"{page_title} {text}", modified=_japanese_date(text), page_url=page, license="",
+                     resources=[Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(),
+                                         _japanese_date(text))])
+        for page, page_title, page_links in first + second
+        for url, text in page_links
+        if FILE.search(url) and word in normalize(f"{page_title} {text}")
+    }.values())
+
+
 # Choosing the package and the file
 
 
@@ -326,6 +389,7 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
         "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k),
+        "site": lambda k: _site(portal, k),
     }[kind(portal)]
     return list({p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}.values())
 

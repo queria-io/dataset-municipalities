@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kuroshio"
+version: "1.0.0"
+profile: "kuroshio"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kuroshio:
+    +database: kuroshio
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

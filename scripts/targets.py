@@ -14,6 +14,7 @@ What was found is kept in build/targets/<host>.json; delete it to search the cat
 """
 
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -79,7 +80,10 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
 
 def main(portal: str, prefecture: str | None = None, city: str | None = None) -> None:
     items = yaml.safe_load((ROOT / "items/items.yml").read_text())
-    cache = ROOT / "build/targets" / f"{urllib.parse.urlparse(portal).netloc}.json"
+    url = portal.removeprefix(catalog.SITE)
+    # One file per catalog; a website's open data pages each get their own
+    name = urllib.parse.urlparse(url).netloc + (f"-{hashlib.sha1(url.encode()).hexdigest()[:8]}" if url != portal else "")
+    cache = ROOT / "build/targets" / f"{name}.json"
     cache.parent.mkdir(parents=True, exist_ok=True)
     if cache.exists():
         seen = json.loads(cache.read_text())
@@ -90,10 +94,12 @@ def main(portal: str, prefecture: str | None = None, city: str | None = None) ->
     # Datasets another repository builds (names_manual.csv elsewhere) are left to it
     elsewhere = {r["lg_code"] for r in csv.DictReader(open(ROOT / "names_manual.csv")) if r["elsewhere"]}
     have = {t["lg_code"] for t in targets} | elsewhere
+    # Only municipalities with a dataset name (names.csv); a prefecture's own page is left out
+    named = {n["lg_code"] for n in registry.names() if n["dataset"]}
     added = [
         {"lg_code": code, "portal": portal, "portal_organization": v["organization"]}
         for code, v in sorted(seen.items())
-        if code not in have and any(v["found"].values())
+        if code not in have and code in named and any(v["found"].values())
     ]
     with open(ROOT / "municipalities.csv", "w", newline="") as f:
         w = csv.DictWriter(f, ["lg_code", "portal", "portal_organization"], lineterminator="\n")
@@ -104,11 +110,23 @@ def main(portal: str, prefecture: str | None = None, city: str | None = None) ->
         print(f"  {item['id']}", sum(1 for v in seen.values() if v["found"][item["id"]]), flush=True)
 
 
+def portals() -> list[tuple[str, str | None, str | None]]:
+    """The catalogs of portals.csv, then the open data pages of catalogs.csv for the
+    municipalities no catalog has the items of."""
+    listed = [(p["portal"], p["prefecture"] or None, p["lg_code"] or None)
+              for p in csv.DictReader(open(ROOT / "portals.csv"))]
+    sites = [(catalog.SITE + r["url"], None, r["lg_code"])
+             for r in csv.DictReader(open(ROOT / "catalogs.csv")) if r["kind"] == "site"]
+    return listed + sites
+
+
 if __name__ == "__main__":
-    for p in list(csv.DictReader(open(ROOT / "portals.csv"))):
-        print(p["portal"], flush=True)
+    for portal, prefecture, city in portals():
+        if portal.startswith(catalog.SITE) and city in {t["lg_code"] for t in csv.DictReader(open(ROOT / "municipalities.csv"))}:
+            continue
+        print(portal, flush=True)
         try:
-            main(p["portal"], p["prefecture"] or None, p["lg_code"] or None)
+            main(portal, prefecture, city)
         except OSError as e:
             # One catalog that cannot be reached does not stop the others; run again later
             print(f"  not reached: {e}", flush=True)
