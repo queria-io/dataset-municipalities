@@ -71,7 +71,7 @@ def _reason(e: Exception) -> str:
 def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
     """Write rows of strings (lists for the last column of ods tables) with every column named."""
     con = duckdb.connect()
-    cols = ", ".join(f'"{c}" {"VARCHAR[]" if c == "直した不備" else "VARCHAR"}' for c in columns)
+    cols = ", ".join(f'"{c}" {"VARCHAR[]" if c == "直した箇所" else "VARCHAR"}' for c in columns)
     con.execute(f"CREATE TABLE t ({cols})")
     if rows:
         con.executemany(f"INSERT INTO t VALUES ({', '.join('?' for _ in columns)})", rows)
@@ -103,7 +103,7 @@ def main() -> None:
                          source and source.url, (source and source.modified) or None,
                          text(len(result.rows) if result else 0)])
         names = [c["name"] for c in item["columns"]]
-        write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した不備"],
+        write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した箇所"],
                       [[r[n] for n in names] + [source.url, r["_fixes"]]
                        for r in (result.rows if result else [])])
         log.info(json.dumps({"item": item["id"], "file": source and source.resource_name,
