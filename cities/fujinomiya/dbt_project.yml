@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "fujinomiya"
+version: "1.0.0"
+profile: "fujinomiya"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  fujinomiya:
+    +database: fujinomiya
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

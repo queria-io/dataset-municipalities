@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "nagano_takamori"
+version: "1.0.0"
+profile: "nagano_takamori"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  nagano_takamori:
+    +database: nagano_takamori
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

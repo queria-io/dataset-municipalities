@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "matsubushi"
+version: "1.0.0"
+profile: "matsubushi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  matsubushi:
+    +database: matsubushi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

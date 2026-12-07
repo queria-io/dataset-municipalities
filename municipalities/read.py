@@ -2,10 +2,12 @@
 
 import csv
 import io
-import urllib.request
+import json
+import urllib.error
+import urllib.parse
 from dataclasses import dataclass
 
-from municipalities.catalog import USER_AGENT
+from municipalities.catalog import _fetch
 
 
 @dataclass(frozen=True)
@@ -14,10 +16,30 @@ class Table:
     encoding: str  # the text encoding of a CSV; empty for a spreadsheet
 
 
-def download(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+def _feature_service(url: str) -> bytes:
+    """Every feature of the service's first layer, page by page, as one GeoJSON."""
+    layer = json.loads(_fetch(f"{url}?f=json"))["layers"][0]["id"]
+    features: list[dict] = []
+    while True:
+        q = urllib.parse.urlencode(
+            {"where": "1=1", "outFields": "*", "outSR": 4326, "f": "geojson", "resultOffset": len(features)}
+        )
+        page = json.loads(_fetch(f"{url}/{layer}/query?{q}"))
+        features += page.get("features") or []
+        if not page.get("features") or not page.get("properties", {}).get("exceededTransferLimit"):
+            return json.dumps({"type": "FeatureCollection", "features": features}).encode()
+
+
+def download(url: str, format: str = "") -> bytes:
+    if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
+        return _feature_service(url)
+    try:
+        return _fetch(url)
+    except urllib.error.HTTPError as e:
+        # dataeye serves an uploaded file at /resource_download/<id> and a linked one at /resource_link/<id>
+        if e.code == 404 and "/resource_download/" in url:
+            return _fetch(url.replace("/resource_download/", "/resource_link/"))
+        raise
 
 
 def _decode(data: bytes) -> tuple[str, str]:
@@ -49,7 +71,30 @@ def _xlsx(data: bytes) -> list[list[str]]:
     return [[_cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
 
 
+def _geojson(data: bytes) -> list[list[str]]:
+    """The features' properties as rows. A point's coordinates become 緯度 and 経度 when the
+    properties do not already have them."""
+    features = json.loads(data).get("features") or []
+    names = list(dict.fromkeys(k for f in features for k in (f.get("properties") or {})))
+    points = [f for f in features if (f.get("geometry") or {}).get("type") == "Point"]
+    add = bool(points) and not {"緯度", "経度"} & set(names)
+    header = names + (["緯度", "経度"] if add else [])
+
+    def row(f: dict) -> list[str]:
+        props = f.get("properties") or {}
+        cells = [_cell(props.get(n)) for n in names]
+        if add:
+            geometry = f.get("geometry") or {}
+            lng, lat = (geometry.get("coordinates") or ["", ""])[:2] if geometry.get("type") == "Point" else ("", "")
+            cells += [_cell(lat), _cell(lng)]
+        return cells
+
+    return [header] + [row(f) for f in features]
+
+
 def read(data: bytes, format: str) -> Table:
+    if format == "GEOJSON":
+        return Table(_geojson(data), "")
     if format == "XLS":
         return Table(_xls(data), "")
     if format == "XLSX":

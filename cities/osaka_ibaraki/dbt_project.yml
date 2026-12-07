@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "osaka_ibaraki"
+version: "1.0.0"
+profile: "osaka_ibaraki"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  osaka_ibaraki:
+    +database: osaka_ibaraki
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

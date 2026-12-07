@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "saitama_misato_city"
+version: "1.0.0"
+profile: "saitama_misato_city"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  saitama_misato_city:
+    +database: saitama_misato_city
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

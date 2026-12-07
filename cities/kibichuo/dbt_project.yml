@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kibichuo"
+version: "1.0.0"
+profile: "kibichuo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kibichuo:
+    +database: kibichuo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

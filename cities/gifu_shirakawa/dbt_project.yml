@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "gifu_shirakawa"
+version: "1.0.0"
+profile: "gifu_shirakawa"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  gifu_shirakawa:
+    +database: gifu_shirakawa
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

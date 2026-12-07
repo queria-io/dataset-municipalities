@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "neyagawa"
+version: "1.0.0"
+profile: "neyagawa"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  neyagawa:
+    +database: neyagawa
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

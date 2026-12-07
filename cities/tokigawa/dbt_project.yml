@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "tokigawa"
+version: "1.0.0"
+profile: "tokigawa"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  tokigawa:
+    +database: tokigawa
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

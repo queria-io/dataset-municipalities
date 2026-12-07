@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hatoyama"
+version: "1.0.0"
+profile: "hatoyama"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hatoyama:
+    +database: hatoyama
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

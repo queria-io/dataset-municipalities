@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "minokamo"
+version: "1.0.0"
+profile: "minokamo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  minokamo:
+    +database: minokamo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

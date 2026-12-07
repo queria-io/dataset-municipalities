@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "urasoe"
+version: "1.0.0"
+profile: "urasoe"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  urasoe:
+    +database: urasoe
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "yaizu"
+version: "1.0.0"
+profile: "yaizu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  yaizu:
+    +database: yaizu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

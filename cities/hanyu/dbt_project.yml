@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hanyu"
+version: "1.0.0"
+profile: "hanyu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hanyu:
+    +database: hanyu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

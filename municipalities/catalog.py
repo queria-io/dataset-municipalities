@@ -1,13 +1,36 @@
-"""Find each item's file in a municipality's CKAN catalog."""
+"""Find each item's file in the catalog a municipality publishes to.
 
+Three kinds of catalog, told apart by the portal's URL:
+- CKAN (BODIK and most catalogs): the organization is the CKAN organization's name
+- dataeye (*.dataeye.jp and DATAEYE_HOSTS): the organization is the catalog's organization_id
+- ArcGIS (https://hub.arcgis.com): the organization is the ArcGIS organization's orgId
+- SHIRASAGI (SHIRASAGI_HOSTS): the organization is the dataset's author (the municipality's name)
+Each gives packages with their files; choosing the package and the file is the same for all.
+"""
+
+import html
 import json
+import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
 
 USER_AGENT = "queria-build (+https://queria.io)"
+ARCGIS = "https://hub.arcgis.com"
+# dataeye catalogs on their own domains
+DATAEYE_HOSTS = {"opendata.pref.saitama.lg.jp", "shimane-opendata.jp", "www.okayama-opendata.jp"}
+# SHIRASAGI (prefectures' shared catalogs)
+SHIRASAGI_HOSTS = {
+    "opendata.pref.shizuoka.jp",
+    "opendata.pref.aomori.lg.jp",
+    "opendata.pref.tokushima.lg.jp",
+    "odp-pref-tottori.tori-info.co.jp",
+}
+READABLE = ("CSV", "XLSX", "XLS", "GEOJSON")
 
 
 @dataclass(frozen=True)
@@ -21,84 +44,307 @@ class Source:
     license: str  # the catalog's license id of the package
 
 
+@dataclass(frozen=True)
+class Resource:
+    name: str
+    url: str
+    format: str
+    modified: str
+
+
+@dataclass(frozen=True)
+class Package:
+    id: str
+    title: str
+    modified: str
+    page_url: str
+    license: str
+    resources: list[Resource]
+    # Who published it: the id find() filters by, and the name a municipality is matched by
+    organization: str = ""
+    organization_name: str = ""
+
+
 # A catalog that refuses a client sending many requests answers 403 or 429 for a while
 RETRY_WAITS = (30, 60, 120, 240)
 
 
-def _get(url: str) -> dict:
+def _fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for wait in RETRY_WAITS + (None,):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                return r.read()
         except urllib.error.HTTPError as e:
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
+                raise
+            time.sleep(wait)
+        except OSError:
+            # Connection reset or closed without a response
+            if wait is None:
                 raise
             time.sleep(wait)
     raise AssertionError("unreachable")
 
 
-def search(portal: str, organization: str, keyword: str, start: int = 0) -> list[dict]:
+def _get(url: str) -> dict:
+    return json.loads(_fetch(url))
+
+
+def kind(portal: str) -> str:
+    host = urllib.parse.urlparse(portal).netloc
+    if portal.rstrip("/") == ARCGIS:
+        return "arcgis"
+    if host in SHIRASAGI_HOSTS:
+        return "shirasagi"
+    return "dataeye" if host.endswith(".dataeye.jp") or host in DATAEYE_HOSTS else "ckan"
+
+
+def normalize(text: str) -> str:
+    return unicodedata.normalize("NFKC", text or "")
+
+
+# CKAN
+
+
+def search(portal: str, organization: str, keyword: str, start: int = 0, plain: bool = False) -> list[dict]:
     rows = 1000
     q = urllib.parse.urlencode(
         {
-            "q": f'title:"{keyword}"',
+            # Some catalogs rewrite q into a query of their own and refuse a field in it (409);
+            # those are searched by the keyword alone. The titles are matched afterwards anyway
+            "q": keyword if plain else f'title:"{keyword}"',
             # A catalog of one municipality has no organization to filter by
-            **({"fq": f"organization:{organization}"} if organization else {}),
+            **({"fq": f'organization:"{organization}"'} if organization else {}),
             "rows": rows,
             "start": start,
         }
     )
-    result = _get(f"{portal}/api/3/action/package_search?{q}")["result"]
-    rest = search(portal, organization, keyword, start + rows) if result["count"] > start + rows else []
+    try:
+        result = _get(f"{portal}/api/3/action/package_search?{q}")["result"]
+    except urllib.error.HTTPError as e:
+        if e.code != 409 or plain:
+            raise
+        return search(portal, organization, keyword, start, plain=True)
+    rest = search(portal, organization, keyword, start + rows, plain) if result["count"] > start + rows else []
     return result["results"] + rest
 
 
-def _matches(item: dict, title: str) -> bool:
-    return any(k in title for k in item["keywords"]) and not any(
-        e in title for e in item["excludes"]
+def _ckan(portal: str, organization: str, keyword: str) -> list[Package]:
+    return [
+        Package(
+            id=p["id"],
+            title=p["title"],
+            modified=p["metadata_modified"][:10],
+            page_url=f"{portal}/dataset/{p['name']}",
+            license=p.get("license_id") or "",
+            resources=[
+                Resource(
+                    name=r.get("name") or "",
+                    url=r["url"],
+                    format=(r.get("format") or "").upper(),
+                    modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
+                )
+                for r in p["resources"]
+            ],
+            organization=(p.get("organization") or {}).get("name") or "",
+            organization_name=(p.get("organization") or {}).get("title") or "",
+        )
+        for p in search(portal, organization, keyword)
+    ]
+
+
+# dataeye: HTML pages, no API
+
+
+def _text(fragment: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def _japanese_date(text: str) -> str:
+    m = re.search(r"(\d{4})(?:年|-|/)(\d{1,2})(?:月|-|/)(\d{1,2})", text)
+    return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
+
+
+def dataeye_dataset(portal: str, dataset_id: str) -> Package:
+    page = _fetch(f"{portal}/datasets/{dataset_id}").decode("utf-8", errors="replace")
+    title = _text(re.search(r"<title>(.*?)\|", page, re.S)[1])
+    org = re.search(r'datasets\?organization_id=(\d+)">([^<]*)<', page)
+    dates = [re.search(rf"{label}</td>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
+    modified = next((_japanese_date(d[1]) for d in dates if d), "")
+    resources = [
+        Resource(name=_text(name), url=f"{portal}/resource_download/{rid}", format=fmt.upper(), modified=modified)
+        for rid, name, fmt in re.findall(
+            r'resources/(\d+)" class="is-resource">.*?<dt>(.*?)</dt>.*?u-bgc-[a-z0-9]+">([^<]+)<', page, re.S
+        )
+    ]
+    return Package(
+        dataset_id, title, modified, f"{portal}/datasets/{dataset_id}", "", resources,
+        organization=org[1] if org else "", organization_name=_text(org[2]) if org else "",
     )
 
 
-def _preference(item: dict, package: dict) -> int:
-    prefer = item.get("prefer", [])
-    return next((i for i, p in enumerate(prefer) if p in package["title"]), len(prefer))
+def dataeye_search(portal: str, keyword: str, organization: str = "") -> list[tuple[str, str]]:
+    """(dataset id, title) of every dataset the keyword finds, page by page."""
+    out: list[tuple[str, str]] = []
+    for page in range(1, 100):
+        q = urllib.parse.urlencode(
+            {"keyword": keyword, "page": page, **({"organization_id": organization} if organization else {})}
+        )
+        text = _fetch(f"{portal}/datasets?{q}").decode("utf-8", errors="replace")
+        found = re.findall(r'datasets/(\d+)">\s*<dl class="p-dataset-item">\s*<dt>(.*?)</dt>', text, re.S)
+        if not found:
+            return out
+        out += [(i, _text(t)) for i, t in found]
+    return out
 
 
-def _modified(resource: dict) -> str:
-    return (resource.get("last_modified") or resource.get("created") or "")[:10]
-
-
-def _resource(package: dict) -> dict | None:
-    readable = [
-        r for r in package["resources"] if (r.get("format") or "").upper() in ("CSV", "XLSX", "XLS")
+def _dataeye(portal: str, organization: str, keyword: str, item: dict) -> list[Package]:
+    # Read the page only of the datasets whose title is a candidate
+    return [
+        dataeye_dataset(portal, i)
+        for i, title in dataeye_search(portal, keyword, organization)
+        if _matches(item, title)
     ]
+
+
+# SHIRASAGI: a CKAN-like API without organizations; the author names the municipality
+
+
+def shirasagi_search(portal: str, keyword: str) -> list[dict]:
+    out: list[dict] = []
+    while True:
+        q = urllib.parse.urlencode({"q": keyword, "rows": 50, "start": len(out)})
+        result = _get(f"{portal}/api/package_search?{q}")["result"]
+        out += result["results"]
+        if not result["results"] or len(out) >= result["count"]:
+            return out
+
+
+def _shirasagi(portal: str, organization: str, keyword: str) -> list[Package]:
+    return [
+        Package(
+            id=str(p["id"]),
+            title=p["name"],
+            modified=(p.get("updated") or "")[:10],
+            page_url=p["url"],
+            license="",
+            resources=[
+                Resource(
+                    name=r.get("name") or "",
+                    url=r.get("url") or r.get("download_url"),
+                    format=(r.get("format") or "").upper(),
+                    modified=(r.get("updated") or "")[:10],
+                )
+                for r in p.get("resources") or []
+                if r.get("url") or r.get("download_url")
+            ],
+            organization=p.get("author") or "",
+            organization_name=p.get("author") or "",
+        )
+        for p in shirasagi_search(portal, keyword)
+        if not organization or p.get("author") == organization
+    ]
+
+
+# ArcGIS Online: items of the organization, found through the Hub search
+
+
+def arcgis_search(keyword: str, organization: str = "") -> list[dict]:
+    out: list[dict] = []
+    while True:
+        q = urllib.parse.urlencode(
+            {"q": keyword, "limit": 100, "startindex": len(out) + 1, **({"orgid": organization} if organization else {})}
+        )
+        d = _get(f"{ARCGIS}/api/search/v1/collections/dataset/items?{q}")
+        out += [f["properties"] for f in d["features"]]
+        if not d["features"] or len(out) >= d.get("numberMatched", 0):
+            return out
+
+
+def _arcgis_date(ms: int | None) -> str:
+    return datetime.fromtimestamp(ms / 1000, timezone.utc).date().isoformat() if ms else ""
+
+
+def _arcgis_resource(p: dict) -> Resource | None:
+    modified = _arcgis_date(p.get("modified"))
+    if p["type"] == "CSV":
+        url = f"https://www.arcgis.com/sharing/rest/content/items/{p['id']}/data"
+        return Resource(p.get("name") or p["title"], url, "CSV", modified)
+    if p["type"] == "Feature Service" and p.get("url"):
+        # read.download asks the service for its first layer's features as GeoJSON
+        return Resource(p["title"], p["url"], "GEOJSON", modified)
+    return None
+
+
+def _arcgis(organization: str, keyword: str) -> list[Package]:
+    return [
+        Package(
+            id=p["id"],
+            title=p["title"],
+            modified=_arcgis_date(p.get("modified")),
+            page_url=f"https://www.arcgis.com/home/item.html?id={p['id']}",
+            license=p.get("license") or "",
+            resources=[r] if (r := _arcgis_resource(p)) else [],
+            organization=p.get("orgId") or "",
+            organization_name=p.get("source") or "",
+        )
+        for p in arcgis_search(keyword, organization)
+    ]
+
+
+# Choosing the package and the file
+
+
+def _matches(item: dict, title: str) -> bool:
+    title = normalize(title)
+    return any(normalize(k) in title for k in item["keywords"]) and not any(
+        normalize(e) in title for e in item["excludes"]
+    )
+
+
+def _preference(item: dict, package: Package) -> int:
+    prefer = item.get("prefer", [])
+    return next((i for i, p in enumerate(prefer) if p in normalize(package.title)), len(prefer))
+
+
+def _resource(package: Package) -> Resource | None:
+    readable = [r for r in package.resources if r.format in READABLE]
     if not readable:
         return None
-    # The newest file of the package; CSV before spreadsheets on the same day
-    csv_first = sorted(readable, key=lambda r: (r.get("format") or "").upper() != "CSV")
-    return sorted(csv_first, key=_modified, reverse=True)[0]
+    # The newest file of the package; CSV before spreadsheets and GeoJSON on the same day
+    first = sorted(readable, key=lambda r: READABLE.index(r.format))
+    return sorted(first, key=lambda r: r.modified, reverse=True)[0]
+
+
+def packages(portal: str, organization: str, item: dict) -> list[Package]:
+    by_kind = {
+        "ckan": lambda k: _ckan(portal, organization, k),
+        "dataeye": lambda k: _dataeye(portal, organization, k, item),
+        "arcgis": lambda k: _arcgis(organization, k),
+        "shirasagi": lambda k: _shirasagi(portal, organization, k),
+    }[kind(portal)]
+    return list({p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}.values())
 
 
 def find(portal: str, organization: str, item: dict) -> Source | None:
-    packages = {
-        p["id"]: p
-        for k in item["keywords"]
-        for p in search(portal, organization, k)
-        if _matches(item, p["title"])
-    }
+    return choose(item, packages(portal, organization, item))
+
+
+def choose(item: dict, candidates: list[Package]) -> Source | None:
+    """The file of the item among one municipality's packages."""
     # Finer areas first (item's prefer), then the newest
-    newest = sorted(packages.values(), key=lambda p: p["metadata_modified"], reverse=True)
+    newest = sorted(candidates, key=lambda p: p.modified, reverse=True)
     for package in sorted(newest, key=lambda p: _preference(item, p)):
         resource = _resource(package)
         if resource:
             return Source(
-                package_title=package["title"],
-                resource_name=resource.get("name") or "",
-                url=resource["url"],
-                format=(resource.get("format") or "").upper(),
-                modified=(resource.get("last_modified") or package["metadata_modified"])[:10],
-                page_url=f"{portal}/dataset/{package['name']}",
-                license=package.get("license_id") or "",
+                package_title=package.title,
+                resource_name=resource.name,
+                url=resource.url,
+                format=resource.format,
+                modified=resource.modified or package.modified,
+                page_url=package.page_url,
+                license=package.license,
             )
     return None

@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "fukui_wakasa"
+version: "1.0.0"
+profile: "fukui_wakasa"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  fukui_wakasa:
+    +database: fukui_wakasa
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

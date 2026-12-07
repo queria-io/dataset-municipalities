@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kunisaki"
+version: "1.0.0"
+profile: "kunisaki"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kunisaki:
+    +database: kunisaki
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

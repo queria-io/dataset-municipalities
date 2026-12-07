@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hokkaido_mori"
+version: "1.0.0"
+profile: "hokkaido_mori"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hokkaido_mori:
+    +database: hokkaido_mori
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

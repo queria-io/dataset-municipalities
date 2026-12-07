@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "gobo"
+version: "1.0.0"
+profile: "gobo"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  gobo:
+    +database: gobo
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

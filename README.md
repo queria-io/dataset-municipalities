@@ -2,7 +2,7 @@
 
 市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、不備をラベルで記録します。Queria が直せる不備は直したテーブルも作ります。
 
-データセットは市区町村ごとに 1 つ（`cities/<データセット>`）と、全市区町村の結果を集めた `open_data_coverage`（`coverage/`）です。今は BODIK の 3 市（久留米市・大津市・宮崎市）と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）と、全市区町村の結果を集めた `open_data_coverage`（`coverage/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
 
 ## 構成
 
@@ -11,7 +11,7 @@
 | `names.csv` | 全国の市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
-| `portals.csv` | 探すカタログ（CKAN）。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード |
+| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書A 2025-05 版） |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
@@ -26,6 +26,8 @@
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する |
 
 データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
+
+カタログで組織が市区町村と対応しないもの（都道府県がまとめて載せたファイルなど）は対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
 
 市区町村を追加するときは、`uv run python scripts/targets.py` と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 

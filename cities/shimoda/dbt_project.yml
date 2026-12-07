@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "shimoda"
+version: "1.0.0"
+profile: "shimoda"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  shimoda:
+    +database: shimoda
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

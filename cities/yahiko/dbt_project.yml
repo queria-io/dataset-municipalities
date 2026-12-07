@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "yahiko"
+version: "1.0.0"
+profile: "yahiko"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  yahiko:
+    +database: yahiko
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

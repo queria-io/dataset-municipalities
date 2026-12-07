@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "koka"
+version: "1.0.0"
+profile: "koka"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  koka:
+    +database: koka
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

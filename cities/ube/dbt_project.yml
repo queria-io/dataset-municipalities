@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "ube"
+version: "1.0.0"
+profile: "ube"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  ube:
+    +database: ube
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

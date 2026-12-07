@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "saga_shiroishi"
+version: "1.0.0"
+profile: "saga_shiroishi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  saga_shiroishi:
+    +database: saga_shiroishi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

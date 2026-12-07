@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "higashiosaka"
+version: "1.0.0"
+profile: "higashiosaka"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  higashiosaka:
+    +database: higashiosaka
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

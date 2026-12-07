@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "sendai"
+version: "1.0.0"
+profile: "sendai"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  sendai:
+    +database: sendai
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

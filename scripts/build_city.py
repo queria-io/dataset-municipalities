@@ -53,9 +53,19 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
     source = catalog.find(m["portal"], m["portal_organization"], item)
     if source is None:
         return None, None
-    table = read.read(read.download(source.url), source.format)
+    try:
+        table = read.read(read.download(source.url, source.format), source.format)
+    except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+        log.warning("%s: %s not read (%s)", item["id"], source.url, e)
+        return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
+                                    [c["name"] for c in item["columns"]], [])
     return source, judge.judge(item, item["columns"], load_aliases(), table.rows, m["lg_code"],
                                source.modified, today)
+
+
+def _reason(e: Exception) -> str:
+    code = getattr(e, "code", None)
+    return f"HTTP {code}" if isinstance(code, int) else type(e).__name__
 
 
 def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
@@ -85,12 +95,12 @@ def main() -> None:
         found = result.issues if result else []
         if source:
             sources.append([m["lg_code"], item["id"], source.package_title, source.resource_name,
-                            source.url, source.page_url, source.format, source.license, source.modified])
+                            source.url, source.page_url, source.format, source.license, source.modified or None])
         issues += [[m["lg_code"], item["id"], i.label, i.column, text(i.count or None),
                     message(labels[i.label], i), text(i.fixed).lower()] for i in found]
         coverage.append([m["lg_code"], item["id"], text(judge.stage(source is not None, found, labels)),
                          text(any(i.label == "stale" for i in found)).lower(),
-                         source and source.url, source and source.modified,
+                         source and source.url, (source and source.modified) or None,
                          text(len(result.rows) if result else 0)])
         names = [c["name"] for c in item["columns"]]
         write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した不備"],

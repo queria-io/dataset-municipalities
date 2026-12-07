@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "tsurugashima"
+version: "1.0.0"
+profile: "tsurugashima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  tsurugashima:
+    +database: tsurugashima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
