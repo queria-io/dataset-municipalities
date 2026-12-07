@@ -59,20 +59,20 @@
   text: 最終更新から 1 年以上たっています（{date}）
   fixable: false
   requirement: バージョン
-# 地番参考図（chiban）だけで使うラベル。定義書が無いので、GIS のデータか・使ってよい条件か・地番と町字の列があるかで判定する
+# 地番参考図（chiban）だけで使うラベル。定義書が無いので、GIS のデータか・利用条件・地番と町字の列があるかを見る
 - code: not_vector
-  text: 地番参考図が GIS のデータ（Shapefile・GeoJSON）ではなく {original} で公開されています
+  text: '{original} で公開されています。GIS のデータ（Shapefile・GeoJSON）だと、筆の形と地番を取り込めます'
   fixable: false
   requirement: 項目の統一
 - code: license_restricted
-  text: 利用条件で使えません（{original}）
+  text: 利用条件に「{original}」とあるため、Queria では取り込んでいません
   fixable: false
   requirement: 利用条件
 - code: no_crs
-  text: 座標系が書かれていません（Queria は {original} として読みました）
+  text: ファイルに座標系の情報（.prj）がありません。Queria は {original} として読みました
   fixable: true
   requirement: 共通コード
 - code: chiban_format
-  text: 地番に全角の数字・ハイフンや空白が入っています（{count} 件）
+  text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角にそろえました
   fixable: true
   requirement: 項目の統一
