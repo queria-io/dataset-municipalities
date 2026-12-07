@@ -1,0 +1,682 @@
+version: 2
+models:
+- name: public_facility
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: name_alias
+  - name: poi_code
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: corporate_number
+  - name: corporate_name
+  - name: available_days
+  - name: start_time
+  - name: end_time
+  - name: available_notes
+  - name: access
+  - name: parking
+  - name: description
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: legal_entity_number
+- name: cultural_property
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: name_alias
+  - name: name_en
+  - name: property_class
+  - name: property_type
+  - name: place_name
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: building_name
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: quantity
+  - name: quantity_unit
+  - name: corporate_number
+  - name: owner
+  - name: designated_date
+  - name: available_days
+  - name: start_time
+  - name: end_time
+  - name: available_notes
+  - name: image
+  - name: image_license
+  - name: summary
+  - name: summary_en
+  - name: description
+  - name: description_en
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: legal_entity_number
+- name: preschool
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: facility_type
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: access
+  - name: parking
+  - name: corporate_name
+  - name: capacity
+  - name: age_range
+  - name: available_days
+  - name: start_time
+  - name: end_time
+  - name: available_notes
+  - name: temporary_care
+  - name: sick_care
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: public_wireless_lan
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: installer
+  - name: ssid
+  - name: coverage_area
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: care_service
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: service_type
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: town
+  - name: street_number
+  - name: building_name
+  - name: town_id
+  - name: location_municipality_code
+  - name: postal_code
+  - name: phone_number
+  - name: fax_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: corporate_number
+  - name: corporate_name
+  - name: business_number
+  - name: available_days
+  - name: available_notes
+  - name: capacity
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: legal_entity_number
+  - name: street_address_id
+- name: event
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: corporate_number
+  - name: event_id
+  - name: organization_name
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: name_alias
+  - name: subtitle
+  - name: event_type
+  - name: status
+  - name: keywords
+  - name: tags
+  - name: schedule_pattern
+  - name: start_date
+  - name: end_date
+  - name: start_time
+  - name: end_time
+  - name: schedule_notes
+  - name: summary
+  - name: description
+  - name: fee
+  - name: fee_details
+  - name: fee_type
+  - name: organizer
+  - name: co_organizer
+  - name: target_audience
+  - name: capacity
+  - name: venue_name
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: building_name
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: access
+  - name: parking
+  - name: application_deadline_date
+  - name: application_deadline_time
+  - name: application_method
+  - name: contact_name
+  - name: contact_phone
+  - name: contact_extension
+  - name: image
+  - name: content_url
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: legal_entity_number
+- name: public_toilet
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+  - name: name_kana
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: install_position
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: male_total
+  - name: female_total
+  - name: unisex_total
+  - name: barrier_free_total
+  - name: wheelchair
+  - name: baby_facility
+  - name: ostomate
+  - name: start_time
+  - name: end_time
+  - name: available_notes
+  - name: image
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: fire_hydrant
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: facility_type
+  - name: organization_name
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: town
+  - name: street_number
+  - name: building_name
+  - name: town_id
+  - name: location_municipality_code
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: diameter
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: street_address_id
+- name: school_district
+  access: public
+  columns:
+  - name: municipality_code
+  - name: school_id
+  - name: school_code
+  - name: name
+  - name: name_kana
+  - name: school_type
+  - name: poi_code
+  - name: prefecture
+  - name: district
+  - name: city
+  - name: ward
+  - name: school_municipality_code
+  - name: district_addresses
+  - name: registered_date
+  - name: abolished_date
+  - name: polygon_file
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+- name: emergency_radio
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: equipment_id
+  - name: radio_id
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: town
+  - name: street_number
+  - name: building_name
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: district
+  - name: description
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: educational_institution
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: school_code
+  - name: school_type
+  - name: prefecture_code
+  - name: establishment_category
+  - name: establisher
+  - name: branch_type
+  - name: main_school_code
+  - name: main_school_name
+  - name: name
+  - name: name_kana
+  - name: name_alias
+  - name: city
+  - name: town
+  - name: street_number
+  - name: postal_code
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: contact_name
+  - name: phone_number
+  - name: attribute_set_date
+  - name: attribute_abolished_date
+  - name: old_survey_number
+  - name: new_school_code
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: latitude
+  - name: longitude
+- name: bicycle_parking
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: organization_name
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: name_alias
+  - name: poi_code
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: building_name
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: indoor_outdoor
+  - name: capacity
+  - name: nearest_station
+  - name: available_days
+  - name: start_time
+  - name: end_time
+  - name: available_notes
+  - name: fee_type
+  - name: fee
+  - name: fee_details
+  - name: payment_type
+  - name: opened_date
+  - name: description
+  - name: url
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: polling_place
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: organization_name
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: polling_place_id
+  - name: voting_district_number
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: description
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: ward
+  - name: town
+  - name: town_id
+  - name: street_number
+  - name: building_name
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: crs
+  - name: crs_code
+  - name: polling_place_type
+  - name: voting_district
+  - name: election_type
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+  - name: street_address_id
+- name: garbage_separation
+  access: public
+  columns:
+  - name: municipality_code
+  - name: item_id
+  - name: organization_name
+  - name: item_name
+  - name: item_name_kana
+  - name: item_name_en
+  - name: separation_category
+  - name: caution
+  - name: fee_type
+  - name: fee
+  - name: bulky_fee
+  - name: fee_notes
+  - name: collection_area
+  - name: notes
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+- name: garbage_collection_place
+  access: public
+  data_tests:
+  - ods_geo_consistent
+  - ods_geo_coverage
+  columns:
+  - name: municipality_code
+  - name: facility_id
+    data_tests:
+    - not_null
+    - unique
+  - name: collection_place_id
+  - name: name
+  - name: name_kana
+  - name: name_en
+  - name: address
+  - name: prefecture
+  - name: city
+  - name: town
+  - name: street_number
+  - name: building_name
+  - name: postal_code
+  - name: phone_number
+  - name: lat
+  - name: lon
+  - name: geo_lat
+  - name: geo_lon
+  - name: geo_source
+  - name: geo_level
+  - name: geometry
+  - name: garbage_type
+  - name: collection_day
+  - name: district
+  - name: description
+  - name: caution
+  - name: url
+  - name: extras
+  - name: as_of
+  - name: source_url
+  - name: source_page
+  - name: local_government_code
+  - name: full_address
+  - name: latitude
+  - name: longitude
+- name: source_files
+  access: public
+  columns:
+  - name: dataset_id
+  - name: dataset_title
+  - name: as_of
+  - name: status
+  - name: reason
+  - name: encoding
+  - name: row_count
+  - name: facility_joined
+  - name: url
+  - name: page
+  - name: fetched_at

@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: hino
+title: 日野市のオープンデータ
+description: 'ods スキーマには、上の項目のほかに、日野市が公開している自治体標準オープンデータセット 15 種類（公共施設・介護サービス事業所・子育て施設・文化財・投票所・ゴミの分別方法など）も持ちます。この
+  15 種類の列名は metro_tokyo の ods スキーマと同じで、都内の自治体と並べて集計できます。出典は日野市オープンデータ（CC BY 4.0）です。
+
+
+  東京都日野市が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図です。
+
+
+  checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
+
+
+  出典：日野市（各ファイルの URL は checks.source にあります）。Queria が加工したものです。'
+topics:
+- 自治体標準オープンデータセット
+- オープンデータ
+- 東京都
+- 日野市
+- 多摩地域
+- 公共施設
+- 防災
+- GIS
+language: ja
+licenses:
+- CC-BY-4.0
+contributors:
+- id: publisher
+  title: 日野市
+  roles:
+  - rightsHolder
+image: cover.png
+sources:
+- id: opendata
+  title: 日野市オープンデータ
+  url: https://www.city.hino.lg.jp/opendata/
+- id: '1026914'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026914.html
+- id: '1026906'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026906.html
+- id: '1026808'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026808.html
+- id: '1026913'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026913.html
+- id: '1026912'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026912.html
+- id: '1026907'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026907.html
+- id: '1026910'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026910.html
+- id: '1026918'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026918.html
+- id: '1026917'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026917.html
+- id: '1026916'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026916.html
+- id: '1026903'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026903.html
+- id: '1026807'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026807.html
+- id: '1026908'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026908.html
+- id: '1026904'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026904.html
+- id: '1026911'
+  url: https://www.city.hino.lg.jp/opendata/about/1026816/1026911.html
+update_frequency: irregular
