@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "kashima"
+version: "1.0.0"
+profile: "kashima"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  kashima:
+    +database: kashima
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

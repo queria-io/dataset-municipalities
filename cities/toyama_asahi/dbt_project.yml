@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "toyama_asahi"
+version: "1.0.0"
+profile: "toyama_asahi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  toyama_asahi:
+    +database: toyama_asahi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

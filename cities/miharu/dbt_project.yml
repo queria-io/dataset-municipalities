@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "miharu"
+version: "1.0.0"
+profile: "miharu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  miharu:
+    +database: miharu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

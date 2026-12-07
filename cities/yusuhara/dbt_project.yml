@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "yusuhara"
+version: "1.0.0"
+profile: "yusuhara"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  yusuhara:
+    +database: yusuhara
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

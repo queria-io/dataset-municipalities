@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "minabe"
+version: "1.0.0"
+profile: "minabe"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  minabe:
+    +database: minabe
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

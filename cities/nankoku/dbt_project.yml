@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "nankoku"
+version: "1.0.0"
+profile: "nankoku"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  nankoku:
+    +database: nankoku
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

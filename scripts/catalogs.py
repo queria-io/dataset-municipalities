@@ -123,6 +123,53 @@ def row(site: dict, kind: str, url: str, title: str, via: str) -> dict:
     return {"lg_code": site["lg_code"], "name": site["name"], "kind": kind, "url": url, "title": title, "via": via}
 
 
+# Section pages of a government's website that often hold the open data page
+SECTION = re.compile(r"[市区町村県都府道]政|行政|統計|情報公開|情報化|ICT|DX|デジタル|分類|組織|まちづくり|計画")
+COMMON_PATHS = ("/opendata/", "/opendata/index.html", "/open_data/", "/site/opendata/", "/shisei/opendata/",
+                "/kurashi/opendata/", "/gyosei/opendata/", "/soshiki/opendata/")
+
+
+def discover(top_url: str, dead: list[str]) -> tuple[list[str], str]:
+    """Open data pages of a website without a listed one, and how they were found.
+
+    In order: links from the top page, from its section pages, a common path, the sitemap
+    (a page named like open data, or one with the file name of a listed page that no longer opens).
+    """
+    # A page moved by a website's renewal often keeps its numbered file name
+    moved = {u.rstrip("/").rsplit("/", 1)[-1] for u in dead if re.search(r"/\d{3,}\.html?$", u)}
+    base, top = fetch(top_url)
+    if not top:
+        return [], ""
+    own = host(base)
+    links = [(u, t) for u, t in anchors(base, top) if host(u) == own]
+
+    def named(found: list[tuple[str, str]]) -> list[str]:
+        return list(dict.fromkeys(u for u, t in found if OPEN_DATA.search(t + u)))[:3]
+
+    if named(links):
+        return named(links), "top"
+    sections = list(dict.fromkeys(u for u, t in links if SECTION.search(t)))[:15]
+    second = named([(u, t) for s in sections for u, t in anchors(*fetch(s)) if host(u) == own])
+    if second:
+        return second, "section"
+    origin = f"{urllib.parse.urlparse(base).scheme}://{own}"
+    for path in COMMON_PATHS:
+        _, page = fetch(origin + path)
+        if page and OPEN_DATA.search(title_of(page)):
+            return [origin + path], "path"
+    found = [u for u in sitemap(origin) if OPEN_DATA.search(u) or u.rsplit("/", 1)[-1] in moved]
+    return sorted(found, key=len)[:3], "sitemap"
+
+
+def sitemap(origin: str) -> list[str]:
+    """The page URLs of /sitemap.xml, following a sitemap index one level."""
+    _, text = fetch(origin + "/sitemap.xml")
+    locs = re.findall(r"<loc>\s*([^<\s]+)", text)
+    if "<sitemapindex" not in text:
+        return locs
+    return [u for child in locs[:30] for u in re.findall(r"<loc>\s*([^<\s]+)", fetch(child)[1])]
+
+
 CATALOGS = ("ckan", "dataeye", "shirasagi", "arcgis")
 
 
@@ -136,10 +183,7 @@ def survey(site: dict, others: frozenset[str]) -> list[dict]:
     pages, via = [u for u in site["seeds"] if fetch(u)[1]], "list"
     rows += [row(site, "unreachable", u, "", via) for u in site["seeds"] if u not in pages]
     if not pages and site["url"]:
-        # Without a listed site, the open data pages linked from the top page
-        base, top = fetch(site["url"])
-        pages = [u for u, t in anchors(base, top) if host(u) == host(base) and OPEN_DATA.search(t + u)][:3]
-        via = "top"
+        pages, via = discover(site["url"], site["seeds"])
     for seed in dict.fromkeys(pages):
         final, page = fetch(seed)
         if not page:

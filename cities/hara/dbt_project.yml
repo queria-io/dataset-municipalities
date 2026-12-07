@@ -1,0 +1,21 @@
+# scripts/generate.py が書いたファイル
+name: "hara"
+version: "1.0.0"
+profile: "hara"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hara:
+    +database: hara
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
