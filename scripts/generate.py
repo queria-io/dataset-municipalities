@@ -5,6 +5,7 @@
 Run it after changing municipalities.csv, names.csv or items/. It writes
   models/ods/*       one table per item, shared by every municipality's dataset
   cities/<dataset>/  each municipality's dbt project, profile and description
+  themes/<dataset>/  each item's dataset of every municipality's rows
 The files it writes are committed; edit this script, not them.
 """
 
@@ -65,11 +66,54 @@ def item_models(item: dict) -> None:
     }
     write(ROOT / f"coverage/models/main/mart/{i}.tabledoc.yml",
           yaml.safe_dump(everyone, allow_unicode=True, sort_keys=False))
+    theme(item, everyone)
 
 
-def city(m: dict, item_names: list[str]) -> None:
-    name = m["dataset"]
-    base = ROOT / f"cities/{name}"
+def theme(item: dict, table_doc: dict) -> None:
+    """themes/<dataset>: the item's rows of every municipality, as a dataset of its own."""
+    i, name = item["id"], item["dataset"]
+    base = ROOT / f"themes/{name}"
+    project(base, name, ["main"])
+    models = base / "models/main"
+    write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全市区町村の ods から集めた行 #}\n\n"
+          f"select * from read_parquet('build/{i}.parquet')\n")
+    write(models / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
+    write(models / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(models / f"mart/{i}.tabledoc.yml", yaml.safe_dump(table_doc, allow_unicode=True, sort_keys=False))
+    doc = {
+        "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
+        "name": name,
+        "title": f"{item['name']}（全国の市区町村）",
+        "description": (
+            f"各市区町村が公開した「{item['name']}」を、デジタル庁「自治体標準オープンデータセット」の定義書の"
+            "列名・並びにそろえ、全国分を 1 つのテーブルにまとめたデータセットです。"
+            "市区町村ごとのデータセット（kurume など）から作っています。\n\n"
+            "どの市区町村が公開しているか、ファイルにどんな不備があるかは open_data_coverage にあります。\n\n"
+            "出典：各市区町村が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
+        ),
+        "topics": ["自治体標準オープンデータセット", "オープンデータ", item["name"]],
+        "language": "ja",
+        "licenses": ["CC-BY-4.0"],
+    }
+    write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
+
+import runpy
+import sys
+
+sys.path.insert(0, "../..")
+runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
+''')
+
+
+def project(base: Path, name: str, schemas: list[str]) -> None:
+    """The dbt project and profile of a dataset directory two levels below the root."""
+    layers = "".join(f"""
+    {schema}:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral""" for schema in schemas)
     write(base / "dbt_project.yml", f"""# scripts/generate.py が書いたファイル
 name: "{name}"
 version: "1.0.0"
@@ -80,17 +124,7 @@ clean-targets: ["target", "dbt_packages"]
 models:
   {name}:
     +database: {name}
-    +materialized: table
-    ods:
-      raw:
-        +materialized: ephemeral
-      stg:
-        +materialized: ephemeral
-    checks:
-      raw:
-        +materialized: ephemeral
-      stg:
-        +materialized: ephemeral
+    +materialized: table{layers}
 """)
     write(base / "profiles.yml", f"""# scripts/generate.py が書いたファイル
 {name}:
@@ -113,6 +147,13 @@ models:
             META_TYPE: "'sqlite'"
             DATA_INLINING_ROW_LIMIT: 0
 """)
+    write(base / ".dbtignore", "*.tabledoc.yml\n")
+
+
+def city(m: dict, item_names: list[str]) -> None:
+    name = m["dataset"]
+    base = ROOT / f"cities/{name}"
+    project(base, name, ["ods", "checks"])
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
@@ -138,7 +179,6 @@ import sys
 sys.path.insert(0, "../..")
 runpy.run_path("../../scripts/build_city.py", run_name="__main__")
 ''')
-    write(base / ".dbtignore", "*.tabledoc.yml\n")
     link = base / "models"
     if not link.exists():
         link.symlink_to("../../models")

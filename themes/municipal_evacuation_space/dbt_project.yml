@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_evacuation_space"
+version: "1.0.0"
+profile: "municipal_evacuation_space"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_evacuation_space:
+    +database: municipal_evacuation_space
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
