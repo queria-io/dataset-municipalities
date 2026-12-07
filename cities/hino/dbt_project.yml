@@ -1,0 +1,27 @@
+# scripts/generate.py が書いたファイル
+name: "hino"
+version: "1.0.0"
+profile: "hino"
+model-paths: ["models", "city_models"]
+macro-paths: ["../../shared/macros", "macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  hino:
+    +database: hino
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

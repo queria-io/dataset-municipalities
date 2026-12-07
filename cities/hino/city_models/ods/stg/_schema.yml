@@ -1,0 +1,17 @@
+version: 2
+models:
+- name: stg_public_facility
+- name: stg_cultural_property
+- name: stg_preschool
+- name: stg_public_wireless_lan
+- name: stg_care_service
+- name: stg_event
+- name: stg_public_toilet
+- name: stg_fire_hydrant
+- name: stg_school_district
+- name: stg_emergency_radio
+- name: stg_educational_institution
+- name: stg_bicycle_parking
+- name: stg_polling_place
+- name: stg_garbage_separation
+- name: stg_garbage_collection_place
