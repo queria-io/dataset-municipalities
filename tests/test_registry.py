@@ -7,4 +7,4 @@ def test_a_municipality_named_by_an_items_source_is_built_without_a_catalog():
 
 
 def test_one_another_repository_builds_is_left_out():
-    assert "131202" not in {t["lg_code"] for t in registry.targets()}
+    assert "082201" not in {t["lg_code"] for t in registry.targets()}

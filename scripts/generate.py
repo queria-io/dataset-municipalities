@@ -114,7 +114,19 @@ runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
 
 
 def project(base: Path, name: str, schemas: list[str]) -> None:
-    """The dbt project and profile of a dataset directory two levels below the root."""
+    """The dbt project and profile of a dataset directory two levels below the root.
+
+    A municipality's own tables, besides the items, are in city_models/ with their macros in
+    macros/ and their tests in tests/; fetch.py gets the files they read.
+    """
+    own = sorted(d.name for d in (base / "city_models").glob("*") if d.is_dir())
+    schemas = schemas + own
+    paths = ('model-paths: ["models", "city_models"]\n'
+             'macro-paths: ["../../shared/macros", "macros"]\n'
+             'test-paths: ["tests"]') if own else (
+             'model-paths: ["models"]\n'
+             'macro-paths: ["../../shared/macros"]')
+    extensions = "httpfs, ducklake, sqlite, spatial" if own else "httpfs, ducklake, sqlite"
     layers = "".join(f"""
     {schema}:
       raw:
@@ -125,8 +137,7 @@ def project(base: Path, name: str, schemas: list[str]) -> None:
 name: "{name}"
 version: "1.0.0"
 profile: "{name}"
-model-paths: ["models"]
-macro-paths: ["../../shared/macros"]
+{paths}
 clean-targets: ["target", "dbt_packages"]
 models:
   {name}:
@@ -143,7 +154,7 @@ models:
       database: {name}
       schema: main
       threads: 1
-      extensions: [httpfs, ducklake, sqlite]
+      extensions: [{extensions}]
       attach:
         - path: "ducklake:{{{{ env_var('FDL_WORKING') }}}}"
           alias: {name}
@@ -177,14 +188,25 @@ def city(m: dict, item_names: list[str]) -> None:
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
     }
+    own = base / "city.yml"
+    if own.exists():
+        # The municipality's own description goes first; lists are added to, other keys set
+        for key, value in yaml.safe_load(own.read_text()).items():
+            if key == "description":
+                doc[key] = value.strip() + "\n\n" + doc[key]
+            elif isinstance(value, list):
+                doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
+            else:
+                doc[key] = value
     write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
     write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
 import runpy
 import sys
 
 sys.path.insert(0, "../..")
-runpy.run_path("../../scripts/build_city.py", run_name="__main__")
+{fetch}runpy.run_path("../../scripts/build_city.py", run_name="__main__")
 ''')
     link = base / "models"
     if not link.exists():

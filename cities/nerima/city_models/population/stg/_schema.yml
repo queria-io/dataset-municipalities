@@ -1,0 +1,6 @@
+version: 2
+
+models:
+- name: stg_summary
+- name: stg_by_town
+- name: stg_by_age

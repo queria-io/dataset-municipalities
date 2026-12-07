@@ -1,0 +1,6 @@
+version: 2
+
+models:
+- name: raw_summary
+- name: raw_by_town
+- name: raw_by_age
