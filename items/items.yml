@@ -92,6 +92,7 @@
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
     - {lg_code: '162043', url: 'https://www.city.uozu.toyama.jp/attach/EDIT/080/080401.zip', format: ZIP, title: 魚津市 令和8年地番参考図, page_url: 'https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403', license: 公共データ利用規約 1.0}
+    - {lg_code: '041009', url: 'https://miyagi.dataeye.jp/resource_download/33134', format: 7Z, title: 仙台市 地番図（土地）, page_url: 'https://miyagi.dataeye.jp/resources/33134', license: CC BY 4.0}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
     - {lg_code: '112186', url: 'https://opendata.pref.saitama.lg.jp/resource_download/7492', format: ZIP, title: 深谷市 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/1923', license: 公共データ利用規約 1.0}
     - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:30165'}
@@ -111,6 +112,7 @@
        towns: {format: ZIP, layer: ooaza, code: AZAC, name: AZACNAM}}
     - {lg_code: '282294', town_code: [ATR1, ATR2], chiban: [TXTCODE1],
        towns: {member: 20250101_ooazakoaza.xlsx, format: XLSX, code: [大字, 小字], name: 名称}}
+    - {lg_code: '041009', layer: tochi, town_code: ANAME, chiban: [DNO], wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '272035', town_code: CYOU_NO, chiban: [TIBAN, EDABAN, KOBAN],
        towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
