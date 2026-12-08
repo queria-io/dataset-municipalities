@@ -114,6 +114,11 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tu
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             members = [name for name in archive.namelist() if Path(name).stem == layer] if layer else None
             archive.extractall(workdir, members)
+        if members == [] and not layer.isascii():
+            # Some Japanese publishers put CP932 member names in ZIPs without the UTF-8 flag.
+            with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
+                members = [name for name in archive.namelist() if Path(name).stem == layer]
+                archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
             for p in paths]
@@ -200,7 +205,8 @@ def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple
 
 
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
-               member: str = "", layer: str = "", code_width: int = 0) -> dict[str | tuple[str, ...], str]:
+               member: str = "", layer: str = "", code_width: int = 0, *,
+               sheet: str = "") -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -218,7 +224,7 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
         fields, rows, _ = next(layer for layer in layers if set(codes + [name]) <= set(layer[0]))
         records = [record for record, _ in rows]
     else:
-        fields, *records = read.read(data, format).rows
+        fields, *records = read.read(data, format, sheet=sheet).rows
     indexes = [fields.index(column) for column in codes]
     name_index = fields.index(name)
     required_index = max(*indexes, name_index)

@@ -101,9 +101,14 @@
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
+    - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '132110', layer: 固定資産土地, town_code: 字コード, town_code_width: 3, wkt_precision: 8,
+       chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4],
+       towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
+               sheet: 大字テーブル, code: 大字コード, name: 大字名}}
     - {lg_code: '372030', town_code: 大字名称, chiban: [地番名漢字], wkt_precision: 10}
     - {lg_code: '285013', wkt_precision: 8, repair_self_touching_rings: true, town_code: OOAZA,
        towns: {member: 大字コード表.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}

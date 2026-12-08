@@ -83,6 +83,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
 
+小平市の地番参考図は、小平市の「固定資産税地番図」（2026年1月1日時点、CC BY 4.0）を加工したものです。固定資産土地レイヤーに大字名を補い、評価分割番を除いた地番と経緯度の形状にそろえています。[原典](https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html) [利用規約](https://www.city.kodaira.tokyo.jp/kurashi/104/104046.html)
+
 ## 入札・プロポーザル・補助金の巡回
 
 `scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notice`（1 行が 1 件）と `crawl`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
