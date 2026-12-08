@@ -1,0 +1,10 @@
+description: >-
+  地番参考図の原典は奈良市の「地番図オープンデータ」
+  (https://www.city.nara.lg.jp/soshiki/14/104605.html、CC BY 2.1 JP
+  https://creativecommons.org/licenses/by/2.1/jp/) です。
+  国土交通省が「土地境界データ（地番現況図）試作データ」
+  (https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
+  に変換し、Queria が列と座標形式を共通の仕様にそろえました。
+licenses:
+- CC-BY-2.1-JP
+- LicenseRef-PDL-1.0
