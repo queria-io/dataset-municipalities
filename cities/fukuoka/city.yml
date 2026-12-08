@@ -1,0 +1,7 @@
+description: >-
+  地番参考図は、福岡市の「地番現況図（字図）」（2026年1月1日時点）を加工し、区名と町丁目名をつないで町字を表示しています。
+  福岡市が公開する各区のファイルを、クリエイティブ・コモンズ 表示 2.1 日本の条件で利用しています。
+  地番参考図の配布案内は checks.source に、区別ZIPのURLは ods.chiban の出典URLにあります。
+  https://www.city.fukuoka.lg.jp/zaisei/shisanzei/life/tibangennkyouzuwebmapkoukai.html
+licenses:
+  - CC-BY-2.1-JP

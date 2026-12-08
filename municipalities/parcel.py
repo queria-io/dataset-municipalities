@@ -283,13 +283,14 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
     town_separator = layout.get("town_separator")
+    non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
         original = "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
         value = normalize_chiban(original)
-        if not re.search(r"\d", value):  # roads, water and the like carry no 地番
+        if not re.search(r"\d", value) or value.startswith(non_parcel_prefixes):
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
