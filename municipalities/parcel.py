@@ -16,7 +16,7 @@ from pathlib import Path
 
 from municipalities.judge import Issue, Result
 
-VECTOR = ("ZIP", "SHP", "GEOJSON")
+VECTOR = ("ZIP", "7Z", "SHP", "GEOJSON")
 # Column names publishers use, in the order they are tried
 TOWN = ["町字", "町字名", "AZANAME", "大字名", "町丁目名", "町名", "ooaza", "azastring", "大字コード"]
 CHIBAN = ["地番", "表示地番", "表示文字列", "Chiban", "CHIBAN", "chibanstring", "chibanstri", "TXTCD"]
@@ -97,9 +97,23 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tu
     """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
     if format == "GEOJSON" and data[:2] != b"PK":
         return [_records_geojson(data)]
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        members = [name for name in z.namelist() if Path(name).stem == layer] if layer else None
-        z.extractall(workdir, members)
+    if format == "7Z":
+        import py7zr
+
+        extensions = {".shp", ".shx", ".dbf", ".prj", ".cpg", ".geojson", ".json"}
+        with py7zr.SevenZipFile(io.BytesIO(data)) as archive:
+            members = [
+                entry.filename
+                for entry in archive.list()
+                if entry.is_file and not entry.is_symlink
+                and Path(entry.filename).suffix.lower() in extensions
+                and (not layer or Path(entry.filename).stem == layer)
+            ]
+            archive.extract(workdir, targets=members)
+    else:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            members = [name for name in archive.namelist() if Path(name).stem == layer] if layer else None
+            archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
             for p in paths]

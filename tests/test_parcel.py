@@ -196,3 +196,17 @@ def test_town_code_width_matches_numeric_and_zero_padded_codes():
     result = parcel.judge(ITEM, polygons, "ZIP", "072010",
                           layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
     assert [row["町字"] for row in result.rows] == ["新町", "新町"]
+
+
+def test_shapefile_in_7z_archive():
+    import py7zr
+
+    data = shp_zip(["ANAME", "DNO"], [["太白一丁目", "12-3"]])
+    compressed = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as source, py7zr.SevenZipFile(compressed, "w") as target:
+        for name in source.namelist():
+            target.writestr(source.read(name), f"nested/{name}")
+
+    result = parcel.judge(ITEM, compressed.getvalue(), "7Z", "041009",
+                          layout={"layer": "fude", "town_code": "ANAME", "chiban": ["DNO"]})
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("太白一丁目", "12-3")]
