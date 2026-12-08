@@ -104,6 +104,8 @@ def theme(item: dict, table_doc: dict) -> None:
         "language": "ja",
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
     }
+    if source_note := item.get("source_note"):
+        doc["description"] += "\n\n" + source_note
     write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 

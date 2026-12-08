@@ -37,6 +37,11 @@
   # 定義書の無い項目。GIS のデータ（Shapefile・GeoJSON）を municipalities/parcel.py で読んで判定する
   kind: parcel_map
   basis: 共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし
+  source_note: >-
+    秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図
+    (https://opendata.pref.saitama.lg.jp/datasets/3529)
+    の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。
+    自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -89,6 +94,7 @@
     - {lg_code: '112186', url: 'https://opendata.pref.saitama.lg.jp/resource_download/7492', format: ZIP, title: 深谷市 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/1923', license: 公共データ利用規約 1.0}
     - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:30165'}
     - {lg_code: '072044', url: 'https://www.city.iwaki.lg.jp/chibansankouzu/chibansankouzu.zip', format: ZIP, title: いわき市 地番参考図, page_url: 'https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
+    - {lg_code: '112071', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9089', format: ZIP, title: 秩父市 地番参考図（土地筆界）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3529', license: 公共データ利用規約 1.0}
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
@@ -110,6 +116,8 @@
     - {lg_code: '342076', town_code: KOAZA_小字}
     - {lg_code: '162043', repair_self_touching_rings: true}
     - {lg_code: '092029', town_code: 大字名称}
+    - {lg_code: '112071', town_code: AZACD, chiban: [TXTCD], wkt_precision: 8, repair_self_touching_rings: true,
+       towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
