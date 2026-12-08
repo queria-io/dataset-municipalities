@@ -138,6 +138,17 @@
        url: 'https://data.bodik.jp/ja/dataset/677cbd52-02c7-433a-8269-6ec3151aa222/resource/301d1ba6-8639-4771-bb5c-97e833ff327b/download/.zip',
        format: ZIP, title: 浦安市地図データ 筆－形状（2026年4月1日時点）, page_url: 'https://data.bodik.jp/dataset/_mapshp',
        license: CC BY 4.0, crs: 'EPSG:6677'}
+    - {lg_code: '231002', url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/4368e923-0409-43a3-ad8d-07ac59af73d4/download/20260101_chibansankouzu_sakaeshizeizimusyo.zip',
+       format: ZIP, title: 名古屋市 地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu',
+       license: CC BY 4.0, modified: '2026-01-01',
+       parts: [
+         {town_prefixes: [千種区, 東区, 北区, 中区, 守山区, 名東区], url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/4368e923-0409-43a3-ad8d-07ac59af73d4/download/20260101_chibansankouzu_sakaeshizeizimusyo.zip',
+          sha256: '5bb4b8d60f6d5805db7ffda003a431684eec9b0bca933b8aa74004d83acf00ef'},
+         {town_prefixes: [西区, 中村区, 中川区, 港区], url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/dbf14b0c-43b6-442b-9c6b-b550b87b126d/download/20260101_chibansankouzu_honzinshizeizimusyo.zip',
+          sha256: 'c6f0f7cf5a8ef0bd966468da68d10a0768cf5662385c7568a1c61177f5c8bca4',
+          layout: {town_code: azacd, chiban: [txtcd]}},
+         {town_prefixes: [昭和区, 瑞穂区, 熱田区, 南区, 緑区, 天白区], url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/41b52ba6-c4e1-41a5-b04e-367eceaed77d/download/20260101_chibansankouzu_kanayamashizeizimusyo.zip',
+          sha256: '242f843dadf550add3efcc94863325e18a467f6d09ca7b8956782f7e87e3c9db'}]}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -190,7 +201,11 @@
        towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '122271', town_code: SAFIELD001, chiban: [SAFIELD003, SAFIELD004, SAFIELD005],
        chiban_zero_padding: true, skip_unmapped_town: true, wkt_precision: 8, repair_self_touching_rings: true}
+    - {lg_code: '231002', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
+       non_parcel_pattern: '[0-9]{6,7}-[A-Z]', wkt_precision: 10, repair_self_touching_rings: true,
+       towns: {url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/f8de0226-52b5-44d9-a4fa-0d52b031cbc9/download/20260101_chibansankouzu_tyoutyouko-do.csv',
+               format: CSV, code: 町丁コード－ＣＨ, name: 町丁名漢字－ＮＣ, quoted_lines: true,
+               sha256: 07b8564a5a5d5e19e676339ec90fb30c0bb3f0a8e77ac7ffd33f16aa9087fc9b}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
-    - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}

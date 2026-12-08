@@ -43,6 +43,8 @@ def download(url: str, format: str = "") -> bytes:
 
 
 def _decode(data: bytes) -> tuple[str, str]:
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16"), "utf-16"
     for encoding in ("utf-8-sig", "cp932"):
         try:
             return data.decode(encoding), encoding

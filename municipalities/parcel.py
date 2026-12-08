@@ -5,6 +5,7 @@ GIS data (Shapefile or GeoJSON), whether its terms allow use, and whether it has
 columns of the town and the 地番. Shapes are returned as WKT in longitude and latitude.
 """
 
+import csv
 import io
 import json
 import math
@@ -327,7 +328,8 @@ def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]
 
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
                member: str = "", layer: str = "", code_width: int = 0, *,
-               sheet: str = "", repeated_columns: bool = False) -> dict[str | tuple[str, ...], str]:
+               sheet: str = "", repeated_columns: bool = False,
+               quoted_lines: bool = False) -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -350,7 +352,12 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
         fields = [codes[0], name]
         records = _repeated_town_columns(read.read(data, format, sheet=sheet).rows, codes[0], name)
     else:
-        fields, *records = read.read(data, format, sheet=sheet).rows
+        table = read.read(data, format, sheet=sheet)
+        if quoted_lines:
+            # The publisher quoted each entire CSV record as a single field.
+            fields, *records = [next(csv.reader([line])) for (line,) in filter(None, table.rows)]
+        else:
+            fields, *records = table.rows
     indexes = [fields.index(column) for column in codes]
     name_index = fields.index(name)
     required_index = max(*indexes, name_index)
@@ -419,6 +426,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     code_width = layout.get("town_code_width", 0)
     town_separator = layout.get("town_separator")
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
+    non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
@@ -428,7 +436,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             value = "-".join(filter(None, parts))
         else:
             value = normalize_chiban(original)
-        if not _has_parcel_number(value, non_parcel_prefixes):
+        if (not _has_parcel_number(value, non_parcel_prefixes)
+                or non_parcel_pattern and non_parcel_pattern.fullmatch(value)):
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")

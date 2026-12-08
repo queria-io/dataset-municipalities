@@ -368,6 +368,52 @@ def test_parcel_map_requires_all_parts_and_retains_their_urls(monkeypatch):
         build_city.judge_item({"lg_code": "401307"}, item, date(2026, 12, 8))
 
 
+def test_parcel_parts_use_shared_quoted_utf16_lookup_and_part_field_names(monkeypatch):
+    import hashlib
+
+    from scripts import build_city
+
+    east = "https://example.test/east.zip"
+    west = "https://example.test/west.zip"
+    towns = "https://example.test/towns.csv"
+    source = {"lg_code": "231002", "format": "ZIP", "license": "CC BY 4.0",
+              "page_url": east, "parts": [
+                  {"town_prefixes": ["東区", "北区"], "url": east},
+                  {"town_prefixes": ["西区"], "url": west,
+                   "layout": {"town_code": "azacd", "chiban": ["txtcd"]}},
+              ]}
+    layout = {"lg_code": "231002", "town_code": "AZACD", "chiban": ["TXTCD"],
+              "non_parcel_pattern": r"[0-9]{6,7}-[A-Z]",
+              "towns": {"url": towns, "format": "CSV", "code": "町丁コード", "name": "町丁名",
+                        "quoted_lines": True}}
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source], "layouts": [layout]}
+    files = {
+        east: shp_zip(["AZACD", "TXTCD"], [["01", "123"], ["02", "12-イ"], ["01", "9876543-A"]]),
+        west: shp_zip(["azacd", "txtcd"], [["03", "456"]]),
+        towns: ('"町丁コード,町丁名"\n"01,東区一丁目"\n"02,北区一丁目"\n"03,西区一丁目"\n').encode("utf-16"),
+    }
+    monkeypatch.setattr(build_city.read, "download", lambda url, format: files[url])
+
+    _, result = build_city.judge_item({"lg_code": "231002"}, item, date(2026, 12, 9))
+    assert [(r["町字"], r["地番"], r["_source_url"]) for r in result.rows] == [
+        ("東区一丁目", "123", east), ("北区一丁目", "12-イ", east), ("西区一丁目", "456", west),
+    ]
+    files[east] = shp_zip(["AZACD", "TXTCD"], [["01", "123"]])
+    with pytest.raises(ValueError, match="北区"):
+        build_city.judge_item({"lg_code": "231002"}, item, date(2026, 12, 9))
+
+    source["parts"][0]["sha256"] = hashlib.sha256(files[east]).hexdigest()
+    files[east] = shp_zip(["AZACD", "TXTCD"], [["01", "123"], ["02", "12-イ"]])
+    with pytest.raises(ValueError, match="checksum changed"):
+        build_city.judge_item({"lg_code": "231002"}, item, date(2026, 12, 9))
+
+    source["parts"][0].pop("sha256")
+    layout["towns"]["sha256"] = hashlib.sha256(files[towns]).hexdigest()
+    files[towns] = files[towns].decode("utf-16").replace("北区一丁目", "北区二丁目").encode("utf-16")
+    with pytest.raises(ValueError, match="checksum changed"):
+        build_city.judge_item({"lg_code": "231002"}, item, date(2026, 12, 9))
+
+
 def test_shapefile_in_7z_archive():
     import py7zr
 
