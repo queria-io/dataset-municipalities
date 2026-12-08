@@ -24,11 +24,13 @@ import json
 import re
 import sys
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
+from pathlib import Path
 
-USER_AGENT = "queria-build (+https://queria.io)"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from municipalities import site  # noqa: E402
+
 TYPES = {"prefecture", "municipality", "designated_city", "special_ward"}
 OPEN_DATA = re.compile(r"オープンデータ|open[-_ ]?data|データカタログ|data[-_ ]?catalog", re.I)
 ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
@@ -40,13 +42,8 @@ IGNORED = re.compile(
 
 
 def fetch(url: str) -> tuple[str, str]:
-    """The final URL and the page text; empty when the page did not open."""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.geturl(), r.read(2_000_000).decode("utf-8", errors="replace")
-    except Exception:
-        return "", ""
+    """The final URL and the page text; empty when the page did not open or robots.txt disallows it."""
+    return site.get(url, limit=2_000_000)
 
 
 def host(url: str) -> str:
@@ -157,17 +154,8 @@ def discover(top_url: str, dead: list[str]) -> tuple[list[str], str]:
         _, page = fetch(origin + path)
         if page and OPEN_DATA.search(title_of(page)):
             return [origin + path], "path"
-    found = [u for u in sitemap(origin) if OPEN_DATA.search(u) or u.rsplit("/", 1)[-1] in moved]
+    found = site.sitemap(origin, lambda u: bool(OPEN_DATA.search(u)) or u.rsplit("/", 1)[-1] in moved, children=30)
     return sorted(found, key=len)[:3], "sitemap"
-
-
-def sitemap(origin: str) -> list[str]:
-    """The page URLs of /sitemap.xml, following a sitemap index one level."""
-    _, text = fetch(origin + "/sitemap.xml")
-    locs = re.findall(r"<loc>\s*([^<\s]+)", text)
-    if "<sitemapindex" not in text:
-        return locs
-    return [u for child in locs[:30] for u in re.findall(r"<loc>\s*([^<\s]+)", fetch(child)[1])]
 
 
 CATALOGS = ("ckan", "dataeye", "shirasagi", "arcgis")

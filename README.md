@@ -29,6 +29,7 @@
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
+| `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類（試作。データセットはまだ作らない） |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
@@ -80,7 +81,6 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う
-- robots.txt はこの巡回と同じ User-Agent で読む（既定の User-Agent を 403 で拒むサイトがあり、そのまま読むと全ページを禁止と解釈するため）
 - 題名かパンくずにその語を含むページだけを辿る。リンクは、語を含むものか、そのページと同じディレクトリの下にあるものだけを開く
 - 題名を `RULES` のキーワードで順に判定し、最初に一致した規則を `rule` 列に残す。要綱・様式・申請書などは集めない
 - 集める種類へのリンクを 5 つ以上持つページは一覧（`list`）とし、そのリンクも 1 件ずつ（`link`）にする。8 文字未満のリンク（「公告文」など）は除く

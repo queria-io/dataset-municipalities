@@ -1,0 +1,121 @@
+"""Reading governments' websites politely, shared by the catalog search and the notices crawl.
+
+Every request to a host follows its robots.txt (read with our own User-Agent) and waits
+WAIT seconds after the previous request to that host. Hosts are read in parallel, one
+request at a time each. The wait is spent only on the network: callers cache what they reuse.
+"""
+
+import html
+import re
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+from collections.abc import Callable
+from functools import cache
+
+USER_AGENT = "queria-build (+https://queria.io)"
+WAIT = 2.0
+# A link with a fragment counts; a link to a fragment of the same page does not
+ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#][^\"']*)[\"'][^>]*>(.*?)</a>", re.I | re.S)
+
+
+def host(url: str) -> str:
+    return urllib.parse.urlparse(url).hostname or ""
+
+
+def origin(url: str) -> str:
+    p = urllib.parse.urlparse(url)
+    return f"{p.scheme}://{p.netloc}"
+
+
+class _Host:
+    def __init__(self, origin: str):
+        self.lock = threading.Lock()
+        self.last = 0.0
+        self.robots = urllib.robotparser.RobotFileParser()
+        # RobotFileParser.read() asks with urllib's default User-Agent, which some sites refuse
+        # with 403; read() takes that as "disallow everything"
+        req = urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                self.robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
+        except urllib.error.HTTPError as e:
+            self.robots.disallow_all = e.code in (401, 403)
+            self.robots.allow_all = not self.robots.disallow_all
+        except Exception:
+            self.robots.allow_all = True
+        self.last = time.monotonic()
+
+
+_hosts: dict[str, _Host] = {}
+_hosts_lock = threading.Lock()
+
+
+def _host(url: str) -> _Host:
+    key = origin(url)
+    with _hosts_lock:
+        if key not in _hosts:
+            _hosts[key] = _Host(key)
+        return _hosts[key]
+
+
+def get(url: str, html_only: bool = False, limit: int = 5_000_000) -> tuple[str, str]:
+    """The final URL and the text; empty when robots.txt disallows it, it is not opened,
+    or html_only and it is not HTML."""
+    h = _host(url)
+    if not h.robots.can_fetch(USER_AGENT, url):
+        return "", ""
+    with h.lock:
+        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if html_only and "html" not in r.headers.get("content-type", ""):
+                    return "", ""
+                raw = r.read(limit)
+                charset = r.headers.get_content_charset() or (
+                    m[1].decode() if (m := re.search(rb"charset=[\"']?([\w-]+)", raw[:2000])) else "utf-8"
+                )
+                return r.geturl(), raw.decode(charset, errors="replace")
+        except Exception:
+            return "", ""
+        finally:
+            h.last = time.monotonic()
+
+
+def text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def anchors(base: str, page: str) -> list[tuple[str, str]]:
+    """The links of a page with their text, absolute and without fragments."""
+    links = [(urllib.parse.urljoin(base, html.unescape(h.strip())), text(t)) for h, t in ANCHOR.findall(page)]
+    return [(u.split("#")[0], t) for u, t in links if u.startswith("http")]
+
+
+def locs(xml: str) -> list[str]:
+    return re.findall(r"<loc>\s*([^<\s]+)", xml)
+
+
+@cache
+def _sitemap_index(site_origin: str) -> tuple[bool, tuple[str, ...]]:
+    xml = get(site_origin + "/sitemap.xml")[1]
+    return "<sitemapindex" in xml, tuple(locs(xml))
+
+
+def sitemap(site_origin: str, wanted: Callable[[str], bool], children: int = 10) -> list[str]:
+    """The URLs of /sitemap.xml that wanted() accepts.
+
+    A sitemap index is followed one level, the wanted child sitemaps first. A site that keeps one
+    sitemap per directory names the directory in the child's URL, so a wanted child also stands
+    for its directory.
+    """
+    is_index, found = _sitemap_index(site_origin)
+    if not is_index:
+        return [u for u in found if wanted(u)]
+    first = sorted(found, key=lambda u: not wanted(u))[:children]
+    dirs = [re.sub(r"[^/]*\.xml(\.gz)?$", "", u) for u in found if wanted(u)]
+    return dirs + [u for c in first for u in locs(get(c)[1]) if wanted(u)]

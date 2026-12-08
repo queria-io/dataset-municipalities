@@ -21,6 +21,8 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
+from municipalities import site
+
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
 # dataeye catalogs on their own domains
@@ -315,12 +317,10 @@ ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I |
 def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
     (a table often names the data in one cell and links it from another)."""
-    # A website's page is read once, without the waits a catalog's API is given
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            page = r.read(5_000_000).decode("utf-8", errors="replace")
-    except Exception:
+    # Read once per build (cached), following robots.txt and the wait between requests to the
+    # website; a cached page spends no wait
+    page = site.get(url)[1]
+    if not page:
         return "", []
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
