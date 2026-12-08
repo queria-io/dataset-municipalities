@@ -175,6 +175,20 @@ def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
     assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))
 
 
+def test_town_names_reads_the_workbook_from_a_nested_zip_member():
+    book = Workbook()
+    book.active.append(["大字コード", "大字名称"])
+    book.active.append([101, "佐用"])
+    table = io.BytesIO()
+    book.save(table)
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("配布データ/大字コード表.xlsx", table.getvalue())
+    assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名称",
+                             member="大字コード表.xlsx") == {"101": "佐用"}
+
+
+
 def test_town_code_width_matches_numeric_and_zero_padded_codes():
     towns_data = shp_zip(["AZAC", "AZACNAM"], [["731", "新町"]])
     towns = parcel.town_names(towns_data, "ZIP", "AZAC", "AZACNAM", code_width=6)
