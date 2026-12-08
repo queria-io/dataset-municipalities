@@ -21,22 +21,6 @@ jobs:
       - name: Tests of a municipality's own pipelines
         run: |
           for d in cities/*/tests/pipelines; do (cd "${d%/tests/pipelines}" && PYTHONPATH=. uv run --with pytest pytest -q -p no:cacheprovider tests/pipelines); done
-      - name: Check Nakano catalog access on the GitHub runner
-        if: github.head_ref == 'codex/nakano-residential-register'
-        working-directory: cities/tokyo_nakano
-        env:
-          PYTHONPATH: ../..
-        run: |
-          uv run python fetch.py
-          uv run python - <<'PY'
-          from pathlib import Path
-          import csv
-          for path in sorted(Path('data/residential').glob('*.csv')):
-              with path.open() as file:
-                  rows = csv.reader(file)
-                  next(rows)
-                  print(path.name, sum(1 for _ in rows))
-          PY
       - name: Generated files are up to date
         run: uv run python scripts/generate.py && git diff --exit-code
       - name: Models follow the layers
