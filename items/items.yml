@@ -77,6 +77,7 @@
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
+    - {lg_code: '162043', url: 'https://www.city.uozu.toyama.jp/attach/EDIT/080/080401.zip', format: ZIP, title: 魚津市 令和8年地番参考図, page_url: 'https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403', license: 公共データ利用規約 1.0}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）

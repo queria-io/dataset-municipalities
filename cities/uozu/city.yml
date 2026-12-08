@@ -1,0 +1,7 @@
+description: >-
+  地番参考図の原典は魚津市が公開する令和8年1月1日時点の地番参考図
+  (https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403) です。
+  Queria が列と座標形式を共通の仕様にそろえました。
+  公共データ利用規約1.0と配布ページに記載された市の利用条件が適用されます。
+licenses:
+- LicenseRef-PDL-1.0
