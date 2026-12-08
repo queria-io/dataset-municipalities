@@ -186,3 +186,13 @@ def test_town_names_reads_the_workbook_from_a_nested_zip_member():
         archive.writestr("配布データ/大字コード表.xlsx", table.getvalue())
     assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名称",
                              member="大字コード表.xlsx") == {"101": "佐用"}
+
+
+
+def test_town_code_width_matches_numeric_and_zero_padded_codes():
+    towns_data = shp_zip(["AZAC", "AZACNAM"], [["731", "新町"]])
+    towns = parcel.town_names(towns_data, "ZIP", "AZAC", "AZACNAM", code_width=6)
+    polygons = shp_zip(["AZACD", "TXTCD"], [["00731", "123"], ["000731", "124"]])
+    result = parcel.judge(ITEM, polygons, "ZIP", "072010",
+                          layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
+    assert [row["町字"] for row in result.rows] == ["新町", "新町"]
