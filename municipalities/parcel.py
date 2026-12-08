@@ -7,6 +7,7 @@ columns of the town and the 地番. Shapes are returned as WKT in longitude and 
 
 import io
 import json
+import math
 import re
 import tempfile
 import unicodedata
@@ -92,7 +93,26 @@ def _layers(data: bytes, format: str, workdir: Path) -> list[tuple[list[str], li
             for p in paths]
 
 
-def _to_wgs84(geometries: list[dict], crs: str, wkt_precision: int = 7) -> list[str]:
+def _repair_self_touching_rings(shapes: list) -> dict[int, object]:
+    """Split self-touching rings into a shell and holes when their boundary and area agree."""
+    import shapely
+
+    repairs = {}
+    for i, reason in enumerate(shapely.is_valid_reason(shapes)):
+        if not reason or not reason.startswith("Ring Self-intersection"):
+            continue
+        geometry = shapes[i]
+        if geometry.geom_type != "Polygon":
+            continue
+        candidate = shapely.make_valid(geometry)
+        if (candidate.geom_type == "Polygon" and candidate.is_valid
+                and candidate.boundary.equals(geometry.boundary)
+                and math.isclose(candidate.area, geometry.area, rel_tol=1e-12)):
+            repairs[i] = candidate
+    return repairs
+
+
+def _to_wgs84(geometries: list[dict], crs: str, repair_rings: bool, wkt_precision: int = 7) -> tuple[list[str], set[int]]:
     import numpy as np
     import pyproj
     import shapely
@@ -100,11 +120,28 @@ def _to_wgs84(geometries: list[dict], crs: str, wkt_precision: int = 7) -> list[
 
     shapes = [shape(g) if g and g.get("coordinates") else None for g in geometries]
     source = pyproj.CRS.from_user_input(crs)
-    if not source.equals(pyproj.CRS.from_epsg(4326), ignore_axis_order=True):
-        t = pyproj.Transformer.from_crs(source, 4326, always_xy=True)
-        shapes = [shapely.transform(s, lambda a: np.column_stack(t.transform(a[:, 0], a[:, 1])))
-                  if s is not None else None for s in shapes]
-    return [shapely.to_wkt(s, rounding_precision=wkt_precision) if s is not None else "" for s in shapes]
+    target = pyproj.CRS.from_epsg(4326)
+    transformer = (None if source.equals(target, ignore_axis_order=True)
+                   else pyproj.Transformer.from_crs(source, target, always_xy=True))
+
+    def to_wkt(geometry):
+        if geometry is None:
+            return ""
+        if transformer is not None:
+            geometry = shapely.transform(
+                geometry, lambda a: np.column_stack(transformer.transform(a[:, 0], a[:, 1]))
+            )
+        return shapely.to_wkt(geometry, rounding_precision=wkt_precision)
+
+    wkt = [to_wkt(geometry) for geometry in shapes]
+    repaired = set()
+    if repair_rings:
+        for i, candidate in _repair_self_touching_rings(shapes).items():
+            fixed_wkt = to_wkt(candidate)
+            if shapely.from_wkt(fixed_wkt).is_valid:
+                wkt[i] = fixed_wkt
+                repaired.add(i)
+    return wkt, repaired
 
 
 def _degrees(geometries: list[dict]) -> bool:
@@ -155,7 +192,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     """Judge a published parcel map. crs is the source's coordinate system when its file has none.
 
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
-    town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-')."""
+    town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
+    A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
@@ -185,23 +223,31 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if town is None:
         return Result(issues, names, [])
-    wkt = _to_wgs84(geometries, used, layout.get("wkt_precision", 7))
+    wkt, repaired = _to_wgs84(
+        geometries, used, layout.get("repair_self_touching_rings", False), layout.get("wkt_precision", 7)
+    )
     i_town = fields.index(town)
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     out = []
-    for (record, _), shape in zip(rows, wkt):
+    for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
         original = "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
         value = normalize_chiban(original)
         if not re.search(r"\d", value):  # roads, water and the like carry no 地番
             continue
         name = towns.get(_code(record[i_town]), "") if towns is not None else _text(record[i_town])
+        fixes = ["chiban_format"] if value != original else []
+        if i in repaired:
+            fixes.append("parcel_ring_repaired")
         out.append({"全国地方公共団体コード": publisher,
                     "町字": name,
                     "地番": value, "形状": shape,
-                    "_fixes": ["chiban_format"] if value != original else []})
-    changed = sum(bool(r["_fixes"]) for r in out)
+                    "_fixes": fixes})
+    changed = sum("chiban_format" in r["_fixes"] for r in out)
     if changed:
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
+    repaired_count = sum("parcel_ring_repaired" in r["_fixes"] for r in out)
+    if repaired_count:
+        issues.append(Issue("parcel_ring_repaired", column="形状", count=repaired_count, fixed=True))
     return Result(issues, names, out)
