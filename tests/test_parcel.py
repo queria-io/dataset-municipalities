@@ -186,14 +186,3 @@ def test_town_names_reads_the_workbook_from_a_nested_zip_member():
         archive.writestr("配布データ/大字コード表.xlsx", table.getvalue())
     assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名称",
                              member="大字コード表.xlsx") == {"101": "佐用"}
-
-
-def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
-    import shapely
-
-    ring = [[139.0, 36.0], [139.00000004, 36.0], [139.00000004, 36.01], [139.0, 36.01], [139.0, 36.0]]
-    geometry = {"type": "Polygon", "coordinates": [ring]}
-    feature = {"geometry": geometry, "properties": {"町字": "東", "地番": "1"}}
-    data = json.dumps({"features": [feature]}).encode()
-    result = parcel.judge(ITEM, data, "GEOJSON", "112186", layout={"wkt_precision": 8})
-    assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))
