@@ -42,6 +42,13 @@
     (https://opendata.pref.saitama.lg.jp/datasets/3529)
     の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。
     自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
+
+    加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」
+    [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。
+    同梱の大字界から大字名を付け、地番と座標の形式をそろえています。
+    筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。
+    [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
+    [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -120,9 +127,26 @@
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
     - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
+    - {lg_code: '082228', url: 'https://www.city.kashima.ibaraki.jp/uploaded/attachment/67461.zip', format: ZIP,
+       title: 鹿嶋市 地番現況図, page_url: 'https://www.city.kashima.ibaraki.jp/site/opendate/94184.html',
+       license: CC BY 4.0, modified: '2026-10-01'}
+    - {lg_code: '282103', url: 'https://opendata-api-kakogawa.jp/ckan/dataset/23514c57-f4ff-489f-82e7-332dbcf97e76/resource/6be9d54b-abff-43a9-802e-e92036daa18b/download/r8_parcel-map.zip',
+       format: ZIP, title: 令和8年度 加古川市地番参考図（土地家屋図）データ,
+       page_url: 'https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/6be9d54b-abff-43a9-802e-e92036daa18b',
+       license: CC BY 4.0, modified: '2026-08-25'}
+    - {lg_code: '122271',
+       url: 'https://data.bodik.jp/ja/dataset/677cbd52-02c7-433a-8269-6ec3151aa222/resource/301d1ba6-8639-4771-bb5c-97e833ff327b/download/.zip',
+       format: ZIP, title: 浦安市地図データ 筆－形状（2026年4月1日時点）, page_url: 'https://data.bodik.jp/dataset/_mapshp',
+       license: CC BY 4.0, crs: 'EPSG:6677'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '082228', layer: 固定資産筆, point_layer: 固定資産地番,
+       town_code: 所在コード, town_code_width: 2, chiban: [表示文字列], wkt_precision: 10,
+       towns: {member: データファイル定義書.xlsx, format: XLSX, sheet: 所在コード(字コード),
+               code: コード, name: 名称, repeated_columns: true}}
+    - {lg_code: '282103', layer: TOCHI, town_code: ATR1, town_code_width: 4, chiban: [TXTCODE1], wkt_precision: 12,
+       remove_degenerate_holes: true, towns: {format: ZIP, layer: OOAZA, code: ATR1, name: NAME}}
     - {lg_code: '132110', layer: 固定資産土地, town_code: 字コード, town_code_width: 3, wkt_precision: 8,
        chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4],
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
@@ -164,6 +188,8 @@
     - {lg_code: '092029', town_code: 大字名称}
     - {lg_code: '112071', town_code: AZACD, chiban: [TXTCD], wkt_precision: 8, repair_self_touching_rings: true,
        towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
+    - {lg_code: '122271', town_code: SAFIELD001, chiban: [SAFIELD003, SAFIELD004, SAFIELD005],
+       chiban_zero_padding: true, skip_unmapped_town: true, wkt_precision: 8, repair_self_touching_rings: true}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}

@@ -9,6 +9,7 @@ import io
 import json
 import math
 import re
+import struct
 import tempfile
 import unicodedata
 import zipfile
@@ -57,7 +58,34 @@ def _column(names: list[str], candidates: list[str]) -> str | None:
     return next((by_normal[c.lower()] for c in candidates if c.lower() in by_normal), None)
 
 
-def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
+def _indexed_shape_records(path: Path, reader) -> list[tuple[list, dict | None]]:
+    """Read indexed records when pyshp rejects a polygon with zero parts and points."""
+    import shapefile
+
+    index = path.with_suffix(".shx").read_bytes()
+    rows = []
+    with path.open("rb") as shp:
+        for record in reader.iterRecords():
+            try:
+                geometry = reader.shape(record.oid)
+            except shapefile.ShapefileException:
+                # SHX entries are 8 bytes: offset and record length, both in 16-bit words.
+                position = 100 + 8 * record.oid
+                offset, length = struct.unpack_from(">II", index, position)
+                shp.seek(2 * offset)
+                header = shp.read(8)
+                body = shp.read(44)
+                if (len(header) != 8 or len(body) != 44 or length != 22
+                        or struct.unpack(">II", header)[1] != length
+                        or struct.unpack_from("<I", body)[0] != shapefile.POLYGON
+                        or struct.unpack_from("<II", body, 36) != (0, 0)):
+                    raise
+                geometry = None
+            rows.append((list(record), geometry.__geo_interface__ if geometry and geometry.points else None))
+    return rows
+
+
+def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict | None]], str]:
     """Fields, (record, geometry) pairs and the .prj text of a Shapefile."""
     import shapefile
 
@@ -65,10 +93,19 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
         try:
             with shapefile.Reader(str(path), encoding=encoding) as r:
                 names = [f[0] for f in r.fields[1:]]
-                rows = [(list(sr.record), sr.shape.__geo_interface__) for sr in r.iterShapeRecords()]
+                try:
+                    rows = [
+                        (list(sr.record), sr.shape.__geo_interface__ if sr.shape.points else None)
+                        for sr in r.iterShapeRecords()
+                    ]
+                except shapefile.ShapefileException:
+                    if not path.with_suffix(".shx").is_file():
+                        raise
+                    rows = _indexed_shape_records(path, r)
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
-            continue
+            if encoding == "cp932":
+                raise
     prj_file = path.with_suffix(".prj")
     projection = ""
     if prj_file.exists():
@@ -143,7 +180,24 @@ def _repair_self_touching_rings(shapes: list) -> dict[int, object]:
     return repairs
 
 
-def _to_wgs84(geometries: list[dict], crs: str, repair_rings: bool, wkt_precision: int = 7) -> tuple[list[str], set[int]]:
+def _remove_degenerate_holes(shapes: list) -> dict[int, object]:
+    """Remove only interior rings with fewer than three distinct vertices."""
+    from shapely.geometry import Polygon
+
+    repairs = {}
+    for i, geometry in enumerate(shapes):
+        if geometry is None or geometry.geom_type != "Polygon" or not geometry.interiors:
+            continue
+        retained = [ring for ring in geometry.interiors if len(set(ring.coords)) >= 3]
+        if len(retained) == len(geometry.interiors):
+            continue
+        candidate = Polygon(geometry.exterior, retained)
+        if candidate.is_valid and math.isclose(candidate.area, geometry.area, rel_tol=1e-12):
+            repairs[i] = candidate
+    return repairs
+
+
+def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[list[str], dict[int, str]]:
     import numpy as np
     import pyproj
     import shapely
@@ -162,16 +216,21 @@ def _to_wgs84(geometries: list[dict], crs: str, repair_rings: bool, wkt_precisio
             geometry = shapely.transform(
                 geometry, lambda a: np.column_stack(transformer.transform(a[:, 0], a[:, 1]))
             )
-        return shapely.to_wkt(geometry, rounding_precision=wkt_precision)
+        return shapely.to_wkt(geometry, rounding_precision=layout.get("wkt_precision", 7))
 
     wkt = [to_wkt(geometry) for geometry in shapes]
-    repaired = set()
-    if repair_rings:
-        for i, candidate in _repair_self_touching_rings(shapes).items():
+    repaired = {}
+    repairs = []
+    if layout.get("repair_self_touching_rings"):
+        repairs.append(("parcel_ring_repaired", _repair_self_touching_rings(shapes)))
+    if layout.get("remove_degenerate_holes"):
+        repairs.append(("parcel_degenerate_hole_removed", _remove_degenerate_holes(shapes)))
+    for label, candidates in repairs:
+        for i, candidate in candidates.items():
             fixed_wkt = to_wkt(candidate)
             if shapely.from_wkt(fixed_wkt).is_valid:
                 wkt[i] = fixed_wkt
-                repaired.add(i)
+                repaired[i] = label
     return wkt, repaired
 
 
@@ -204,9 +263,71 @@ def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple
     return parts[0] if len(parts) == 1 else parts
 
 
+def _chiban_text(record: list, indexes: list[int]) -> str:
+    parts = [_text(record[i]) for i in indexes]
+    return "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
+
+
+def _has_parcel_number(value: str, non_parcel_prefixes: tuple[str, ...]) -> bool:
+    return bool(re.search(r"\d", value)) and not value.startswith(non_parcel_prefixes)
+
+
+def _join_parcel_points(
+    data: bytes, format: str, workdir: Path, layout: dict
+) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Attach numbered point records to the polygons that uniquely contain them."""
+    import pyproj
+    from shapely import STRtree
+    from shapely.geometry import shape
+
+    [(_, parcel_rows, parcel_prj)] = _layers(data, format, workdir / "parcels", layout["layer"])
+    [(fields, point_rows, point_prj)] = _layers(data, format, workdir / "points", layout["point_layer"])
+    if not parcel_prj or not point_prj or not pyproj.CRS(parcel_prj).equals(pyproj.CRS(point_prj)):
+        raise ValueError("Parcel and point layers must declare the same coordinate system")
+    if not _polygons(parcel_rows):
+        raise ValueError("Parcel layer has no polygons")
+
+    indexes = [fields.index(column) for column in layout["chiban"]]
+    prefixes = tuple(layout.get("non_parcel_prefixes", ()))
+    labels = [
+        (record, shape(geometry))
+        for record, geometry in point_rows
+        if _has_parcel_number(normalize_chiban(_chiban_text(record, indexes)), prefixes)
+    ]
+    if not labels or any(point.geom_type != "Point" or point.is_empty for _, point in labels):
+        raise ValueError("Numbered parcel labels must be nonempty points")
+
+    geometries = [geometry for _, geometry in parcel_rows]
+    tree = STRtree([shape(g) if g and g.get("coordinates") else None for g in geometries])
+    point_indexes, parcel_indexes = tree.query([point for _, point in labels], predicate="within")
+    if len(set(point_indexes)) != len(labels) or len(point_indexes) != len(labels):
+        raise ValueError("A numbered point does not lie strictly within exactly one parcel")
+    if len(set(parcel_indexes)) != len(parcel_indexes):
+        raise ValueError("Multiple numbered points lie in the same parcel")
+    return fields, [(labels[i][0], geometries[j]) for i, j in zip(point_indexes, parcel_indexes)], parcel_prj
+
+
+def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
+    """Stack a code table whose headings repeat in side-by-side blocks."""
+    header_index = next((i for i, row in enumerate(rows) if code in row and name in row), None)
+    if header_index is None:
+        raise ValueError("Town code and name headings are missing")
+    fields = rows[header_index]
+    code_cols = [i for i, col in enumerate(fields) if col == code]
+    name_cols = [i for i, col in enumerate(fields) if col == name]
+    if len(code_cols) != len(name_cols):
+        raise ValueError("Repeated town code and name headings are unpaired")
+    return [
+        [row[i], row[j]]
+        for row in rows[header_index + 1 :]
+        for i, j in zip(code_cols, name_cols)
+        if max(i, j) < len(row) and _text(row[i]) and _text(row[j])
+    ]
+
+
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
                member: str = "", layer: str = "", code_width: int = 0, *,
-               sheet: str = "") -> dict[str | tuple[str, ...], str]:
+               sheet: str = "", repeated_columns: bool = False) -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -223,6 +344,11 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
             layers = _layers(data, format, Path(tmp), layer)
         fields, rows, _ = next(layer for layer in layers if set(codes + [name]) <= set(layer[0]))
         records = [record for record, _ in rows]
+    elif repeated_columns:
+        if len(codes) != 1:
+            raise ValueError("Repeating town tables support one code column per block")
+        fields = [codes[0], name]
+        records = _repeated_town_columns(read.read(data, format, sheet=sheet).rows, codes[0], name)
     else:
         fields, *records = read.read(data, format, sheet=sheet).rows
     indexes = [fields.index(column) for column in codes]
@@ -234,7 +360,7 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
             continue
         key = _town_key(record, indexes, code_width)
         value = _text(record[name_index])
-        if key in result and result[key] != value and (len(codes) > 1 or code_width):
+        if key in result and result[key] != value and (len(codes) > 1 or code_width or repeated_columns):
             raise ValueError(f"Conflicting town names for code {key}")
         result[key] = value
     return result
@@ -246,14 +372,19 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
 
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
+    point_layer supplies the town and parcel number from points contained in the parcel layer.
     town_separator joins town name components when the source names them in separate columns.
+    chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
     with tempfile.TemporaryDirectory() as tmp:
-        layers = _layers(data, format, Path(tmp), layout.get("layer", ""))
+        if layout.get("point_layer"):
+            layers = [_join_parcel_points(data, format, Path(tmp), layout)]
+        else:
+            layers = _layers(data, format, Path(tmp), layout.get("layer", ""))
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
     # and the most features among those
     has_chiban = (lambda f: set(layout["chiban"]) <= set(f)) if "chiban" in layout else (lambda f: _column(f, CHIBAN))
@@ -281,9 +412,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if not town_columns:
         return Result(issues, names, [])
-    wkt, repaired = _to_wgs84(
-        geometries, used, layout.get("repair_self_touching_rings", False), layout.get("wkt_precision", 7)
-    )
+    wkt, repaired = _to_wgs84(geometries, used, layout)
     i_town = [fields.index(column) for column in town_columns]
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
@@ -293,34 +422,45 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
-        parts = [_text(record[i]) for i in i_chiban]
-        original = "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
-        value = normalize_chiban(original)
-        if not re.search(r"\d", value) or value.startswith(non_parcel_prefixes):
+        original = _chiban_text(record, i_chiban)
+        if layout.get("chiban_zero_padding"):
+            parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
+            value = "-".join(filter(None, parts))
+        else:
+            value = normalize_chiban(original)
+        if not _has_parcel_number(value, non_parcel_prefixes):
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
-            if not name and layout.get("skip_unmapped_town"):
-                unmapped_towns += 1
-                continue
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
             name = town_separator.join(component for component in components if component)
         else:
             name = _text(record[i_town[0]])
+        if not name and layout.get("skip_unmapped_town"):
+            unmapped_towns += 1
+            continue
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
-            fixes.append("parcel_ring_repaired")
+            fixes.append(repaired[i])
         out.append({"全国地方公共団体コード": publisher,
                     "町字": name,
                     "地番": value, "形状": shape,
                     "_fixes": fixes})
+    if layout.get("point_layer"):
+        import shapely
+
+        if not all(r["町字"] and r["形状"] for r in out):
+            raise ValueError("A numbered parcel has no town or shape")
+        if not shapely.is_valid(shapely.from_wkt([r["形状"] for r in out])).all():
+            raise ValueError("A numbered parcel has invalid geometry")
     changed = sum("chiban_format" in r["_fixes"] for r in out)
     if changed:
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
-    repaired_count = sum("parcel_ring_repaired" in r["_fixes"] for r in out)
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
-    if repaired_count:
-        issues.append(Issue("parcel_ring_repaired", column="形状", count=repaired_count, fixed=True))
+    for label in dict.fromkeys(repaired.values()):
+        count = sum(label in row["_fixes"] for row in out)
+        if count:
+            issues.append(Issue(label, column="形状", count=count, fixed=True))
     return Result(issues, names, out)

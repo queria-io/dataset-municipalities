@@ -1,5 +1,6 @@
 import io
 import json
+import struct
 import zipfile
 from datetime import date
 
@@ -17,7 +18,7 @@ ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATU
          'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
 
 
-def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8"):
+def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=()):
     """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
@@ -27,8 +28,13 @@ def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8"):
             with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=kind, encoding="cp932") as w:
                 for f in fields:
                     w.field(f, "C", 20)
-                for r in (records * 3 if kind == shapefile.POINT else records):
-                    w.point(-27995, -35995) if kind == shapefile.POINT else w.poly(SQUARE)
+                for i, r in enumerate(records * 3 if kind == shapefile.POINT else records):
+                    if i in null_rows:
+                        w.null()
+                    elif kind == shapefile.POINT:
+                        w.point(-27995, -35995)
+                    else:
+                        w.poly(SQUARE)
                     w.record(*r)
             for ext, buf in (("shp", shp), ("shx", shx), ("dbf", dbf)):
                 z.writestr(f"{name}.{ext}", buf.getvalue())
@@ -46,9 +52,93 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
 
 
+@pytest.mark.parametrize("empty_polygon", [False, True])
+def test_numberless_null_shape_does_not_stop_parcel_import(empty_polygon):
+    data = shp_zip(
+        ["町字名", "地番"], [["東", "1"], ["", ""], ["西", "2"]], null_rows=(1,)
+    )
+    if empty_polygon:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            shp = bytearray(archive.read("fude.shp"))
+            index = bytearray(archive.read("fude.shx"))
+            dbf = archive.read("fude.dbf")
+        empty_offset = 2 * struct.unpack_from(">I", index, 108)[0]
+        # Replace the standard 4-byte null with the source's 44-byte empty polygon.
+        polygon = struct.pack("<i4d2i", shapefile.POLYGON, *([float("nan")] * 4), 0, 0)
+        shp[empty_offset + 8:empty_offset + 12] = polygon
+        struct.pack_into(">I", shp, 24, len(shp) // 2)
+        struct.pack_into(">I", shp, empty_offset + 4, len(polygon) // 2)
+        struct.pack_into(">I", index, 112, len(polygon) // 2)
+        struct.pack_into(">I", index, 116, struct.unpack_from(">I", index, 116)[0] + 20)
+        replaced = io.BytesIO()
+        with zipfile.ZipFile(replaced, "w") as archive:
+            archive.writestr("fude.shp", shp)
+            archive.writestr("fude.shx", index)
+            archive.writestr("fude.dbf", dbf)
+            archive.writestr("fude.prj", ZONE9)
+        data = replaced.getvalue()
+
+    result = parcel.judge(ITEM, data, "ZIP", "282103")
+    assert result.issues == []
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "1"), ("西", "2")]
+    assert all(row["形状"].startswith("POLYGON") for row in result.rows)
+
+
+def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
+    import shapely
+
+    from shapely.geometry import Polygon
+
+    shell = [(0, 0), (10, 0), (10, 10), (0, 10)]
+    valid_hole = [(3, 3), (4, 3), (3, 4)]
+    zero_area_ring = [(0, 0), (1, 1), (0, 0), (0, 0)]
+    original = Polygon(shell, [valid_hole, zero_area_ring])
+    wkt, repaired = parcel._to_wgs84(
+        [original.__geo_interface__], "EPSG:4326", {"remove_degenerate_holes": True}
+    )
+    assert repaired == {0: "parcel_degenerate_hole_removed"}
+    fixed = shapely.from_wkt(wkt[0])
+    assert fixed.is_valid and fixed.area == original.area
+    assert fixed.equals(Polygon(shell, [valid_hole]))
+
+
 def test_polygons_are_chosen_over_label_points():
     data = shp_zip(["町字名", "地番"], [["東", "1"]], labels=True)
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
+
+
+@pytest.mark.parametrize("extra_label, error", [
+    (None, None),
+    ([140.02, 36.0], "exactly one parcel"),
+    ([140.021, 36.005], "same parcel"),
+])
+def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
+    def feature(geometry_type, coordinates, **properties):
+        return {"geometry": {"type": geometry_type, "coordinates": coordinates}, "properties": properties}
+
+    def square(x):
+        return feature("Polygon", [[[x, 36], [x, 36.01], [x + 0.01, 36.01],
+                                     [x + 0.01, 36], [x, 36]]])
+
+    points = [
+        feature("Point", [140.025, 36.005], 町字="東", 地番="2"),
+        feature("Point", [140.005, 36.005], 町字="西", 地番="１"),
+        feature("Point", [140.1, 36], 町字="", 地番="道"),
+    ]
+    if extra_label:
+        points.append(feature("Point", extra_label, 町字="東", 地番="3"))
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("parcels.geojson", json.dumps({"features": [square(140), square(140.02)]}))
+        archive.writestr("labels.geojson", json.dumps({"features": points}))
+    layout = {"layer": "parcels", "point_layer": "labels", "town_code": "町字", "chiban": ["地番"]}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "082228", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "082228", layout=layout)
+        assert [(row["町字"], row["地番"], row["形状"].split(" ((")[1].split()[0])
+                for row in result.rows] == [("東", "2", "140.02"), ("西", "1", "140")]
 
 
 def test_layout_keeps_named_town_components():
@@ -177,6 +267,18 @@ def test_town_names_can_select_a_named_worksheet():
                              sheet="大字テーブル") == {"011": "小川町一丁目"}
 
 
+def test_town_names_can_stack_parallel_column_groups():
+    workbook = Workbook()
+    workbook.active.append(["所在コード表"])
+    workbook.active.append(["コード", "名称", "よみがな", None, "コード", "名称", "よみがな"])
+    workbook.active.append([1, "大船津", "おおふなつ", None, "40", "神野三丁目", "かの"])
+    workbook.active.append(["02", "爪木", "つまぎ"])
+    data = io.BytesIO()
+    workbook.save(data)
+    result = parcel.town_names(data.getvalue(), "XLSX", "コード", "名称", code_width=2, repeated_columns=True)
+    assert result == {"01": "大船津", "02": "爪木", "40": "神野三丁目"}
+
+
 def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
     polygons = shp_zip(["AZACD", "TXTCD"], [["10", "123"]])
     towns_zip = shp_zip(["AZAC", "AZACNAM"], [["10", "小名浜"]])
@@ -288,3 +390,30 @@ def test_layout_can_exclude_parcels_without_a_town_lookup_match():
     result = parcel.judge(ITEM, data, "ZIP", "012041", layout=layout | {"skip_unmapped_town": True})
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("永山", "12-3")]
     assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [("parcel_town_unmapped", "町字", 1)]
+
+
+def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
+    data = shp_zip(
+        ["SAFIELD001", "SAFIELD003", "SAFIELD004", "SAFIELD005"],
+        [
+            ["舞浜三丁目", "0008", "0193", "0000"],
+            ["舞浜三丁目", "0009", "0000", "0007"],
+            ["舞浜三丁目", "000W", "0000", "0000"],
+            ["", "0154", "0001", "0000"],
+        ],
+    )
+    layout = {
+        "town_code": "SAFIELD001",
+        "chiban": ["SAFIELD003", "SAFIELD004", "SAFIELD005"],
+        "chiban_zero_padding": True,
+        "skip_unmapped_town": True,
+    }
+    result = parcel.judge(ITEM, data, "ZIP", "122271", layout=layout)
+    assert [(row["町字"], row["地番"], row["_fixes"]) for row in result.rows] == [
+        ("舞浜三丁目", "8-193", ["chiban_format"]),
+        ("舞浜三丁目", "9-7", ["chiban_format"]),
+    ]
+    assert [(issue.label, issue.count, issue.fixed) for issue in result.issues] == [
+        ("chiban_format", 2, True),
+        ("parcel_town_unmapped", 1, False),
+    ]
