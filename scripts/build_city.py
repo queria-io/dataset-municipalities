@@ -112,10 +112,14 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                 layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
                                                     member=t.get("member", ""), layer=t.get("layer", ""),
                                                     code_width=layout.get("town_code_width", 0),
-                                                    sheet=t.get("sheet", ""))
+                                                    sheet=t.get("sheet", ""),
+                                                    repeated_columns=t.get("repeated_columns", False))
             return source, parcel.judge(item, data, source.format,
                                         m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+            if layout.get("point_layer"):
+                # A broken spatial join must not replace the published parcel table.
+                raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
     try:

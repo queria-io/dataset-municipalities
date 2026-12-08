@@ -51,6 +51,40 @@ def test_polygons_are_chosen_over_label_points():
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
 
 
+@pytest.mark.parametrize("extra_label, error", [
+    (None, None),
+    ([140.02, 36.0], "exactly one parcel"),
+    ([140.021, 36.005], "same parcel"),
+])
+def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
+    def feature(geometry_type, coordinates, **properties):
+        return {"geometry": {"type": geometry_type, "coordinates": coordinates}, "properties": properties}
+
+    def square(x):
+        return feature("Polygon", [[[x, 36], [x, 36.01], [x + 0.01, 36.01],
+                                     [x + 0.01, 36], [x, 36]]])
+
+    points = [
+        feature("Point", [140.025, 36.005], 町字="東", 地番="2"),
+        feature("Point", [140.005, 36.005], 町字="西", 地番="１"),
+        feature("Point", [140.1, 36], 町字="", 地番="道"),
+    ]
+    if extra_label:
+        points.append(feature("Point", extra_label, 町字="東", 地番="3"))
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("parcels.geojson", json.dumps({"features": [square(140), square(140.02)]}))
+        archive.writestr("labels.geojson", json.dumps({"features": points}))
+    layout = {"layer": "parcels", "point_layer": "labels", "town_code": "町字", "chiban": ["地番"]}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "082228", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "082228", layout=layout)
+        assert [(row["町字"], row["地番"], row["形状"].split(" ((")[1].split()[0])
+                for row in result.rows] == [("東", "2", "140.02"), ("西", "1", "140")]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],
@@ -175,6 +209,18 @@ def test_town_names_can_select_a_named_worksheet():
 
     assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名",
                              sheet="大字テーブル") == {"011": "小川町一丁目"}
+
+
+def test_town_names_can_stack_parallel_column_groups():
+    workbook = Workbook()
+    workbook.active.append(["所在コード表"])
+    workbook.active.append(["コード", "名称", "よみがな", None, "コード", "名称", "よみがな"])
+    workbook.active.append([1, "大船津", "おおふなつ", None, "40", "神野三丁目", "かの"])
+    workbook.active.append(["02", "爪木", "つまぎ"])
+    data = io.BytesIO()
+    workbook.save(data)
+    result = parcel.town_names(data.getvalue(), "XLSX", "コード", "名称", code_width=2, repeated_columns=True)
+    assert result == {"01": "大船津", "02": "爪木", "40": "神野三丁目"}
 
 
 def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
