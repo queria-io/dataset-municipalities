@@ -1,0 +1,18 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: フロンテージ区切り点
+description: 道路に面した街区の縁を分ける、フロンテージの区切り点です。町丁目コードと台帳の街区番号で点をまとめると、台帳上の街区を位置で照合できます。
+sources:
+- residential_register
+columns:
+- name: town_code
+  title: 町丁目コード
+  description: 住居表示台帳図で中野区が使う町丁目コードです。
+- name: source_block_number
+  title: 台帳の街区番号
+  description: 住居表示台帳図で中野区が使う内部番号です。表示上の街区符号とは一致しない場合があります。
+- name: easting
+  title: 東向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+- name: northing
+  title: 北向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。

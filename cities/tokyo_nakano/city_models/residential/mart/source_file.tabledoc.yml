@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 住居表示台帳の取得元ファイル
+description: 住居表示台帳図の作成に使った配布ファイルを1行ずつ記録します。SHA-256で取り込んだファイルを照合できます。
+sources:
+- residential_register
+columns:
+- name: layer_id
+  title: レイヤーID
+  description: 中野区のオープンデータカタログがレイヤーに付ける識別子です。
+- name: layer_name
+  title: レイヤー名
+  description: 街区符号、建物、フロンテージ区切り、住居番号のいずれかです。
+- name: url
+  title: 取得元URL
+  description: 中野区が公開する配布ファイルのURLです。
+- name: sha256
+  title: SHA-256
+  description: ダウンロードしたファイルのSHA-256です。
+- name: bytes
+  title: ファイルサイズ
+  description: ダウンロードしたファイルのバイト数です。
+- name: last_modified
+  title: HTTP最終更新時刻
+  description: 配布サーバーのLast-Modifiedヘッダーです。台帳の調査時点や番号の付定日とは異なります。
+- name: etag
+  title: HTTP ETag
+  description: 配布ファイルの変更確認に使うHTTPヘッダーの値です。
+- name: catalog_date
+  title: カタログ掲載のデータ作成基準日
+  description: 中野区の配布一覧がレイヤーごとに表示する日付です。
+primary_key:
+- layer_id

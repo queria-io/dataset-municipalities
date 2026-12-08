@@ -8,7 +8,7 @@ tokyo_nakano:
       database: tokyo_nakano
       schema: main
       threads: 1
-      extensions: [httpfs, ducklake, sqlite]
+      extensions: [httpfs, ducklake, sqlite, spatial]
       attach:
         - path: "ducklake:{{ env_var('FDL_WORKING') }}"
           alias: tokyo_nakano

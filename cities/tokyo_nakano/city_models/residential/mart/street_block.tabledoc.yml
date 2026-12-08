@@ -1,0 +1,21 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 街区符号表示点
+description: 中野区が街区符号レイヤーで示す点です。町丁目と街区符号を表示名から取り出し、緯度経度を平面直角座標に変換しています。同じ街区に複数の点がある場合があります。
+sources:
+- residential_register
+columns:
+- name: town_code
+  title: 町丁目コード
+  description: 住居表示台帳図で中野区が使う町丁目コードです。
+- name: town_name
+  title: 町丁目名
+  description: 街区符号レイヤーの表示名から取り出した町丁目名です。丁目の漢数字は算用数字にそろえています。
+- name: block_number
+  title: 表示上の街区符号
+  description: 住居表示の「番」の番号です。
+- name: easting
+  title: 東向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+- name: northing
+  title: 北向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。
