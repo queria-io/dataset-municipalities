@@ -9,6 +9,7 @@ import io
 import json
 import math
 import re
+import struct
 import tempfile
 import unicodedata
 import zipfile
@@ -57,7 +58,34 @@ def _column(names: list[str], candidates: list[str]) -> str | None:
     return next((by_normal[c.lower()] for c in candidates if c.lower() in by_normal), None)
 
 
-def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
+def _indexed_shape_records(path: Path, reader) -> list[tuple[list, dict | None]]:
+    """Read indexed records when pyshp rejects a polygon with zero parts and points."""
+    import shapefile
+
+    index = path.with_suffix(".shx").read_bytes()
+    rows = []
+    with path.open("rb") as shp:
+        for record in reader.iterRecords():
+            try:
+                geometry = reader.shape(record.oid)
+            except shapefile.ShapefileException:
+                # SHX entries are 8 bytes: offset and record length, both in 16-bit words.
+                position = 100 + 8 * record.oid
+                offset, length = struct.unpack_from(">II", index, position)
+                shp.seek(2 * offset)
+                header = shp.read(8)
+                body = shp.read(44)
+                if (len(header) != 8 or len(body) != 44 or length != 22
+                        or struct.unpack(">II", header)[1] != length
+                        or struct.unpack_from("<I", body)[0] != shapefile.POLYGON
+                        or struct.unpack_from("<II", body, 36) != (0, 0)):
+                    raise
+                geometry = None
+            rows.append((list(record), geometry.__geo_interface__ if geometry and geometry.points else None))
+    return rows
+
+
+def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict | None]], str]:
     """Fields, (record, geometry) pairs and the .prj text of a Shapefile."""
     import shapefile
 
@@ -65,10 +93,19 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
         try:
             with shapefile.Reader(str(path), encoding=encoding) as r:
                 names = [f[0] for f in r.fields[1:]]
-                rows = [(list(sr.record), sr.shape.__geo_interface__) for sr in r.iterShapeRecords()]
+                try:
+                    rows = [
+                        (list(sr.record), sr.shape.__geo_interface__ if sr.shape.points else None)
+                        for sr in r.iterShapeRecords()
+                    ]
+                except shapefile.ShapefileException:
+                    if not path.with_suffix(".shx").is_file():
+                        raise
+                    rows = _indexed_shape_records(path, r)
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
-            continue
+            if encoding == "cp932":
+                raise
     prj_file = path.with_suffix(".prj")
     projection = ""
     if prj_file.exists():
@@ -143,7 +180,24 @@ def _repair_self_touching_rings(shapes: list) -> dict[int, object]:
     return repairs
 
 
-def _to_wgs84(geometries: list[dict], crs: str, repair_rings: bool, wkt_precision: int = 7) -> tuple[list[str], set[int]]:
+def _remove_degenerate_holes(shapes: list) -> dict[int, object]:
+    """Remove only interior rings with fewer than three distinct vertices."""
+    from shapely.geometry import Polygon
+
+    repairs = {}
+    for i, geometry in enumerate(shapes):
+        if geometry is None or geometry.geom_type != "Polygon" or not geometry.interiors:
+            continue
+        retained = [ring for ring in geometry.interiors if len(set(ring.coords)) >= 3]
+        if len(retained) == len(geometry.interiors):
+            continue
+        candidate = Polygon(geometry.exterior, retained)
+        if candidate.is_valid and math.isclose(candidate.area, geometry.area, rel_tol=1e-12):
+            repairs[i] = candidate
+    return repairs
+
+
+def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[list[str], dict[int, str]]:
     import numpy as np
     import pyproj
     import shapely
@@ -162,16 +216,21 @@ def _to_wgs84(geometries: list[dict], crs: str, repair_rings: bool, wkt_precisio
             geometry = shapely.transform(
                 geometry, lambda a: np.column_stack(transformer.transform(a[:, 0], a[:, 1]))
             )
-        return shapely.to_wkt(geometry, rounding_precision=wkt_precision)
+        return shapely.to_wkt(geometry, rounding_precision=layout.get("wkt_precision", 7))
 
     wkt = [to_wkt(geometry) for geometry in shapes]
-    repaired = set()
-    if repair_rings:
-        for i, candidate in _repair_self_touching_rings(shapes).items():
+    repaired = {}
+    repairs = []
+    if layout.get("repair_self_touching_rings"):
+        repairs.append(("parcel_ring_repaired", _repair_self_touching_rings(shapes)))
+    if layout.get("remove_degenerate_holes"):
+        repairs.append(("parcel_degenerate_hole_removed", _remove_degenerate_holes(shapes)))
+    for label, candidates in repairs:
+        for i, candidate in candidates.items():
             fixed_wkt = to_wkt(candidate)
             if shapely.from_wkt(fixed_wkt).is_valid:
                 wkt[i] = fixed_wkt
-                repaired.add(i)
+                repaired[i] = label
     return wkt, repaired
 
 
@@ -352,9 +411,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if not town_columns:
         return Result(issues, names, [])
-    wkt, repaired = _to_wgs84(
-        geometries, used, layout.get("repair_self_touching_rings", False), layout.get("wkt_precision", 7)
-    )
+    wkt, repaired = _to_wgs84(geometries, used, layout)
     i_town = [fields.index(column) for column in town_columns]
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
@@ -380,7 +437,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             name = _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
-            fixes.append("parcel_ring_repaired")
+            fixes.append(repaired[i])
         out.append({"全国地方公共団体コード": publisher,
                     "町字": name,
                     "地番": value, "形状": shape,
@@ -395,9 +452,10 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     changed = sum("chiban_format" in r["_fixes"] for r in out)
     if changed:
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
-    repaired_count = sum("parcel_ring_repaired" in r["_fixes"] for r in out)
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
-    if repaired_count:
-        issues.append(Issue("parcel_ring_repaired", column="形状", count=repaired_count, fixed=True))
+    for label in dict.fromkeys(repaired.values()):
+        count = sum(label in row["_fixes"] for row in out)
+        if count:
+            issues.append(Issue(label, column="形状", count=count, fixed=True))
     return Result(issues, names, out)

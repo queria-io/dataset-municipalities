@@ -12,7 +12,11 @@ description: '各市区町村が公開した「地番参考図」を、共通の
 
 
   秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529)
-  の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。'
+  の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
+
+  加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+  を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式をそろえています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。
+  [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)'
 topics:
 - 地番
 - 固定資産税

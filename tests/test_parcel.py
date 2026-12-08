@@ -1,5 +1,6 @@
 import io
 import json
+import struct
 import zipfile
 from datetime import date
 
@@ -17,7 +18,7 @@ ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATU
          'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
 
 
-def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8"):
+def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=()):
     """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
@@ -27,8 +28,13 @@ def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8"):
             with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=kind, encoding="cp932") as w:
                 for f in fields:
                     w.field(f, "C", 20)
-                for r in (records * 3 if kind == shapefile.POINT else records):
-                    w.point(-27995, -35995) if kind == shapefile.POINT else w.poly(SQUARE)
+                for i, r in enumerate(records * 3 if kind == shapefile.POINT else records):
+                    if i in null_rows:
+                        w.null()
+                    elif kind == shapefile.POINT:
+                        w.point(-27995, -35995)
+                    else:
+                        w.poly(SQUARE)
                     w.record(*r)
             for ext, buf in (("shp", shp), ("shx", shx), ("dbf", dbf)):
                 z.writestr(f"{name}.{ext}", buf.getvalue())
@@ -44,6 +50,56 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert (row["町字"], row["地番"], row["_fixes"]) == ("東１丁目", "12-3", ["chiban_format"])
     lng, lat = map(float, row["形状"].split("((")[1].split(",")[0].split())
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
+
+
+@pytest.mark.parametrize("empty_polygon", [False, True])
+def test_numberless_null_shape_does_not_stop_parcel_import(empty_polygon):
+    data = shp_zip(
+        ["町字名", "地番"], [["東", "1"], ["", ""], ["西", "2"]], null_rows=(1,)
+    )
+    if empty_polygon:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            shp = bytearray(archive.read("fude.shp"))
+            index = bytearray(archive.read("fude.shx"))
+            dbf = archive.read("fude.dbf")
+        empty_offset = 2 * struct.unpack_from(">I", index, 108)[0]
+        # Replace the standard 4-byte null with the source's 44-byte empty polygon.
+        polygon = struct.pack("<i4d2i", shapefile.POLYGON, *([float("nan")] * 4), 0, 0)
+        shp[empty_offset + 8:empty_offset + 12] = polygon
+        struct.pack_into(">I", shp, 24, len(shp) // 2)
+        struct.pack_into(">I", shp, empty_offset + 4, len(polygon) // 2)
+        struct.pack_into(">I", index, 112, len(polygon) // 2)
+        struct.pack_into(">I", index, 116, struct.unpack_from(">I", index, 116)[0] + 20)
+        replaced = io.BytesIO()
+        with zipfile.ZipFile(replaced, "w") as archive:
+            archive.writestr("fude.shp", shp)
+            archive.writestr("fude.shx", index)
+            archive.writestr("fude.dbf", dbf)
+            archive.writestr("fude.prj", ZONE9)
+        data = replaced.getvalue()
+
+    result = parcel.judge(ITEM, data, "ZIP", "282103")
+    assert result.issues == []
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "1"), ("西", "2")]
+    assert all(row["形状"].startswith("POLYGON") for row in result.rows)
+
+
+def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
+    import shapely
+
+    from shapely.geometry import Polygon
+
+    shell = [(0, 0), (10, 0), (10, 10), (0, 10)]
+    valid_hole = [(3, 3), (4, 3), (3, 4)]
+    zero_area_ring = [(0, 0), (1, 1), (0, 0), (0, 0)]
+    original = Polygon(shell, [valid_hole, zero_area_ring])
+    wkt, repaired = parcel._to_wgs84(
+        [original.__geo_interface__], "EPSG:4326", {"remove_degenerate_holes": True}
+    )
+    assert repaired == {0: "parcel_degenerate_hole_removed"}
+    fixed = shapely.from_wkt(wkt[0])
+    assert fixed.is_valid and fixed.area == original.area
+    assert fixed.equals(Polygon(shell, [valid_hole]))
 
 
 def test_polygons_are_chosen_over_label_points():
