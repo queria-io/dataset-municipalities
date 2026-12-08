@@ -374,6 +374,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     town_separator joins town name components when the source names them in separate columns.
+    chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
@@ -422,19 +423,23 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         original = _chiban_text(record, i_chiban)
-        value = normalize_chiban(original)
+        if layout.get("chiban_zero_padding"):
+            parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
+            value = "-".join(filter(None, parts))
+        else:
+            value = normalize_chiban(original)
         if not _has_parcel_number(value, non_parcel_prefixes):
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
-            if not name and layout.get("skip_unmapped_town"):
-                unmapped_towns += 1
-                continue
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
             name = town_separator.join(component for component in components if component)
         else:
             name = _text(record[i_town[0]])
+        if not name and layout.get("skip_unmapped_town"):
+            unmapped_towns += 1
+            continue
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append(repaired[i])

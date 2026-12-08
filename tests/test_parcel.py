@@ -390,3 +390,30 @@ def test_layout_can_exclude_parcels_without_a_town_lookup_match():
     result = parcel.judge(ITEM, data, "ZIP", "012041", layout=layout | {"skip_unmapped_town": True})
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("永山", "12-3")]
     assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [("parcel_town_unmapped", "町字", 1)]
+
+
+def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
+    data = shp_zip(
+        ["SAFIELD001", "SAFIELD003", "SAFIELD004", "SAFIELD005"],
+        [
+            ["舞浜三丁目", "0008", "0193", "0000"],
+            ["舞浜三丁目", "0009", "0000", "0007"],
+            ["舞浜三丁目", "000W", "0000", "0000"],
+            ["", "0154", "0001", "0000"],
+        ],
+    )
+    layout = {
+        "town_code": "SAFIELD001",
+        "chiban": ["SAFIELD003", "SAFIELD004", "SAFIELD005"],
+        "chiban_zero_padding": True,
+        "skip_unmapped_town": True,
+    }
+    result = parcel.judge(ITEM, data, "ZIP", "122271", layout=layout)
+    assert [(row["町字"], row["地番"], row["_fixes"]) for row in result.rows] == [
+        ("舞浜三丁目", "8-193", ["chiban_format"]),
+        ("舞浜三丁目", "9-7", ["chiban_format"]),
+    ]
+    assert [(issue.label, issue.count, issue.fixed) for issue in result.issues] == [
+        ("chiban_format", 2, True),
+        ("parcel_town_unmapped", 1, False),
+    ]
