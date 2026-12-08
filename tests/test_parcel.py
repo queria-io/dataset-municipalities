@@ -3,6 +3,7 @@ import json
 import zipfile
 
 import shapefile
+from openpyxl import Workbook
 
 from municipalities import parcel
 
@@ -83,3 +84,35 @@ def test_layout_names_coded_towns_and_joins_split_chiban():
     layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}
     r = parcel.judge(ITEM, data, "ZIP", "272035", layout=layout)
     assert [(x["町字"], x["地番"]) for x in r.rows] == [("清風荘1丁目", "540-13"), ("清風荘1丁目", "541")]
+
+
+def test_nested_town_table_joins_both_codes():
+    book = Workbook()
+    book.active.append(["大字", "小字", "名称"])
+    book.active.append([1101, 0, "龍野町北龍野"])
+    book.active.append([1101, 1, "龍野町北龍野字新町"])
+    workbook = io.BytesIO()
+    book.save(workbook)
+
+    data = io.BytesIO(shp_zip(["ATR1", "ATR2", "TXTCODE1"], [
+        ["1101", "0", "10"], ["1101", "1", "11"],
+    ]))
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("原典/町字.xlsx", workbook.getvalue())
+    towns = parcel.town_names(data.getvalue(), "XLSX", ["大字", "小字"], "名称", member="町字.xlsx")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "282294",
+                          layout={"town_code": ["ATR1", "ATR2"], "chiban": ["TXTCODE1"], "towns": towns})
+    assert [r["町字"] for r in result.rows] == ["龍野町北龍野", "龍野町北龍野字新町"]
+
+
+def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
+    polygons = shp_zip(["AZACD", "TXTCD"], [["10", "123"]])
+    towns_zip = shp_zip(["AZAC", "AZACNAM"], [["10", "小名浜"]])
+    data = io.BytesIO(polygons)
+    with zipfile.ZipFile(io.BytesIO(towns_zip)) as towns, zipfile.ZipFile(data, "a") as archive:
+        for filename in towns.namelist():
+            archive.writestr(filename.replace("fude", "ooaza"), towns.read(filename))
+    towns = parcel.town_names(data.getvalue(), "ZIP", "AZAC", "AZACNAM", layer="ooaza")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "072044",
+                          layout={"layer": "fude", "town_code": "AZACD", "towns": towns})
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("小名浜", "123")]
