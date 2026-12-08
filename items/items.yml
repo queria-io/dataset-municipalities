@@ -77,13 +77,14 @@
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
+    - {lg_code: '162043', url: 'https://www.city.uozu.toyama.jp/attach/EDIT/080/080401.zip', format: ZIP, title: 魚津市 令和8年地番参考図, page_url: 'https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403', license: 公共データ利用規約 1.0}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
     - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:30165'}
     - {lg_code: '072044', url: 'https://www.city.iwaki.lg.jp/chibansankouzu/chibansankouzu.zip', format: ZIP, title: いわき市 地番参考図, page_url: 'https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
-    - {lg_code: '072044', layer: tochi_poly, town_code: AZACD,
+    - {lg_code: '072044', layer: tochi_poly, town_code: AZACD, wkt_precision: 10, repair_self_touching_rings: true,
        towns: {format: ZIP, layer: ooaza, code: AZAC, name: AZACNAM}}
     - {lg_code: '282294', town_code: [ATR1, ATR2], chiban: [TXTCODE1],
        towns: {member: 20250101_ooazakoaza.xlsx, format: XLSX, code: [大字, 小字], name: 名称}}
@@ -92,6 +93,7 @@
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '342076', town_code: KOAZA_小字}
+    - {lg_code: '162043', repair_self_touching_rings: true}
     - {lg_code: '092029', town_code: 大字名称}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
