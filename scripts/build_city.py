@@ -87,7 +87,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                 t = layout["towns"]
                 towns_data = read.download(t["url"], t["format"]) if "url" in t else data
                 layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
-                                                    member=t.get("member", ""), layer=t.get("layer", ""))
+                                                    member=t.get("member", ""), layer=t.get("layer", ""),
+                                                    code_width=layout.get("town_code_width", 0))
             return source, parcel.judge(item, data, source.format,
                                         m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
