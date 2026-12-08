@@ -14,6 +14,7 @@ dependencies = [
     "pyproj>=3.7.2",
     "shapely>=2.2.0",
     "pypdf>=5",
+    "py7zr>=1.1.4",
 ]
 
 [dependency-groups]

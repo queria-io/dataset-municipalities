@@ -16,7 +16,7 @@ from pathlib import Path
 
 from municipalities.judge import Issue, Result
 
-VECTOR = ("ZIP", "SHP", "GEOJSON")
+VECTOR = ("ZIP", "7Z", "SHP", "GEOJSON")
 # Column names publishers use, in the order they are tried
 TOWN = ["町字", "町字名", "AZANAME", "大字名", "町丁目名", "町名", "ooaza", "azastring", "大字コード"]
 CHIBAN = ["地番", "表示地番", "表示文字列", "Chiban", "CHIBAN", "chibanstring", "chibanstri", "TXTCD"]
@@ -97,9 +97,23 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tu
     """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
     if format == "GEOJSON" and data[:2] != b"PK":
         return [_records_geojson(data)]
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        members = [name for name in z.namelist() if Path(name).stem == layer] if layer else None
-        z.extractall(workdir, members)
+    if format == "7Z":
+        import py7zr
+
+        extensions = {".shp", ".shx", ".dbf", ".prj", ".cpg", ".geojson", ".json"}
+        with py7zr.SevenZipFile(io.BytesIO(data)) as archive:
+            members = [
+                entry.filename
+                for entry in archive.list()
+                if entry.is_file and not entry.is_symlink
+                and Path(entry.filename).suffix.lower() in extensions
+                and (not layer or Path(entry.filename).stem == layer)
+            ]
+            archive.extract(workdir, targets=members)
+    else:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            members = [name for name in archive.namelist() if Path(name).stem == layer] if layer else None
+            archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
             for p in paths]
@@ -226,6 +240,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
 
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
+    town_separator joins town name components when the source names them in separate columns.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
@@ -267,6 +282,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
+    town_separator = layout.get("town_separator")
     out = []
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
@@ -274,7 +290,13 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         value = normalize_chiban(original)
         if not re.search(r"\d", value):  # roads, water and the like carry no 地番
             continue
-        name = towns.get(_town_key(record, i_town, code_width), "") if towns is not None else _text(record[i_town[0]])
+        if towns is not None:
+            name = towns.get(_town_key(record, i_town, code_width), "")
+        elif town_separator is not None:
+            components = [_text(record[index]) for index in i_town]
+            name = town_separator.join(component for component in components if component)
+        else:
+            name = _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append("parcel_ring_repaired")

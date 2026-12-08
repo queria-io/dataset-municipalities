@@ -1,6 +1,6 @@
 """open_data_coverage を作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する。
 
-1. 市区町村のデータセット（cities/<dataset>）を読み、checks と ods のテーブルを全市区町村分まとめる
+1. 市区町村のデータセット（cities/<dataset>）を読み、checks のテーブルを全市区町村分まとめる
 2. 項目・ラベル・市区町村の一覧（リポジトリのファイル）とあわせて build/ に書く
 3. dbt でテーブルを作る
 
@@ -69,11 +69,8 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
 
 
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
-    # Only the items open_data_coverage has a table for; later items are in themes/
-    items = [i["id"] for i in yaml.safe_load((ROOT / "items/items.yml").read_text())
-             if (ROOT / f"coverage/models/main/mart/{i['id']}.sql").exists()]
     cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
-    for table in ["checks.coverage", "checks.issue", "checks.source"] + [f"ods.{i}" for i in items]:
+    for table in ("checks.coverage", "checks.issue", "checks.source"):
         union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.{table}" for d in cities)
         name = table.replace(".", "_")
         con.execute(f"COPY ({union}) TO '{BUILD}/{name}.parquet' (FORMAT parquet)")
