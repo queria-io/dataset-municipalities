@@ -91,6 +91,10 @@
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
+    - {lg_code: '012041', url: 'https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431_d/fil/012041_GIS_050502.zip', format: ZIP,
+       title: 旭川市 地番参考図（土地・2026年1月1日時点）, page_url: 'https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html', license: CC BY 2.1 JP, crs: 'EPSG:6680'}
+    - {lg_code: '082023', url: 'https://www.city.hitachi.lg.jp/_res/projects/default_project/_page_/001/019/953/thibanzu.zip', format: ZIP,
+       title: 日立市 地番集成編纂図（2026年1月1日時点）, page_url: 'https://www.city.hitachi.lg.jp/kurashi_tetsuzuki/zeikin/1002097/1002098/1019953.html', license: CC BY 4.0}
     - {lg_code: '162043', url: 'https://www.city.uozu.toyama.jp/attach/EDIT/080/080401.zip', format: ZIP, title: 魚津市 令和8年地番参考図, page_url: 'https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403', license: 公共データ利用規約 1.0}
     - {lg_code: '041009', url: 'https://miyagi.dataeye.jp/resource_download/33134', format: 7Z, title: 仙台市 地番図（土地）, page_url: 'https://miyagi.dataeye.jp/resources/33134', license: CC BY 4.0}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
@@ -123,6 +127,12 @@
     - {lg_code: '082015', town_code: 大字コード, town_code_width: 3, wkt_precision: 10,
        towns: {member: 大字コード.csv, format: CSV, code: 大字コード, name: 大字名称}}
     - {lg_code: '222208', layer: 土地統合（代表）, town_code: [大字コード, 小字コード], town_separator: 字, wkt_precision: 10}
+    - {lg_code: '012041', town_code: AzaCode, chiban: [TextCode], wkt_precision: 10, repair_self_touching_rings: true,
+       skip_unmapped_town: true,
+       towns: {url: 'https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431_d/fil/012041_GIS_050501.zip',
+               format: ZIP, code: AzaCode, name: AZACNAM}}
+    - {lg_code: '082023', town_code: 字コード, chiban: [表示文字列], wkt_precision: 8,
+       towns: {member: 字コード.csv, format: CSV, code: 字コード, name: 小字名称}}
     - {lg_code: '162043', repair_self_touching_rings: true}
     - {lg_code: '092029', town_code: 大字名称}
     - {lg_code: '112071', town_code: AZACD, chiban: [TXTCD], wkt_precision: 8, repair_self_touching_rings: true,

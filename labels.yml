@@ -47,6 +47,10 @@
   text: 定義書の「{column}」の列がありません
   fixable: true
   requirement: 共通コード
+- code: parcel_town_unmapped
+  text: 原典の町字コード表で「{column}」を特定できない筆を {count} 件除きました
+  fixable: false
+  requirement: 項目の統一
 - code: invalid_lg_code
   text: 「{column}」に全国地方公共団体コードとして読めない値があります（{count} 件）
   fixable: true

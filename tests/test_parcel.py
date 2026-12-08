@@ -221,3 +221,13 @@ def test_shapefile_in_7z_archive():
     result = parcel.judge(ITEM, compressed.getvalue(), "7Z", "041009",
                           layout={"layer": "fude", "town_code": "ANAME", "chiban": ["DNO"]})
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("太白一丁目", "12-3")]
+
+
+def test_layout_can_exclude_parcels_without_a_town_lookup_match():
+    data = shp_zip(["AzaCode", "TextCode"], [["001", "12-3"], ["999", "22"]])
+    layout = {"town_code": "AzaCode", "chiban": ["TextCode"], "towns": {"001": "永山"}}
+    assert [row["町字"] for row in parcel.judge(ITEM, data, "ZIP", "012041", layout=layout).rows] == ["永山", ""]
+
+    result = parcel.judge(ITEM, data, "ZIP", "012041", layout=layout | {"skip_unmapped_town": True})
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("永山", "12-3")]
+    assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [("parcel_town_unmapped", "町字", 1)]
