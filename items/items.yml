@@ -138,6 +138,9 @@
        url: 'https://data.bodik.jp/ja/dataset/677cbd52-02c7-433a-8269-6ec3151aa222/resource/301d1ba6-8639-4771-bb5c-97e833ff327b/download/.zip',
        format: ZIP, title: 浦安市地図データ 筆－形状（2026年4月1日時点）, page_url: 'https://data.bodik.jp/dataset/_mapshp',
        license: CC BY 4.0, crs: 'EPSG:6677'}
+    - {lg_code: '113859', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9184',
+       format: ZIP, title: 上里町 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/resources/9184',
+       license: 公共データ利用規約 1.0, modified: '2026-01-01'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -190,6 +193,9 @@
        towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '122271', town_code: SAFIELD001, chiban: [SAFIELD003, SAFIELD004, SAFIELD005],
        chiban_zero_padding: true, skip_unmapped_town: true, wkt_precision: 8, repair_self_touching_rings: true}
+    - {lg_code: '113859', layer: 113859_R8_fudepolygon, town_code: shozai_1, town_code_width: 2,
+       wkt_precision: 10, repair_self_touching_rings: true,
+       towns: {member: 113859_oazacode_tab.xlsx, format: XLSX, code: '大字ｺｰﾄﾞ(ﾏｽﾀ）', name: 大字名}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
