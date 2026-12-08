@@ -173,3 +173,12 @@ def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
     data = json.dumps({"features": [feature]}).encode()
     result = parcel.judge(ITEM, data, "GEOJSON", "112186", layout={"wkt_precision": 8})
     assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))
+
+
+def test_town_code_width_matches_numeric_and_zero_padded_codes():
+    towns_data = shp_zip(["AZAC", "AZACNAM"], [["731", "新町"]])
+    towns = parcel.town_names(towns_data, "ZIP", "AZAC", "AZACNAM", code_width=6)
+    polygons = shp_zip(["AZACD", "TXTCD"], [["00731", "123"], ["000731", "124"]])
+    result = parcel.judge(ITEM, polygons, "ZIP", "072010",
+                          layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
+    assert [row["町字"] for row in result.rows] == ["新町", "新町"]

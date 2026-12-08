@@ -88,10 +88,13 @@
     - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:30165'}
     - {lg_code: '072044', url: 'https://www.city.iwaki.lg.jp/chibansankouzu/chibansankouzu.zip', format: ZIP, title: いわき市 地番参考図, page_url: 'https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '112071', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9089', format: ZIP, title: 秩父市 地番参考図（土地筆界）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3529', license: 公共データ利用規約 1.0}
+    - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
     - {lg_code: '112186', wkt_precision: 8, town_code: 大字名称, chiban: [本番, 枝番, 小枝番]}
+    - {lg_code: '072010', layer: tochi_poly, town_code: AZACD, town_code_width: 6, wkt_precision: 10,
+       towns: {format: ZIP, layer: ooaza, code: AZAC, name: AZACNAM}}
     - {lg_code: '072044', layer: tochi_poly, town_code: AZACD, wkt_precision: 10, repair_self_touching_rings: true,
        towns: {format: ZIP, layer: ooaza, code: AZAC, name: AZACNAM}}
     - {lg_code: '282294', town_code: [ATR1, ATR2], chiban: [TXTCODE1],
