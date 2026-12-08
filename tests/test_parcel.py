@@ -155,6 +155,28 @@ def test_nested_town_table_joins_both_codes():
     assert [r["町字"] for r in result.rows] == ["龍野町北龍野", "龍野町北龍野字新町"]
 
 
+def test_named_layer_with_cp932_zip_members():
+    data = shp_zip(["町字", "地番"], [["小川町一丁目", "1-2"]])
+    data = data.replace(b"fude.", "土地.".encode("cp932"))
+
+    result = parcel.judge(ITEM, data, "ZIP", "132110", layout={"layer": "土地"})
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("小川町一丁目", "1-2")]
+
+
+def test_town_names_can_select_a_named_worksheet():
+    book = Workbook()
+    book.active.append(["説明"])
+    towns = book.create_sheet("大字テーブル")
+    towns.append(["大字コード", "大字名"])
+    towns.append(["011", "小川町一丁目　"])
+    data = io.BytesIO()
+    book.save(data)
+
+    assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名",
+                             sheet="大字テーブル") == {"011": "小川町一丁目"}
+
+
 def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
     polygons = shp_zip(["AZACD", "TXTCD"], [["10", "123"]])
     towns_zip = shp_zip(["AZAC", "AZACNAM"], [["10", "小名浜"]])

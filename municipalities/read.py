@@ -57,18 +57,23 @@ def _cell(value) -> str:
     return "" if value is None else str(value)
 
 
-def _xls(data: bytes) -> list[list[str]]:
+def _xls(data: bytes, sheet_name: str) -> list[list[str]]:
     import xlrd
 
-    sheet = xlrd.open_workbook(file_contents=data).sheet_by_index(0)
+    workbook = xlrd.open_workbook(file_contents=data)
+    sheet = workbook.sheet_by_name(sheet_name) if sheet_name else workbook.sheet_by_index(0)
     return [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
 
 
-def _xlsx(data: bytes) -> list[list[str]]:
+def _xlsx(data: bytes, sheet_name: str) -> list[list[str]]:
     import openpyxl
 
-    sheet = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True).worksheets[0]
-    return [[_cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+    workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    try:
+        sheet = workbook[sheet_name] if sheet_name else workbook.worksheets[0]
+        return [[_cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+    finally:
+        workbook.close()
 
 
 def _geojson(data: bytes) -> list[list[str]]:
@@ -92,13 +97,13 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
-def read(data: bytes, format: str) -> Table:
+def read(data: bytes, format: str, *, sheet: str = "") -> Table:
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
     if format in ("XLS", "XLSX") and data[:2] == b"PK":
-        return Table(_xlsx(data), "")
+        return Table(_xlsx(data, sheet), "")
     if format in ("XLS", "XLSX"):
-        return Table(_xls(data), "")
+        return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
     return Table([row for row in csv.reader(io.StringIO(text))], encoding)
