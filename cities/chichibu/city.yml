@@ -2,5 +2,6 @@ description: >-
   秩父市が公共データ利用規約1.0で公開する地番参考図
   (https://opendata.pref.saitama.lg.jp/datasets/3529)
   の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえました。
+  自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
 licenses:
 - LicenseRef-PDL-1.0

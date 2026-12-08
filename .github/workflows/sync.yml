@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       groups: ${{ steps.cities.outputs.groups }}
+      local: ${{ steps.cities.outputs.local }}
       themes: ${{ steps.cities.outputs.themes }}
     steps:
       - uses: actions/checkout@v5
@@ -29,8 +30,8 @@ jobs:
           persist-credentials: false
       - id: cities
         run: |
-          groups=$(ls cities | sed 's|^|cities/|' | jq -R . | jq -cs '[range(0; length; 50) as $i | .[$i:$i+50] | join(" ")]')
-          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+          # 市区町村を 50 ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
+          python3 scripts/groups.py >> "$GITHUB_OUTPUT"
           echo "themes=$(ls themes | sed 's|^|themes/|' | xargs)" >> "$GITHUB_OUTPUT"
 
   notices:
@@ -64,6 +65,16 @@ jobs:
       timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+  local:
+    needs: plan
+    # GitHub の実行環境を断るカタログの市区町村は手元（国内の Mac）で作る。その作業を Issue にする
+    if: ${{ needs.plan.outputs.local != '' }}
+    uses: queria-io/dataset-shared/.github/workflows/local-run.yml@main
+    with:
+      reason: "GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村。各ディレクトリで shared/scripts/build-fdl.sh を流す: ${{ needs.plan.outputs.local }}"
+    secrets:
+      LOCAL_RUN_ISSUE_TOKEN: ${{ secrets.LOCAL_RUN_ISSUE_TOKEN }}
 
   coverage:
     needs: city

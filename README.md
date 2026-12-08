@@ -11,7 +11,7 @@
 | `names.csv` | 全国の市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
-| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す |
+| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる） |
 | `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書A 2025-05 版） |
@@ -28,6 +28,7 @@
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
+| `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分ける。`runner=local` のカタログの市区町村は外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
@@ -78,7 +79,9 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
-秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
+魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
+
+秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
 
 ## 入札・プロポーザル・補助金の巡回
 
