@@ -69,8 +69,19 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
             continue
-    prj = path.with_suffix(".prj")
-    return names, rows, prj.read_text(errors="replace") if prj.exists() else ""
+    prj_file = path.with_suffix(".prj")
+    projection = ""
+    if prj_file.exists():
+        raw_projection = prj_file.read_bytes()
+        for encoding in ("utf-8-sig", "cp932"):
+            try:
+                projection = raw_projection.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            projection = raw_projection.decode("utf-8", errors="replace")
+    return names, rows, projection
 
 
 def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], str]:
