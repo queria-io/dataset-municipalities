@@ -82,6 +82,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
 
+熊本市の地番参考図は、熊本市の「地番参考図」（2026年1月1日時点、[公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)）を加工したものです。区名と町字名、本番と枝番をそれぞれ連結して、座標を経緯度に変換しています。地番欄に含まれる記号は、Queria の通常の表記正規化を適用したうえで残します。 [原典](https://data.bodik.jp/dataset/040001_chibansankouzu)
+
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
 
 小平市の地番参考図は、小平市の「固定資産税地番図」（2026年1月1日時点、CC BY 4.0）を加工したものです。固定資産土地レイヤーに大字名を補い、評価分割番を除いた地番と経緯度の形状にそろえています。[原典](https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html) [利用規約](https://www.city.kodaira.tokyo.jp/kurashi/104/104046.html)
