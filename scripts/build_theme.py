@@ -37,6 +37,18 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
         return False
 
 
+def cities_with_item(con: duckdb.DuckDBPyConnection, cities: list[str], item_id: str) -> list[str]:
+    """Exclude older city catalogs that do not contain the requested table."""
+    available = {
+        name for (name,) in con.execute(
+            "SELECT table_catalog FROM information_schema.tables "
+            "WHERE table_schema = 'ods' AND table_name = ?",
+            [item_id],
+        ).fetchall()
+    }
+    return [city for city in cities if city in available]
+
+
 def main() -> None:
     theme = Path.cwd().name
     item = next(i for i in yaml.safe_load((ROOT / "items/items.yml").read_text()) if i["dataset"] == theme)
@@ -44,6 +56,9 @@ def main() -> None:
     con = duckdb.connect()
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
     cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
+    cities = cities_with_item(con, cities, item["id"])
+    if not cities:
+        raise SystemExit(f"no city published the {item['id']} table")
     union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{item['id']}" for d in cities)
     con.execute(f"COPY ({union}) TO '{BUILD}/{item['id']}.parquet' (FORMAT parquet)")
     log.info("%s: %d cities", item["id"], len(cities))
