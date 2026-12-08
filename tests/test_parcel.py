@@ -15,7 +15,7 @@ ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATU
          'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
 
 
-def shp_zip(fields, records, prj=ZONE9, labels=False):
+def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8"):
     """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
@@ -31,7 +31,7 @@ def shp_zip(fields, records, prj=ZONE9, labels=False):
             for ext, buf in (("shp", shp), ("shx", shx), ("dbf", dbf)):
                 z.writestr(f"{name}.{ext}", buf.getvalue())
             if prj:
-                z.writestr(f"{name}.prj", prj)
+                z.writestr(f"{name}.prj", prj.encode(prj_encoding))
     return out.getvalue()
 
 
@@ -121,6 +121,58 @@ def test_uozu_only_repairs_self_touching_rings_that_keep_the_parcel():
     assert fixed.is_valid and len(fixed.interiors) == 1
     assert fixed.boundary.equals(before.boundary)
     assert result.rows[1:] == baseline.rows[1:]
+
+
+def test_nested_town_table_joins_both_codes():
+    book = Workbook()
+    book.active.append(["大字", "小字", "名称"])
+    book.active.append([1101, 0, "龍野町北龍野"])
+    book.active.append([1101, 1, "龍野町北龍野字新町"])
+    workbook = io.BytesIO()
+    book.save(workbook)
+
+    data = io.BytesIO(shp_zip(["ATR1", "ATR2", "TXTCODE1"], [
+        ["1101", "0", "10"], ["1101", "1", "11"],
+    ]))
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("原典/町字.xlsx", workbook.getvalue())
+    towns = parcel.town_names(data.getvalue(), "XLSX", ["大字", "小字"], "名称", member="町字.xlsx")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "282294",
+                          layout={"town_code": ["ATR1", "ATR2"], "chiban": ["TXTCODE1"], "towns": towns})
+    assert [r["町字"] for r in result.rows] == ["龍野町北龍野", "龍野町北龍野字新町"]
+
+
+def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
+    polygons = shp_zip(["AZACD", "TXTCD"], [["10", "123"]])
+    towns_zip = shp_zip(["AZAC", "AZACNAM"], [["10", "小名浜"]])
+    data = io.BytesIO(polygons)
+    with zipfile.ZipFile(io.BytesIO(towns_zip)) as towns, zipfile.ZipFile(data, "a") as archive:
+        for filename in towns.namelist():
+            archive.writestr(filename.replace("fude", "ooaza"), towns.read(filename))
+    towns = parcel.town_names(data.getvalue(), "ZIP", "AZAC", "AZACNAM", layer="ooaza")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "072044",
+                          layout={"layer": "fude", "town_code": "AZACD", "towns": towns})
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("小名浜", "123")]
+
+
+def test_cp932_projection_names_are_preserved():
+    prj = ZONE9.replace("JGD2011 / Japan Plane Rectangular CS IX", "日本 / 平面直角座標系 第Ⅸ系")
+    data = shp_zip(["町字名", "地番"], [["東", "1"]], prj=prj, prj_encoding="cp932")
+    result = parcel.judge(ITEM, data, "ZIP", "112186")
+    assert result.rows[0]["形状"] == parcel.judge(
+        ITEM, shp_zip(["町字名", "地番"], [["東", "1"]]), "ZIP", "112186"
+    ).rows[0]["形状"]
+
+
+def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
+    import shapely
+
+    ring = [[139.0, 36.0], [139.00000004, 36.0], [139.00000004, 36.01], [139.0, 36.01], [139.0, 36.0]]
+    geometry = {"type": "Polygon", "coordinates": [ring]}
+    feature = {"geometry": geometry, "properties": {"町字": "東", "地番": "1"}}
+    data = json.dumps({"features": [feature]}).encode()
+    result = parcel.judge(ITEM, data, "GEOJSON", "112186", layout={"wkt_precision": 8})
+    assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))
 
 
 def test_town_names_reads_the_workbook_from_a_nested_zip_member():

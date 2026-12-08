@@ -69,8 +69,19 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
             continue
-    prj = path.with_suffix(".prj")
-    return names, rows, prj.read_text(errors="replace") if prj.exists() else ""
+    prj_file = path.with_suffix(".prj")
+    projection = ""
+    if prj_file.exists():
+        raw_projection = prj_file.read_bytes()
+        for encoding in ("utf-8-sig", "cp932"):
+            try:
+                projection = raw_projection.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            projection = raw_projection.decode("utf-8", errors="replace")
+    return names, rows, projection
 
 
 def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -82,12 +93,13 @@ def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], s
     return names, rows, crs or "EPSG:4326"
 
 
-def _layers(data: bytes, format: str, workdir: Path) -> list[tuple[list[str], list, str]]:
+def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tuple[list[str], list, str]]:
     """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
     if format == "GEOJSON" and data[:2] != b"PK":
         return [_records_geojson(data)]
     with zipfile.ZipFile(io.BytesIO(data)) as z:
-        z.extractall(workdir)
+        members = [name for name in z.namelist() if Path(name).stem == layer] if layer else None
+        z.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
             for p in paths]
@@ -166,10 +178,17 @@ def _code(value) -> str:
     return unicodedata.normalize("NFKC", _text(value))
 
 
-def town_names(data: bytes, format: str, code: str, name: str, member: str = "") -> dict[str, str]:
-    """Town code -> name, from a table (CSV, Excel) or the town layer of a parcel map's ZIP."""
+def _town_key(row: list, indexes: list[int]) -> str | tuple[str, ...]:
+    parts = tuple(_code(row[index]) for index in indexes)
+    return parts[0] if len(parts) == 1 else parts
+
+
+def town_names(data: bytes, format: str, code: str | list[str], name: str,
+               member: str = "", layer: str = "") -> dict[str | tuple[str, ...], str]:
+    """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
+    codes = [code] if isinstance(code, str) else code
     if member:
         with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
             matches = [path for path in archive.namelist() if Path(path).name == member]
@@ -179,12 +198,24 @@ def town_names(data: bytes, format: str, code: str, name: str, member: str = "")
 
     if format in ("ZIP", "SHP"):
         with tempfile.TemporaryDirectory() as tmp:
-            layers = [(f, r) for f, r, _ in _layers(data, format, Path(tmp)) if code in f and name in f]
-        fields, rows = layers[0]
-        return {_code(rec[fields.index(code)]): str(rec[fields.index(name)]).strip() for rec, _ in rows}
-    rows = read.read(data, format).rows
-    header = rows[0]
-    return {_code(r[header.index(code)]): r[header.index(name)].strip() for r in rows[1:] if len(r) > 1}
+            layers = _layers(data, format, Path(tmp), layer)
+        fields, rows, _ = next(layer for layer in layers if set(codes + [name]) <= set(layer[0]))
+        records = [record for record, _ in rows]
+    else:
+        fields, *records = read.read(data, format).rows
+    indexes = [fields.index(column) for column in codes]
+    name_index = fields.index(name)
+    required_index = max(*indexes, name_index)
+    result = {}
+    for record in records:
+        if len(record) <= required_index:
+            continue
+        key = _town_key(record, indexes)
+        value = _text(record[name_index])
+        if key in result and result[key] != value and len(codes) > 1:
+            raise ValueError(f"Conflicting town names for code {key}")
+        result[key] = value
+    return result
 
 
 def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
@@ -199,7 +230,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
     with tempfile.TemporaryDirectory() as tmp:
-        layers = _layers(data, format, Path(tmp))
+        layers = _layers(data, format, Path(tmp), layout.get("layer", ""))
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
     # and the most features among those
     has_chiban = (lambda f: set(layout["chiban"]) <= set(f)) if "chiban" in layout else (lambda f: _column(f, CHIBAN))
@@ -209,8 +240,12 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issue = Issue("other_format", count=2, original="0") if layers else Issue("not_vector", original=format)
         return Result([issue], names, [])
     fields, rows, prj = max(usable, key=lambda layer: len(layer[1]))
-    town = layout.get("town_code") if layout.get("town_code") in fields else _column(fields, TOWN)
-    issues = [] if town else [Issue("missing_column", column="町字")]
+    town = layout.get("town_code") or _column(fields, TOWN)
+    town_columns = [town] if isinstance(town, str) else town or []
+    if not all(column in fields for column in town_columns):
+        fallback_town = _column(fields, TOWN) if len(town_columns) == 1 else None
+        town_columns = [fallback_town] if fallback_town else []
+    issues = [] if town_columns else [Issue("missing_column", column="町字")]
     geometries = [g for _, g in rows]
     if prj or crs:
         used = prj or crs
@@ -221,12 +256,12 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("no_crs", original=used, fixed=True))
     else:
         return Result(issues + [Issue("no_crs")], names, [])
-    if town is None:
+    if not town_columns:
         return Result(issues, names, [])
     wkt, repaired = _to_wgs84(
         geometries, used, layout.get("repair_self_touching_rings", False), layout.get("wkt_precision", 7)
     )
-    i_town = fields.index(town)
+    i_town = [fields.index(column) for column in town_columns]
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     out = []
@@ -236,7 +271,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         value = normalize_chiban(original)
         if not re.search(r"\d", value):  # roads, water and the like carry no 地番
             continue
-        name = towns.get(_code(record[i_town]), "") if towns is not None else _text(record[i_town])
+        name = towns.get(_town_key(record, i_town), "") if towns is not None else _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append("parcel_ring_repaired")
