@@ -78,9 +78,12 @@
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
+    - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '285013', wkt_precision: 8, town_code: OOAZA,
+       towns: {member: 大字コード表.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '272035', town_code: CYOU_NO, chiban: [TIBAN, EDABAN, KOBAN],
        towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],

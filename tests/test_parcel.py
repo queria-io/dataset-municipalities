@@ -3,6 +3,7 @@ import json
 import zipfile
 
 import shapefile
+from openpyxl import Workbook
 
 from municipalities import parcel
 
@@ -83,3 +84,27 @@ def test_layout_names_coded_towns_and_joins_split_chiban():
     layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}
     r = parcel.judge(ITEM, data, "ZIP", "272035", layout=layout)
     assert [(x["町字"], x["地番"]) for x in r.rows] == [("清風荘1丁目", "540-13"), ("清風荘1丁目", "541")]
+
+
+def test_town_names_reads_the_workbook_from_a_nested_zip_member():
+    book = Workbook()
+    book.active.append(["大字コード", "大字名称"])
+    book.active.append([101, "佐用"])
+    table = io.BytesIO()
+    book.save(table)
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("配布データ/大字コード表.xlsx", table.getvalue())
+    assert parcel.town_names(data.getvalue(), "XLSX", "大字コード", "大字名称",
+                             member="大字コード表.xlsx") == {"101": "佐用"}
+
+
+def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
+    import shapely
+
+    ring = [[139.0, 36.0], [139.00000004, 36.0], [139.00000004, 36.01], [139.0, 36.01], [139.0, 36.0]]
+    geometry = {"type": "Polygon", "coordinates": [ring]}
+    feature = {"geometry": geometry, "properties": {"町字": "東", "地番": "1"}}
+    data = json.dumps({"features": [feature]}).encode()
+    result = parcel.judge(ITEM, data, "GEOJSON", "112186", layout={"wkt_precision": 8})
+    assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))

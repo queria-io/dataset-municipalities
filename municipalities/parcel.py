@@ -92,7 +92,7 @@ def _layers(data: bytes, format: str, workdir: Path) -> list[tuple[list[str], li
             for p in paths]
 
 
-def _to_wgs84(geometries: list[dict], crs: str) -> list[str]:
+def _to_wgs84(geometries: list[dict], crs: str, wkt_precision: int = 7) -> list[str]:
     import numpy as np
     import pyproj
     import shapely
@@ -104,7 +104,7 @@ def _to_wgs84(geometries: list[dict], crs: str) -> list[str]:
         t = pyproj.Transformer.from_crs(source, 4326, always_xy=True)
         shapes = [shapely.transform(s, lambda a: np.column_stack(t.transform(a[:, 0], a[:, 1])))
                   if s is not None else None for s in shapes]
-    return [shapely.to_wkt(s, rounding_precision=7) if s is not None else "" for s in shapes]
+    return [shapely.to_wkt(s, rounding_precision=wkt_precision) if s is not None else "" for s in shapes]
 
 
 def _degrees(geometries: list[dict]) -> bool:
@@ -129,9 +129,16 @@ def _code(value) -> str:
     return unicodedata.normalize("NFKC", _text(value))
 
 
-def town_names(data: bytes, format: str, code: str, name: str) -> dict[str, str]:
+def town_names(data: bytes, format: str, code: str, name: str, member: str = "") -> dict[str, str]:
     """Town code -> name, from a table (CSV, Excel) or the town layer of a parcel map's ZIP."""
     from municipalities import read
+
+    if member:
+        with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
+            matches = [path for path in archive.namelist() if Path(path).name == member]
+            if len(matches) != 1:
+                raise ValueError(f"Expected one town table named {member}, got {len(matches)}")
+            data = archive.read(matches[0])
 
     if format in ("ZIP", "SHP"):
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,7 +185,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if town is None:
         return Result(issues, names, [])
-    wkt = _to_wgs84(geometries, used)
+    wkt = _to_wgs84(geometries, used, layout.get("wkt_precision", 7))
     i_town = fields.index(town)
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
