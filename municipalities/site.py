@@ -94,6 +94,23 @@ def decode(raw: bytes, charset: str | None) -> str:
     return raw.decode(alias or "utf-8", errors="replace")
 
 
+def get_bytes(url: str, limit: int = 10_000_000) -> bytes:
+    """The body as bytes (a PDF); empty under the same conditions as get()."""
+    h = _host(url)
+    with h.lock:
+        if not h.allows(url):
+            return b""
+        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read(limit)
+        except Exception:
+            return b""
+        finally:
+            h.last = time.monotonic()
+
+
 def get(url: str, html_only: bool = False, limit: int = 5_000_000) -> tuple[str, str]:
     """The final URL and the text; empty when robots.txt disallows it, it is not opened,
     or html_only and it is not HTML."""

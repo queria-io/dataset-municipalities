@@ -8,9 +8,13 @@ Each page and each link on a list page is sorted by keyword rules; the matched r
 import re
 import time
 import urllib.parse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
-from municipalities.site import anchors, get, host, origin, sitemap, text
+import io
+
+from pypdf import PdfReader
+
+from municipalities.site import anchors, get, get_bytes, host, origin, sitemap, text
 
 MAX_PAGES = 300
 MAX_DEPTH = 4
@@ -35,6 +39,14 @@ RULES = (
 )
 # A link with a shorter text ("公告文", "助成金") does not name its notice
 MIN_LINK_TITLE = 8
+# A link to a notice's PDF named only by its number ("日野市告示第192号", "公告文")
+NUMBERED = re.compile(r"^(.{0,10}(告示|公告)第?\s*\d+\s*号|公告文|公告|入札公告)(\s|[（(\[［]|$)")
+MAX_PDFS = 30
+# The subject of a tender notice in its text
+PDF_SUBJECT = (
+    re.compile(r"([^\n。]{4,80}?)の(?:制限付き?|条件付き?|希望型|事後審査型|要件設定型)?(?:一般|指名)?競争入札"),
+    re.compile(r"(?:件\s*名|工事名|業務名|委託名|案件名|物品名)[\s:：]+([^\n]{4,80})"),
+)
 COLLECTED = {"proposal", "tender_result", "tender_notice", "subsidy"}
 
 ERA = {"令和": 2018, "平成": 1988}
@@ -47,7 +59,7 @@ DEADLINE = re.compile(r"(?:締切|締め切り|提出期限|受付期限|申請�
 class Notice:
     lg_code: str
     kind: str
-    page_type: str  # item: its own page; list: a page listing several; link: a link on a list page
+    page_type: str  # item: its own page; list: a page listing several; link: a link on a list page; pdf: a numbered PDF on a list page
     title: str
     url: str
     page_url: str
@@ -117,7 +129,36 @@ def notices(lg_code: str, url: str, page: str) -> list[Notice]:
         for k, r in [kind_of(t)]
         if k in COLLECTED and host(u) == host(url) and len(re.sub(r"[(（\[［].*$", "", t)) >= MIN_LINK_TITLE
     ]
-    return own + linked
+    # On a tender notice list, a PDF named only by its number: its title is read from the PDF later
+    numbered = [] if kind != "tender_notice" else [
+        Notice(lg_code, "tender_notice", "pdf", t, u, url, crumb, "", "", "tender_notice:pdf")
+        for u, t in dict.fromkeys(links)
+        if u.lower().endswith(".pdf") and host(u) == host(url) and NUMBERED.search(t)
+    ]
+    return own + linked + numbered
+
+
+def pdf_subject(data: bytes) -> str:
+    """The subject of a tender notice from the text of its PDF's first page."""
+    try:
+        body = PdfReader(io.BytesIO(data)).pages[0].extract_text() or ""
+    except Exception:
+        return ""
+    return subject_of(body)
+
+
+def subject_of(body: str) -> str:
+    for pattern in PDF_SUBJECT:
+        m = pattern.search(body)
+        if m:
+            return re.sub(r"\s+", " ", m[1]).strip(" 　「」『』")
+    return ""
+
+
+def titled(n: Notice) -> Notice:
+    """A notice named only by its number, titled from its PDF (kept as is when none is read)."""
+    subject = pdf_subject(get_bytes(n.url))
+    return replace(n, title=f"{subject}（{n.title}）") if subject else n
 
 
 def in_section(page: str) -> bool:
@@ -193,5 +234,7 @@ def crawl(lg_code: str, top: str) -> Crawl:
                 seen.add(u)
                 queue.append((u, depth + 1))
     unique = list({(n.kind, n.url): n for n in found}.values())
+    pdfs = [n for n in unique if n.page_type == "pdf"][:MAX_PDFS]
+    unique = [n for n in unique if n.page_type != "pdf"] + [titled(n) for n in pdfs]
     error = "no section found" if not seen else ""
     return Crawl(lg_code, top, fetched, round(time.monotonic() - started), error, unique)
