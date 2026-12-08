@@ -68,21 +68,16 @@ jobs:
 
   local:
     needs: plan
-    # GitHub の実行環境を断るカタログの市区町村は、ラベル queria-local の self-hosted runner（国内の Mac）で作る
+    # GitHub の実行環境を断るカタログの市区町村は手元（国内の Mac）で作る。その作業を Issue にする
     if: ${{ needs.plan.outputs.local != '' }}
-    permissions:
-      contents: read
-      id-token: write
-    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    uses: queria-io/dataset-shared/.github/workflows/local-run.yml@main
     with:
-      directory: ${{ needs.plan.outputs.local }}
-      runs-on: queria-local
-      timeout_minutes: 360
+      reason: "GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村。各ディレクトリで shared/scripts/build-fdl.sh を流す: ${{ needs.plan.outputs.local }}"
     secrets:
-      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      LOCAL_RUN_ISSUE_TOKEN: ${{ secrets.LOCAL_RUN_ISSUE_TOKEN }}
 
   coverage:
-    needs: [city, local]
+    needs: city
     # 作れなかった市区町村があっても、作れた市区町村の分で集める
     if: ${{ !cancelled() }}
     permissions:
@@ -96,7 +91,7 @@ jobs:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
   themes:
-    needs: [plan, city, local]
+    needs: [plan, city]
     # 項目ごとに全市区町村の行をまとめたデータセット（themes/<dataset>）
     if: ${{ !cancelled() }}
     permissions:
