@@ -42,3 +42,8 @@ def test_flat_urls_are_followed_only_by_their_text():
     assert notices.follows("https://a.jp/nyusatsu/index.html", "https://a.jp/nyusatsu/1.html", "工事")
     assert not notices.follows("https://a.jp/0000004665.html", "https://a.jp/0000004666.html", "ごみ")
     assert notices.follows("https://a.jp/0000004665.html", "https://a.jp/0000004666.html", "入札結果")
+
+
+def test_top_directories_are_the_first_level_ones():
+    links = [("https://v.jp/gyoseijoho/koho/a.html", ""), ("https://v.jp/kanko/index.html", ""), ("https://v.jp/x.html", "")]
+    assert notices.top_directories(links) == ["https://v.jp/gyoseijoho/", "https://v.jp/kanko/"]
