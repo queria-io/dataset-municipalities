@@ -9,6 +9,7 @@
 """
 
 import csv
+import hashlib
 import json
 import logging
 import os
@@ -65,22 +66,46 @@ def listed_source(entry: dict) -> catalog.Source:
                           license=entry.get("license", ""))
 
 
-def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict, parts: list[dict]) -> judge.Result:
+def download_parcel_input(entry: dict, format: str) -> bytes:
+    data = read.download(entry["url"], format)
+    if "sha256" in entry and hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise ValueError(f"Parcel file checksum changed: {entry['url']}")
+    return data
+
+
+def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
+    if "towns" not in layout:
+        return
+    t = layout["towns"]
+    towns_data = download_parcel_input(t, t["format"]) if "url" in t else data
+    layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
+                                        member=t.get("member", ""), layer=t.get("layer", ""),
+                                        code_width=layout.get("town_code_width", 0),
+                                        sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
+                                        quoted_lines=t.get("quoted_lines", False))
+
+
+def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict,
+                       parts: list[dict]) -> judge.Result:
     """Build a complete parcel map from its required ZIPs, preserving each row's source."""
+    load_parcel_towns(layout)
     rows, issues = [], []
     for part in parts:
-        url, prefix = part["url"], part["town_prefix"]
-        data = read.download(url, source.format)
-        result = parcel.judge(item, data, source.format, publisher, layout=layout)
-        if not result.rows or any(not r["町字"].startswith(prefix) or r["町字"] == prefix
-                                  or not (r["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
-                                  for r in result.rows):
-            raise ValueError(f"Missing parcel rows or town/shape values for {prefix}: {url}")
+        url = part["url"]
+        prefixes = tuple(part["town_prefixes"]) if "town_prefixes" in part else (part["town_prefix"],)
+        data = download_parcel_input(part, source.format)
+        result = parcel.judge(item, data, source.format, publisher, layout=layout | part.get("layout", {}))
+        if (not result.rows
+                or any(r["町字"] in prefixes or not r["町字"].startswith(prefixes)
+                       or not (r["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
+                       for r in result.rows)
+                or any(not any(r["町字"].startswith(prefix) for r in result.rows) for prefix in prefixes)):
+            raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes)}: {url}")
         for row in result.rows:
             row["_source_url"] = url
         rows.extend(result.rows)
         issues.extend(result.issues)
-        log.info("%s: %d parcels from %s", prefix, len(result.rows), url)
+        log.info("%s: %d parcels from %s", ", ".join(prefixes), len(result.rows), url)
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
@@ -106,14 +131,7 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts)
         try:
             data = read.download(source.url, source.format)
-            if "towns" in layout:
-                t = layout["towns"]
-                towns_data = read.download(t["url"], t["format"]) if "url" in t else data
-                layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
-                                                    member=t.get("member", ""), layer=t.get("layer", ""),
-                                                    code_width=layout.get("town_code_width", 0),
-                                                    sheet=t.get("sheet", ""),
-                                                    repeated_columns=t.get("repeated_columns", False))
+            load_parcel_towns(layout, data)
             return source, parcel.judge(item, data, source.format,
                                         m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
