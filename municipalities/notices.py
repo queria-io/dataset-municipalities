@@ -8,6 +8,7 @@ Each page and each link on a list page is sorted by keyword rules; the matched r
 import html
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -19,7 +20,9 @@ MAX_PAGES = 300
 MAX_DEPTH = 4
 
 TOPIC = re.compile(r"入札|契約|発注|プロポーザル|公募|企画提案|補助|助成|支援金|奨励金|給付金|交付金")
-SECTION = re.compile(r"くらし|暮らし|事業者|産業|ビジネス|しごと|仕事|市政|町政|村政|区政|行政")
+SECTION = re.compile(r"くらし|暮らし|事業者|産業|ビジネス|しごと|仕事|市政|町政|村政|区政|行政|サイトマップ|サイト内案内|ページ一覧")
+# URL paths of sections, for a sitemap.xml whose URLs carry no titles
+TOPIC_PATH = re.compile(r"nyu+satsu|nyusatu|keiyaku|hachu|hacchu|proposal|puropo|kobo|koubo|hojo|josei|bid|tender|subsid", re.I)
 SKIP = re.compile(r"\.(pdf|docx?|xlsx?|csv|zip|jpe?g|png|gif)$|^mailto:|^tel:|^javascript:", re.I)
 ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 BREADCRUMB = re.compile(
@@ -157,14 +160,25 @@ class Site:
     """One website fetched politely: robots.txt and one request every WAIT seconds."""
 
     def __init__(self, top: str):
-        self.robots = urllib.robotparser.RobotFileParser(urllib.parse.urljoin(top, "/robots.txt"))
+        # Read robots.txt with our own User-Agent: some sites refuse urllib's default one with 403,
+        # which RobotFileParser.read() takes as "disallow everything"
+        self.robots = urllib.robotparser.RobotFileParser()
+        self.last = 0.0
+        req = urllib.request.Request(urllib.parse.urljoin(top, "/robots.txt"), headers={"User-Agent": USER_AGENT})
         try:
-            self.robots.read()
+            with urllib.request.urlopen(req, timeout=20) as r:
+                self.robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
+        except urllib.error.HTTPError as e:
+            self.robots.disallow_all = e.code in (401, 403)
+            self.robots.allow_all = not self.robots.disallow_all
         except Exception:
             self.robots.allow_all = True
-        self.last = 0.0
 
-    def fetch(self, url: str) -> tuple[str, str]:
+    def fetch_text(self, url: str) -> str:
+        """The body of any text response; empty when disallowed or not opened."""
+        return self.fetch(url, html_only=False)[1]
+
+    def fetch(self, url: str, html_only: bool = True) -> tuple[str, str]:
         """The final URL and the HTML; empty when disallowed, not HTML or not opened."""
         if not self.robots.can_fetch(USER_AGENT, url):
             return "", ""
@@ -173,7 +187,7 @@ class Site:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
-                if "html" not in r.headers.get("content-type", ""):
+                if html_only and "html" not in r.headers.get("content-type", ""):
                     return "", ""
                 raw = r.read(3_000_000)
                 charset = r.headers.get_content_charset() or (
@@ -199,6 +213,37 @@ class Crawl:
         return d
 
 
+def sitemap(site: "Site", origin: str) -> list[str]:
+    """The URLs of /sitemap.xml named like a section.
+
+    A sitemap index is followed one level, child sitemaps named like a section first
+    (a site that keeps one sitemap per directory names the directory in the child's URL).
+    A child sitemap's URL also stands for its directory.
+    """
+    def locs(url: str) -> list[str]:
+        return re.findall(r"<loc>\s*([^<\s]+)", site.fetch_text(url))
+
+    top = site.fetch_text(origin + "/sitemap.xml")
+    found = locs_in(top)
+    if "<sitemapindex" not in top:
+        return [u for u in found if TOPIC_PATH.search(u)]
+    children = sorted(found, key=lambda u: not TOPIC_PATH.search(u))[:10]
+    dirs = [re.sub(r"[^/]*\.xml$", "", u) for u in found if TOPIC_PATH.search(u)]
+    return dirs + [u for c in children for u in locs(c) if TOPIC_PATH.search(u)]
+
+
+def locs_in(xml: str) -> list[str]:
+    return re.findall(r"<loc>\s*([^<\s]+)", xml)
+
+
+def top_directories(links: list[tuple[str, str]]) -> list[str]:
+    """The index pages of the first-level directories a top page links to."""
+    parts = [urllib.parse.urlparse(u) for u, _ in links]
+    dirs = [f"{p.scheme}://{p.netloc}/{seg}/" for p in parts for seg in [p.path.strip("/").split("/")[0]]
+            if "/" in p.path.strip("/") and seg]
+    return list(dict.fromkeys(dirs))[:12]
+
+
 def crawl(lg_code: str, top: str) -> Crawl:
     started = time.monotonic()
     site = Site(top)
@@ -210,7 +255,14 @@ def crawl(lg_code: str, top: str) -> Crawl:
     sections = list(dict.fromkeys(u for u, t in links if SECTION.search(t)))[:20]
     for s in sections:
         links += [(u, t) for u, t in anchors(*site.fetch(s)) if host(u) == own]
-    queue = list(dict.fromkeys((u, 0) for u, t in links if TOPIC.search(t) and not SKIP.search(u)))
+    entries = [u for u, t in links if TOPIC.search(t)]
+    if not entries:
+        # A top page that names no section: the directories it links to
+        for d in top_directories(links):
+            entries += [u for u, t in anchors(*site.fetch(d)) if host(u) == own and TOPIC.search(t)]
+    if not entries:
+        entries = sitemap(site, f"{urllib.parse.urlparse(base).scheme}://{own}")[:50]
+    queue = list(dict.fromkeys((u, 0) for u in entries if not SKIP.search(u)))
     seen, found, fetched = {u for u, _ in queue}, [], 0
     while queue and fetched < MAX_PAGES:
         url, depth = queue.pop(0)
