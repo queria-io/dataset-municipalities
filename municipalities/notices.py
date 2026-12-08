@@ -5,17 +5,13 @@ tenders or subsidies, and stays in pages whose title or breadcrumb names one of 
 Each page and each link on a list page is sorted by keyword rules; the matched rule is kept.
 """
 
-import html
 import re
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
-import urllib.robotparser
 from dataclasses import asdict, dataclass
 
-USER_AGENT = "queria-build (+https://queria.io)"
-WAIT = 2.0
+from municipalities.site import anchors, get, host, origin, sitemap, text
+
 MAX_PAGES = 300
 MAX_DEPTH = 4
 
@@ -24,7 +20,6 @@ SECTION = re.compile(r"くらし|暮らし|事業者|産業|ビジネス|しご�
 # URL paths of sections, for a sitemap.xml whose URLs carry no titles
 TOPIC_PATH = re.compile(r"nyu+satsu|nyusatu|keiyaku|hachu|hacchu|proposal|puropo|kobo|koubo|hojo|josei|bid|tender|subsid", re.I)
 SKIP = re.compile(r"\.(pdf|docx?|xlsx?|csv|zip|jpe?g|png|gif)$|^mailto:|^tel:|^javascript:", re.I)
-ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 BREADCRUMB = re.compile(
     r"<(nav|div|ol|ul|p)[^>]*(?:class|id|aria-label)=[\"'][^\"']*(?:pankuzu|breadcrumb|topicpath|crumb|パンくず)[^\"']*[\"'][^>]*>(.*?)</\1>",
     re.I | re.S,
@@ -71,10 +66,6 @@ def kind_of(title: str) -> tuple[str, str]:
     return "other", ""
 
 
-def text(fragment: str) -> str:
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
-
-
 def page_title(page: str) -> str:
     """The title without the site name after a separator."""
     m = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
@@ -100,15 +91,6 @@ def to_date(m: re.Match) -> str:
 def first_date(pattern: re.Pattern, body: str) -> str:
     m = pattern.search(body)
     return to_date(m) if m else ""
-
-
-def anchors(base: str, page: str) -> list[tuple[str, str]]:
-    links = [(urllib.parse.urljoin(base, html.unescape(h.strip())), text(t)) for h, t in ANCHOR.findall(page)]
-    return [(u.split("#")[0], t) for u, t in links if u.startswith("http")]
-
-
-def host(url: str) -> str:
-    return urllib.parse.urlparse(url).hostname or ""
 
 
 def is_list(links: list[tuple[str, str]]) -> bool:
@@ -152,50 +134,7 @@ def follows(page_url: str, url: str, title: str) -> bool:
     if TOPIC.search(title) or kind_of(title)[0] in COLLECTED:
         return True
     directory = page_url.rsplit("/", 1)[0]
-    root = f"{urllib.parse.urlparse(page_url).scheme}://{host(page_url)}"
-    return directory != root and url.startswith(directory + "/")
-
-
-class Site:
-    """One website fetched politely: robots.txt and one request every WAIT seconds."""
-
-    def __init__(self, top: str):
-        # Read robots.txt with our own User-Agent: some sites refuse urllib's default one with 403,
-        # which RobotFileParser.read() takes as "disallow everything"
-        self.robots = urllib.robotparser.RobotFileParser()
-        self.last = 0.0
-        req = urllib.request.Request(urllib.parse.urljoin(top, "/robots.txt"), headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                self.robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
-        except urllib.error.HTTPError as e:
-            self.robots.disallow_all = e.code in (401, 403)
-            self.robots.allow_all = not self.robots.disallow_all
-        except Exception:
-            self.robots.allow_all = True
-
-    def fetch_text(self, url: str) -> str:
-        """The body of any text response; empty when disallowed or not opened."""
-        return self.fetch(url, html_only=False)[1]
-
-    def fetch(self, url: str, html_only: bool = True) -> tuple[str, str]:
-        """The final URL and the HTML; empty when disallowed, not HTML or not opened."""
-        if not self.robots.can_fetch(USER_AGENT, url):
-            return "", ""
-        time.sleep(max(0.0, self.last + WAIT - time.monotonic()))
-        self.last = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                if html_only and "html" not in r.headers.get("content-type", ""):
-                    return "", ""
-                raw = r.read(3_000_000)
-                charset = r.headers.get_content_charset() or (
-                    m[1] if (m := re.search(rb"charset=[\"']?([\w-]+)", raw[:2000])) else "utf-8"
-                )
-                return r.geturl(), raw.decode(charset if isinstance(charset, str) else charset.decode(), errors="replace")
-        except Exception:
-            return "", ""
+    return directory != origin(page_url) and url.startswith(directory + "/")
 
 
 @dataclass(frozen=True)
@@ -213,29 +152,6 @@ class Crawl:
         return d
 
 
-def sitemap(site: "Site", origin: str) -> list[str]:
-    """The URLs of /sitemap.xml named like a section.
-
-    A sitemap index is followed one level, child sitemaps named like a section first
-    (a site that keeps one sitemap per directory names the directory in the child's URL).
-    A child sitemap's URL also stands for its directory.
-    """
-    def locs(url: str) -> list[str]:
-        return re.findall(r"<loc>\s*([^<\s]+)", site.fetch_text(url))
-
-    top = site.fetch_text(origin + "/sitemap.xml")
-    found = locs_in(top)
-    if "<sitemapindex" not in top:
-        return [u for u in found if TOPIC_PATH.search(u)]
-    children = sorted(found, key=lambda u: not TOPIC_PATH.search(u))[:10]
-    dirs = [re.sub(r"[^/]*\.xml$", "", u) for u in found if TOPIC_PATH.search(u)]
-    return dirs + [u for c in children for u in locs(c) if TOPIC_PATH.search(u)]
-
-
-def locs_in(xml: str) -> list[str]:
-    return re.findall(r"<loc>\s*([^<\s]+)", xml)
-
-
 def top_directories(links: list[tuple[str, str]]) -> list[str]:
     """The index pages of the first-level directories a top page links to."""
     parts = [urllib.parse.urlparse(u) for u, _ in links]
@@ -246,27 +162,26 @@ def top_directories(links: list[tuple[str, str]]) -> list[str]:
 
 def crawl(lg_code: str, top: str) -> Crawl:
     started = time.monotonic()
-    site = Site(top)
-    base, page = site.fetch(top)
+    base, page = get(top, html_only=True)
     if not page:
         return Crawl(lg_code, top, 0, round(time.monotonic() - started), "top page not opened", [])
     own = host(base)
     links = [(u, t) for u, t in anchors(base, page) if host(u) == own]
     sections = list(dict.fromkeys(u for u, t in links if SECTION.search(t)))[:20]
     for s in sections:
-        links += [(u, t) for u, t in anchors(*site.fetch(s)) if host(u) == own]
+        links += [(u, t) for u, t in anchors(*get(s, html_only=True)) if host(u) == own]
     entries = [u for u, t in links if TOPIC.search(t)]
     if not entries:
         # A top page that names no section: the directories it links to
         for d in top_directories(links):
-            entries += [u for u, t in anchors(*site.fetch(d)) if host(u) == own and TOPIC.search(t)]
+            entries += [u for u, t in anchors(*get(d, html_only=True)) if host(u) == own and TOPIC.search(t)]
     if not entries:
-        entries = sitemap(site, f"{urllib.parse.urlparse(base).scheme}://{own}")[:50]
+        entries = sitemap(origin(base), lambda u: bool(TOPIC_PATH.search(u)))[:50]
     queue = list(dict.fromkeys((u, 0) for u in entries if not SKIP.search(u)))
     seen, found, fetched = {u for u, _ in queue}, [], 0
     while queue and fetched < MAX_PAGES:
         url, depth = queue.pop(0)
-        final, page = site.fetch(url)
+        final, page = get(url, html_only=True)
         fetched += 1
         if not page or host(final) != own or not in_section(page):
             continue
