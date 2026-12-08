@@ -5,6 +5,7 @@ WAIT seconds after the previous request to that host. Hosts are read in parallel
 request at a time each. The wait is spent only on the network: callers cache what they reuse.
 """
 
+import codecs
 import html
 import re
 import threading
@@ -32,22 +33,37 @@ def origin(url: str) -> str:
 
 
 class _Host:
+    """A host's robots.txt and the time of its last request. robots.txt is read on the first
+    request, under the host's own lock, so a slow host does not hold up the others."""
+
     def __init__(self, origin: str):
+        self.origin = origin
         self.lock = threading.Lock()
         self.last = 0.0
-        self.robots = urllib.robotparser.RobotFileParser()
-        # RobotFileParser.read() asks with urllib's default User-Agent, which some sites refuse
-        # with 403; read() takes that as "disallow everything"
-        req = urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=20) as r:
-                self.robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
-        except urllib.error.HTTPError as e:
-            self.robots.disallow_all = e.code in (401, 403)
-            self.robots.allow_all = not self.robots.disallow_all
-        except Exception:
-            self.robots.allow_all = True
-        self.last = time.monotonic()
+        self.robots: urllib.robotparser.RobotFileParser | None = None
+
+    def allows(self, url: str) -> bool:
+        """Call with self.lock held."""
+        if self.robots is None:
+            self.robots = _robots(self.origin)
+            self.last = time.monotonic()
+        return self.robots.can_fetch(USER_AGENT, url)
+
+
+def _robots(origin: str) -> urllib.robotparser.RobotFileParser:
+    robots = urllib.robotparser.RobotFileParser()
+    # RobotFileParser.read() asks with urllib's default User-Agent, which some sites refuse
+    # with 403; read() takes that as "disallow everything"
+    req = urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
+    except urllib.error.HTTPError as e:
+        robots.disallow_all = e.code in (401, 403)
+        robots.allow_all = not robots.disallow_all
+    except Exception:
+        robots.allow_all = True
+    return robots
 
 
 _hosts: dict[str, _Host] = {}
@@ -57,29 +73,41 @@ _hosts_lock = threading.Lock()
 def _host(url: str) -> _Host:
     key = origin(url)
     with _hosts_lock:
-        if key not in _hosts:
-            _hosts[key] = _Host(key)
-        return _hosts[key]
+        return _hosts.setdefault(key, _Host(key))
+
+
+def decode(raw: bytes, charset: str | None) -> str:
+    """Bytes as text by the charset the response names, or its meta tag.
+
+    A name Python does not know (x-sjis, x-euc-jp) falls back to cp932, which also reads
+    Shift_JIS's vendor characters, or to UTF-8 when the bytes are valid UTF-8.
+    """
+    named = charset or (m[1].decode() if (m := re.search(rb"charset=[\"']?([\w-]+)", raw[:2000])) else "")
+    alias = {"shift_jis": "cp932", "x-sjis": "cp932", "sjis": "cp932", "x-euc-jp": "euc_jp"}.get(named.lower(), named)
+    try:
+        codecs.lookup(alias)
+    except LookupError:
+        try:
+            return raw.decode("utf-8")
+        except UnicodeDecodeError:
+            alias = "cp932"
+    return raw.decode(alias or "utf-8", errors="replace")
 
 
 def get(url: str, html_only: bool = False, limit: int = 5_000_000) -> tuple[str, str]:
     """The final URL and the text; empty when robots.txt disallows it, it is not opened,
     or html_only and it is not HTML."""
     h = _host(url)
-    if not h.robots.can_fetch(USER_AGENT, url):
-        return "", ""
     with h.lock:
+        if not h.allows(url):
+            return "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 if html_only and "html" not in r.headers.get("content-type", ""):
                     return "", ""
-                raw = r.read(limit)
-                charset = r.headers.get_content_charset() or (
-                    m[1].decode() if (m := re.search(rb"charset=[\"']?([\w-]+)", raw[:2000])) else "utf-8"
-                )
-                return r.geturl(), raw.decode(charset, errors="replace")
+                return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
         except Exception:
             return "", ""
         finally:

@@ -310,7 +310,6 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
 
 
 FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
-ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 
 
 @functools.cache
@@ -324,9 +323,9 @@ def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
         return "", []
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
-        (urllib.parse.urljoin(url, html.unescape(h.strip())), _text(block))
+        (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block))
         for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
-        for h, _ in ANCHOR.findall(block)
+        for h, _ in site.ANCHOR.findall(block)
     ]
     return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
 
