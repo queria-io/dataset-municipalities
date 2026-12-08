@@ -97,9 +97,14 @@
     - {lg_code: '112071', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9089', format: ZIP, title: 秩父市 地番参考図（土地筆界）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3529', license: 公共データ利用規約 1.0}
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
+    - {lg_code: '082015', url: 'https://www.city.mito.lg.jp/opendata/data.zip', format: ZIP, title: 水戸市 地形地番集成編纂図, page_url: 'https://www.city.mito.lg.jp/site/opendata-portal/117543.html', license: CC BY 4.0}
+    - {lg_code: '222208', url: 'https://opendata.pref.shizuoka.jp/dataset/12593/resource/106697/R8.1.1%E5%9C%B0%E7%95%AA%E5%9B%B3.zip', format: ZIP, title: 裾野市 固定資産税評価用土地図面, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12593.html', license: CC BY 4.0}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '082015', town_code: 大字コード, town_code_width: 3, wkt_precision: 10,
+       towns: {member: 大字コード.csv, format: CSV, code: 大字コード, name: 大字名称}}
+    - {lg_code: '222208', layer: 土地統合（代表）, town_code: [大字コード, 小字コード], town_separator: 字, wkt_precision: 10}
     - {lg_code: '285013', wkt_precision: 8, repair_self_touching_rings: true, town_code: OOAZA,
        towns: {member: 大字コード表.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '112186', wkt_precision: 8, town_code: 大字名称, chiban: [本番, 枝番, 小枝番]}

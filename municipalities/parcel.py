@@ -226,6 +226,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
 
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
+    town_separator joins town name components when the source names them in separate columns.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
@@ -267,6 +268,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
+    town_separator = layout.get("town_separator")
     out = []
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
@@ -274,7 +276,13 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         value = normalize_chiban(original)
         if not re.search(r"\d", value):  # roads, water and the like carry no 地番
             continue
-        name = towns.get(_town_key(record, i_town, code_width), "") if towns is not None else _text(record[i_town[0]])
+        if towns is not None:
+            name = towns.get(_town_key(record, i_town, code_width), "")
+        elif town_separator is not None:
+            components = [_text(record[index]) for index in i_town]
+            name = town_separator.join(component for component in components if component)
+        else:
+            name = _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append("parcel_ring_repaired")
