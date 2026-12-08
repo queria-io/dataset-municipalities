@@ -80,6 +80,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
+室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
+
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
 
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)

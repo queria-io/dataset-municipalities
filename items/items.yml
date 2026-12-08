@@ -85,6 +85,10 @@
     - {lg_code: '131237', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/edogawa.zip, format: ZIP, title: 東京都23区 地番参考データ（江戸川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '132136', url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Tochi_poly.zip', format: ZIP, title: 地形図（筆界）, page_url: 'https://catalog.data.metro.tokyo.lg.jp/dataset/t132136d0000000005', license: CC BY 4.0}
     - {lg_code: '014249', url: 'https://www.harp.lg.jp/opendata/dataset/2277/resource/9722/%E5%9C%B0%E7%95%AA%E3%83%87%E3%83%BC%E3%82%BFR7.1.1.zip', format: ZIP, title: 奈井江町 地番図, page_url: 'https://www.harp.lg.jp/opendata/dataset/2277.html', license: CC BY 4.0}
+    - {lg_code: '012050',
+       url: 'https://hub.arcgis.com/api/download/v1/items/f5a188ea9ae94d7abd68983eb351aeff/shapefile?layers=3',
+       format: ZIP, title: 室蘭市 地番図2024（土地筆界）, page_url: 'https://www.harp.lg.jp/opendata/dataset/180.html',
+       license: 公共データ利用規約 1.0, crs: 'EPSG:3857'}
     - {lg_code: '102016', url: 'https://data.bodik.jp/dataset/d7ecd30d-0c6c-4e83-b18f-bf9fc85343eb/resource/6117303b-5c27-4f19-b4f2-9bb43f64b6a6/download/r8tisekizu.zip', format: ZIP, title: 地籍図(地番現況図), page_url: 'https://data.bodik.jp/dataset/102016_tisekizu', license: CC BY 4.0}
     - {lg_code: '082015', url: 'https://www.city.mito.lg.jp/opendata/data.zip', format: ZIP, title: 水戸市 地形地番集成編纂図, page_url: 'https://www.city.mito.lg.jp/site/opendata-portal/117543.html', license: CC BY 4.0}
     - {lg_code: '222208', url: 'https://opendata.pref.shizuoka.jp/dataset/12593/resource/106697/R8.1.1%E5%9C%B0%E7%95%AA%E5%9B%B3.zip', format: ZIP, title: 裾野市 固定資産税評価用土地図面, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12593.html', license: CC BY 4.0}
@@ -138,6 +142,10 @@
        towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
+    - {lg_code: '012050', town_code: 町字名, chiban: [地番, 枝番], wkt_precision: 8,
+       non_parcel_prefixes: [国-, 市道-, 道道-, 川-, 国道-, 筆界未定-, コイカクシ川-, 道-, 知利別川-, ペトトル川-,
+                             本輪西川-, 登別市-, 鉄道用地-, 鷲別川-, 竹野台沢-, 天神沢川-, 元室蘭川-, 水路-,
+                             幌萌川-, 中幌萌川-, 市原-, 鉄軌道用-, 鉄軌道用地-, 水-]}
     - {lg_code: '401307', town_code: [区名, 町丁目名], town_separator: '', wkt_precision: 10,
        non_parcel_prefixes: [道-, 水-, 無地番-, 無地番地-, 市道-, 河川-, 堤-, 長狭物不明-, 長挟物不明-, 不接合余白-]}
     - {lg_code: '342076', town_code: KOAZA_小字}
