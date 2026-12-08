@@ -28,6 +28,7 @@
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
+| `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
 | `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分ける。`runner=local` のカタログの市区町村は外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |

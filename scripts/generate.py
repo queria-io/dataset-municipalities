@@ -190,6 +190,9 @@ def city(m: dict, item_names: list[str]) -> None:
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
     }
+    # カードの絵。市区町村の形を scripts/covers.py が描く
+    if (base / "cover.png").exists():
+        doc["image"] = "cover.png"
     own = base / "city.yml"
     if own.exists():
         # The municipality's own description goes first; lists are added to, other keys set
