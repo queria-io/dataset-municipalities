@@ -284,6 +284,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     code_width = layout.get("town_code_width", 0)
     town_separator = layout.get("town_separator")
     out = []
+    unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
         original = "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
@@ -292,6 +293,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
+            if not name and layout.get("skip_unmapped_town"):
+                unmapped_towns += 1
+                continue
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
             name = town_separator.join(component for component in components if component)
@@ -308,6 +312,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if changed:
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     repaired_count = sum("parcel_ring_repaired" in r["_fixes"] for r in out)
+    if unmapped_towns:
+        issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
     if repaired_count:
         issues.append(Issue("parcel_ring_repaired", column="形状", count=repaired_count, fixed=True))
     return Result(issues, names, out)
