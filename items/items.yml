@@ -149,6 +149,9 @@
           layout: {town_code: azacd, chiban: [txtcd]}},
          {town_prefixes: [昭和区, 瑞穂区, 熱田区, 南区, 緑区, 天白区], url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/41b52ba6-c4e1-41a5-b04e-367eceaed77d/download/20260101_chibansankouzu_kanayamashizeizimusyo.zip',
           sha256: '242f843dadf550add3efcc94863325e18a467f6d09ca7b8956782f7e87e3c9db'}]}
+    - {lg_code: '113859', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9184',
+       format: ZIP, title: 上里町 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/resources/9184',
+       license: 公共データ利用規約 1.0, modified: '2026-01-01'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -206,6 +209,9 @@
        towns: {url: 'https://data.bodik.jp/dataset/efcfabb1-1e3b-4020-8342-50916d342303/resource/f8de0226-52b5-44d9-a4fa-0d52b031cbc9/download/20260101_chibansankouzu_tyoutyouko-do.csv',
                format: CSV, code: 町丁コード－ＣＨ, name: 町丁名漢字－ＮＣ, quoted_lines: true,
                sha256: 07b8564a5a5d5e19e676339ec90fb30c0bb3f0a8e77ac7ffd33f16aa9087fc9b}}
+    - {lg_code: '113859', layer: 113859_R8_fudepolygon, town_code: shozai_1, town_code_width: 2,
+       wkt_precision: 10, repair_self_touching_rings: true,
+       towns: {member: 113859_oazacode_tab.xlsx, format: XLSX, code: '大字ｺｰﾄﾞ(ﾏｽﾀ）', name: 大字名}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
