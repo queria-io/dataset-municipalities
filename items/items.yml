@@ -37,6 +37,10 @@
   # 定義書の無い項目。GIS のデータ（Shapefile・GeoJSON）を municipalities/parcel.py で読んで判定する
   kind: parcel_map
   basis: 共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし
+  source_note: >-
+    秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図
+    (https://opendata.pref.saitama.lg.jp/datasets/3529)
+    の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。
   topics: [地番, 固定資産税]
   licenses: [CC-BY-4.0, CC-BY-2.1-JP, LicenseRef-PDL-1.0]
   keywords: [地番]
@@ -77,6 +81,7 @@
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
     - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
+    - {lg_code: '112071', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9089', format: ZIP, title: 秩父市 地番参考図（土地筆界）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3529', license: 公共データ利用規約 1.0}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -85,6 +90,8 @@
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '342076', town_code: KOAZA_小字}
+    - {lg_code: '112071', town_code: AZACD, chiban: [TXTCD],
+       towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
