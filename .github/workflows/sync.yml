@@ -66,8 +66,23 @@ jobs:
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
+  local:
+    needs: plan
+    # GitHub の実行環境を断るカタログの市区町村は、ラベル queria-local の self-hosted runner（国内の Mac）で作る
+    if: ${{ needs.plan.outputs.local != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: ${{ needs.plan.outputs.local }}
+      runs-on: queria-local
+      timeout_minutes: 360
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
   coverage:
-    needs: city
+    needs: [city, local]
     # 作れなかった市区町村があっても、作れた市区町村の分で集める
     if: ${{ !cancelled() }}
     permissions:
@@ -81,7 +96,7 @@ jobs:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
   themes:
-    needs: [plan, city]
+    needs: [plan, city, local]
     # 項目ごとに全市区町村の行をまとめたデータセット（themes/<dataset>）
     if: ${{ !cancelled() }}
     permissions:
