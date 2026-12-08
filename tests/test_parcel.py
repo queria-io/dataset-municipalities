@@ -1,7 +1,9 @@
 import io
 import json
 import zipfile
+from datetime import date
 
+import pytest
 import shapefile
 from openpyxl import Workbook
 
@@ -207,6 +209,39 @@ def test_town_code_width_matches_numeric_and_zero_padded_codes():
     result = parcel.judge(ITEM, polygons, "ZIP", "072010",
                           layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
     assert [row["町字"] for row in result.rows] == ["新町", "新町"]
+
+
+def test_parcel_map_requires_all_parts_and_retains_their_urls(monkeypatch):
+    from scripts import build_city
+
+    source = {"lg_code": "401307", "format": "ZIP", "license": "CC BY 2.1 JP",
+              "page_url": "https://example.test/parcels", "parts": [
+                  {"town_prefix": "東区", "url": "https://example.test/east.zip"},
+                  {"town_prefix": "南区", "url": "https://example.test/south.zip"},
+              ]}
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source],
+                   "layouts": [{"lg_code": "401307", "town_code": ["区名", "町丁目名"], "town_separator": "",
+                                "non_parcel_prefixes": ["道-", "水-"]}]}
+    fields = ["区名", "町丁目名", "地番"]
+    east, south = [part["url"] for part in source["parts"]]
+    files = {
+        east: shp_zip(fields, [["東区", "町一丁目", "1-2"], ["東区", "町一丁目", "道-1"]]),
+        south: shp_zip(fields, [["南区", "町二丁目", "3-4"]]),
+    }
+    monkeypatch.setattr(build_city.read, "download", lambda url, format: files[url])
+
+    _, result = build_city.judge_item({"lg_code": "401307"}, item, date(2026, 12, 8))
+    assert [(row["町字"], row["地番"], row["_source_url"]) for row in result.rows] == [
+        ("東区町一丁目", "1-2", east), ("南区町二丁目", "3-4", south),
+    ]
+
+    files[south] = files[east]
+    with pytest.raises(ValueError, match="南区"):
+        build_city.judge_item({"lg_code": "401307"}, item, date(2026, 12, 8))
+
+    files.pop(south)
+    with pytest.raises(KeyError, match="south.zip"):
+        build_city.judge_item({"lg_code": "401307"}, item, date(2026, 12, 8))
 
 
 def test_shapefile_in_7z_archive():

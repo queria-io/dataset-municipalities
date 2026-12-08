@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import tempfile
+from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
@@ -64,6 +65,25 @@ def listed_source(entry: dict) -> catalog.Source:
                           license=entry.get("license", ""))
 
 
+def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict, parts: list[dict]) -> judge.Result:
+    """Build a complete parcel map from its required ZIPs, preserving each row's source."""
+    rows, issues = [], []
+    for part in parts:
+        url, prefix = part["url"], part["town_prefix"]
+        data = read.download(url, source.format)
+        result = parcel.judge(item, data, source.format, publisher, layout=layout)
+        if not result.rows or any(not r["町字"].startswith(prefix) or r["町字"] == prefix
+                                  or not (r["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
+                                  for r in result.rows):
+            raise ValueError(f"Missing parcel rows or town/shape values for {prefix}: {url}")
+        for row in result.rows:
+            row["_source_url"] = url
+        rows.extend(result.rows)
+        issues.extend(result.issues)
+        log.info("%s: %d parcels from %s", prefix, len(result.rows), url)
+    return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
+
+
 def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None, judge.Result | None]:
     names = [c["name"] for c in item["columns"]]
     excluded = {e["lg_code"]: e for e in item.get("exclude", [])}
@@ -81,6 +101,9 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         if source.format not in parcel.VECTOR:
             return source, parcel.judge(item, b"", source.format, m["lg_code"])
         layout = next((dict(x) for x in item.get("layouts", []) if x["lg_code"] == m["lg_code"]), {})
+        if parts := listed.get(m["lg_code"], {}).get("parts"):
+            # Let the build fail before overwriting a complete table if any part is missing.
+            return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts)
         try:
             data = read.download(source.url, source.format)
             if "towns" in layout:
@@ -109,7 +132,7 @@ def _reason(e: Exception) -> str:
     return f"HTTP {code}" if isinstance(code, int) else type(e).__name__
 
 
-def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
+def write_parquet(name: str, columns: list[str], rows: Iterable[list]) -> None:
     """Write rows of strings (lists for the last column of ods tables) with every column named.
     The rows go through a JSON lines file: inserting them one by one is slow for large items."""
     types = {c: "VARCHAR[]" if c == "直した箇所" else "VARCHAR" for c in columns}
@@ -163,8 +186,8 @@ def main() -> None:
                          text(len(result.rows) if result else 0)])
         names = [c["name"] for c in item["columns"]]
         write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した箇所"],
-                      [[r[n] for n in names] + [source.url, r["_fixes"]]
-                       for r in (result.rows if result else [])])
+                      ([r[n] for n in names] + [r.get("_source_url", source.url), r["_fixes"]]
+                       for r in (result.rows if result else [])))
         log.info(json.dumps({"item": item["id"], "file": source and source.resource_name,
                              "issues": [i.label for i in found],
                              "rows": len(result.rows) if result else 0}, ensure_ascii=False))
