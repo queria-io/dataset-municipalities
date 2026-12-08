@@ -3,6 +3,7 @@ import json
 import zipfile
 
 import shapefile
+from openpyxl import Workbook
 
 from municipalities import parcel
 
@@ -83,6 +84,75 @@ def test_layout_names_coded_towns_and_joins_split_chiban():
     layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}
     r = parcel.judge(ITEM, data, "ZIP", "272035", layout=layout)
     assert [(x["町字"], x["地番"]) for x in r.rows] == [("清風荘1丁目", "540-13"), ("清風荘1丁目", "541")]
+
+
+def test_uozu_only_repairs_self_touching_rings_that_keep_the_parcel():
+    from datetime import date
+    from unittest.mock import patch
+
+    import shapely
+
+    from scripts.build_city import judge_item, load_items, municipality
+
+    # The outer ring returns to the corner after a clockwise circuit of a hole.
+    touching = [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0), (3, 4), (4, 3), (0, 0)]
+    square = [(20, 0), (30, 0), (30, 10), (20, 10), (20, 0)]
+    bow_tie = [(0, 0), (10, 10), (0, 10), (10, 0), (0, 0)]
+    doc = {"type": "FeatureCollection", "crs": {"properties": {"name": "EPSG:6675"}}, "features": [
+        {"type": "Feature", "properties": {"大字名": "東", "地番": str(i)},
+         "geometry": {"type": "Polygon", "coordinates": [ring]}}
+        for i, ring in enumerate((touching, square, bow_tie), start=1)
+    ]}
+    data = json.dumps(doc).encode()
+    item = next(item for item in load_items() if item["id"] == "chiban")
+    # Keep the published source selection and layout lookup; supply local GeoJSON instead of the ZIP.
+    source = next(source for source in item["sources"] if source["lg_code"] == "162043")
+    source["format"] = "GEOJSON"
+    with patch("municipalities.read.download", return_value=data):
+        _, result = judge_item(municipality("uozu"), item, date(2026, 12, 8))
+    baseline = parcel.judge(ITEM, data, "GEOJSON", "162043")
+
+    assert [(i.label, i.count, i.fixed) for i in result.issues] == [("parcel_ring_repaired", 1, True)]
+    assert [row["地番"] for row in result.rows] == ["1", "2", "3"]
+    assert result.rows[0]["_fixes"] == ["parcel_ring_repaired"]
+    fixed = shapely.from_wkt(result.rows[0]["形状"])
+    before = shapely.from_wkt(baseline.rows[0]["形状"])
+    assert not before.is_valid
+    assert fixed.is_valid and len(fixed.interiors) == 1
+    assert fixed.boundary.equals(before.boundary)
+    assert result.rows[1:] == baseline.rows[1:]
+
+
+def test_nested_town_table_joins_both_codes():
+    book = Workbook()
+    book.active.append(["大字", "小字", "名称"])
+    book.active.append([1101, 0, "龍野町北龍野"])
+    book.active.append([1101, 1, "龍野町北龍野字新町"])
+    workbook = io.BytesIO()
+    book.save(workbook)
+
+    data = io.BytesIO(shp_zip(["ATR1", "ATR2", "TXTCODE1"], [
+        ["1101", "0", "10"], ["1101", "1", "11"],
+    ]))
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("原典/町字.xlsx", workbook.getvalue())
+    towns = parcel.town_names(data.getvalue(), "XLSX", ["大字", "小字"], "名称", member="町字.xlsx")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "282294",
+                          layout={"town_code": ["ATR1", "ATR2"], "chiban": ["TXTCODE1"], "towns": towns})
+    assert [r["町字"] for r in result.rows] == ["龍野町北龍野", "龍野町北龍野字新町"]
+
+
+def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
+    polygons = shp_zip(["AZACD", "TXTCD"], [["10", "123"]])
+    towns_zip = shp_zip(["AZAC", "AZACNAM"], [["10", "小名浜"]])
+    data = io.BytesIO(polygons)
+    with zipfile.ZipFile(io.BytesIO(towns_zip)) as towns, zipfile.ZipFile(data, "a") as archive:
+        for filename in towns.namelist():
+            archive.writestr(filename.replace("fude", "ooaza"), towns.read(filename))
+    towns = parcel.town_names(data.getvalue(), "ZIP", "AZAC", "AZACNAM", layer="ooaza")
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "072044",
+                          layout={"layer": "fude", "town_code": "AZACD", "towns": towns})
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("小名浜", "123")]
 
 
 def test_cp932_projection_names_are_preserved():
