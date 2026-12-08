@@ -75,6 +75,7 @@
     - {lg_code: '014249', url: 'https://www.harp.lg.jp/opendata/dataset/2277/resource/9722/%E5%9C%B0%E7%95%AA%E3%83%87%E3%83%BC%E3%82%BFR7.1.1.zip', format: ZIP, title: 奈井江町 地番図, page_url: 'https://www.harp.lg.jp/opendata/dataset/2277.html', license: CC BY 4.0}
     - {lg_code: '102016', url: 'https://data.bodik.jp/dataset/d7ecd30d-0c6c-4e83-b18f-bf9fc85343eb/resource/6117303b-5c27-4f19-b4f2-9bb43f64b6a6/download/r8tisekizu.zip', format: ZIP, title: 地籍図(地番現況図), page_url: 'https://data.bodik.jp/dataset/102016_tisekizu', license: CC BY 4.0}
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
+    - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -82,6 +83,7 @@
        towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
+    - {lg_code: '342076', town_code: KOAZA_小字}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '231002', reason: 営利目的での利用と加工の禁止, title: 【名古屋市】地番参考図, page_url: 'https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu'}
