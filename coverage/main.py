@@ -49,13 +49,23 @@ def copy_reference(con: duckdb.DuckDBPyConnection) -> None:
 
 
 def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
-    """Attach a municipality's dataset. One not built yet is left out, and coverage shows it at stage 0."""
+    """Attach a municipality's dataset. One not built here yet is left out, and coverage shows it at stage 0:
+    either it does not exist, or the published version is still one another repository built, without checks."""
     try:
         con.execute(f"ATTACH '{CITY_CATALOG.format(dataset=dataset)}' AS {dataset} (READ_ONLY)")
-        return True
     except duckdb.Error as e:
         log.warning("%s: not read (%s)", dataset, e)
         return False
+    found = con.execute(
+        "SELECT count(*) FROM duckdb_tables() WHERE database_name = ? AND schema_name = 'checks'"
+        " AND table_name IN ('coverage', 'issue', 'source')",
+        [dataset],
+    ).fetchone()[0]
+    if found < 3:
+        log.warning("%s: not read (no checks tables)", dataset)
+        con.execute(f"DETACH {dataset}")
+        return False
+    return True
 
 
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
