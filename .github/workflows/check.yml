@@ -29,3 +29,19 @@ jobs:
       - name: Descriptions
         run: |
           for d in cities/* themes/* coverage; do (cd "$d" && uvx --from "tabledoc==0.10.0" tabledoc validate); done
+      - name: Check Nakano catalog access on the GitHub runner
+        if: github.head_ref == 'codex/nakano-residential-register'
+        working-directory: cities/tokyo_nakano
+        env:
+          PYTHONPATH: ../..
+        run: |
+          uv run python fetch.py
+          uv run python - <<'PY'
+          from pathlib import Path
+          import csv
+          for path in sorted(Path('data/residential').glob('*.csv')):
+              with path.open() as file:
+                  rows = csv.reader(file)
+                  next(rows)
+                  print(path.name, sum(1 for _ in rows))
+          PY
