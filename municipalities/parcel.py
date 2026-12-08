@@ -68,8 +68,19 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict]], str]:
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
             continue
-    prj = path.with_suffix(".prj")
-    return names, rows, prj.read_text(errors="replace") if prj.exists() else ""
+    prj_file = path.with_suffix(".prj")
+    projection = ""
+    if prj_file.exists():
+        raw_projection = prj_file.read_bytes()
+        for encoding in ("utf-8-sig", "cp932"):
+            try:
+                projection = raw_projection.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            projection = raw_projection.decode("utf-8", errors="replace")
+    return names, rows, projection
 
 
 def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -92,7 +103,7 @@ def _layers(data: bytes, format: str, workdir: Path) -> list[tuple[list[str], li
             for p in paths]
 
 
-def _to_wgs84(geometries: list[dict], crs: str) -> list[str]:
+def _to_wgs84(geometries: list[dict], crs: str, wkt_precision: int = 7) -> list[str]:
     import numpy as np
     import pyproj
     import shapely
@@ -104,7 +115,7 @@ def _to_wgs84(geometries: list[dict], crs: str) -> list[str]:
         t = pyproj.Transformer.from_crs(source, 4326, always_xy=True)
         shapes = [shapely.transform(s, lambda a: np.column_stack(t.transform(a[:, 0], a[:, 1])))
                   if s is not None else None for s in shapes]
-    return [shapely.to_wkt(s, rounding_precision=7) if s is not None else "" for s in shapes]
+    return [shapely.to_wkt(s, rounding_precision=wkt_precision) if s is not None else "" for s in shapes]
 
 
 def _degrees(geometries: list[dict]) -> bool:
@@ -178,7 +189,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if town is None:
         return Result(issues, names, [])
-    wkt = _to_wgs84(geometries, used)
+    wkt = _to_wgs84(geometries, used, layout.get("wkt_precision", 7))
     i_town = fields.index(town)
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
