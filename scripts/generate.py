@@ -173,7 +173,7 @@ models:
 def city(m: dict, item_names: list[str]) -> None:
     name = m["dataset"]
     base = ROOT / f"cities/{name}"
-    project(base, name, ["ods", "checks"])
+    project(base, name, ["ods", "checks", "notices"])
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
@@ -183,7 +183,10 @@ def city(m: dict, item_names: list[str]) -> None:
             f"対象は{'・'.join(item_names)}です。\n\n"
             "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。"
             "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
-            f"出典：{m['name']}（各ファイルの URL は checks.source にあります）。Queria が加工したものです。"
+            "notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます"
+            "（全国分は municipal_notices）。\n\n"
+            f"出典：{m['name']}（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。"
+            "Queria が加工したものです。"
         ),
         "topics": ["自治体標準オープンデータセット", "オープンデータ", m["prefecture"], m["name"]],
         "language": "ja",

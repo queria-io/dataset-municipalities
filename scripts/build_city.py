@@ -3,12 +3,15 @@
 1. Find each item's file in the municipality's catalog and download it
 2. Judge it against the definition (municipalities/judge.py) and fix what can be fixed
 3. Write build/ods_<item>.parquet and build/checks_<table>.parquet
-4. Build the tables with dbt (models/ods, models/checks)
+4. Copy the municipality's rows of municipal_notices (tenders, proposals, subsidies) to
+   build/notices_notice.parquet (NOTICES_CATALOG changes where it is read, for a local trial)
+5. Build the tables with dbt (models/ods, models/checks, models/notices)
 """
 
 import csv
 import json
 import logging
+import os
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -17,13 +20,16 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, parcel, read, registry
+from municipalities import catalog, judge, notices, parcel, read, registry
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = Path("build")
+NOTICES_CATALOG = os.environ.get(
+    "NOTICES_CATALOG", "ducklake:https://data.queria.io/datasets/queria/municipal_notices/metadata.db"
+)
 
 
 def load_items() -> list[dict]:
@@ -115,6 +121,19 @@ def write_parquet(name: str, columns: list[str], rows: list[list]) -> None:
         )
 
 
+def copy_notices(lg_code: str) -> None:
+    """The municipality's rows of municipal_notices; no rows when it is not built yet."""
+    con = duckdb.connect()
+    try:
+        con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
+        con.execute(f"ATTACH '{NOTICES_CATALOG}' AS municipal_notices (READ_ONLY)")
+        con.execute(f"COPY (SELECT * FROM municipal_notices.main.notice WHERE lg_code = ?) "
+                    f"TO '{BUILD}/notices_notice.parquet' (FORMAT parquet)", [lg_code])
+    except duckdb.Error as e:
+        log.warning("municipal_notices not read (%s)", e)
+        notices.write_parquet(BUILD / "notices_notice.parquet", notices.NOTICE_COLUMNS, [])
+
+
 def text(value) -> str | None:
     return None if value is None else str(value)
 
@@ -153,6 +172,8 @@ def main() -> None:
                                    "fixed"], issues)
     write_parquet("checks_coverage", ["lg_code", "item", "stage", "stale", "url", "modified", "rows"],
                   coverage)
+
+    copy_notices(m["lg_code"])
 
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:

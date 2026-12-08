@@ -2,7 +2,7 @@
 
 市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、定義書との違いをラベルで記録します。Queria が直せる違いは直したテーブルも作ります。
 
-データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）、全市区町村の公式サイトの入札・プロポーザル・補助金を集めた `municipal_notices`（`notices/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
 
 ## 構成
 
@@ -23,6 +23,7 @@
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
+| `notices/` | municipal_notices のビルド、モデル、説明。`scripts/build_notices.py` が official_sites の公式サイトを巡回する |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
@@ -30,7 +31,7 @@
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
-| `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類（試作。データセットはまだ作らない） |
+| `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
 データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
@@ -75,9 +76,9 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`、`source`、`label`、`item`、`municipality` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
-## 入札・プロポーザル・補助金の巡回（試作）
+## 入札・プロポーザル・補助金の巡回
 
-`scripts/notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを集めます。まだデータセットにはしていません。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notice`（1 行が 1 件）と `crawl`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う
@@ -85,4 +86,5 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 - 題名を `RULES` のキーワードで順に判定し、最初に一致した規則を `rule` 列に残す。要綱・様式・申請書などは集めない
 - 集める種類へのリンクを 5 つ以上持つページは一覧（`list`）とし、そのリンクも 1 件ずつ（`link`）にする。8 文字未満のリンク（「公告文」など）は除く
 - 公開日と締切日は本文の「更新日」「提出期限」「受付期間」などに続く日付から取る
+- 番号だけの公告の PDF（「告示第 207 号」など）は、PDF の 1 ページ目から件名を読んで題名にする。1 市区町村あたり 30 件まで
 - robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。1 市区町村あたり 300 ページまで

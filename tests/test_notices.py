@@ -47,3 +47,17 @@ def test_flat_urls_are_followed_only_by_their_text():
 def test_top_directories_are_the_first_level_ones():
     links = [("https://v.jp/gyoseijoho/koho/a.html", ""), ("https://v.jp/kanko/index.html", ""), ("https://v.jp/x.html", "")]
     assert notices.top_directories(links) == ["https://v.jp/gyoseijoho/", "https://v.jp/kanko/"]
+
+
+def test_numbered_pdfs_on_a_tender_list_are_kept_for_their_titles():
+    links = "".join(f'<a href="/k/{i}.pdf">日野市告示第{i}号 （PDF 900KB）</a>' for i in range(5))
+    links += "".join(f'<a href="/n/{i}.html">令和8年度第{i}回一般競争入札の公告</a>' for i in range(5))
+    page = f"<title>工事発注情報（制限付一般競争入札）｜日野市</title>{links}"
+    found = notices.notices("132128", "https://www.city.hino.lg.jp/hachu/1.html", page)
+    assert [n.title for n in found if n.page_type == "pdf"][:1] == ["日野市告示第0号 （PDF 900KB）"]
+
+
+def test_the_subject_is_read_from_the_notice_text():
+    body = "207\n　幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）の制限付一般競争入札執行に伴う案件の\n公表について"
+    assert notices.subject_of(body) == "幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）"
+    assert notices.subject_of("１ 件名　消防用ホース（消防団用）\n２ 数量") == "消防用ホース（消防団用）"
