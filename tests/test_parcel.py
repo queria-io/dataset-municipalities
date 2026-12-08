@@ -49,6 +49,17 @@ def test_polygons_are_chosen_over_label_points():
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
 
 
+def test_layout_keeps_named_town_components():
+    data = shp_zip(
+        ["大字コード", "小字コード", "地番"],
+        [["平松", "赤石", "391-2"], ["平松", "滝ノ窪", "391-2"], ["須山", "　", "1"]],
+    )
+    result = parcel.judge(ITEM, data, "ZIP", "222208",
+                          layout={"town_code": ["大字コード", "小字コード"], "town_separator": "字"})
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
+    ]
+
 def test_no_prj_uses_the_prefecture_zone():
     r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
     assert [(i.label, i.original, i.fixed) for i in r.issues] == [("no_crs", "EPSG:6677", True)]
@@ -196,15 +207,3 @@ def test_town_code_width_matches_numeric_and_zero_padded_codes():
     result = parcel.judge(ITEM, polygons, "ZIP", "072010",
                           layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
     assert [row["町字"] for row in result.rows] == ["新町", "新町"]
-
-
-def test_layout_keeps_named_town_components():
-    data = shp_zip(
-        ["大字コード", "小字コード", "地番"],
-        [["平松", "赤石", "391-2"], ["平松", "滝ノ窪", "391-2"], ["須山", "　", "1"]],
-    )
-    result = parcel.judge(ITEM, data, "ZIP", "222208",
-                          layout={"town_code": ["大字コード", "小字コード"], "town_separator": "字"})
-    assert [(row["町字"], row["地番"]) for row in result.rows] == [
-        ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
-    ]
