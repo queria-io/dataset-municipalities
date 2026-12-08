@@ -153,3 +153,12 @@ def test_town_names_and_parcels_can_use_separate_layers_of_one_zip():
     result = parcel.judge(ITEM, data.getvalue(), "ZIP", "072044",
                           layout={"layer": "fude", "town_code": "AZACD", "towns": towns})
     assert [(r["町字"], r["地番"]) for r in result.rows] == [("小名浜", "123")]
+
+
+def test_town_code_width_matches_numeric_and_zero_padded_codes():
+    towns_data = shp_zip(["AZAC", "AZACNAM"], [["731", "新町"]])
+    towns = parcel.town_names(towns_data, "ZIP", "AZAC", "AZACNAM", code_width=6)
+    polygons = shp_zip(["AZACD", "TXTCD"], [["00731", "123"], ["000731", "124"]])
+    result = parcel.judge(ITEM, polygons, "ZIP", "072010",
+                          layout={"town_code": "AZACD", "town_code_width": 6, "towns": towns})
+    assert [row["町字"] for row in result.rows] == ["新町", "新町"]

@@ -167,13 +167,15 @@ def _code(value) -> str:
     return unicodedata.normalize("NFKC", _text(value))
 
 
-def _town_key(row: list, indexes: list[int]) -> str | tuple[str, ...]:
+def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple[str, ...]:
     parts = tuple(_code(row[index]) for index in indexes)
+    if code_width:
+        parts = tuple(value.zfill(code_width) if value.isdecimal() else value for value in parts)
     return parts[0] if len(parts) == 1 else parts
 
 
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
-               member: str = "", layer: str = "") -> dict[str | tuple[str, ...], str]:
+               member: str = "", layer: str = "", code_width: int = 0) -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -199,9 +201,9 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
     for record in records:
         if len(record) <= required_index:
             continue
-        key = _town_key(record, indexes)
+        key = _town_key(record, indexes, code_width)
         value = _text(record[name_index])
-        if key in result and result[key] != value and len(codes) > 1:
+        if key in result and result[key] != value and (len(codes) > 1 or code_width):
             raise ValueError(f"Conflicting town names for code {key}")
         result[key] = value
     return result
@@ -253,6 +255,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     i_town = [fields.index(column) for column in town_columns]
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
+    code_width = layout.get("town_code_width", 0)
     out = []
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         parts = [_text(record[i]) for i in i_chiban]
@@ -260,7 +263,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         value = normalize_chiban(original)
         if not re.search(r"\d", value):  # roads, water and the like carry no 地番
             continue
-        name = towns.get(_town_key(record, i_town), "") if towns is not None else _text(record[i_town[0]])
+        name = towns.get(_town_key(record, i_town, code_width), "") if towns is not None else _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append("parcel_ring_repaired")
