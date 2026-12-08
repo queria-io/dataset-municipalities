@@ -66,16 +66,11 @@ def item_models(item: dict) -> None:
         ],
     }
     write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
-    # open_data_coverage holds the same table for every municipality, for the items it had
-    # before the theme datasets; later items are only in themes/
     everyone = doc | {
         "title": f"{item['name']}（標準形式、全市区町村）",
         "description": doc["description"].replace("市区町村が公開した", "各市区町村が公開した")
         + "\n\n全市区町村の行をまとめたテーブルです。",
     }
-    if (ROOT / f"coverage/models/main/mart/{i}.sql").exists():
-        write(ROOT / f"coverage/models/main/mart/{i}.tabledoc.yml",
-              yaml.safe_dump(everyone, allow_unicode=True, sort_keys=False))
     theme(item, everyone)
 
 
