@@ -1,0 +1,20 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 巡回の結果
+description: 市区町村ごとの巡回の結果です。1 行が 1 つの市区町村です。集まった件数が 0 の市区町村は、トップページが開けなかったか、入札・補助金のページが見つからなかったものです。
+columns:
+  - name: lg_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: top
+    title: 公式サイトの URL
+  - name: pages
+    title: 開いたページ数
+  - name: seconds
+    title: かかった秒数
+  - name: error
+    title: 集まらなかった理由
+    description: top page not opened（トップページが開けない）、no section found（入札・補助金のページが見つからない）
+  - name: notices
+    title: 集まった件数
+  - name: crawled_at
+    title: 巡回した日

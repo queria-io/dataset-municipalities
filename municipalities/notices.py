@@ -11,6 +11,9 @@ import urllib.parse
 from dataclasses import asdict, dataclass, replace
 
 import io
+import json
+import tempfile
+from pathlib import Path
 
 from pypdf import PdfReader
 
@@ -121,19 +124,19 @@ def notices(lg_code: str, url: str, page: str) -> list[Notice]:
         lg_code, kind, "list" if listing else "item", title, url, url, crumb,
         first_date(PUBLISHED, body), "" if listing else first_date(DEADLINE, body), rule,
     )]
+    # On a tender notice page, a PDF named only by its number: its title is read from the PDF later
+    numbered = [] if kind != "tender_notice" else [
+        Notice(lg_code, "tender_notice", "pdf", t, u, url, crumb, "", "", "tender_notice:pdf")
+        for u, t in dict.fromkeys(links)
+        if u.lower().endswith(".pdf") and host(u) == host(url) and NUMBERED.search(t)
+    ]
     if not listing:
-        return own
+        return own + numbered
     linked = [
         Notice(lg_code, k, "link", t, u, url, crumb, "", "", r)
         for u, t in dict.fromkeys(links)
         for k, r in [kind_of(t)]
         if k in COLLECTED and host(u) == host(url) and len(re.sub(r"[(（\[［].*$", "", t)) >= MIN_LINK_TITLE
-    ]
-    # On a tender notice list, a PDF named only by its number: its title is read from the PDF later
-    numbered = [] if kind != "tender_notice" else [
-        Notice(lg_code, "tender_notice", "pdf", t, u, url, crumb, "", "", "tender_notice:pdf")
-        for u, t in dict.fromkeys(links)
-        if u.lower().endswith(".pdf") and host(u) == host(url) and NUMBERED.search(t)
     ]
     return own + linked + numbered
 
@@ -158,7 +161,8 @@ def subject_of(body: str) -> str:
 def titled(n: Notice) -> Notice:
     """A notice named only by its number, titled from its PDF (kept as is when none is read)."""
     subject = pdf_subject(get_bytes(n.url))
-    return replace(n, title=f"{subject}（{n.title}）") if subject else n
+    number = m[1].strip() if (m := NUMBERED.search(n.title)) else n.title
+    return replace(n, title=f"{subject}（{number}）") if subject else n
 
 
 def in_section(page: str) -> bool:
@@ -238,3 +242,34 @@ def crawl(lg_code: str, top: str) -> Crawl:
     unique = [n for n in unique if n.page_type != "pdf"] + [titled(n) for n in pdfs]
     error = "no section found" if not seen else ""
     return Crawl(lg_code, top, fetched, round(time.monotonic() - started), error, unique)
+
+
+# The columns of the tables built from the crawl, in order; crawled_at is the day of the crawl
+NOTICE_COLUMNS = {
+    "lg_code": "VARCHAR", "kind": "VARCHAR", "page_type": "VARCHAR", "title": "VARCHAR", "url": "VARCHAR",
+    "page_url": "VARCHAR", "breadcrumb": "VARCHAR", "published": "DATE", "deadline": "DATE",
+    "rule": "VARCHAR", "crawled_at": "DATE",
+}
+CRAWL_COLUMNS = ["lg_code", "top", "pages", "seconds", "error", "notices", "crawled_at"]
+CRAWL_TYPES = {"lg_code": "VARCHAR", "top": "VARCHAR", "pages": "INTEGER", "seconds": "INTEGER",
+               "error": "VARCHAR", "notices": "INTEGER", "crawled_at": "DATE"}
+
+
+def write_parquet(path: Path, types: dict[str, str], rows: list[list]) -> None:
+    """Rows as a Parquet file with every column typed, empty strings as nulls."""
+    import duckdb
+
+    spec = "{" + ", ".join(f"'{c}': '{t}'" for c, t in types.items()) + "}"
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps({c: (v if v != "" else None) for c, v in zip(types, row)}, ensure_ascii=False) + "\n")
+        f.flush()
+        duckdb.connect().execute(
+            f"COPY (SELECT * FROM read_json('{f.name}', format='newline_delimited', columns={spec})) "
+            f"TO '{path}' (FORMAT parquet)"
+        )
+
+
+def write_tables(build: Path, notices: list[list], crawls: list[list]) -> None:
+    write_parquet(build / "notice.parquet", NOTICE_COLUMNS, notices)
+    write_parquet(build / "crawl.parquet", CRAWL_TYPES, crawls)
