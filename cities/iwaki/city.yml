@@ -1,0 +1,6 @@
+description: >-
+  いわき市が CC BY 2.1 JP で公開する地番参考図
+  (https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html)
+  の筆界と町字名のレイヤーを結合し、Queria が列と座標形式をそろえました。
+licenses:
+- CC-BY-2.1-JP
