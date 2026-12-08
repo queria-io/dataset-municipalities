@@ -3,4 +3,4 @@ description: >-
   (https://opendata.pref.saitama.lg.jp/datasets/1923)
   の大字名称と地番の列を読み取り、Queria が列と座標形式をそろえました。
 licenses:
-- LicenseRef-PDL-1.0
+- JP-PDL-1.0
