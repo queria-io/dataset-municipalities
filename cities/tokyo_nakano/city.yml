@@ -1,0 +1,11 @@
+description: >-
+  residential スキーマには、中野区の住居表示台帳図から整理した住居番号点、街区符号表示点、フロンテージ区切り点を収録しています。
+  出典は中野区の「住居表示台帳図」（CC BY 4.0）です。Queria が加工しています。
+  取り込んだ配布ファイルは residential.source_file で確認できます。
+topics:
+- 住居表示
+- GIS
+sources:
+- id: residential_register
+  title: 中野区 住居表示台帳図
+  url: https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67

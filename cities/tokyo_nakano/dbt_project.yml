@@ -2,8 +2,9 @@
 name: "tokyo_nakano"
 version: "1.0.0"
 profile: "tokyo_nakano"
-model-paths: ["models"]
-macro-paths: ["../../shared/macros"]
+model-paths: ["models", "city_models"]
+macro-paths: ["../../shared/macros", "macros"]
+test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 models:
   tokyo_nakano:
@@ -20,6 +21,11 @@ models:
       stg:
         +materialized: ephemeral
     notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    residential:
       raw:
         +materialized: ephemeral
       stg:

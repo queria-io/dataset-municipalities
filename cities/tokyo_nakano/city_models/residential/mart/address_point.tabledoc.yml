@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 建物と対応する住居番号点
+description: 中野区の住居番号点のうち、点に重なる建物の形状と住居番号・補助番号が双方で一意に対応する点です。町丁目と街区の表示名は収録していません。
+sources:
+- residential_register
+columns:
+- name: town_code
+  title: 町丁目コード
+  description: 住居表示台帳図で中野区が使う町丁目コードです。
+- name: source_block_number
+  title: 台帳の街区番号
+  description: 住居表示台帳図で中野区が使う内部番号です。表示上の街区符号とは一致しない場合があります。
+- name: residence_number
+  title: 住居番号
+  description: 住居表示の「号」の番号です。
+- name: residence_suffix
+  title: 補助番号
+  description: 同じ住居番号を区別するために中野区が付ける番号です。補助番号がない場合はNULLです。
+- name: easting
+  title: 東向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+- name: northing
+  title: 北向き座標
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。
+- name: longitude
+  title: 経度
+  description: JGD2011（EPSG:6668）の経度です。
+- name: latitude
+  title: 緯度
+  description: JGD2011（EPSG:6668）の緯度です。
