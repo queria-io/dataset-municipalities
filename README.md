@@ -101,6 +101,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 東京都の地番参考データは、東京都がCC BY 4.0で公開する2026年1月1日時点の地番参考データを加工したものです。WKTの小数桁を10桁にすることで、丸めで生じる自己交差や頂点の重なりを解消した区があります。原典で輪郭が自己接触している区画は、境界と面積を保てる場合に限ってリングを分け、補正ラベルを付けています。 [東京都の配布元](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) [利用上の注意](https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuui.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+神栖市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点の地番図を加工したものです。大字と小字を保持し、丁目は区切りなし、それ以外の小字は「字」を挟んで表記しています。地番欄に数字が入る136,179件を対象に、経緯度への変換で細い筆界がつぶれないよう小数点以下10桁で出力します。 [神栖市の配布元・利用条件](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html)
+
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
