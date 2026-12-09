@@ -80,6 +80,10 @@
   text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角にそろえました
   fixable: true
   requirement: 項目の統一
+- code: parcel_geometry_invalid
+  text: 原典または座標変換後に「{column}」が無効で、補正できない筆を {count} 件除きました
+  fixable: false
+  requirement: 項目の統一
 - code: parcel_ring_repaired
   text: 筆の輪郭に自己交差があります（{count} 件）。Queria は輪郭と面積を保って内側のリングを分離しました
   fixable: true

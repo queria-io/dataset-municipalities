@@ -93,7 +93,7 @@ def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
     valid_hole = [(3, 3), (4, 3), (3, 4)]
     zero_area_ring = [(0, 0), (1, 1), (0, 0), (0, 0)]
     original = Polygon(shell, [valid_hole, zero_area_ring])
-    wkt, repaired = parcel._to_wgs84(
+    wkt, repaired, _ = parcel._to_wgs84(
         [original.__geo_interface__], "EPSG:4326", {"remove_degenerate_holes": True}
     )
     assert repaired == {0: "parcel_degenerate_hole_removed"}
@@ -462,4 +462,34 @@ def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
     assert [(issue.label, issue.count, issue.fixed) for issue in result.issues] == [
         ("chiban_format", 2, True),
         ("parcel_town_unmapped", 1, False),
+    ]
+
+
+def test_skip_invalid_geometry_checks_source_and_output():
+    bowtie = [(0, 0), (1, 1), (0, 1), (1, 0), (0, 0)]
+    narrow = [(140, 37), (140, 38), (140.00000001, 38), (140.00000001, 37), (140, 37)]
+    square = [(1, 0), (1, 1), (2, 1), (2, 0), (1, 0)]
+    rows = [
+        (["大町", "1"], [bowtie]),
+        (["大町", "2"], [narrow]),
+        (["大町", "3"], [square]),
+        (["大町", "道"], [bowtie]),
+    ]
+    data = json.dumps({
+        "type": "FeatureCollection",
+        "features": [
+            {"type": "Feature", "properties": {"字": town, "地番": number},
+             "geometry": {"type": "Polygon", "coordinates": rings}}
+            for (town, number), rings in rows
+        ],
+    }).encode()
+    layout = {"town_code": "字", "wkt_precision": 7}
+    assert len(parcel.judge(ITEM, data, "GEOJSON", "074667", layout=layout).rows) == 3
+
+    result = parcel.judge(
+        ITEM, data, "GEOJSON", "074667", layout=layout | {"skip_invalid_geometry": True},
+    )
+    assert [row["地番"] for row in result.rows] == ["3"]
+    assert [(issue.label, issue.count) for issue in result.issues] == [
+        ("parcel_geometry_invalid", 2),
     ]

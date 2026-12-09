@@ -198,7 +198,7 @@ def _remove_degenerate_holes(shapes: list) -> dict[int, object]:
     return repairs
 
 
-def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[list[str], dict[int, str]]:
+def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[list[str], dict[int, str], set[int]]:
     import numpy as np
     import pyproj
     import shapely
@@ -232,7 +232,15 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
             if shapely.from_wkt(fixed_wkt).is_valid:
                 wkt[i] = fixed_wkt
                 repaired[i] = label
-    return wkt, repaired
+    invalid = set()
+    if layout.get("skip_invalid_geometry"):
+        source_valid = shapely.is_valid(shapes)
+        output_valid = shapely.is_valid(shapely.from_wkt([value or None for value in wkt]))
+        invalid = {
+            i for i, valid in enumerate(output_valid)
+            if not valid or not (source_valid[i] or i in repaired)
+        }
+    return wkt, repaired, invalid
 
 
 def _degrees(geometries: list[dict]) -> bool:
@@ -382,7 +390,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     town_separator joins town name components when the source names them in separate columns.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
-    A source with self-touching rings can set repair_self_touching_rings in its layout."""
+    A source with self-touching rings can set repair_self_touching_rings in its layout.
+    skip_invalid_geometry requires valid or repaired source geometry and valid output geometry.
+    """
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
@@ -419,7 +429,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result(issues + [Issue("no_crs")], names, [])
     if not town_columns:
         return Result(issues, names, [])
-    wkt, repaired = _to_wgs84(geometries, used, layout)
+    wkt, repaired, invalid = _to_wgs84(geometries, used, layout)
     i_town = [fields.index(column) for column in town_columns]
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
@@ -429,6 +439,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     out = []
     unmapped_towns = 0
+    invalid_shapes = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         original = _chiban_text(record, i_chiban)
         if layout.get("chiban_zero_padding"):
@@ -438,6 +449,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             value = normalize_chiban(original)
         if (not _has_parcel_number(value, non_parcel_prefixes)
                 or non_parcel_pattern and non_parcel_pattern.fullmatch(value)):
+            continue
+        if i in invalid:
+            invalid_shapes += 1
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
@@ -468,6 +482,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
+    if invalid_shapes:
+        issues.append(Issue("parcel_geometry_invalid", column="形状", count=invalid_shapes))
     for label in dict.fromkeys(repaired.values()):
         count = sum(label in row["_fixes"] for row in out)
         if count:
