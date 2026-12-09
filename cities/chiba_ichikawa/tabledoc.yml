@@ -11,7 +11,11 @@ description: '千葉県市川市が公開している自治体標準オープン
 
 
   出典：市川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  市川市が公開する[市川市 地籍図（令和8年1月1日時点）](https://www.city.ichikawa.lg.jp/page/4744.html)（CC
+  BY 4.0）を Queria が加工したものです。 同梱の字コード表で町字を補い、地番と座標形式をそろえました。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
