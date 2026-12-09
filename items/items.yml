@@ -55,6 +55,21 @@
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+    https://www.harp.lg.jp/opendata/dataset/2256.html: >-
+      恵庭市の地番参考図は、恵庭市が公開する
+      [令和8年1月1日現在の筆界ポリゴン](https://www.harp.lg.jp/opendata/dataset/2256.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      列名・座標形式をそろえ、境界と面積を保てる自己接触を補正しました。
+    https://www.city.kama.lg.jp/soshiki/10/38756.html: >-
+      嘉麻市の地番参考図は、嘉麻市が公開する
+      [令和8年1月1日現在の地番図](https://www.city.kama.lg.jp/soshiki/10/38756.html)
+      （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      同梱の大字コード表で町字名を付け、座標を経緯度に変換しました。原典で同じ町字・地番が複数の筆界を持つ場合は各形状を収録します。
+    https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6: >-
+      幕別町の地番参考図は、幕別町が公開する
+      [筆界](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      「地番」欄に連結された町字名と地番をそれぞれの列に分けました。測量の基準日は公表資料から確認できません。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -73,6 +88,12 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '016438', url: 'https://www2.wagmap.jp/makubetsu/makubetsu/opendata/map/SHAPE/opendata_23.zip',
+       format: ZIP, title: 幕別町 筆界, page_url: 'https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6', license: CC BY 4.0}
+    - {lg_code: '012319', url: 'https://www.harp.lg.jp/opendata/dataset/2256/resource/8999/%E3%80%90%E6%81%B5%E5%BA%AD%E5%B8%82%E3%80%91R8.1.1%E7%AD%86%E7%95%8C%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3.zip',
+       format: ZIP, title: 恵庭市 R8.1.1筆界ポリゴン, page_url: 'https://www.harp.lg.jp/opendata/dataset/2256.html', license: CC BY 4.0}
+    - {lg_code: '402273', url: 'https://www.city.kama.lg.jp/uploaded/attachment/26685.zip',
+       format: ZIP, title: 嘉麻市 地番図（2026年1月1日時点）, page_url: 'https://www.city.kama.lg.jp/soshiki/10/38756.html', license: CC BY 2.1 JP}
     - {lg_code: '131016', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chiyoda.zip, format: ZIP, title: 東京都23区 地番参考データ（千代田区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131024', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuuou.zip, format: ZIP, title: 東京都23区 地番参考データ（中央区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131032', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/minato.zip, format: ZIP, title: 東京都23区 地番参考データ（港区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
@@ -167,6 +188,10 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '012319', town_code: 字名, wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '402273', town_code: 大字, wkt_precision: 10,
+       towns: {member: 大字コード表.csv, format: CSV, code: 大字コード, name: 大字名称}}
+    - {lg_code: '016438', town_from_chiban: true}
     - {lg_code: '131024', wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '131032', wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '131041', wkt_precision: 10, repair_self_touching_rings: true}

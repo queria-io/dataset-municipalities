@@ -135,8 +135,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, parcel.judge(item, data, source.format,
                                         m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if layout.get("point_layer"):
-                # A broken spatial join must not replace the published parcel table.
+            if layout.get("point_layer") or layout.get("town_from_chiban"):
+                # An incomplete spatial join or parcel label must not replace the published table.
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])

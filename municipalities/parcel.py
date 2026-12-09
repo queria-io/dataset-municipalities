@@ -381,6 +381,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     town_separator joins town name components when the source names them in separate columns.
+    town_from_chiban splits a town followed by a numeric parcel number in the same field.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
@@ -401,7 +402,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issue = Issue("other_format", count=2, original="0") if layers else Issue("not_vector", original=format)
         return Result([issue], names, [])
     fields, rows, prj = max(usable, key=lambda layer: len(layer[1]))
-    town = layout.get("town_code") or _column(fields, TOWN)
+    combined_label = layout.get("town_from_chiban", False)
+    town = (_column(fields, CHIBAN) if combined_label else layout.get("town_code") or _column(fields, TOWN))
     town_columns = [town] if isinstance(town, str) else town or []
     if not all(column in fields for column in town_columns):
         fallback_town = _column(fields, TOWN) if len(town_columns) == 1 else None
@@ -430,7 +432,14 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
-        original = _chiban_text(record, i_chiban)
+        source_label = original = _chiban_text(record, i_chiban)
+        if combined_label:
+            if not original:
+                continue
+            match = re.fullmatch(r"([^0-9]+)([0-9]+(?:-[0-9]+)*)", normalize_chiban(original))
+            if not match:
+                raise ValueError(f"Cannot split town and parcel number: {original}")
+            name, original = match.groups()
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
             value = "-".join(filter(None, parts))
@@ -444,19 +453,20 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
             name = town_separator.join(component for component in components if component)
-        else:
+        elif not combined_label:
             name = _text(record[i_town[0]])
         if not name and layout.get("skip_unmapped_town"):
             unmapped_towns += 1
             continue
-        fixes = ["chiban_format"] if value != original else []
+        changed = (name + value != source_label) if combined_label else (value != original)
+        fixes = ["chiban_format"] if changed else []
         if i in repaired:
             fixes.append(repaired[i])
         out.append({"全国地方公共団体コード": publisher,
                     "町字": name,
                     "地番": value, "形状": shape,
                     "_fixes": fixes})
-    if layout.get("point_layer"):
+    if layout.get("point_layer") or combined_label:
         import shapely
 
         if not all(r["町字"] and r["形状"] for r in out):
