@@ -11,7 +11,12 @@ description: '東京都新宿区が公開している自治体標準オープン
 
 
   出典：新宿区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
+  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+  列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
