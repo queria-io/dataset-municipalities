@@ -1,16 +1,16 @@
 # 市区町村のオープンデータ
 
-市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、定義書との違いをラベルで記録します。Queria が直せる違いは直したテーブルも作ります。
+都道府県・市区町村が公開している自治体標準オープンデータセットを、自治体ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、定義書との違いをラベルで記録します。Queria が直せる違いは直したテーブルも作ります。
 
-データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）、全市区町村の公式サイトの入札・プロポーザル・補助金を集めた `municipal_notices`（`notices/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、都道府県ごとに 1 つ（`prefectures/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）、全市区町村の公式サイトの入札・プロポーザル・補助金を集めた `municipal_notices`（`notices/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
 
 ## 構成
 
 | パス | 内容 |
 | --- | --- |
-| `names.csv` | 全国の市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
+| `names.csv` | 全国の都道府県・市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
-| `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
+| `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を空白で区切って並べる |
 | `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる） |
 | `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
@@ -20,6 +20,7 @@
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
+| `prefectures/<データセット>/` | 都道府県ごとの dbt の設定と説明。中身は市区町村と同じ形で、`scripts/generate.py` が書く |
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
@@ -36,9 +37,9 @@
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
-データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
+データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。都道府県は `pref_` に都道府県名のローマ字を付けます（`pref_tokyo`・`pref_chiba`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
 
-カタログで組織が市区町村と対応しないもの（都道府県がまとめて載せたファイルなど）は対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
+都道府県が自ら公開したファイル（組織の名前が「東京都福祉局」のように都道府県名で始まるもの）は、都道府県のデータセットで判定します。段階はファイルを公開した自治体ごとに決め、都道府県のファイルで市区町村の段階は変えません。都道府県が市区町村ごとに分けて公開したファイル（東京都23区の地番参考図など）は、`items/items.yml` の `sources` で各市区町村のデータセットに入れ、都道府県のデータセットには入れません。カタログで組織が自治体と対応しないものは対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
 
 カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
 
@@ -65,7 +66,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の市区町村の表は全国の市区町村を持ち、データセットの無い市区町村は段階 0 になります。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、データセットの無い自治体は段階 0 になります。
 
 市区町村のデータセットのテーブル:
 

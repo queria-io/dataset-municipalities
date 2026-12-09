@@ -9,6 +9,8 @@ it holds. Each item is searched once in the whole catalog, and the packages foun
 by the organization that published them. An organization is a municipality when its id is
 an lg_code (with or without the check digit), or when its name is the municipality's name
 (in the prefecture, with the prefecture in front, or a name no other municipality has).
+A prefecture's bureaus (東京都福祉局) are the prefecture; its organizations are kept
+separated by spaces.
 
 What was found is kept in build/targets/<host>.json; delete it to search the catalog again.
 """
@@ -69,7 +71,9 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
             code = city or match(org, packages[0].organization_name)
             if not code:
                 continue
-            entry = found.setdefault(code, {"organization": "" if city else org, "found": {}})
+            entry = found.setdefault(code, {"organization": "", "found": {}})
+            if not city and org not in entry["organization"].split():
+                entry["organization"] = " ".join([*entry["organization"].split(), org])
             source = catalog.choose(item, packages)
             entry["found"][item["id"]] = entry["found"].get(item["id"]) or (source and source.url)
     for entry in found.values():
@@ -94,7 +98,7 @@ def main(portal: str, prefecture: str | None = None, city: str | None = None) ->
     # Datasets another repository builds (names_manual.csv elsewhere) are left to it
     elsewhere = {r["lg_code"] for r in csv.DictReader(open(ROOT / "names_manual.csv")) if r["elsewhere"]}
     have = {t["lg_code"] for t in targets} | elsewhere
-    # Only municipalities with a dataset name (names.csv); a prefecture's own page is left out
+    # Only prefectures and municipalities with a dataset name (names.csv)
     named = {n["lg_code"] for n in registry.names() if n["dataset"]}
     added = [
         {"lg_code": code, "portal": portal, "portal_organization": v["organization"]}

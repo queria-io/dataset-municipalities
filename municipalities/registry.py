@@ -1,6 +1,6 @@
-"""The municipalities and their dataset names.
+"""The municipalities and prefectures and their dataset names.
 
-names.csv: every municipality and the name of its Queria dataset (scripts/names.py)
+names.csv: every prefecture and municipality and the name of its Queria dataset (scripts/names.py)
 municipalities.csv: the municipalities built, and the catalog that holds their files
 """
 
@@ -15,6 +15,16 @@ ROOT = Path(__file__).resolve().parent.parent
 def _read(name: str) -> list[dict]:
     with open(ROOT / name, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def is_prefecture(lg_code: str) -> bool:
+    """A prefecture's lg_code has 000 after the prefecture's two digits (130001)."""
+    return lg_code[2:5] == "000"
+
+
+def directory(m: dict) -> str:
+    """Where the dataset's directory is: prefectures/<dataset> or cities/<dataset>."""
+    return "prefectures" if is_prefecture(m["lg_code"]) else "cities"
 
 
 def names() -> list[dict]:
