@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: raw_nursery_school
+  - name: raw_children_center
+  - name: raw_childcare_source

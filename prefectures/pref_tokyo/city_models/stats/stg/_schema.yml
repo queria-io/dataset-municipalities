@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_resident_population
+  - name: stg_foreign_population
+  - name: stg_labour_earnings
+  - name: stg_labour_hours
+  - name: stg_labour_employment
+  - name: stg_labour_earnings_by_employment_type
+  - name: stg_labour_hours_by_employment_type
+  - name: stg_labour_employment_by_employment_type
+  - name: stg_labour_earnings_by_size
+  - name: stg_labour_hours_by_size
+  - name: stg_labour_hours_by_size_and_employment_type
+  - name: stg_labour_earnings_by_size_and_employment_type
+  - name: stg_labour_bonus
+  - name: stg_labour_turnover
+  - name: stg_labour_index
+  - name: stg_labour_force
+  - name: stg_labour_force_quarterly
+  - name: stg_labour_force_unemployment_rate
+  - name: stg_labour_force_unemployment_rate_quarterly
+  - name: stg_labour_force_activity
+  - name: stg_labour_force_activity_quarterly
+  - name: stg_labour_force_status_quarterly
+  - name: stg_labour_force_by_age
+  - name: stg_labour_force_by_occupation
+  - name: stg_labour_force_by_employment_type
+  - name: stg_household_budget
+  - name: stg_household_budget_by_income

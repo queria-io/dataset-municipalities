@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: raw_packages
+  - name: raw_organizations
+  - name: raw_groups

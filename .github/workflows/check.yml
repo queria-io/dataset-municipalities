@@ -20,7 +20,7 @@ jobs:
       - run: uv run pytest -q
       - name: Tests of a municipality's own pipelines
         run: |
-          for d in cities/*/tests/pipelines; do (cd "${d%/tests/pipelines}" && PYTHONPATH=. uv run --with pytest pytest -q -p no:cacheprovider tests/pipelines); done
+          for d in cities/*/tests/pipelines prefectures/*/tests/pipelines; do (cd "${d%/tests/pipelines}" && PYTHONPATH=. uv run --with pytest pytest -q -p no:cacheprovider tests/pipelines); done
       - name: Generated files are up to date
         run: uv run python scripts/generate.py && git diff --exit-code
       - name: Models follow the layers

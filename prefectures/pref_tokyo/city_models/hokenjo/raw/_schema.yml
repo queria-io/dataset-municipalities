@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: raw_food_establishment
+  - name: raw_sanitation_facility
+  - name: raw_hokenjo_source
+  - name: raw_geocode

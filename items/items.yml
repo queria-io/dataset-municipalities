@@ -3,7 +3,7 @@
 - id: aed
   # 全市区町村の行をまとめたテーマのデータセット（themes/<dataset>）
   dataset: municipal_aed
-  ods_no: 18
+  ods_no: 8
   name: AED設置箇所一覧
   # カタログのデータセット名にこれを含めば、この項目の候補にする
   keywords: [AED]
@@ -49,6 +49,17 @@
     筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+  source_attributions:
+    https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
+      東京23区の地番参考図は、東京都主税局が公開する
+      [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+    https://www.harp.lg.jp/opendata/dataset/2061.html: >-
+      北海道北広島市の地番参考図は、北広島市が公開する
+      [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -67,6 +78,9 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '012343', url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7112/20260101_kitahiroshima_chibanzu_polygon.zip',
+       format: ZIP, title: 北広島市 地番図（画地ポリゴン・2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2061.html',
+       license: CC BY 4.0}
     - {lg_code: '131016', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chiyoda.zip, format: ZIP, title: 東京都23区 地番参考データ（千代田区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131024', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuuou.zip, format: ZIP, title: 東京都23区 地番参考データ（中央区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131032', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/minato.zip, format: ZIP, title: 東京都23区 地番参考データ（港区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
@@ -161,6 +175,28 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
+       towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
+               format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}
+    - {lg_code: '131024', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131032', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131041', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131067', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131075', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131083', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131091', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131105', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131113', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131121', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131130', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131148', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131156', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131164', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131172', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131199', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131202', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131211', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131229', wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '085642', layer: 筆界, town_code: 大字名,
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '082228', layer: 固定資産筆, point_layer: 固定資産地番,
@@ -225,6 +261,195 @@
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
+- id: public_facility
+  dataset: municipal_public_facility
+  ods_no: 1
+  name: 公共施設一覧
+  keywords: [公共施設一覧]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 利用可能日時特記事項: 利用可能時間特記事項}
+- id: cultural_property
+  dataset: municipal_cultural_property
+  ods_no: 2
+  name: 文化財一覧
+  keywords: [文化財一覧]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, カナ名称: 名称_カナ}
+- id: preschool
+  dataset: municipal_preschool
+  ods_no: 5
+  name: 子育て施設一覧
+  keywords: [子育て施設一覧]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード}
+- id: open_data_list
+  dataset: municipal_open_data_list
+  ods_no: 6
+  name: オープンデータ一覧
+  keywords: [オープンデータ一覧]
+  excludes: []
+  row_name: データセット_タイトル
+  identifiers: [全国地方公共団体コード]
+  aliases: {市区町村コード: 全国地方公共団体コード, 'NO': データセット_ID, 市区町村名: 地方公共団体名, データ名称: データセット_タイトル, データ概要: データセット_概要, 分類: データセット_分類, 登録日: データセット_公開日,
+    最終更新日: データセット_最終更新日, URL: データセット_URL, 更新頻度: データセット_更新頻度, 備考: データセット_備考, ファイルタイトル: ファイル_タイトル, データ形式: ファイル形式, ライセンス: ファイル_ライセンス,
+    API対応有無: ファイル_API対応有無}
+- id: public_wireless_lan
+  dataset: municipal_public_wireless_lan
+  ods_no: 7
+  name: 公衆無線LANアクセスポイント一覧
+  keywords: [公衆無線LAN]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード}
+- id: care_service
+  dataset: municipal_care_service
+  ods_no: 9
+  name: 介護サービス事業所一覧
+  keywords: [介護サービス事業所一覧]
+  excludes: []
+  row_name: 介護サービス事業所名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項}
+- id: hospital
+  dataset: municipal_hospital
+  ods_no: 10
+  name: 医療機関一覧
+  keywords: [医療機関一覧]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 団体名: 法人の名称, 利用可能曜日: 診療曜日, 開始時間: 診療開始時間, 終了時間: 診療終了時間, 利用可能日時特記事項: 診療日時特記事項}
+- id: tourism
+  dataset: municipal_tourism
+  ods_no: 11
+  name: 観光施設一覧
+  keywords: [観光施設一覧]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, カナ名称: 名称_カナ}
+- id: event
+  dataset: municipal_event
+  ods_no: 12
+  name: イベント一覧
+  keywords: [イベント一覧]
+  excludes: []
+  row_name: イベント名
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 料金_要否: 料金種別, 共催・協力団体: 共催団体}
+- id: public_toilet
+  dataset: municipal_public_toilet
+  ods_no: 13
+  name: 公衆トイレ一覧
+  keywords: [公衆トイレ]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 開始時間: 利用開始時間, 終了時間: 利用終了時間}
+- id: fire_hydrant
+  dataset: municipal_fire_hydrant
+  ods_no: 14
+  name: 消防水利施設一覧
+  keywords: [消防水利, 防火水槽]
+  excludes: []
+  prefer: [消防水利施設一覧]
+  row_name: 種別
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード}
+- id: food_business
+  dataset: municipal_food_business
+  ods_no: 15
+  name: 食品等営業許可・届出一覧
+  keywords: [食品等営業許可, 食品営業許可]
+  excludes: []
+  row_name: 施設名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {市区町村コード: 全国地方公共団体コード, 名称: 施設名称, 名称_カナ: 施設名称_カナ, 名称_英語: 施設名称_英字, 所在地_都道府県: 施設所在地_都道府県, 都道府県名: 施設所在地_都道府県, 所在地_市区町村: 施設所在地_市区町村,
+    市区町村名: 施設所在地_市区町村, 所在地_町字: 施設所在地_町字, 所在地_番地以下: 施設所在地_番地以下, 方書: 施設方書, 電話番号: 施設電話番号, 法人の名称: 法人名}
+- id: school_lunch
+  dataset: municipal_school_lunch
+  ods_no: 16
+  name: 学校給食献立情報
+  keywords: [学校給食献立, 給食献立]
+  excludes: [メタデータ]
+  row_name: 料理名称
+  identifiers: [情報の管理主体_全国地方公共団体コード]
+  aliases: {全国地方公共団体コード: 情報の管理主体_全国地方公共団体コード}
+- id: school_district
+  dataset: municipal_school_district
+  ods_no: 17
+  name: 小中学校通学区域情報
+  keywords: [通学区域]
+  excludes: [メタデータ]
+  row_name: 学校名称
+  identifiers: [情報の管理主体_全国地方公共団体コード]
+  aliases: {全国地方公共団体コード: 情報の管理主体_全国地方公共団体コード}
+- id: support_system
+  dataset: municipal_support_system
+  ods_no: 22
+  name: 支援制度（給付金）情報
+  keywords: [支援制度]
+  excludes: []
+  row_name: タイトル（制度名）
+  identifiers: []
+  aliases: {タイトル(制度名): タイトル（制度名）, 制度名: タイトル（制度名）, サブタイトル(通称等): サブタイトル（通称等）, 申請方法: 利用・申請方法}
+- id: educational_institution
+  dataset: municipal_educational_institution
+  ods_no: 24
+  name: 教育機関一覧
+  keywords: [教育機関一覧]
+  excludes: []
+  row_name: 学校名
+  identifiers: [緯度, 経度]
+  aliases: {教育機関_学校コード: 学校コード, 教育機関_学校種: 学校種, 分類: 学校種, 教育機関_都道府県番号: 都道府県番号, 教育機関_設置区分: 設置区分, 教育機関_設置者情報: 設置者情報, 教育機関_本分校: 本分校,
+    教育機関_本校学校コード: 本校学校コード, 教育機関_本校学校名: 本校学校名, 教育機関_学校名: 学校名, 施設名称: 学校名, 教育機関_学校名カナ表記: 学校名カナ表記, 教育機関_学校略称: 学校略称, 教育機関_学校所在地（市区町村）: 教育機関_学校所在地_市区町村,
+    区: 教育機関_学校所在地_市区町村, 教育機関_学校所在地（町字）: 教育機関_学校所在地_町字, 町名以降: 教育機関_学校所在地_町字, 教育機関_学校所在地（番地以下）: 教育機関_学校所在地_番地以下, 教育機関_郵便番号: 郵便番号,
+    教育機関_緯度: 緯度, 教育機関_経度: 経度, 教育機関_連絡先名称: 連絡先名称, 教育機関_連絡先電話番号: 連絡先電話番号, 電話番号: 連絡先電話番号, 教育機関_属性情報設定年月日: 属性情報設定年月日, 教育機関_属性情報廃止年月日: 属性情報廃止年月日,
+    教育機関_旧学校調査番号: 旧学校調査番号, 教育機関_移行後の学校コード: 移行後の学校コード}
+- id: bicycle_parking
+  dataset: municipal_bicycle_parking
+  ods_no: 26
+  name: 公営駐輪場一覧
+  keywords: [駐輪場, 自転車駐車場]
+  excludes: [放置, 撤去]
+  prefer: [公営駐輪場]
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases: {公営駐輪場_全国地方公共団体コード: 全国地方公共団体コード, 市区町村コード: 全国地方公共団体コード, 施設_ID: ID, 公営駐輪場_ID: ID, 公営駐輪場_名称: 名称, 公営駐輪場_名称（カナ）: 名称_カナ,
+    名称（カナ）: 名称_カナ, 公営駐輪場_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 名称_通称: 施設通称, 所在地: 所在地_連結表記, 位置: 所在地_連結表記, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書,
+    電話番号: 連絡先電話番号, 公営駐輪場_緯度: 緯度, 公営駐輪場_経度: 経度, 公営駐輪場_屋内外: 屋内外, 公営駐輪場_最大駐輪台数: 最大駐輪台数, 収容台数_自転車: 最大駐輪台数, 台数（台）: 最大駐輪台数, 収容台数: 最大駐輪台数,
+    台数: 最大駐輪台数, 利用可能曜日: サービス曜日, 開始時間: 開始時刻, 終了時間: 終了時刻, 利用可能時間特記事項: 日時備考, 利用可能日時特記事項: 日時備考, 料金(基本): 料金, 料金(詳細): 料金備考}
+- id: polling_place
+  dataset: municipal_polling_place
+  ods_no: 27
+  name: 投票所一覧
+  keywords: [投票所]
+  excludes: []
+  row_name: 名称
+  identifiers: [全国地方公共団体コード, 緯度, 経度]
+  aliases: {投票所_全国地方公共団体コード: 全国地方公共団体コード, 投票所_ID: ID, 投票所_名称: 名称, 場所名: 名称, 投票所_名称（カナ）: 名称_カナ, 名称（カナ）: 名称_カナ, 名称かな: 名称_カナ,
+    投票所_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 場所名(英語): 名称_英字, 投票所_説明: 説明, 説明(日本語): 説明, 所在地_連結表記: 連結表記, 住所: 連結表記, 所在地: 連結表記, 都道府県名: 都道府県,
+    市区町村名: 市区町村, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書, 電話番号: 連絡先電話番号, 投票所_緯度: 緯度, 投票所_経度: 経度, 投票所_座標参照系: 座標参照系, 投票所_座標参照系コード: 座標参照系コード,
+    投票所_投票所区分: 投票所区分, 投票所_投票区名: 投票区名}
+- id: garbage_separation
+  dataset: municipal_garbage_separation
+  ods_no: 28
+  name: ゴミの分別方法一覧
+  keywords: [分別方法]
+  excludes: []
+  row_name: 品目
+  identifiers: [全国地方公共団体コード]
+  aliases: {ゴミの分別方法_全国地方公共団体コード: 全国地方公共団体コード, ごみの分別方法_全国地方公共団体コード: 全国地方公共団体コード, 市区町村コード: 全国地方公共団体コード, ゴミの分別方法_ID: ID, ごみの分別方法_ID: ID,
+    ゴミの品目: 品目, ごみの品目: 品目, ゴミの分別方法_品目: 品目, ごみの分別方法_品目: 品目, ゴミの分別方法_分別区分: 分別区分, ごみの分別方法_分別区分: 分別区分, ゴミの分別方法_注意点: 注意点, ごみの分別方法_注意点: 注意点,
+    ゴミの分別方法_料金種別: 料金種別, ごみの分別方法_料金種別: 料金種別, ゴミの分別方法_料金: 料金, ごみの分別方法_料金: 料金, ゴミの分別方法_料金備考: 料金備考, ごみの分別方法_料金備考: 料金備考, ゴミの分別方法_備考: 備考,
+    ごみの分別方法_備考: 備考}
 
 - id: residential_address
   dataset: municipal_residential_address

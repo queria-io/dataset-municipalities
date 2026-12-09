@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_datasets
+  - name: stg_resources
+  - name: stg_dataset_tags
+  - name: stg_dataset_groups
+  - name: stg_organizations
+  - name: stg_groups

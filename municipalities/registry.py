@@ -1,6 +1,6 @@
-"""The municipalities and their dataset names.
+"""The municipalities and prefectures and their dataset names.
 
-names.csv: every municipality and the name of its Queria dataset (scripts/names.py)
+names.csv: every prefecture and municipality and the name of its Queria dataset (scripts/names.py)
 municipalities.csv: the municipalities built, and the catalog that holds their files
 """
 
@@ -21,6 +21,16 @@ def items(*, catalog_only: bool = False) -> list[dict]:
     """Items discovered from catalogs or built from designated city models."""
     items = yaml.safe_load((ROOT / "items/items.yml").read_text())
     return [item for item in items if not catalog_only or "city_codes" not in item]
+
+
+def is_prefecture(lg_code: str) -> bool:
+    """A prefecture's lg_code has 000 after the prefecture's two digits (130001)."""
+    return lg_code[2:5] == "000"
+
+
+def directory(m: dict) -> str:
+    """Where the dataset's directory is: prefectures/<dataset> or cities/<dataset>."""
+    return "prefectures" if is_prefecture(m["lg_code"]) else "cities"
 
 
 def names() -> list[dict]:

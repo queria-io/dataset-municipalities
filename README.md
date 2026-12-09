@@ -1,25 +1,26 @@
 # 市区町村のオープンデータ
 
-市区町村が公開している自治体標準オープンデータセットを、市区町村ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、定義書との違いをラベルで記録します。Queria が直せる違いは直したテーブルも作ります。
+都道府県・市区町村が公開している自治体標準オープンデータセットを、自治体ごとのデータセットにまとめるリポジトリです。公開されたファイルを定義書と照らして判定し、定義書との違いをラベルで記録します。Queria が直せる違いは直したテーブルも作ります。
 
-データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）、全市区町村の公式サイトの入札・プロポーザル・補助金を集めた `municipal_notices`（`notices/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、3 項目（AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口）を扱います。
+データセットは市区町村ごとに 1 つ（`cities/<データセット>`）、都道府県ごとに 1 つ（`prefectures/<データセット>`）、項目ごとに全市区町村の行をまとめたテーマのデータセット（`themes/<データセット>`、`municipal_aed` など）、全市区町村の判定の結果を集めた `open_data_coverage`（`coverage/`）、全市区町村の公式サイトの入札・プロポーザル・補助金を集めた `municipal_notices`（`notices/`）です。今は都道府県や地域のカタログに項目のファイルがある市区町村と、自治体標準オープンデータセットのうち定義書のある 22 項目（`items/items.yml`、AED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口など）と地番参考図を扱います。カタログでは項目の語でタイトルを探すほか、CKAN では定義書の名前の付け方（`<団体コード>_<項目>.csv`）のファイルも探します。
 
 ## 構成
 
 | パス | 内容 |
 | --- | --- |
-| `names.csv` | 全国の市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
+| `names.csv` | 全国の都道府県・市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
-| `municipalities.csv` | データセットを作る市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する |
-| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる） |
+| `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を `|` で区切って並べる（組織の名前に空白を含むカタログがあるため） |
+| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
 | `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
-| `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書A 2025-05 版） |
+| `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
 | `labels.yml` | 定義書との違いのラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
+| `prefectures/<データセット>/` | 都道府県ごとの dbt の設定と説明。中身は市区町村と同じ形で、`scripts/generate.py` が書く |
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
@@ -31,18 +32,18 @@
 | `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
 | `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分ける。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
-| `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
+| `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
-データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
+データセットの名前は、公式サイトのドメインの city・town・vill の次の語です（`www.city.kurume.fukuoka.jp` なら `kurume`）。都道府県は `pref_` に都道府県名のローマ字を付けます（`pref_tokyo`・`pref_chiba`）。2 つの都道府県で重なる名前は都道府県を前に付け（`tokyo_fuchu`）、同じ都道府県の中でも重なるときは city・town・vill を後ろに付けます（`hiroshima_fuchu_city`）。
 
-カタログで組織が市区町村と対応しないもの（都道府県がまとめて載せたファイルなど）は対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
+都道府県が自ら公開したファイル（組織の名前が「東京都福祉局」のように都道府県名で始まるもの）は、都道府県のデータセットで判定します。段階はファイルを公開した自治体ごとに決め、都道府県のファイルで市区町村の段階は変えません。都道府県が市区町村ごとに分けて公開したファイル（東京都23区の地番参考図など）は、`items/items.yml` の `sources` で各市区町村のデータセットに入れ、都道府県のデータセットには入れません。カタログで組織が自治体と対応しないものは対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
 
 カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
 
-市区町村を追加するときは、`uv run python scripts/targets.py` と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
+市区町村を追加するときは、`uv run python scripts/targets.py`（都道府県は `--prefectures` を付ける）と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
 ## 判定の段階
 
@@ -65,7 +66,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の市区町村の表は全国の市区町村を持ち、データセットの無い市区町村は段階 0 になります。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、データセットの無い自治体は段階 0 になります。
 
 住居表示は、市区町村の `ods.residential_address` を、地番図と同じ `scripts/build_theme.py` で `municipal_residential_address.main.residential_address` に集約します。公開条件を確認した市区町村を `items/items.yml` の `city_codes` に登録します。全国版は、利用した市区町村データセットの名前と公開バージョンを各行に記録します。
 
@@ -97,6 +98,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
 
 小平市の地番参考図は、小平市の「固定資産税地番図」（2026年1月1日時点、CC BY 4.0）を加工したものです。固定資産土地レイヤーに大字名を補い、評価分割番を除いた地番と経緯度の形状にそろえています。[原典](https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html) [利用規約](https://www.city.kodaira.tokyo.jp/kurashi/104/104046.html)
+
+東京都の地番参考データは、東京都がCC BY 4.0で公開する2026年1月1日時点の地番参考データを加工したものです。WKTの小数桁を10桁にすることで、丸めで生じる自己交差や頂点の重なりを解消した区があります。原典で輪郭が自己接触している区画は、境界と面積を保てる場合に限ってリングを分け、補正ラベルを付けています。 [東京都の配布元](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) [利用上の注意](https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuui.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 

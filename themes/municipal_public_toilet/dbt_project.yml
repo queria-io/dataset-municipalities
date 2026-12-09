@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_public_toilet"
+version: "1.0.0"
+profile: "municipal_public_toilet"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_public_toilet:
+    +database: municipal_public_toilet
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

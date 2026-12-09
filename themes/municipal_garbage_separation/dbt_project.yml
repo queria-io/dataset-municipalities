@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_garbage_separation"
+version: "1.0.0"
+profile: "municipal_garbage_separation"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_garbage_separation:
+    +database: municipal_garbage_separation
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,4 +1,5 @@
-"""Build one municipality's dataset. Run in cities/<dataset>/ (its main.py runs this).
+"""Build one municipality's or prefecture's dataset. Run in cities/<dataset>/ or
+prefectures/<dataset>/ (its main.py runs this).
 
 1. Find each item's file in the municipality's catalog and download it
 2. Judge it against the definition (municipalities/judge.py) and fix what can be fixed
@@ -116,8 +117,7 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         e = excluded[m["lg_code"]]
         return listed_source(e), judge.Result([judge.Issue("license_restricted", original=e["reason"])], names, [])
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
-    source = (listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed
-              else catalog.find(m["portal"], m["portal_organization"], item) if m["portal"] else None)
+    source = listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed else find(m, item)
     if source is None:
         return None, None
     if item.get("kind") == "parcel_map":
@@ -146,8 +146,25 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
-    return source, judge.judge(item, item["columns"], load_aliases(), table.rows, m["lg_code"],
+    # The item's own earlier names (items.yml aliases) over the ones shared by every item
+    aliases = load_aliases() | item.get("aliases", {})
+    return source, judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"],
                                source.modified, today)
+
+
+def find(m: dict, item: dict) -> catalog.Source | None:
+    """The item's file in the catalog, among the packages of the organizations (a prefecture has several)."""
+    if not m["portal"]:
+        return None
+    orgs = m["portal_organization"].split("|")
+    # Several organizations: the catalog is searched once and the packages kept by publisher
+    packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
+                [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
+    if registry.is_prefecture(m["lg_code"]):
+        # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
+        theirs = {s.get("page_url") for s in item.get("sources", [])}
+        packages = [p for p in packages if p.page_url not in theirs]
+    return catalog.choose(item, packages)
 
 
 def _reason(e: Exception) -> str:

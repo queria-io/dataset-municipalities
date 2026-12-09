@@ -1,4 +1,5 @@
 lg_code,name,prefecture,dataset
+010006,北海道,北海道,pref_hokkaido
 011002,札幌市,北海道,sapporo
 012025,函館市,北海道,hakodate
 012033,小樽市,北海道,otaru
@@ -178,6 +179,7 @@ lg_code,name,prefecture,dataset
 016926,中標津町,北海道,
 016934,標津町,北海道,
 016942,羅臼町,北海道,
+020001,青森県,青森県,pref_aomori
 022012,青森市,青森県,aomori
 022021,弘前市,青森県,hirosaki
 022039,八戸市,青森県,hachinohe
@@ -218,6 +220,7 @@ lg_code,name,prefecture,dataset
 024457,南部町,青森県,aomori_nanbu
 024465,階上町,青森県,hashikami
 024503,新郷村,青森県,shingo
+030007,岩手県,岩手県,pref_iwate
 032018,盛岡市,岩手県,morioka
 032026,宮古市,岩手県,iwate_miyako
 032034,大船渡市,岩手県,ofunato
@@ -251,6 +254,7 @@ lg_code,name,prefecture,dataset
 035068,九戸村,岩手県,kunohe
 035076,洋野町,岩手県,iwate_hirono
 035246,一戸町,岩手県,ichinohe
+040002,宮城県,宮城県,pref_miyagi
 041009,仙台市,宮城県,sendai
 042021,石巻市,宮城県,ishinomaki
 042030,塩竈市,宮城県,shiogama
@@ -286,6 +290,7 @@ lg_code,name,prefecture,dataset
 045055,美里町,宮城県,miyagi_misato
 045811,女川町,宮城県,onagawa
 046060,南三陸町,宮城県,minamisanriku
+050008,秋田県,秋田県,pref_akita
 052019,秋田市,秋田県,akita
 052027,能代市,秋田県,noshiro
 052035,横手市,秋田県,yokote
@@ -311,6 +316,7 @@ lg_code,name,prefecture,dataset
 054348,美郷町,秋田県,akita_misato
 054631,羽後町,秋田県,ugo
 054640,東成瀬村,秋田県,higashinaruse
+060003,山形県,山形県,pref_yamagata
 062014,山形市,山形県,yamagata_yamagata
 062022,米沢市,山形県,yonezawa
 062031,鶴岡市,山形県,tsuruoka
@@ -346,6 +352,7 @@ lg_code,name,prefecture,dataset
 064262,三川町,山形県,mikawa
 064289,庄内町,山形県,shonai
 064611,遊佐町,山形県,yuza
+070009,福島県,福島県,pref_fukushima
 072010,福島市,福島県,fukushima
 072028,会津若松市,福島県,aizuwakamatsu
 072036,郡山市,福島県,koriyama
@@ -405,6 +412,7 @@ lg_code,name,prefecture,dataset
 075485,葛尾村,福島県,
 075612,新地町,福島県,
 075647,飯舘村,福島県,iitate
+080004,茨城県,茨城県,pref_ibaraki
 082015,水戸市,茨城県,mito
 082023,日立市,茨城県,hitachi
 082031,土浦市,茨城県,tsuchiura
@@ -449,6 +457,7 @@ lg_code,name,prefecture,dataset
 085421,五霞町,茨城県,goka
 085464,境町,茨城県,ibaraki_sakai
 085642,利根町,茨城県,tone
+090000,栃木県,栃木県,pref_tochigi
 092011,宇都宮市,栃木県,utsunomiya
 092029,足利市,栃木県,ashikaga
 092037,栃木市,栃木県,tochigi
@@ -474,6 +483,7 @@ lg_code,name,prefecture,dataset
 093866,高根沢町,栃木県,takanezawa
 094072,那須町,栃木県,nasu
 094111,那珂川町,栃木県,tochigi_nakagawa
+100005,群馬県,群馬県,pref_gunma
 102016,前橋市,群馬県,maebashi
 102024,高崎市,群馬県,takasaki
 102032,桐生市,群馬県,kiryu
@@ -509,6 +519,7 @@ lg_code,name,prefecture,dataset
 105236,千代田町,群馬県,gunma_chiyoda
 105244,大泉町,群馬県,oizumi
 105252,邑楽町,群馬県,ora
+110001,埼玉県,埼玉県,pref_saitama
 111007,さいたま市,埼玉県,saitama
 112011,川越市,埼玉県,saitama_kawagoe
 112020,熊谷市,埼玉県,kumagaya
@@ -572,6 +583,7 @@ lg_code,name,prefecture,dataset
 114421,宮代町,埼玉県,miyashiro
 114642,杉戸町,埼玉県,sugito
 114651,松伏町,埼玉県,matsubushi
+120006,千葉県,千葉県,pref_chiba
 121002,千葉市,千葉県,chiba
 122025,銚子市,千葉県,choshi
 122033,市川市,千葉県,chiba_ichikawa
@@ -626,6 +638,7 @@ lg_code,name,prefecture,dataset
 124419,大多喜町,千葉県,chiba_otaki
 124435,御宿町,千葉県,onjuku
 124630,鋸南町,千葉県,kyonan
+130001,東京都,東京都,pref_tokyo
 131016,千代田区,東京都,tokyo_chiyoda
 131024,中央区,東京都,tokyo_chuo
 131032,港区,東京都,minato
@@ -688,6 +701,7 @@ lg_code,name,prefecture,dataset
 134015,八丈町,東京都,hachijo
 134023,青ヶ島村,東京都,aogashima
 134210,小笠原村,東京都,ogasawara
+140007,神奈川県,神奈川県,pref_kanagawa
 141003,横浜市,神奈川県,kanagawa_yokohama
 141305,川崎市,神奈川県,kanagawa_kawasaki
 141500,相模原市,神奈川県,sagamihara
@@ -721,6 +735,7 @@ lg_code,name,prefecture,dataset
 143847,湯河原町,神奈川県,yugawara
 144011,愛川町,神奈川県,aikawa
 144029,清川村,神奈川県,kiyokawa
+150002,新潟県,新潟県,pref_niigata
 151009,新潟市,新潟県,niigata
 152021,長岡市,新潟県,nagaoka
 152048,三条市,新潟県,sanjo
@@ -751,6 +766,7 @@ lg_code,name,prefecture,dataset
 155047,刈羽村,新潟県,kariwa
 155811,関川村,新潟県,sekikawa
 155861,粟島浦村,新潟県,awashimaura
+160008,富山県,富山県,pref_toyama
 162019,富山市,富山県,toyama
 162027,高岡市,富山県,takaoka
 162043,魚津市,富山県,uozu
@@ -766,6 +782,7 @@ lg_code,name,prefecture,dataset
 163236,立山町,富山県,toyama_tateyama
 163422,入善町,富山県,nyuzen
 163431,朝日町,富山県,toyama_asahi
+170003,石川県,石川県,pref_ishikawa
 172014,金沢市,石川県,kanazawa
 172022,七尾市,石川県,nanao
 172031,小松市,石川県,komatsu
@@ -785,6 +802,7 @@ lg_code,name,prefecture,dataset
 174076,中能登町,石川県,nakanoto
 174611,穴水町,石川県,anamizu
 174637,能登町,石川県,noto
+180009,福井県,福井県,pref_fukui
 182010,福井市,福井県,fukui
 182028,敦賀市,福井県,tsuruga
 182044,小浜市,福井県,obama
@@ -802,6 +820,7 @@ lg_code,name,prefecture,dataset
 184811,高浜町,福井県,takahama
 184837,おおい町,福井県,ohi
 185019,若狭町,福井県,fukui_wakasa
+190004,山梨県,山梨県,pref_yamanashi
 192015,甲府市,山梨県,kofu
 192023,富士吉田市,山梨県,fujiyoshida
 192040,都留市,山梨県,tsuru
@@ -829,6 +848,7 @@ lg_code,name,prefecture,dataset
 194301,富士河口湖町,山梨県,fujikawaguchiko
 194425,小菅村,山梨県,kosuge
 194433,丹波山村,山梨県,tabayama
+200000,長野県,長野県,pref_nagano
 202011,長野市,長野県,nagano
 202029,松本市,長野県,matsumoto
 202037,上田市,長野県,ueda
@@ -906,6 +926,7 @@ lg_code,name,prefecture,dataset
 205885,小川村,長野県,nagano_ogawa
 205907,飯綱町,長野県,iizuna
 206024,栄村,長野県,nagano_sakae
+210005,岐阜県,岐阜県,pref_gifu
 212016,岐阜市,岐阜県,gifu
 212024,大垣市,岐阜県,ogaki
 212032,高山市,岐阜県,gifu_takayama
@@ -948,6 +969,7 @@ lg_code,name,prefecture,dataset
 215074,東白川村,岐阜県,higashishirakawa
 215210,御嵩町,岐阜県,mitake
 216046,白川村,岐阜県,
+220001,静岡県,静岡県,pref_shizuoka
 221007,静岡市,静岡県,shizuoka
 221309,浜松市,静岡県,hamamatsu
 222038,沼津市,静岡県,numazu
@@ -983,6 +1005,7 @@ lg_code,name,prefecture,dataset
 224243,吉田町,静岡県,yoshida
 224294,川根本町,静岡県,kawanehon
 224618,森町,静岡県,morimachi
+230006,愛知県,愛知県,pref_aichi
 231002,名古屋市,愛知県,nagoya
 232017,豊橋市,愛知県,
 232025,岡崎市,愛知県,
@@ -1037,6 +1060,7 @@ lg_code,name,prefecture,dataset
 235610,設楽町,愛知県,
 235628,東栄町,愛知県,
 235636,豊根村,愛知県,toyone
+240001,三重県,三重県,pref_mie
 242012,津市,三重県,
 242021,四日市市,三重県,yokkaichi
 242039,伊勢市,三重県,ise
@@ -1066,6 +1090,7 @@ lg_code,name,prefecture,dataset
 245437,紀北町,三重県,mie_kihoku
 245615,御浜町,三重県,mie_mihama
 245623,紀宝町,三重県,kiho
+250007,滋賀県,滋賀県,pref_shiga
 252018,大津市,滋賀県,otsu
 252026,彦根市,滋賀県,hikone
 252034,長浜市,滋賀県,nagahama
@@ -1085,6 +1110,7 @@ lg_code,name,prefecture,dataset
 254410,豊郷町,滋賀県,toyosato
 254428,甲良町,滋賀県,
 254436,多賀町,滋賀県,taga
+260002,京都府,京都府,pref_kyoto
 261009,京都市,京都府,kyoto
 262013,福知山市,京都府,fukuchiyama
 262021,舞鶴市,京都府,maizuru
@@ -1111,6 +1137,7 @@ lg_code,name,prefecture,dataset
 264075,京丹波町,京都府,kyotamba
 264636,伊根町,京都府,ine
 264652,与謝野町,京都府,yosano
+270008,大阪府,大阪府,pref_osaka
 271004,大阪市,大阪府,osaka
 271403,堺市,大阪府,sakai
 272027,岸和田市,大阪府,kishiwada
@@ -1154,6 +1181,7 @@ lg_code,name,prefecture,dataset
 273813,太子町,大阪府,taishi
 273821,河南町,大阪府,kanan
 273830,千早赤阪村,大阪府,chihayaakasaka
+280003,兵庫県,兵庫県,pref_hyogo
 281000,神戸市,兵庫県,kobe
 282014,姫路市,兵庫県,himeji
 282022,尼崎市,兵庫県,amagasaki
@@ -1195,6 +1223,7 @@ lg_code,name,prefecture,dataset
 285013,佐用町,兵庫県,sayo
 285854,香美町,兵庫県,mikata_kami
 285862,新温泉町,兵庫県,shinonsen
+290009,奈良県,奈良県,pref_nara
 292010,奈良市,奈良県,nara
 292028,大和高田市,奈良県,yamatotakada
 292036,大和郡山市,奈良県,yamatokoriyama
@@ -1234,6 +1263,7 @@ lg_code,name,prefecture,dataset
 294519,上北山村,奈良県,kamikitayama
 294527,川上村,奈良県,nara_kawakami
 294535,東吉野村,奈良県,higashiyoshino
+300004,和歌山県,和歌山県,pref_wakayama
 302015,和歌山市,和歌山県,wakayama
 302023,海南市,和歌山県,kainan
 302031,橋本市,和歌山県,hashimoto
@@ -1264,6 +1294,7 @@ lg_code,name,prefecture,dataset
 304247,古座川町,和歌山県,kozagawa
 304271,北山村,和歌山県,kitayama
 304280,串本町,和歌山県,kushimoto
+310000,鳥取県,鳥取県,pref_tottori
 312011,鳥取市,鳥取県,tottori
 312029,米子市,鳥取県,yonago
 312037,倉吉市,鳥取県,kurayoshi
@@ -1283,6 +1314,7 @@ lg_code,name,prefecture,dataset
 314013,日南町,鳥取県,tottori_nichinan
 314021,日野町,鳥取県,tottori_hino
 314030,江府町,鳥取県,
+320005,島根県,島根県,pref_shimane
 322016,松江市,島根県,matsue
 322024,浜田市,島根県,hamada
 322032,出雲市,島根県,izumo
@@ -1302,6 +1334,7 @@ lg_code,name,prefecture,dataset
 325261,西ノ島町,島根県,nishinoshima
 325279,知夫村,島根県,chibu
 325287,隠岐の島町,島根県,okinoshima
+330001,岡山県,岡山県,pref_okayama
 331007,岡山市,岡山県,okayama
 332020,倉敷市,岡山県,kurashiki
 332038,津山市,岡山県,tsuyama
@@ -1329,6 +1362,7 @@ lg_code,name,prefecture,dataset
 336637,久米南町,岡山県,kumenan
 336661,美咲町,岡山県,okayama_misaki
 336815,吉備中央町,岡山県,kibichuo
+340006,広島県,広島県,pref_hiroshima
 341002,広島市,広島県,hiroshima
 342025,呉市,広島県,kure
 342033,竹原市,広島県,takehara
@@ -1352,6 +1386,7 @@ lg_code,name,prefecture,dataset
 344311,大崎上島町,広島県,osakikamijima
 344621,世羅町,広島県,sera
 345458,神石高原町,広島県,
+350001,山口県,山口県,pref_yamaguchi
 352012,下関市,山口県,shimonoseki
 352021,宇部市,山口県,ube
 352039,山口市,山口県,yamaguchi
@@ -1371,6 +1406,7 @@ lg_code,name,prefecture,dataset
 353434,田布施町,山口県,tabuse
 353442,平生町,山口県,hirao
 355020,阿武町,山口県,abu
+360007,徳島県,徳島県,pref_tokushima
 362018,徳島市,徳島県,tokushima
 362026,鳴門市,徳島県,naruto
 362034,小松島市,徳島県,komatsushima
@@ -1395,6 +1431,7 @@ lg_code,name,prefecture,dataset
 364053,上板町,徳島県,
 364681,つるぎ町,徳島県,tokushima_tsurugi
 364894,東みよし町,徳島県,higashimiyoshi
+370002,香川県,香川県,pref_kagawa
 372013,高松市,香川県,takamatsu
 372021,丸亀市,香川県,marugame
 372030,坂出市,香川県,sakaide
@@ -1412,6 +1449,7 @@ lg_code,name,prefecture,dataset
 374032,琴平町,香川県,kotohira
 374041,多度津町,香川県,tadotsu
 374067,まんのう町,香川県,manno
+380008,愛媛県,愛媛県,pref_ehime
 382019,松山市,愛媛県,matsuyama
 382027,今治市,愛媛県,imabari
 382035,宇和島市,愛媛県,uwajima
@@ -1432,6 +1470,7 @@ lg_code,name,prefecture,dataset
 384844,松野町,愛媛県,matsuno
 384887,鬼北町,愛媛県,kihoku
 385069,愛南町,愛媛県,ainan
+390003,高知県,高知県,pref_kochi
 392014,高知市,高知県,kochi
 392022,室戸市,高知県,muroto
 392031,安芸市,高知県,aki
@@ -1466,6 +1505,7 @@ lg_code,name,prefecture,dataset
 394246,大月町,高知県,kochi_otsuki
 394271,三原村,高知県,kochi_mihara
 394289,黒潮町,高知県,kuroshio
+400009,福岡県,福岡県,pref_fukuoka
 401005,北九州市,福岡県,kitakyushu
 401307,福岡市,福岡県,fukuoka
 402028,大牟田市,福岡県,omuta
@@ -1526,6 +1566,7 @@ lg_code,name,prefecture,dataset
 406422,吉富町,福岡県,yoshitomi
 406465,上毛町,福岡県,koge
 406473,築上町,福岡県,chikujo
+410004,佐賀県,佐賀県,pref_saga
 412015,佐賀市,佐賀県,saga
 412023,唐津市,佐賀県,karatsu
 412031,鳥栖市,佐賀県,tosu
@@ -1546,6 +1587,7 @@ lg_code,name,prefecture,dataset
 414247,江北町,佐賀県,kouhoku
 414255,白石町,佐賀県,saga_shiroishi
 414417,太良町,佐賀県,tara
+420000,長崎県,長崎県,pref_nagasaki
 422011,長崎市,長崎県,nagasaki
 422029,佐世保市,長崎県,sasebo
 422037,島原市,長崎県,shimabara
@@ -1567,6 +1609,7 @@ lg_code,name,prefecture,dataset
 423831,小値賀町,長崎県,ojika
 423912,佐々町,長崎県,
 424111,新上五島町,長崎県,
+430005,熊本県,熊本県,pref_kumamoto
 431001,熊本市,熊本県,kumamoto
 432024,八代市,熊本県,yatsushiro
 432032,人吉市,熊本県,hitoyoshi
@@ -1612,6 +1655,7 @@ lg_code,name,prefecture,dataset
 435139,球磨村,熊本県,
 435147,あさぎり町,熊本県,asagiri
 435317,苓北町,熊本県,
+440001,大分県,大分県,pref_oita
 442011,大分市,大分県,oita
 442020,別府市,大分県,beppu
 442038,中津市,大分県,
@@ -1630,6 +1674,7 @@ lg_code,name,prefecture,dataset
 443417,日出町,大分県,hiji
 444618,九重町,大分県,kokonoe
 444626,玖珠町,大分県,kusu
+450006,宮崎県,宮崎県,pref_miyazaki
 452017,宮崎市,宮崎県,miyazaki
 452025,都城市,宮崎県,miyakonojo
 452033,延岡市,宮崎県,nobeoka
@@ -1656,6 +1701,7 @@ lg_code,name,prefecture,dataset
 454419,高千穂町,宮崎県,
 454427,日之影町,宮崎県,hinokage
 454435,五ヶ瀬町,宮崎県,gokase
+460001,鹿児島県,鹿児島県,pref_kagoshima
 462012,鹿児島市,鹿児島県,kagoshima
 462039,鹿屋市,鹿児島県,kanoya
 462047,枕崎市,鹿児島県,makurazaki
@@ -1699,6 +1745,7 @@ lg_code,name,prefecture,dataset
 465330,和泊町,鹿児島県,wadomari
 465348,知名町,鹿児島県,china
 465356,与論町,鹿児島県,
+470007,沖縄県,沖縄県,pref_okinawa
 472018,那覇市,沖縄県,naha
 472051,宜野湾市,沖縄県,ginowan
 472077,石垣市,沖縄県,ishigaki

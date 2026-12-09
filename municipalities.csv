@@ -38,10 +38,12 @@ lg_code,portal,portal_organization
 015865,site+https://www.harp.lg.jp/opendata/dataset/,
 016021,site+https://www.town.biratori.hokkaido.jp/choseijoho/johokokai/975.html,
 016314,https://hub.arcgis.com,tsKXQsjKbg51LvL9
+020001,https://opendata.pref.aomori.lg.jp,青森県　総務部　行政経営課　自治体DX推進グループ|青森県　総務部　市町村課　総務・行政グループ|青森県　総務部　税務課　指導グループ|青森県　健康福祉部　がん・生活習慣病対策課　がん対策推進グループ
 022039,"site+http://www.city.hachinohe.aomori.jp/index.cfm/8,98085,35,516,html",
 022063,https://opendata.pref.aomori.lg.jp,十和田市
 022080,https://opendata.pref.aomori.lg.jp,むつ市
 024457,https://opendata.pref.aomori.lg.jp,南部町
+030007,https://iwate.dataeye.jp,2
 032018,https://iwate.dataeye.jp,4
 032026,https://iwate.dataeye.jp,14
 032069,site+https://www.city.kitakami.iwate.jp/life/shisei/sogoseisaku/ict/18872.html,
@@ -58,6 +60,7 @@ lg_code,portal,portal_organization
 034835,site+https://www.town.iwaizumi.lg.jp/docs/2020020300018/,
 035076,https://iwate.dataeye.jp,34
 035246,https://iwate.dataeye.jp,5
+040002,https://miyagi.dataeye.jp,1
 041009,https://miyagi.dataeye.jp,2
 042021,https://miyagi.dataeye.jp,3
 042030,https://miyagi.dataeye.jp,4
@@ -89,6 +92,7 @@ lg_code,portal,portal_organization
 045055,https://miyagi.dataeye.jp,34
 045811,https://miyagi.dataeye.jp,35
 046060,https://miyagi.dataeye.jp,36
+050008,https://ckan.pref.akita.lg.jp,
 052027,site+https://www.city.noshiro.lg.jp/section/kikaku/chiiki-joho/joho-ka/18418,
 052035,site+https://www.city.yokote.lg.jp/shisei/1001176/1001461/1005572/index.html,
 052124,site+https://www.city.daisen.lg.jp/open-data/dataset/,
@@ -141,6 +145,7 @@ lg_code,portal,portal_organization
 082309,https://hub.arcgis.com,aXilrVBkyvU8YSUS
 082325,site+https://www.city.kamisu.ibaraki.jp/opendata/index.html,
 085219,site+https://www.town.ibaraki-yachiyo.lg.jp/page/page007019.html,
+090000,https://data.bodik.jp,090000
 092011,https://catalog.city.utsunomiya.tochigi.jp,
 092029,site+https://www.city.ashikaga.tochigi.jp/goverment/000082/000456/index.html,
 092045,site+https://www.city.sano.lg.jp/kurashi_gyosei/shiseijoho_nyusatsu/tokei_johokokai/1/,
@@ -159,6 +164,7 @@ lg_code,portal,portal_organization
 102113,site+https://www.city.annaka.lg.jp/page/1209.html,
 103829,site+https://www.town.shimonita.lg.jp/soumu/m03/m02/shimonita_opendata.html,
 104213,site+https://www.town.nakanojo.gunma.jp/site/jouhou/1020.html,
+110001,https://opendata.pref.saitama.lg.jp,12|6|4|9|11
 111007,https://opendata.pref.saitama.lg.jp,25
 112011,https://opendata.pref.saitama.lg.jp,26
 112020,https://opendata.pref.saitama.lg.jp,27
@@ -213,6 +219,7 @@ lg_code,portal,portal_organization
 114421,https://opendata.pref.saitama.lg.jp,85
 114642,https://opendata.pref.saitama.lg.jp,86
 114651,https://opendata.pref.saitama.lg.jp,87
+120006,https://opendata.pref.chiba.lg.jp,1|2
 121002,site+http://www.city.chiba.jp/somu/joho/kaikaku/chibadataportal-top.html,
 122025,https://opendata.pref.chiba.lg.jp,4
 122033,https://opendata.pref.chiba.lg.jp,5
@@ -244,6 +251,7 @@ lg_code,portal,portal_organization
 123471,https://opendata.pref.chiba.lg.jp,43
 124095,https://opendata.pref.chiba.lg.jp,46
 124419,https://opendata.pref.chiba.lg.jp,54
+130001,https://catalog.data.metro.tokyo.lg.jp,t000003|t000005|t000008|t000021|t000029|t000054|t000055
 131016,https://catalog.data.metro.tokyo.lg.jp,t131016
 131024,https://catalog.data.metro.tokyo.lg.jp,t131024
 131032,https://opendata.city.minato.tokyo.jp,
@@ -288,6 +296,7 @@ lg_code,portal,portal_organization
 132276,https://catalog.data.metro.tokyo.lg.jp,t132276
 132284,https://catalog.data.metro.tokyo.lg.jp,t132284
 132292,https://catalog.data.metro.tokyo.lg.jp,t132292
+140007,https://catalog.opendata.pref.kanagawa.jp,030|010|150|020|070|080
 141003,https://data.city.yokohama.lg.jp,
 142018,https://data.bodik.jp,142018
 142034,site+http://www.city.hiratsuka.kanagawa.jp/keikaku/page-c_00951.html,
@@ -337,6 +346,7 @@ lg_code,portal,portal_organization
 173614,site+https://www.town.tsubata.lg.jp/page/1773.html,
 173657,https://catalog-data.city.kanazawa.ishikawa.jp,uchinada
 174076,site+https://www.town.nakanoto.ishikawa.jp/administrative_information/5366.html,
+180009,https://ckan.odp.jig.jp,jp-fukui
 182010,https://ckan.odp.jig.jp,jp-fukui-fukui
 182028,https://ckan.odp.jig.jp,jp-fukui-tsuruga
 182044,https://ckan.odp.jig.jp,jp-fukui-obama
@@ -354,11 +364,13 @@ lg_code,portal,portal_organization
 184811,https://ckan.odp.jig.jp,jp-fukui-oi-takahama
 184837,https://ckan.odp.jig.jp,jp-fukui-oi-ohi
 185019,https://ckan.odp.jig.jp,jp-fukui-mikatakaminaka-wakasa
+190004,https://catalog.dataplatform-yamanashi.jp,ymns_toukei|ymns_jouho|ymns_imuka|ymns_manabi-shien|ymns_kosodate|ymns_kyouiku-kikaku
 192040,https://hub.arcgis.com,dwwLA5QaLYDb0O08
 192074,site+https://www.city.nirasaki.lg.jp/soshikiichiran/digitalsenryakuka/dx/1/opendata.html,
 192091,site+https://www.city.hokuto.yamanashi.jp/docs/opendata_top.html,
 192112,site+https://www.city.fuefuki.yamanashi.jp/joho/shisejoho/kocho/opendata.html,
 193640,site+https://www.town.hayakawa.yamanashi.jp/town/2025-0613-1444-56.html,
+200000,https://data.bodik.jp,200000
 202011,site+https://www.city.nagano.nagano.jp/n023500/contents/p004876.html,
 202029,site+https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html,
 202037,site+https://www.city.ueda.nagano.jp//joho/shise/toke/opendata/index.html,
@@ -376,6 +388,7 @@ lg_code,portal,portal_organization
 203637,site+https://www.vill.hara.lg.jp/docs/3972.html,
 204030,https://datacatalogportal.dlp-kumamoto.jp/ckan,takamori_town
 205214,site+http://www.town.sakaki.nagano.jp/www/contents/1610687120249/index.html,
+210005,https://gifu-opendata.pref.gifu.lg.jp,30060|30030|30190|30090|30300|30170
 212016,https://gifu-opendata.pref.gifu.lg.jp,40010
 212024,https://gifu-opendata.pref.gifu.lg.jp,40020
 212032,https://gifu-opendata.pref.gifu.lg.jp,40030
@@ -408,6 +421,7 @@ lg_code,portal,portal_organization
 215066,https://gifu-opendata.pref.gifu.lg.jp,40390
 215074,https://gifu-opendata.pref.gifu.lg.jp,40400
 215210,https://gifu-opendata.pref.gifu.lg.jp,40410
+220001,https://opendata.pref.shizuoka.jp,静岡県|静岡県企画部統計活用課|静岡県企画部統計活用課、健康福祉部福祉指導課|静岡県企画部統計活用課、健康福祉部医務課|静岡県企画部統計活用課、静岡県交通基盤部都市局公園緑地課|静岡県企画部統計活用課、静岡県くらし・環境部環境局環境ふれあい課
 221007,https://data.bodik.jp,221007
 221309,https://opendata.pref.shizuoka.jp,静岡県/浜松市
 222038,https://opendata.pref.shizuoka.jp,沼津市
@@ -444,6 +458,7 @@ lg_code,portal,portal_organization
 231002,https://data.bodik.jp,231002
 232114,https://data.bodik.jp,232114
 232131,site+https://www.city.nishio.aichi.jp/shisei/tokei/1001558/index.html,
+240001,https://data.bodik.jp,240001
 242021,https://data.bodik.jp,242021
 242039,https://hub.arcgis.com,SX0d9EWUIcdyfaJS
 242047,https://data.bodik.jp,242047
@@ -463,6 +478,7 @@ lg_code,portal,portal_organization
 244724,site+https://www.town.minamiise.lg.jp/admin/shoshiki/machizukuri/gy_sonotaoshirase/5438.html,
 245437,https://data.bodik.jp,245437
 245623,site+https://www.town.kiho.lg.jp/government/opendata/,
+250007,https://data.bodik.jp,250007
 252018,https://data.bodik.jp,252018
 252026,https://data.bodik.jp,252026
 252034,https://data.bodik.jp,252034
@@ -477,6 +493,7 @@ lg_code,portal,portal_organization
 252131,https://data.bodik.jp,252131
 252140,https://data.bodik.jp,252140
 253839,https://data.bodik.jp,253839
+260002,https://data.bodik.jp,260002
 261009,https://data.bodik.jp,261009
 262013,https://data.bodik.jp,262013
 262021,https://data.bodik.jp,262021
@@ -503,6 +520,7 @@ lg_code,portal,portal_organization
 264075,https://data.bodik.jp,264075
 264636,https://data.bodik.jp,264636
 264652,https://data.bodik.jp,264652
+270008,https://data.bodik.jp,270008
 271403,https://data.bodik.jp,271403
 272035,https://data.bodik.jp,272035
 272078,https://data.bodik.jp,272078
@@ -542,6 +560,7 @@ lg_code,portal,portal_organization
 292052,https://data.bodik.jp,292052
 292095,https://data.bodik.jp,292095
 293431,https://data.bodik.jp,293431
+300004,https://data.bodik.jp,300004
 302015,https://data.bodik.jp,302015
 302023,https://data.bodik.jp,302023
 302031,site+http://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/,
@@ -555,10 +574,12 @@ lg_code,portal,portal_organization
 303666,site+https://www.town.aridagawa.lg.jp/top/kakuka/kibi/3/3/opendata/index.html,
 303917,site+https://www.town.minabe.lg.jp/tyousei/01/2025-0210-1144-1.html,
 304247,https://data.bodik.jp,304247
+310000,https://ckan.odp.jig.jp,jp-tottori
 313645,https://odp-pref-tottori.tori-info.co.jp,三朝町
 313718,https://odp-pref-tottori.tori-info.co.jp,琴浦町
 313891,https://odp-pref-tottori.tori-info.co.jp,南部町
 314021,https://odp-pref-tottori.tori-info.co.jp,日野町
+320005,https://shimane-opendata.jp,17
 322016,https://shimane-opendata.jp,11
 322024,https://hiroshima-opendata.dataeye.jp,138
 322032,https://hiroshima-opendata.dataeye.jp,143
@@ -576,6 +597,7 @@ lg_code,portal,portal_organization
 325261,https://shimane-opendata.jp,12
 325279,https://shimane-opendata.jp,15
 325287,https://shimane-opendata.jp,3
+330001,https://www.okayama-opendata.jp,48
 332020,https://www.okayama-opendata.jp,21
 332038,https://www.okayama-opendata.jp,1
 332046,https://www.okayama-opendata.jp,50
@@ -593,6 +615,7 @@ lg_code,portal,portal_organization
 336220,https://www.okayama-opendata.jp,6
 336637,https://www.okayama-opendata.jp,8
 336815,https://www.okayama-opendata.jp,62
+340006,https://hiroshima-opendata.dataeye.jp,131
 341002,https://hiroshima-opendata.dataeye.jp,78
 342025,https://hiroshima-opendata.dataeye.jp,79
 342033,https://hiroshima-opendata.dataeye.jp,80
@@ -612,12 +635,14 @@ lg_code,portal,portal_organization
 343692,https://hiroshima-opendata.dataeye.jp,92
 344311,https://hiroshima-opendata.dataeye.jp,93
 344621,https://hiroshima-opendata.dataeye.jp,94
+350001,https://hub.arcgis.com,8aCiBGqnmcTR5Um9
 352021,https://hub.arcgis.com,Me1SjH4qZb3z5r5Z
 352080,https://hiroshima-opendata.dataeye.jp,95
 353213,https://hiroshima-opendata.dataeye.jp,98
 353418,https://hiroshima-opendata.dataeye.jp,99
 353434,https://hiroshima-opendata.dataeye.jp,100
 353442,https://hiroshima-opendata.dataeye.jp,101
+360007,https://opendata.pref.tokushima.lg.jp,徳島県 企画総務部 情報政策課|徳島県 企画総務部 統計課
 362018,https://opendata.pref.tokushima.lg.jp,徳島市 危機管理局 危機管理課
 362034,https://opendata.pref.tokushima.lg.jp,小松島市 総務部 総務課
 362042,https://opendata.pref.tokushima.lg.jp,徳島県/阿南市/保健福祉部/保健センター
@@ -630,6 +655,7 @@ lg_code,portal,portal_organization
 364011,https://opendata.pref.tokushima.lg.jp,松茂町 総務課
 364029,https://opendata.pref.tokushima.lg.jp,北島町 危機情報管理課
 364037,https://opendata.pref.tokushima.lg.jp,藍住町　総務企画課　危機管理室
+370002,https://opendata.pref.kagawa.lg.jp,香川県 健康福祉部 医療政策課 政策医療グループ|香川県/教育委員会事務局/総務課/香川県 教育委員会事務局 総務課 企画・広報グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 DX推進グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 総務・スマート県庁推進グループ|香川県 健康福祉部 生活衛生課 食品衛生・諸営業グループ|香川県 政策部 政策課 総務･分権・連携グループ
 372013,https://opendata.smartcity-takamatsu.jp/ckan,
 372030,site+https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html,
 372048,https://opendata.pref.kagawa.lg.jp,善通寺市
@@ -657,6 +683,7 @@ lg_code,portal,portal_organization
 394050,site+https://www.town.yusuhara.lg.jp/life/detail.php?hdnKey=564,
 394246,site+https://www.pref.kochi.lg.jp/opendata/,
 394289,site+https://www.town.kuroshio.lg.jp/pb/cont/machi-opendate/26597,
+400009,https://data.bodik.jp,400009
 401005,https://gifu-opendata.pref.gifu.lg.jp,40100
 401307,https://odm.bodik.jp,401307
 402028,https://data.bodik.jp,402028
@@ -701,6 +728,7 @@ lg_code,portal,portal_organization
 406210,https://data.bodik.jp,406210
 406252,https://data.bodik.jp,406252
 406473,https://data.bodik.jp,406473
+410004,https://data.bodik.jp,410004
 412015,https://data.bodik.jp,412015
 412031,site+https://www.city.tosu.lg.jp/site/profile-tosu/2778.html,
 412040,https://data.bodik.jp,412040
@@ -709,6 +737,7 @@ lg_code,portal,portal_organization
 413275,https://data.bodik.jp,413275
 413879,https://data.bodik.jp,413879
 414255,https://data.bodik.jp,414255
+420000,https://data.bodik.jp,420000
 422011,https://data.bodik.jp,422011
 422029,https://data.bodik.jp,422029
 422037,https://data.bodik.jp,422037
@@ -725,6 +754,7 @@ lg_code,portal,portal_organization
 423211,https://data.bodik.jp,423211
 423238,https://data.bodik.jp,423238
 423831,https://data.bodik.jp,423831
+430005,https://data.bodik.jp,430005
 431001,https://datacatalogportal.dlp-kumamoto.jp/ckan,kumamoto_city
 432024,https://datacatalogportal.dlp-kumamoto.jp/ckan,yatsushiro_city
 432032,https://datacatalogportal.dlp-kumamoto.jp/ckan,hitoyoshi_city
@@ -760,6 +790,7 @@ lg_code,portal,portal_organization
 435058,https://data.bodik.jp,435058
 435074,site+https://www.vill.mizukami.lg.jp/q/aview/46/2795.html,
 435147,https://datacatalogportal.dlp-kumamoto.jp/ckan,asagiri_town
+440001,https://data.bodik.jp,440001
 442011,https://data.bodik.jp,442011
 442020,https://data.bodik.jp,442020
 442046,https://data.bodik.jp,442046
@@ -775,6 +806,7 @@ lg_code,portal,portal_organization
 443417,https://data.bodik.jp,443417
 444618,https://data.bodik.jp,444618
 444626,https://data.bodik.jp,444626
+450006,https://data.bodik.jp,450006
 452017,https://data.bodik.jp,452017
 452025,https://data.bodik.jp,452025
 452033,https://data.bodik.jp,452033
@@ -785,6 +817,7 @@ lg_code,portal,portal_organization
 454028,https://data.bodik.jp,454028
 454052,https://data.bodik.jp,454052
 454061,https://data.bodik.jp,454061
+460001,https://data.bodik.jp,460001
 462012,https://data.bodik.jp,462012
 462039,https://data.bodik.jp,462039
 462080,https://data.bodik.jp,462080
@@ -805,6 +838,7 @@ lg_code,portal,portal_organization
 465011,https://data.bodik.jp,465011
 465313,https://data.bodik.jp,465313
 465348,https://data.bodik.jp,465348
+470007,https://data.bodik.jp,470007
 472018,https://data.bodik.jp,472018
 472051,site+https://www.city.ginowan.lg.jp/opendata_top/index.html,
 472077,https://data.bodik.jp,472077

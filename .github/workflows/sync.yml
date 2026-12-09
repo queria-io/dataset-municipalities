@@ -1,7 +1,7 @@
 name: Apply
 
 # 各市区町村のサイトを巡回して municipal_notices (notices/) を作り、市区町村ごとのデータセット
-# (cities/<dataset>) を作り、最後に open_data_coverage と項目ごとのデータセットを作る。
+# (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage と項目ごとのデータセットを作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
 # 市区町村は数百あり matrix の上限 (256) を超えるので、50 ずつの組にして 1 つの job で順に作る。
 

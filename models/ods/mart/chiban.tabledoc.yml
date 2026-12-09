@@ -1,6 +1,6 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 地番参考図（標準形式）
-description: '市区町村が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にしたものです。Queria
+description: '自治体が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にしたものです。Queria
   が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
 
 
