@@ -1,10 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地番参考図（標準形式）
-description: '自治体が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にしたものです。Queria
-  が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+title:
+  ja: 地番参考図（標準形式）
+  en: Parcel Number Reference Map (standard format)
+description:
+  ja: |-
+    自治体が公開した「地番参考図」を、共通の列（町字・地番・形状）に統一し、形状を世界測地系の経度・緯度の WKT にしたものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
 
+    元のファイルが定義書の形式から大きく外れているときは、行がありません。
+  en: |-
+    This table has the "Parcel Number Reference Map" published by municipalities, arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System. The corrections that Queria made are recorded for each row in the corrections column as label codes. The meaning of each label is in the label table of open_data_coverage.
 
-  元のファイルが定義書の形式から大きく外れているときは、行がありません。'
+    When the original file differs greatly from the format of the specification, the table has no rows.
 topics:
 - 地番
 - 固定資産税

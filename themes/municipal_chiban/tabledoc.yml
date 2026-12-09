@@ -1,32 +1,35 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: municipal_chiban
-title: 地番参考図（全国の自治体）
-description: '各自治体が公開した「地番参考図」を、共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume
-  など）から作っています。
+title:
+  ja: 地番参考図（全国の自治体）
+  en: Parcel Number Reference Map (all municipalities)
+description:
+  ja: |-
+    各自治体が公開した「地番参考図」を、共通の列（町字・地番・形状）に統一し、形状を世界測地系の経度・緯度の WKT にし、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
 
+    どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
-  どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
+    出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
 
+    秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529) の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一したものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
+    加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式を統一しています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
-  出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+    東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
 
+    北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+  en: |-
+    A dataset that combines the "Parcel Number Reference Map" published by each municipality, arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System, for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
-  秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529)
-  の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
+    Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
-  加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
-  を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式をそろえています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。
-  [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+    Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
 
+    The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/3529). The land parcel boundaries and the oaza boundaries are joined by the oaza code, and Queria standardized the columns and the coordinate format. A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.
+    The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
-  東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
-  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
-  列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+    The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
 
-
-  北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
-  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
-  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。'
+    The parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
 topics:
 - 地番
 - 固定資産税

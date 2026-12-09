@@ -33,3 +33,5 @@ schemas:
     title: 防災設備
   - name: meta
     title: 取り込み記録
+description_en: >-
+  The population schema has the monthly numbers of households and population from the resident register (summary table, by town and block, and by age, from April 2016), and the disaster_prevention schema has the lists of evacuation bases, homecoming support stations, emergency water supply stations, and disaster wells. The source is the Nerima Ward Open Data Site (CC BY 4.0).

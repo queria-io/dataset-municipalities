@@ -4,7 +4,9 @@ description: >-
   https://creativecommons.org/licenses/by/2.1/jp/) です。
   国土交通省が「土地境界データ（地番現況図）試作データ」
   (https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
-  に変換し、Queria が列と座標形式を共通の仕様にそろえました。
+  に変換し、Queria が列と座標形式を共通の仕様に統一しました。
 licenses:
 - CC-BY-2.1-JP
 - JP-PDL-1.0
+description_en: >-
+  The original of the parcel number reference map is the "Parcel Map Open Data" of Nara City (https://www.city.nara.lg.jp/soshiki/14/104605.html, CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/). The Ministry of Land, Infrastructure, Transport and Tourism converted it into the "Land Boundary Data (Parcel Status Map) Prototype Data" (https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html), and Queria standardized the columns and the coordinate format to a common specification.

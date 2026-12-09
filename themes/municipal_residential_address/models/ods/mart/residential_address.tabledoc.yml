@@ -1,7 +1,10 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住居表示（全国の市区町村）
-description: 自治体が公開する住居表示台帳から、住居番号に対応する地点と、街区を照合するための形状をまとめたテーブルです。 収録している自治体は local_government_code、利用した市区町村データセットのバージョンは
-  source_version で確認できます。
+title:
+  ja: 住居表示（全国の市区町村）
+  en: Residential Address Indication (Juko Hyoji) (all municipalities)
+description:
+  ja: 自治体が公開する住居表示台帳から、住居番号に対応する地点と、街区を照合するための形状をまとめたテーブルです。 収録している自治体は local_government_code、利用した市区町村データセットのバージョンは source_version で確認できます。
+  en: A table of the points that correspond to residence numbers and the shapes used to match blocks, taken from the residential address indication registers that municipalities publish. The municipalities included are in local_government_code, and the version of the municipality dataset used is in source_version.
 topics:
 - 住所
 - 住居番号

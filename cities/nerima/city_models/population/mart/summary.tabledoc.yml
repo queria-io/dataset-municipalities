@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世帯と人口（総括表）
-description: |-
-  練馬区が公開する「世帯と人口（総括表）」です。住民基本台帳による区全体の世帯数・総人口・日本人の人口・外国人の人口を月次で持ち、1 行が調査年月 × 統計項目 × 区分（男・女・計）です。2016 年 4 月からです。
+title:
+  ja: 世帯と人口（総括表）
+  en: Households and population (summary)
+description:
+  ja: |-
+    練馬区が公開する「世帯と人口（総括表）」です。住民基本台帳による区全体の世帯数・総人口・日本人の人口・外国人の人口を月次で持ち、1 行が調査年月 × 統計項目 × 区分（男・女・計）です。2016 年 4 月からです。
 
-  - 2021 年 10〜12 月は原典に無く、行がありません
-  - 世帯数は区分を持ちません
+    - 2021 年 10〜12 月は原典に無く、行がありません
+    - 世帯数は区分を持ちません
+  en: |-
+    The "Households and Population (Summary Table)" published by Nerima Ward. It has the monthly number of households, total population, Japanese population, and foreign population of the whole ward from the resident register, and each row is one survey month, statistical item, and category (male, female, total). It starts in April 2016.
+
+    - October to December 2021 is not in the original and has no rows
+    - The number of households has no category
 topics:
   - 練馬区
   - 東京都

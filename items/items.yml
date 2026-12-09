@@ -5,6 +5,7 @@
   dataset: municipal_aed
   ods_no: 8
   name: AED設置箇所一覧
+  name_en: AED Location List
   # カタログのデータセット名にこれを含めば、この項目の候補にする
   keywords: [AED]
   excludes: []
@@ -16,6 +17,7 @@
   dataset: municipal_evacuation_space
   ods_no: 3
   name: 指定緊急避難場所一覧
+  name_en: Designated Emergency Evacuation Site List
   keywords: [避難場所, 避難所]
   excludes: [福祉避難所, マニュアル, 運営]
   prefer: [緊急避難場所, 避難場所]
@@ -25,6 +27,7 @@
   dataset: municipal_population
   ods_no: 4
   name: 地域・年齢別人口
+  name_en: Population by Area and Age
   keywords: [年齢別人口, 年齢別]
   excludes: [国勢調査, 配偶関係]
   row_name: 地域名
@@ -35,18 +38,20 @@
   dataset: municipal_chiban
   table: parcel_numbers
   name: 地番参考図
+  name_en: Parcel Number Reference Map
   # 定義書の無い項目。GIS のデータ（Shapefile・GeoJSON）を municipalities/parcel.py で読んで判定する
   kind: parcel_map
-  basis: 共通の列（町字・地番・形状）にそろえ、形状を世界測地系の経度・緯度の WKT にし
+  basis: 共通の列（町字・地番・形状）に統一し、形状を世界測地系の経度・緯度の WKT にし
+  basis_en: arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System
   source_note: >-
     秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図
     (https://opendata.pref.saitama.lg.jp/datasets/3529)
-    の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえたものです。
+    の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一したものです。
     自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
 
     加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」
     [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。
-    同梱の大字界から大字名を付け、地番と座標の形式をそろえています。
+    同梱の大字界から大字名を付け、地番と座標の形式を統一しています。
     筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
@@ -55,12 +60,37 @@
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
-      列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+      列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
     https://www.harp.lg.jp/opendata/dataset/2061.html: >-
       北海道北広島市の地番参考図は、北広島市が公開する
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+  source_note_en: >-
+    The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0
+    (https://opendata.pref.saitama.lg.jp/datasets/3529).
+    The land parcel boundaries and the oaza boundaries are joined by the oaza code, and Queria standardized the columns and the coordinate format.
+    A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.
+
+    The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city
+    ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria.
+    The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized.
+    Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved.
+    [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
+    [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+  source_attributions_en:
+    https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
+      The parcel number reference map of the 23 wards of Tokyo is the
+      [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
+      published by the Bureau of Taxation, Tokyo Metropolitan Government
+      ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria.
+      Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
+    https://www.harp.lg.jp/opendata/dataset/2061.html: >-
+      The parcel number reference map of Kitahiroshima City, Hokkaido, is the
+      [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html)
+      published by Kitahiroshima City
+      ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria.
+      The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -266,6 +296,7 @@
   dataset: municipal_public_facility
   ods_no: 1
   name: 公共施設一覧
+  name_en: Public Facility List
   keywords: [公共施設一覧]
   excludes: []
   row_name: 名称
@@ -275,6 +306,7 @@
   dataset: municipal_cultural_property
   ods_no: 2
   name: 文化財一覧
+  name_en: Cultural Property List
   keywords: [文化財一覧]
   excludes: []
   row_name: 名称
@@ -284,6 +316,7 @@
   dataset: municipal_preschool
   ods_no: 5
   name: 子育て施設一覧
+  name_en: Child-Care Facility List
   keywords: [子育て施設一覧]
   excludes: []
   row_name: 名称
@@ -293,6 +326,7 @@
   dataset: municipal_open_data_list
   ods_no: 6
   name: オープンデータ一覧
+  name_en: Open Data List
   keywords: [オープンデータ一覧]
   excludes: []
   row_name: データセット_タイトル
@@ -304,6 +338,7 @@
   dataset: municipal_public_wireless_lan
   ods_no: 7
   name: 公衆無線LANアクセスポイント一覧
+  name_en: Public Wireless LAN Access Point List
   keywords: [公衆無線LAN]
   excludes: []
   row_name: 名称
@@ -313,6 +348,7 @@
   dataset: municipal_care_service
   ods_no: 9
   name: 介護サービス事業所一覧
+  name_en: Long-Term Care Service Provider List
   keywords: [介護サービス事業所一覧]
   excludes: []
   row_name: 介護サービス事業所名称
@@ -322,6 +358,7 @@
   dataset: municipal_hospital
   ods_no: 10
   name: 医療機関一覧
+  name_en: Medical Institution List
   keywords: [医療機関一覧]
   excludes: []
   row_name: 名称
@@ -331,6 +368,7 @@
   dataset: municipal_tourism
   ods_no: 11
   name: 観光施設一覧
+  name_en: Tourist Facility List
   keywords: [観光施設一覧]
   excludes: []
   row_name: 名称
@@ -340,6 +378,7 @@
   dataset: municipal_event
   ods_no: 12
   name: イベント一覧
+  name_en: Event List
   keywords: [イベント一覧]
   excludes: []
   row_name: イベント名
@@ -349,6 +388,7 @@
   dataset: municipal_public_toilet
   ods_no: 13
   name: 公衆トイレ一覧
+  name_en: Public Toilet List
   keywords: [公衆トイレ]
   excludes: []
   row_name: 名称
@@ -358,6 +398,7 @@
   dataset: municipal_fire_hydrant
   ods_no: 14
   name: 消防水利施設一覧
+  name_en: Firefighting Water Source List
   keywords: [消防水利, 防火水槽]
   excludes: []
   prefer: [消防水利施設一覧]
@@ -368,6 +409,7 @@
   dataset: municipal_food_business
   ods_no: 15
   name: 食品等営業許可・届出一覧
+  name_en: Food Business License and Notification List
   keywords: [食品等営業許可, 食品営業許可]
   excludes: []
   row_name: 施設名称
@@ -378,6 +420,7 @@
   dataset: municipal_school_lunch
   ods_no: 16
   name: 学校給食献立情報
+  name_en: School Lunch Menu Information
   keywords: [学校給食献立, 給食献立]
   excludes: [メタデータ]
   row_name: 料理名称
@@ -387,6 +430,7 @@
   dataset: municipal_school_district
   ods_no: 17
   name: 小中学校通学区域情報
+  name_en: Elementary and Junior High School District Information
   keywords: [通学区域]
   excludes: [メタデータ]
   row_name: 学校名称
@@ -396,6 +440,7 @@
   dataset: municipal_support_system
   ods_no: 22
   name: 支援制度（給付金）情報
+  name_en: Support System (Benefit) Information
   keywords: [支援制度]
   excludes: []
   row_name: タイトル（制度名）
@@ -405,6 +450,7 @@
   dataset: municipal_educational_institution
   ods_no: 24
   name: 教育機関一覧
+  name_en: Educational Institution List
   keywords: [教育機関一覧]
   excludes: []
   row_name: 学校名
@@ -418,6 +464,7 @@
   dataset: municipal_bicycle_parking
   ods_no: 26
   name: 公営駐輪場一覧
+  name_en: Municipal Bicycle Parking List
   keywords: [駐輪場, 自転車駐車場]
   excludes: [放置, 撤去]
   prefer: [公営駐輪場]
@@ -431,6 +478,7 @@
   dataset: municipal_polling_place
   ods_no: 27
   name: 投票所一覧
+  name_en: Polling Place List
   keywords: [投票所]
   excludes: []
   row_name: 名称
@@ -443,6 +491,7 @@
   dataset: municipal_garbage_separation
   ods_no: 28
   name: ゴミの分別方法一覧
+  name_en: Garbage Separation Method List
   keywords: [分別方法]
   excludes: []
   row_name: 品目
@@ -455,8 +504,10 @@
 - id: residential_address
   dataset: municipal_residential_address
   name: 住居表示
+  name_en: Residential Address Indication (Juko Hyoji)
   city_codes: ['131148']
-  basis: 共通の列（町名・街区符号・住居番号・枝番・座標）にそろえ
+  basis: 共通の列（町名・街区符号・住居番号・枝番・座標）に統一し
+  basis_en: arranged with the common columns (town name, block number, residence number, branch number, coordinates)
   topics: [住所, 住居番号, GIS]
   source_note: >-
     中野区の行は、中野区が CC BY 4.0 で公開する「住居表示台帳図」
@@ -464,3 +515,9 @@
   table_description: >-
     自治体が公開する住居表示台帳から、住居番号に対応する地点と、街区を照合するための形状をまとめたテーブルです。
     収録している自治体は local_government_code、利用した市区町村データセットのバージョンは source_version で確認できます。
+  source_note_en: >-
+    The rows of Nakano Ward come from the "Residential Address Indication Register Map"
+    (https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67) that Nakano Ward publishes under CC BY 4.0, processed by Queria.
+  table_description_en: >-
+    A table of the points that correspond to residence numbers and the shapes used to match blocks, taken from the residential address indication registers that municipalities publish.
+    The municipalities included are in local_government_code, and the version of the municipality dataset used is in source_version.

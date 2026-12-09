@@ -1,4 +1,6 @@
 description: >-
   仙台市が CC BY 4.0 で公開する2026年1月1日時点の全市域の地番図
   (https://miyagi.dataeye.jp/resources/33134)
-  の町字・地番・筆界を使い、Queria が列と座標形式をそろえました。
+  の町字・地番・筆界を使い、Queria が列と座標形式を統一しました。
+description_en: >-
+  Queria used the town, lot number, and parcel boundaries of the parcel map of the whole area of Sendai City as of January 1, 2026, which Sendai City publishes under CC BY 4.0 (https://miyagi.dataeye.jp/resources/33134), and standardized the columns and the coordinate format.

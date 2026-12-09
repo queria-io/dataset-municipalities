@@ -1,10 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 防災行政無線
-description: '日野市が公開する「防災行政無線設置一覧」（自治体標準オープンデータセット）です。1 行が屋外拡声子局の 1 設置箇所です。データ時点は
-  2024-03-28 です。
+title:
+  ja: 防災行政無線
+  en: Disaster prevention administrative radio
+description:
+  ja: |-
+    日野市が公開する「防災行政無線設置一覧」（自治体標準オープンデータセット）です。1 行が屋外拡声子局の 1 設置箇所です。データ時点は 2024-03-28 です。
 
+    - 本体のファイルが持たない住所と座標は、施設情報ファイルと施設_ID で結合して補っています
+  en: |-
+    The "Disaster Prevention Administrative Radio Installation List" (Standard Open Dataset for Local Governments) published by Hino City. Each row is one installation site of an outdoor loudspeaker. The data is as of 2024-03-28.
 
-  - 本体のファイルが持たない住所と座標は、施設情報ファイルと施設_ID で結合して補っています'
+    - The address and coordinates, which the main file does not have, are added by joining the facility information file on the facility ID (施設_ID)
 topics:
 - 日野市
 - 東京都

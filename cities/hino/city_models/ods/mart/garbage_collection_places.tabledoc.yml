@@ -1,12 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ゴミ集積所
-description: '日野市が公開する「ゴミ集積所一覧」（自治体標準オープンデータセット）です。ゴミ集積所の位置・ゴミの種類・収集日を持ちます。データ時点は
-  2024-03-28 です。
+title:
+  ja: ゴミ集積所
+  en: Garbage collection points
+description:
+  ja: |-
+    日野市が公開する「ゴミ集積所一覧」（自治体標準オープンデータセット）です。ゴミ集積所の位置・ゴミの種類・収集日を持ちます。データ時点は 2024-03-28 です。
 
+    - 原典の公開件数が 1 件です
+    - 本体のファイルが持たない住所と座標は、施設情報ファイルと施設_ID で結合して補っています
+  en: |-
+    The "Garbage Collection Point List" (Standard Open Dataset for Local Governments) published by Hino City. It has the location of each garbage collection point, the types of garbage, and the collection days. The data is as of 2024-03-28.
 
-  - 原典の公開件数が 1 件です
-
-  - 本体のファイルが持たない住所と座標は、施設情報ファイルと施設_ID で結合して補っています'
+    - The original publishes only 1 item
+    - The address and coordinates, which the main file does not have, are added by joining the facility information file on the facility ID (施設_ID)
 topics:
 - 日野市
 - 東京都

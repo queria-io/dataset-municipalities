@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 認可保育所
-description: |-
-  東京都福祉局「社会福祉施設等一覧」の都内の認可保育所の一覧です。施設名・設置主体・所在地・位置・認可定員を持ちます。
+title:
+  ja: 認可保育所
+  en: Licensed nursery schools
+description:
+  ja: |-
+    東京都福祉局「社会福祉施設等一覧」の都内の認可保育所の一覧です。施設名・設置主体・所在地・位置・認可定員を持ちます。
 
-  - 年 2 回（5 月時点・10 月時点）更新される一覧の最新のものを取り込みます（`source_edition`）
-  - 所在地は都道府県名を含みません
+    - 年 2 回（5 月時点・10 月時点）更新される一覧の最新のものを取り込みます（`source_edition`）
+    - 所在地は都道府県名を含みません
+  en: |-
+    A list of the licensed nursery schools in Tokyo from the "List of Social Welfare Facilities" of the Bureau of Social Welfare, Tokyo Metropolitan Government. It has the facility name, operator, address, location, and licensed capacity.
+
+    - The latest of the lists updated twice a year (as of May and as of October) is imported (`source_edition`)
+    - The address does not include the prefecture name
 topics:
   - 東京都
   - 子育て

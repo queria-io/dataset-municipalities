@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 自治体 × 項目の段階
-description: |-
-  都道府県・市区町村と項目のすべての組について、公開されたファイルの段階を判定した結果です。1 行が 1 つの自治体の 1 つの項目です。段階はファイルを公開した自治体ごとに決めます。都道府県が公開したファイルは都道府県の行にあり、市区町村の段階には含めません。
+title:
+  ja: 自治体 × 項目の段階
+  en: Stage by municipality and item
+description:
+  ja: |-
+    都道府県・市区町村と項目のすべての組について、公開されたファイルの段階を判定した結果です。1 行が 1 つの自治体の 1 つの項目です。段階は、ファイルを公開した自治体ごとに決めます。都道府県が公開したファイルは都道府県の行にあり、市区町村の段階には含めません。
 
-  - 0: カタログにファイルが無い（まだ判定していない自治体も 0）
-  - 1: レコードの単位・項目の統一に定義書と違う箇所がある
-  - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
-  - 3: 定義書どおりで、共通コードも埋まっている
+    - 0: カタログにファイルが無い（まだ判定していない自治体も 0）
+    - 1: レコードの単位・項目の統一に定義書と違う箇所がある
+    - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
+    - 3: 定義書どおりで、共通コードも埋まっている
+  en: |-
+    The result of determining the stage of the published file for every pair of a prefecture or municipality and an item. Each row is one item of one municipality. The stage is decided for each municipality that published the file. A file published by a prefecture is in the row of the prefecture and is not included in the stage of a municipality.
+
+    - 0: The catalog has no file (also 0 for a municipality that has not been checked yet)
+    - 1: The unit of records or the uniformity of items differs from the specification
+    - 2: Matches the specification except that the common codes (local government code, latitude and longitude, and so on) differ from the specification
+    - 3: Matches the specification, and the common codes are also filled in
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

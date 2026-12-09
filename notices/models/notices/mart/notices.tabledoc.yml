@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 入札・プロポーザル・補助金のページ
-description: |-
-  市区町村の公式サイトを巡回して集めた、入札公告・入札結果・プロポーザル・補助金と助成のページとリンクです。1 行が 1 件です。
+title:
+  ja: 入札・プロポーザル・補助金のページ
+  en: Pages of bids, proposals, and subsidies
+description:
+  ja: |-
+    市区町村の公式サイトを巡回して集めた、入札公告・入札結果・プロポーザル・補助金と助成のページとリンクです。1 行が 1 件です。
 
-  種類はページの題名かリンクの文字を `rule` 列のキーワードで判定しています。要綱・様式・申請書などは含めません。題名だけで判定しているため、別の種類が混ざることがあります。申し込みや入札の前に、`url` のページで市区町村の公式の情報を確認してください。
+    種類は、ページの題名かリンクの文字を `rule` 列のキーワードで判定しています。要綱・様式・申請書などは含めません。題名だけで判定しているため、別の種類が混ざることがあります。申し込みや入札の前に、`url` のページで市区町村の公式の情報を確認してください。
 
-  出典：各市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
+    出典：各市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
+  en: |-
+    The pages and links of bid notices, bid results, proposals, and subsidies and grants collected by crawling the official websites of municipalities. Each row is one item.
+
+    The type is determined by the keywords in the `rule` column, applied to the title of the page or the text of the link. Guidelines, forms, and application documents are not included. Because the type is determined from the title only, items of other types may be mixed in. Before you apply or bid, check the official information of the municipality on the page at `url`.
+
+    Source: Official websites of municipalities (the URL of each row is in the `url` column). Collected by Queria's crawler.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

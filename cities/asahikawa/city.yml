@@ -1,6 +1,8 @@
 description: >-
   地番参考図は、旭川市が公開する「あさひかわデジタルマップ」の「字界（住所）」と「土地（面）」（2026年1月1日時点）を、
-  クリエイティブ・コモンズ 表示 2.1 日本の条件で利用し、町字と地番の列をそろえたものです。
+  クリエイティブ・コモンズ 表示 2.1 日本の条件で利用し、町字と地番の列を統一したものです。
   https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html
 licenses:
   - CC-BY-2.1-JP
+description_en: >-
+  The parcel number reference map uses the "Aza boundaries (addresses)" and "Land (polygons)" of the "Asahikawa Digital Map" published by Asahikawa City (as of January 1, 2026) under the terms of Creative Commons Attribution 2.1 Japan, with the town and lot number columns standardized. https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html

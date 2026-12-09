@@ -1,7 +1,9 @@
 description: >-
   秩父市が公共データ利用規約1.0で公開する地番参考図
   (https://opendata.pref.saitama.lg.jp/datasets/3529)
-  の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式をそろえました。
+  の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一しました。
   自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
 licenses:
 - JP-PDL-1.0
+description_en: >-
+  Queria joined the land parcel boundaries and the oaza boundaries of the parcel number reference map that Chichibu City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/3529) by the oaza code, and standardized the columns and the coordinate format. A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.

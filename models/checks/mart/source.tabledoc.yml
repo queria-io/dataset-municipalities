@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 判定したファイル
-description: 項目ごとに、カタログで見つけて判定したファイルです。1 行が 1 つの項目です。ファイルが見つからなかった項目は行がありません。
+title:
+  ja: 判定したファイル
+  en: Files checked
+description:
+  ja: |-
+    項目ごとに、カタログで見つけて判定したファイルです。1 行が 1 つの項目です。ファイルが見つからなかった項目は行がありません。
+  en: |-
+    The file found in the catalog and checked for each item. Each row is one item. An item whose file was not found has no row.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

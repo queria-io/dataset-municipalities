@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住居表示台帳の取得元ファイル
-description: 住居表示台帳図の作成に使った配布ファイルを1行ずつ記録します。SHA-256で取り込んだファイルを照合できます。
+title:
+  ja: 住居表示台帳の取得元ファイル
+  en: Source files of the residential address indication register
+description:
+  ja: |-
+    住居表示台帳図の作成に使った配布ファイルを、1 行ずつ記録します。SHA-256 で、取り込んだファイルを照合できます。
+  en: |-
+    A record of each distribution file used to build the residential address indication register map, one file per row. You can match the imported files by SHA-256.
 sources:
 - residential_register
 columns:

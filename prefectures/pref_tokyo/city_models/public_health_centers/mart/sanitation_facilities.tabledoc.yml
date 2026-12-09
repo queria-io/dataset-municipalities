@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 環境衛生施設台帳
-description: |-
-  東京都保健医療局「環境衛生施設台帳」の理容所・美容所・旅館・クリーニング所の一覧です。
+title:
+  ja: 環境衛生施設台帳
+  en: Environmental sanitation facility register
+description:
+  ja: |-
+    東京都保健医療局「環境衛生施設台帳」の理容所・美容所・旅館・クリーニング所の一覧です。
 
-  - 東京都が設置する保健所の管轄（八王子市・町田市を除く多摩地域と島しょ）だけで、23 区・八王子市・町田市は含みません
-  - 位置は所在地から Queria が求めたものです
+    - 東京都が設置する保健所の管轄（八王子市・町田市を除く多摩地域と島しょ）だけで、23 区・八王子市・町田市は含みません
+    - 位置は所在地から Queria が求めたものです
+  en: |-
+    A list of barbershops, beauty salons, inns, and laundries from the "Environmental Sanitation Facility Register" of the Bureau of Public Health and Medical Care, Tokyo Metropolitan Government.
+
+    - It covers only the jurisdictions of the public health centers established by the Tokyo Metropolitan Government (the Tama area except Hachioji City and Machida City, and the islands). The 23 wards, Hachioji City, and Machida City are not included
+    - The location was obtained by Queria from the address
 topics:
   - 東京都
   - 生活衛生

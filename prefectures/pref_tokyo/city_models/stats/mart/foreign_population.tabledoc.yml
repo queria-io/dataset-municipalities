@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 国籍・地域別外国人人口
-description: |-
-  東京都の国籍・地域別の外国人人口です。1 行が 1 年・地域・国籍で、1979 年から各年 1 月 1 日の値です。
+title:
+  ja: 国籍・地域別外国人人口
+  en: Foreign population by nationality and region
+description:
+  ja: |-
+    東京都の国籍・地域別の外国人人口です。1 行が 1 年・地域・国籍で、1979 年から各年 1 月 1 日の値です。
 
-  - 都内を漏れなく分けるときは `area_type IN ('区市町村', '支庁')` で絞ってください
-  - 国籍は総数の行を持ちます。国籍を足して総数を作らないでください（1990 年まではドイツが二重に数えられます）
+    - 都内を漏れなく分けるときは `area_type IN ('区市町村', '支庁')` で絞ってください
+    - 国籍は総数の行を持ちます。国籍を足して総数を作らないでください（1990 年まではドイツが二重に数えられます）
+  en: |-
+    The foreign population of Tokyo by nationality and region. Each row is one year, area, and nationality, with values as of January 1 of each year since 1979.
+
+    - To divide Tokyo without gaps, filter with `area_type IN ('区市町村', '支庁')`
+    - Nationality has a total row. Do not make the total by adding nationalities (until 1990, Germany is counted twice)
 topics:
   - 東京都
   - 外国人
