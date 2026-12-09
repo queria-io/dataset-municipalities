@@ -161,6 +161,25 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '131024', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131032', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131041', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131067', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131075', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131083', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131091', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131105', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131113', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131121', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131130', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131148', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131156', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131164', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131172', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131199', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131202', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131211', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131229', wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '085642', layer: 筆界, town_code: 大字名,
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '082228', layer: 固定資産筆, point_layer: 固定資産地番,
