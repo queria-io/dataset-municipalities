@@ -13,7 +13,7 @@ def test_a_prefecture_searches_each_bureau_and_leaves_files_split_by_municipalit
     by_org = {"t000005": [package("split", "https://example.jp/split", "2026-02-01")],
               "t000008": [package("own", "https://example.jp/own", "2026-01-01")]}
     monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: by_org.get(org, []))
-    tokyo = {"lg_code": "130001", "portal": "https://catalog.example.jp", "portal_organization": "t000005 t000008"}
+    tokyo = {"lg_code": "130001", "portal": "https://catalog.example.jp", "portal_organization": "t000005|t000008"}
     assert build_city.find(tokyo, CHIBAN).resource_name == "own"
 
 

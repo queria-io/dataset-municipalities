@@ -154,7 +154,7 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     """The item's file in the catalog, among the packages of the organizations (a prefecture has several)."""
     if not m["portal"]:
         return None
-    packages = [p for org in m["portal_organization"].split() or [""] for p in catalog.packages(m["portal"], org, item)]
+    packages = [p for org in m["portal_organization"].split("|") for p in catalog.packages(m["portal"], org, item)]
     if registry.is_prefecture(m["lg_code"]):
         # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
         theirs = {s.get("page_url") for s in item.get("sources", [])}
