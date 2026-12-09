@@ -101,6 +101,8 @@ def theme(item: dict, table_doc: dict) -> None:
     }
     if source_note := item.get("source_note"):
         doc["description"] += "\n\n" + source_note
+    for attribution in item.get("source_attributions", {}).values():
+        doc["description"] += "\n\n" + attribution
     write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
@@ -167,8 +169,9 @@ models:
     write(base / ".dbtignore", "*.tabledoc.yml\n")
 
 
-def city(m: dict, item_names: list[str]) -> None:
+def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
+    item_names = [item["name"] for item in all_items]
     base = ROOT / f"cities/{name}"
     project(base, name, ["ods", "checks", "notices"])
     doc = {
@@ -190,6 +193,12 @@ def city(m: dict, item_names: list[str]) -> None:
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
     }
+    for item in all_items:
+        sources = item.get("sources", [])
+        city_pages = {source.get("page_url") for source in sources if source["lg_code"] == m["lg_code"]}
+        for page, attribution in item.get("source_attributions", {}).items():
+            if page in city_pages:
+                doc["description"] += "\n\n" + attribution
     # カードの絵。市区町村の形を scripts/covers.py が描く
     if (base / "cover.png").exists():
         doc["image"] = "cover.png"
@@ -223,7 +232,7 @@ def main() -> None:
     for item in all_items:
         item_models(item)
     for m in registry.targets():
-        city(m, [i["name"] for i in all_items])
+        city(m, all_items)
 
 
 if __name__ == "__main__":
