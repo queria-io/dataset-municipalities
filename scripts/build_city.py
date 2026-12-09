@@ -78,6 +78,9 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
     if "towns" not in layout:
         return
     t = layout["towns"]
+    if "values" in t:
+        layout["towns"] = dict(t["values"])
+        return
     towns_data = download_parcel_input(t, t["format"]) if "url" in t else data
     layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
                                         member=t.get("member", ""), layer=t.get("layer", ""),
@@ -135,8 +138,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, parcel.judge(item, data, source.format,
                                         m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if layout.get("point_layer"):
-                # A broken spatial join must not replace the published parcel table.
+            if layout.get("point_layer") or layout.get("layers"):
+                # An incomplete spatial join or archive must not replace the published parcel table.
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])

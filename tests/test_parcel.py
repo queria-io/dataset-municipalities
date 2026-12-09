@@ -107,6 +107,21 @@ def test_polygons_are_chosen_over_label_points():
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
 
 
+def test_explicit_polygon_layers_are_combined_and_required():
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        for layer, number in (("first", "1"), ("second", "2"), ("other", "3")):
+            packed = shp_zip(["町字名", "地番"], [["東", number]])
+            with zipfile.ZipFile(io.BytesIO(packed)) as single:
+                for path in single.namelist():
+                    archive.writestr(path.replace("fude", layer), single.read(path))
+
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "132152", layout={"layers": ["first", "second"]})
+    assert [row["地番"] for row in result.rows] == ["1", "2"]
+    with pytest.raises(ValueError, match="Expected one polygon layer named missing"):
+        parcel.judge(ITEM, data.getvalue(), "ZIP", "132152", layout={"layers": ["first", "missing"]})
+
+
 @pytest.mark.parametrize("extra_label, error", [
     (None, None),
     ([140.02, 36.0], "exactly one parcel"),

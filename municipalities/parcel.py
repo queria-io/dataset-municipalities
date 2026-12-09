@@ -379,6 +379,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
 
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
+    layers names every required polygon layer of one archive, with shared fields and projection.
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     town_separator joins town name components when the source names them in separate columns.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
@@ -390,6 +391,21 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     with tempfile.TemporaryDirectory() as tmp:
         if layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
+        elif required_layers := layout.get("layers"):
+            combined = []
+            for index, layer_name in enumerate(required_layers):
+                path = Path(tmp) / str(index)
+                path.mkdir()
+                layers = _layers(data, format, path, layer_name)
+                if len(layers) != 1 or not _polygons(layers[0][1]):
+                    raise ValueError(f"Expected one polygon layer named {layer_name}")
+                fields, rows, projection = layers[0]
+                if index == 0:
+                    expected_fields, expected_projection = fields, projection
+                elif (fields, projection) != (expected_fields, expected_projection):
+                    raise ValueError(f"Parcel layer {layer_name} has different fields or projection")
+                combined.extend(rows)
+            layers = [(expected_fields, combined, expected_projection)]
         else:
             layers = _layers(data, format, Path(tmp), layout.get("layer", ""))
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
@@ -456,7 +472,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
                     "町字": name,
                     "地番": value, "形状": shape,
                     "_fixes": fixes})
-    if layout.get("point_layer"):
+    if layout.get("point_layer") or layout.get("layers"):
         import shapely
 
         if not all(r["町字"] and r["形状"] for r in out):
