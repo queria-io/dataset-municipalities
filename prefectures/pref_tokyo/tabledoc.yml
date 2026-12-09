@@ -80,6 +80,12 @@ sources:
 - id: ss-index
   title: 第3次産業活動指数（東京都総務局統計部）
   url: https://www.toukei.metro.tokyo.lg.jp/ssisuu/ss-index.htm
+- id: t000003
+  title: 東京都総務局（東京都オープンデータカタログサイト）
+  url: https://catalog.data.metro.tokyo.lg.jp/organization/t000003
+- id: t000054
+  title: 東京都福祉局（東京都オープンデータカタログサイト）
+  url: https://catalog.data.metro.tokyo.lg.jp/organization/t000054
 - id: shokuhineigyokyokadaicho
   title: 保健所台帳（東京都保健医療局）
   url: https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/hokenjo_daicho/shokuhineigyokyokadaicho
