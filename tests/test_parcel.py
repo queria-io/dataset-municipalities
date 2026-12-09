@@ -152,6 +152,24 @@ def test_layout_keeps_named_town_components():
         ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
     ]
 
+def test_kama_omits_only_the_unconfirmed_parcel_label(monkeypatch):
+    from scripts.build_city import judge_item, load_items, municipality
+
+    data = io.BytesIO(shp_zip(["大字", "地番"], [
+        ["2001", "９７７７７"], ["2001", "97777-2"], ["2001", "77"],
+    ]))
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("大字コード表.csv", "大字コード,大字名称\n2001,上山田\n")
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data.getvalue())
+    item = next(item for item in load_items() if item["id"] == "chiban")
+
+    _, result = judge_item(municipality("kama"), item, date(2026, 12, 9))
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("上山田", "97777-2"), ("上山田", "77"),
+    ]
+
+
 def test_no_prj_uses_the_prefecture_zone():
     r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
     assert [(i.label, i.original, i.fixed) for i in r.issues] == [("no_crs", "EPSG:6677", True)]

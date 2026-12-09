@@ -60,6 +60,12 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://www.city.kama.lg.jp/soshiki/10/38756.html: >-
+      嘉麻市の地番参考図は、嘉麻市が公開する
+      [令和8年1月1日現在の地番図](https://www.city.kama.lg.jp/soshiki/10/38756.html)
+      （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      同梱の大字コード表で町字名を付け、座標を経緯度に変換しました。原典で同じ町字・地番が複数の筆界を持つ場合は各形状を収録します。
+      地番欄の `97777` は公開登記所地図で地番として確認できず、44形状を数値地番の対象から外しました。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -78,6 +84,8 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '402273', url: 'https://www.city.kama.lg.jp/uploaded/attachment/26685.zip',
+       format: ZIP, title: 嘉麻市 地番図（2026年1月1日時点）, page_url: 'https://www.city.kama.lg.jp/soshiki/10/38756.html', license: CC BY 2.1 JP}
     - {lg_code: '012343', url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7112/20260101_kitahiroshima_chibanzu_polygon.zip',
        format: ZIP, title: 北広島市 地番図（画地ポリゴン・2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2061.html',
        license: CC BY 4.0}
@@ -175,6 +183,8 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '402273', town_code: 大字, wkt_precision: 10, non_parcel_pattern: '97777',
+       towns: {member: 大字コード表.csv, format: CSV, code: 大字コード, name: 大字名称}}
     - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
        towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
                format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}
