@@ -11,7 +11,7 @@
 | `names.csv` | 全国の都道府県・市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を `|` で区切って並べる（組織の名前に空白を含むカタログがあるため） |
-| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる） |
+| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
 | `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |
@@ -32,7 +32,7 @@
 | `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
 | `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分ける。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
-| `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す |
+| `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
@@ -43,7 +43,7 @@
 
 カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
 
-市区町村を追加するときは、`uv run python scripts/targets.py` と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
+市区町村を追加するときは、`uv run python scripts/targets.py`（都道府県は `--prefectures` を付ける）と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
 ## 判定の段階
 

@@ -1,0 +1,26 @@
+# scripts/generate.py が書いたファイル
+name: "pref_tottori"
+version: "1.0.0"
+profile: "pref_tottori"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  pref_tottori:
+    +database: pref_tottori
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

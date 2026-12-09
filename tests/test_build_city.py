@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from municipalities import catalog
 from scripts import build_city
 
@@ -10,9 +12,10 @@ def package(id, page_url, modified):
 
 
 def test_a_prefecture_searches_each_bureau_and_leaves_files_split_by_municipality(monkeypatch):
-    by_org = {"t000005": [package("split", "https://example.jp/split", "2026-02-01")],
-              "t000008": [package("own", "https://example.jp/own", "2026-01-01")]}
-    monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: by_org.get(org, []))
+    found = [replace(package("split", "https://example.jp/split", "2026-02-01"), organization="t000005"),
+             replace(package("own", "https://example.jp/own", "2026-01-01"), organization="t000008"),
+             replace(package("other", "https://example.jp/other", "2026-03-01"), organization="t131016")]
+    monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: found)
     tokyo = {"lg_code": "130001", "portal": "https://catalog.example.jp", "portal_organization": "t000005|t000008"}
     assert build_city.find(tokyo, CHIBAN).resource_name == "own"
 
