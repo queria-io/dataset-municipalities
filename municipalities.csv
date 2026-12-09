@@ -219,6 +219,7 @@ lg_code,portal,portal_organization
 114421,https://opendata.pref.saitama.lg.jp,85
 114642,https://opendata.pref.saitama.lg.jp,86
 114651,https://opendata.pref.saitama.lg.jp,87
+120006,https://opendata.pref.chiba.lg.jp,1|2
 121002,site+http://www.city.chiba.jp/somu/joho/kaikaku/chibadataportal-top.html,
 122025,https://opendata.pref.chiba.lg.jp,4
 122033,https://opendata.pref.chiba.lg.jp,5
@@ -596,6 +597,7 @@ lg_code,portal,portal_organization
 325261,https://shimane-opendata.jp,12
 325279,https://shimane-opendata.jp,15
 325287,https://shimane-opendata.jp,3
+330001,https://www.okayama-opendata.jp,48
 332020,https://www.okayama-opendata.jp,21
 332038,https://www.okayama-opendata.jp,1
 332046,https://www.okayama-opendata.jp,50

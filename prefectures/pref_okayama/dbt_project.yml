@@ -1,0 +1,26 @@
+# scripts/generate.py が書いたファイル
+name: "pref_okayama"
+version: "1.0.0"
+profile: "pref_okayama"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  pref_okayama:
+    +database: pref_okayama
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
