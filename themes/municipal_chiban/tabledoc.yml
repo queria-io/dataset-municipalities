@@ -26,7 +26,12 @@ description: '各自治体が公開した「地番参考図」を、共通の列
 
   北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
   （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
-  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。'
+  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+
+
+  前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu)
+  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+  筆界と地番注記は原典の地番キーで照合し、同梱の大字ポリゴンから町名を付けました。 原典の表示地番を使用し、形状は経緯度に変換しました。市の地籍図は参考資料です。'
 topics:
 - 地番
 - 固定資産税

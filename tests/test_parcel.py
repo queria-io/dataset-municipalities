@@ -141,6 +141,49 @@ def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
                 for row in result.rows] == [("東", "2", "140.02"), ("西", "1", "140")]
 
 
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("missing", "No parcel label for 1 distinct keys"),
+    ("conflict", "Conflicting town or parcel numbers"),
+])
+def test_parcel_labels_join_by_official_key_instead_of_point_location(problem, message):
+    from shapely.geometry import Point, box, mapping
+
+    def feature(geometry, **properties):
+        return {"type": "Feature", "geometry": mapping(geometry), "properties": properties}
+
+    west = box(140, 36, 140.01, 36.01)
+    east = box(140.02, 36, 140.03, 36.01)
+    parcels = [
+        feature(west, 地番キー="0011-1"),
+        feature(east, 地番キー="0022-2"),
+        feature(box(140.04, 36, 140.05, 36.01), 地番キー="0022-2"),
+    ]
+    labels = [
+        feature(Point(140.025, 36.005), 地番キー="0011-1", 町コード="0011", 表示文字列="1"),
+        feature(Point(140.005, 36.005), 地番キー="0022-2", 町コード="0022", 表示文字列="2"),
+        feature(Point(140.05, 36.005), 地番キー="0022-2", 町コード="0022", 表示文字列="2"),
+    ]
+    if problem == "missing":
+        labels = labels[:1]
+    if problem == "conflict":
+        labels.append(feature(Point(140.01, 36), 地番キー="0011-1", 町コード="0022", 表示文字列="3"))
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("parcels.geojson", json.dumps({"features": parcels}))
+        archive.writestr("labels.geojson", json.dumps({"features": labels}))
+    layout = {
+        "layer": "parcels", "point_layer": "labels", "point_join_key": "地番キー",
+        "town_code": "町コード", "towns": {"0011": "西町", "0022": "東町"}, "chiban": ["表示文字列"],
+    }
+    if message:
+        with pytest.raises(ValueError, match=message):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "102016", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "102016", layout=layout)
+        assert [(row["町字"], row["地番"]) for row in result.rows] == [("西町", "1"), ("東町", "2"), ("東町", "2")]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],
