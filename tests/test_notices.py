@@ -61,3 +61,12 @@ def test_the_subject_is_read_from_the_notice_text():
     body = "207\n　幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）の制限付一般競争入札執行に伴う案件の\n公表について"
     assert notices.subject_of(body) == "幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）"
     assert notices.subject_of("１ 件名　消防用ホース（消防団用）\n２ 数量") == "消防用ホース（消防団用）"
+
+
+def test_date_extraction_rejects_invalid_dates_and_phone_prefixes():
+    assert notices.first_date(notices.PUBLISHED, "掲載日 0164-33-21") == ""
+    assert notices.first_date(notices.PUBLISHED, "掲載日 0164-01-1234") == ""
+    assert notices.first_date(
+        notices.DEADLINE,
+        "提出期限 令和8年2月30日\n提出期限 令和8年3月2日",
+    ) == "2026-03-02"
