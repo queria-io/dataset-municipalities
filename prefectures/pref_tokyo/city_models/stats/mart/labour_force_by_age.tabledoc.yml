@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 東京の労働力 年齢階級別就業状態
-description: |-
-  労働力調査の東京都分を東京都が集計した「東京の労働力」の年平均の第 3 表です。15 歳以上人口・労働力人口・就業者数・完全失業者数・非労働力人口の人数と、労働力人口比率・就業率・完全失業率を、年齢階級（15〜24 歳から 65 歳以上までの 10 歳刻み 6 区分と総数）別・男女別に持ちます。1 行が 1 年・男女・年齢階級・区分で、1997 年からです。
+title:
+  ja: 東京の労働力 年齢階級別就業状態
+  en: "Labour Force in Tokyo: employment status by age group"
+description:
+  ja: |-
+    労働力調査の東京都分を東京都が集計した「東京の労働力」の年平均の第 3 表です。15 歳以上人口・労働力人口・就業者数・完全失業者数・非労働力人口の人数と、労働力人口比率・就業率・完全失業率を、年齢階級（15〜24 歳から 65 歳以上までの 10 歳刻み 6 区分と総数）別・男女別に持ちます。1 行が 1 年・男女・年齢階級・区分で、1997 年からです。
 
-  - 年齢階級の「総数」は 15 歳以上の全体です。総数と年齢階級の和は、千人単位の丸めで 2 まで違います
-  - 15 歳以上人口は就業状態不詳を含むので、労働力人口と非労働力人口の和より大きくなります
-  - 同じ年の値は複数の年の表に載ります。値のある最も新しい年の表の値を使い、その表の年を report_year に入れています。基準人口を切り替えた 2012・2017・2022 年の表は、前年（2011・2016・2021 年）の値を新しい基準で計算し直しています。それより前の年は計算し直していないので、2010 年と 2011 年の間のように基準の違う年をまたぐ増減には、基準の差が含まれます
-  - 就業率は 2008 年からです
-  - 原典の 1997 年の 15 歳以上人口（総数）は男女計が 10,311 で、男と女の和（10,309）と 2 違います
+    - 年齢階級の「総数」は 15 歳以上の全体です。総数と年齢階級の和は、千人単位の丸めで 2 まで違います
+    - 15 歳以上人口は就業状態不詳を含むので、労働力人口と非労働力人口の和より大きくなります
+    - 同じ年の値は複数の年の表に載ります。値のある最も新しい年の表の値を使い、その表の年を report_year に入れています。基準人口を切り替えた 2012・2017・2022 年の表は、前年（2011・2016・2021 年）の値を新しい基準で計算し直しています。それより前の年は計算し直していないので、2010 年と 2011 年の間のように基準の違う年をまたぐ増減には、基準の差が含まれます
+    - 就業率は 2008 年からです
+    - 原典の 1997 年の 15 歳以上人口（総数）は男女計が 10,311 で、男と女の和（10,309）と 2 違います
+  en: |-
+    Annual average Table 3 of "Labour Force in Tokyo", which the Tokyo Metropolitan Government compiled from the Tokyo part of the Labour Force Survey. It has the number of persons aged 15 and over, the labour force, employed persons, unemployed persons, and persons not in the labour force, together with the labour force participation rate, employment rate, and unemployment rate, by age group (6 groups in 10-year steps from 15 to 24 years to 65 years and over, and the total) and by sex. Each row is one year, sex, age group, and category, starting in 1997.
+
+    - The "total" age group is everyone aged 15 and over. The total and the sum of the age groups differ by up to 2 because of rounding in thousands
+    - The population aged 15 and over includes people whose employment status is unknown, so it is larger than the sum of the labour force and those not in the labour force
+    - The value of the same year appears in the tables of several years. The value from the latest table that has a value is used, and the year of that table is in report_year. The tables of 2012, 2017, and 2022, in which the base population was switched, recalculated the values of the previous year (2011, 2016, 2021) on the new base. Earlier years were not recalculated, so changes across years with different bases, such as between 2010 and 2011, include the difference of the base
+    - The employment rate is available from 2008
+    - The original's 1997 population aged 15 and over (total) is 10,311 for both sexes, which differs by 2 from the sum of men and women (10,309)
 topics:
   - 東京都
   - 労働力調査

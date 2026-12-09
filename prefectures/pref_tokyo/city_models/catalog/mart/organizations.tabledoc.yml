@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 提供組織
-description: 東京都オープンデータカタログのデータ提供組織の一覧（約 100 組織）です。東京都の各局と都内 62 区市町村です。
+title:
+  ja: 提供組織
+  en: Providing organizations
+description:
+  ja: |-
+    東京都オープンデータカタログのデータ提供組織の一覧（約 100 組織）です。東京都の各局と都内 62 区市町村です。
+  en: |-
+    A list of the organizations that provide data to the Tokyo Open Data Catalog (about 100 organizations): the bureaus of the Tokyo Metropolitan Government and the 62 municipalities in Tokyo.
 topics:
   - 東京都
   - オープンデータ

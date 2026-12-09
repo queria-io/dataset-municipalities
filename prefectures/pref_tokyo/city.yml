@@ -50,3 +50,5 @@ schemas:
     title: 都の統計
   - name: industry
     title: 産業活動指数
+description_en: |-
+  The catalog schema has the metadata of all datasets registered in the Tokyo Open Data Catalog, the childcare schema has the licensed nursery schools and children's centers in Tokyo, the public_health_centers schema has the food-related businesses and environmental sanitation facilities of the public health center register, the stats schema has the households and population from the resident register, the foreign population, the Monthly Labour Survey, the Labour Force in Tokyo, and the Living Conditions of Tokyo Residents, and the industry schema has the Tertiary Industry Activity Index. The sources are the Tokyo Open Data Catalog, the Bureau of Social Welfare, the Bureau of Public Health and Medical Care, and the Statistics Division of the Bureau of General Affairs of the Tokyo Metropolitan Government (CC BY 4.0).

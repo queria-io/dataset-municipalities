@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 食品関係営業台帳
-description: |-
-  東京都保健医療局「食品関係営業台帳」の食品衛生法の営業許可・届出の一覧です。1 行が 1 施設・1 つの営業の種類です。
+title:
+  ja: 食品関係営業台帳
+  en: Food business register
+description:
+  ja: |-
+    東京都保健医療局「食品関係営業台帳」の食品衛生法の営業許可・届出の一覧です。1 行が 1 施設・1 つの営業の種類です。
 
-  - 東京都が設置する保健所の管轄（八王子市・町田市を除く多摩地域と島しょ）だけで、23 区・八王子市・町田市は含みません
-  - 1 つの施設が複数の行に分かれます。施設の数は `count(DISTINCT (name, address))` で数えてください
-  - 位置は所在地から Queria が求めたものです
+    - 東京都が設置する保健所の管轄（八王子市・町田市を除く多摩地域と島しょ）だけで、23 区・八王子市・町田市は含みません
+    - 1 つの施設が複数の行に分かれます。施設の数は `count(DISTINCT (name, address))` で数えてください
+    - 位置は所在地から Queria が求めたものです
+  en: |-
+    A list of the business licenses and notifications under the Food Sanitation Act from the "Food Business Register" of the Bureau of Public Health and Medical Care, Tokyo Metropolitan Government. Each row is one facility and one type of business.
+
+    - It covers only the jurisdictions of the public health centers established by the Tokyo Metropolitan Government (the Tama area except Hachioji City and Machida City, and the islands). The 23 wards, Hachioji City, and Machida City are not included
+    - One facility is split into several rows. Count facilities with `count(DISTINCT (name, address))`
+    - The location was obtained by Queria from the address
 topics:
   - 東京都
   - 食品衛生

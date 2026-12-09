@@ -1,7 +1,9 @@
 description: >-
-  地番参考図は、福岡市の「地番現況図（字図）」（2026年1月1日時点）を加工し、区名と町丁目名をつないで町字を表示しています。
+  地番参考図は、福岡市の「地番現況図（字図）」（2026年1月1日時点）を加工し、区名と町丁目名を結合して町字を表示しています。
   福岡市が公開する各区のファイルを、クリエイティブ・コモンズ 表示 2.1 日本の条件で利用しています。
   地番参考図の配布案内は checks.source に、区別ZIPのURLは ods.chiban の出典URLにあります。
   https://www.city.fukuoka.lg.jp/zaisei/shisanzei/life/tibangennkyouzuwebmapkoukai.html
 licenses:
   - CC-BY-2.1-JP
+description_en: >-
+  The parcel number reference map is based on Fukuoka City's "Parcel Status Map (Aza Map)" (as of January 1, 2026). The ward name and the town or block name are joined to show the town or block. The files of each ward published by Fukuoka City are used under the terms of Creative Commons Attribution 2.1 Japan. The distribution notice for the parcel number reference map is in checks.source, and the URLs of the ZIP files by ward are in the source URL of ods.chiban. https://www.city.fukuoka.lg.jp/zaisei/shisanzei/life/tibangennkyouzuwebmapkoukai.html

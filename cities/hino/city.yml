@@ -1,6 +1,6 @@
 # 日野市だけのテーブル（city_models の ods の 2 種類）の説明。scripts/generate.py が tabledoc.yml に足す
 description: ods スキーマには、上の項目のほかに、日野市が公開している防災行政無線設置一覧とゴミ集積所一覧も持ちます。この
-  2 つの表の列名は Queria の語彙の名前で、座標は latitude・longitude に原典の値、geo_latitude・geo_longitude に地図に使える値を入れます。出典は日野市オープンデータ（CC BY 4.0）です。
+  2 つのテーブルの列名は Queria の語彙の名前で、座標は latitude・longitude に原典の値、geo_latitude・geo_longitude に地図に使える値を入れます。出典は日野市オープンデータ（CC BY 4.0）です。
 image: cover.png
 topics:
 - 多摩地域
@@ -42,3 +42,5 @@ sources:
 - id: '1026911'
   url: https://www.city.hino.lg.jp/opendata/about/1026816/1026911.html
 update_frequency: irregular
+description_en: >-
+  In addition to the items above, the ods schema has the list of disaster-prevention radio installations and the list of garbage collection points that Hino City publishes. The column names of these two tables are Queria vocabulary names, and the coordinates are the original values in latitude and longitude and values usable on a map in geo_latitude and geo_longitude. The source is Hino City Open Data (CC BY 4.0).

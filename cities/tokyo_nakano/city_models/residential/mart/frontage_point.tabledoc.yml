@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: フロンテージ区切り点
-description: 道路に面した街区の縁を分ける、フロンテージの区切り点です。町丁目コードと台帳の街区番号で点をまとめると、台帳上の街区を位置で照合できます。
+title:
+  ja: フロンテージ区切り点
+  en: Frontage separation points
+description:
+  ja: |-
+    道路に面した街区の縁を分ける、フロンテージの区切り点です。町丁目コードと台帳の街区番号で点をまとめると、台帳上の街区を位置で照合できます。
+  en: |-
+    The frontage separation points that divide the edge of a block facing a road. Grouping the points by the town (chome) code and the block number of the register lets you match the blocks of the register by position.
 sources:
 - residential_register
 columns:

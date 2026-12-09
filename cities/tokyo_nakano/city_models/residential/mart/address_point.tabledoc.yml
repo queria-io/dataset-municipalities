@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 建物と対応する住居番号点
-description: 中野区の住居番号点のうち、点に重なる建物の形状と住居番号・補助番号が双方で一意に対応する点です。町丁目と街区の表示名は収録していません。
+title:
+  ja: 建物と対応する住居番号点
+  en: Residence number points matched to buildings
+description:
+  ja: |-
+    中野区の住居番号点のうち、点に重なる建物の形状と住居番号・補助番号が、双方で一意に対応する点です。町丁目と街区の表示名は収録していません。
+  en: |-
+    The residence number points of Nakano Ward for which the building shape that overlaps the point and the residence number and auxiliary number correspond one-to-one in both directions. The display names of the town (chome) and the block are not included.
 sources:
 - residential_register
 columns:

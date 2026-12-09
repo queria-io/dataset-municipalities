@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: データセット一覧
-description: 東京都オープンデータカタログに登録されたデータセットの一覧（約 9,600 件）です。都庁各局と都内 62 区市町村のデータセットのタイトル・提供組織・ライセンス・更新頻度を持ちます。
+title:
+  ja: データセット一覧
+  en: Datasets
+description:
+  ja: |-
+    東京都オープンデータカタログに登録されたデータセットの一覧（約 9,600 件）です。都庁各局と都内 62 区市町村のデータセットのタイトル・提供組織・ライセンス・更新頻度を持ちます。
+  en: |-
+    A list of the datasets registered in the Tokyo Open Data Catalog (about 9,600). It has the title, providing organization, license, and update frequency of the datasets of the bureaus of the Tokyo Metropolitan Government and the 62 municipalities in Tokyo.
 topics:
   - 東京都
   - オープンデータ

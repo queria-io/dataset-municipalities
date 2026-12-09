@@ -10,3 +10,5 @@ sources:
 - id: residential_register
   title: 中野区 住居表示台帳図
   url: https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67
+description_en: >-
+  The residential schema has the residence number points, block number display points, and frontage separation points organized from Nakano Ward's residential address indication register maps. The source is Nakano Ward's "Residential Address Indication Register Map" (CC BY 4.0), processed by Queria. The distribution files that were imported can be checked in residential.source_file. ods.residential_address has the residence number points whose town name and block number were confirmed with the block number display points, in the common format.

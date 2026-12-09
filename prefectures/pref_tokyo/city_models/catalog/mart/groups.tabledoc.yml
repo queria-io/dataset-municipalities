@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 分野分類
-description: 東京都オープンデータカタログの分野分類（16 分類）の一覧です。
+title:
+  ja: 分野分類
+  en: Categories
+description:
+  ja: |-
+    東京都オープンデータカタログの分野分類（16 分類）の一覧です。
+  en: |-
+    A list of the categories (16 categories) of the Tokyo Open Data Catalog.
 topics:
   - 東京都
   - オープンデータ

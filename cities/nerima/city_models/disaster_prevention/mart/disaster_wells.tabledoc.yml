@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 防災井戸
-description: |-
-  練馬区が公開する「防災井戸」と「学校防災井戸」を 1 つにまとめたものです。災害時に生活用水として使える井戸で、category が民間と学校を分けます。
+title:
+  ja: 防災井戸
+  en: Disaster prevention wells
+description:
+  ja: |-
+    練馬区が公開する「防災井戸」と「学校防災井戸」を 1 つにまとめたテーブルです。災害時に生活用水として使える井戸で、category が民間と学校を分けます。
 
-  - 原典の緯度経度は全行空なので、座標はすべて住所から求めた値です
-  - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+    - 原典の緯度経度は全行空なので、座標はすべて住所から求めた値です
+    - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+  en: |-
+    The "Disaster Prevention Wells" and "School Disaster Prevention Wells" published by Nerima Ward, combined into one table. They are wells that can supply water for daily use in a disaster, and category separates private wells from school wells.
+
+    - The latitude and longitude of the original are empty in every row, so all coordinates are values obtained from the addresses
+    - To show them on a map, use geo_lat and geo_lon, which Queria added
 topics:
   - 練馬区
   - 東京都

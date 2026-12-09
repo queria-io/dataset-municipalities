@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 災害時給水ステーション
-description: |-
-  練馬区が公開する「災害時給水ステーション」です。断水時に応急給水を行う浄水所・給水所・応急給水槽の種別と、確保水量（原典の記述のまま）を持ちます。
+title:
+  ja: 災害時給水ステーション
+  en: Emergency water supply stations
+description:
+  ja: |-
+    練馬区が公開する「災害時給水ステーション」です。断水時に応急給水を行う浄水所・給水所・応急給水槽の種別と、確保水量（原典の記述のまま）を持ちます。
 
-  - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+    - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+  en: |-
+    The "Emergency Water Supply Stations" published by Nerima Ward. It has the type of water purification plant, water supply station, or emergency water tank that supplies water during a water outage, and the secured water volume (as written in the original).
+
+    - To show them on a map, use geo_lat and geo_lon, which Queria added
 topics:
   - 練馬区
   - 東京都

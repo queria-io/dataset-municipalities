@@ -1,10 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 住居表示の住居番号点（共通形式）
-description: >-
-  住居番号と建物が一意に対応する点に、街区符号表示点から町丁目名と街区符号を割り当てたものです。
-  街区のフロンテージ区切り点の凸包から街区符号表示点の代表点までの距離が5m以内で、
-  次に近い代表点との距離の差が3mを超え、台帳内の街区番号と街区符号が一致する住居番号点を収録します。
-  配布元の異なる自治体の住居番号点と合わせて使える共通形式です。
+title:
+  ja: 住居表示の住居番号点（共通形式）
+  en: Residence number points of residential address indication (common format)
+description:
+  ja: |-
+    住居番号と建物が一意に対応する点に、街区符号表示点から町丁目名と街区符号を割り当てたものです。次の条件をすべて満たす住居番号点を収録します。
+
+    - 街区のフロンテージ区切り点の凸包から街区符号表示点の代表点までの距離が 5m 以内
+    - 次に近い代表点との距離の差が 3m を超える
+    - 台帳内の街区番号と街区符号が一致する
+
+    配布元の異なる自治体の住居番号点と合わせて使える共通形式です。
+  en: |-
+    Points where a residence number corresponds one-to-one to a building, with the town (chome) name and block number assigned from the block number display points. The table has the residence number points that meet all of the following conditions.
+
+    - The distance from the convex hull of the frontage separation points of the block to the representative point of the block number display point is within 5 m
+    - The difference from the distance to the next nearest representative point is more than 3 m
+    - The block number in the register matches the block number of the display point
+
+    It is a common format that can be used together with the residence number points of municipalities whose data comes from different publishers.
 sources:
 - residential_register
 columns:
@@ -13,7 +27,7 @@ columns:
   description: 検査数字を含む6桁のコードです。中野区は131148です。
 - name: town_name
   title: 町丁目名
-  description: 街区符号表示点が示す町丁目名です。丁目の漢数字は算用数字にそろえています。
+  description: 街区符号表示点が示す町丁目名です。丁目の漢数字は算用数字に統一しています。
 - name: block_number
   title: 街区符号
   description: 住居表示の「番」の番号です。例えば「中野四丁目8番1号」の「8」です。

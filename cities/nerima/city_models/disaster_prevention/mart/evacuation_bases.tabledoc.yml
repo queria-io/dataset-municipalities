@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 避難拠点
-description: |-
-  練馬区が公開する「避難拠点」です。区立小中学校に設置される避難拠点の名称・所在地・位置を持ちます。
+title:
+  ja: 避難拠点
+  en: Evacuation bases
+description:
+  ja: |-
+    練馬区が公開する「避難拠点」です。区立小中学校に設置される避難拠点の名称・所在地・位置を持ちます。
 
-  - 所在地は「東京都練馬区」を含みません
-  - 災害対策基本法の指定緊急避難場所は metro_tokyo.ods.evacuation_space にあります
-  - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+    - 所在地は「東京都練馬区」を含みません
+    - 災害対策基本法の指定緊急避難場所は、metro_tokyo.ods.evacuation_space にあります
+    - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+  en: |-
+    The "Evacuation Bases" published by Nerima Ward. It has the name, address, and location of the evacuation bases set up in ward-run elementary and junior high schools.
+
+    - The address does not include "東京都練馬区" (Nerima Ward, Tokyo)
+    - The designated emergency evacuation sites under the Disaster Countermeasures Basic Act are in metro_tokyo.ods.evacuation_space
+    - To show them on a map, use geo_lat and geo_lon, which Queria added
 topics:
   - 練馬区
   - 東京都
