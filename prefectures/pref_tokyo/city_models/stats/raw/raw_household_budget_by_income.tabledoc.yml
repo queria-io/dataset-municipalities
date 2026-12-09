@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 東京都生計分析調査（都民のくらしむき）の年報の第3表（年間収入階級別の用途別生計支出、全世帯）の生データ。全列 VARCHAR で取り込む。1行が年報の年 × 階級 × 項目。
-hidden: true
