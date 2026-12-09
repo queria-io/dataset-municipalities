@@ -94,6 +94,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 小平市の地番参考図は、小平市の「固定資産税地番図」（2026年1月1日時点、CC BY 4.0）を加工したものです。固定資産土地レイヤーに大字名を補い、評価分割番を除いた地番と経緯度の形状にそろえています。[原典](https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html) [利用規約](https://www.city.kodaira.tokyo.jp/kurashi/104/104046.html)
 
+利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
 
 加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。同梱の大字界から大字名を付け、地番と座標の形式をそろえています。筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
