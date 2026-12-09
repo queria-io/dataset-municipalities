@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_food_establishment
+  - name: stg_sanitation_facility
+  - name: stg_geocode
+    data_tests:
+      # 台帳の stg がこのキーで左結合する。重複すると結合先の行が黙って倍増する
+      - unique_key:
+          arguments:
+            columns: [org_code, address]

@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_tertiary_activity_index
+  - name: raw_tertiary_activity_index_source

@@ -10,7 +10,7 @@ by the organization that published them. An organization is a municipality when 
 an lg_code (with or without the check digit), or when its name is the municipality's name
 (in the prefecture, with the prefecture in front, or a name no other municipality has).
 A prefecture's bureaus (東京都福祉局) are the prefecture; its organizations are kept
-separated by spaces.
+separated by | (some catalogs have spaces in their names).
 
 What was found is kept in build/targets/<host>.json; delete it to search the catalog again.
 """
@@ -72,8 +72,8 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
             if not code:
                 continue
             entry = found.setdefault(code, {"organization": "", "found": {}})
-            if not city and org not in entry["organization"].split():
-                entry["organization"] = " ".join([*entry["organization"].split(), org])
+            if not city and org not in entry["organization"].split("|"):
+                entry["organization"] = "|".join(o for o in [*entry["organization"].split("|"), org] if o)
             source = catalog.choose(item, packages)
             entry["found"][item["id"]] = entry["found"].get(item["id"]) or (source and source.url)
     for entry in found.values():

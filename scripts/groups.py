@@ -1,8 +1,8 @@
 """The prefectures and cities the Apply workflow builds, in groups of 50, as GitHub Actions outputs.
 
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
-listed in `local` and left out of the groups. Datasets with a scheduled domestic build
-are omitted from both outputs.
+listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
+workflow of their own are omitted from both outputs.
 """
 
 import csv
@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZE = 50
 # These datasets are built by a dedicated schedule on a domestic machine.
 DOMESTIC_SCHEDULED = {"tokyo_nakano"}
+# These datasets are built by a workflow of their own (.github/workflows/pref-tokyo.yml).
+OWN_WORKFLOW = {"pref_tokyo"}
 
 
 def local_cities() -> set[str]:
@@ -28,7 +30,7 @@ def main() -> None:
     dirs = [
         d for parent in ("prefectures", "cities") if (ROOT / parent).is_dir()
         for d in sorted((ROOT / parent).iterdir(), key=lambda d: d.name)
-        if d.is_dir() and d.name not in DOMESTIC_SCHEDULED
+        if d.is_dir() and d.name not in DOMESTIC_SCHEDULED | OWN_WORKFLOW
     ]
     hosted = [f"{d.parent.name}/{d.name}" for d in dirs if d.name not in local]
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
