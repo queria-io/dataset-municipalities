@@ -87,6 +87,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 江別市の地番参考図は、江別市が公開する2026年1月1日時点の「江別市地番図」（CC BY 4.0）を Queria が加工したものです。筆ポリゴンの町字と地番を共通の列にそろえ、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものは外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.city.ebetsu.hokkaido.jp/soshiki/soumu/98250.html) [江別市の利用規約](https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/54296.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+たつの市の地番参考図は、たつの市が公開する2025年1月1日時点の地番参考図（CC BY 4.0）を Queria が加工したものです。同梱の定義書には「日本測地系」とあります。アドレス・ベース・レジストリの同じ地番の点と地価公示・地価調査の座標で確認した結果に基づき、収録時は世界測地系の平面直角座標系第V系（EPSG:6673）として経緯度に変換します。 [たつの市の配布元](https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html)
+
 室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
