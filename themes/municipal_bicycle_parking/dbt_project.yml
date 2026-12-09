@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_bicycle_parking"
+version: "1.0.0"
+profile: "municipal_bicycle_parking"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_bicycle_parking:
+    +database: municipal_bicycle_parking
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

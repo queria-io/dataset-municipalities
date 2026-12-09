@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_school_lunch"
+version: "1.0.0"
+profile: "municipal_school_lunch"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_school_lunch:
+    +database: municipal_school_lunch
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

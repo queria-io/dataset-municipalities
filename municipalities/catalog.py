@@ -18,7 +18,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 
 from municipalities import site
@@ -118,13 +118,15 @@ def normalize(text: str) -> str:
 # CKAN
 
 
-def search(portal: str, organization: str, keyword: str, start: int = 0, plain: bool = False) -> list[dict]:
+def search(
+    portal: str, organization: str, keyword: str, start: int = 0, plain: bool = False, field: str = "title"
+) -> list[dict]:
     rows = 1000
     q = urllib.parse.urlencode(
         {
             # Some catalogs rewrite q into a query of their own and refuse a field in it (409);
             # those are searched by the keyword alone. The titles are matched afterwards anyway
-            "q": keyword if plain else f'title:"{keyword}"',
+            "q": keyword if plain else f'{field}:"{keyword}"' if field == "title" else f"{field}:*{keyword}*",
             # A catalog of one municipality has no organization to filter by
             **({"fq": f'organization:"{organization}"'} if organization else {}),
             "rows": rows,
@@ -136,12 +138,12 @@ def search(portal: str, organization: str, keyword: str, start: int = 0, plain: 
     except urllib.error.HTTPError as e:
         if e.code != 409 or plain:
             raise
-        return search(portal, organization, keyword, start, plain=True)
-    rest = search(portal, organization, keyword, start + rows, plain) if result["count"] > start + rows else []
+        return search(portal, organization, keyword, start, plain=True, field=field)
+    rest = search(portal, organization, keyword, start + rows, plain, field) if result["count"] > start + rows else []
     return result["results"] + rest
 
 
-def _ckan(portal: str, organization: str, keyword: str) -> list[Package]:
+def _ckan(portal: str, organization: str, keyword: str, field: str = "title") -> list[Package]:
     return [
         Package(
             id=p["id"],
@@ -161,7 +163,7 @@ def _ckan(portal: str, organization: str, keyword: str) -> list[Package]:
             organization=(p.get("organization") or {}).get("name") or "",
             organization_name=(p.get("organization") or {}).get("title") or "",
         )
-        for p in search(portal, organization, keyword)
+        for p in search(portal, organization, keyword, field=field)
     ]
 
 
@@ -382,6 +384,24 @@ def _resource(package: Package, formats: tuple[str, ...] = READABLE) -> Resource
     return sorted(first, key=lambda r: r.modified, reverse=True)[0]
 
 
+def _slug(item: dict) -> str:
+    """The name the standard datasets give the file of the item: <code>_<slug>.csv"""
+    return item.get("slug", item["id"]) if "ods_no" in item else ""
+
+
+def _named(item: dict, package: Package) -> Package | None:
+    """The package with only the files named as the item's, or None."""
+    slug = _slug(item)
+
+    def named(r: Resource) -> bool:
+        stem = r.url.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
+        return stem.endswith(f"_{slug}")
+
+    resources = [r for r in package.resources if named(r)]
+    excluded = any(normalize(e) in normalize(package.title) for e in item["excludes"])
+    return replace(package, resources=resources) if resources and not excluded else None
+
+
 def packages(portal: str, organization: str, item: dict) -> list[Package]:
     by_kind = {
         "ckan": lambda k: _ckan(portal, organization, k),
@@ -390,7 +410,12 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
         "shirasagi": lambda k: _shirasagi(portal, organization, k),
         "site": lambda k: _site(portal, k),
     }[kind(portal)]
-    return list({p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}.values())
+    titled = {p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}
+    # A file named as the standard datasets name it, whatever the title of its package
+    slug = _slug(item) if kind(portal) == "ckan" else ""
+    found = [_named(item, p) for p in (_ckan(portal, organization, slug, field="res_url") if slug else [])]
+    named = {p.id: p for p in found if p and p.id not in titled}
+    return list((titled | named).values())
 
 
 def find(portal: str, organization: str, item: dict) -> Source | None:

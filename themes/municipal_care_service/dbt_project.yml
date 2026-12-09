@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_care_service"
+version: "1.0.0"
+profile: "municipal_care_service"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_care_service:
+    +database: municipal_care_service
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

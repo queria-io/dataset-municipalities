@@ -146,7 +146,9 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
-    return source, judge.judge(item, item["columns"], load_aliases(), table.rows, m["lg_code"],
+    # The item's own earlier names (items.yml aliases) over the ones shared by every item
+    aliases = load_aliases() | item.get("aliases", {})
+    return source, judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"],
                                source.modified, today)
 
 

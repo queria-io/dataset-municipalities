@@ -1,0 +1,18 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_polling_place
+title: 投票所一覧（全国の自治体）
+description: '各自治体が公開した「投票所一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえ、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume
+  など）から作っています。
+
+
+  どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
+
+
+  出典：各自治体が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。'
+topics:
+- 自治体標準オープンデータセット
+- オープンデータ
+- 投票所一覧
+language: ja
+licenses:
+- CC-BY-4.0
