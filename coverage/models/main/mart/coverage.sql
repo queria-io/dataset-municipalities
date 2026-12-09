@@ -1,8 +1,9 @@
-{# 市区町村 × 項目のすべての組。ファイルが無い組や、まだ作っていない市区町村は段階 0 にする #}
+{# 自治体（都道府県・市区町村）× 項目のすべての組。ファイルが無い組や、まだ作っていない自治体は段階 0 にする #}
 select
     m.lg_code,
     m.name,
     m.prefecture,
+    m.level,
     i.item,
     coalesce(c.stage, 0) as stage,
     coalesce(c.stale, false) as stale,

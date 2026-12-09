@@ -1,4 +1,4 @@
-"""The cities the Apply workflow builds, in groups of 50, as GitHub Actions outputs.
+"""The prefectures and cities the Apply workflow builds, in groups of 50, as GitHub Actions outputs.
 
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
 listed in `local` and left out of the groups. Datasets with a scheduled domestic build
@@ -24,14 +24,16 @@ def local_cities() -> set[str]:
 
 def main() -> None:
     local = local_cities()
-    cities = sorted(
-        d.name for d in (ROOT / "cities").iterdir()
+    # Prefectures first, then municipalities
+    dirs = [
+        d for parent in ("prefectures", "cities") if (ROOT / parent).is_dir()
+        for d in sorted((ROOT / parent).iterdir(), key=lambda d: d.name)
         if d.is_dir() and d.name not in DOMESTIC_SCHEDULED
-    )
-    hosted = [f"cities/{c}" for c in cities if c not in local]
+    ]
+    hosted = [f"{d.parent.name}/{d.name}" for d in dirs if d.name not in local]
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
     print(f"groups={json.dumps(groups)}")
-    print(f"local={' '.join(f'cities/{c}' for c in cities if c in local)}")
+    print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
 
 
 if __name__ == "__main__":

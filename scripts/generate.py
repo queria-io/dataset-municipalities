@@ -5,6 +5,7 @@
 Run it after changing municipalities.csv, names.csv or items/. It writes
   models/ods/*       one table per item, shared by every municipality's dataset
   cities/<dataset>/  each municipality's dbt project, profile and description
+  prefectures/<dataset>/  the same for each prefecture
   themes/<dataset>/  each item's dataset of every municipality's rows
 The files it writes are committed; edit this script, not them.
 """
@@ -54,7 +55,7 @@ def item_models(item: dict) -> None:
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
         "title": f"{item['name']}（標準形式）",
         "description": (
-            f"市区町村が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
+            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
             "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
             "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
         ),
@@ -67,9 +68,9 @@ def item_models(item: dict) -> None:
     }
     write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
     everyone = doc | {
-        "title": f"{item['name']}（標準形式、全市区町村）",
-        "description": doc["description"].replace("市区町村が公開した", "各市区町村が公開した")
-        + "\n\n全市区町村の行をまとめたテーブルです。",
+        "title": f"{item['name']}（標準形式、全国の自治体）",
+        "description": doc["description"].replace("自治体が公開した", "各自治体が公開した")
+        + "\n\n全国の都道府県・市区町村の行をまとめたテーブルです。",
     }
     theme(item, everyone)
 
@@ -80,7 +81,7 @@ def theme(item: dict, table_doc: dict) -> None:
     base = ROOT / f"themes/{name}"
     project(base, name, ["main"])
     models = base / "models/main"
-    write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全市区町村の ods から集めた行 #}\n\n"
+    write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全自治体の ods から集めた行 #}\n\n"
           f"select * from read_parquet('build/{i}.parquet')\n")
     write(models / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
     write(models / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
@@ -88,12 +89,12 @@ def theme(item: dict, table_doc: dict) -> None:
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
-        "title": f"{item['name']}（全国の市区町村）",
+        "title": f"{item['name']}（全国の自治体）",
         "description": (
-            f"各市区町村が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
-            "市区町村ごとのデータセット（kurume など）から作っています。\n\n"
-            "どの市区町村が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
-            "出典：各市区町村が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
+            f"各自治体が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
+            "都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\n"
+            "どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
+            "出典：各自治体が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
         ),
         "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
@@ -172,23 +173,30 @@ models:
 def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
     item_names = [item["name"] for item in all_items]
-    base = ROOT / f"cities/{name}"
+    base = ROOT / registry.directory(m) / name
     project(base, name, ["ods", "checks", "notices"])
+    prefecture = registry.is_prefecture(m["lg_code"])
+    place = m["name"] if prefecture else m["prefecture"] + m["name"]
+    notices = (
+        "notices スキーマは市区町村のデータセットと同じ形の表で、都道府県の公式サイトはまだ巡回していないため行がありません。"
+        if prefecture else
+        "notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます"
+        "（全国分は municipal_notices）。"
+    )
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
         "title": f"{m['name']}のオープンデータ",
         "description": (
-            f"{m['prefecture']}{m['name']}が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。"
+            f"{place}が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。"
             f"対象は{'・'.join(item_names)}です。\n\n"
             "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。"
             "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
-            "notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます"
-            "（全国分は municipal_notices）。\n\n"
-            f"出典：{m['name']}（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。"
+            f"{notices}\n\n"
+            f"出典：{m['name']}（各ファイルの URL は checks.source に{'' if prefecture else '、巡回したページの URL は notices.notice に'}あります）。"
             "Queria が加工したものです。"
         ),
-        "topics": ["自治体標準オープンデータセット", "オープンデータ", m["prefecture"], m["name"]],
+        "topics": ["自治体標準オープンデータセット", "オープンデータ", *dict.fromkeys([m["prefecture"], m["name"]])],
         "language": "ja",
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],

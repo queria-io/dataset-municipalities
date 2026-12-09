@@ -18,3 +18,9 @@ def test_a_city_with_a_domestic_schedule_is_left_out_of_hosted_runs_and_manual_n
     assert "cities/tokyo_nakano" not in grouped
     assert "cities/tokyo_nakano" not in out["local"].split()
     assert "cities/nerima" in grouped
+
+
+def test_a_prefecture_is_built_with_the_cities():
+    out = dict(line.split("=", 1) for line in subprocess.run(
+        [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
+    assert json.loads(out["groups"])[0].split()[0] == "prefectures/pref_tokyo"

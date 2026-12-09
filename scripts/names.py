@@ -4,6 +4,8 @@ A dataset name cannot change once it is published, so names.csv is kept in the
 repository and only grows. The name is the label after city./town./vill. in the
 official site's domain; where two municipalities would share a name, both get the
 prefecture's label in front. names_manual.csv gives the names this rule cannot.
+A prefecture's name is pref_ and the prefecture in romaji (pref_tokyo), so that it takes
+no municipality's name.
 Run with the official site list (lg_code,name,prefecture_name,organization_type,url).
 """
 
@@ -11,7 +13,11 @@ import csv
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from municipalities.judge import check_digit  # noqa: E402
 
 LABEL = re.compile(r"^(?:www\d?\.)?(city|town|vill|village|ward)\.([a-z0-9-]+)\.")
 NAME = re.compile(r"^[a-z][a-z0-9_]{1,62}$")
@@ -39,6 +45,11 @@ PREFECTURES = dict(zip(
 ))
 
 
+def prefectures() -> list[dict]:
+    return [{"lg_code": check_digit(f"{i:02d}000"), "name": name, "prefecture": name, "dataset": f"pref_{roman}"}
+            for i, (name, roman) in enumerate(PREFECTURES.items(), 1)]
+
+
 def _spread(names: dict[str, str], extra) -> dict[str, str]:
     """Give the names shared by more than one municipality the extra part."""
     counts = Counter(names.values())
@@ -53,10 +64,10 @@ def names(sites: list[dict], manual: dict[str, str], kept: dict[str, str]) -> li
     # Same name in two prefectures (府中市): prefecture in front. Same in one (釧路市・釧路町): city / town / vill after
     ruled = _spread(ruled, lambda c, n: n if c in fixed else f"{PREFECTURES[cities[c]['prefecture_name']]}_{n}")
     ruled = _spread(ruled, lambda c, n: n if c in fixed else f"{n}_{label(cities[c]['url'], LABEL, 1)}")
-    rows = [
+    rows = sorted(prefectures() + [
         {"lg_code": code, "name": s["name"], "prefecture": s["prefecture_name"], "dataset": ruled[code] or ""}
-        for code, s in sorted(cities.items())
-    ]
+        for code, s in cities.items()
+    ], key=lambda r: r["lg_code"])
     taken = Counter(r["dataset"] for r in rows if r["dataset"])
     bad = [r for r in rows if r["dataset"] and (taken[r["dataset"]] > 1 or not NAME.match(r["dataset"]))]
     if bad:
