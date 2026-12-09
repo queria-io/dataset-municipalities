@@ -146,7 +146,9 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
-    return source, judge.judge(item, item["columns"], load_aliases(), table.rows, m["lg_code"],
+    # The item's own earlier names (items.yml aliases) over the ones shared by every item
+    aliases = load_aliases() | item.get("aliases", {})
+    return source, judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"],
                                source.modified, today)
 
 
@@ -154,7 +156,10 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     """The item's file in the catalog, among the packages of the organizations (a prefecture has several)."""
     if not m["portal"]:
         return None
-    packages = [p for org in m["portal_organization"].split("|") for p in catalog.packages(m["portal"], org, item)]
+    orgs = m["portal_organization"].split("|")
+    # Several organizations: the catalog is searched once and the packages kept by publisher
+    packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
+                [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
     if registry.is_prefecture(m["lg_code"]):
         # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
         theirs = {s.get("page_url") for s in item.get("sources", [])}

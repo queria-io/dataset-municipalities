@@ -48,14 +48,17 @@ def find_header(rows: list[list[str]], columns: list[dict]) -> int:
 
 
 def map_columns(header: list[str], columns: list[dict], aliases: dict[str, str]) -> dict[str, int]:
-    """Definition column -> index in the file, by its name (normalized) or an earlier name."""
+    """Definition column -> index in the file, by its name (normalized) or an earlier name.
+    A column may have had several earlier names; the first one the file has is taken."""
     by_normal = {normalize(h): i for i, h in reversed(list(enumerate(header))) if normalize(h)}
-    earlier = {new: normalize(old) for old, new in aliases.items()}
+    earlier: dict[str, list[str]] = {}
+    for old, new in aliases.items():
+        earlier.setdefault(new, []).append(normalize(old))
 
     def index(name: str) -> int | None:
         if normalize(name) in by_normal:
             return by_normal[normalize(name)]
-        return by_normal.get(earlier[name]) if name in earlier else None
+        return next((by_normal[old] for old in earlier.get(name, []) if old in by_normal), None)
 
     return {c["name"]: i for c in columns if (i := index(c["name"])) is not None}
 

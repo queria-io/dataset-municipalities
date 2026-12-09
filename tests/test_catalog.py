@@ -53,3 +53,14 @@ def test_excel_by_signature():
 def test_site_kind_and_link_text():
     assert catalog.kind("site+https://www.city.example.lg.jp/opendata/") == "site"
     assert catalog._text("<td>AED\n  一覧</td> <td>2025年5月1日</td>") == "AED 一覧 2025年5月1日"
+
+
+def test_files_named_as_the_standard_datasets():
+    item = {"id": "hospital", "ods_no": 10, "keywords": ["医療機関"], "excludes": ["休日"], "prefer": []}
+    package = catalog.Package("1", "都立病院の診療科目一覧", "2026-01-01", "", "", [
+        catalog.Resource("data", "https://example.jp/130001_hospital.csv", "CSV", "2026-01-01"),
+        catalog.Resource("meta", "https://example.jp/130001_hospital_metadata.csv", "CSV", "2026-01-01"),
+    ])
+    assert [r.name for r in catalog._named(item, package).resources] == ["data"]
+    assert catalog._named(item, catalog.replace(package, title="休日診療所")) is None
+    assert catalog._named({**item, "ods_no": None} | {"id": "x"}, package) is None

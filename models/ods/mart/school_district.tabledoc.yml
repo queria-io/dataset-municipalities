@@ -1,0 +1,31 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 小中学校通学区域情報（標準形式）
+description: '自治体が公開した「小中学校通学区域情報」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえたものです。Queria
+  が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+
+  元のファイルが定義書の形式から大きく外れているときは、行がありません。'
+topics:
+- 自治体標準オープンデータセット
+- 小中学校通学区域情報
+columns:
+- name: 情報の管理主体_全国地方公共団体コード
+- name: 学校ID
+- name: 学校コード
+- name: 学校所在地_都道府県名
+- name: 学校所在地_郡名
+- name: 学校所在地_市区町村名
+- name: 学校所在地_行政区名
+- name: 学校所在地_全国地方公共団体コード
+- name: 学校名称
+- name: 学校名称_カナ
+- name: 行政サービス拠点種別
+- name: 通学区域_登録年月日
+- name: 通学区域_廃止日
+- name: 通学区域の住所
+- name: 特記事項
+- name: ポリゴン_ファイル名
+- name: 出典URL
+  description: 元のファイルの URL
+- name: 直した箇所
+  description: この行で Queria が直した箇所のラベルのコード

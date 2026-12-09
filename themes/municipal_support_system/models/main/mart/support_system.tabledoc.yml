@@ -1,0 +1,98 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 支援制度（給付金）情報（標準形式、全国の自治体）
+description: '各自治体が公開した「支援制度（給付金）情報」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえたものです。Queria
+  が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+
+  元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+
+  全国の都道府県・市区町村の行をまとめたテーブルです。'
+topics:
+- 自治体標準オープンデータセット
+- 支援制度（給付金）情報
+columns:
+- name: 制度所管組織
+- name: 支援制度ID
+- name: 中小企業施策利用ガイドブックページNo.
+- name: 支援制度種別
+- name: 親制度
+- name: タイトル（制度名）
+- name: サブタイトル（通称等）
+- name: 企業規模
+- name: 対象者
+- name: 用途・対象物
+- name: 対象地域
+- name: 対象地域群
+- name: 従業員条件
+- name: 資本金条件
+- name: 創業年条件
+- name: 収入条件
+- name: 家族構成条件
+- name: 対象者条件
+- name: 制度概要
+- name: 内容
+- name: 給付上限額
+- name: 最大金利
+- name: 借入限度額
+- name: 償還期限
+- name: 最大補助率
+- name: 費用
+- name: 予算枠の有無
+- name: 利用・申請方法
+- name: 手続主体
+- name: 代理人
+- name: 手続書類
+- name: 持ち物
+- name: 添付書類
+- name: 添付ファイル名
+- name: 手数料
+- name: 利用料
+- name: 募集時期
+- name: 公募開始日
+- name: 公募終了日
+- name: 公募備考
+- name: 受付開始日
+- name: 受付終了日
+- name: 受付備考
+- name: アクセス
+- name: 定員
+- name: 利用時間
+- name: 利用可能日
+- name: 根拠法令
+- name: eLAWsID
+- name: 関連制度
+- name: 詳細参照先
+- name: 実施組織・支援機関
+- name: お問い合わせ先
+- name: 電子申請URL
+- name: 標準産業分類
+- name: 事業ステージ分類
+- name: 行政サービス分類
+- name: お困りごと分類
+- name: 【個人向け制度】ライフステージ分類
+- name: 【個人向け制度】お困りごと分類
+- name: 【個人向け制度】行政サービス分類
+- name: 【個人向け制度】状況
+- name: 【個人向け制度】要望
+- name: 【個人向け制度】対象者
+- name: 災害名
+- name: キーワード
+- name: 制度集
+- name: 特定施策区分
+- name: 公開状態
+- name: 公開日
+- name: 表示優先度
+- name: 全国共通区分
+- name: 連絡先名称
+- name: 連絡先電話番号
+- name: 連絡先内線番号
+- name: 連絡先メールアドレス
+- name: 連絡先FormURL
+- name: 連絡先備考（その他、SNSなど）
+- name: 郵便番号
+- name: 連絡先住所
+- name: 出典URL
+  description: 元のファイルの URL
+- name: 直した箇所
+  description: この行で Queria が直した箇所のラベルのコード
