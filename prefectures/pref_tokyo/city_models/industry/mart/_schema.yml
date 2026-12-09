@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: tertiary_activity_index
+    access: public
+    columns:
+      - name: year
+      - name: month
+      - name: index_type
+      - name: item_code
+      - name: item_name
+      - name: item_name_en
+      - name: item_class
+      - name: weight
+      - name: index_value

@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 都民のくらしむき（長期時系列表1）のステージング。指標ごとの行を年 × 項目の1行にそろえ、値を DECIMAL に型変換する（「-」は NULL）。
+hidden: true

@@ -1,0 +1,31 @@
+name: Apply pref_tokyo
+
+# 東京都のデータセット (prefectures/pref_tokyo) を毎週作る。保健所台帳の住所のジオコーディングに
+# abr-geocoder（Node のツール）を使い、時間もかかるので、市区町村の組 (sync.yml) とは分けて作る。
+
+on:
+  push:
+    branches: [main]
+    paths: ["prefectures/pref_tokyo/**"]
+  schedule:
+    # 毎週月曜 05:00 JST
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: pref-tokyo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: prefectures/pref_tokyo
+      # abr-geocoder の依存の better-sqlite3 が Node 24 でビルドできないので版を固定する
+      node_version: "22"
+      timeout_minutes: 150
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

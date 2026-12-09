@@ -1,0 +1,382 @@
+version: 2
+
+models:
+  - name: resident_population
+    access: public
+    columns:
+      - name: year_month
+      - name: as_of_date
+      - name: area_code
+      - name: area_name
+      - name: area_type
+      - name: population_total
+      - name: population_change
+      - name: japanese_total
+      - name: japanese_male
+      - name: japanese_female
+      - name: foreign_total
+      - name: foreign_male
+      - name: foreign_female
+      - name: household_total
+      - name: household_japanese_only
+      - name: household_foreign_only
+      - name: household_mixed
+  - name: foreign_population
+    access: public
+    columns:
+      - name: year
+      - name: as_of_date
+      - name: area_code
+      - name: area_name
+      - name: area_type
+      - name: nationality
+      - name: population
+  - name: labour_earnings
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: cash_earnings
+      - name: cash_earnings_male
+      - name: cash_earnings_female
+      - name: contractual_earnings
+      - name: contractual_earnings_male
+      - name: contractual_earnings_female
+      - name: scheduled_earnings
+      - name: overtime_earnings
+      - name: special_earnings
+      - name: special_earnings_male
+      - name: special_earnings_female
+  - name: labour_hours
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: days_worked
+      - name: days_worked_male
+      - name: days_worked_female
+      - name: total_hours
+      - name: total_hours_male
+      - name: total_hours_female
+      - name: scheduled_hours
+      - name: scheduled_hours_male
+      - name: scheduled_hours_female
+      - name: overtime_hours
+      - name: overtime_hours_male
+      - name: overtime_hours_female
+  - name: labour_employment
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: employees_start
+      - name: employees_start_male
+      - name: employees_start_female
+      - name: employees_added
+      - name: employees_added_male
+      - name: employees_added_female
+      - name: employees_removed
+      - name: employees_removed_male
+      - name: employees_removed_female
+      - name: employees
+      - name: employees_male
+      - name: employees_female
+      - name: part_time_ratio
+      - name: part_time_ratio_male
+      - name: part_time_ratio_female
+  - name: labour_earnings_by_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: general_cash_earnings
+      - name: general_contractual_earnings
+      - name: general_scheduled_earnings
+      - name: general_overtime_earnings
+      - name: general_special_earnings
+      - name: part_time_cash_earnings
+      - name: part_time_contractual_earnings
+      - name: part_time_scheduled_earnings
+      - name: part_time_overtime_earnings
+      - name: part_time_special_earnings
+  - name: labour_hours_by_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: general_days_worked
+      - name: general_total_hours
+      - name: general_scheduled_hours
+      - name: general_overtime_hours
+      - name: part_time_days_worked
+      - name: part_time_total_hours
+      - name: part_time_scheduled_hours
+      - name: part_time_overtime_hours
+  - name: labour_employment_by_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: general_employees_start
+      - name: general_employees_added
+      - name: general_employees_removed
+      - name: general_employees
+      - name: part_time_employees_start
+      - name: part_time_employees_added
+      - name: part_time_employees_removed
+      - name: part_time_employees
+  - name: labour_earnings_by_size
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: cash_earnings
+      - name: cash_earnings_male
+      - name: cash_earnings_female
+      - name: contractual_earnings
+      - name: contractual_earnings_male
+      - name: contractual_earnings_female
+      - name: scheduled_earnings
+      - name: overtime_earnings
+      - name: special_earnings
+      - name: special_earnings_male
+      - name: special_earnings_female
+  - name: labour_hours_by_size
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: days_worked
+      - name: days_worked_male
+      - name: days_worked_female
+      - name: total_hours
+      - name: total_hours_male
+      - name: total_hours_female
+      - name: scheduled_hours
+      - name: scheduled_hours_male
+      - name: scheduled_hours_female
+      - name: overtime_hours
+      - name: overtime_hours_male
+      - name: overtime_hours_female
+  - name: labour_hours_by_size_and_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: general_days_worked
+      - name: general_total_hours
+      - name: general_scheduled_hours
+      - name: general_overtime_hours
+      - name: part_time_days_worked
+      - name: part_time_total_hours
+      - name: part_time_scheduled_hours
+      - name: part_time_overtime_hours
+  - name: labour_earnings_by_size_and_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: general_cash_earnings
+      - name: general_contractual_earnings
+      - name: general_scheduled_earnings
+      - name: general_overtime_earnings
+      - name: general_special_earnings
+      - name: part_time_cash_earnings
+      - name: part_time_contractual_earnings
+      - name: part_time_scheduled_earnings
+      - name: part_time_overtime_earnings
+      - name: part_time_special_earnings
+  - name: labour_bonus
+    access: public
+    columns:
+      - name: year
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: summer_bonus
+      - name: summer_bonus_change_rate
+      - name: summer_paying_establishment_ratio
+      - name: summer_receiving_employee_ratio
+      - name: summer_bonus_months
+      - name: summer_bonus_months_change
+      - name: winter_bonus
+      - name: winter_bonus_change_rate
+      - name: winter_paying_establishment_ratio
+      - name: winter_receiving_employee_ratio
+      - name: winter_bonus_months
+      - name: winter_bonus_months_change
+  - name: labour_turnover
+    access: public
+    columns:
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: hiring_rate
+      - name: separation_rate
+  - name: labour_index
+    access: public
+    columns:
+      - name: index_type
+      - name: year
+      - name: period_type
+      - name: month
+      - name: establishment_size
+      - name: industry_code
+      - name: industry_name
+      - name: base_year
+      - name: index_value
+      - name: change_rate
+  - name: labour_force
+    access: public
+    columns:
+      - name: year
+      - name: category
+      - name: item
+      - name: sex
+      - name: unit
+      - name: value
+      - name: previous_year_value
+      - name: change
+      - name: change_rate
+  - name: labour_force_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: category
+      - name: item
+      - name: sex
+      - name: unit
+      - name: value
+      - name: previous_year_value
+      - name: change
+      - name: change_rate
+  - name: labour_force_unemployment_rate
+    access: public
+    columns:
+      - name: year
+      - name: area
+      - name: sex
+      - name: unemployment_rate
+      - name: report_year
+  - name: labour_force_unemployment_rate_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: area
+      - name: sex
+      - name: unemployment_rate
+      - name: report_year
+      - name: report_quarter
+  - name: labour_force_activity
+    access: public
+    columns:
+      - name: year
+      - name: sex
+      - name: item
+      - name: unit
+      - name: value
+      - name: report_year
+  - name: labour_force_activity_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: sex
+      - name: item
+      - name: unit
+      - name: value
+      - name: report_year
+      - name: report_quarter
+  - name: labour_force_status_quarterly
+    access: public
+    columns:
+      - name: year
+      - name: quarter
+      - name: sex
+      - name: item
+      - name: value
+      - name: report_year
+      - name: report_quarter
+  - name: labour_force_by_age
+    access: public
+    columns:
+      - name: year
+      - name: sex
+      - name: age_group
+      - name: item
+      - name: unit
+      - name: value
+      - name: report_year
+  - name: labour_force_by_occupation
+    access: public
+    columns:
+      - name: year
+      - name: sex
+      - name: occupation
+      - name: value
+      - name: report_year
+  - name: labour_force_by_employment_type
+    access: public
+    columns:
+      - name: year
+      - name: sex
+      - name: employment_type
+      - name: age_group
+      - name: value
+      - name: report_year
+  - name: household_budget
+    access: public
+    columns:
+      - name: year
+      - name: item
+      - name: unit
+      - name: value
+      - name: nominal_growth_rate
+      - name: real_growth_rate
+  - name: household_budget_by_income
+    access: public
+    columns:
+      - name: year
+      - name: income_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+      - name: growth_rate

@@ -2,8 +2,9 @@
 name: "pref_tokyo"
 version: "1.0.0"
 profile: "pref_tokyo"
-model-paths: ["models"]
-macro-paths: ["../../shared/macros"]
+model-paths: ["models", "city_models"]
+macro-paths: ["../../shared/macros", "macros"]
+test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 models:
   pref_tokyo:
@@ -20,6 +21,31 @@ models:
       stg:
         +materialized: ephemeral
     notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    catalog:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    childcare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    hokenjo:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    industry:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    stats:
       raw:
         +materialized: ephemeral
       stg:
