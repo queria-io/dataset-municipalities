@@ -33,6 +33,7 @@
   prefer: [町丁, 町字, 校区, 地区, 地域]
 - id: chiban
   dataset: municipal_chiban
+  table: parcel_numbers
   name: 地番参考図
   # 定義書の無い項目。GIS のデータ（Shapefile・GeoJSON）を municipalities/parcel.py で読んで判定する
   kind: parcel_map

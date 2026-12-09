@@ -68,7 +68,7 @@ uv run pytest
 
 Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、データセットの無い自治体は段階 0 になります。
 
-住居表示は、市区町村の `ods.residential_address` を、地番図と同じ `scripts/build_theme.py` で `municipal_residential_address.main.residential_address` に集約します。公開条件を確認した市区町村を `items/items.yml` の `city_codes` に登録します。全国版は、利用した市区町村データセットの名前と公開バージョンを各行に記録します。
+住居表示は、市区町村の `ods.residential_address` を、地番図と同じ `scripts/build_theme.py` で `municipal_residential_address.ods.residential_address` に集約します。公開条件を確認した市区町村を `items/items.yml` の `city_codes` に登録します。全国版は、利用した市区町村データセットの名前と公開バージョンを各行に記録します。
 
 中野区と住居表示の全国版は、国内の Mac で `uv run python scripts/refresh_nakano_address.py` を実行して更新します。中野区の公開版を読み戻してから、同じ版を指定して全国版を作り、その版が全国版に入ったことを確認します。
 
@@ -76,12 +76,12 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 | テーブル | 1 行の単位 |
 | --- | --- |
-| `ods.<項目>` | 直したあとの施設などの 1 件。定義書の列、出典 URL、その行で直した箇所のラベル |
+| `ods.<項目>` | 直したあとの施設などの 1 件。定義書の列（`standard_tables` なので日本語のまま）、`source_url`（出典 URL）、`corrections`（その行で直した箇所のラベル）。地番参考図は `ods.parcel_numbers` |
 | `checks.source` | 項目ごとに判定したファイル |
 | `checks.issue` | ファイルの定義書との違い 1 件 |
 | `checks.coverage` | 項目ごとの段階 |
 
-open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`、`source`、`label`、`item`、`municipality` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
+open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×項目の段階）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
@@ -115,7 +115,7 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 ## 入札・プロポーザル・補助金の巡回
 
-`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notice`（1 行が 1 件）と `crawl`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します（列は `local_government_code`）。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う

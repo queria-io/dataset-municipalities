@@ -193,7 +193,7 @@ def copy_notices(lg_code: str) -> None:
     try:
         con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
         con.execute(f"ATTACH '{NOTICES_CATALOG}' AS municipal_notices (READ_ONLY)")
-        con.execute(f"COPY (SELECT * FROM municipal_notices.main.notice WHERE lg_code = ?) "
+        con.execute(f"COPY (SELECT * RENAME (local_government_code AS lg_code) FROM municipal_notices.notices.notices WHERE local_government_code = ?) "
                     f"TO '{BUILD}/notices_notice.parquet' (FORMAT parquet)", [lg_code])
     except duckdb.Error as e:
         log.warning("municipal_notices not read (%s)", e)

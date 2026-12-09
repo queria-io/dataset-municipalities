@@ -4,11 +4,13 @@ profile: "open_data_coverage"
 model-paths: ["models"]
 macro-paths: ["../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
 models:
   open_data_coverage:
     +database: open_data_coverage
     +materialized: table
-    main:
+    coverage:
       raw:
         +materialized: ephemeral
       stg:

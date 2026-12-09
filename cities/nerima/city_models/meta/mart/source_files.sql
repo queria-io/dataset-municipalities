@@ -14,5 +14,5 @@ select
     file_label,
     url,
     page,
-    try_cast(fetched_at as timestamp) as fetched_at
+    try_cast(fetched_at as timestamp) as retrieved_at
 from {{ ref('stg_source_files') }}

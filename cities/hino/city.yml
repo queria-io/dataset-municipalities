@@ -1,6 +1,6 @@
-# 日野市だけのテーブル（city_models の ods の 15 種類）の説明。scripts/generate.py が tabledoc.yml に足す
-description: ods スキーマには、上の項目のほかに、日野市が公開している自治体標準オープンデータセット 15 種類（公共施設・介護サービス事業所・子育て施設・文化財・投票所・ゴミの分別方法など）も持ちます。この
-  15 種類の列名は metro_tokyo の ods スキーマと同じで、都内の自治体と並べて集計できます。出典は日野市オープンデータ（CC BY 4.0）です。
+# 日野市だけのテーブル（city_models の ods の 2 種類）の説明。scripts/generate.py が tabledoc.yml に足す
+description: ods スキーマには、上の項目のほかに、日野市が公開している防災行政無線設置一覧とゴミ集積所一覧も持ちます。この
+  2 つの表の列名は Queria の語彙の名前で、座標は latitude・longitude に原典の値、geo_latitude・geo_longitude に地図に使える値を入れます。出典は日野市オープンデータ（CC BY 4.0）です。
 image: cover.png
 topics:
 - 多摩地域

@@ -4,8 +4,6 @@
    data/labour_force_quarterly/labour_force_quarterly.ndjson に保存する。
    取得元 URL は raw_labour_force_quarterly_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_force_quarterly/labour_force_quarterly.ndjson',

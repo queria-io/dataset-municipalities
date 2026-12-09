@@ -3,8 +3,6 @@
    横持ちの産業の列を産業ごとの行に分け、指数と前年比・前年同月比を1行にまとめて
    data/labour_index/labour_index.ndjson に保存する。取得元 URL は raw_labour_index_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_index/labour_index.ndjson',

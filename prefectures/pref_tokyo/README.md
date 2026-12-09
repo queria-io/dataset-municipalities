@@ -5,8 +5,8 @@
 | スキーマ | 内容 |
 | --- | --- |
 | `catalog` | 東京都オープンデータカタログに登録された全データセットのメタデータ。データセット・リソース・提供組織・分野分類・タグ |
-| `childcare` | 都内の認可保育所（`nursery_school`）と児童館（`children_center`）。東京都福祉局「社会福祉施設等一覧」 |
-| `hokenjo` | 東京都保健医療局の保健所台帳の食品関係営業（`food_establishment`）と環境衛生施設（`sanitation_facility`） |
+| `childcare` | 都内の認可保育所（`nursery_schools`）と児童館（`children_centers`）。東京都福祉局「社会福祉施設等一覧」 |
+| `public_health_centers` | 東京都保健医療局の保健所台帳の食品関係営業（`food_establishments`）と環境衛生施設（`sanitation_facilities`） |
 | `stats` | 東京都総務局統計部の住民基本台帳による世帯と人口、外国人人口、毎月勤労統計調査、東京の労働力、都民のくらしむき |
 | `industry` | 東京都総務局統計部の第3次産業活動指数（月次） |
 
@@ -14,16 +14,16 @@
 
 ## 位置の列
 
-`childcare` の 2 テーブルには、原典の `lat`・`lon` のほかに、地図に表示するための列があります。`hokenjo` は台帳に緯度経度が無いので、位置はすべて所在地から求めたものです。
+`childcare` の 2 テーブルには、原典の `latitude`・`longitude` のほかに、地図に表示するための列があります。`public_health_centers` は台帳に緯度経度が無いので、位置はすべて所在地から求めたものです。
 
-- `geo_lat`・`geo_lon`: 採用した座標です。採用できなければ NULL です
+- `geo_latitude`・`geo_longitude`: 採用した座標です。採用できなければ NULL です
 - `geo_source`: 座標の由来です。`source`（原典のまま）/ `source_swapped`（緯度と経度が入れ替わっていたので入れ替えた）/ `abr`（原典に使える座標が無く、住所から求めた）/ NULL
 - `geo_level`: 座標の粒度です。原典由来は `source`、住所から求めたものは細かい順に `residential_detail`（住居番号）/ `residential_block`（街区）/ `machiaza_detail`（丁目）/ `machiaza`（町字）です。市区町村の代表点は位置の情報にならないため採用していません
-- `geometry`: `geo_lat`・`geo_lon` の POINT です
+- `geometry`: `geo_latitude`・`geo_longitude` の POINT です
 
-原典の `lat`・`lon` は自治体が公開した値のままです。緯度と経度が入れ替わったまま公開している自治体（`cultural_property` の豊島区、`public_wireless_lan` の世田谷区など）や、経度の小数点が欠落している行（`event` の狛江市）があります。どちらとも解釈できない値は採用しないので、`lat IS NOT NULL AND geo_lat IS NULL` で取り出せます。
+原典の `latitude`・`longitude` は自治体が公開した値のままです。緯度と経度が入れ替わったまま公開している自治体（`cultural_property` の豊島区、`public_wireless_lan` の世田谷区など）や、経度の小数点が欠落している行（`event` の狛江市）があります。どちらとも解釈できない値は採用しないので、`latitude IS NOT NULL AND geo_latitude IS NULL` で取り出せます。
 
-採用する座標の範囲は日本全域（緯度 20.0〜46.0、経度 122.0〜154.5）です。区市町村が都外に持つ保養所など、都外の所在地の行があるためです。住所から求める座標は、住所を[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)で照合したもので、原典の座標を常に優先します。`hokenjo.food_establishment` の住所の 13% は町字の代表点までしか照合できないので、店舗ごとの距離を測るときは `geo_level` を確認してください。
+採用する座標の範囲は日本全域（緯度 20.0〜46.0、経度 122.0〜154.5）です。区市町村が都外に持つ保養所など、都外の所在地の行があるためです。住所から求める座標は、住所を[アドレス・ベース・レジストリ](https://www.digital.go.jp/policies/base_registry_address)で照合したもので、原典の座標を常に優先します。`public_health_centers.food_establishments` の住所の 13% は町字の代表点までしか照合できないので、店舗ごとの距離を測るときは `geo_level` を確認してください。
 
 ## catalog の注意
 
@@ -37,7 +37,7 @@
 - 所在地は都道府県名を含みません（「千代田区外神田…」の形式）。座標系は JGD2011 です
 - 児童館の定員は、原典がすべて「-」なので全行 NULL です
 
-## hokenjo の注意
+## public_health_centers の注意
 
 - 東京都が設置する保健所の管轄だけで、八王子市・町田市を除く多摩地域と島しょが対象です。23 区・八王子市・町田市はそれぞれが保健所を設置しているため含みません
 - 台帳は毎月更新されます。台帳の時点は `source_as_of` にあります

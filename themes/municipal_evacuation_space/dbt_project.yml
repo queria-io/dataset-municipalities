@@ -5,11 +5,14 @@ profile: "municipal_evacuation_space"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   municipal_evacuation_space:
     +database: municipal_evacuation_space
     +materialized: table
-    main:
+    ods:
       raw:
         +materialized: ephemeral
       stg:

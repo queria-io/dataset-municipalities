@@ -1,7 +1,5 @@
 {# 世帯と人口（年齢別）の生データ。data/population/by_age.ndjson を読む。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/population/by_age.ndjson',

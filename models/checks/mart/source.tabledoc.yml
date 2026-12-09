@@ -2,7 +2,7 @@ $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 判定したファイル
 description: 項目ごとに、カタログで見つけて判定したファイルです。1 行が 1 つの項目です。ファイルが見つからなかった項目は行がありません。
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: item

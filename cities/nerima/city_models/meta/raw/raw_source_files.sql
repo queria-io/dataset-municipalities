@@ -1,8 +1,6 @@
 {# 取り込みの実行結果。population と bosai のパイプラインが書いた2本の NDJSON をまとめる。
    1ファイルの失敗で全体を止めないため、成功も失敗もここに残る。 #}
 
-{{ config(materialized='table') }}
-
 with population as (
     select
         'population' as schema_name,

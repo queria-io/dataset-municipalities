@@ -1,8 +1,6 @@
 {# 自治体標準ODS「防災行政無線設置一覧」の生データ。
    pipelines/ods.py が日野市公開の CSV を標準キーに正規化して data/ods/emergency_radio.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/emergency_radio.ndjson',

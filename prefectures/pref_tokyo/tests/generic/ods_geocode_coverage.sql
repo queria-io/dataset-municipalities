@@ -13,7 +13,7 @@
 {% test ods_geocode_coverage(model, address='address', min_ratio=0.90) %}
 
 {%- set with_address = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null)" -%}
-{%- set with_geo = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null and geo_lat is not null)" -%}
+{%- set with_geo = "count(*) filter (where nullif(trim(" ~ address ~ "), '') is not null and geo_latitude is not null)" -%}
 
 select
     {{ with_address }} as address_rows,

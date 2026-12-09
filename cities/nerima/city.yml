@@ -1,6 +1,6 @@
-# 練馬区だけのテーブル（city_models の population・bosai・meta）の説明。scripts/generate.py が tabledoc.yml に足す
+# 練馬区だけのテーブル（city_models の population・disaster_prevention・meta）の説明。scripts/generate.py が tabledoc.yml に足す
 description: |-
-  population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、bosai スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を持ちます。出典は練馬区オープンデータサイト（CC BY 4.0）です。
+  population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、disaster_prevention スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を持ちます。出典は練馬区オープンデータサイト（CC BY 4.0）です。
 image: cover.png
 topics: [人口, 世帯, 町丁目, 防災, 避難, GIS]
 synonyms: [練馬区, ねりま, 練馬区オープンデータ, 住民基本台帳人口, 避難拠点, 防災井戸]
@@ -29,7 +29,7 @@ update_frequency: monthly
 schemas:
   - name: population
     title: 世帯と人口
-  - name: bosai
+  - name: disaster_prevention
     title: 防災設備
   - name: meta
     title: 取り込み記録

@@ -43,13 +43,13 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
         return False
 
 
-def cities_with_item(con: duckdb.DuckDBPyConnection, cities: list[str], item_id: str) -> list[str]:
+def cities_with_item(con: duckdb.DuckDBPyConnection, cities: list[str], table: str) -> list[str]:
     """Exclude older city catalogs that do not contain the requested table."""
     available = {
         name for (name,) in con.execute(
             "SELECT table_catalog FROM information_schema.tables "
             "WHERE table_schema = 'ods' AND table_name = ?",
-            [item_id],
+            [table],
         ).fetchall()
     }
     return [city for city in cities if city in available]
@@ -106,7 +106,7 @@ def registered_union(con, item, targets, pins, resolve=public_source) -> str:
         version, catalog, data_path = resolve(dataset, pins.get(dataset))
         alias = f"city_{index}"
         attach_version(con, alias, catalog, data_path)
-        table = f"{alias}.ods.{item['id']}"
+        table = f"{alias}.ods.{registry.table(item)}"
         total, valid = con.execute(
             f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ?) FROM {table}", [code]
         ).fetchone()
@@ -140,10 +140,10 @@ def main() -> None:
         union = registered_union(con, item, targets, pins)
     else:
         cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
-        cities = cities_with_item(con, cities, item["id"])
+        cities = cities_with_item(con, cities, registry.table(item))
         if not cities:
             raise SystemExit(f"no city published the {item['id']} table")
-        union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{item['id']}" for d in cities)
+        union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{registry.table(item)}" for d in cities)
         log.info("%s: %d cities", item["id"], len(cities))
     con.execute(f"COPY ({union}) TO '{BUILD}/{item['id']}.parquet' (FORMAT parquet)")
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])

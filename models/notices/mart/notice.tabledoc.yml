@@ -7,7 +7,7 @@ description: |-
 
   出典：各市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: kind

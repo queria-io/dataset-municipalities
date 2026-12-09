@@ -8,7 +8,7 @@ description: |-
   - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
   - 3: 定義書どおりで、共通コードも埋まっている
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: item

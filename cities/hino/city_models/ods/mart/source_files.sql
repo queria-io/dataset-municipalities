@@ -10,5 +10,5 @@ select
     facility_joined,
     url,
     page,
-    fetched_at
+    fetched_at as retrieved_at
 from {{ ref('stg_source_files') }}

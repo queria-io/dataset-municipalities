@@ -3,8 +3,6 @@
    ネスト構造（organization / resources / tags / groups / extras）は JSON 型のまま保持し、
    展開・型変換は stg 以降で行う。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/catalog/packages.ndjson',

@@ -1,7 +1,5 @@
 {# 取り込みの実行結果。pipelines/ods.py が data/ods/source_files.ndjson に書く。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/source_files.ndjson',

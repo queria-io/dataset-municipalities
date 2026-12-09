@@ -19,6 +19,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities import registry  # noqa: E402
+# The two columns Queria adds to the definition's columns are written by build_city.py under their
+# Japanese names; the stg model gives them public names.
+STG_RENAME = 'select * rename ("出典URL" as source_url, "直した箇所" as corrections) from {{{{ ref(\'{raw}\') }}}}\n'
 HEADER = "{# scripts/generate.py が書いたファイル。直すときはスクリプトを直す #}\n"
 
 
@@ -59,24 +62,24 @@ def item_models(item: dict) -> None:
     write(base / f"raw/raw_{i}.sql",
           HEADER + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
           f"select * from read_parquet('build/ods_{i}.parquet')\n")
-    write(base / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
-    write(base / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(base / f"stg/stg_{i}.sql", HEADER + STG_RENAME.format(raw=f"raw_{i}"))
+    write(base / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
         "title": f"{item['name']}（標準形式）",
         "description": (
-            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
+            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。"
             "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
             "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
         ),
         "topics": [*topics(item), item["name"]],
         "columns": [
             *({"name": c["name"]} for c in item["columns"]),
-            {"name": "出典URL", "description": "元のファイルの URL"},
-            {"name": "直した箇所", "description": "この行で Queria が直した箇所のラベルのコード"},
+            {"name": "source_url", "description": "元のファイルの URL"},
+            {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],
     }
-    write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    write(base / f"mart/{registry.table(item)}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
     everyone = doc | {
         "title": f"{item['name']}（標準形式、全国の自治体）",
         "description": doc["description"].replace("自治体が公開した", "各自治体が公開した")
@@ -89,13 +92,13 @@ def theme(item: dict, table_doc: dict) -> None:
     """themes/<dataset>: the item's rows of every municipality, as a dataset of its own."""
     i, name = item["id"], item["dataset"]
     base = ROOT / f"themes/{name}"
-    project(base, name, ["main"])
-    models = base / "models/main"
+    project(base, name, ["ods"], standard_tables=["ods.*"])
+    models = base / "models/ods"
     write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全自治体の ods から集めた行 #}\n\n"
           f"select * from read_parquet('build/{i}.parquet')\n")
     write(models / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
-    write(models / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
-    write(models / f"mart/{i}.tabledoc.yml", yaml.safe_dump(table_doc, allow_unicode=True, sort_keys=False))
+    write(models / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(models / f"mart/{registry.table(item)}.tabledoc.yml", yaml.safe_dump(table_doc, allow_unicode=True, sort_keys=False))
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
@@ -104,7 +107,7 @@ def theme(item: dict, table_doc: dict) -> None:
             f"各自治体が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
             "都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\n"
             "どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
-            "出典：各自治体が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
+            "出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。"
         ),
         "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
@@ -130,20 +133,23 @@ runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
 ''')
 
 
-def project(base: Path, name: str, schemas: list[str]) -> None:
+def project(base: Path, name: str, schemas: list[str], standard_tables: list[str] = ()) -> None:
     """The dbt project and profile of a dataset directory two levels below the root.
 
+    Public names drop the schema, dataset and layer from a mart model's name (public_names), and
+    standard_tables are the tables that keep the names of the standard they copy.
     A municipality's own tables, besides the items, are in city_models/ with their macros in
     macros/ and their tests in tests/; fetch.py gets the files they read.
     """
     own = sorted(d.name for d in (base / "city_models").glob("*") if d.is_dir())
-    schemas = schemas + own
+    schemas = list(dict.fromkeys(schemas + own))
     paths = ('model-paths: ["models", "city_models"]\n'
              'macro-paths: ["../../shared/macros", "macros"]\n'
              'test-paths: ["tests"]') if own else (
              'model-paths: ["models"]\n'
              'macro-paths: ["../../shared/macros"]')
     extensions = "httpfs, ducklake, sqlite, spatial" if own else "httpfs, ducklake, sqlite"
+    standard = ("\n  standard_tables: [" + ", ".join(f'"{t}"' for t in standard_tables) + "]") if standard_tables else ""
     layers = "".join(f"""
     {schema}:
       raw:
@@ -156,6 +162,8 @@ version: "1.0.0"
 profile: "{name}"
 {paths}
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true{standard}
 models:
   {name}:
     +database: {name}
@@ -189,7 +197,7 @@ def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
     item_names = [item["name"] for item in all_items]
     base = ROOT / registry.directory(m) / name
-    project(base, name, ["ods", "checks", "notices"])
+    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*"])
     prefecture = registry.is_prefecture(m["lg_code"])
     place = m["name"] if prefecture else m["prefecture"] + m["name"]
     notices = (

@@ -5,11 +5,14 @@ profile: "municipal_open_data_list"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   municipal_open_data_list:
     +database: municipal_open_data_list
     +materialized: table
-    main:
+    ods:
       raw:
         +materialized: ephemeral
       stg:

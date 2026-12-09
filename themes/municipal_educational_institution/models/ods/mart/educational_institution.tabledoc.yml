@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 教育機関一覧（標準形式、全国の自治体）
+description: '各自治体が公開した「教育機関一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえたものです。Queria
+  が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+
+  元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+
+  全国の都道府県・市区町村の行をまとめたテーブルです。'
+topics:
+- 自治体標準オープンデータセット
+- 教育機関一覧
+columns:
+- name: 学校コード
+- name: 学校種
+- name: 都道府県番号
+- name: 設置区分
+- name: 設置者情報
+- name: 本分校
+- name: 本校学校コード
+- name: 本校学校名
+- name: 学校名
+- name: 学校名カナ表記
+- name: 学校略称
+- name: 教育機関_学校所在地_市区町村
+- name: 教育機関_学校所在地_町字
+- name: 教育機関_学校所在地_番地以下
+- name: 郵便番号
+- name: 緯度
+- name: 経度
+- name: 連絡先名称
+- name: 連絡先電話番号
+- name: 属性情報設定年月日
+- name: 属性情報廃止年月日
+- name: 旧学校調査番号
+- name: 移行後の学校コード
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

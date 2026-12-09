@@ -5,7 +5,7 @@ description: |-
 
   fixed が true の違いは、Queria が ods スキーマのテーブルで直しています。元のファイルは変えていません。
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: item
