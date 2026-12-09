@@ -463,3 +463,19 @@ def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
         ("chiban_format", 2, True),
         ("parcel_town_unmapped", 1, False),
     ]
+
+
+def test_shiriuchi_uses_confirmed_town_codes_and_excludes_unnumbered_land(monkeypatch):
+    from scripts.build_city import judge_item, load_items
+
+    data = shp_zip(["大字コード", "本番", "枝番"], [
+        ["000001", "56", "1"], ["000007", "163", "1"], ["000005", "筆界未定地", "3"],
+        ["999999", "P", "3"], ["000009", "2", "1"],
+    ])
+    item = next(item for item in load_items() if item["id"] == "chiban")
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data)
+
+    _, result = judge_item({"lg_code": "013331"}, item, date(2026, 12, 9))
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("字中ノ川", "56-1"), ("字涌元", "163-1")]
+    assert [(i.label, i.count) for i in result.issues] == [("parcel_town_unmapped", 1)]

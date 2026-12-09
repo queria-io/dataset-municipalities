@@ -78,6 +78,9 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
     if "towns" not in layout:
         return
     t = layout["towns"]
+    if "names" in t:
+        layout["towns"] = t["names"]
+        return
     towns_data = download_parcel_input(t, t["format"]) if "url" in t else data
     layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
                                         member=t.get("member", ""), layer=t.get("layer", ""),

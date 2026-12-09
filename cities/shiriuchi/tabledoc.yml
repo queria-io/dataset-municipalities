@@ -11,7 +11,12 @@ description: '北海道知内町が公開している自治体標準オープン
 
 
   出典：知内町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  [知内町 地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)
+  （知内町、CC BY 4.0）を Queria が加工したものです。 大字コードを町の指定緊急避難場所と地番で照合して町字名を付け、地番と座標形式をそろえました。
+  筆の輪郭を保てる場合に自己接触を補正しています。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
