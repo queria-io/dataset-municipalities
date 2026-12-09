@@ -1,0 +1,17 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_residential_address
+title: 住居表示（全国の自治体）
+description: '各市区町村が公開した「住居表示」を、共通の列（町名・街区符号・住居番号・枝番・座標）にそろえ、全国分を 1 つのテーブルにまとめたデータセットです。収録している市区町村と各行の出典、利用条件は収録テーブルで確認できます。
+
+
+  中野区の行は、中野区が CC BY 4.0 で公開する「住居表示台帳図」 （https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67）を
+  Queria が加工したものです。'
+topics:
+- 住所
+- 住居番号
+- GIS
+- オープンデータ
+- 住居表示
+language: ja
+licenses:
+- CC-BY-4.0

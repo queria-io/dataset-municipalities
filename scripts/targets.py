@@ -136,7 +136,7 @@ def rows(portal: str, seen: dict) -> list[dict]:
 
 
 def main(portal: str, prefecture: str | None = None, city: str | None = None, own: str = "") -> None:
-    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    items = registry.items(catalog_only=True)
     seen = found(portal, prefecture, city, own, items)
     print(f"  {len(seen)} municipalities, {add(rows(portal, seen))} added", flush=True)
     for item in items:
@@ -146,7 +146,7 @@ def main(portal: str, prefecture: str | None = None, city: str | None = None, ow
 def prefectures() -> None:
     """Add each prefecture with the catalog that has the most of its items (a prefecture is
     often on its own catalog and on a regional one too)."""
-    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    items = registry.items(catalog_only=True)
     best: dict[str, tuple[int, dict]] = {}
     # A catalog that answers only from Japan (portals.csv runner) is searched there first
     remote = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"]}

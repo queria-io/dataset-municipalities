@@ -2,6 +2,7 @@ description: >-
   residential スキーマには、中野区の住居表示台帳図から整理した住居番号点、街区符号表示点、フロンテージ区切り点を収録しています。
   出典は中野区の「住居表示台帳図」（CC BY 4.0）です。Queria が加工しています。
   取り込んだ配布ファイルは residential.source_file で確認できます。
+  ods.residential_address は街区符号表示点で町丁目名と街区符号を確認した住居番号点を共通形式で収録します。
 topics:
 - 住居表示
 - GIS

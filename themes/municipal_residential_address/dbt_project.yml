@@ -1,0 +1,16 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_residential_address"
+version: "1.0.0"
+profile: "municipal_residential_address"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  municipal_residential_address:
+    +database: municipal_residential_address
+    +materialized: table
+    main:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

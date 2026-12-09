@@ -30,7 +30,7 @@ def write(path: Path, text: str) -> None:
 def items() -> list[dict]:
     return [
         item | {"columns": list(csv.DictReader(open(ROOT / f"items/{item['id']}.columns.csv")))}
-        for item in yaml.safe_load((ROOT / "items/items.yml").read_text())
+        for item in registry.items()
     ]
 
 
@@ -45,6 +45,16 @@ def topics(item: dict) -> list[str]:
 
 def item_models(item: dict) -> None:
     i = item["id"]
+    if "city_codes" in item:
+        theme(item, {
+            "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
+            "title": f"{item['name']}（全国の市区町村）",
+            "description": item["table_description"],
+            "topics": [*topics(item), item["name"]],
+            "columns": [{"name": column["name"], "description": column["description"]}
+                        for column in item["columns"]],
+        })
+        return
     base = ROOT / "models/ods"
     write(base / f"raw/raw_{i}.sql",
           HEADER + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
@@ -100,6 +110,11 @@ def theme(item: dict, table_doc: dict) -> None:
         "language": "ja",
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
     }
+    if "city_codes" in item:
+        doc["description"] = (
+            f"各市区町村が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
+            "収録している市区町村と各行の出典、利用条件は収録テーブルで確認できます。"
+        )
     if source_note := item.get("source_note"):
         doc["description"] += "\n\n" + source_note
     for attribution in item.get("source_attributions", {}).values():
@@ -239,8 +254,9 @@ def main() -> None:
     all_items = items()
     for item in all_items:
         item_models(item)
+    catalog_items = [i for i in all_items if "city_codes" not in i]
     for m in registry.targets():
-        city(m, all_items)
+        city(m, catalog_items)
 
 
 if __name__ == "__main__":

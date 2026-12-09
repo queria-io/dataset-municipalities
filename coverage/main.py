@@ -31,7 +31,7 @@ CITY_CATALOG = os.environ.get(
 
 
 def copy_reference(con: duckdb.DuckDBPyConnection) -> None:
-    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    items = registry.items(catalog_only=True)
     labels = yaml.safe_load((ROOT / "labels.yml").read_text())
     con.execute("CREATE TABLE item (item VARCHAR, ods_no INTEGER, name VARCHAR)")
     con.executemany("INSERT INTO item VALUES (?, ?, ?)", [[i["id"], i.get("ods_no"), i["name"]] for i in items])

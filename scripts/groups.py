@@ -16,6 +16,7 @@ SIZE = 50
 DOMESTIC_SCHEDULED = {"tokyo_nakano"}
 # These datasets are built by a workflow of their own (.github/workflows/pref-tokyo.yml).
 OWN_WORKFLOW = {"pref_tokyo"}
+DOMESTIC_THEMES = {"municipal_residential_address"}
 
 
 def local_cities() -> set[str]:
@@ -36,6 +37,11 @@ def main() -> None:
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
     print(f"groups={json.dumps(groups)}")
     print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
+    themes = sorted(
+        f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
+        if d.is_dir() and d.name not in DOMESTIC_THEMES
+    )
+    print(f"themes={' '.join(themes)}")
 
 
 if __name__ == "__main__":

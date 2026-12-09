@@ -17,6 +17,12 @@ def _read(name: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def items(*, catalog_only: bool = False) -> list[dict]:
+    """Items discovered from catalogs or built from designated city models."""
+    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    return [item for item in items if not catalog_only or "city_codes" not in item]
+
+
 def is_prefecture(lg_code: str) -> bool:
     """A prefecture's lg_code has 000 after the prefecture's two digits (130001)."""
     return lg_code[2:5] == "000"
@@ -32,12 +38,14 @@ def names() -> list[dict]:
 
 
 def listed() -> list[dict]:
-    """Municipalities no catalog search found, but an item names a file of (items.yml sources).
-    They are built with no catalog: only the listed files are read. Those another repository
+    """Municipalities that an item lists in items.yml, independently of catalog search.
+    They are built with no catalog. Those another repository
     builds (names_manual.csv elsewhere) are left to it."""
-    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
     elsewhere = {r["lg_code"] for r in _read("names_manual.csv") if r["elsewhere"]}
-    codes = {s["lg_code"] for item in items for s in item.get("sources", [])} - elsewhere
+    all_items = items()
+    codes = {s["lg_code"] for item in all_items for s in item.get("sources", [])}
+    codes.update(code for item in all_items for code in item.get("city_codes", []))
+    codes -= elsewhere
     return [{"lg_code": c, "portal": "", "portal_organization": ""} for c in sorted(codes)]
 
 

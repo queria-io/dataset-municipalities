@@ -1,0 +1,18 @@
+name,description
+local_government_code,全国地方公共団体コード（例：131148 は東京都中野区）
+town_name,自治体資料の町名・丁目（例：中野一丁目）
+block_number,住居表示の街区符号（例：住所が中野一丁目1番2号なら1）
+residence_number,住居表示の住居番号の本番（例：住所が中野一丁目1番2号なら2）
+residence_branch_number,住居番号の枝番（例：2号の3なら3）。枝番が無いときはNULL
+longitude,住居番号点の経度（JGD2011・十進度）
+latitude,住居番号点の緯度（JGD2011・十進度）
+source_block_id,自治体資料内で街区の形状と住居番号点を対応付ける識別子
+frontage_hull_wkt,街区の照合に使う点の凸包（WKT）
+frontage_hull_crs,街区の凸包の座標参照系（例：EPSG:6677）
+candidate_town_names,台帳上の街区に対応しうる町名・丁目の候補
+source_url,この行を作るために利用した自治体資料の公開ページ
+license,自治体資料の利用条件
+license_url,自治体資料の利用条件を確認できるページ
+source_date,自治体資料から読み取った基準日
+source_dataset,この行を取得した市区町村のQueriaデータセット（例：tokyo_nakano）
+source_version,集約時に読んだ市区町村データセットのFDLバージョンID
