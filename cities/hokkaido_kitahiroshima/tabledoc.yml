@@ -11,7 +11,12 @@ description: '北海道北広島市が公開している自治体標準オープ
 
 
   出典：北広島市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
+  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
