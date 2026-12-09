@@ -61,3 +61,8 @@ def test_the_subject_is_read_from_the_notice_text():
     body = "207\n　幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）の制限付一般競争入札執行に伴う案件の\n公表について"
     assert notices.subject_of(body) == "幹線市道Ⅰ-10 号線舗装補修工事（8-1）（電子入札案件）"
     assert notices.subject_of("１ 件名　消防用ホース（消防団用）\n２ 数量") == "消防用ホース（消防団用）"
+
+
+def test_a_date_that_is_not_on_the_calendar_is_left_empty():
+    assert notices.first_date(notices.PUBLISHED, "更新日 0164年33月21日") == ""
+    assert notices.first_date(notices.PUBLISHED, "更新日：令和8年2月30日") == ""

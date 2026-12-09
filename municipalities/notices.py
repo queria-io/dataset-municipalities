@@ -9,6 +9,7 @@ import re
 import time
 import urllib.parse
 from dataclasses import asdict, dataclass, replace
+from datetime import date
 
 import io
 import json
@@ -97,10 +98,14 @@ def breadcrumb(page: str) -> str:
 
 
 def to_date(m: re.Match) -> str:
+    """The date as YYYY-MM-DD; empty when it is not a calendar date (a page's typo)."""
     era, year, month, day, y, mo, d = m.groups()[-7:]
     if era:
-        return f"{ERA[era] + (1 if year == '元' else int(year)):04d}-{int(month):02d}-{int(day):02d}"
-    return f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
+        y, mo, d = ERA[era] + (1 if year == "元" else int(year)), month, day
+    try:
+        return date(int(y), int(mo), int(d)).isoformat()
+    except ValueError:
+        return ""
 
 
 def first_date(pattern: re.Pattern, body: str) -> str:
