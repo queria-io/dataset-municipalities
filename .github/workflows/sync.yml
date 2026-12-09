@@ -32,7 +32,6 @@ jobs:
         run: |
           # 市区町村を 50 ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
           python3 scripts/groups.py >> "$GITHUB_OUTPUT"
-          echo "themes=$(ls themes | sed 's|^|themes/|' | xargs)" >> "$GITHUB_OUTPUT"
 
   notices:
     # 入札・プロポーザル・補助金の巡回。市区町村ごとのデータセットはここから自分の行を写す

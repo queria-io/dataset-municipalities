@@ -225,3 +225,16 @@
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
+
+- id: residential_address
+  dataset: municipal_residential_address
+  name: 住居表示
+  city_codes: ['131148']
+  basis: 共通の列（町名・街区符号・住居番号・枝番・座標）にそろえ
+  topics: [住所, 住居番号, GIS]
+  source_note: >-
+    中野区の行は、中野区が CC BY 4.0 で公開する「住居表示台帳図」
+    （https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67）を Queria が加工したものです。
+  table_description: >-
+    自治体が公開する住居表示台帳から、住居番号に対応する地点と、街区を照合するための形状をまとめたテーブルです。
+    収録している自治体は local_government_code、利用した市区町村データセットのバージョンは source_version で確認できます。

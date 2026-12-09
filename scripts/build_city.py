@@ -37,7 +37,7 @@ NOTICES_CATALOG = os.environ.get(
 def load_items() -> list[dict]:
     return [
         item | {"columns": list(csv.DictReader(open(ROOT / f"items/{item['id']}.columns.csv")))}
-        for item in yaml.safe_load((ROOT / "items/items.yml").read_text())
+        for item in registry.items(catalog_only=True)
     ]
 
 

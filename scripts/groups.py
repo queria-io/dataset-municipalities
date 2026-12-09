@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZE = 50
 # These datasets are built by a dedicated schedule on a domestic machine.
 DOMESTIC_SCHEDULED = {"tokyo_nakano"}
+DOMESTIC_THEMES = {"municipal_residential_address"}
 
 
 def local_cities() -> set[str]:
@@ -32,6 +33,11 @@ def main() -> None:
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
     print(f"groups={json.dumps(groups)}")
     print(f"local={' '.join(f'cities/{c}' for c in cities if c in local)}")
+    themes = sorted(
+        f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
+        if d.is_dir() and d.name not in DOMESTIC_THEMES
+    )
+    print(f"themes={' '.join(themes)}")
 
 
 if __name__ == "__main__":

@@ -22,8 +22,6 @@ import urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import yaml
-
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities import catalog, judge, registry  # noqa: E402
@@ -79,7 +77,7 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
 
 
 def main(portal: str, prefecture: str | None = None, city: str | None = None) -> None:
-    items = yaml.safe_load((ROOT / "items/items.yml").read_text())
+    items = registry.items(catalog_only=True)
     url = portal.removeprefix(catalog.SITE)
     # One file per catalog; a website's open data pages each get their own
     name = urllib.parse.urlparse(url).netloc + (f"-{hashlib.sha1(url.encode()).hexdigest()[:8]}" if url != portal else "")

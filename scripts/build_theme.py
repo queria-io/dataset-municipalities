@@ -5,14 +5,19 @@ dataset (cities/<dataset>) from data.queria.io, or from CITY_CATALOG
 ({dataset} becomes the dataset's name) when trying it locally.
 """
 
+import csv
+import json
 import logging
 import os
 import sys
+import time
 from pathlib import Path
 
 import duckdb
-import yaml
 from dbt.cli.main import dbtRunner
+from fdl import layout, repo
+from fdl.stores import open_store
+from pyproj import CRS
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -22,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from municipalities import registry  # noqa: E402
 
 BUILD = Path("build")
+PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
 CITY_CATALOG = os.environ.get(
     "CITY_CATALOG", "ducklake:https://data.queria.io/datasets/queria/{dataset}/metadata.db"
 )
@@ -49,19 +55,97 @@ def cities_with_item(con: duckdb.DuckDBPyConnection, cities: list[str], item_id:
     return [city for city in cities if city in available]
 
 
+def literal(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def public_source(dataset: str, version_pin: str | None) -> tuple[str, str, str]:
+    store = open_store(f"{PUBLIC_DATASETS}/{dataset}/")
+    version = repo.head(store, "refs/heads/main")
+    if version is None:
+        raise ValueError(f"{dataset}: no published main version")
+    if version_pin is not None and version.id != version_pin:
+        raise ValueError(f"{dataset}: expected main {version_pin}, found {version.id}")
+    metadata = f"{store.url.rstrip('/')}/{layout.version_metadata(version)}"
+    return version.id, f"ducklake:{metadata}", repo.data_url(store)
+
+
+def attach_version(con, alias: str, catalog: str, data_path: str) -> None:
+    options = f"DATA_PATH {literal(data_path)}, OVERRIDE_DATA_PATH true, " if data_path else ""
+    statement = f"ATTACH {literal(catalog)} AS {alias} ({options}READ_ONLY)"
+    if not catalog.startswith("ducklake:https://"):
+        con.execute(statement)
+        return
+    # The public metadata can take a moment to become readable after main moves.
+    for delay in (2, 4, 8, 16, 32):
+        try:
+            con.execute(statement)
+            return
+        except duckdb.IOException:
+            log.info("%s: published catalog not readable yet, retrying in %ds", alias, delay)
+            time.sleep(delay)
+    con.execute(statement)
+
+
+def registered_union(con, item, targets, pins, resolve=public_source) -> str:
+    """Read a complete set of explicitly registered city tables at immutable versions."""
+    by_code = {target["lg_code"]: target["dataset"] for target in targets}
+    codes = sorted(set(item["city_codes"]))
+    if not codes or set(codes) - by_code.keys():
+        raise ValueError(f"{item['id']}: missing registered city datasets")
+    if set(pins) - {by_code[code] for code in codes}:
+        raise ValueError(f"{item['id']}: a pinned dataset is not registered")
+    with (ROOT / "items" / f"{item['id']}.columns.csv").open(encoding="utf-8") as schema:
+        columns = [column["name"] for column in csv.DictReader(schema)
+                   if column["name"] not in {"source_dataset", "source_version"}]
+    select_columns = ", ".join(columns)
+
+    parts = []
+    for index, code in enumerate(codes):
+        dataset = by_code[code]
+        version, catalog, data_path = resolve(dataset, pins.get(dataset))
+        alias = f"city_{index}"
+        attach_version(con, alias, catalog, data_path)
+        table = f"{alias}.ods.{item['id']}"
+        total, valid = con.execute(
+            f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ?) FROM {table}", [code]
+        ).fetchone()
+        if not total or total != valid:
+            raise ValueError(f"{dataset}: expected nonempty {table} with municipality code {code}")
+        con.execute(f"SELECT {select_columns} FROM {table} LIMIT 0")
+        if item["id"] == "residential_address":
+            for name, in con.execute(f"SELECT DISTINCT frontage_hull_crs FROM {table}").fetchall():
+                crs = CRS.from_user_input(name)
+                if not crs.is_projected or any(axis.unit_conversion_factor != 1 for axis in crs.axis_info):
+                    raise ValueError(f"{dataset}: {name} does not have projected coordinates in metres")
+        parts.append(
+            f"SELECT {select_columns}, {literal(dataset)} AS source_dataset, "
+            f"{literal(version)} AS source_version FROM {table}"
+        )
+        log.info("%s %s: %d rows at %s", item["id"], dataset, total, version)
+    return " UNION ALL BY NAME ".join(parts)
+
+
 def main() -> None:
     theme = Path.cwd().name
-    item = next(i for i in yaml.safe_load((ROOT / "items/items.yml").read_text()) if i["dataset"] == theme)
+    item = next(i for i in registry.items() if i["dataset"] == theme)
     BUILD.mkdir(exist_ok=True)
     con = duckdb.connect()
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
-    cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
-    cities = cities_with_item(con, cities, item["id"])
-    if not cities:
-        raise SystemExit(f"no city published the {item['id']} table")
-    union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{item['id']}" for d in cities)
+    targets = registry.targets()
+    if "city_codes" in item:
+        pins = json.loads(os.environ.get("CITY_VERSION_PINS", "{}"))
+        if not isinstance(pins, dict) or any(not isinstance(pin, str) or not pin for pin in pins.values()):
+            raise ValueError("CITY_VERSION_PINS must map dataset names to published version IDs")
+        union = registered_union(con, item, targets, pins)
+    else:
+        cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
+        cities = cities_with_item(con, cities, item["id"])
+        if not cities:
+            raise SystemExit(f"no city published the {item['id']} table")
+        union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{item['id']}" for d in cities)
+        log.info("%s: %d cities", item["id"], len(cities))
     con.execute(f"COPY ({union}) TO '{BUILD}/{item['id']}.parquet' (FORMAT parquet)")
-    log.info("%s: %d cities", item["id"], len(cities))
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
         raise SystemExit("dbt build failed")

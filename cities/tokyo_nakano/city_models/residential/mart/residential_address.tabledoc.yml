@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 住居表示の住居番号点（共通形式）
+description: >-
+  住居番号と建物が一意に対応する点に、街区符号表示点から町丁目名と街区符号を割り当てたものです。
+  街区のフロンテージ区切り点の凸包から街区符号表示点の代表点までの距離が5m以内で、
+  次に近い代表点との距離の差が3mを超え、台帳内の街区番号と街区符号が一致する住居番号点を収録します。
+  配布元の異なる自治体の住居番号点と合わせて使える共通形式です。
+sources:
+- residential_register
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+  description: 検査数字を含む6桁のコードです。中野区は131148です。
+- name: town_name
+  title: 町丁目名
+  description: 街区符号表示点が示す町丁目名です。丁目の漢数字は算用数字にそろえています。
+- name: block_number
+  title: 街区符号
+  description: 住居表示の「番」の番号です。例えば「中野四丁目8番1号」の「8」です。
+- name: residence_number
+  title: 住居番号
+  description: 住居表示の「号」の番号です。例えば「中野四丁目8番1号」の「1」です。
+- name: residence_branch_number
+  title: 補助番号
+  description: 同じ住居番号の中で建物や住戸を区別する番号です。補助番号のない住所はNULLです。
+- name: longitude
+  title: 経度
+  description: JGD2011（EPSG:6668）の経度です。
+- name: latitude
+  title: 緯度
+  description: JGD2011（EPSG:6668）の緯度です。
+- name: source_block_id
+  title: 配布元の街区識別子
+  description: 台帳の町丁目コードと内部の街区番号をコロンで連結した値です。中野区内で街区の照合に使います。
+- name: frontage_hull_wkt
+  title: フロンテージ区切り点の凸包
+  description: 街区のフロンテージ区切り点を囲む最小の凸形状をWKTで表したものです。
+- name: frontage_hull_crs
+  title: 凸包の座標参照系
+  description: JGD2011平面直角座標系第IX系（EPSG:6677）です。凸包の座標の単位はメートルです。
+- name: candidate_town_names
+  title: 街区の町丁目名の候補
+  description: 台帳上で同じ町丁目コードを使う街区符号表示点に記された町丁目名です。別の住居表示データの街区代表点との照合に使います。
+- name: source_url
+  title: 出典URL
+  description: 元の住居表示台帳図の配布ページです。
+- name: license
+  title: ライセンス
+  description: 元の住居表示台帳図の利用条件です。
+- name: license_url
+  title: ライセンスURL
+  description: クリエイティブ・コモンズ表示4.0国際の利用条件を確認できるページです。
+- name: source_date
+  title: 配布元のデータ作成基準日
+  description: 中野区が4つの配布ファイルに共通して記載するデータ作成基準日です。
