@@ -789,6 +789,22 @@ def test_layout_can_exclude_parcels_without_a_town_lookup_match():
     assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [("parcel_town_unmapped", "町字", 1)]
 
 
+def test_combined_town_and_lot_allows_hyphenated_lots_with_number_pattern():
+    data = shp_zip(["土地キー"], [["A-12-3"], ["A-12--3"], ["A-N"]])
+    layout = {
+        "town_code": "土地キー",
+        "chiban": ["土地キー"],
+        "town_chiban_separator": "-",
+        "towns": {"A": "新町"},
+    }
+    with pytest.raises(ValueError, match="Invalid combined town and parcel number"):
+        parcel.judge(ITEM, data, "ZIP", "403822", layout=layout)
+
+    layout["parcel_number_pattern"] = r"[0-9]+(?:-[0-9]+)*"
+    result = parcel.judge(ITEM, data, "ZIP", "403822", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("新町", "12-3")]
+
+
 def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
     data = shp_zip(
         ["SAFIELD001", "SAFIELD003", "SAFIELD004", "SAFIELD005"],

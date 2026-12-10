@@ -577,7 +577,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         if combined_index is not None:
             town_code, separator, chiban = _text(record[combined_index]).partition(combined_separator)
-            if not separator or not town_code.strip() or combined_separator in chiban:
+            repeated_separator = combined_separator in chiban and parcel_number_pattern is None
+            if not separator or not town_code.strip() or repeated_separator:
                 raise ValueError("Invalid combined town and parcel number")
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
