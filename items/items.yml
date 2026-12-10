@@ -116,6 +116,12 @@
     https://opendata.pref.saitama.lg.jp/datasets/3739: >-
       加須市が公開する[加須市 地番図（参考）](https://opendata.pref.saitama.lg.jp/datasets/3739)（公共データ利用規約 1.0）を Queria が加工したものです。
       字名コードを同梱の大字界と照合し、道・水の区画を除き、町字・地番・座標形式をそろえました。
+    https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
+      地番参考図は、静岡県のカタログで伊豆の国市が公開する
+      [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      同梱の町丁目コード表から大字名を付け、地番が記載された区画の座標を経緯度に変換しています。
+      市によると、一部の山間部には地番図がありません。
     https://opendata.pref.saitama.lg.jp/datasets/3520: >-
       越谷市が公開する[越谷市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3520)（公共データ利用規約 1.0）を Queria が加工したものです。
       同梱の大字界から町字を補い、本番と枝番を地番にそろえ、座標を経緯度に変換しました。
@@ -231,6 +237,11 @@
       as of January 1, 2026, published by Maebashi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja).
       Parcel boundaries and annotations were matched by the source parcel key, and town names were added from the accompanying oaza polygons.
       The displayed lot numbers from the source were retained, and coordinates were converted to longitude and latitude. The map is a city reference.
+    https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
+      Queria processed the [Izunokuni parcel reference map as of January 1, 2026](https://opendata.pref.shizuoka.jp/dataset/12612.html),
+      published by Izunokuni City through Shizuoka Prefecture's data catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria added oaza names from the included code table and converted the coordinates of numbered parcels to longitude and latitude.
+      The city reports that some mountainous areas are not covered.
     https://opendata.pref.saitama.lg.jp/datasets/3472: >-
       Queria processed the [Kawagoe City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3472)
       as of January 1, 2026, published by Kawagoe City under the Public Data License 1.0.
@@ -357,6 +368,9 @@
         page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3460', license: 公共データ利用規約 1.0}
     - {lg_code: '113654', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8794', format: ZIP, title: 小鹿野町
           地番参考図（令和8年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3374', license: 公共データ利用規約 1.0}
+    - {lg_code: '222259', url: 'https://opendata.pref.shizuoka.jp/fs/8/5/6/2/6/3/_/_____________R8.1.1________.zip',
+       format: ZIP, title: 伊豆の国市地番図（2026年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12612.html',
+       license: CC BY 4.0, modified: '2026-07-16'}
     - {lg_code: '122033', url: 'https://www.city.ichikawa.lg.jp/uploaded/attachment/45180.zip', format: ZIP, title: 市川市
           地籍図（令和8年1月1日時点）, page_url: 'https://www.city.ichikawa.lg.jp/page/4744.html', license: CC BY 4.0}
     - {lg_code: '222089', url: 'https://opendata.pref.shizuoka.jp/dataset/12868/resource/106707/%E5%9C%B0%E7%95%AA%E5%9B%B3%28R8.1.1%29.zip',
@@ -566,6 +580,8 @@
           code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [Z]}
     - {lg_code: '113433', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: Ooaza_poly,
           code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '222259', layer: 固定資産土地, town_code: 大字コード, town_code_width: 3, chiban: [表示文字列], wkt_precision: 10,
+       towns: {member: 町丁目コード.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '113654', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,
           code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [+]}
     - {lg_code: '122033', layer: 筆図形, town_code: AZACD, town_code_width: 10, chiban: [TIBAN], wkt_precision: 10, repair_self_touching_rings: true,
