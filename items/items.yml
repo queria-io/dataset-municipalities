@@ -56,6 +56,14 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.harp.lg.jp/opendata/dataset/2256.html: 恵庭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆界ポリゴンを
+      Queria が加工しました。原典の字名と数字地番を使い、座標を経緯度に変換しました。境界と面積を保てる自己接触の形状は補正しました。 [原典](https://www.harp.lg.jp/opendata/dataset/2256.html)
+    https://www.city.koshu.yamanashi.jp/docs/2026100600016/: 甲州市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を
+      Queria が加工しました。原典の大字名と小字名を結合し、数字地番を収録しました。平面直角座標系第VIII系から経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
+    https://www.town.koryo.nara.jp/0000004178.html: 広陵町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を
+      Queria が加工しました。数字地番のある筆ポリゴンを収録し、別レイヤーの地番注記点は対象外としました。座標を経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.town.koryo.nara.jp/0000004178.html)
+    https://www.city.kama.lg.jp/soshiki/10/38756.html: 嘉麻市が[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する2026年1月1日時点の地番図を
+      Queria が加工しました。同梱の大字コード表で町字を付け、数字地番を収録しました。地番として確認できなかった原典の値97777は除外し、座標を経緯度に変換しました。 [嘉麻市字図（地番現況図）情報の筆界データ](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
     https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
       龍ケ崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する地番図と字コード表を Queria が加工しました。
       公式の筆界線から面を作成し、数字地番の注記と、公式の字コード表で名称を確認した町字を付けました。
@@ -330,6 +338,23 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.harp.lg.jp/opendata/dataset/2256.html: Queria processed Eniwa City's parcel boundaries as of January
+      1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot
+      numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired
+      where the boundary and area could be preserved. [Source](https://www.harp.lg.jp/opendata/dataset/2256.html)
+    https://www.city.koshu.yamanashi.jp/docs/2026100600016/: Queria processed Koshu City's parcel map as of January
+      1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names combine the source's
+      oaza and koaza names. Numeric lot numbers were retained. Coordinates were converted from Japan Plane Rectangular
+      CS VIII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+      [Source](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
+    https://www.town.koryo.nara.jp/0000004178.html: Queria processed Koryo Town's parcel map as of January 1, 2026,
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Polygon features with numeric lot numbers
+      were retained. Annotation points in a separate layer were excluded. Coordinates were converted to longitude and
+      latitude, and self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.town.koryo.nara.jp/0000004178.html)
+    https://www.city.kama.lg.jp/soshiki/10/38756.html: Queria processed Kama City's parcel map as of January 1, 2026,
+      published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the supplied
+      code table. Numeric lot numbers were retained, with the unverified source value 97777 excluded. Coordinates were
+      converted to longitude and latitude. [Kama City parcel boundaries](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
     https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
       Queria processed Ryugasaki City's parcel map and town code table published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Queria built polygons from official parcel boundary lines and assigned numeric lot numbers and town names verified against the official code table.
@@ -627,6 +652,47 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: 012319
+      url: https://www.harp.lg.jp/opendata/dataset/2256/resource/8999/%E3%80%90%E6%81%B5%E5%BA%AD%E5%B8%82%E3%80%91R8.1.1%E7%AD%86%E7%95%8C%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3.zip
+      format: ZIP
+      title: 恵庭市 R8.1.1筆界ポリゴン
+      page_url: https://www.harp.lg.jp/opendata/dataset/2256.html
+      license: CC BY 4.0
+      parts:
+      - url: https://www.harp.lg.jp/opendata/dataset/2256/resource/8999/%E3%80%90%E6%81%B5%E5%BA%AD%E5%B8%82%E3%80%91R8.1.1%E7%AD%86%E7%95%8C%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3.zip
+        sha256: ea3a72346da827a749f69e72f01af34891482f0d25f3d088096b34cf04c7ac37
+        invalid_parcels: []
+    - lg_code: '192139'
+      url: https://www.city.koshu.yamanashi.jp/docs/2026100600016/file_contents/file_20261062131229_1.zip
+      format: ZIP
+      title: 甲州市 地番図データ（2026年1月1日時点）
+      page_url: https://www.city.koshu.yamanashi.jp/docs/2026100600016/
+      license: CC BY 4.0
+      crs: EPSG:6676
+      parts:
+      - url: https://www.city.koshu.yamanashi.jp/docs/2026100600016/file_contents/file_20261062131229_1.zip
+        sha256: 2e09e5ed0691f26f4619f737bbf253148538358a0f313bc06c99194fc75499e7
+        invalid_parcels: []
+    - lg_code: '294268'
+      url: https://www.town.koryo.nara.jp/cmsfiles/contents/0000004/4178/chiban%2820260101%29.zip
+      format: ZIP
+      title: 広陵町 地番図（2026年1月1日時点）
+      page_url: https://www.town.koryo.nara.jp/0000004178.html
+      license: CC BY 4.0
+      parts:
+      - url: https://www.town.koryo.nara.jp/cmsfiles/contents/0000004/4178/chiban%2820260101%29.zip
+        sha256: 1c9721eb1f6ab7d6eade710ec2b963718a963f3baca55532bb0c9012ca532b2c
+        invalid_parcels: []
+    - lg_code: '402273'
+      url: https://www.city.kama.lg.jp/uploaded/attachment/26685.zip
+      format: ZIP
+      title: 嘉麻市 地番図（2026年1月1日時点）
+      page_url: https://www.city.kama.lg.jp/soshiki/10/38756.html
+      license: CC BY 2.1 JP
+      parts:
+      - url: https://www.city.kama.lg.jp/uploaded/attachment/26685.zip
+        sha256: b7214cb9f8f161737eeddca92230e0a786259518561300259b7b952b6dad20b4
+        invalid_parcels: []
     - lg_code: '082082'
       url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/shapetibannzu.zip
       page_url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html
@@ -1261,6 +1327,38 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: 012319
+      town_code: 字名
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+    - lg_code: '192139'
+      town_code:
+      - 大字名
+      - 小字名
+      town_separator: ''
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+    - lg_code: '294268'
+      layer: fude_R8_cnv
+      town_code: Aza
+      chiban:
+      - Chiban
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+    - lg_code: '402273'
+      town_code: 大字
+      wkt_precision: 10
+      towns:
+        member: 大字コード表.csv
+        format: CSV
+        code: 大字コード
+        name: 大字名称
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      non_parcel_main_numbers:
+      - '97777'
     - lg_code: '082082'
       layer: 固定資産地番
       parcel_boundary_layer: 固定資産境界

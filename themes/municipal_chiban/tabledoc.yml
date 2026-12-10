@@ -14,6 +14,14 @@ description:
     秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529) の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一したものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
     加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式を統一しています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
+    恵庭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆界ポリゴンを Queria が加工しました。原典の字名と数字地番を使い、座標を経緯度に変換しました。境界と面積を保てる自己接触の形状は補正しました。 [原典](https://www.harp.lg.jp/opendata/dataset/2256.html)
+
+    甲州市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を Queria が加工しました。原典の大字名と小字名を結合し、数字地番を収録しました。平面直角座標系第VIII系から経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
+
+    広陵町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を Queria が加工しました。数字地番のある筆ポリゴンを収録し、別レイヤーの地番注記点は対象外としました。座標を経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.town.koryo.nara.jp/0000004178.html)
+
+    嘉麻市が[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する2026年1月1日時点の地番図を Queria が加工しました。同梱の大字コード表で町字を付け、数字地番を収録しました。地番として確認できなかった原典の値97777は除外し、座標を経緯度に変換しました。 [嘉麻市字図（地番現況図）情報の筆界データ](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
+
     龍ケ崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する地番図と字コード表を Queria が加工しました。 公式の筆界線から面を作成し、数字地番の注記と、公式の字コード表で名称を確認した町字を付けました。
 
     高崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://www.city.takasaki.gunma.jp/page/3130.html)を Queria が加工したものです。 引出線と注記を注記IDで結び、引出線のある地番は筆側の端点で、ほかの地番は注記点で筆ポリゴンに対応付けました。 [市の仕様書](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf)の大字コード表を使い、単一の数字地番が対応する筆を収録しました。 JGD2011平面直角座標系第IX系から経緯度に変換しました。原典は参考図で、境界や権利関係の証明、求積には使えません。
@@ -128,6 +136,14 @@ description:
 
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/3529). The land parcel boundaries and the oaza boundaries are joined by the oaza code, and Queria standardized the columns and the coordinate format. A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.
     The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+
+    Queria processed Eniwa City's parcel boundaries as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.harp.lg.jp/opendata/dataset/2256.html)
+
+    Queria processed Koshu City's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names combine the source's oaza and koaza names. Numeric lot numbers were retained. Coordinates were converted from Japan Plane Rectangular CS VIII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
+
+    Queria processed Koryo Town's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Polygon features with numeric lot numbers were retained. Annotation points in a separate layer were excluded. Coordinates were converted to longitude and latitude, and self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.town.koryo.nara.jp/0000004178.html)
+
+    Queria processed Kama City's parcel map as of January 1, 2026, published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the supplied code table. Numeric lot numbers were retained, with the unverified source value 97777 excluded. Coordinates were converted to longitude and latitude. [Kama City parcel boundaries](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
 
     Queria processed Ryugasaki City's parcel map and town code table published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria built polygons from official parcel boundary lines and assigned numeric lot numbers and town names verified against the official code table.
 
