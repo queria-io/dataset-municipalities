@@ -19,7 +19,7 @@ ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATU
          'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
 
 
-def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=()):
+def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=(), point_only_rows=()):
     """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
@@ -32,6 +32,8 @@ def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, n
                 for i, r in enumerate(records * 3 if kind == shapefile.POINT else records):
                     if i in null_rows:
                         w.null()
+                    elif i in point_only_rows:
+                        w.poly([[(-28000, -36000)]])
                     elif kind == shapefile.POINT:
                         w.point(-27995, -35995)
                     else:
@@ -51,6 +53,23 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert (row["町字"], row["地番"], row["_fixes"]) == ("東１丁目", "12-3", ["chiban_format"])
     lng, lat = map(float, row["形状"].split("((")[1].split(",")[0].split())
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
+
+
+def test_numbered_parcels_keep_only_valid_polygon_rows_with_a_town():
+    towns = parcel.town_names(
+        "1010001,日下町\n1010002,向江田町\n".encode("cp932"), "CSV", "字コード", "字名",
+        code_width=8, field_names=["字コード", "字名"],
+    )
+    data = shp_zip(
+        ["C1", "C2"], [["01010001", "12-3"], ["01010002", "20"], ["01010001", "21"], ["01010001", "R-5"]],
+        null_rows=(1,), point_only_rows=(2,),
+    )
+    layout = {"town_code": "C1", "chiban": ["C2"], "towns": towns, "town_code_width": 8,
+              "parcel_number_pattern": "[0-9]+(?:-[0-9]+)*", "skip_invalid_geometry": True}
+    result = parcel.judge(ITEM, data, "ZIP", "342092", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("日下町", "12-3")]
+    assert result.rows[0]["形状"].startswith("POLYGON (")
+    assert [(i.label, i.count) for i in result.issues] == [("parcel_geometry_invalid", 2)]
 
 
 @pytest.mark.parametrize("empty_polygon", [False, True])

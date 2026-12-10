@@ -75,6 +75,13 @@
       地番のない区画と、本番欄が「#」で始まり地番としての意味を確認できない区画を除いています。
       [日置市の住所表示](https://www.city.hioki.kagoshima.jp/shimin/shisejoho/gaiyo/gaiyo/jushohyoji.html)
       [日置市の規則に記載された町字名](https://www.city.hioki.kagoshima.jp/reiki/reiki_honbun/r359RG00001440.html)
+    https://hiroshima-opendata.dataeye.jp/datasets/6310: >-
+      三次市の地番参考図は、三次市が2026年1月1日に公開した
+      [地番図と字名称一覧](https://hiroshima-opendata.dataeye.jp/datasets/6310)
+      （[公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)）を Queria が加工したものです。
+      字コードに町字名を付け、JGD2000平面直角座標系第III系の筆界を経緯度に変換しました。
+      数字の本番・枝番を持ち、有効な筆界を作れる行を収録します。
+      原典の注意に従い、土地の権利関係の確認には使用できません。
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -172,6 +179,14 @@
       unverified # prefix in the main lot number field are excluded.
       [Official address list](https://www.city.hioki.kagoshima.jp/shimin/shisejoho/gaiyo/gaiyo/jushohyoji.html)
       [Official town names in city regulations](https://www.city.hioki.kagoshima.jp/reiki/reiki_honbun/r359RG00001440.html)
+    https://hiroshima-opendata.dataeye.jp/datasets/6310: >-
+      Queria processed the [parcel map and town-name lookup](https://hiroshima-opendata.dataeye.jp/datasets/6310)
+      published by Miyoshi City on January 1, 2026 under the
+      [Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0).
+      Town names come from the published code table. Parcel boundaries were converted from
+      JGD2000 / Japan Plane Rectangular CS III to longitude and latitude. The table includes
+      numeric parcel numbers and branches with valid parcel boundaries.
+      The source is for reference and cannot be used to establish property rights.
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       The parcel number reference map of the 23 wards of Tokyo is the
       [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -437,6 +452,9 @@
     - {lg_code: '113859', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9184',
        format: ZIP, title: 上里町 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/resources/9184',
        license: 公共データ利用規約 1.0, modified: '2026-01-01'}
+    - {lg_code: '342092', url: 'https://hiroshima-opendata.dataeye.jp/resource_download/26472',
+       format: ZIP, title: 三次市 地番図（2026年1月1日公開）, page_url: 'https://hiroshima-opendata.dataeye.jp/datasets/6310',
+       license: 公共データ利用規約 1.0, modified: '2026-01-01'}
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
@@ -505,6 +523,20 @@
           '409': 吹上町与倉
           '410': 吹上町湯之浦
           '411': 吹上町和田
+    - lg_code: '342092'
+      town_code: C1
+      town_code_width: 8
+      chiban: [C2]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_invalid_geometry: true
+      skip_unmapped_town: true
+      wkt_precision: 10
+      towns:
+        url: https://hiroshima-opendata.dataeye.jp/resource_download/26473
+        format: CSV
+        code: 字コード
+        name: 字名
+        field_names: [字コード, 字名]
     - {lg_code: '016314', town_code: 字名, chiban: [本番, 枝番],
        non_parcel_main_numbers: ['0', '9999'], wkt_precision: 10,
        repair_self_touching_rings: true, repair_nested_shells: true}
