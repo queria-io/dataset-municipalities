@@ -71,6 +71,13 @@
       同梱の地番情報テーブルで筆ポリゴンと地番を対応付け、大字界から町字名を付けています。
       同じ筆に複数の地番が記載されている場合は、原典の対応を保持します。
       地番のない区画を除き、境界と面積を保てる自己接触を補正しています。
+    https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data: >-
+      射水市の地番参考図は、市が公開する[地番参考図（2026年1月1日時点）](https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      同梱の名称字表を使って大字名を付け、座標を経緯度に変換しています。
+      数字の本番と枝番で構成される地番を収録し、道路や水路などの表示と、地番として照合できていない文字付きの表記を除いています。
+      境界線と面積を保てる自己接触の輪郭は、外側と内側のリングへ分けています。
+      地番の概略配置を示す資料です。境界や権利関係の確認、面積計算、証明を目的とする申請には使えません。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -202,6 +209,13 @@
       Queria links the lot numbers to the polygons using the enclosed table and obtains town names from the oaza boundaries.
       All source assignments are kept when a polygon has more than one lot number.
       Queria excludes features without lot numbers and repairs self-touching contours where their boundaries and area can be preserved.
+    https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data: >-
+      Queria processed the [Imizu parcel reference map as of January 1, 2026](https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data),
+      published by Imizu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria added oaza names from the included table and converted the coordinates to longitude and latitude.
+      The dataset includes numeric main and branch lot numbers and excludes labels for roads and waterways, as well as labels with letters or kana that have not been verified as lot numbers.
+      Self-touching rings were split into outer and inner rings where the boundary and area could be preserved.
+      The map shows the approximate arrangement of lot numbers. It cannot be used to establish boundaries or rights, calculate areas, or provide evidence for applications.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -387,6 +401,11 @@
         - url: https://opendata.pref.saitama.lg.jp/resource_download/9304
           sha256: 9714d03aaf60dd6906581dede89af795a0b67e11882e93f2642895a3ec166c3c
           invalid_parcels: []
+    - {lg_code: '162116', url: 'https://opendata.city.imizu.toyama.jp/dataset/db08c869-48e0-496f-9a20-2b3ff6cf0054/resource/828aac3b-1f1e-4aa3-acd9-6d6d27c8d691/download/162116_cadastral_map_data_20260610.zip',
+       format: ZIP, title: 射水市 地番参考図（2026年1月1日時点）, page_url: 'https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data',
+       license: CC BY 4.0, modified: '2026-06-10',
+       parts: [{url: 'https://opendata.city.imizu.toyama.jp/dataset/db08c869-48e0-496f-9a20-2b3ff6cf0054/resource/828aac3b-1f1e-4aa3-acd9-6d6d27c8d691/download/162116_cadastral_map_data_20260610.zip',
+                sha256: fc0149639b71f88aba4dcc064b137769e433cfb987372c156d49300ba7d2b751, invalid_parcels: []}]}
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -594,6 +613,10 @@
       repair_self_touching_rings: true
       parcel_label_table: {member: 地番情報テーブル.txt, key: FUDEID, quotechar: "'"}
       towns: {format: ZIP, layer: 大字界, code: code, name: NAME}
+    - {lg_code: '162116', layer: 最新地番図シェープファイル, town_code: AZACD, town_code_width: 6,
+       chiban: [TIBAN], parcel_number_pattern: '[0-9]+(?:-[0-9]+)*', wkt_precision: 10,
+       repair_self_touching_rings: true,
+       towns: {member: 名称字.csv, format: CSV, code: 字CD, name: 大字名}}
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
        wkt_precision: 10, repair_self_touching_rings: true}
