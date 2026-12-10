@@ -181,6 +181,13 @@
       地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する
       [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。
       [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
+    https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu: >-
+      地番参考図は、城陽市が公開する[固定資産税（土地）地番図データ（2026年1月1日時点）](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      市の字名称一覧表から町字名を付け、地番の途中に空欄があるときのハイフンを市の地番概要図に合わせて残しました。
+      町字や地番を特定できない区画を除き、輪郭と面積を保てる自己接触を補正しました。
+      座標系定義がないため、地価公示との照合で確認した世界測地系平面直角第VI系を使って経緯度に変換しました。
+      [城陽市オープンデータ利用規約](https://odcs.bodik.jp/262072/tos/)
     https://www.harp.lg.jp/opendata/dataset/2061.html: >-
       北海道北広島市の地番参考図は、北広島市が公開する
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
@@ -381,6 +388,13 @@
       published by the Bureau of Taxation, Tokyo Metropolitan Government
       ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria.
       Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
+    https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu: >-
+      Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the city's town-name list and kept the hyphens for blank components within lot numbers, matching their display on the city's reference maps.
+      Features without a town name or lot number were omitted, and self-touching rings were repaired where their boundary and area could be preserved.
+      The files did not specify a coordinate reference system. Queria verified Japan Plane Rectangular Zone VI on a global geodetic datum against public land price points and converted the coordinates to longitude and latitude.
+      [Joyo City open data terms](https://odcs.bodik.jp/262072/tos/)
     https://www.harp.lg.jp/opendata/dataset/2061.html: >-
       The parcel number reference map of Kitahiroshima City, Hokkaido, is the
       [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html)
@@ -793,6 +807,17 @@
       parts:
         - url: https://www.city.iwata.shizuoka.jp/_res/projects/default_project/_page_/001/002/775/r8tibanzu.zip
           sha256: f80667bd40783645e75023a5493f68145506b60654ab8a6dad2b839e39a4d316
+          invalid_parcels: []
+    - lg_code: '262072'
+      title: 城陽市 固定資産税（土地）地番図データ（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-06-05'
+      crs: 'EPSG:6674'
+      parts:
+        - url: https://data.bodik.jp/dataset/2215dc29-6518-47cb-8421-6656d1929fc0/resource/8f5c8de3-f574-45b4-9291-3791ffa41407/download/chibanzu.zip
+          sha256: 2e209662bb8337a5e7bbfc862374e2ce3e78d753d5f8776269bdb0f25376300e
           invalid_parcels: []
     - lg_code: '262099'
       format: ZIP
@@ -1261,6 +1286,230 @@
       repair_self_touching_rings: true
       wkt_precision: 10
       towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}
+    - lg_code: '262072'
+      layer: fude
+      town_code: AZACD
+      chiban: [TIBAN項目1, TIBAN項目2, TIBAN項目3, TIBAN項目4, TIBAN項目5, TIBAN項目6]
+      chiban_keep_empty_components: true
+      parcel_number_pattern: '[0-9]+(?:-+[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        # 市の字名称一覧表（2024年6月4日、全209コード）
+        # https://data.bodik.jp/dataset/2215dc29-6518-47cb-8421-6656d1929fc0/resource/f52d404d-040a-42fc-b07c-921719202933/download/.pdf
+        # 外字3字は市の公式地区一覧の表記に統一
+        # https://www.city.joyo.kyoto.jp/0000001783.html
+        names:
+          '100001': 久世里ノ西
+          '100002': 久世南垣内
+          '100003': 久世北垣内
+          '100004': 久世芝ケ原
+          '100005': 久世下大谷
+          '100006': 久世八丁
+          '100007': 久世上大谷
+          '100008': 久世奥山
+          '100009': 久世荒内
+          '100010': 久世外島
+          '200001': 平川茶屋裏
+          '200002': 平川山道
+          '200003': 平川車塚
+          '200004': 平川鍜治塚
+          '200005': 平川東垣外
+          '200006': 平川横道
+          '200007': 平川指月
+          '200008': 平川古宮
+          '200009': 平川室木
+          '200010': 平川野原
+          '200011': 平川長筬
+          '200012': 平川大将軍
+          '200013': 平川中道表
+          '200014': 平川広田
+          '200015': 平川西六反
+          '200016': 平川浜道裏
+          '300001': 上津屋野上
+          '300002': 上津屋高下
+          '300003': 上津屋境端
+          '300004': 上津屋柳縄手
+          '300005': 上津屋三同寺
+          '300006': 上津屋東川端
+          '400001': 寺田庭井
+          '400002': 寺田塚本
+          '400003': 寺田樋尻
+          '400004': 寺田袋尻
+          '400005': 寺田丁子口
+          '400006': 寺田東ノ口
+          '400007': 寺田尺後
+          '400008': 寺田今橋
+          '400009': 寺田正道
+          '400010': 寺田中大小
+          '400011': 寺田水度坂
+          '400012': 寺田高田
+          '400013': 寺田北東西
+          '400014': 寺田深谷
+          '400015': 寺田大川原
+          '400016': 寺田宮ノ平
+          '400017': 寺田今堀
+          '400018': 寺田西ノ口
+          '400019': 寺田乾出北
+          '400020': 寺田円浄寺
+          '400021': 寺田垣内後
+          '400022': 寺田奥山
+          '400023': 寺田林ノ口
+          '400024': 寺田北山田
+          '400025': 寺田宮ノ谷
+          '400026': 寺田尼塚
+          '400027': 寺田市ノ久保
+          '400028': 寺田新池
+          '400029': 寺田島垣内
+          '400030': 寺田大畔
+          '400031': 寺田南堤下
+          '400032': 寺田北堤下
+          '400033': 寺田金尾
+          '400034': 寺田南中芝
+          '400035': 寺田大林
+          '400036': 寺田南川顔
+          '400037': 寺田北川顔
+          '400038': 寺田浜代
+          '400039': 寺田大谷
+          '400040': 寺田築留
+          '500001': 水主南垣内
+          '500002': 水主西垣内
+          '500003': 水主北垣内
+          '500004': 水主塚ノ木
+          '500005': 水主北ノ口
+          '500006': 水主森ノ東
+          '500007': 水主宮馬場
+          '500008': 水主樺井
+          '500009': 水主倉貝
+          '500010': 水主大将軍
+          '500011': 水主上外島
+          '500012': 水主下外島
+          '600001': 富野南垣内
+          '600002': 富野乾垣内
+          '600003': 富野西垣内
+          '600004': 富野北垣内
+          '600005': 富野荒見田
+          '600006': 富野池ノ内
+          '600007': 富野森山
+          '600008': 富野南清水
+          '600009': 富野野路地
+          '600010': 富野堀口
+          '600011': 富野長谷山
+          '600012': 富野内川
+          '600013': 富野北角
+          '600014': 富野柏平
+          '600015': 富野小樋尻
+          '600016': 富野北ノ芝
+          '600017': 富野上ノ芝
+          '600018': 富野中ノ芝
+          '600019': 富野吉ノ見
+          '600020': 富野蛭子前
+          '600021': 富野別所ケ谷
+          '600022': 富野鷺坂山
+          '600023': 富野狼谷
+          '600024': 富野久保田
+          '600025': 富野高井
+          '600026': 富野西田部
+          '600027': 富野東田部
+          '700001': 長池里開
+          '700002': 長池河原
+          '700003': 長池五社ケ谷
+          '700004': 長池北裏
+          '700005': 長池北清水
+          '800001': 観音堂南田
+          '800002': 観音堂北田
+          '800003': 観音堂甲田
+          '800004': 観音堂西畑
+          '800005': 観音堂甲畑
+          '800006': 観音堂巽畑
+          '800007': 観音堂東浦
+          '900001': 枇杷庄鹿背田
+          '900002': 枇杷庄知原
+          '900003': 枇杷庄大三戸
+          '900004': 枇杷庄西ノ口
+          '900005': 枇杷庄大堀
+          '900006': 枇杷庄島ノ宮
+          '900007': 枇杷庄出羽
+          '900008': 枇杷庄京縄手
+          '900009': 枇杷庄広峯
+          '900010': 枇杷庄長井
+          '900011': 枇杷庄中奥田
+          '900012': 枇杷庄西浜
+          '900013': 枇杷庄東浜
+          '1000001': 中中山
+          '1000002': 中北堤
+          '1000003': 中黒土
+          '1000004': 中芦原
+          '1000005': 中樋ノ上
+          '1000006': 中向河原
+          '1000007': 中百度
+          '1000008': 中出垣内
+          '1000009': 中中ノ郷
+          '1000010': 中出口
+          '1000011': 中石神
+          '1000012': 中北石神
+          '1000013': 中池ノ尻
+          '1100001': 奈島十六
+          '1100002': 奈島芝新田
+          '1100003': 奈島久保野
+          '1100004': 奈島フケ
+          '1100005': 奈島生口
+          '1100006': 奈島長尾
+          '1100007': 奈島内垣内
+          '1100008': 奈島下ノ段
+          '1100009': 奈島中島
+          '1100010': 奈島川原口
+          '1100011': 奈島下ノ畔
+          '1100012': 奈島植田
+          '1100013': 奈島川田
+          '1100014': 奈島板倉
+          '1100015': 奈島上ノ段
+          '1100016': 奈島椎尾
+          '1100017': 奈島桧尾
+          '1100018': 奈島小桧尾
+          '1100019': 奈島飛石
+          '1100020': 奈島?谷
+          '1100021': 奈島東屋谷
+          '1100022': 奈島焼原
+          '1100023': 奈島甘茶
+          '1100024': 奈島高塚
+          '1100025': 奈島飯盛
+          '1100026': 奈島下小路
+          '1100027': 奈島坊ケ谷
+          '1100028': 奈島池ノ首
+          '1100029': 奈島上小路
+          '1100030': 奈島外島
+          '1100031': 奈島外ノ浜
+          '1200001': 市辺城下
+          '1200002': 市辺芝ハヅレ
+          '1200003': 市辺芦原
+          '1200004': 市辺五島
+          '1200005': 市辺小梨間
+          '1200006': 市辺出川原
+          '1200007': 市辺石原
+          '1200008': 市辺西川原
+          '1200009': 市辺南垣内
+          '1200010': 市辺柿木原
+          '1200011': 市辺上芦原
+          '1200012': 市辺中垣内
+          '1200013': 市辺北垣内
+          '1200014': 市辺坂口
+          '1200015': 市辺松尾
+          '1200016': 市辺大谷
+          '1200017': 市辺白坂
+          '1200018': 市辺北山
+          '1200019': 市辺茶臼山
+          '1200020': 市辺粟谷
+          '1200021': 市辺笹原
+          '1200022': 市辺大原
+          '1200023': 市辺丸山
+          '1200024': 市辺鑓ケ谷
+          '1200025': 市辺金山
+          '1200026': 市辺長尾
+          '1200027': 市辺河原谷
+          '1200028': 市辺水無尾
+          '1300001': 令涼つむぎ
     - lg_code: '262099'
       layer: 筆面
       town_code: 小字コード

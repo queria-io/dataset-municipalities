@@ -237,6 +237,20 @@ def test_parcel_attributes_preserve_multiple_numbers_per_polygon(problem, messag
         assert result.rows[0]["形状"] == result.rows[1]["形状"]
 
 
+def test_parcel_number_keeps_empty_components_when_displayed_by_the_city():
+    data = shp_zip(
+        ["町字", "本番", "枝番", "項目3", "項目4", "項目5", "項目6"],
+        [["寺田今堀", " 29", "3", "", "", "1", ""], ["寺田東ノ口", "6", "1", "", "", "", ""]],
+    )
+    layout = {
+        "chiban": ["本番", "枝番", "項目3", "項目4", "項目5", "項目6"],
+        "chiban_keep_empty_components": True,
+        "parcel_number_pattern": "[0-9]+(?:-+[0-9]+)*",
+    }
+    result = parcel.judge(ITEM, data, "ZIP", "262072", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("寺田今堀", "29-3---1"), ("寺田東ノ口", "6-1")]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],

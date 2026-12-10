@@ -299,8 +299,11 @@ def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple
     return parts[0] if len(parts) == 1 else parts
 
 
-def _chiban_text(record: list, indexes: list[int]) -> str:
+def _chiban_text(record: list, indexes: list[int], keep_empty_components: bool = False) -> str:
     parts = [_text(record[i]) for i in indexes]
+    if keep_empty_components:
+        end = max((i for i, part in enumerate(parts, 1) if part), default=0)
+        return "-".join(parts[:end])
     return "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
 
 
@@ -542,6 +545,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
+    chiban_keep_empty_components preserves the separators for blank components before the last nonempty component.
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
@@ -611,6 +615,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if fallback and hashlib.sha256(data).hexdigest() != fallback["sha256"]:
         fallback = None
     fallback_index = fields.index(fallback["field"]) if fallback else None
+    keep_empty_components = layout.get("chiban_keep_empty_components", False)
     out = []
     unmapped_towns = 0
     invalid_geometries = 0
@@ -631,7 +636,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
-        original = _chiban_text(record, i_chiban)
+        original = _chiban_text(record, i_chiban, keep_empty_components)
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
             value = "-".join(filter(None, parts))
