@@ -16,6 +16,8 @@ description:
 
     知内町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)を Queria が加工したものです。町の資料で確認した大字コードから町字名を付け、本番と枝番を結合しました。数字の本番・枝番を収録し、境界と面積を保てる自己接触の輪郭を補正しました。座標は同梱の定義に従い、JGD2000平面直角座標系第XI系から経緯度に変換しています。
 
+    宇都宮市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地籍図データ（2026年1月1日時点）](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101)を Queria が加工したものです。 全7地区の筆界に町名コードで大字名を付け、本番・枝番・小枝番を地番にまとめました。 数字で地番を表せる筆を収録し、形状をJGD2011平面直角座標系第IX系から経緯度に変換しました。 輪郭と面積を保てる自己接触は補正し、補正した行にラベルを付けました。 市が固定資産税の賦課資料として作成した地番配置の参考図です。[宇都宮市の利用規約](https://data.city.utsunomiya.tochigi.jp/terms/)
+
     水巻町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[登記地番データ](https://data.bodik.jp/dataset/403822_tk2026)を Queria が加工したものです。同梱の大字界を使って大字名を付け、土地キーから地番を取り出しました。地番が「N」の区画を除き、座標を経緯度に変換しています。
 
     白岡市が公共データ利用規約1.0で公開する[地番図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3782)を Queria が加工したものです。 同梱の字コード表から町字名を付け、地番と座標形式を統一しました。 地番欄が「N-」で始まる区画を対象から外し、境界と面積を保てる自己接触を補正しました。補正できない自己交差の1筆は除いています。
@@ -88,6 +90,8 @@ description:
     The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
     Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
+
+    Queria processed the [cadastral map as of January 1, 2026](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101) published by Utsunomiya City under [CC BY](https://opendefinition.org/licenses/cc-by/). Queria added town names by town code and combined the main, branch and sub-branch lot numbers for all seven sections. Parcels with numeric lot numbers are included, and coordinates were converted from JGD2011 Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude. Queria labeled self-touching rings that were corrected while preserving their boundaries and areas. The city prepared the map as a reference for assessing property tax. [City terms of use](https://data.city.utsunomiya.tochigi.jp/terms/)
 
     Queria processed the [registered parcel data](https://data.bodik.jp/dataset/403822_tk2026) published by Mizumaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the bundled oaza boundaries to add oaza names and extracted lot numbers from the parcel keys. Features marked N were excluded, and coordinates were converted to longitude and latitude.
 
