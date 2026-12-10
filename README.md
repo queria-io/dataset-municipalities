@@ -224,7 +224,7 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 ## 入札・プロポーザル・補助金の巡回
 
-`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します（列は `local_government_code`）。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で、毎月 28 日と、巡回のコードを変えたときに動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う
