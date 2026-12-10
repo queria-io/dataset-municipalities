@@ -56,6 +56,10 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
+      宇部市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。
+      同梱表で大字・小字コードを照合し、一意に対応する名称をつなぎました。数字地番と有効な筆界が揃う行を抽出し、JGD2000平面直角第III系から経緯度へ変換しました。
+      市が公図を参考に作成した地番配置の参考図です。権利関係の確認や申請資料には使用できません。
     https://opendata.pref.saitama.lg.jp/datasets/3737: >-
       三郷市の[地番図データ（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3737)を
       Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
@@ -298,6 +302,10 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
+      Queria processed [Ube City's parcel reference map as of January 1, 2026](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1), published under [CC BY](https://opendefinition.org/licenses/cc-by/).
+      Queria joined town and subdivision codes to the bundled lookup, retained unambiguous names, numeric lot numbers, and valid parcel boundaries, and converted coordinates from JGD2000 Japan Plane Rectangular CS III to longitude and latitude.
+      The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
     https://opendata.pref.saitama.lg.jp/datasets/3737: >-
       Queria processed [Misato City's parcel reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3737)
       under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms).
@@ -563,6 +571,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '352021'
+      url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
+      format: ZIP
+      title: 宇部市 地番図データ（2026年1月1日時点）
+      page_url: 'https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1'
+      license: CC BY
+      crs: EPSG:2445
+      parts:
+        - url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
+          sha256: 5c834d3423d96031d8ea8704c573723a1f8b067d4aa9943579c5351e356b11fd
+          deduplicate_rows: true
     - lg_code: '243248'
       url: 'https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/2f1c0297-4481-4f38-adcd-cb9b311abfa7/download/243248_toin_chibansankouzu.zip'
       format: ZIP
@@ -1115,6 +1134,23 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '352021'
+      layer: 地番図データ
+      shapefile_batch_size: 10000
+      skip_undecodable_dbf: true
+      town_code: [大字コード, 小字コード]
+      chiban: [土地地番名]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      skip_invalid_geometry: true
+      towns:
+        format: XLSX
+        member: '大字小字コード表.xlsx'
+        sheet: 字別地目別集計表ファイル
+        code: [大字コード, 小字コード]
+        name: [大字名称, 小字名称]
     - lg_code: '112372'
       layer: 筆界
       parcel_town_layer: 大字界

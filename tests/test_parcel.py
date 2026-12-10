@@ -520,9 +520,9 @@ def test_uozu_only_repairs_self_touching_rings_that_keep_the_parcel():
 
 def test_nested_town_table_joins_both_codes():
     book = Workbook()
-    book.active.append(["大字", "小字", "名称"])
-    book.active.append([1101, 0, "龍野町北龍野"])
-    book.active.append([1101, 1, "龍野町北龍野字新町"])
+    book.active.append(["大字", "小字", "大字名称", "小字名称"])
+    book.active.append([1101, 0, "龍野町北龍野", None])
+    book.active.append([1101, 1, "龍野町北龍野", "字新町"])
     workbook = io.BytesIO()
     book.save(workbook)
 
@@ -531,7 +531,8 @@ def test_nested_town_table_joins_both_codes():
     ]))
     with zipfile.ZipFile(data, "a") as archive:
         archive.writestr("原典/町字.xlsx", workbook.getvalue())
-    towns = parcel.town_names(data.getvalue(), "XLSX", ["大字", "小字"], "名称", member="町字.xlsx")
+    towns = parcel.town_names(data.getvalue(), "XLSX", ["大字", "小字"],
+                              ["大字名称", "小字名称"], member="町字.xlsx")
     result = parcel.judge(ITEM, data.getvalue(), "ZIP", "282294",
                           layout={"town_code": ["ATR1", "ATR2"], "chiban": ["TXTCODE1"], "towns": towns})
     assert [r["町字"] for r in result.rows] == ["龍野町北龍野", "龍野町北龍野字新町"]
@@ -1111,3 +1112,33 @@ def test_offset_parcel_annotations_follow_the_label_angle_and_leader():
     assert parcel._offset_annotation_points(labels, leaders, 2, 0) == [Point(20, 30), Point(7, 10)]
     with pytest.raises(ValueError, match="exactly one"):
         parcel._offset_annotation_points(labels, leaders * 2, 2, 0)
+
+
+def test_shapefile_batches_exclude_undecodable_required_attributes():
+    data = shp_zip(["AZA", "LOT"], [["東", "12"], ["東", "98"], ["BADTOWN", "34"]])
+    malformed = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as source, zipfile.ZipFile(malformed, "w") as output:
+        for name in source.namelist():
+            contents = source.read(name)
+            if name.endswith(".dbf"):
+                contents = contents.replace(b"98 ", b"\x81\x30 ")
+                contents = contents.replace(b"BADTOWN ", b"\x81\x30      ")
+            output.writestr(name, contents)
+    layout = {
+        "layer": "fude",
+        "shapefile_batch_size": 1,
+        "town_code": "AZA",
+        "chiban": ["LOT"],
+        "parcel_number_pattern": "[0-9]+",
+    }
+
+    with pytest.raises(shapefile.ShapefileException, match="Could not decode"):
+        parcel.judge(ITEM, malformed.getvalue(), "ZIP", "352021", layout=layout)
+
+    result = parcel.judge(ITEM, malformed.getvalue(), "ZIP", "352021",
+                          layout=layout | {"skip_undecodable_dbf": True})
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "12")]
+    assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [
+        ("parcel_dbf_undecodable", "地番", 1),
+        ("parcel_dbf_undecodable", "町字", 1),
+    ]
