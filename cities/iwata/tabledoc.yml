@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：磐田市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    地番参考図は、磐田市の[地番図（2026年1月1日時点）](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html) （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。 同梱の大字界から町字名を付け、無地番地などを除き、自己接触のある形状を補正しています。 原典には座標系定義がないため、静岡県の世界測地系平面直角第VIII系を使って経緯度に変換しています。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Iwata City, Shizuoka Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Iwata City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Iwata City parcel map as of January 1, 2026](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html), published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria added town names from the included boundaries, excluded unnumbered features, and repaired self-touching shapes. The files do not specify a coordinate reference system, so Queria used Japan Plane Rectangular Zone VIII on a global geodetic datum and converted coordinates to longitude and latitude.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

@@ -85,6 +85,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
+2026年12月10日に国土交通省の配布ファイル415,474件を検証しました。取り込み対象の地番付き397,699件は、変換版の原座標でも、経緯度への変換直後でも全件有効でした。WKT の経緯度を小数第7位に丸めると36件が無効になり、第8位では別の4件、第9位では別の1件が無効になりました。小数第10位まで保持する設定に変更し、同じ397,699件で町字・地番・形状の欠損と無効形状が0件であることを確認しました。
+
 江別市の地番参考図は、江別市が公開する2026年1月1日時点の「江別市地番図」（CC BY 4.0）を Queria が加工したものです。筆ポリゴンの町字と地番を共通の列にそろえ、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものは外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.city.ebetsu.hokkaido.jp/soshiki/soumu/98250.html) [江別市の利用規約](https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/54296.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 たつの市の地番参考図は、たつの市が公開する2025年1月1日時点の地番参考図（CC BY 4.0）を Queria が加工したものです。同梱の定義書には「日本測地系」とあります。アドレス・ベース・レジストリの同じ地番の点と地価公示・地価調査の座標で確認した結果に基づき、収録時は世界測地系の平面直角座標系第V系（EPSG:6673）として経緯度に変換します。 [たつの市の配布元](https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html)
@@ -100,6 +102,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 名古屋市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点のデータを加工したものです。全16区の従前地の筆ポリゴンを対象に、市の町丁コード変換表で町字名を補っています。地番が付いていない区画と無地番地に付く内部管理番号を除き、形状を経緯度に変換しています。 [名古屋市の配布元・同梱の利用上の注意](https://data.bodik.jp/dataset/231002_0703030000_chibansankouzu) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
+
+足利市の地番参考図の出典は、足利市の「固定資産土地」（2026年1月1日時点、公共データ利用規約1.0）です。Queria が `大字名称` を町字、`地番` を地番に対応させ、JGD2011 平面直角第IX系の形状を経緯度に変換しました。 [足利市の配布元](https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) [足利市の利用規約](https://www.city.ashikaga.tochigi.jp/goverment/000082/000456/000841/index.html)
+
+2026年12月10日に公式 ZIP の192,769形状を検証しました。地番付きの188,434件は、変換直後にはすべて有効でした。経緯度を小数第7位に丸めると、名草下町3888-7の筆は約4.8 mm離れた外周の頂点が重なり、輪郭が自己接触します。経緯度を小数第8位まで出力する設定に変更し、同じ188,434件で町字・地番・形状の欠損と無効形状が0件であることを確認しました。
 
 東近江市の地番参考図は、市が CC BY 4.0 で公開する2026年1月1日時点のデータを加工したものです。筆ポリゴンの `CHIBAN` を大字コードと地番に分け、同梱の大字コード表から町字名を取得しています。コードの先頭のゼロを残し、JGD2000 平面直角第VI系（EPSG:2448）の形状を経緯度に変換します。 [市の配布元](https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
@@ -122,6 +128,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
+
+長岡京市の地番参考図は、2026年1月1日時点の筆面に市の字コード表の名称を付けています。長狭物などの区画と町字名が特定できない区画を取り込み対象から除きます。 [長岡京市の配布と利用条件](https://www.city.nagaokakyo.lg.jp/0000012991.html)
+
+磐田市の地番参考図は、2026年1月1日時点の地番図と同梱大字界を加工しています。無地番や道路などの注記を除き、世界測地系平面直角第VIII系から経緯度に変換します。 [磐田市の配布と利用条件](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html)
 
 加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。同梱の大字界から大字名を付け、地番と座標の形式をそろえています。筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
