@@ -56,6 +56,8 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
+      八百津町の地番参考図（2026年1月1日時点）を Queria が加工したものです。[岐阜県オープンデータカタログサイト](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027)で[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)により公開されています。原典ポリゴンの大字名称・小字名称と地番を使い、数字の本番と枝番を収録しました。町の資料が示す世界測地系平面直角座標系第VII系から経緯度へ変換しました。地番の配置を示す参考図です。[八百津町の注意事項](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf)・[岐阜県の利用規約](https://www.pref.gifu.lg.jp/page/75247.html)
     https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
       知内町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)を Queria が加工したものです。町の資料で確認した大字コードから町字名を付け、本番と枝番を結合しました。数字の本番・枝番を収録し、境界と面積を保てる自己接触の輪郭を補正しました。座標は同梱の定義に従い、JGD2000平面直角座標系第XI系から経緯度に変換しています。
     https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101: >-
@@ -230,6 +232,8 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
+      Queria processed the Yaotsu Town parcel reference map as of January 1, 2026, published in the [Gifu Prefecture Open Data Catalog](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the polygon attributes for oaza names, koaza names and numeric parcel numbers and converted coordinates from Japan Plane Rectangular CS VII on a global geodetic datum. The map shows the arrangement of lot numbers for reference. [Yaotsu Town guidance](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf) and [Gifu Prefecture terms](https://www.pref.gifu.lg.jp/page/75247.html).
     https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
       Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
     https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101: >-
@@ -425,6 +429,19 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '215058'
+      url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/3d3f0eea-c374-4f00-9b1f-c914edcbf547/download/yaotsu_shape.zip'
+      format: ZIP
+      title: 八百津町 地番参考図（2026年1月1日時点）
+      page_url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027'
+      license: CC BY 4.0
+      modified: '2026-10-09'
+      # The town's specification gives global geodetic datum and Zone VII.
+      crs: EPSG:6675
+      parts:
+        - url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/3d3f0eea-c374-4f00-9b1f-c914edcbf547/download/yaotsu_shape.zip'
+          sha256: 1a7f3e69d082107f59e6080bbcd6c7e7e673eb64a7d31f131cbcd0109cbf1af7
+          invalid_parcels: []
     - lg_code: '013331'
       url: 'https://www.town.shiriuchi.hokkaido.jp/files/00004900/00004995/013331_tiban_2025.zip'
       format: ZIP
@@ -814,6 +831,13 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '215058'
+      layer: yaotsu_2026_polygon_sanitized_2026_08_25-20_00
+      town_code: [大字名称, 小字名称]
+      town_separator: 字
+      # 地番 already includes the branches that appear separately in 枝1 through 枝4.
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
     - lg_code: '013331'
       town_code: 大字コード
       chiban: [本番, 枝番]
