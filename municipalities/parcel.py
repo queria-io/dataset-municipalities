@@ -392,7 +392,8 @@ def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
                member: str = "", layer: str = "", code_width: int = 0, *,
                sheet: str = "", repeated_columns: bool = False,
-               quoted_lines: bool = False, field_names: list[str] | None = None) -> dict[str | tuple[str, ...], str]:
+               quoted_lines: bool = False, field_names: list[str] | None = None,
+               strict_codes: bool = False) -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -432,7 +433,7 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
             continue
         key = _town_key(record, indexes, code_width)
         value = _text(record[name_index])
-        if key in result and result[key] != value and (len(codes) > 1 or code_width or repeated_columns):
+        if key in result and result[key] != value and (strict_codes or len(codes) > 1 or code_width or repeated_columns):
             raise ValueError(f"Conflicting town names for code {key}")
         result[key] = value
     return result
@@ -450,6 +451,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     town_fallback fills blank towns by exact key for a specific source checksum.
+    town_chiban_separator splits a single field shared by town_code and chiban.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
@@ -493,6 +495,13 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
+    combined_separator = layout.get("town_chiban_separator")
+    combined_index = None
+    if combined_separator:
+        if i_town != i_chiban or len(i_town) != 1 or towns is None:
+            raise ValueError("A combined town and parcel number needs one shared column and a town table")
+        combined_index = i_chiban[0]
+        i_town, i_chiban = [len(fields)], [len(fields) + 1]
     town_separator = layout.get("town_separator")
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
@@ -515,6 +524,11 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         polygons = (shape_types == shapely.GeometryType.POLYGON) | (shape_types == shapely.GeometryType.MULTIPOLYGON)
         valid_geometries = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
+        if combined_index is not None:
+            town_code, separator, chiban = _text(record[combined_index]).partition(combined_separator)
+            if not separator or not town_code.strip() or combined_separator in chiban:
+                raise ValueError("Invalid combined town and parcel number")
+            record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
         original = _chiban_text(record, i_chiban)
@@ -546,6 +560,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             name = fallback["names"].get(_text(record[fallback_index]), "")
             if name:
                 fixes.append("parcel_town_filled")
+        if not name and combined_index is not None:
+            raise ValueError(f"No town name for parcel town code {town_code!r}")
         if not name and layout.get("skip_unmapped_town"):
             unmapped_towns += 1
             continue

@@ -63,6 +63,12 @@
       字コードに町字名を付け、JGD2000平面直角座標系第III系の筆界を経緯度に変換しました。
       数字の本番・枝番を持ち、有効な筆界を作れる行を収録します。
       原典の注意に従い、土地の権利関係の確認には使用できません。
+    https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html: >-
+      東近江市の地番参考図は、東近江市が公開する
+      [地番参考図オープンデータ](https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html)
+      （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      同梱の大字コード表で町字名を付け、筆ポリゴンの座標を経緯度に変換しました。
+      自己接触する輪郭は、境界線と面積を保って補正しています。
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -222,6 +228,11 @@
       as of January 1, 2026, published by Otofuke Town under a Creative Commons Attribution license.
       Parcels with a valid main lot number were selected, town names and lot numbers were standardized, and coordinates were converted to longitude and latitude.
       Self-touching and interior contours were corrected where the parcel outline could be preserved.
+    https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html: >-
+      Queria processed the [Higashiomi City Parcel Reference Map](https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html)
+      as of January 1, 2026, published by Higashiomi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Town names were matched to the accompanying oaza code table, and parcel coordinates were converted to longitude and latitude.
+      Self-touching boundaries were repaired where the boundary and area could be preserved.
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -240,6 +251,8 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '252131', url: 'https://www.city.higashiomi.shiga.jp/_res/projects/default_project/_page_/001/011/659/chibanshape.zip', format: ZIP, title: 東近江市 地番参考図,
+       page_url: 'https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html', license: CC BY 4.0, crs: 'EPSG:2448'}
     - {lg_code: '016314', url: 'https://www.harp.lg.jp/opendata/dataset/2035/resource/8972/016314_chiban_20260101.zip',
        format: ZIP, title: 音更町 地番図（2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2035.html',
        license: CC BY, crs: 'EPSG:6681'}
@@ -379,6 +392,9 @@
         code: 字コード
         name: 字名
         field_names: [字コード, 字名]
+    - {lg_code: '252131', layer: fude, town_code: CHIBAN, chiban: [CHIBAN], town_chiban_separator: ':',
+       wkt_precision: 10, repair_self_touching_rings: true,
+       towns: {member: 東近江市大字コード表.xlsx, format: XLSX, sheet: 大字コード, code: 大字コード, name: 大字名称}}
     - {lg_code: '016314', town_code: 字名, chiban: [本番, 枝番],
        non_parcel_main_numbers: ['0', '9999'], wkt_precision: 10,
        repair_self_touching_rings: true, repair_nested_shells: true}
