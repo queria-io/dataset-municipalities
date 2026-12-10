@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：城陽市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    地番参考図は、城陽市が公開する[固定資産税（土地）地番図データ（2026年1月1日時点）](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 市の字名称一覧表から町字名を付け、地番の途中に空欄があるときのハイフンを市の地番概要図に合わせて残しました。 町字や地番を特定できない区画を除き、輪郭と面積を保てる自己接触を補正しました。 座標系定義がないため、地価公示との照合で確認した世界測地系平面直角第VI系を使って経緯度に変換しました。 [城陽市オープンデータ利用規約](https://odcs.bodik.jp/262072/tos/)
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Joyo City, Kyoto Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Joyo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the city's town-name list and kept the hyphens for blank components within lot numbers, matching their display on the city's reference maps. Features without a town name or lot number were omitted, and self-touching rings were repaired where their boundary and area could be preserved. The files did not specify a coordinate reference system. Queria verified Japan Plane Rectangular Zone VI on a global geodetic datum against public land price points and converted the coordinates to longitude and latitude. [Joyo City open data terms](https://odcs.bodik.jp/262072/tos/)
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
