@@ -4,6 +4,7 @@ import json
 import struct
 import zipfile
 from datetime import date
+from pathlib import Path
 
 import pytest
 import shapefile
@@ -750,6 +751,18 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
     del files[sidecars["prj"]]
     with pytest.raises(KeyError, match="chibanzu.prj"):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+
+
+def test_shapefile_with_windows_paths_and_uppercase_extensions():
+    source = shp_zip(["大字名", "地番"], [["東", "12-3"]])
+    data = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(source)) as archive, zipfile.ZipFile(data, "w") as updated:
+        for name in archive.namelist():
+            item = Path(name)
+            updated.writestr(f"official\\shapes\\{item.stem}{item.suffix.upper()}", archive.read(name))
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "999999", layout={"layer": "fude"})
+    assert result.issues == []
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東", "12-3")]
 
 
 def test_shapefile_in_7z_archive():

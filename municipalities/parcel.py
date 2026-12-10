@@ -15,7 +15,7 @@ import struct
 import tempfile
 import unicodedata
 import zipfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from municipalities.judge import Issue, Result
 
@@ -120,6 +120,8 @@ def _records_shp(path: Path, skip_invalid_geometry: bool = False) -> tuple[list[
             if encoding == "cp932":
                 raise
     prj_file = path.with_suffix(".prj")
+    if not prj_file.is_file():
+        prj_file = path.with_suffix(".PRJ")
     projection = ""
     if prj_file.exists():
         raw_projection = prj_file.read_bytes()
@@ -163,12 +165,14 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "", *,
             archive.extract(workdir, targets=members)
     else:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            members = [name for name in archive.namelist() if Path(name).stem == layer] if layer else None
+            # Some archives store the member path with Windows separators.
+            members = ([name for name in archive.namelist() if PureWindowsPath(name).stem == layer]
+                       if layer else None)
             archive.extractall(workdir, members)
         if members == [] and not layer.isascii():
             # Some Japanese publishers put CP932 member names in ZIPs without the UTF-8 flag.
             with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
-                members = [name for name in archive.namelist() if Path(name).stem == layer]
+                members = [name for name in archive.namelist() if PureWindowsPath(name).stem == layer]
                 archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p, skip_invalid_geometry) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
