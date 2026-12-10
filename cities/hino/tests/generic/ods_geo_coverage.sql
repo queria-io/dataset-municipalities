@@ -15,7 +15,7 @@
 
 {% test ods_geo_coverage(model, min_ratio=0.95) %}
 
-{%- set source_rows = "count(*) filter (where lat is not null and lon is not null)" -%}
+{%- set source_rows = "count(*) filter (where latitude is not null and longitude is not null)" -%}
 {%- set adopted = "count(*) filter (where geo_source in ('source', 'source_swapped'))" -%}
 
 select

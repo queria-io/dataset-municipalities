@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 毎月勤労統計調査 夏季・冬季賞与
-description: |-
-  毎月勤労統計調査（地方調査）の、東京都の事業所規模 30 人以上の夏季賞与と冬季賞与の支給状況です。1 行が 1 年・産業で、2013 年からです。
+title:
+  ja: 毎月勤労統計調査 夏季・冬季賞与
+  en: "Monthly Labour Survey: summer and winter bonuses"
+description:
+  ja: |-
+    毎月勤労統計調査（地方調査）の、東京都の事業所規模 30 人以上の夏季賞与と冬季賞与の支給状況です。1 行が 1 年・産業で、2013 年からです。
 
-  - 夏季賞与はその年の 6〜8 月、冬季賞与はその年の 11 月〜翌年 1 月に支払われた賞与です
-  - 1 人平均支給額は、賞与を支給した事業所の常用労働者 1 人あたりの額です。賞与を支給しなかった事業所の労働者は分母に入りません
-  - 産業の区分は 2018 年から 17 区分に減りました。年をまたいで比べるときは `industry_code` で揃えてください
+    - 夏季賞与はその年の 6〜8 月、冬季賞与はその年の 11 月〜翌年 1 月に支払われた賞与です
+    - 1 人平均支給額は、賞与を支給した事業所の常用労働者 1 人あたりの額です。賞与を支給しなかった事業所の労働者は分母に入りません
+    - 産業の区分は 2018 年から 17 区分に減りました。年をまたいで比べるときは `industry_code` で対応させてください
+  en: |-
+    The payment of summer and winter bonuses in Tokyo for establishments with 30 or more employees, from the Monthly Labour Survey (local survey). Each row is one year and industry, starting in 2013.
+
+    - The summer bonus is the bonus paid from June to August of the year, and the winter bonus is the bonus paid from November of the year to January of the next year
+    - The average payment per person is the amount per regular worker of the establishments that paid a bonus. Workers of establishments that did not pay a bonus are not in the denominator
+    - The industry classification was reduced to 17 categories from 2018. When you compare across years, match them with `industry_code`
 topics:
   - 東京都
   - 毎月勤労統計

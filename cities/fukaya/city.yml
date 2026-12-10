@@ -1,6 +1,8 @@
 description: >-
   深谷市が公共データ利用規約1.0で公開する地番参考図
   (https://opendata.pref.saitama.lg.jp/datasets/1923)
-  の大字名称と地番の列を読み取り、Queria が列と座標形式をそろえました。
+  の大字名称と地番の列を読み取り、Queria が列と座標形式を統一しました。
 licenses:
 - JP-PDL-1.0
+description_en: >-
+  The parcel number reference map that Fukaya City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/1923). Queria read the columns of oaza names and lot numbers and standardized the columns and the coordinate format.

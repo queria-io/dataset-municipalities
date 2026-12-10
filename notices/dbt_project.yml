@@ -4,11 +4,13 @@ profile: "municipal_notices"
 model-paths: ["models"]
 macro-paths: ["../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
 models:
   municipal_notices:
     +database: municipal_notices
     +materialized: table
-    main:
+    notices:
       raw:
         +materialized: ephemeral
       stg:

@@ -1,0 +1,16 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 項目
+  en: Items
+description:
+  ja: |-
+    判定している自治体標準オープンデータセットの項目です。1 行が 1 つの項目です。
+  en: |-
+    The items of the Standard Open Dataset for Local Governments that are checked. Each row is one item.
+columns:
+  - name: item
+    title: 項目
+  - name: ods_no
+    title: デジタル庁の一覧での番号
+  - name: name
+    title: 項目名

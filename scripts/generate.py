@@ -19,7 +19,26 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities import registry  # noqa: E402
+# The two columns Queria adds to the definition's columns are written by build_city.py under their
+# Japanese names; the stg model gives them public names.
+STG_RENAME = 'select * rename ("出典URL" as source_url, "直した箇所" as corrections) from {{{{ ref(\'{raw}\') }}}}\n'
 HEADER = "{# scripts/generate.py が書いたファイル。直すときはスクリプトを直す #}\n"
+
+
+class Dumper(yaml.SafeDumper):
+    """Writes a multi-line string as a literal block, so the description stays readable."""
+
+
+def _str(dumper, value):
+    style = "|" if "\n" in value else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+Dumper.add_representer(str, _str)
+
+
+def dump(doc: dict) -> str:
+    return yaml.dump(doc, Dumper=Dumper, allow_unicode=True, sort_keys=False, width=10000)
 
 
 def write(path: Path, text: str) -> None:
@@ -36,7 +55,20 @@ def items() -> list[dict]:
 
 def basis(item: dict) -> str:
     """How the rows are made uniform: the national definition, or the item's own columns."""
-    return item.get("basis", "デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえ")
+    return item.get("basis", "デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一し")
+
+
+def basis_en(item: dict) -> str:
+    return item.get(
+        "basis_en",
+        "arranged with the column names and order of the specification of the Digital Agency's "
+        "\"Standard Open Dataset for Local Governments\"",
+    )
+
+
+def lang(ja, en) -> dict:
+    """A string written by language, the form tabledoc takes for titles and descriptions."""
+    return {"ja": ja, "en": en}
 
 
 def topics(item: dict) -> list[str]:
@@ -48,8 +80,8 @@ def item_models(item: dict) -> None:
     if "city_codes" in item:
         theme(item, {
             "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
-            "title": f"{item['name']}（全国の市区町村）",
-            "description": item["table_description"],
+            "title": lang(f"{item['name']}（全国の市区町村）", f"{item['name_en']} (all municipalities)"),
+            "description": lang(item["table_description"].strip(), item["table_description_en"].strip()),
             "topics": [*topics(item), item["name"]],
             "columns": [{"name": column["name"], "description": column["description"]}
                         for column in item["columns"]],
@@ -59,28 +91,36 @@ def item_models(item: dict) -> None:
     write(base / f"raw/raw_{i}.sql",
           HEADER + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
           f"select * from read_parquet('build/ods_{i}.parquet')\n")
-    write(base / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
-    write(base / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(base / f"stg/stg_{i}.sql", HEADER + STG_RENAME.format(raw=f"raw_{i}"))
+    write(base / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
-        "title": f"{item['name']}（標準形式）",
-        "description": (
-            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに「直した箇所」の列にラベルのコードで記録しています。"
+        "title": lang(f"{item['name']}（標準形式）", f"{item['name_en']} (standard format)"),
+        "description": lang(
+            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。"
             "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
-            "元のファイルが定義書の形式から大きく外れているときは、行がありません。"
+            "元のファイルが定義書の形式から大きく外れているときは、行がありません。",
+            f"This table has the \"{item['name_en']}\" published by municipalities, {basis_en(item)}. "
+            "The corrections that Queria made are recorded for each row in the corrections column as label codes. "
+            "The meaning of each label is in the label table of open_data_coverage.\n\n"
+            "When the original file differs greatly from the format of the specification, the table has no rows.",
         ),
         "topics": [*topics(item), item["name"]],
         "columns": [
             *({"name": c["name"]} for c in item["columns"]),
-            {"name": "出典URL", "description": "元のファイルの URL"},
-            {"name": "直した箇所", "description": "この行で Queria が直した箇所のラベルのコード"},
+            {"name": "source_url", "description": "元のファイルの URL"},
+            {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],
     }
-    write(base / f"mart/{i}.tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    write(base / f"mart/{registry.table(item)}.tabledoc.yml", dump(doc))
     everyone = doc | {
-        "title": f"{item['name']}（標準形式、全国の自治体）",
-        "description": doc["description"].replace("自治体が公開した", "各自治体が公開した")
-        + "\n\n全国の都道府県・市区町村の行をまとめたテーブルです。",
+        "title": lang(f"{item['name']}（標準形式、全国の自治体）", f"{item['name_en']} (standard format, all municipalities)"),
+        "description": lang(
+            doc["description"]["ja"].replace("自治体が公開した", "各自治体が公開した")
+            + "\n\n全国の都道府県・市区町村の行をまとめたテーブルです。",
+            doc["description"]["en"].replace("published by municipalities", "published by each municipality")
+            + "\n\nThis table combines the rows of all prefectures and municipalities across Japan.",
+        ),
     }
     theme(item, everyone)
 
@@ -89,37 +129,45 @@ def theme(item: dict, table_doc: dict) -> None:
     """themes/<dataset>: the item's rows of every municipality, as a dataset of its own."""
     i, name = item["id"], item["dataset"]
     base = ROOT / f"themes/{name}"
-    project(base, name, ["main"])
-    models = base / "models/main"
+    project(base, name, ["ods"], standard_tables=["ods.*"])
+    models = base / "models/ods"
     write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全自治体の ods から集めた行 #}\n\n"
           f"select * from read_parquet('build/{i}.parquet')\n")
     write(models / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
-    write(models / f"mart/{i}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
-    write(models / f"mart/{i}.tabledoc.yml", yaml.safe_dump(table_doc, allow_unicode=True, sort_keys=False))
+    write(models / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(models / f"mart/{registry.table(item)}.tabledoc.yml", dump(table_doc))
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
-        "title": f"{item['name']}（全国の自治体）",
-        "description": (
+        "title": lang(f"{item['name']}（全国の自治体）", f"{item['name_en']} (all municipalities)"),
+        "description": lang(
             f"各自治体が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
             "都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\n"
             "どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n"
-            "出典：各自治体が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。"
+            "出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。",
+            f"A dataset that combines the \"{item['name_en']}\" published by each municipality, {basis_en(item)}, for all of Japan in one table. "
+            "It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).\n\n"
+            "Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.\n\n"
+            "Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.",
         ),
         "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
     }
     if "city_codes" in item:
-        doc["description"] = (
+        doc["description"] = lang(
             f"各市区町村が公開した「{item['name']}」を、{basis(item)}、全国分を 1 つのテーブルにまとめたデータセットです。"
-            "収録している市区町村と各行の出典、利用条件は収録テーブルで確認できます。"
+            "収録している市区町村と各行の出典、利用条件は収録テーブルで確認できます。",
+            f"A dataset that combines the \"{item['name_en']}\" published by each municipality, {basis_en(item)}, for all of Japan in one table. "
+            "The municipalities included and the source and terms of use of each row can be checked in the included table.",
         )
     if source_note := item.get("source_note"):
-        doc["description"] += "\n\n" + source_note
-    for attribution in item.get("source_attributions", {}).values():
-        doc["description"] += "\n\n" + attribution
-    write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+        doc["description"]["ja"] += "\n\n" + source_note.strip()
+        doc["description"]["en"] += "\n\n" + item["source_note_en"].strip()
+    for page, attribution in item.get("source_attributions", {}).items():
+        doc["description"]["ja"] += "\n\n" + attribution.strip()
+        doc["description"]["en"] += "\n\n" + item["source_attributions_en"][page].strip()
+    write(base / "tabledoc.yml", dump(doc))
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
 import runpy
@@ -130,20 +178,23 @@ runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
 ''')
 
 
-def project(base: Path, name: str, schemas: list[str]) -> None:
+def project(base: Path, name: str, schemas: list[str], standard_tables: list[str] = ()) -> None:
     """The dbt project and profile of a dataset directory two levels below the root.
 
+    Public names drop the schema, dataset and layer from a mart model's name (public_names), and
+    standard_tables are the tables that keep the names of the standard they copy.
     A municipality's own tables, besides the items, are in city_models/ with their macros in
     macros/ and their tests in tests/; fetch.py gets the files they read.
     """
     own = sorted(d.name for d in (base / "city_models").glob("*") if d.is_dir())
-    schemas = schemas + own
+    schemas = list(dict.fromkeys(schemas + own))
     paths = ('model-paths: ["models", "city_models"]\n'
              'macro-paths: ["../../shared/macros", "macros"]\n'
              'test-paths: ["tests"]') if own else (
              'model-paths: ["models"]\n'
              'macro-paths: ["../../shared/macros"]')
     extensions = "httpfs, ducklake, sqlite, spatial" if own else "httpfs, ducklake, sqlite"
+    standard = ("\n  standard_tables: [" + ", ".join(f'"{t}"' for t in standard_tables) + "]") if standard_tables else ""
     layers = "".join(f"""
     {schema}:
       raw:
@@ -156,6 +207,8 @@ version: "1.0.0"
 profile: "{name}"
 {paths}
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true{standard}
 models:
   {name}:
     +database: {name}
@@ -185,11 +238,55 @@ models:
     write(base / ".dbtignore", "*.tabledoc.yml\n")
 
 
+PREFECTURES_EN = {
+    "北海道": "Hokkaido", "青森県": "Aomori", "岩手県": "Iwate", "宮城県": "Miyagi", "秋田県": "Akita",
+    "山形県": "Yamagata", "福島県": "Fukushima", "茨城県": "Ibaraki", "栃木県": "Tochigi", "群馬県": "Gunma",
+    "埼玉県": "Saitama", "千葉県": "Chiba", "東京都": "Tokyo", "神奈川県": "Kanagawa", "新潟県": "Niigata",
+    "富山県": "Toyama", "石川県": "Ishikawa", "福井県": "Fukui", "山梨県": "Yamanashi", "長野県": "Nagano",
+    "岐阜県": "Gifu", "静岡県": "Shizuoka", "愛知県": "Aichi", "三重県": "Mie", "滋賀県": "Shiga",
+    "京都府": "Kyoto", "大阪府": "Osaka", "兵庫県": "Hyogo", "奈良県": "Nara", "和歌山県": "Wakayama",
+    "鳥取県": "Tottori", "島根県": "Shimane", "岡山県": "Okayama", "広島県": "Hiroshima", "山口県": "Yamaguchi",
+    "徳島県": "Tokushima", "香川県": "Kagawa", "愛媛県": "Ehime", "高知県": "Kochi", "福岡県": "Fukuoka",
+    "佐賀県": "Saga", "長崎県": "Nagasaki", "熊本県": "Kumamoto", "大分県": "Oita", "宮崎県": "Miyazaki",
+    "鹿児島県": "Kagoshima", "沖縄県": "Okinawa",
+}
+KINDS_EN = {"市": "City", "町": "Town", "村": "Village", "区": "Ward"}
+
+
+def prefecture_en(prefecture: str) -> str:
+    """The English name of a prefecture with its kind: Hokkaido, Tokyo Metropolis, Osaka Prefecture."""
+    name = PREFECTURES_EN[prefecture]
+    return {"北海道": name, "東京都": f"{name} Metropolis", "京都府": f"{name} Prefecture", "大阪府": f"{name} Prefecture"}.get(
+        prefecture, f"{name} Prefecture")
+
+
+def name_en(m: dict) -> str:
+    """The English name of a municipality, romanized from its dataset name (kurume -> Kurume City).
+
+    A dataset name that starts with its prefecture (tokyo_fuchu) or ends with its kind (hiroshima_fuchu_city)
+    was made unique that way, so the prefecture follows the name (Fuchu City, Tokyo).
+    """
+    if registry.is_prefecture(m["lg_code"]):
+        return prefecture_en(m["name"])
+    word = m["dataset"]
+    prefecture = PREFECTURES_EN[m["prefecture"]]
+    unique = False
+    if word.startswith(prefecture.lower() + "_"):
+        word, unique = word[len(prefecture) + 1:], True
+    for kind in ("city", "town", "vill"):
+        if word.endswith("_" + kind):
+            word, unique = word[: -len(kind) - 1], True
+    kind = KINDS_EN[m["name"][-1]]
+    result = f"{word.replace('_', ' ').title()} {kind}"
+    return f"{result}, {prefecture}" if unique else result
+
+
 def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
     item_names = [item["name"] for item in all_items]
+    item_names_en = [item["name_en"] for item in all_items]
     base = ROOT / registry.directory(m) / name
-    project(base, name, ["ods", "checks", "notices"])
+    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*"])
     prefecture = registry.is_prefecture(m["lg_code"])
     place = m["name"] if prefecture else m["prefecture"] + m["name"]
     notices = (
@@ -198,18 +295,35 @@ def city(m: dict, all_items: list[dict]) -> None:
         "notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます"
         "（全国分は municipal_notices）。"
     )
+    place_en = name_en(m) if prefecture else f"{name_en(m)}, {prefecture_en(m['prefecture'])}"
+    if not prefecture and ", " in name_en(m):
+        place_en = f"{name_en(m)}"
+    notices_en = (
+        "The notices schema has the same shape as that of the municipality datasets, but has no rows because the websites of prefectures are not crawled yet."
+        if prefecture else
+        "The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website "
+        "(the nationwide data is in municipal_notices)."
+    )
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
-        "title": f"{m['name']}のオープンデータ",
-        "description": (
-            f"{place}が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。"
+        "title": lang(f"{m['name']}のオープンデータ", f"Open data of {name_en(m)}"),
+        "description": lang(
+            f"{place}が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。"
             f"対象は{'・'.join(item_names)}です。\n\n"
             "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。"
             "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
             f"{notices}\n\n"
             f"出典：{m['name']}（各ファイルの URL は checks.source に{'' if prefecture else '、巡回したページの URL は notices.notice に'}あります）。"
-            "Queria が加工したものです。"
+            "Queria が加工したものです。",
+            f"A dataset of the Standard Open Dataset for Local Governments published by {place_en}, "
+            "arranged with the column names and order of the specification. "
+            f"It covers the {', '.join(item_names_en[:-1])}, and the {item_names_en[-1]}.\n\n"
+            "The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). "
+            "The stage is decided by the published file, not by the rows after Queria's corrections.\n\n"
+            f"{notices_en}\n\n"
+            f"Source: {name_en(m)} (the URL of each file is in checks.source{'' if prefecture else ', and the URL of each crawled page is in notices.notice'}). "
+            "Processed by Queria.",
         ),
         "topics": ["自治体標準オープンデータセット", "オープンデータ", *dict.fromkeys([m["prefecture"], m["name"]])],
         "language": "ja",
@@ -221,21 +335,26 @@ def city(m: dict, all_items: list[dict]) -> None:
         city_pages = {source.get("page_url") for source in sources if source["lg_code"] == m["lg_code"]}
         for page, attribution in item.get("source_attributions", {}).items():
             if page in city_pages:
-                doc["description"] += "\n\n" + attribution
+                doc["description"]["ja"] += "\n\n" + attribution.strip()
+                doc["description"]["en"] += "\n\n" + item["source_attributions_en"][page].strip()
     # カードの絵。市区町村の形を scripts/covers.py が描く
     if (base / "cover.png").exists():
         doc["image"] = "cover.png"
     own = base / "city.yml"
     if own.exists():
         # The municipality's own description goes first; lists are added to, other keys set
-        for key, value in yaml.safe_load(own.read_text()).items():
+        data = yaml.safe_load(own.read_text())
+        for key, value in data.items():
+            if key == "description_en":
+                continue
             if key == "description":
-                doc[key] = value.strip() + "\n\n" + doc[key]
+                doc[key] = lang(value.strip() + "\n\n" + doc[key]["ja"],
+                                data["description_en"].strip() + "\n\n" + doc[key]["en"])
             elif isinstance(value, list):
                 doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
             else:
                 doc[key] = value
-    write(base / "tabledoc.yml", yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    write(base / "tabledoc.yml", dump(doc))
     fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
     write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 

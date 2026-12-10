@@ -5,11 +5,14 @@ profile: "municipal_care_service"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   municipal_care_service:
     +database: municipal_care_service
     +materialized: table
-    main:
+    ods:
       raw:
         +materialized: ephemeral
       stg:

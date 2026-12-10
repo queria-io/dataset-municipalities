@@ -5,6 +5,9 @@ profile: "hiroshima_fuchu_town"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   hiroshima_fuchu_town:
     +database: hiroshima_fuchu_town

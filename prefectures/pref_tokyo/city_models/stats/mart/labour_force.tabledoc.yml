@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 東京の労働力 就業状態・産業別就業者数・完全失業率
-description: |-
-  労働力調査の東京都分を東京都が集計した「東京の労働力」の年平均の第 1 表です。15 歳以上人口の就業状態、主な産業別の就業者数と雇用者数、従業者規模別の雇用者数、年齢階級別の完全失業率、就業率、労働力人口比率を男女別に持ちます。1 行が 1 年・分類・区分・男女で、2004 年からです。
+title:
+  ja: 東京の労働力 就業状態・産業別就業者数・完全失業率
+  en: "Labour Force in Tokyo: employment status, employed persons by industry, and unemployment rate"
+description:
+  ja: |-
+    労働力調査の東京都分を東京都が集計した「東京の労働力」の年平均の第 1 表です。15 歳以上人口の就業状態、主な産業別の就業者数と雇用者数、従業者規模別の雇用者数、年齢階級別の完全失業率、就業率、労働力人口比率を男女別に持ちます。1 行が 1 年・分類・区分・男女で、2004 年からです。
 
-  - 区分は原典の見出しを「／」でつないだもので、上位の区分を含みます。「労働力人口／就業者数」は労働力人口の内訳です
-  - 前年の値は、基準人口を切り替えた年（2012・2017・2022 年）と産業分類を改定した年（2009 年）は前年の表の実数と違います。年をまたぐ増減は change と change_rate を使ってください
-  - 産業の区分は 2009 年に変わりました。正規・非正規の職員・従業員は 2013 年から、就業率は 2011 年からです
+    - 区分は原典の見出しを「／」で連結したもので、上位の区分を含みます。「労働力人口／就業者数」は労働力人口の内訳です
+    - 前年の値は、基準人口を切り替えた年（2012・2017・2022 年）と産業分類を改定した年（2009 年）は前年の表の実数と違います。年をまたぐ増減は change と change_rate を使ってください
+    - 産業の区分は 2009 年に変わりました。正規・非正規の職員・従業員は 2013 年から、就業率は 2011 年からです
+  en: |-
+    Annual average Table 1 of "Labour Force in Tokyo", which the Tokyo Metropolitan Government compiled from the Tokyo part of the Labour Force Survey. It has, by sex, the employment status of the population aged 15 and over, the number of employed persons and employees by major industry, the number of employees by establishment size, the unemployment rate by age group, the employment rate, and the labour force participation rate. Each row is one year, classification, category, and sex, starting in 2004.
+
+    - A category is the headings of the original joined with "／", and includes the higher-level categories. "労働力人口／就業者数" is a breakdown of the labour force
+    - For the years in which the base population was switched (2012, 2017, 2022) and the year in which the industry classification was revised (2009), the previous-year value differs from the actual figure of the previous year's table. For changes across years, use change and change_rate
+    - The industry classification changed in 2009. Regular and non-regular employees are available from 2013, and the employment rate from 2011
 topics:
   - 東京都
   - 労働力調査
@@ -28,7 +37,7 @@ columns:
     description: 原典の〔〕の見出し。15 歳以上人口は「就業状態」に入れている
   - name: item
     title: 区分
-    description: 原典の見出しを「／」でつないだもの。上位の区分を含む
+    description: 原典の見出しを「／」で連結したもの。上位の区分を含む
   - name: sex
     title: 男女
     description: 男女計・男・女

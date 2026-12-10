@@ -23,7 +23,7 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, notices, parcel, read, registry
+from municipalities import catalog, judge, notices, parcel, published, read, registry
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -193,8 +193,11 @@ def copy_notices(lg_code: str) -> None:
     try:
         con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
         con.execute(f"ATTACH '{NOTICES_CATALOG}' AS municipal_notices (READ_ONLY)")
-        con.execute(f"COPY (SELECT * FROM municipal_notices.main.notice WHERE lg_code = ?) "
-                    f"TO '{BUILD}/notices_notice.parquet' (FORMAT parquet)", [lg_code])
+        if ("municipal_notices", "notices") in published.columns(con, "notices", ("notices",)):
+            selection = "SELECT * RENAME (local_government_code AS lg_code) FROM municipal_notices.notices.notices WHERE local_government_code = ?"
+        else:
+            selection = "SELECT * FROM municipal_notices.main.notice WHERE lg_code = ?"
+        con.execute(f"COPY ({selection}) TO '{BUILD}/notices_notice.parquet' (FORMAT parquet)", [lg_code])
     except duckdb.Error as e:
         log.warning("municipal_notices not read (%s)", e)
         notices.write_parquet(BUILD / "notices_notice.parquet", notices.NOTICE_COLUMNS, [])

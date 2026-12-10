@@ -5,6 +5,9 @@ profile: "fukui_echizen_city"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   fukui_echizen_city:
     +database: fukui_echizen_city

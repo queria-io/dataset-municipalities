@@ -2,4 +2,6 @@ description: >-
   水戸市の地形地番集成編纂図
   (https://www.city.mito.lg.jp/site/opendata-portal/117543.html)
   の2026年1月1日時点の土地・地番を収録します。地番のおおよその位置を示す参考資料です。
-  Queria が同梱の大字コード表を照合し、列と座標形式をそろえました。
+  Queria が同梱の大字コード表を照合し、列と座標形式を統一しました。
+description_en: >-
+  The land and lot numbers of Mito City's compiled topographic lot number map (https://www.city.mito.lg.jp/site/opendata-portal/117543.html), as of January 1, 2026. It is a reference that shows the approximate positions of lot numbers. Queria matched the oaza code table in the same package and standardized the columns and the coordinate format.

@@ -2,8 +2,6 @@
    pipelines/population.py が練馬区公開のまとめ CSV を取り込み、
    2018年10〜12月の二重の行を月次個別ファイルで裏取りしてから data/population/summary.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/population/summary.ndjson',

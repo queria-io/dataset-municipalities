@@ -3,8 +3,6 @@
    cp932 → UTF-8 変換して data/childcare/children_center.csv に保存する。
    取り込んだ版は raw_childcare_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_csv(
     'data/childcare/children_center.csv',

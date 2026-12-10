@@ -6,6 +6,9 @@ model-paths: ["models", "city_models"]
 macro-paths: ["../../shared/macros", "macros"]
 test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   pref_tokyo:
     +database: pref_tokyo
@@ -35,12 +38,12 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
-    hokenjo:
+    industry:
       raw:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
-    industry:
+    public_health_centers:
       raw:
         +materialized: ephemeral
       stg:

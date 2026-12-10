@@ -1,5 +1,5 @@
 select
-    lg_code,
+    lg_code as local_government_code,
     item,
     title,
     file_name,

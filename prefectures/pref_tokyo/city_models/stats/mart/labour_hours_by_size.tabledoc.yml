@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 毎月勤労統計調査 規模別月間出勤日数・実労働時間
-description: |-
-  毎月勤労統計調査（地方調査）の、東京都の月間出勤日数と実労働時間を事業所規模の 4 区分に分けたものです。1 行が 1 年・月（または年平均）・事業所規模で、2013 年からです。
+title:
+  ja: 毎月勤労統計調査 規模別月間出勤日数・実労働時間
+  en: "Monthly Labour Survey: monthly days worked and hours worked by establishment size"
+description:
+  ja: |-
+    毎月勤労統計調査（地方調査）の、東京都の月間出勤日数と実労働時間を事業所規模の 4 区分に分けたものです。1 行が 1 年・月（または年平均）・事業所規模で、2013 年からです。
 
-  - 産業は調査産業計だけです
+    - 産業は調査産業計だけです
+  en: |-
+    The monthly days worked and hours actually worked in Tokyo, divided into 4 establishment size categories, from the Monthly Labour Survey (local survey). Each row is one year, month (or annual average), and establishment size, starting in 2013.
+
+    - The industry is only the total of the surveyed industries
 topics:
   - 東京都
   - 毎月勤労統計

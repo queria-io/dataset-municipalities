@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ゴミの分別方法一覧（標準形式、全国の自治体）
+  en: Garbage Separation Method List (standard format, all municipalities)
+description:
+  ja: |-
+    各自治体が公開した「ゴミの分別方法一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一したものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+    元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+    全国の都道府県・市区町村の行をまとめたテーブルです。
+  en: |-
+    This table has the "Garbage Separation Method List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments". The corrections that Queria made are recorded for each row in the corrections column as label codes. The meaning of each label is in the label table of open_data_coverage.
+
+    When the original file differs greatly from the format of the specification, the table has no rows.
+
+    This table combines the rows of all prefectures and municipalities across Japan.
+topics:
+- 自治体標準オープンデータセット
+- ゴミの分別方法一覧
+columns:
+- name: 全国地方公共団体コード
+- name: ID
+- name: 品目
+- name: 分別区分
+- name: 注意点
+- name: 料金種別
+- name: 料金
+- name: 料金備考
+- name: 連絡先名称
+- name: 連絡先電話番号
+- name: 連絡先内線番号
+- name: 連絡先メールアドレス
+- name: 連絡先FormURL
+- name: 連絡先備考
+- name: 備考
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import registry  # noqa: E402
+from municipalities import published, registry  # noqa: E402
 
 BUILD = Path("build")
 PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
@@ -43,16 +43,18 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
         return False
 
 
-def cities_with_item(con: duckdb.DuckDBPyConnection, cities: list[str], item_id: str) -> list[str]:
-    """Exclude older city catalogs that do not contain the requested table."""
-    available = {
-        name for (name,) in con.execute(
-            "SELECT table_catalog FROM information_schema.tables "
-            "WHERE table_schema = 'ods' AND table_name = ?",
-            [item_id],
-        ).fetchall()
-    }
-    return [city for city in cities if city in available]
+def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict) -> list[str]:
+    tables = tuple(dict.fromkeys((registry.table(item), item["id"])))
+    available = published.columns(con, "ods", tables)
+    queries = []
+    for city in cities:
+        for table in tables:
+            if names := available.get((city, table)):
+                queries.append(published.select_with_renames(
+                    f"{city}.ods.{table}", names, {"出典URL": "source_url", "直した箇所": "corrections"},
+                ))
+                break
+    return queries
 
 
 def literal(value: str) -> str:
@@ -106,7 +108,7 @@ def registered_union(con, item, targets, pins, resolve=public_source) -> str:
         version, catalog, data_path = resolve(dataset, pins.get(dataset))
         alias = f"city_{index}"
         attach_version(con, alias, catalog, data_path)
-        table = f"{alias}.ods.{item['id']}"
+        table = f"{alias}.ods.{registry.table(item)}"
         total, valid = con.execute(
             f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ?) FROM {table}", [code]
         ).fetchone()
@@ -140,11 +142,11 @@ def main() -> None:
         union = registered_union(con, item, targets, pins)
     else:
         cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
-        cities = cities_with_item(con, cities, item["id"])
-        if not cities:
+        queries = item_queries(con, cities, item)
+        if not queries:
             raise SystemExit(f"no city published the {item['id']} table")
-        union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.ods.{item['id']}" for d in cities)
-        log.info("%s: %d cities", item["id"], len(cities))
+        union = " UNION ALL BY NAME ".join(queries)
+        log.info("%s: %d cities", item["id"], len(queries))
     con.execute(f"COPY ({union}) TO '{BUILD}/{item['id']}.parquet' (FORMAT parquet)")
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:

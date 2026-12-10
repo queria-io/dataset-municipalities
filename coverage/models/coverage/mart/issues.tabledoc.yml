@@ -1,0 +1,29 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 定義書との違い
+  en: Differences from the specification
+description:
+  ja: |-
+    公開されたファイルを定義書と照らして見つけた違いです。1 行が 1 件の違いです。文言はラベルごとに決まっていて、列名と件数だけが変わります。
+
+    fixed が true の違いは、Queria が項目ごとのテーブルで直しています。元のファイルは変えていません。
+  en: |-
+    The differences found by comparing the published file with the specification. Each row is one difference. The wording is fixed for each label, and only the column names and counts change.
+
+    For a difference with fixed set to true, Queria corrected it in the table of the item. The original file is not changed.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: label
+    title: ラベルのコード
+  - name: column_name
+    title: 列名
+  - name: count
+    title: 件数
+  - name: message
+    title: 文言
+  - name: fixed
+    title: Queria が直したか

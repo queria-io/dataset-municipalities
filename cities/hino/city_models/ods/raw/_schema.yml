@@ -1,18 +1,5 @@
 version: 2
 models:
-- name: raw_public_facility
-- name: raw_cultural_property
-- name: raw_preschool
-- name: raw_public_wireless_lan
-- name: raw_care_service
-- name: raw_event
-- name: raw_public_toilet
-- name: raw_fire_hydrant
-- name: raw_school_district
 - name: raw_emergency_radio
-- name: raw_educational_institution
-- name: raw_bicycle_parking
-- name: raw_polling_place
-- name: raw_garbage_separation
 - name: raw_garbage_collection_place
 - name: raw_source_files

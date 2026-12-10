@@ -1,6 +1,6 @@
 """市区町村のデータセットのカードの絵（cities/<データセット>/cover.png）を、市区町村の形で描く。
 
-形は国土数値情報の行政区域（Queria の nlftp.boundary.designated_city）。市章は使わない
+形は国土数値情報の行政区域（Queria の nlftp.boundary.municipalities_wards_merged）。市章は使わない
 （使用に申請を求める自治体があり、公式のページに見えるため）。大きさは他のデータセットの
 cover.png と同じ 1152×192 で、真ん中に形を置く。
 
@@ -39,7 +39,7 @@ def boundaries(codes: list[str]) -> dict[str, BaseGeometry]:
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL spatial; LOAD spatial")
     con.execute(f"ATTACH '{NLFTP}' AS nlftp (READ_ONLY)")
     rows = con.execute(
-        "SELECT lg_code, ST_AsWKB(geometry) FROM nlftp.boundary.designated_city WHERE lg_code IN (SELECT UNNEST(?))",
+        "SELECT city_code, ST_AsWKB(geometry) FROM nlftp.boundary.municipalities_wards_merged WHERE city_code IN (SELECT UNNEST(?))",
         [codes],
     ).fetchall()
     return {code: wkb.loads(bytes(g)) for code, g in rows}

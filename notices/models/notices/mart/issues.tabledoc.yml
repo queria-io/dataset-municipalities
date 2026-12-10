@@ -1,0 +1,21 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 元のページの問題
+  en: Issues in source pages
+description:
+  ja: 巡回したページで見つけた記載の問題です。1 行は 1 ページの 1 件に対応します。各行にページの URL と問題の箇所を記録しています。
+  en: Issues found in the content of crawled pages. Each row records one issue, with the page URL and the text where the issue was found.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: page_url
+    title: ページの URL
+  - name: problem
+    title: 問題の種類
+    description: date_not_on_calendar（「更新日」「提出期限」などの日付が暦に無い。13 月や 2 月 30 日など）
+  - name: value
+    title: ページの記載
+    description: 問題の箇所の文字列をそのまま入れています。
+  - name: crawled_at
+    title: 巡回した日

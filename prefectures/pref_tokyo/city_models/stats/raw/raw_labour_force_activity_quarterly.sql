@@ -6,8 +6,6 @@
    各四半期の表に載る全期間分を、どの四半期の表か（report_year・report_quarter）と合わせて持つ。
    取得元 URL は raw_labour_force_activity_quarterly_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_force_activity_quarterly/labour_force_activity_quarterly.ndjson',

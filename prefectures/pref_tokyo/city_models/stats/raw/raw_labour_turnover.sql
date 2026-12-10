@@ -3,8 +3,6 @@
    横持ちの産業の列を産業ごとの行に分けて data/labour_turnover/labour_turnover.ndjson に保存する。
    取得元 URL は raw_labour_turnover_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_turnover/labour_turnover.ndjson',

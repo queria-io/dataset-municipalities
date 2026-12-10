@@ -1,21 +1,29 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: hino
-title: 日野市のオープンデータ
-description: 'ods スキーマには、上の項目のほかに、日野市が公開している自治体標準オープンデータセット 15 種類（公共施設・介護サービス事業所・子育て施設・文化財・投票所・ゴミの分別方法など）も持ちます。この
-  15 種類の列名は metro_tokyo の ods スキーマと同じで、都内の自治体と並べて集計できます。出典は日野市オープンデータ（CC BY 4.0）です。
+title:
+  ja: 日野市のオープンデータ
+  en: Open data of Hino City
+description:
+  ja: |-
+    ods スキーマには、上の項目のほかに、日野市が公開している防災行政無線設置一覧とゴミ集積所一覧も持ちます。この 2 つのテーブルの列名は Queria の語彙の名前で、座標は latitude・longitude に原典の値、geo_latitude・geo_longitude に地図に使える値を入れます。出典は日野市オープンデータ（CC BY 4.0）です。
 
+    東京都日野市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
-  東京都日野市が公開している自治体標準オープンデータセットを、定義書の列名・並びにそろえたデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
+    checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
 
+    notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
-  checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
+    出典：日野市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+  en: |-
+    In addition to the items above, the ods schema has the list of disaster-prevention radio installations and the list of garbage collection points that Hino City publishes. The column names of these two tables are Queria vocabulary names, and the coordinates are the original values in latitude and longitude and values usable on a map in geo_latitude and geo_longitude. The source is Hino City Open Data (CC BY 4.0).
 
+    A dataset of the Standard Open Dataset for Local Governments published by Hino City, Tokyo Metropolis, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
-  notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
+    The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
 
+    The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
-  出典：日野市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+    Source: Hino City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

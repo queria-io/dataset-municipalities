@@ -23,6 +23,11 @@ def items(*, catalog_only: bool = False) -> list[dict]:
     return [item for item in items if not catalog_only or "city_codes" not in item]
 
 
+def table(item: dict) -> str:
+    """The item's table name in the ods schema: the item id, unless items.yml names it."""
+    return item.get("table", item["id"])
+
+
 def is_prefecture(lg_code: str) -> bool:
     """A prefecture's lg_code has 000 after the prefecture's two digits (130001)."""
     return lg_code[2:5] == "000"
