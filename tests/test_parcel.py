@@ -1,11 +1,15 @@
 import hashlib
 import io
 import json
+import ssl
 import struct
 import zipfile
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
+from urllib.error import URLError
 
+import duckdb
 import pytest
 import shapefile
 from openpyxl import Workbook
@@ -675,6 +679,78 @@ def test_town_code_width_matches_numeric_and_zero_padded_codes():
     assert [row["町字"] for row in result.rows] == ["新町", "新町"]
 
 
+@pytest.mark.parametrize("existing_build", [False, True])
+def test_fukushima_build_can_retry_after_official_download_failure(monkeypatch, tmp_path, existing_build):
+    from scripts import build_city
+
+    item = next(item for item in build_city.load_items() if item["id"] == "chiban")
+    city = tmp_path / "fukushima"
+    city.mkdir()
+    monkeypatch.chdir(city)
+    monkeypatch.setattr(build_city, "load_items", lambda: [item])
+    monkeypatch.setattr(build_city, "copy_notices", lambda _: None)
+    dbt_calls = []
+
+    class FakeDbtRunner:
+        def invoke(self, args):
+            dbt_calls.append(args)
+            return SimpleNamespace(success=True)
+
+    monkeypatch.setattr(build_city, "dbtRunner", FakeDbtRunner)
+    table = Path("build/ods_chiban.parquet")
+    if existing_build:
+        table.parent.mkdir()
+        table.write_bytes(b"previous build")
+
+    def fail_download(*_):
+        raise URLError(ssl.SSLCertVerificationError("certificate verify failed"))
+
+    monkeypatch.setattr(build_city.read, "download", fail_download)
+    with pytest.raises(URLError, match="certificate verify failed"):
+        build_city.main()
+    assert dbt_calls == []
+    assert list(table.parent.iterdir()) == ([table] if existing_build else [])
+    if existing_build:
+        assert table.read_bytes() == b"previous build"
+
+    content = io.BytesIO()
+    with zipfile.ZipFile(content, "w") as archive:
+        for layer, fields, records in (
+            ("ooaza", ["AZAC", "AZACNAM"], [["731", "新町"]]),
+            ("tochi_poly", ["AZACD", "TXTCD"], [["000731", "123"]]),
+        ):
+            with zipfile.ZipFile(io.BytesIO(shp_zip(fields, records))) as source:
+                for member in source.namelist():
+                    archive.writestr(member.replace("fude.", f"{layer}."), source.read(member))
+
+    monkeypatch.setattr(build_city.read, "download", lambda *_: content.getvalue())
+    build_city.main()
+    with duckdb.connect() as connection:
+        assert connection.execute("SELECT 町字, 地番 FROM read_parquet(?)", [str(table)]).fetchall() == [("新町", "123")]
+    assert dbt_calls == [["build", "--profiles-dir", "."]]
+
+
+def test_configured_parcel_archive_with_no_rows_fails(monkeypatch):
+    from scripts import build_city
+
+    source = {"lg_code": "132152", "url": "https://example.test/parcels.zip",
+              "page_url": "https://example.test/parcels", "format": "ZIP", "license": "CC BY 4.0"}
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source]}
+    monkeypatch.setattr(build_city.read, "download", lambda *_: shp_zip(["町字名", "地番"], [["新町", "道"]]))
+
+    with pytest.raises(ValueError, match="No parcel rows"):
+        build_city.judge_item({"lg_code": "132152"}, item, date(2026, 12, 10))
+
+
+def test_municipality_without_a_parcel_source_keeps_the_no_source_result(monkeypatch):
+    from scripts import build_city
+
+    item = ITEM | {"id": "chiban", "kind": "parcel_map"}
+    monkeypatch.setattr(build_city, "find", lambda *_: None)
+
+    assert build_city.judge_item({"lg_code": "132152"}, item, date(2026, 12, 10)) == (None, None)
+
+
 def test_parcel_map_requires_all_parts_and_retains_their_urls(monkeypatch):
     from scripts import build_city
 
@@ -757,14 +833,17 @@ def test_parcel_parts_use_shared_quoted_utf16_lookup_and_part_field_names(monkey
 def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_keys(monkeypatch):
     from scripts import build_city
 
-    def archive(town, number, ring, missing_number=None):
+    def archive(town, number, ring, missing_number=None, *, include_valid=True):
         doc = {"type": "FeatureCollection", "features": [
             {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": number},
              "geometry": {"type": "Polygon", "coordinates": [ring]}},
-            {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": "10"},
-             "geometry": {"type": "Polygon", "coordinates": [[[133, 35], [133.01, 35],
-                                                               [133.01, 35.01], [133, 35]]]}},
         ]}
+        if include_valid:
+            doc["features"].append(
+                {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": "10"},
+                 "geometry": {"type": "Polygon", "coordinates": [[[133, 35], [133.01, 35],
+                                                                   [133.01, 35.01], [133, 35]]]}}
+            )
         if missing_number is not None:
             doc["features"].append(
                 {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": missing_number}, "geometry": None}
@@ -777,9 +856,10 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
 
     east = "https://example.test/east.zip"
     west = "https://example.test/west.zip"
+    invalid_ring = [[133, 35], [133.01, 35.01], [133.01, 35], [133, 35.01], [133, 35]]
     files = {
         east: archive("東", "1", [[133, 35], [133.01, 35], [133.01, 35.01], [133, 35]]),
-        west: archive("西", "2", [[133, 35], [133.01, 35.01], [133.01, 35], [133, 35.01], [133, 35]], missing_number="3"),
+        west: archive("西", "2", invalid_ring, missing_number="3"),
     }
     parts = [
         {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "invalid_parcels": invalid,
@@ -803,6 +883,12 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
         build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
     parts[1].pop("invalid_parcels")
     with pytest.raises(ValueError, match="Missing parcel rows or town/shape values"):
+        build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
+
+    files[west] = archive("西", "2", invalid_ring, include_valid=False)
+    parts[1].update(sha256=hashlib.sha256(files[west]).hexdigest(), invalid_parcels=[["西", "2"]])
+    source["parts"] = [parts[1]]
+    with pytest.raises(ValueError, match="No parcel rows after combining"):
         build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
 
 

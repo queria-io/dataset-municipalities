@@ -164,6 +164,8 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
         rows.extend(part_rows)
         issues.extend(result.issues)
         log.info("%s: %d parcels from %s", ", ".join(prefixes) or publisher, len(part_rows), url)
+    if not rows:
+        raise ValueError(f"No parcel rows after combining the files for {publisher}")
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
@@ -218,10 +220,13 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                 raise ValueError(f"No parcel rows in {archive_member}: {source.url}")
             if layout.get("town_chiban_separator") and not result.rows:
                 raise ValueError("No numbered parcels in the configured combined town and lot layer")
+            if entry and not result.rows:
+                raise ValueError("No parcel rows in the configured file")
             return source, result
-        except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if archive_member or layout.get("point_layer") or layout.get("town_chiban_separator"):
+        except Exception as e:
+            if entry or layout.get("point_layer") or layout.get("town_chiban_separator"):
                 # A broken configured source must not replace the published parcel table.
+                log.error("%s: %s not read (%s)", item["id"], source.url, e)
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
