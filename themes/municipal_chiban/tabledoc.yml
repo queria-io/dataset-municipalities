@@ -16,7 +16,11 @@ description:
 
     東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
 
+    福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を Queria が加工したものです。 筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。 地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。 [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
+
     北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+
+    町田市の地番参考図は、町田市が公開する [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
   en: |-
     A dataset that combines the "Parcel Number Reference Map" published by each municipality, arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System, for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
@@ -29,7 +33,11 @@ description:
 
     The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
 
+    Queria processed the [Fukuyama City Parcel Map](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map) as of January 1, 2026, published by Fukuyama City under a Creative Commons Attribution license. Parcel boundaries were converted from Japan Plane Rectangular Coordinate System Zone III to longitude and latitude. Self-touching contours were corrected where the boundary and area could be preserved. Parcels without a lot number were excluded. Two missing town names were filled from the [previous year's parcel map conversion](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) where the lot number and geometry matched exactly. [Fukuyama City terms of use](https://data.city.fukuyama.hiroshima.jp/terms)
+
     The parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
+
+    Queria processed the [Machida City cadastral map for property tax](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) as of January 1, 2026, published by Machida City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names and lot numbers were mapped to common columns, parcels without a lot number were excluded, and coordinates were converted to longitude and latitude. Self-touching contours were split into outer and inner rings where the boundary and area could be preserved.
 topics:
 - 地番
 - 固定資産税

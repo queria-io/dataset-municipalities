@@ -7,13 +7,13 @@ description:
   ja: |-
     全国の市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを集めたデータセットです。毎月作り直します。
 
-    公式サイトの URL は official_sites から取ります。巡回は各サイトの robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求します。種類は、ページの題名のキーワードで判定しています。
+    公式サイトの URL は official_sites から取ります。巡回は各サイトの robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求します。種類は、ページの題名のキーワードで判定しています。 暦にない日付など、元のページの記載に見つかった問題は `issues` テーブルに記録します。
 
     出典：各市区町村の公式サイト（行ごとの URL は notices テーブルの url 列にあります）。Queria が巡回して集めたものです。
   en: |-
     A dataset of the pages of bid notices, bid results, proposals, and subsidies and grants, collected by crawling the official websites of municipalities across Japan. It is rebuilt every month.
 
-    The URLs of the official websites come from official_sites. The crawler follows the robots.txt of each site and makes at most one request every 2 seconds to the same site. The type is determined by keywords in the title of the page.
+    The URLs of the official websites come from official_sites. The crawler follows the robots.txt of each site and makes at most one request every 2 seconds to the same site. The type is determined by keywords in the title of the page. The `issues` table records problems found in the original pages, such as invalid calendar dates.
 
     Source: Official websites of municipalities (the URL of each row is in the url column of the notices table). Collected by Queria's crawler.
 topics:

@@ -1,1 +1,1 @@
-select * from {{ ref('raw_notice') }}
+select * rename (lg_code as local_government_code) from {{ ref('raw_notice') }}
