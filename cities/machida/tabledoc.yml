@@ -11,7 +11,12 @@ description: '東京都町田市が公開している自治体標準オープン
 
 
   出典：町田市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  町田市の地番参考図は、町田市が公開する [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html)
+  （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を
+  Queria が加工したものです。 町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
