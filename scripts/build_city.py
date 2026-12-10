@@ -121,8 +121,7 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
             load_parcel_towns(part_layout, data)
         result = parcel.judge(item, data, source.format, publisher, crs, part_layout)
         if (not result.rows
-                or any(not row["町字"] or not (row["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
-                       for row in result.rows)
+                or any(not row["町字"] for row in result.rows)
                 or (prefixes and any(row["町字"] in prefixes or not row["町字"].startswith(prefixes)
                                     for row in result.rows))
                 or any(not any(row["町字"].startswith(prefix) for row in result.rows) for prefix in prefixes)):
@@ -131,7 +130,10 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
         if "invalid_parcels" in part:
             import shapely
 
-            validity = shapely.is_valid(shapely.from_wkt([row["形状"] for row in part_rows]))
+            shapes = shapely.from_wkt([row["形状"] or None for row in part_rows])
+            types = shapely.get_type_id(shapes)
+            polygons = (types == shapely.GeometryType.POLYGON) | (types == shapely.GeometryType.MULTIPOLYGON)
+            validity = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
             invalid = [[row["町字"], row["地番"]] for row, valid in zip(part_rows, validity, strict=True) if not valid]
             if sorted(invalid) != sorted(part["invalid_parcels"]):
                 raise ValueError(f"Unexpected invalid parcel keys: {url}")
@@ -139,6 +141,8 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
             if invalid:
                 issues.append(judge.Issue("parcel_invalid_shape_excluded", column="形状", original=url,
                                           count=len(invalid)))
+        if any(not (row["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON (")) for row in part_rows):
+            raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes) or publisher}: {url}")
         for row in part_rows:
             row["_source_url"] = url
         rows.extend(part_rows)
@@ -169,9 +173,11 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts, entry.get("crs", ""))
         if sidecars := entry.get("shapefile_sidecars"):
             # A missing component must not overwrite a published parcel table with empty rows.
-            data = read.download_shapefile(source.url, sidecars, entry["shapefile_checksums"])
+            crs = entry.get("crs", "")
+            data = read.download_shapefile(source.url, sidecars, entry["shapefile_checksums"],
+                                           allow_without_prj=bool(crs))
             load_parcel_towns(layout, data)
-            result = parcel.judge(item, data, source.format, m["lg_code"], layout=layout)
+            result = parcel.judge(item, data, source.format, m["lg_code"], crs, layout)
             if not result.rows or any(not row["町字"] or not row["形状"] for row in result.rows):
                 raise ValueError(f"Missing parcel rows or town/shape values in the Shapefile at {source.url}")
             return source, result

@@ -361,8 +361,12 @@ def _join_parcel_table(data: bytes, format: str, workdir: Path, layout: dict) ->
     for record in records:
         key = _code(record[key_index])
         number = record[number_index]
-        town, separator, suffix = record[town_index].partition("-")
-        if key not in geometries or not town or not separator or suffix != number:
+        town = record[town_index]
+        if not layout.get("town_code_prefix_width"):
+            town, separator, suffix = town.partition("-")
+            if not separator or suffix != number:
+                raise ValueError(f"Invalid parcel label for shape key {key!r}")
+        if key not in geometries or not town:
             raise ValueError(f"Invalid parcel label for shape key {key!r}")
         label_key = (key, town, number)
         if label_key in seen:
@@ -533,11 +537,13 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     point_join_key uses a shared source attribute instead of containment for point labels.
     parcel_label_table joins source labels to polygons on the parcel identifier.
+    town_code_prefix_width reads the first characters of a compound town code column.
     parcel_access_table joins a publisher-supplied Access label table on the parcel identifier.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     town_fallback fills blank towns by exact key for a specific source checksum.
+    town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
@@ -586,6 +592,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     i_chiban = [fields.index(c) for c in layout.get("chiban", [_column(fields, CHIBAN)])]
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
+    town_code_prefix_width = layout.get("town_code_prefix_width", 0)
     combined_separator = layout.get("town_chiban_separator")
     combined_index = None
     if combined_separator:
@@ -595,6 +602,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         i_town, i_chiban = [len(fields)], [len(fields) + 1]
     town_separator = layout.get("town_separator")
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
+    town_name_replacements = layout.get("town_name_replacements", {})
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     parcel_number_pattern = re.compile(layout["parcel_number_pattern"]) if "parcel_number_pattern" in layout else None
@@ -637,7 +645,12 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             invalid_geometries += 1
             continue
         if towns is not None:
-            name = towns.get(_town_key(record, i_town, code_width), "")
+            town_key = _town_key(record, i_town, code_width)
+            if town_code_prefix_width:
+                if not isinstance(town_key, str):
+                    raise ValueError("A town code prefix requires a single town code column")
+                town_key = town_key[:town_code_prefix_width]
+            name = towns.get(town_key, "")
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
             components = [component for component in components if component]
@@ -648,6 +661,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         else:
             name = _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
+        if name in town_name_replacements:
+            name = town_name_replacements[name]
+            fixes.append("parcel_town_name_normalized")
         if not name and fallback_index is not None:
             name = fallback["names"].get(_text(record[fallback_index]), "")
             if name:
@@ -677,6 +693,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
     if invalid_geometries:
         issues.append(Issue("parcel_geometry_invalid", column="形状", count=invalid_geometries))
+    normalized = sum("parcel_town_name_normalized" in row["_fixes"] for row in out)
+    if normalized:
+        issues.append(Issue("parcel_town_name_normalized", column="町字", count=normalized, fixed=True))
     filled = sum("parcel_town_filled" in r["_fixes"] for r in out)
     if filled:
         issues.append(Issue("parcel_town_filled", column="町字", count=filled, fixed=True))
