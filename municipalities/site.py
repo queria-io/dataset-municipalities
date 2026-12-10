@@ -8,6 +8,7 @@ request at a time each. The wait is spent only on the network: callers cache wha
 import codecs
 import html
 import re
+import ssl
 import threading
 import time
 import urllib.error
@@ -16,6 +17,8 @@ import urllib.request
 import urllib.robotparser
 from collections.abc import Callable
 from functools import cache
+
+import certifi
 
 USER_AGENT = "queria-build (+https://queria.io)"
 WAIT = 2.0
@@ -50,13 +53,42 @@ class _Host:
         return self.robots.can_fetch(USER_AGENT, url)
 
 
+@cache
+def _public_ca_context() -> ssl.SSLContext:
+    return ssl.create_default_context(cafile=certifi.where())
+
+
+class _SameOriginRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if origin(req.full_url) != origin(newurl):
+            raise urllib.error.HTTPError(req.full_url, code, "Redirect outside the source origin", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def open_url(request: urllib.request.Request, *, timeout: int, same_origin: bool = False):
+    def fetch(context=None):
+        if same_origin:
+            opener = urllib.request.build_opener(_SameOriginRedirect(), urllib.request.HTTPSHandler(context=context))
+            return opener.open(request, timeout=timeout)
+        if context is None:
+            return urllib.request.urlopen(request, timeout=timeout)
+        return urllib.request.urlopen(request, timeout=timeout, context=context)
+
+    try:
+        return fetch()
+    except urllib.error.URLError as error:
+        if not isinstance(error.reason, ssl.SSLCertVerificationError):
+            raise
+    return fetch(_public_ca_context())
+
+
 def _robots(origin: str) -> urllib.robotparser.RobotFileParser:
     robots = urllib.robotparser.RobotFileParser()
     # RobotFileParser.read() asks with urllib's default User-Agent, which some sites refuse
     # with 403; read() takes that as "disallow everything"
     req = urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with open_url(req, timeout=20) as r:
             robots.parse(r.read(500_000).decode("utf-8", errors="replace").splitlines())
     except urllib.error.HTTPError as e:
         robots.disallow_all = e.code in (401, 403)
@@ -94,7 +126,7 @@ def decode(raw: bytes, charset: str | None) -> str:
     return raw.decode(alias or "utf-8", errors="replace")
 
 
-def get_bytes(url: str, limit: int = 10_000_000) -> bytes:
+def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -> bytes:
     """The body as bytes (a PDF); empty under the same conditions as get()."""
     h = _host(url)
     with h.lock:
@@ -103,7 +135,7 @@ def get_bytes(url: str, limit: int = 10_000_000) -> bytes:
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with open_url(req, timeout=60, same_origin=same_origin) as r:
                 return r.read(limit)
         except Exception:
             return b""
@@ -111,7 +143,7 @@ def get_bytes(url: str, limit: int = 10_000_000) -> bytes:
             h.last = time.monotonic()
 
 
-def get(url: str, html_only: bool = False, limit: int = 5_000_000) -> tuple[str, str]:
+def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False) -> tuple[str, str]:
     """The final URL and the text; empty when robots.txt disallows it, it is not opened,
     or html_only and it is not HTML."""
     h = _host(url)
@@ -121,7 +153,7 @@ def get(url: str, html_only: bool = False, limit: int = 5_000_000) -> tuple[str,
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with open_url(req, timeout=30, same_origin=same_origin) as r:
                 if html_only and "html" not in r.headers.get("content-type", ""):
                     return "", ""
                 return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())

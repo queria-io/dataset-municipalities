@@ -1,0 +1,24 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁・地区別の人口と世帯数
+  en: Population and households by town or district
+description:
+  ja: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。自治体ごとに基準日で選んだ最新の公表ファイルを収録します。地区名・地区コードは原表の区分を使用します。
+  en: Population and household counts from the resident register, reported by town or district. Each municipality contributes its latest available release by reference date. Place names and codes follow the source's reporting areas.
+topics:
+- 住民基本台帳
+- 人口
+- 世帯数
+- 町丁・地区別の人口と世帯数
+columns:
+- name: local_government_code
+- name: reference_date
+- name: area_name
+- name: source_area_code
+- name: population
+- name: households
+- name: source_license
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

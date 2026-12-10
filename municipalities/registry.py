@@ -23,6 +23,13 @@ def items(*, catalog_only: bool = False) -> list[dict]:
     return [item for item in items if not catalog_only or "city_codes" not in item]
 
 
+def applies(item: dict, lg_code: str) -> bool:
+    """Items restricted to listed sources are only built by those municipalities."""
+    return not item.get("sources_only") or any(
+        source["lg_code"] == lg_code for source in item.get("sources", [])
+    )
+
+
 def table(item: dict) -> str:
     """The item's table name in the ods schema: the item id, unless items.yml names it."""
     return item.get("table", item["id"])

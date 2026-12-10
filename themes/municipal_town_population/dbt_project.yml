@@ -1,0 +1,19 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_town_population"
+version: "1.0.0"
+profile: "municipal_town_population"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  municipal_town_population:
+    +database: municipal_town_population
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

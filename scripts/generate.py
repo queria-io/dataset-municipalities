@@ -88,11 +88,19 @@ def item_models(item: dict) -> None:
         })
         return
     base = ROOT / "models/ods"
+    enabled = (
+        f"{{{{ config(enabled='{i}' in var('scoped_ods_items', [])) }}}}\n"
+        if item.get("sources_only") else ""
+    )
+    stg = STG_RENAME.format(raw=f"raw_{i}")
+    if column_types := item.get("column_types"):
+        casts = ", ".join(f'cast("{name}" as {kind}) as "{name}"' for name, kind in column_types.items())
+        stg = stg.replace("select *", f"select * replace ({casts})", 1)
     write(base / f"raw/raw_{i}.sql",
-          HEADER + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
+          HEADER + enabled + f"{{# {item['name']}。scripts/build_city.py が直したあとの行を書く #}}\n\n"
           f"select * from read_parquet('build/ods_{i}.parquet')\n")
-    write(base / f"stg/stg_{i}.sql", HEADER + STG_RENAME.format(raw=f"raw_{i}"))
-    write(base / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
+    write(base / f"stg/stg_{i}.sql", HEADER + enabled + stg)
+    write(base / f"mart/{registry.table(item)}.sql", HEADER + enabled + f"select * from {{{{ ref('stg_{i}') }}}}\n")
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
         "title": lang(f"{item['name']}（標準形式）", f"{item['name_en']} (standard format)"),
@@ -112,7 +120,20 @@ def item_models(item: dict) -> None:
             {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],
     }
-    write(base / f"mart/{registry.table(item)}.tabledoc.yml", dump(doc))
+    if item.get("sources_only"):
+        doc["title"] = lang(item["name"], item["name_en"])
+        doc["description"] = lang(
+            item.get("table_description", f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。出典と利用条件を各行に記録します。"),
+            item.get("table_description_en", f"This table contains the municipality's {item['name_en']}, {basis_en(item)}. Each row records its source and license."),
+        )
+        # tabledoc rejects a description beside a disabled dbt model. Only the
+        # municipalities that publish a scoped table get its description.
+        for m in registry.targets():
+            if registry.applies(item, m["lg_code"]):
+                city_dir = ROOT / registry.directory(m) / m["dataset"]
+                write(city_dir / f"ods/{registry.table(item)}.tabledoc.yml", dump(doc))
+    else:
+        write(base / f"mart/{registry.table(item)}.tabledoc.yml", dump(doc))
     everyone = doc | {
         "title": lang(f"{item['name']}（標準形式、全国の自治体）", f"{item['name_en']} (standard format, all municipalities)"),
         "description": lang(
@@ -122,6 +143,12 @@ def item_models(item: dict) -> None:
             + "\n\nThis table combines the rows of all prefectures and municipalities across Japan.",
         ),
     }
+    if item.get("sources_only"):
+        everyone["title"] = lang(f"{item['name']}（全国集約）", f"{item['name_en']} (nationwide collection)")
+        everyone["description"] = lang(
+            doc["description"]["ja"] + "\n\n対象市区町村の公開表をまとめたものです。",
+            doc["description"]["en"] + "\n\nThis table combines the public tables of the participating municipalities.",
+        )
     theme(item, everyone)
 
 
@@ -161,6 +188,12 @@ def theme(item: dict, table_doc: dict) -> None:
             f"A dataset that combines the \"{item['name_en']}\" published by each municipality, {basis_en(item)}, for all of Japan in one table. "
             "The municipalities included and the source and terms of use of each row can be checked in the included table.",
         )
+    if item.get("sources_only"):
+        doc["title"] = table_doc["title"]
+        doc["description"] = lang(
+            f"対象の市区町村が公開した「{item['name']}」を、{basis(item)}、1つのテーブルにまとめたデータセットです。各行に元のファイルと利用条件を記録します。",
+            f"This dataset combines the {item['name_en']} from the participating municipalities, {basis_en(item)}. Each row records the source file and license.",
+        )
     if source_note := item.get("source_note"):
         doc["description"]["ja"] += "\n\n" + source_note.strip()
         doc["description"]["en"] += "\n\n" + item["source_note_en"].strip()
@@ -178,7 +211,8 @@ runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
 ''')
 
 
-def project(base: Path, name: str, schemas: list[str], standard_tables: list[str] = ()) -> None:
+def project(base: Path, name: str, schemas: list[str], standard_tables: list[str] = (),
+            scoped_items: list[str] = ()) -> None:
     """The dbt project and profile of a dataset directory two levels below the root.
 
     Public names drop the schema, dataset and layer from a mart model's name (public_names), and
@@ -195,6 +229,7 @@ def project(base: Path, name: str, schemas: list[str], standard_tables: list[str
              'macro-paths: ["../../shared/macros"]')
     extensions = "httpfs, ducklake, sqlite, spatial" if own else "httpfs, ducklake, sqlite"
     standard = ("\n  standard_tables: [" + ", ".join(f'"{t}"' for t in standard_tables) + "]") if standard_tables else ""
+    scoped = f"\n  scoped_ods_items: [{', '.join(scoped_items)}]" if scoped_items else ""
     layers = "".join(f"""
     {schema}:
       raw:
@@ -208,7 +243,7 @@ profile: "{name}"
 {paths}
 clean-targets: ["target", "dbt_packages"]
 vars:
-  public_names: true{standard}
+  public_names: true{standard}{scoped}
 models:
   {name}:
     +database: {name}
@@ -283,10 +318,13 @@ def name_en(m: dict) -> str:
 
 def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
-    item_names = [item["name"] for item in all_items]
-    item_names_en = [item["name_en"] for item in all_items]
+    standard_items = [item for item in all_items if not item.get("sources_only")]
+    scoped_items = [item for item in all_items if item.get("sources_only") and registry.applies(item, m["lg_code"])]
+    item_names = [item["name"] for item in standard_items]
+    item_names_en = [item["name_en"] for item in standard_items]
     base = ROOT / registry.directory(m) / name
-    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*"])
+    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*"],
+            scoped_items=[item["id"] for item in scoped_items])
     prefecture = registry.is_prefecture(m["lg_code"])
     place = m["name"] if prefecture else m["prefecture"] + m["name"]
     notices = (
@@ -330,6 +368,12 @@ def city(m: dict, all_items: list[dict]) -> None:
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
     }
+    for item in scoped_items:
+        source = next(source for source in item["sources"] if source["lg_code"] == m["lg_code"])
+        doc["description"]["ja"] += f"\n\n「{item['name']}」も収録します。元のファイルと利用条件は各行に記録します。"
+        doc["description"]["en"] += f"\n\nThe dataset also includes {item['name_en']}. Each row records its source file and license."
+        if (license := source.get("license")) in item.get("licenses", []) and license not in doc["licenses"]:
+            doc["licenses"].append(license)
     for item in all_items:
         sources = item.get("sources", [])
         city_pages = {source.get("page_url") for source in sources if source["lg_code"] == m["lg_code"]}

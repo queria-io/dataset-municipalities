@@ -23,7 +23,7 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, notices, parcel, published, read, registry
+from municipalities import catalog, judge, notices, parcel, published, read, registry, town_population
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -166,6 +166,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         e = excluded[m["lg_code"]]
         return listed_source(e), judge.Result([judge.Issue("license_restricted", original=e["reason"])], names, [])
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
+    if item.get("kind") == "town_population":
+        return town_population.build(listed[m["lg_code"]], item, today)
     source = listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed else find(m, item)
     if source is None:
         return None, None
@@ -280,7 +282,7 @@ def main() -> None:
     labels = load_labels()
     today = date.today()
     BUILD.mkdir(exist_ok=True)
-    results = [(item, *judge_item(m, item, today)) for item in load_items()]
+    results = [(item, *judge_item(m, item, today)) for item in load_items() if registry.applies(item, m["lg_code"])]
 
     sources, issues, coverage = [], [], []
     for item, source, result in results:

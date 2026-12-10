@@ -2039,3 +2039,79 @@
   table_description_en: >-
     A table of the points that correspond to residence numbers and the shapes used to match blocks, taken from the residential address indication registers that municipalities publish.
     The municipalities included are in local_government_code, and the version of the municipality dataset used is in source_version.
+
+- id: town_population
+  dataset: municipal_town_population
+  name: 町丁・地区別の人口と世帯数
+  name_en: Population and households by town or district
+  kind: town_population
+  sources_only: true
+  keywords: []
+  excludes: []
+  row_name: area_name
+  identifiers: [local_government_code, reference_date, area_name]
+  column_types: {reference_date: DATE, population: BIGINT, households: BIGINT}
+  basis: 自治体コード・基準日・地区名と人口・世帯数を共通の列にそろえ
+  basis_en: arranged in common columns for municipality, reference date, district, population and households
+  table_description: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。自治体ごとに基準日で選んだ最新の公表ファイルを収録します。地区名・地区コードは原表の区分を使用します。
+  table_description_en: Population and household counts from the resident register, reported by town or district. Each municipality contributes its latest available release by reference date. Place names and codes follow the source's reporting areas.
+  topics: [住民基本台帳, 人口, 世帯数]
+  licenses: [CC-BY-4.0, CC-BY-2.1-JP]
+  source_note: >-
+    [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータを使用します。
+    Queriaが列を統一し、合計行を除きました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。
+  source_note_en: >-
+    [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
+    and Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html).
+    Queria aligned the columns and removed totals. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release.
+  sources:
+    - lg_code: '131067'
+      title: 台東区 町丁名別世帯・人口数
+      page_url: https://www.city.taito.lg.jp/kusei/shokai/tokei/setai/setaisu/index.html
+      license: CC-BY-4.0
+      annual_link: '令和(?P<year>\d+)年.*町名別世帯数及び人口'
+      date_pattern: '/F_cho(?P<year>\d{2})(?P<month>\d{2})\.csv$'
+      reiwa: true
+      fields: {area_name: 町名, population: 人口男女計計, households: 世帯数計}
+      total_row: 総数
+    - lg_code: '012025'
+      title: 函館市 住民基本台帳による町別人口
+      page_url: https://www.city.hakodate.hokkaido.jp/category/zokusei/toukei/index.html
+      license: CC-BY-2.1-JP
+      annual_link: '令和(?P<year>\d+)年\(\d{4}年\)CSVデータ'
+      date_pattern: '/tyoubetsuR(?P<year>\d{2})(?P<month>\d{2})\.csv$'
+      body_date_pattern: '令和(?P<year>\d+)年\(\d{4}年\)(?P<month>\d+)月末'
+      reiwa: true
+      month_end: true
+      fields: {area_name: 町名, population: 人口計, households: 世帯数}
+      total_row: 計
+      skip_rows: '.*管内分|うち外国人'
+    - lg_code: '232301'
+      title: 日進市 町別人口・世帯数
+      page_url: https://www.city.nisshin.lg.jp/data_set/gyousei_katsudou/jinkou/chou_setai/index.html
+      portal: https://data.bodik.jp
+      organization: '232301'
+      keyword: 町別人口・世帯数
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl, cc-by-4.0]
+      date_from_title: true
+      date_pattern: '町別人口・世帯数\(令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日\)'
+      body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      reiwa: true
+      fields: {area_name: 町名, population: 総数, households: 世帯数}
+      total_row: 合計
+    - lg_code: '362034'
+      title: 小松島市の町別人口
+      page_url: https://opendata.pref.tokushima.lg.jp/dataset/5140.html
+      portal: https://opendata.pref.tokushima.lg.jp
+      organization: 小松島市 総務部 総務課
+      shirasagi_publisher_id: '6012'
+      keyword: 町別人口
+      license: CC BY（徳島県オープンデータポータル）
+      catalog_licenses: [表示（CC BY）]
+      date_pattern: '世帯人口_(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})'
+      body_date_pattern: 'R(?P<year>\d+)\.(?P<month>\d+)\.(?P<day>\d+)'
+      body_reiwa: true
+      fields: {area_name: 区名, source_area_code: 地区, population: 人口, households: 世帯}
+      area_names: {"18": 櫛渕町}
+      total_row: 合計
