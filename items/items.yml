@@ -116,6 +116,16 @@
     https://opendata.pref.saitama.lg.jp/datasets/3739: >-
       加須市が公開する[加須市 地番図（参考）](https://opendata.pref.saitama.lg.jp/datasets/3739)（公共データ利用規約 1.0）を Queria が加工したものです。
       字名コードを同梱の大字界と照合し、道・水の区画を除き、町字・地番・座標形式をそろえました。
+    https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html: >-
+      地番参考図は、磐田市の[地番図（2026年1月1日時点）](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html)
+      （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      同梱の大字界から町字名を付け、無地番地などを除き、自己接触のある形状を補正しています。
+      原典には座標系定義がないため、静岡県の世界測地系平面直角第VIII系を使って経緯度に変換しています。
+    https://www.city.nagaokakyo.lg.jp/0000012991.html: >-
+      地番参考図は、長岡京市の[地番参考図（2026年1月1日時点）](https://www.city.nagaokakyo.lg.jp/0000012991.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆面に市の字コード表から町字名を付け、道路や水路などの地番以外の区画と町字名を特定できない区画を除いて、座標を経緯度に変換しています。
+      市の仕様書によると、原典には市外のデータも一部含まれます。
     https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
       地番参考図は、静岡県のカタログで伊豆の国市が公開する
       [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
@@ -237,6 +247,16 @@
       as of January 1, 2026, published by Maebashi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja).
       Parcel boundaries and annotations were matched by the source parcel key, and town names were added from the accompanying oaza polygons.
       The displayed lot numbers from the source were retained, and coordinates were converted to longitude and latitude. The map is a city reference.
+    https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html: >-
+      Queria processed the [Iwata City parcel map as of January 1, 2026](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html),
+      published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/).
+      Queria added town names from the included boundaries, excluded unnumbered features, and repaired self-touching shapes.
+      The files do not specify a coordinate reference system, so Queria used Japan Plane Rectangular Zone VIII on a global geodetic datum and converted coordinates to longitude and latitude.
+    https://www.city.nagaokakyo.lg.jp/0000012991.html: >-
+      Queria processed the [Nagaokakyo City parcel reference map as of January 1, 2026](https://www.city.nagaokakyo.lg.jp/0000012991.html),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria added town names using the city's code list, excluded features without parcel numbers such as roads and waterways and those without an identified town, and converted coordinates to longitude and latitude.
+      The city's specification notes that the source includes some areas outside Nagaokakyo.
     https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
       Queria processed the [Izunokuni parcel reference map as of January 1, 2026](https://opendata.pref.shizuoka.jp/dataset/12612.html),
       published by Izunokuni City through Shizuoka Prefecture's data catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -368,6 +388,26 @@
         page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3460', license: 公共データ利用規約 1.0}
     - {lg_code: '113654', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8794', format: ZIP, title: 小鹿野町
           地番参考図（令和8年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3374', license: 公共データ利用規約 1.0}
+    - lg_code: '222119'
+      title: 磐田市 地番図（2026年1月1日時点）
+      page_url: https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html
+      format: ZIP
+      license: CC BY 2.1 JP
+      modified: '2026-06-10'
+      parts:
+        - url: https://www.city.iwata.shizuoka.jp/_res/projects/default_project/_page_/001/002/775/r8tibanzu.zip
+          sha256: f80667bd40783645e75023a5493f68145506b60654ab8a6dad2b839e39a4d316
+          invalid_parcels: []
+    - lg_code: '262099'
+      format: ZIP
+      title: 長岡京市 地番参考図（2026年1月1日時点）
+      page_url: https://www.city.nagaokakyo.lg.jp/0000012991.html
+      license: CC BY 4.0
+      modified: '2026-11-25'
+      parts:
+        - url: https://www.city.nagaokakyo.lg.jp/cmsfiles/contents/0000012/12991/R8_tibannsannkouzu_shape.zip
+          sha256: 6d32f57c3311095bc438103e24c5a0b58a0c9c34be59f6c2e9879f718b40afb6
+          invalid_parcels: []
     - {lg_code: '222259', url: 'https://opendata.pref.shizuoka.jp/fs/8/5/6/2/6/3/_/_____________R8.1.1________.zip',
        format: ZIP, title: 伊豆の国市地番図（2026年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12612.html',
        license: CC BY 4.0, modified: '2026-07-16'}
@@ -551,6 +591,28 @@
           '409': 吹上町与倉
           '410': 吹上町湯之浦
           '411': 吹上町和田
+    - lg_code: '222119'
+      layer: tochi_poly
+      town_code: AZACD
+      chiban: [TXTCD]
+      non_parcel_prefixes: [無, 道, 現地確認不能, 筆界未定地]
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}
+    - lg_code: '262099'
+      layer: 筆面
+      town_code: 小字コード
+      chiban: [表示文字列]
+      non_parcel_main_numbers: ['90000', '93333', '95555', '96666', '98888', '99991', '99999']
+      skip_unmapped_town: true
+      wkt_precision: 10
+      towns:
+        url: https://www.city.nagaokakyo.lg.jp/cmsfiles/contents/0000012/12991/code.xls
+        sha256: 67f227ae10747f1b782b4c0422c938cd6081b7e4f937751c41dba943d336e49e
+        format: XLS
+        sheet: 字コード
+        code: 小字コード
+        name: 小字名称
     - lg_code: '342092'
       town_code: C1
       town_code_width: 8
