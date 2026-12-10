@@ -215,6 +215,18 @@ def test_layout_keeps_named_town_components():
         ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
     ]
 
+def test_combined_parcel_number_can_keep_the_separator_in_branches():
+    data = shp_zip(["土地キー"], [["22-377-3"], ["22-377-4-5"], ["22-N"]])
+    layout = {
+        "town_code": "土地キー", "chiban": ["土地キー"], "town_chiban_separator": "-",
+        "towns": {"22": "西町"},
+    }
+    with pytest.raises(ValueError, match="Invalid combined town and parcel number"):
+        parcel.judge(ITEM, data, "ZIP", "403822", layout=layout)
+    result = parcel.judge(ITEM, data, "ZIP", "403822", layout=layout | {"town_chiban_split_once": True})
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("西町", "377-3"), ("西町", "377-4-5")]
+
+
 @pytest.mark.parametrize("bad_value, source_problem, error", [
     (None, None, None),
     ("023-12", None, "Invalid combined town and parcel number"),

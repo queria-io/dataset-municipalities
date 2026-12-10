@@ -458,6 +458,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_chiban_separator splits a single field shared by town_code and chiban.
+    town_chiban_split_once allows the separator in the remaining parcel number, for example a branch number.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
@@ -502,6 +503,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
     combined_separator = layout.get("town_chiban_separator")
+    combined_split_once = layout.get("town_chiban_split_once", False)
     combined_index = None
     if combined_separator:
         if i_town != i_chiban or len(i_town) != 1 or towns is None:
@@ -532,7 +534,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         if combined_index is not None:
             town_code, separator, chiban = _text(record[combined_index]).partition(combined_separator)
-            if not separator or not town_code.strip() or combined_separator in chiban:
+            if not separator or not town_code.strip() or (not combined_split_once and combined_separator in chiban):
                 raise ValueError("Invalid combined town and parcel number")
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:

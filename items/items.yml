@@ -56,6 +56,11 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://data.bodik.jp/dataset/403822_tk2026: >-
+      水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      土地キーから大字コードと地番を読み取り、同梱の大字界から町字名を付けています。
+      無地番の区画を除き、JGD2000 平面直角座標系第II系から経緯度に変換しました。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -126,6 +131,11 @@
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       筆面に市の字コード表から町字名を付け、道路や水路などの地番以外の区画と町字名を特定できない区画を除いて、座標を経緯度に変換しています。
       市の仕様書によると、原典には市外のデータも一部含まれます。
+    https://www.geospatial.jp/ckan/dataset/chibansannkouzu: >-
+      地番参考図は、我孫子市の[地番参考図（2025年1月1日時点）](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆面の大字名と小字名をつなぎ、数字で構成される地番を収録しています。
+      境界と面積を保てる自己接触を補正し、変換後も無効な形状を除いています。
     https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
       地番参考図は、静岡県のカタログで伊豆の国市が公開する
       [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
@@ -180,6 +190,11 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://data.bodik.jp/dataset/403822_tk2026: >-
+      Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria split the parcel key into the oaza code and lot number and mapped town names using the bundled oaza boundaries.
+      Queria excluded unnumbered features and converted coordinates from JGD2000 Japan Plane Rectangular Zone II to longitude and latitude.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -257,6 +272,11 @@
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Queria added town names using the city's code list, excluded features without parcel numbers such as roads and waterways and those without an identified town, and converted coordinates to longitude and latitude.
       The city's specification notes that the source includes some areas outside Nagaokakyo.
+    https://www.geospatial.jp/ckan/dataset/chibansannkouzu: >-
+      Queria processed the [Abiko City parcel reference map as of January 1, 2025](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria combined the town and subdistrict names and retained numeric parcel numbers.
+      It repaired self-touching rings where the boundary and area could be preserved and excluded shapes that remained invalid.
     https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
       Queria processed the [Izunokuni parcel reference map as of January 1, 2026](https://opendata.pref.shizuoka.jp/dataset/12612.html),
       published by Izunokuni City through Shizuoka Prefecture's data catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -388,6 +408,8 @@
         page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3460', license: 公共データ利用規約 1.0}
     - {lg_code: '113654', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8794', format: ZIP, title: 小鹿野町
           地番参考図（令和8年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3374', license: 公共データ利用規約 1.0}
+    - {lg_code: '403822', url: 'https://data.bodik.jp/dataset/13bfa3f2-b063-4784-9fe3-ce0e7066cf14/resource/c19f3637-fc2f-4fbf-9845-7b9e62f525a0/download/toukitibann.zip',
+       format: ZIP, title: 水巻町 登記地番（2026年1月1日時点）, page_url: 'https://data.bodik.jp/dataset/403822_tk2026', license: CC BY 4.0, modified: '2026-09-02'}
     - lg_code: '222119'
       title: 磐田市 地番図（2026年1月1日時点）
       page_url: https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html
@@ -411,6 +433,53 @@
     - {lg_code: '222259', url: 'https://opendata.pref.shizuoka.jp/fs/8/5/6/2/6/3/_/_____________R8.1.1________.zip',
        format: ZIP, title: 伊豆の国市地番図（2026年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12612.html',
        license: CC BY 4.0, modified: '2026-07-16'}
+    - lg_code: '122220'
+      format: ZIP
+      title: 我孫子市 地番参考図（2025年1月1日時点）
+      page_url: https://www.geospatial.jp/ckan/dataset/chibansannkouzu
+      license: CC BY 4.0
+      crs: EPSG:6677
+      parts:
+        - url: https://www.geospatial.jp/ckan/dataset/4eec6683-625f-43de-bda9-3bfbbdd4f10e/resource/b960bfcc-edd3-4d62-a487-db47bd75bec2/download/r7chibanzu.zip
+          sha256: 2e6e83527aebce9b7d3eb862fa7c0ad297def83680e4ec48944cf0a923258a14
+          invalid_parcels:
+            - ["並木七丁目", "1210-1"]
+            - ["中峠字外谷津", "1559-63"]
+            - ["中里字松山", "744-1"]
+            - ["久寺家二丁目", "2650-1"]
+            - ["久寺家字上居村附", "198-1"]
+            - ["北新田", "242-1"]
+            - ["南新木一丁目", "42-7"]
+            - ["古戸字志多田", "303-1"]
+            - ["台田三丁目", "1178-1"]
+            - ["台田三丁目", "1178-2"]
+            - ["台田四丁目", "1258-3"]
+            - ["布佐字和田前", "2205-2"]
+            - ["布佐字和田前", "2212-2"]
+            - ["布佐字粟牧", "821-8"]
+            - ["布佐字酉町下", "3173-3"]
+            - ["我孫子三丁目", "1042-1"]
+            - ["我孫子四丁目", "5-6"]
+            - ["新木野一丁目", "1250-2"]
+            - ["新木野四丁目", "530-7"]
+            - ["日秀字宮前", "132-1"]
+            - ["本町一丁目", "3103-25"]
+            - ["柴崎字蛇塚", "1261-1"]
+            - ["栄", "1426-5"]
+            - ["根戸字北ノ内", "1748-2"]
+            - ["根戸新田字元川岸", "71-1"]
+            - ["根戸新田字元川岸", "73-1"]
+            - ["江蔵地字榎本", "185-1"]
+            - ["泉", "271-6"]
+            - ["湖北台一丁目", "31"]
+            - ["緑一丁目", "3101-12"]
+            - ["緑一丁目", "3101-13"]
+            - ["緑一丁目", "3101-14"]
+            - ["都部字宿通", "34-3"]
+            - ["青山字根谷地", "1743-2"]
+            - ["高野山字古屋", "408-10"]
+            - ["高野山字舟戸台", "444-1"]
+            - ["高野山字野場", "263-1"]
     - {lg_code: '122033', url: 'https://www.city.ichikawa.lg.jp/uploaded/attachment/45180.zip', format: ZIP, title: 市川市
           地籍図（令和8年1月1日時点）, page_url: 'https://www.city.ichikawa.lg.jp/page/4744.html', license: CC BY 4.0}
     - {lg_code: '222089', url: 'https://opendata.pref.shizuoka.jp/dataset/12868/resource/106707/%E5%9C%B0%E7%95%AA%E5%9B%B3%28R8.1.1%29.zip',
@@ -591,6 +660,14 @@
           '409': 吹上町与倉
           '410': 吹上町湯之浦
           '411': 吹上町和田
+    - lg_code: '403822'
+      layer: 登記交付筆界線
+      town_code: 土地キー
+      chiban: [土地キー]
+      town_chiban_separator: '-'
+      town_chiban_split_once: true
+      wkt_precision: 10
+      towns: {format: ZIP, layer: 大字界, code: 大字コード, name: 大字名}
     - lg_code: '222119'
       layer: tochi_poly
       town_code: AZACD
@@ -647,6 +724,14 @@
        towns: {member: 町丁目コード.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '113654', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,
           code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [+]}
+    - lg_code: '122220'
+      layer: 'R7chibanzu\SHP\ABIKO_POL'
+      town_code: [OAZA_NAME, KOAZA_NAME]
+      town_separator: ''
+      chiban: [CHIBAN]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
     - {lg_code: '122033', layer: 筆図形, town_code: AZACD, town_code_width: 10, chiban: [TIBAN], wkt_precision: 10, repair_self_touching_rings: true,
         skip_unmapped_town: true, non_parcel_prefixes: [R-], towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}}
     - {lg_code: '222089', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], wkt_precision: 10, repair_self_touching_rings: true,
