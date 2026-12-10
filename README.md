@@ -133,6 +133,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 長岡京市の地番参考図は、2026年1月1日時点の筆面に市の字コード表の名称を付けています。長狭物などの区画と町字名が特定できない区画を取り込み対象から除きます。 [長岡京市の配布と利用条件](https://www.city.nagaokakyo.lg.jp/0000012991.html)
 
+日光市の地番参考図は、2026年1月1日時点の筆界と地番情報を市の筆IDで結合し、土地データ定義書から大字名を付けています。1つの筆に複数の地番が付く場合はすべて載せ、地番のない区画を除きます。 [日光市の配布と利用条件](https://www.city.nikko.lg.jp/torikumi/dx/5419.html)
+
 磐田市の地番参考図は、2026年1月1日時点の地番図と同梱大字界を加工しています。無地番や道路などの注記を除き、世界測地系平面直角第VIII系から経緯度に変換します。 [磐田市の配布と利用条件](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html)
 
 加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。同梱の大字界から大字名を付け、地番と座標の形式をそろえています。筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)

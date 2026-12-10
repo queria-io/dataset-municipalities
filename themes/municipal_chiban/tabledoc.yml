@@ -44,6 +44,8 @@ description:
 
     地番参考図は、我孫子市の[地番参考図（2025年1月1日時点）](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆面の大字名と小字名をつなぎ、数字で構成される地番を収録しています。 境界と面積を保てる自己接触を補正し、変換後も無効な形状を除いています。
 
+    地番参考図は、日光市の[市地番図データ（2026年1月1日時点）](https://www.city.nikko.lg.jp/torikumi/dx/5419.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆界と同梱の地番情報を市の筆IDで結合し、市の土地データ定義書から大字名を付けました。 1つの筆に複数の地番が付く場合はすべて載せ、地番のない区画を除きました。 筆の輪郭と面積を保てる場合に自己接触を補正し、座標を経緯度に変換しました。
+
     地番参考図は、静岡県のカタログで伊豆の国市が公開する [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 同梱の町丁目コード表から大字名を付け、地番が記載された区画の座標を経緯度に変換しています。 市によると、一部の山間部には地番図がありません。
 
     越谷市が公開する[越谷市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3520)（公共データ利用規約 1.0）を Queria が加工したものです。 同梱の大字界から町字を補い、本番と枝番を地番にそろえ、座標を経緯度に変換しました。
@@ -102,6 +104,8 @@ description:
     Queria processed the [Nagaokakyo City parcel reference map as of January 1, 2026](https://www.city.nagaokakyo.lg.jp/0000012991.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added town names using the city's code list, excluded features without parcel numbers such as roads and waterways and those without an identified town, and converted coordinates to longitude and latitude. The city's specification notes that the source includes some areas outside Nagaokakyo.
 
     Queria processed the [Abiko City parcel reference map as of January 1, 2025](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined the town and subdistrict names and retained numeric parcel numbers. It repaired self-touching rings where the boundary and area could be preserved and excluded shapes that remained invalid.
+
+    Queria processed the [Nikko City parcel map as of January 1, 2026](https://www.city.nikko.lg.jp/torikumi/dx/5419.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria joined parcel boundaries to the included lot number table by the city's parcel ID and added oaza names from the city's data specification. Every lot number attached to a parcel was retained. Unnumbered areas were omitted. Queria repaired self-touching rings where their boundary and area could be preserved, and converted the coordinates to longitude and latitude.
 
     Queria processed the [Izunokuni parcel reference map as of January 1, 2026](https://opendata.pref.shizuoka.jp/dataset/12612.html), published by Izunokuni City through Shizuoka Prefecture's data catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added oaza names from the included code table and converted the coordinates of numbered parcels to longitude and latitude. The city reports that some mountainous areas are not covered.
 

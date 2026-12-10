@@ -204,6 +204,38 @@ def test_parcel_labels_join_by_official_key_instead_of_point_location(problem, m
         assert [(row["町字"], row["地番"]) for row in result.rows] == [("西町", "1"), ("東町", "2"), ("東町", "2")]
 
 
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("missing", "No parcel attributes for 1 distinct keys"),
+    ("orphan", "No polygon for parcel attribute key"),
+    ("duplicate polygon", "Parcel join keys must be nonempty and unique"),
+])
+def test_parcel_attributes_preserve_multiple_numbers_per_polygon(problem, message):
+    shapes = [["1"], ["1" if problem == "duplicate polygon" else "2"]]
+    data = io.BytesIO(shp_zip(["FUDEID"], shapes))
+    text = "FUDEID,SORTKEY,LABEL\r\n1,100100001,１－イ\r\n1,100100002,２\r\n"
+    if problem != "missing":
+        key = "3" if problem == "orphan" else "2"
+        text += f"{key},所在なし000,他\r\n"
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("地番情報テーブル.txt", text.encode("cp932"))
+    layout = {
+        "layer": "fude",
+        "attribute_table": {"member": "地番情報テーブル.txt", "join_key": "FUDEID"},
+        "town_code": "SORTKEY",
+        "town_code_prefix_width": 4,
+        "towns": {"1001": "今市"},
+        "chiban": ["LABEL"],
+    }
+    if message:
+        with pytest.raises(ValueError, match=message):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "092061", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "092061", layout=layout)
+        assert [(row["町字"], row["地番"]) for row in result.rows] == [("今市", "1-イ"), ("今市", "2")]
+        assert result.rows[0]["形状"] == result.rows[1]["形状"]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],
