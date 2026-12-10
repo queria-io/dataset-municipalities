@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：横瀬町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。 大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。 一部の自己接触する輪郭は、境界線と面積が保たれる場合に外側と内側のリングへ分けました。 地番の配置を示す参考図であり、土地の筆界や権利関係の確認、申請の資料には使えません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Yokoze Town, Saitama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Yokoze Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442), published by Yokoze Town under the Public Data License 1.0. Queria added oaza names from the oaza layer, excluded roads, waterways, embankments and unnumbered areas, and standardized parcel numbers and coordinates. Some self-touching boundaries were split into outer and inner rings where their boundaries and areas could be preserved. The map shows the arrangement of parcel numbers for reference and cannot be used to establish boundaries or legal rights, or as supporting material for applications.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

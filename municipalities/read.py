@@ -1,10 +1,13 @@
 """Download a file and read it into rows of strings, as the publisher wrote them."""
 
 import csv
+import hashlib
 import io
 import json
+import time
 import urllib.error
 import urllib.parse
+import zipfile
 from dataclasses import dataclass
 
 from municipalities.catalog import _fetch
@@ -40,6 +43,23 @@ def download(url: str, format: str = "") -> bytes:
         if e.code == 404 and "/resource_download/" in url:
             return _fetch(url.replace("/resource_download/", "/resource_link/"))
         raise
+
+
+def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str]) -> bytes:
+    """Bundle a verified version of the separately published components."""
+    components = {"shp": shp_url, **sidecar_urls}
+    bundle = io.BytesIO()
+    with zipfile.ZipFile(bundle, "w") as archive:
+        for extension in ("shp", "dbf", "shx", "prj"):
+            url = components[extension]
+            checksum = checksums[extension]
+            if extension != "shp":
+                time.sleep(1)
+            data = download(url, "SHP" if extension == "shp" else "")
+            if hashlib.sha256(data).hexdigest() != checksum:
+                raise ValueError(f"Shapefile component checksum changed: {url}")
+            archive.writestr(f"parcel.{extension}", data)
+    return bundle.getvalue()
 
 
 def _decode(data: bytes) -> tuple[str, str]:

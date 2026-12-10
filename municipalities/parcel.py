@@ -389,6 +389,16 @@ def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]
     ]
 
 
+def zip_member(data: bytes, name: str) -> bytes:
+    """Read one named file by basename without extracting other members."""
+    with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
+        matches = [entry for entry in archive.infolist()
+                   if not entry.is_dir() and Path(entry.filename).name == name]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one ZIP member named {name}, got {len(matches)}")
+        return archive.read(matches[0])
+
+
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
                member: str = "", layer: str = "", code_width: int = 0, *,
                sheet: str = "", repeated_columns: bool = False,
@@ -399,11 +409,7 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
 
     codes = [code] if isinstance(code, str) else code
     if member:
-        with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
-            matches = [path for path in archive.namelist() if Path(path).name == member]
-            if len(matches) != 1:
-                raise ValueError(f"Expected one town table named {member}, got {len(matches)}")
-            data = archive.read(matches[0])
+        data = zip_member(data, member)
 
     if format in ("ZIP", "SHP"):
         with tempfile.TemporaryDirectory() as tmp:
