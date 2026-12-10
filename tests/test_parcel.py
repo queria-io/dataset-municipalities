@@ -225,6 +225,40 @@ def test_kamisu_parcels_preserve_named_aza_and_join_chome_directly(monkeypatch):
     ]
 
 
+def test_yokoze_reads_both_layers_from_the_named_inner_zip(monkeypatch):
+    from scripts.build_city import judge_item, load_items, municipality
+
+    inner = io.BytesIO()
+    with zipfile.ZipFile(inner, "w") as layers:
+        for name, records in (
+            ("tochi_poly", [["1", "123-1"], ["1", "W1"], ["2", "ｵ165"]]),
+            ("ooaza_poly", [["1", "横瀬"], ["2", "芦ヶ久保"]]),
+        ):
+            raw = shp_zip(["AZACD", "TXTCD"], records)
+            with zipfile.ZipFile(io.BytesIO(raw)) as source:
+                for member in source.namelist():
+                    layers.writestr(member.replace("fude.", f"{name}."), source.read(member))
+    item = next(item for item in load_items() if item["id"] == "chiban")
+    publisher = municipality("yokoze")
+    entry = next(source for source in item["sources"] if source["lg_code"] == publisher["lg_code"])
+    content = io.BytesIO()
+    with zipfile.ZipFile(content, "w") as outer:
+        outer.writestr(f"download/{entry['archive_member']}", inner.getvalue())
+        outer.writestr("unrelated.zip", b"not a Shapefile archive")
+    monkeypatch.setattr("municipalities.read.download", lambda *_: content.getvalue())
+
+    source, result = judge_item(publisher, item, date(2026, 12, 10))
+
+    assert source.url == entry["url"]
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("横瀬", "123-1"), ("芦ヶ久保", "オ165")]
+    assert all(r["形状"].startswith("POLYGON") for r in result.rows)
+
+    with zipfile.ZipFile(content, "a") as outer:
+        outer.writestr(f"duplicate/{entry['archive_member']}", inner.getvalue())
+    with pytest.raises(ValueError, match="got 2"):
+        judge_item(publisher, item, date(2026, 12, 10))
+
+
 def test_no_prj_uses_the_prefecture_zone():
     r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
     assert [(i.label, i.original, i.fixed) for i in r.issues] == [("no_crs", "EPSG:6677", True)]

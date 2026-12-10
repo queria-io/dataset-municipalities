@@ -129,14 +129,20 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         if parts := listed.get(m["lg_code"], {}).get("parts"):
             # Let the build fail before overwriting a complete table if any part is missing.
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts)
+        entry = listed.get(m["lg_code"], {})
+        archive_member = entry.get("archive_member")
         try:
             data = read.download(source.url, source.format)
+            if archive_member:
+                data = parcel.zip_member(data, archive_member)
             load_parcel_towns(layout, data)
-            return source, parcel.judge(item, data, source.format,
-                                        m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
+            result = parcel.judge(item, data, source.format, m["lg_code"], entry.get("crs", ""), layout)
+            if archive_member and not result.rows:
+                raise ValueError(f"No parcel rows in {archive_member}: {source.url}")
+            return source, result
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if layout.get("point_layer"):
-                # A broken spatial join must not replace the published parcel table.
+            if archive_member or layout.get("point_layer"):
+                # A broken configured source must not replace the published parcel table.
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
