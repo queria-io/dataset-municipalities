@@ -84,6 +84,8 @@ description:
 
     北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
 
+    苫小牧市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図と大字コード表（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2084.html)を Queria が加工したものです。 市の大字・小字コードに町字名を付け、数字地番を持つ筆の形状を世界測地系の平面直角第XII系から経緯度へ変換しました。 自己接触する輪郭は、境界と面積が保たれる場合に補正しました。
+
     [音更町 地番図（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2035.html) （音更町、CC BY）を Queria が加工したものです。 本番の記載が有効な筆を抽出し、町字と地番をそろえ、座標を経緯度に変換しました。 筆の輪郭を保てる場合に自己接触や内側の輪郭の扱いを補正しています。
 
     川越市が公開する[川越市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3472)（公共データ利用規約 1.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第IX系の形状を経緯度に変換しました。
@@ -192,6 +194,8 @@ description:
     Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the city's town-name list and kept the hyphens for blank components within lot numbers, matching their display on the city's reference maps. Features without a town name or lot number were omitted, and self-touching rings were repaired where their boundary and area could be preserved. The files did not specify a coordinate reference system. Queria verified Japan Plane Rectangular Zone VI on a global geodetic datum against public land price points and converted the coordinates to longitude and latitude. [Joyo City open data terms](https://odcs.bodik.jp/262072/tos/)
 
     The parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
+
+    Queria processed [Tomakomai City's parcel reference map as of January 1, 2026 and its town code table](https://www.harp.lg.jp/opendata/dataset/2084.html), both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the city's town and subdivision codes and converted boundaries with numeric parcel numbers from Japan Plane Rectangular CS XII on a global geodetic datum to longitude and latitude. Self-touching rings were corrected where the parcel boundary and area could be preserved.
 
     Queria processed the [Otofuke Town Parcel Map](https://www.harp.lg.jp/opendata/dataset/2035.html) as of January 1, 2026, published by Otofuke Town under a Creative Commons Attribution license. Parcels with a valid main lot number were selected, town names and lot numbers were standardized, and coordinates were converted to longitude and latitude. Self-touching and interior contours were corrected where the parcel outline could be preserved.
 

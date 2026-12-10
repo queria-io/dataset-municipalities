@@ -905,6 +905,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_join_key uses a shared source attribute instead of containment for point labels.
     parcel_label_table joins source labels to polygons on the parcel identifier.
     town_code_prefix_width reads the first characters of a compound town code column.
+    compound_town_code_widths zero-pads separate numeric codes and joins them for lookup.
     parcel_access_table joins a publisher-supplied Access label table on the parcel identifier.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
@@ -1025,6 +1026,10 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
     town_code_prefix_width = layout.get("town_code_prefix_width", 0)
+    compound_widths = layout.get("compound_town_code_widths")
+    if compound_widths and (towns is None or len(compound_widths) != len(i_town)
+                            or any(type(width) is not int or width < 1 for width in compound_widths)):
+        raise ValueError("Compound town code widths must match the town code columns")
     combined_separator = layout.get("town_chiban_separator")
     combined_index = None
     if combined_separator:
@@ -1087,7 +1092,14 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
             undecodable_towns += 1
             continue
         if towns is not None:
-            town_key = _town_key(record, i_town, code_width)
+            if compound_widths:
+                codes = [_code(record[index]) for index in i_town]
+                if any(not code.isdecimal() or len(code) > width
+                       for code, width in zip(codes, compound_widths, strict=True)):
+                    raise ValueError(f"Invalid compound town code: {codes!r}")
+                town_key = "".join(code.zfill(width) for code, width in zip(codes, compound_widths, strict=True))
+            else:
+                town_key = _town_key(record, i_town, code_width)
             if town_code_prefix_width:
                 if not isinstance(town_key, str):
                     raise ValueError("A town code prefix requires a single town code column")
