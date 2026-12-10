@@ -67,6 +67,30 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://opendata.pref.saitama.lg.jp/datasets/3472: >-
+      川越市が公開する[川越市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3472)（公共データ利用規約 1.0）を Queria が加工したものです。
+      同梱の大字界から町字を付け、世界測地系第IX系の形状を経緯度に変換しました。
+    https://opendata.pref.saitama.lg.jp/datasets/3739: >-
+      加須市が公開する[加須市 地番図（参考）](https://opendata.pref.saitama.lg.jp/datasets/3739)（公共データ利用規約 1.0）を Queria が加工したものです。
+      字名コードを同梱の大字界と照合し、道・水の区画を除き、町字・地番・座標形式をそろえました。
+    https://opendata.pref.saitama.lg.jp/datasets/3520: >-
+      越谷市が公開する[越谷市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3520)（公共データ利用規約 1.0）を Queria が加工したものです。
+      同梱の大字界から町字を補い、本番と枝番を地番にそろえ、座標を経緯度に変換しました。
+    https://opendata.pref.saitama.lg.jp/datasets/3493: >-
+      久喜市が公開する[久喜市 地番現況図（令和8年1月1日）](https://opendata.pref.saitama.lg.jp/datasets/3493)（CC BY）を Queria が加工したものです。
+      字名コードを同梱の大字界と照合し、数字で始まる地番の町字・地番・座標形式をそろえました。
+    https://opendata.pref.saitama.lg.jp/datasets/3460: >-
+      小川町が公開する[小川町 地番参考図（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3460)（公共データ利用規約 1.0）を Queria が加工したものです。
+      字名コードを同梱の大字界と照合し、町字・地番・座標形式をそろえました。
+    https://opendata.pref.saitama.lg.jp/datasets/3374: >-
+      小鹿野町が公開する[小鹿野町 地番参考図（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3374)（公共データ利用規約 1.0）を Queria が加工したものです。
+      字名コードを同梱の大字界と照合し、町字・地番・座標形式をそろえました。
+    https://www.city.ichikawa.lg.jp/page/4744.html: >-
+      市川市が公開する[市川市 地籍図（令和8年1月1日時点）](https://www.city.ichikawa.lg.jp/page/4744.html)（CC BY 4.0）を Queria が加工したものです。
+      同梱の字コード表で町字を補い、地番と座標形式をそろえました。
+    https://opendata.pref.shizuoka.jp/dataset/12868.html: >-
+      伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC BY 4.0）を Queria が加工したものです。
+      同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。
     https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html: >-
       神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -102,6 +126,23 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '112011', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8971', format: ZIP, title: 川越市 地番図データ（令和8年1月1日時点）,
+        page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3472', license: 公共データ利用規約 1.0, crs: 'EPSG:6677'}
+    - {lg_code: '112101', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9361', format: ZIP, title: 加須市 地番図（参考）,
+        page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3739', license: 公共データ利用規約 1.0}
+    - {lg_code: '112224', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9080', format: ZIP, title: 越谷市 地番図データ（令和8年1月1日時点）,
+        page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3520', license: 公共データ利用規約 1.0}
+    - {lg_code: '112321', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9001', format: ZIP, title: 久喜市 地番現況図（令和8年1月1日）,
+        page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3493', license: CC BY}
+    - {lg_code: '113433', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8970', format: ZIP, title: 小川町 地番参考図（令和8年1月1日時点）,
+        page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3460', license: 公共データ利用規約 1.0}
+    - {lg_code: '113654', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8794', format: ZIP, title: 小鹿野町
+          地番参考図（令和8年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3374', license: 公共データ利用規約 1.0}
+    - {lg_code: '122033', url: 'https://www.city.ichikawa.lg.jp/uploaded/attachment/45180.zip', format: ZIP, title: 市川市
+          地籍図（令和8年1月1日時点）, page_url: 'https://www.city.ichikawa.lg.jp/page/4744.html', license: CC BY 4.0}
+    - {lg_code: '222089', url: 'https://opendata.pref.shizuoka.jp/dataset/12868/resource/106707/%E5%9C%B0%E7%95%AA%E5%9B%B3%28R8.1.1%29.zip',
+        format: ZIP, title: 伊東市 地番図（令和8年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12868.html', license: CC
+          BY 4.0, crs: 'EPSG:6676'}
     - {lg_code: '082325', url: 'https://www.city.kamisu.ibaraki.jp/_res/projects/default_project/_page_/001/014/174/20260101chibanzu_1.zip',
        format: ZIP, title: 神栖市 地番図データ（2026年1月1日時点）, page_url: 'https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html',
        license: CC BY 4.0}
@@ -204,6 +245,22 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '112011', layer: Tochi_poly, town_code: AZACD, chiban: [TXTCD], town_code_width: 6, towns: {format: ZIP,
+          layer: Ooaza_poly, code: AZACD, name: TXTCD}, wkt_precision: 10, non_parcel_prefixes: [F, 道]}
+    - {lg_code: '112101', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,
+          code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [道-, 水-]}
+    - {lg_code: '112224', layer: 112224_R8_fudekaisen, town_code: 大字, chiban: [本番, 枝番], towns: {format: ZIP, layer: 112224_R8_oazamei,
+          code: 大字, name: 表示文字列}, wkt_precision: 10}
+    - {lg_code: '112321', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,
+          code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [Z]}
+    - {lg_code: '113433', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: Ooaza_poly,
+          code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '113654', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,
+          code: AZACD, name: TXTCD}, wkt_precision: 10, repair_self_touching_rings: true, non_parcel_prefixes: [+]}
+    - {lg_code: '122033', layer: 筆図形, town_code: AZACD, town_code_width: 10, chiban: [TIBAN], wkt_precision: 10, repair_self_touching_rings: true,
+        skip_unmapped_town: true, non_parcel_prefixes: [R-], towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}}
+    - {lg_code: '222089', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], wkt_precision: 10, repair_self_touching_rings: true,
+        skip_unmapped_town: true, towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}}
     - {lg_code: '082325', layer: 固定資産筆, town_code: [大字名, 小字名], town_separator: 字,
        town_chome_without_separator: true, chiban: [表示文字列], wkt_precision: 10}
     - {lg_code: '102016', layer: 固定資産筆, point_layer: 固定資産地番, point_join_key: 地番キー,
@@ -299,6 +356,8 @@
        towns: {member: 113859_oazacode_tab.xlsx, format: XLSX, code: '大字ｺｰﾄﾞ(ﾏｽﾀ）', name: 大字名}}
   # 利用条件で使えないもの。公開状況には license_restricted として出す
   exclude:
+    - {lg_code: '112241', reason: 地番参考図の複製・転用及び編集を禁止, title: 戸田市 地番図参考図データ, page_url: 'https://opendata.pref.saitama.lg.jp/resources/9081'}
+    - {lg_code: '332046', reason: 市の利用条件で無断の複製・転用及び編集を禁止, title: 玉野市 地番参考図, page_url: 'https://www.city.tamano.lg.jp/soshiki/4/58913.html'}
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
 - id: public_facility
   dataset: municipal_public_facility
