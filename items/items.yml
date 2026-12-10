@@ -64,6 +64,9 @@
       Queria が加工しました。数字地番のある筆ポリゴンを収録し、別レイヤーの地番注記点は対象外としました。座標を経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.town.koryo.nara.jp/0000004178.html)
     https://www.city.kama.lg.jp/soshiki/10/38756.html: 嘉麻市が[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する2026年1月1日時点の地番図を
       Queria が加工しました。同梱の大字コード表で町字を付け、数字地番を収録しました。地番として確認できなかった原典の値97777は除外し、座標を経緯度に変換しました。 [嘉麻市字図（地番現況図）情報の筆界データ](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
+    https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
+      龍ケ崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する地番図と字コード表を Queria が加工しました。
+      公式の筆界線から面を作成し、数字地番の注記と、公式の字コード表で名称を確認した町字を付けました。
     https://www.city.takasaki.gunma.jp/page/3130.html: >-
       高崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://www.city.takasaki.gunma.jp/page/3130.html)を Queria が加工したものです。
       引出線と注記を注記IDで結び、引出線のある地番は筆側の端点で、ほかの地番は注記点で筆ポリゴンに対応付けました。
@@ -318,6 +321,10 @@
       （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。
       自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
+    https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
+      善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。
+      大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。
+      境界と面積を保てる輪郭の自己接触を補正しました。
   source_note_en: >-
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0
     (https://opendata.pref.saitama.lg.jp/datasets/3529).
@@ -348,6 +355,9 @@
       published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the supplied
       code table. Numeric lot numbers were retained, with the unverified source value 97777 excluded. Coordinates were
       converted to longitude and latitude. [Kama City parcel boundaries](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
+    https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
+      Queria processed Ryugasaki City's parcel map and town code table published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria built polygons from official parcel boundary lines and assigned numeric lot numbers and town names verified against the official code table.
     https://www.city.takasaki.gunma.jp/page/3130.html: >-
       Queria processed [Takasaki City's parcel reference map as of January 1, 2026](https://www.city.takasaki.gunma.jp/page/3130.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Queria matched leaders to annotation IDs and used their parcel-side endpoints to assign lot numbers to polygons. Where no leader exists, Queria used the annotation point.
@@ -620,6 +630,10 @@
       as of January 1, 2026, published by Higashiomi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Town names were matched to the accompanying oaza code table, and parcel coordinates were converted to longitude and latitude.
       Self-touching boundaries were repaired where the boundary and area could be preserved.
+    https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
+      Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude.
+      Self-touching rings were repaired where the parcel boundary and area could be preserved.
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -679,6 +693,17 @@
       - url: https://www.city.kama.lg.jp/uploaded/attachment/26685.zip
         sha256: b7214cb9f8f161737eeddca92230e0a786259518561300259b7b952b6dad20b4
         invalid_parcels: []
+    - lg_code: '082082'
+      url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/shapetibannzu.zip
+      page_url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html
+      title: 龍ケ崎市 地番参考図（2026年1月1日時点）
+      format: ZIP
+      license: CC BY 4.0
+      crs: EPSG:6677
+      parts:
+        - url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/shapetibannzu.zip
+          sha256: c14378385ce5e443d69f404685c2871c4a1b27c79f2fa500093fbecd4b8f1153
+          invalid_parcels: []
     - lg_code: '102024'
       url: 'https://www.city.takasaki.gunma.jp/uploaded/attachment/42714.zip'
       sha256: fec7c8c079146cb47dca4412db212f1a22538c18276daf6513caceca48934b3c
@@ -1239,6 +1264,18 @@
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
+    - lg_code: '372048'
+      url: 'https://opendata.pref.kagawa.lg.jp/dataset/701/resource/16052/%E5%96%84%E9%80%9A%E5%AF%BA%E5%B8%82_R8%E5%9C%B0%E7%95%AA%E5%9B%B3.zip'
+      format: ZIP
+      title: 善通寺市 地番図（2026年1月1日時点）
+      page_url: 'https://opendata.pref.kagawa.lg.jp/dataset/701.html'
+      license: CC BY 4.0
+      modified: '2026-04-17'
+      crs: EPSG:2446
+      parts:
+        - url: 'https://opendata.pref.kagawa.lg.jp/dataset/701/resource/16052/%E5%96%84%E9%80%9A%E5%AF%BA%E5%B8%82_R8%E5%9C%B0%E7%95%AA%E5%9B%B3.zip'
+          sha256: a8146b21a9cb0108a2fa06d8b7436bd0b4f259fe34cbac8195ba7be9517a888c
+          invalid_parcels: []
     - {lg_code: '132098', url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.files/chisekizu.zip', format: ZIP, title: 町田市 固定資産税（土地）地籍図,
        page_url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html', license: CC BY 4.0, crs: 'EPSG:6677'}
     - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
@@ -1322,6 +1359,20 @@
       parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
       non_parcel_main_numbers:
       - '97777'
+    - lg_code: '082082'
+      layer: 固定資産地番
+      parcel_boundary_layer: 固定資産境界
+      town_code: [大字コード, 小字コード]
+      compound_town_code_widths: [3, 3]
+      chiban: [本番, 枝番, 枝1]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 8
+      towns:
+        file: ryugasaki-town-codes.csv
+        format: CSV
+        code: code
+        name: name
     - lg_code: '102024'
       layer: 筆ポリゴン_地番図
       point_layer: 地番_地番図
@@ -2379,6 +2430,18 @@
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
                sheet: 大字テーブル, code: 大字コード, name: 大字名}}
     - {lg_code: '372030', town_code: 大字名称, chiban: [地番名漢字], wkt_precision: 10}
+    - lg_code: '372048'
+      layer: 筆界線
+      town_code: [大字名, 小字名]
+      town_separator: 字
+      chiban: [本番, 枝番, 孫番]
+      chiban_prefix: 記号１
+      chiban_keep_empty_components: true
+      chiban_empty_value: '0'
+      parcel_number_pattern: '[AB]?[0-9]+(?:(?:-[0-9]+){1,2}|--[0-9]+)?'
+      wkt_precision: 8
+      repair_self_touching_rings: true
+      shapefile_batch_size: 10000
     - {lg_code: '285013', wkt_precision: 8, repair_self_touching_rings: true, town_code: OOAZA,
        towns: {member: 大字コード表.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '112186', wkt_precision: 8, town_code: 大字名称, chiban: [本番, 枝番, 小枝番]}

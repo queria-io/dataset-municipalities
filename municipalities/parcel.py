@@ -319,9 +319,12 @@ def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple
     return parts[0] if len(parts) == 1 else parts
 
 
-def _chiban_text(record: list, indexes: list[int], keep_empty_components: bool = False) -> str:
+def _chiban_text(
+    record: list, indexes: list[int], keep_empty_components: bool = False, empty_value: str = "",
+) -> str:
     parts = [_text(record[i]) for i in indexes]
     if keep_empty_components:
+        parts = ["" if part == empty_value else part for part in parts]
         end = max((i for i, part in enumerate(parts, 1) if part), default=0)
         return "-".join(parts[:end])
     return "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
@@ -773,7 +776,7 @@ def _join_offset_parcel_leaders(
 def _polygonize_parcel_lines(
     data: bytes, format: str, workdir: Path, crs: str, layout: dict,
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
-    """Recover closed parcel faces from boundary lines and match entire lot annotations."""
+    """Recover closed parcel faces and match unambiguous lot points or entire annotations."""
     from collections import Counter, defaultdict
 
     import numpy as np
@@ -798,26 +801,32 @@ def _polygonize_parcel_lines(
     )
     incomplete_faces = set(nearby_faces[crossing_interior])
 
-    town_column = layout["town_code"]
-    lot_column, = layout["chiban"]
-    town_index = fields.index(town_column)
-    lot_index = fields.index(lot_column)
+    town_columns = layout["town_code"]
+    if isinstance(town_columns, str):
+        town_columns = [town_columns]
+    lot_columns = layout["chiban"]
+    town_indexes = [fields.index(column) for column in town_columns]
+    lot_indexes = [fields.index(column) for column in lot_columns]
+    keep_empty_components = layout.get("chiban_keep_empty_components", False)
     label_geometries = [shape(geometry) for _, geometry in label_rows]
     label_indices, face_indices = tree.query(label_geometries, predicate="within")
     labels_by_face = defaultdict(set)
     for label_index, face_index in zip(label_indices, face_indices, strict=True):
         record, _ = label_rows[label_index]
-        labels_by_face[face_index].add((_text(record[town_index]), normalize_chiban(_text(record[lot_index]))))
-    counts = Counter(pair for pairs in labels_by_face.values() for pair in pairs)
-    unverified = {tuple(pair) for pair in layout.get("unverified_parcel_labels", [])}
+        town = tuple(_text(record[index]) for index in town_indexes)
+        number = normalize_chiban(_chiban_text(record, lot_indexes, keep_empty_components))
+        labels_by_face[face_index].add((*town, number))
+    counts = Counter(key for keys in labels_by_face.values() for key in keys)
+    unverified = {tuple(key) for key in layout.get("unverified_parcel_labels", [])}
     rows = []
-    for index, pairs in sorted(labels_by_face.items()):
-        if len(pairs) != 1 or index in incomplete_faces:
+    lot_padding = [""] * (len(lot_columns) - 1)
+    for index, keys in sorted(labels_by_face.items()):
+        if len(keys) != 1 or index in incomplete_faces:
             continue
-        pair = next(iter(pairs))
-        if counts[pair] == 1 and pair not in unverified:
-            rows.append((list(pair), mapping(faces[index])))
-    return [town_column, lot_column], rows, projection or crs
+        key = next(iter(keys))
+        if counts[key] == 1 and key not in unverified:
+            rows.append(([*key, *lot_padding], mapping(faces[index])))
+    return [*town_columns, *lot_columns], rows, projection or crs
 
 
 def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
@@ -910,6 +919,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
+    chiban_prefix prepends a source column to the number without a separator.
+    chiban_empty_value marks a source value as blank when preserving empty components.
     chiban_keep_empty_components preserves the separators for blank components before the last nonempty component.
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_name_replacements maps exact source town names to verified spellings.
@@ -1049,6 +1060,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         fallback = None
     fallback_index = fields.index(fallback["field"]) if fallback else None
     keep_empty_components = layout.get("chiban_keep_empty_components", False)
+    empty_value = layout.get("chiban_empty_value", "")
+    prefix_column = layout.get("chiban_prefix")
+    prefix_index = fields.index(prefix_column) if prefix_column else None
     out = []
     unmapped_towns = 0
     invalid_geometries = 0
@@ -1072,13 +1086,14 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
-        original = _chiban_text(record, i_chiban, keep_empty_components)
+        prefix = _text(record[prefix_index]) if prefix_index is not None else ""
+        original = prefix + _chiban_text(record, i_chiban, keep_empty_components, empty_value)
         if skip_undecodable and "\ufffd" in original:
             undecodable_numbers += 1
             continue
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
-            value = "-".join(filter(None, parts))
+            value = normalize_chiban(prefix) + "-".join(filter(None, parts))
         else:
             value = normalize_chiban(original)
         if (not _has_parcel_number(value, non_parcel_prefixes)

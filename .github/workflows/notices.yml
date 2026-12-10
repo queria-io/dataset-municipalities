@@ -1,0 +1,36 @@
+name: Apply notices
+
+# 全市区町村の公式サイトを巡回して municipal_notices (notices/) を作る。約 5 時間かかる。
+# Apply (sync.yml) と分けているのは、main への push のたびに新しい Apply が前の Apply の
+# push を止めるため。巡回のコードを変えた push と、毎月の定期実行と手動でだけ動く。
+# 市区町村ごとのデータセットは、ここで作った municipal_notices から自分の行を写す。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - notices/**
+      - municipalities/notices.py
+      - municipalities/site.py
+      - scripts/build_notices.py
+      - .github/workflows/notices.yml
+  schedule:
+    # 毎月 28 日 06:00 JST。毎月 2 日の Apply の市区町村がこの結果を写す
+    - cron: "0 21 27 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: notices
+  cancel-in-progress: false
+
+jobs:
+  notices:
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: notices
+      timeout_minutes: 360
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
