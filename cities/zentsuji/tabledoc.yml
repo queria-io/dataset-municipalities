@@ -13,7 +13,7 @@ description:
 
     出典：善通寺市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
-    善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、数字地番のある筆を収録し、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
+    善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Zentsuji City, Kagawa Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -23,7 +23,7 @@ description:
 
     Source: Zentsuji City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 
-    Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, retained parcels with numeric lot numbers, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved.
+    Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

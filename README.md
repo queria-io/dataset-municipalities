@@ -134,7 +134,7 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 熊本市の地番参考図は、熊本市の「地番参考図」（2026年1月1日時点、[公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)）を加工したものです。区名と町字名、本番と枝番をそれぞれ連結して、座標を経緯度に変換しています。地番欄に含まれる記号は、Queria の通常の表記正規化を適用したうえで残します。 [原典](https://data.bodik.jp/dataset/040001_chibansankouzu)
 
-善通寺市の[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を、[香川県オープンデータカタログサイト利用規約](https://opendata.pref.kagawa.lg.jp/privacy.html)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）に基づいて Queria が加工しました。公式ZIPの筆界69,999形状から、地番属性が空欄の16,275形状と記号付きの地番72形状を除いた53,652筆を収録します。市の原典で記号付きの72形状は、同じ筆に位置するアドレス・ベース・レジストリの点とは地番表記が異なるため、数字に置き換えずに対象外としました。
+善通寺市の[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を、[香川県オープンデータカタログサイト利用規約](https://opendata.pref.kagawa.lg.jp/privacy.html)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）に基づいて Queria が加工しました。公式ZIPの筆界69,999形状のうち、地番属性がある53,724筆を収録します。記号付きの72筆と枝番が空欄の「496--2」は、市の地番点と照合し、原典の地番表記を保持しました。
 
 大字名と小字名を「字」でつなぎ、本番・枝番・孫番を地番にしました。JGD2000平面直角第IV系から経緯度に変換し、境界と面積を保てた輪郭の自己接触1筆を補正しました。
 

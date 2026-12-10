@@ -116,7 +116,7 @@ description:
 
     町田市の地番参考図は、町田市が公開する [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
 
-    善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、数字地番のある筆を収録し、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
+    善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
   en: |-
     A dataset that combines the "Parcel Number Reference Map" published by each municipality, arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System, for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
@@ -229,7 +229,7 @@ description:
 
     Queria processed the [Machida City cadastral map for property tax](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) as of January 1, 2026, published by Machida City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names and lot numbers were mapped to common columns, parcels without a lot number were excluded, and coordinates were converted to longitude and latitude. Self-touching contours were split into outer and inner rings where the boundary and area could be preserved.
 
-    Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, retained parcels with numeric lot numbers, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved.
+    Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved.
 topics:
 - 地番
 - 固定資産税

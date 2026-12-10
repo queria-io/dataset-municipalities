@@ -312,7 +312,7 @@
       自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
     https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
       善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。
-      大字名と小字名をつなぎ、数字地番のある筆を収録し、JGD2000平面直角第IV系から経緯度に変換しました。
+      大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。
       境界と面積を保てる輪郭の自己接触を補正しました。
   source_note_en: >-
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0
@@ -601,7 +601,7 @@
       Self-touching boundaries were repaired where the boundary and area could be preserved.
     https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
       Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-      Queria combined town and subdivision names, retained parcels with numeric lot numbers, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude.
+      Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude.
       Self-touching rings were repaired where the parcel boundary and area could be preserved.
   topics: [地番, 固定資産税]
   licenses:
@@ -2305,8 +2305,11 @@
       layer: 筆界線
       town_code: [大字名, 小字名]
       town_separator: 字
-      chiban: [記号１, 本番, 記号２, 枝番, 孫番, 記号３]
-      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      chiban: [本番, 枝番, 孫番]
+      chiban_prefix: 記号１
+      chiban_keep_empty_components: true
+      chiban_empty_value: '0'
+      parcel_number_pattern: '[AB]?[0-9]+(?:(?:-[0-9]+){1,2}|--[0-9]+)?'
       wkt_precision: 8
       repair_self_touching_rings: true
       shapefile_batch_size: 10000
