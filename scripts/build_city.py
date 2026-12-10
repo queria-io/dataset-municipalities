@@ -83,7 +83,8 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
                                         member=t.get("member", ""), layer=t.get("layer", ""),
                                         code_width=layout.get("town_code_width", 0),
                                         sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
-                                        quoted_lines=t.get("quoted_lines", False))
+                                        quoted_lines=t.get("quoted_lines", False),
+                                        strict_codes=bool(layout.get("town_chiban_separator")))
 
 
 def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict,
@@ -132,11 +133,14 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         try:
             data = read.download(source.url, source.format)
             load_parcel_towns(layout, data)
-            return source, parcel.judge(item, data, source.format,
-                                        m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
+            result = parcel.judge(item, data, source.format,
+                                  m["lg_code"], listed.get(m["lg_code"], {}).get("crs", ""), layout)
+            if layout.get("town_chiban_separator") and not result.rows:
+                raise ValueError("No numbered parcels in the configured combined town and lot layer")
+            return source, result
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if layout.get("point_layer"):
-                # A broken spatial join must not replace the published parcel table.
+            if layout.get("point_layer") or layout.get("town_chiban_separator"):
+                # A failed parcel join must not replace the published table.
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])

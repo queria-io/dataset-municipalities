@@ -196,6 +196,54 @@ def test_layout_keeps_named_town_components():
         ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
     ]
 
+@pytest.mark.parametrize("bad_value, source_problem, error", [
+    (None, None, None),
+    ("023-12", None, "Invalid combined town and parcel number"),
+    ("023:12:3", None, "Invalid combined town and parcel number"),
+    ("404:12", None, "No town name for parcel town code '404'"),
+    (None, "missing column", "No numbered parcels"),
+    (None, "conflicting code", "Conflicting town names for code 023"),
+])
+def test_higashiomi_parcels_split_town_codes_without_padding(monkeypatch, bad_value, source_problem, error):
+    from scripts.build_city import judge_item, load_items, municipality
+
+    records = [["023:１２－３"], ["23:(3612)"], ["023:道"]]
+    if bad_value is not None:
+        records.append([bad_value])
+    workbook = Workbook()
+    towns = workbook.active
+    towns.title = "大字コード"
+    towns.append(["大字コード", "大字名称"])
+    towns.append(["023", "上大森町"])
+    towns.append(["23", "竜王町山之上"])
+    if source_problem == "conflicting code":
+        towns.append(["023", "別の町"])
+    table = io.BytesIO()
+    workbook.save(table)
+    column = "OTHER" if source_problem == "missing column" else "CHIBAN"
+    data = io.BytesIO(shp_zip([column], records))
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("地番図shapeデータ/東近江市大字コード表.xlsx", table.getvalue())
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data.getvalue())
+    item = next(item for item in load_items() if item["id"] == "chiban")
+
+    def import_parcels():
+        return judge_item(municipality("higashiomi"), item, date(2026, 12, 10))
+
+    if error:
+        with pytest.raises(ValueError, match=error):
+            import_parcels()
+        return
+
+    source, result = import_parcels()
+    assert source.license == "CC BY 4.0"
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("上大森町", "12-3"), ("竜王町山之上", "(3612)"),
+    ]
+    assert result.rows[0]["_fixes"] == ["chiban_format"]
+    assert all(row["形状"].startswith("POLYGON") for row in result.rows)
+
+
 def test_kamisu_parcels_preserve_named_aza_and_join_chome_directly(monkeypatch):
     from scripts.build_city import judge_item, load_items, municipality
 
