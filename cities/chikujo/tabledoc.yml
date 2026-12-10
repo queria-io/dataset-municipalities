@@ -13,7 +13,7 @@ description:
 
     出典：築上町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
-    築上町が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/406473_chiban20260101) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 町の定義書にある大字コード表から町字名を付けています。 定義書に従って道路、水路、筆界未定地と、地番が確認できない区画を除き、JGD2000 平面直角座標系第II系から経緯度に変換しました。
+    築上町が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/406473_chiban20260101) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 町の定義書に従って大字コードを大字名に変換し、地番のない区画、道路・水路の区画、複数の地番をまとめて表示した筆界未定地を除きました。 座標を経緯度に変換しています。地番の配置を示す参考資料であり、権利関係の確認や面積計算には使えません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Chikujo Town, Fukuoka Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -23,7 +23,7 @@ description:
 
     Source: Chikujo Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 
-    Queria processed the [Chikujo parcel map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names are from the oaza code table in the town's data specification. Queria excluded roads, waterways, parcels with undetermined boundaries, and features without verified lot numbers, and converted coordinates from JGD2000 Japan Plane Rectangular Zone II to longitude and latitude.
+    Queria processed the [Chikujo parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101), published by Chikujo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the town's specification to map oaza codes to names and excluded areas without a lot number, road and waterway polygons, and areas with undetermined boundaries that carry multiple lot numbers. The coordinates were converted to longitude and latitude. The map shows the lot number arrangement for reference and cannot be used to establish rights or calculate areas.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

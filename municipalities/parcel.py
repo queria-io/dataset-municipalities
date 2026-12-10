@@ -15,7 +15,7 @@ import struct
 import tempfile
 import unicodedata
 import zipfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from municipalities.judge import Issue, Result
 
@@ -120,6 +120,8 @@ def _records_shp(path: Path, skip_invalid_geometry: bool = False) -> tuple[list[
             if encoding == "cp932":
                 raise
     prj_file = path.with_suffix(".prj")
+    if not prj_file.is_file():
+        prj_file = path.with_suffix(".PRJ")
     projection = ""
     if prj_file.exists():
         raw_projection = prj_file.read_bytes()
@@ -163,12 +165,14 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "", *,
             archive.extract(workdir, targets=members)
     else:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            members = [name for name in archive.namelist() if Path(name).stem == layer] if layer else None
+            # Some archives store the member path with Windows separators.
+            members = ([name for name in archive.namelist() if PureWindowsPath(name).stem == layer]
+                       if layer else None)
             archive.extractall(workdir, members)
         if members == [] and not layer.isascii():
             # Some Japanese publishers put CP932 member names in ZIPs without the UTF-8 flag.
             with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
-                members = [name for name in archive.namelist() if Path(name).stem == layer]
+                members = [name for name in archive.namelist() if PureWindowsPath(name).stem == layer]
                 archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
     return [_records_shp(p, skip_invalid_geometry) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
@@ -375,6 +379,43 @@ def _join_parcel_table(data: bytes, format: str, workdir: Path, layout: dict) ->
     return [town_column, number_column], rows, crs
 
 
+def _join_parcel_access_table(
+    data: bytes, format: str, workdir: Path, layout: dict
+) -> tuple[list[str], list, str]:
+    """Use the publisher's parcel IDs to attach the Access table's lot labels."""
+    from access_parser import AccessParser
+
+    table = layout["parcel_access_table"]
+    [(fields, shape_rows, crs)] = _layers(data, format, workdir, layout["layer"])
+    key_name = table["key"]
+    key_index = fields.index(key_name)
+    geometries = {}
+    for record, geometry in shape_rows:
+        key = _code(record[key_index])
+        if not key or key in geometries:
+            raise ValueError(f"Empty or duplicate parcel shape key: {key!r}")
+        geometries[key] = geometry
+
+    database = workdir / "labels.mdb"
+    database.write_bytes(zip_member(data, table["member"]))
+    attrs = AccessParser(str(database)).parse_table(table["table"])
+    label_fields = [*layout["town_code"], *layout["chiban"]]
+    joined, used_keys, seen = [], set(), set()
+    for raw_key, *values in zip(*(attrs[name] for name in [key_name, *label_fields]), strict=True):
+        key = _code(raw_key)
+        if key not in geometries:
+            raise ValueError(f"Parcel attribute has no polygon: {key!r}")
+        used_keys.add(key)
+        label = (key, *values)
+        if label in seen:
+            continue
+        seen.add(label)
+        joined.append((values, geometries[key]))
+    if missing := geometries.keys() - used_keys:
+        raise ValueError(f"No parcel attributes for {len(missing)} distinct keys")
+    return label_fields, joined, crs
+
+
 def _join_parcel_points(
     data: bytes, format: str, workdir: Path, layout: dict
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -497,12 +538,12 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_join_key uses a shared source attribute instead of containment for point labels.
     parcel_label_table joins source labels to polygons on the parcel identifier.
     town_code_prefix_width reads the first characters of a compound town code column.
+    parcel_access_table joins a publisher-supplied Access label table on the parcel identifier.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_chiban_separator splits a single field shared by town_code and chiban.
-    town_chiban_split_once allows the separator in the remaining parcel number, for example a branch number.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
@@ -512,6 +553,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     with tempfile.TemporaryDirectory() as tmp:
         if layout.get("parcel_label_table"):
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
+        elif layout.get("parcel_access_table"):
+            layers = [_join_parcel_access_table(data, format, Path(tmp), layout)]
         elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
         else:
@@ -550,7 +593,6 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     code_width = layout.get("town_code_width", 0)
     town_code_prefix_width = layout.get("town_code_prefix_width", 0)
     combined_separator = layout.get("town_chiban_separator")
-    combined_split_once = layout.get("town_chiban_split_once", False)
     combined_index = None
     if combined_separator:
         if i_town != i_chiban or len(i_town) != 1 or towns is None:
@@ -581,7 +623,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         if combined_index is not None:
             town_code, separator, chiban = _text(record[combined_index]).partition(combined_separator)
-            if not separator or not town_code.strip() or (not combined_split_once and combined_separator in chiban):
+            repeated_separator = combined_separator in chiban and parcel_number_pattern is None
+            if not separator or not town_code.strip() or repeated_separator:
                 raise ValueError("Invalid combined town and parcel number")
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:

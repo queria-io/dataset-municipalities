@@ -88,6 +88,13 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
                                         sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
                                         quoted_lines=t.get("quoted_lines", False), field_names=t.get("field_names"),
                                         strict_codes=bool(layout.get("town_chiban_separator")))
+    if suffix_sheet := t.get("suffix_sheet"):
+        suffixes = parcel.town_names(towns_data, t["format"], t["code"], t["name"], sheet=suffix_sheet,
+                                     code_width=layout.get("town_code_width", 0))
+        suffixes[""] = ""
+        layout["towns"] = {(code, suffix_code): name + suffix
+                           for code, name in layout["towns"].items() for suffix_code, suffix in suffixes.items()}
+
 
 
 def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict,
@@ -106,6 +113,8 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
         if (not prefixes or "invalid_parcels" in part) and not part.get("sha256"):
             raise ValueError(f"Parcel parts without town prefixes or with invalid parcels require a checksum: {url}")
         data = download_parcel_input(part, source.format)
+        if member := part.get("archive_member"):
+            data = parcel.zip_member(data, member)
         overrides = part.get("layout", {})
         part_layout = layout | overrides
         if not shared_towns or "towns" in overrides:

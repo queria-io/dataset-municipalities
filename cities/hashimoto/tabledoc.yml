@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：橋本市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    橋本市が公開する[地番図（2026年1月1日時点）](https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html)（[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。 同梱の地番属性表と筆界を市の筆IDで結び、大字・小字コード表から町字名を付け、平面直角座標第VI系の形状を経緯度に変換しました。 数字の本番と枝番で表される地番を収録し、同じ筆に付く異なる地番の対応は保持しています。 地番のない注記と所在符号付きの表記、町字コードを照合できない行、同じ筆の重複地番を除いています。 地番の概略配置を示す参考図です。山間部など図面のない地域があり、権利関係の確認や証明・申請には使用できません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Hashimoto City, Wakayama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Hashimoto City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Hashimoto City parcel map as of January 1, 2026](https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html), released under [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/). Queria joined the bundled parcel attributes to their polygons using the city's parcel IDs, obtained town and block names from the city's code lists, and converted Zone VI coordinates to longitude and latitude. Numeric main and branch numbers are included. Distinct parcel numbers assigned to the same polygon are retained. Labels without a lot number or with special notation, entries without a matching town or block code, and duplicate labels for the same polygon are excluded. This map is a reference for the approximate arrangement of parcel numbers. Some mountainous areas are not mapped, and the map cannot be used to establish rights or as evidence for applications.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
