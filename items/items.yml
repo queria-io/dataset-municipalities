@@ -81,6 +81,7 @@
       筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。
       [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。
       輪郭と面積を保てる自己接触は補正しています。
+      外字で記録された町名は[市の住居表示別統計表](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5)に従い「大辻町」にそろえました。
     https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
       地番参考図は、国立市の[令和8年1月1日現在の地番図](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -287,6 +288,7 @@
       Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the
       [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html).
       Self-touching rings were repaired where the boundary and area could be preserved.
+      The name encoded with a private-use character was normalized to 大辻町 using the [city's address statistics](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5).
     https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
       Queria processed the [Kunitachi City parcel map as of January 1, 2026](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -1103,6 +1105,7 @@
       layer: parcel
       town_code: 大字名
       chiban: [地番]
+      town_name_replacements: {"大\uE6A1町": 大辻町}
       parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
       wkt_precision: 10
       repair_self_touching_rings: true

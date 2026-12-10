@@ -825,6 +825,19 @@ def test_separately_published_shapefile_without_prj_requires_crs_and_checked_com
         build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
 
 
+def test_town_name_replacement_matches_only_the_exact_source_name():
+    town = "大\uE6A1町"
+    data = shp_zip(["大字名", "地番"], [[town, "12-1"], ["七重町", "3"]])
+    layout = {"town_name_replacements": {town: "大辻町"}}
+
+    result = parcel.judge(ITEM, data, "ZIP", "402150", layout=layout)
+
+    assert [(row["町字"], row["_fixes"]) for row in result.rows] == [
+        ("大辻町", ["parcel_town_name_normalized"]), ("七重町", []),
+    ]
+    assert result.issues == [parcel.Issue("parcel_town_name_normalized", column="町字", count=1, fixed=True)]
+
+
 def test_shapefile_with_windows_paths_and_uppercase_extensions():
     source = shp_zip(["大字名", "地番"], [["東", "12-3"]])
     data = io.BytesIO()
