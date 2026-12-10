@@ -60,7 +60,18 @@ def _column(names: list[str], candidates: list[str]) -> str | None:
     return next((by_normal[c.lower()] for c in candidates if c.lower() in by_normal), None)
 
 
-def _indexed_shape_records(path: Path, reader) -> list[tuple[list, dict | None]]:
+def _shape_geometry(shape, skip_invalid_geometry: bool) -> dict | None:
+    if shape is None or not shape.points:
+        return None
+    # A polygon made only of one-point parts has no boundary and pyshp cannot
+    # orient its rings. Keep its attributes so numbered rows can be audited.
+    if (skip_invalid_geometry and len(shape.parts) == len(shape.points)
+            and shape.shapeTypeName.startswith("POLYGON")):
+        return None
+    return shape.__geo_interface__
+
+
+def _indexed_shape_records(path: Path, reader, skip_invalid_geometry: bool) -> list[tuple[list, dict | None]]:
     """Read indexed records when pyshp rejects a polygon with zero parts and points."""
     import shapefile
 
@@ -83,11 +94,11 @@ def _indexed_shape_records(path: Path, reader) -> list[tuple[list, dict | None]]
                         or struct.unpack_from("<II", body, 36) != (0, 0)):
                     raise
                 geometry = None
-            rows.append((list(record), geometry.__geo_interface__ if geometry and geometry.points else None))
+            rows.append((list(record), _shape_geometry(geometry, skip_invalid_geometry)))
     return rows
 
 
-def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict | None]], str]:
+def _records_shp(path: Path, skip_invalid_geometry: bool = False) -> tuple[list[str], list[tuple[list, dict | None]], str]:
     """Fields, (record, geometry) pairs and the .prj text of a Shapefile."""
     import shapefile
 
@@ -97,13 +108,13 @@ def _records_shp(path: Path) -> tuple[list[str], list[tuple[list, dict | None]],
                 names = [f[0] for f in r.fields[1:]]
                 try:
                     rows = [
-                        (list(sr.record), sr.shape.__geo_interface__ if sr.shape.points else None)
+                        (list(sr.record), _shape_geometry(sr.shape, skip_invalid_geometry))
                         for sr in r.iterShapeRecords()
                     ]
                 except shapefile.ShapefileException:
                     if not path.with_suffix(".shx").is_file():
                         raise
-                    rows = _indexed_shape_records(path, r)
+                    rows = _indexed_shape_records(path, r, skip_invalid_geometry)
             break
         except (UnicodeDecodeError, shapefile.ShapefileException):
             if encoding == "cp932":
@@ -132,7 +143,8 @@ def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], s
     return names, rows, crs or "EPSG:4326"
 
 
-def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tuple[list[str], list, str]]:
+def _layers(data: bytes, format: str, workdir: Path, layer: str = "", *,
+            skip_invalid_geometry: bool = False) -> list[tuple[list[str], list, str]]:
     """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
     if format == "GEOJSON" and data[:2] != b"PK":
         return [_records_geojson(data)]
@@ -159,7 +171,7 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "") -> list[tu
                 members = [name for name in archive.namelist() if Path(name).stem == layer]
                 archive.extractall(workdir, members)
     paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
-    return [_records_shp(p) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
+    return [_records_shp(p, skip_invalid_geometry) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
             for p in paths]
 
 
@@ -380,7 +392,7 @@ def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]
 def town_names(data: bytes, format: str, code: str | list[str], name: str,
                member: str = "", layer: str = "", code_width: int = 0, *,
                sheet: str = "", repeated_columns: bool = False,
-               quoted_lines: bool = False) -> dict[str | tuple[str, ...], str]:
+               quoted_lines: bool = False, field_names: list[str] | None = None) -> dict[str | tuple[str, ...], str]:
     """Read a town lookup from a table, optionally stored inside the parcel ZIP."""
     from municipalities import read
 
@@ -407,6 +419,8 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
         if quoted_lines:
             # The publisher quoted each entire CSV record as a single field.
             fields, *records = [next(csv.reader([line])) for (line,) in filter(None, table.rows)]
+        elif field_names is not None:
+            fields, records = field_names, table.rows
         else:
             fields, *records = table.rows
     indexes = [fields.index(column) for column in codes]
@@ -438,6 +452,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_fallback fills blank towns by exact key for a specific source checksum.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
+    geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
@@ -445,7 +460,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         if layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
         else:
-            layers = _layers(data, format, Path(tmp), layout.get("layer", ""))
+            layers = _layers(data, format, Path(tmp), layout.get("layer", ""), **geometry_options)
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
     # and the most features among those
     has_chiban = (lambda f: set(layout["chiban"]) <= set(f)) if "chiban" in layout else (lambda f: _column(f, CHIBAN))
@@ -482,6 +497,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
+    parcel_number_pattern = re.compile(layout["parcel_number_pattern"]) if "parcel_number_pattern" in layout else None
     non_parcel_main_numbers = frozenset(layout.get("non_parcel_main_numbers", ()))
     fallback = layout.get("town_fallback")
     if fallback and hashlib.sha256(data).hexdigest() != fallback["sha256"]:
@@ -489,6 +505,15 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     fallback_index = fields.index(fallback["field"]) if fallback else None
     out = []
     unmapped_towns = 0
+    invalid_geometries = 0
+    valid_geometries = None
+    if layout.get("skip_invalid_geometry"):
+        import shapely
+
+        shapes = shapely.from_wkt([value or None for value in wkt])
+        shape_types = shapely.get_type_id(shapes)
+        polygons = (shape_types == shapely.GeometryType.POLYGON) | (shape_types == shapely.GeometryType.MULTIPOLYGON)
+        valid_geometries = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
@@ -499,7 +524,11 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         else:
             value = normalize_chiban(original)
         if (not _has_parcel_number(value, non_parcel_prefixes)
+                or parcel_number_pattern and not parcel_number_pattern.fullmatch(value)
                 or non_parcel_pattern and non_parcel_pattern.fullmatch(value)):
+            continue
+        if valid_geometries is not None and not valid_geometries[i]:
+            invalid_geometries += 1
             continue
         if towns is not None:
             name = towns.get(_town_key(record, i_town, code_width), "")
@@ -538,6 +567,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
+    if invalid_geometries:
+        issues.append(Issue("parcel_geometry_invalid", column="形状", count=invalid_geometries))
     filled = sum("parcel_town_filled" in r["_fixes"] for r in out)
     if filled:
         issues.append(Issue("parcel_town_filled", column="町字", count=filled, fixed=True))
