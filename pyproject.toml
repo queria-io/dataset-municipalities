@@ -17,6 +17,7 @@ dependencies = [
     "shapely>=2.2.0",
     "pypdf>=5",
     "py7zr>=1.1.4",
+    "python-calamine>=0.10.0",
 ]
 
 [dependency-groups]

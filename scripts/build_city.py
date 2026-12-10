@@ -23,7 +23,7 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, notices, parcel, published, read, registry, town_population
+from municipalities import catalog, judge, land_number_crosswalk, notices, parcel, published, read, registry, town_population
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -165,6 +165,14 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
     if m["lg_code"] in excluded:
         e = excluded[m["lg_code"]]
         return listed_source(e), judge.Result([judge.Issue("license_restricted", original=e["reason"])], names, [])
+    if item.get("kind") == "land_number_crosswalk":
+        entries = [entry for entry in item["sources"] if entry["lg_code"] == m["lg_code"]]
+        rows = []
+        for entry in entries:
+            data = read.download(entry.get("download_url", entry["url"]), entry["format"])
+            result = land_number_crosswalk.records(entry, data, names)
+            rows.extend(row | {"_source_url": entry["url"]} for row in result.rows)
+        return listed_source(entries[0]), judge.Result([], names, rows)
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
     if item.get("kind") == "town_population":
         return town_population.build(listed[m["lg_code"]], item, today)

@@ -134,6 +134,8 @@ def item_models(item: dict) -> None:
                 write(city_dir / f"ods/{registry.table(item)}.tabledoc.yml", dump(doc))
     else:
         write(base / f"mart/{registry.table(item)}.tabledoc.yml", dump(doc))
+    if item.get("city_only"):
+        return
     everyone = doc | {
         "title": lang(f"{item['name']}（標準形式、全国の自治体）", f"{item['name_en']} (standard format, all municipalities)"),
         "description": lang(
