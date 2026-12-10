@@ -85,6 +85,11 @@
       地番欄が空の区画と、意味を確認できなかった「LS-」付きの番号を除きました。
       境界と面積を保てる自己接触は補正し、補正後も自己交差が残る37筆を除きました。
       [配布ファイル](https://opendata.pref.chiba.lg.jp/datasets/3657)
+    https://data.bodik.jp/dataset/406473_chiban20260101: >-
+      築上町が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/406473_chiban20260101)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      町の定義書に従って大字コードを大字名に変換し、地番のない区画、道路・水路の区画、複数の地番をまとめて表示した筆界未定地を除きました。
+      座標を経緯度に変換しています。地番の配置を示す参考資料であり、権利関係の確認や面積計算には使えません。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -240,6 +245,12 @@
       Features without lot numbers and labels with an unverified "LS-" prefix were excluded.
       Queria repaired self-touching contours where their boundaries and area could be preserved and excluded 37 parcels with remaining self-intersections.
       [Download files](https://opendata.pref.chiba.lg.jp/datasets/3657)
+    https://data.bodik.jp/dataset/406473_chiban20260101: >-
+      Queria processed the [Chikujo parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101),
+      published by Chikujo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the town's specification to map oaza codes to names and excluded areas without a lot number,
+      road and waterway polygons, and areas with undetermined boundaries that carry multiple lot numbers.
+      The coordinates were converted to longitude and latitude. The map shows the lot number arrangement for reference and cannot be used to establish rights or calculate areas.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -488,6 +499,17 @@
             - [緑一丁目, '3101-12']
             - [緑一丁目, '3101-14']
             - [緑一丁目, '3101-13']
+    - lg_code: '406473'
+      url: 'https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip'
+      format: ZIP
+      title: 築上町 地番参考図（2026年1月1日時点）
+      page_url: 'https://data.bodik.jp/dataset/406473_chiban20260101'
+      license: CC BY 4.0
+      modified: '2026-08-12'
+      parts:
+        - url: 'https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip'
+          sha256: ebdad766bacab2a08dc8ae277bc776f37dc5ba3e706adfa1a5bf73db9305d463
+          invalid_parcels: []
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -727,6 +749,19 @@
       non_parcel_prefixes: ['LS-']
       wkt_precision: 10
       repair_self_touching_rings: true
+    - lg_code: '406473'
+      town_code: OazaCD
+      chiban: [Tiban]
+      # The published specification reserves numbers in the 5000s and 6000s for roads and waterways.
+      parcel_number_pattern: '(?![56][0-9]{3}(?:-|$))[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      towns:
+        url: 'https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/e81f036a-8eea-4622-89dd-e7f415cba264/download/_shape__.xlsx'
+        sha256: bf767dd95228ebe069ce0ef4c070c8df8e2f3525f73c3bf4cd5be95b38f1cd34
+        format: XLSX
+        sheet: 大字テーブル
+        code: 大字コード
+        name: 大字名
     - {lg_code: '292010', wkt_precision: 10}
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
