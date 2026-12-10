@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：小川町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    小川町が公開する[小川町 地番参考図（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3460)（公共データ利用規約 1.0）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、町字・地番・座標形式をそろえました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Ogawa Town, Saitama, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Ogawa Town, Saitama (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Ogawa Town Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3460) as of January 1, 2026, published by Ogawa Town under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries, and town names, lot numbers, and coordinate formats were standardized.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

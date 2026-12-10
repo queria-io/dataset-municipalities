@@ -20,6 +20,28 @@ description:
 
     北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
 
+    [音更町 地番図（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2035.html) （音更町、CC BY）を Queria が加工したものです。 本番の記載が有効な筆を抽出し、町字と地番をそろえ、座標を経緯度に変換しました。 筆の輪郭を保てる場合に自己接触や内側の輪郭の扱いを補正しています。
+
+    川越市が公開する[川越市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3472)（公共データ利用規約 1.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第IX系の形状を経緯度に変換しました。
+
+    加須市が公開する[加須市 地番図（参考）](https://opendata.pref.saitama.lg.jp/datasets/3739)（公共データ利用規約 1.0）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、道・水の区画を除き、町字・地番・座標形式をそろえました。
+
+    越谷市が公開する[越谷市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3520)（公共データ利用規約 1.0）を Queria が加工したものです。 同梱の大字界から町字を補い、本番と枝番を地番にそろえ、座標を経緯度に変換しました。
+
+    久喜市が公開する[久喜市 地番現況図（令和8年1月1日）](https://opendata.pref.saitama.lg.jp/datasets/3493)（CC BY）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、数字で始まる地番の町字・地番・座標形式をそろえました。
+
+    小川町が公開する[小川町 地番参考図（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3460)（公共データ利用規約 1.0）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、町字・地番・座標形式をそろえました。
+
+    小鹿野町が公開する[小鹿野町 地番参考図（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3374)（公共データ利用規約 1.0）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、町字・地番・座標形式をそろえました。
+
+    市川市が公開する[市川市 地籍図（令和8年1月1日時点）](https://www.city.ichikawa.lg.jp/page/4744.html)（CC BY 4.0）を Queria が加工したものです。 同梱の字コード表で町字を補い、地番と座標形式をそろえました。
+
+    伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC BY 4.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。
+
+    神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 原典の大字と小字を保持し、丁目は区切りなし、それ以外の小字には字を挟んで町字を表示します。 座標を経緯度に変換し、小数点以下10桁で出力します。 地番図は神栖市の参考資料で、登記、求積、権利関係の確認には使用できません。
+
+    前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆界と地番注記は原典の地番キーで照合し、同梱の大字ポリゴンから町名を付けました。 原典の表示地番を使用し、形状は経緯度に変換しました。市の地籍図は参考資料です。
+
     町田市の地番参考図は、町田市が公開する [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
   en: |-
     A dataset that combines the "Parcel Number Reference Map" published by each municipality, arranged with the common columns (town or block name, lot number, shape), with the shape as WKT in longitude and latitude of the World Geodetic System, for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
@@ -36,6 +58,28 @@ description:
     Queria processed the [Fukuyama City Parcel Map](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map) as of January 1, 2026, published by Fukuyama City under a Creative Commons Attribution license. Parcel boundaries were converted from Japan Plane Rectangular Coordinate System Zone III to longitude and latitude. Self-touching contours were corrected where the boundary and area could be preserved. Parcels without a lot number were excluded. Two missing town names were filled from the [previous year's parcel map conversion](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) where the lot number and geometry matched exactly. [Fukuyama City terms of use](https://data.city.fukuyama.hiroshima.jp/terms)
 
     The parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
+
+    Queria processed the [Otofuke Town Parcel Map](https://www.harp.lg.jp/opendata/dataset/2035.html) as of January 1, 2026, published by Otofuke Town under a Creative Commons Attribution license. Parcels with a valid main lot number were selected, town names and lot numbers were standardized, and coordinates were converted to longitude and latitude. Self-touching and interior contours were corrected where the parcel outline could be preserved.
+
+    Queria processed the [Kawagoe City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3472) as of January 1, 2026, published by Kawagoe City under the Public Data License 1.0. Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude.
+
+    Queria processed the [Kazo City Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3739) published by Kazo City under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries. Road and water parcels were excluded, and town names, lot numbers, and coordinate formats were standardized.
+
+    Queria processed the [Koshigaya City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3520) as of January 1, 2026, published by Koshigaya City under the Public Data License 1.0. Town names were added from the accompanying oaza boundaries, the main and branch numbers were combined into lot numbers, and coordinates were converted to longitude and latitude.
+
+    Queria processed the [Kuki City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3493) as of January 1, 2026, published by Kuki City under a Creative Commons Attribution license. Aza codes were matched to the accompanying oaza boundaries. For lots with numbers beginning with a digit, town names, lot numbers, and coordinate formats were standardized.
+
+    Queria processed the [Ogawa Town Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3460) as of January 1, 2026, published by Ogawa Town under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries, and town names, lot numbers, and coordinate formats were standardized.
+
+    Queria processed the [Ogano Town Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3374) as of January 1, 2026, published by Ogano Town under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries, and town names, lot numbers, and coordinate formats were standardized.
+
+    Queria processed the [Ichikawa City cadastral map](https://www.city.ichikawa.lg.jp/page/4744.html) as of January 1, 2026, published by Ichikawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying aza code table, and lot numbers and coordinate formats were standardized.
+
+    Queria processed the [Ito City Parcel Map](https://opendata.pref.shizuoka.jp/dataset/12868.html) as of January 1, 2026, published by Ito City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone VIII to longitude and latitude.
+
+    Queria processed the [Kamisu City Parcel Map](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) as of January 1, 2026, published by Kamisu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). The town names retain the oaza and koaza from the source. Chome names are joined directly; other koaza names are joined using the character aza. Coordinates were converted to longitude and latitude and written to 10 decimal places. The map is a city reference and cannot be used for land registration, area measurement, or verification of property rights.
+
+    Queria processed the [Maebashi City cadastral map](https://data.bodik.jp/dataset/102016_tisekizu) as of January 1, 2026, published by Maebashi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Parcel boundaries and annotations were matched by the source parcel key, and town names were added from the accompanying oaza polygons. The displayed lot numbers from the source were retained, and coordinates were converted to longitude and latitude. The map is a city reference.
 
     Queria processed the [Machida City cadastral map for property tax](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) as of January 1, 2026, published by Machida City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names and lot numbers were mapped to common columns, parcels without a lot number were excluded, and coordinates were converted to longitude and latitude. Self-touching contours were split into outer and inner rings where the boundary and area could be preserved.
 topics:
