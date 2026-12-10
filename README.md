@@ -100,6 +100,10 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×項目の段階）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
+須坂市の地番参考図は、須坂市がCC BY 4.0で公開する[2026年1月1日時点の地番参考図](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html)を Queria が加工したものです。2026年12月10日に原典142,885形状を検証しました。市の大字コードごとの数字地番と[デジタル庁のアドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)の町字ごとの数字地番を照合し、49コードに町字名を付けました。対応を決めるために使った地番以外で比較したところ、49町字とも数字地番集合の一致率（共通集合÷和集合）は96.6〜100%でした。地番と形状は市の原典に基づきます。[ABRの利用規約](https://www.digital.go.jp/policies/base_registry_address_tos) [ABR地番マスターの原典である法務省の登記所備付地図データ](https://front.geospatial.jp/moj-chizu-xml-readme/)
+
+数字地番129,798行とカタカナの枝番を含む5,282行の計135,080行を収録します。形状は原典記載のJGD2011平面直角第VIII系から変換し、経緯度を小数第10位まで出力します。同じ町字・地番で形状の異なる行は保持しています。
+
 宇部市の地番参考図は、[宇部市 地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。2026年12月10日に288,161筆を検証しました。同梱の大字小字コード表の7,478組を使い、大字・小字の両コードから名称を特定しました。数字地番のうち両コードが空欄の106筆、復号できない3筆、プラス記号で複数地番を示す138筆、その他の数字地番形式に合わない42,107筆は収録対象外です。有効な形状に補正できた49筆を含め、町字・地番・形状が同じ24行を除いた245,783行を収録します。
 
 三郷市の地番参考図は、[三郷市の地番図データ（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3737)を Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。

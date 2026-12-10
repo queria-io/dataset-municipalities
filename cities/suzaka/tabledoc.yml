@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：須坂市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    須坂市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html)を Queria が加工したものです。 町字名は[アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁）の町字別地番と市の大字コード別地番を照合して付けました。 地番の出典は須坂市です。照合に使ったABR地番マスターはデジタル庁が[登記所備付地図データ（法務省）](https://front.geospatial.jp/moj-chizu-xml-readme/)を加工したものです。 [ABR利用規約](https://www.digital.go.jp/policies/base_registry_address_tos)に基づき、照合で用いた出典を明示しています。 市の筆界と、数字・カタカナの枝番で構成される地番を収録し、JGD2011平面直角第VIII系から経緯度に変換しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Suzaka City, Nagano Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Suzaka City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Suzaka City's parcel reference map as of January 1, 2026](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names by comparing lot numbers grouped by city town code and by town name in the Digital Agency's [Address Base Registry](https://dataset.address-br.digital.go.jp/). Lot numbers and boundaries come from Suzaka City. The Digital Agency's parcel master used for comparison is based on the Ministry of Justice's [cadastral map data](https://front.geospatial.jp/moj-chizu-xml-readme/), as described in the [ABR terms of use](https://www.digital.go.jp/policies/base_registry_address_tos). Queria retained numeric lot numbers and katakana branch numbers and converted the coordinates from JGD2011 Japan Plane Rectangular CS VIII to longitude and latitude.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
