@@ -58,6 +58,13 @@
   source_attributions:
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       東員町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/243248_chibansankouzu)を Queria が加工したものです。地番注記が引出線の末端と一致する場合は反対側の端点で筆界に対応付け、ほかの注記は筆界内の位置で照合しました。町名は同梱の大字界と町の大字コード表から付け、世界測地系の平面直角第VI系から経緯度に変換しました。対応が一意な数字地番を収録しています。
+    https://data.bodik.jp/dataset/272035_chibansanko: >-
+      豊中市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する
+      [地番参考図（2025年1月1日時点）](https://data.bodik.jp/dataset/272035_chibansanko)を Queria が加工したものです。
+      地番の原典欄にある町コードを[豊中市の町名表](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c)に対応付け、
+      数字の本番・枝番・小枝番を収録しました。地番が0の区画と、ハイフンが連続する地番1件を除きました。
+      同梱定義に従ってJGD2011平面直角座標系第VI系から経緯度に変換し、境界と面積を保てる自己接触の輪郭を補正しました。
+      市の地番参考図は土地の権利関係の確認や求積には使えません。
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       富山市が公開する[地番参考図（2026年1月1日時点）](https://opdt.city.toyama.lg.jp/dataset/chiban)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -288,6 +295,14 @@
   source_attributions_en:
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       Queria processed the [parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/243248_chibansankouzu) published by Toin Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). An annotation that exactly matches the end of a leader is assigned to the parcel containing its opposite end. Other annotations use their recorded position. Town names come from the bundled oaza boundaries and the town code table. Coordinates were converted from Japan Plane Rectangular CS VI on a global geodetic datum. The data includes unambiguous numeric parcel numbers.
+    https://data.bodik.jp/dataset/272035_chibansanko: >-
+      Queria processed [Toyonaka City's parcel reference map as of January 1, 2025](https://data.bodik.jp/dataset/272035_chibansanko),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria matched town codes in the source parcel identifier to the [city's town-name table](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c)
+      and retained numeric main, branch and sub-branch lot numbers. Features numbered zero and one entry with consecutive hyphens were excluded.
+      Coordinates were converted from JGD2011 Japan Plane Rectangular CS VI to longitude and latitude using the supplied projection definition.
+      Self-touching rings were repaired where the boundary and area could be preserved.
+      The reference map cannot be used to establish land rights or calculate areas.
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       Queria processed the [Toyama parcel reference map as of January 1, 2026](https://opdt.city.toyama.lg.jp/dataset/chiban),
       published by Toyama City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -554,6 +569,17 @@
           layout:
             # The town and the public cadastral map swap these two adjacent numbers.
             unverified_parcel_labels: [[長深, '1275-2'], [長深, '1276-2']]
+    - lg_code: '272035'
+      url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/0c713ae7-4935-424c-aa99-55c14e3622e8/download/chiban.zip'
+      format: ZIP
+      title: 豊中市 地番参考図（2025年1月1日時点）
+      page_url: 'https://data.bodik.jp/dataset/272035_chibansanko'
+      license: CC BY 4.0
+      modified: '2025-09-04'
+      parts:
+        - url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/0c713ae7-4935-424c-aa99-55c14e3622e8/download/chiban.zip'
+          sha256: b0e45845b7ee9c0cc890289a1f9dc89c2bcc397f2674c809e006ad8fde6eed26
+          invalid_parcels: []
     - lg_code: '162019'
       url: 'https://opdt.city.toyama.lg.jp/dataset/856f5ec8-8277-4c1e-b766-f1d494add874/resource/95844c7a-5e3b-4c96-bcbe-db2d315f6d42/download/r080101.zip'
       format: ZIP
@@ -1800,8 +1826,20 @@
     - {lg_code: '282294', town_code: [ATR1, ATR2], chiban: [TXTCODE1],
        towns: {member: 20250101_ooazakoaza.xlsx, format: XLSX, code: [大字, 小字], name: 名称}}
     - {lg_code: '041009', layer: tochi, town_code: ANAME, chiban: [DNO], wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '272035', town_code: CYOU_NO, chiban: [TIBAN, EDABAN, KOBAN],
-       towns: {url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx', format: XLSX, code: CYOU_NO, name: 町名}}
+    - lg_code: '272035'
+      layer: chiban
+      town_code: TEXTCODE1
+      chiban: [TEXTCODE1]
+      town_chiban_separator: '-'
+      parcel_number_pattern: '[1-9][0-9]*(?:-[1-9][0-9]*){0,2}'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c/download/cholist.xlsx'
+        sha256: f041fe91b71e80b07498f846fb9c3b85027b81ab2fcbf9033d285e74695e988f
+        format: XLSX
+        code: CYOU_NO
+        name: 町名
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '012173', layer: T_Tochi_Polygon, town_code: COMMENT, chiban: [TEXTCODE],
