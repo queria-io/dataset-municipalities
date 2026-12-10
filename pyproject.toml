@@ -3,6 +3,7 @@ name = "municipalities"
 version = "0.0.0"
 requires-python = ">=3.11"
 dependencies = [
+    "access-parser==0.0.6",
     "duckdb>=1.1",
     "pyyaml>=6",
     "xlrd>=2",

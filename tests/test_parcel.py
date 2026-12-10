@@ -4,6 +4,7 @@ import json
 import struct
 import zipfile
 from datetime import date
+from pathlib import Path
 
 import pytest
 import shapefile
@@ -752,6 +753,71 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
 
 
+def test_shapefile_with_windows_paths_and_uppercase_extensions():
+    source = shp_zip(["大字名", "地番"], [["東", "12-3"]])
+    data = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(source)) as archive, zipfile.ZipFile(data, "w") as updated:
+        for name in archive.namelist():
+            item = Path(name)
+            updated.writestr(f"official\\shapes\\{item.stem}{item.suffix.upper()}", archive.read(name))
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "999999", layout={"layer": "fude"})
+    assert result.issues == []
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東", "12-3")]
+
+
+@pytest.mark.parametrize(("shape_keys", "attribute_keys", "error"), [
+    (["12", "13"], [12, 12, 12, 13], None),
+    (["12", "13"], [12, 12, 12, 14], "Parcel attribute has no polygon"),
+    (["12", "13"], [12, 12, 12, 12], "No parcel attributes"),
+    (["12", "12"], [12, 12, 12, 13], "Empty or duplicate parcel shape key"),
+])
+def test_access_table_joins_multiple_lot_numbers_to_official_parcel_key(monkeypatch, shape_keys, attribute_keys, error):
+    import access_parser
+    from pathlib import Path
+
+    class Parser:
+        def __init__(self, path):
+            assert Path(path).read_bytes() == b"fixture database"
+
+        def parse_table(self, name):
+            assert name == "地番属性"
+            return {"UserID": attribute_keys, "大字": ["01"] * 4, "小字": ["1", "1", "1", None],
+                    "表示地番": ["3-2", "3-3", "3-3", "20"]}
+
+    monkeypatch.setattr(access_parser, "AccessParser", Parser)
+    zipped = io.BytesIO(shp_zip(["UserID"], [[key] for key in shape_keys]))
+    with zipfile.ZipFile(zipped, "a") as archive:
+        archive.writestr("files/地番属性.mdb", b"fixture database")
+    layout = {"layer": "fude", "town_code": ["大字", "小字"], "town_code_width": 3,
+              "chiban": ["表示地番"], "towns": {("001", ""): "東", ("001", "001"): "東１丁目"},
+              "parcel_access_table": {"member": "地番属性.mdb", "table": "地番属性", "key": "UserID"}}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            parcel.judge(ITEM, zipped.getvalue(), "ZIP", "302031", layout=layout)
+        return
+
+    result = parcel.judge(ITEM, zipped.getvalue(), "ZIP", "302031", layout=layout)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東１丁目", "3-2"), ("東１丁目", "3-3"), ("東", "20")]
+
+
+def test_parcel_town_names_combine_oaza_and_suffix_workbook_sheets():
+    from scripts import build_city
+
+    workbook = Workbook()
+    workbook.active.title = "oaza"
+    workbook.active.append(["Code", "Value"])
+    workbook.active.append([2, "東"])
+    suffix = workbook.create_sheet("koaza")
+    suffix.append(["Code", "Value"])
+    suffix.append([3, "３丁目"])
+    content = io.BytesIO()
+    workbook.save(content)
+    layout = {"town_code_width": 3, "towns": {"format": "XLSX", "code": "Code", "name": "Value",
+                                               "sheet": "oaza", "suffix_sheet": "koaza"}}
+    build_city.load_parcel_towns(layout, content.getvalue())
+    assert layout["towns"] == {("002", ""): "東", ("002", "003"): "東３丁目"}
+
+
 def test_shapefile_in_7z_archive():
     import py7zr
 
@@ -774,6 +840,22 @@ def test_layout_can_exclude_parcels_without_a_town_lookup_match():
     result = parcel.judge(ITEM, data, "ZIP", "012041", layout=layout | {"skip_unmapped_town": True})
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("永山", "12-3")]
     assert [(issue.label, issue.column, issue.count) for issue in result.issues] == [("parcel_town_unmapped", "町字", 1)]
+
+
+def test_combined_town_and_lot_allows_hyphenated_lots_with_number_pattern():
+    data = shp_zip(["土地キー"], [["A-12-3"], ["A-12--3"], ["A-N"]])
+    layout = {
+        "town_code": "土地キー",
+        "chiban": ["土地キー"],
+        "town_chiban_separator": "-",
+        "towns": {"A": "新町"},
+    }
+    with pytest.raises(ValueError, match="Invalid combined town and parcel number"):
+        parcel.judge(ITEM, data, "ZIP", "403822", layout=layout)
+
+    layout["parcel_number_pattern"] = r"[0-9]+(?:-[0-9]+)*"
+    result = parcel.judge(ITEM, data, "ZIP", "403822", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("新町", "12-3")]
 
 
 def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():

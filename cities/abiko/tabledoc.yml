@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：我孫子市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    我孫子市の地番参考図は、我孫子市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する [地番参考図（2025年1月1日時点）](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html)を Queria が加工したものです。 原典の大字名と小字名を使い、筆界をJGD2011の平面直角座標第IX系から経緯度に変換しています。 地番欄が空の区画と、意味を確認できなかった「LS-」付きの番号を除きました。 境界と面積を保てる自己接触は補正し、補正後も自己交差が残る37筆を除きました。 [配布ファイル](https://opendata.pref.chiba.lg.jp/datasets/3657)
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Abiko City, Chiba Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Abiko City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    The parcel reference map of Abiko City uses its [Parcel Reference Map as of January 1, 2025](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and processed by Queria. Queria combines the source oaza and koaza names and converts the geometry from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. Features without lot numbers and labels with an unverified "LS-" prefix were excluded. Queria repaired self-touching contours where their boundaries and area could be preserved and excluded 37 parcels with remaining self-intersections. [Download files](https://opendata.pref.chiba.lg.jp/datasets/3657)
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
