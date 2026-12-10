@@ -6,6 +6,7 @@ columns of the town and the 地番. Shapes are returned as WKT in longitude and 
 """
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -291,6 +292,35 @@ def _has_parcel_number(value: str, non_parcel_prefixes: tuple[str, ...]) -> bool
     return bool(re.search(r"\d", value)) and not value.startswith(non_parcel_prefixes)
 
 
+def _join_parcel_labels_by_key(
+    parcel_fields: list[str], parcel_rows: list, label_fields: list[str], label_rows: list, layout: dict
+) -> list[tuple[list, dict | None]]:
+    """Use the publisher's parcel key where annotation points can be displaced."""
+    key_column = layout["point_join_key"]
+    parcel_index = parcel_fields.index(key_column)
+    label_index = label_fields.index(key_column)
+    town = layout.get("town_code") or _column(label_fields, TOWN)
+    town_columns = [town] if isinstance(town, str) else town or []
+    value_indexes = [label_fields.index(field) for field in town_columns + layout["chiban"]]
+    parcel_keys = [_code(record[parcel_index]) for record, _ in parcel_rows]
+    needed = set(parcel_keys)
+    if "" in needed:
+        raise ValueError("A parcel has no join key")
+
+    labels = {}
+    for record, _ in label_rows:
+        key = _code(record[label_index])
+        if key not in needed:
+            continue
+        values = tuple(_code(record[i]) for i in value_indexes)
+        existing_values, _ = labels.setdefault(key, (values, record))
+        if existing_values != values:
+            raise ValueError(f"Conflicting town or parcel numbers for key {key}")
+    if missing := needed - labels.keys():
+        raise ValueError(f"No parcel label for {len(missing)} distinct keys")
+    return [(labels[key][1], geometry) for key, (_, geometry) in zip(parcel_keys, parcel_rows)]
+
+
 def _join_parcel_points(
     data: bytes, format: str, workdir: Path, layout: dict
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -299,12 +329,15 @@ def _join_parcel_points(
     from shapely import STRtree
     from shapely.geometry import shape
 
-    [(_, parcel_rows, parcel_prj)] = _layers(data, format, workdir / "parcels", layout["layer"])
+    [(parcel_fields, parcel_rows, parcel_prj)] = _layers(data, format, workdir / "parcels", layout["layer"])
     [(fields, point_rows, point_prj)] = _layers(data, format, workdir / "points", layout["point_layer"])
     if not parcel_prj or not point_prj or not pyproj.CRS(parcel_prj).equals(pyproj.CRS(point_prj)):
         raise ValueError("Parcel and point layers must declare the same coordinate system")
     if not _polygons(parcel_rows):
         raise ValueError("Parcel layer has no polygons")
+    if layout.get("point_join_key"):
+        rows = _join_parcel_labels_by_key(parcel_fields, parcel_rows, fields, point_rows, layout)
+        return fields, rows, parcel_prj
 
     indexes = [fields.index(column) for column in layout["chiban"]]
     prefixes = tuple(layout.get("non_parcel_prefixes", ()))
@@ -398,8 +431,11 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
+    point_join_key uses a shared source attribute instead of containment for point labels.
     town_separator joins town name components when the source names them in separate columns.
+    town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
+    town_fallback fills blank towns by exact key for a specific source checksum.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
@@ -443,9 +479,14 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     towns = layout.get("towns")
     code_width = layout.get("town_code_width", 0)
     town_separator = layout.get("town_separator")
+    town_chome_without_separator = layout.get("town_chome_without_separator", False)
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     non_parcel_main_numbers = frozenset(layout.get("non_parcel_main_numbers", ()))
+    fallback = layout.get("town_fallback")
+    if fallback and hashlib.sha256(data).hexdigest() != fallback["sha256"]:
+        fallback = None
+    fallback_index = fields.index(fallback["field"]) if fallback else None
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
@@ -464,13 +505,21 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             name = towns.get(_town_key(record, i_town, code_width), "")
         elif town_separator is not None:
             components = [_text(record[index]) for index in i_town]
-            name = town_separator.join(component for component in components if component)
+            components = [component for component in components if component]
+            if town_chome_without_separator and len(components) == 2 and components[-1].endswith("丁目"):
+                name = "".join(components)
+            else:
+                name = town_separator.join(components)
         else:
             name = _text(record[i_town[0]])
+        fixes = ["chiban_format"] if value != original else []
+        if not name and fallback_index is not None:
+            name = fallback["names"].get(_text(record[fallback_index]), "")
+            if name:
+                fixes.append("parcel_town_filled")
         if not name and layout.get("skip_unmapped_town"):
             unmapped_towns += 1
             continue
-        fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append(repaired[i])
         out.append({"全国地方公共団体コード": publisher,
@@ -489,6 +538,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
+    filled = sum("parcel_town_filled" in r["_fixes"] for r in out)
+    if filled:
+        issues.append(Issue("parcel_town_filled", column="町字", count=filled, fixed=True))
     for label in dict.fromkeys(repaired.values()):
         count = sum(label in row["_fixes"] for row in out)
         if count:

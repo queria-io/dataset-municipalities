@@ -11,7 +11,11 @@ description: '埼玉県久喜市が公開している自治体標準オープン
 
 
   出典：久喜市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  久喜市が公開する[久喜市 地番現況図（令和8年1月1日）](https://opendata.pref.saitama.lg.jp/datasets/3493)（CC
+  BY）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、数字で始まる地番の町字・地番・座標形式をそろえました。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

@@ -5,7 +5,7 @@ Run by shared/scripts/build-fdl.sh in notices/ (its main.py runs this).
 1. Read the official sites of municipalities, designated cities and Tokyo's special wards from
    the official_sites dataset (OFFICIAL_SITES changes where it is read, for a local trial)
 2. Crawl them in parallel, one request every two seconds per website (municipalities/notices.py)
-3. Write build/notice.parquet and build/crawl.parquet, and build the tables with dbt
+3. Write build/notice.parquet, build/crawl.parquet and build/issue.parquet, and build the tables with dbt
 
 NOTICES_CODES (space separated lg_codes) limits the crawl, for a local trial.
 """
@@ -51,15 +51,16 @@ def main() -> None:
     BUILD.mkdir(exist_ok=True)
     targets = sites()
     today = date.today().isoformat()
-    notices, crawls = [], []
+    notices, crawls, issues = [], [], []
     with ThreadPoolExecutor(30) as pool:
         for i, c in enumerate(pool.map(lambda s: crawl(*s), targets), 1):
             notices += [[*astuple(n), today] for n in c.notices]
+            issues += [[*astuple(i), today] for i in c.issues]
             s = c.summary()
             crawls.append([s[k] for k in CRAWL_COLUMNS[:-1]] + [today])
             if i % 50 == 0:
                 log.info("%d/%d municipalities", i, len(targets))
-    write_tables(BUILD, notices, crawls)
+    write_tables(BUILD, notices, crawls, issues)
     log.info("%d notices from %d municipalities", len(notices), len(targets))
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:

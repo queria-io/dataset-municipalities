@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import struct
@@ -141,6 +142,49 @@ def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
                 for row in result.rows] == [("東", "2", "140.02"), ("西", "1", "140")]
 
 
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("missing", "No parcel label for 1 distinct keys"),
+    ("conflict", "Conflicting town or parcel numbers"),
+])
+def test_parcel_labels_join_by_official_key_instead_of_point_location(problem, message):
+    from shapely.geometry import Point, box, mapping
+
+    def feature(geometry, **properties):
+        return {"type": "Feature", "geometry": mapping(geometry), "properties": properties}
+
+    west = box(140, 36, 140.01, 36.01)
+    east = box(140.02, 36, 140.03, 36.01)
+    parcels = [
+        feature(west, 地番キー="0011-1"),
+        feature(east, 地番キー="0022-2"),
+        feature(box(140.04, 36, 140.05, 36.01), 地番キー="0022-2"),
+    ]
+    labels = [
+        feature(Point(140.025, 36.005), 地番キー="0011-1", 町コード="0011", 表示文字列="1"),
+        feature(Point(140.005, 36.005), 地番キー="0022-2", 町コード="0022", 表示文字列="2"),
+        feature(Point(140.05, 36.005), 地番キー="0022-2", 町コード="0022", 表示文字列="2"),
+    ]
+    if problem == "missing":
+        labels = labels[:1]
+    if problem == "conflict":
+        labels.append(feature(Point(140.01, 36), 地番キー="0011-1", 町コード="0022", 表示文字列="3"))
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("parcels.geojson", json.dumps({"features": parcels}))
+        archive.writestr("labels.geojson", json.dumps({"features": labels}))
+    layout = {
+        "layer": "parcels", "point_layer": "labels", "point_join_key": "地番キー",
+        "town_code": "町コード", "towns": {"0011": "西町", "0022": "東町"}, "chiban": ["表示文字列"],
+    }
+    if message:
+        with pytest.raises(ValueError, match=message):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "102016", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "102016", layout=layout)
+        assert [(row["町字"], row["地番"]) for row in result.rows] == [("西町", "1"), ("東町", "2"), ("東町", "2")]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],
@@ -151,6 +195,35 @@ def test_layout_keeps_named_town_components():
     assert [(row["町字"], row["地番"]) for row in result.rows] == [
         ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
     ]
+
+def test_kamisu_parcels_preserve_named_aza_and_join_chome_directly(monkeypatch):
+    from scripts.build_city import judge_item, load_items, municipality
+
+    raw = shp_zip(["大字名", "小字名", "表示文字列"], [
+        ["鰐川", "鰐川", "300-10"],
+        ["知手", "知手新開", "39"],
+        ["土合", "本町２丁目", "9809-135"],
+        ["土合", "本町５丁目", "9809-135"],
+        ["東和田", "　", "１"],
+        ["矢田部", "萩沼", "水"],
+    ])
+    data = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(raw)) as source, zipfile.ZipFile(data, "w") as archive:
+        for name in source.namelist():
+            archive.writestr(name.replace("fude.", "固定資産筆."), source.read(name))
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data.getvalue())
+    item = next(item for item in load_items() if item["id"] == "chiban")
+
+    _, result = judge_item(municipality("kamisu"), item, date(2026, 12, 9))
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("鰐川字鰐川", "300-10"),
+        ("知手字知手新開", "39"),
+        ("土合本町２丁目", "9809-135"),
+        ("土合本町５丁目", "9809-135"),
+        ("東和田", "1"),
+    ]
+
 
 def test_no_prj_uses_the_prefecture_zone():
     r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
@@ -469,7 +542,7 @@ def test_otofuke_excludes_invalid_main_numbers_and_repairs_nested_shell(monkeypa
     import shapely
     from shapely.geometry import MultiPolygon, box, mapping
 
-    from scripts.build_city import judge_item, load_items
+    from scripts.build_city import judge_item, load_items, load_labels, message
 
     outer = box(-85600, -109990, -85590, -109980)
     shell = MultiPolygon([outer, box(-85598, -109988, -85595, -109985)])
@@ -493,3 +566,45 @@ def test_otofuke_excludes_invalid_main_numbers_and_repairs_nested_shell(monkeypa
     assert result.rows[0]["_fixes"] == ["parcel_nested_shell_repaired"]
     repaired = shapely.from_wkt(result.rows[0]["形状"])
     assert repaired.is_valid and len(repaired.interiors) == 1
+
+    issue = next(issue for issue in result.issues if issue.label == "parcel_nested_shell_repaired")
+    assert issue.count == 1 and issue.fixed
+    assert message(load_labels()[issue.label], issue)
+
+
+def test_town_fallback_matches_only_blank_rows_in_the_expected_source():
+    data = shp_zip(
+        ["KOAZA_小字", "TXTCD", "LINKKEY"],
+        [
+            ["", "7515-1", "7130514500/7515-1"],
+            ["", "7515-3", "7130514500/7515-3"],
+            ["原典の町字", "7515-2", "7130514500/7515-2"],
+        ],
+    )
+    fallback = {
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "field": "LINKKEY",
+        "names": {
+            "7130514500/7515-1": "芦田町大字福田字一箭",
+            "7130514500/7515-2": "芦田町大字福田字一箭",
+        },
+    }
+    layout = {
+        "town_code": "KOAZA_小字", "town_fallback": fallback, "skip_unmapped_town": True,
+    }
+
+    result = parcel.judge(ITEM, data, "ZIP", "342076", layout=layout)
+    assert [(r["地番"], r["町字"], r["_fixes"]) for r in result.rows] == [
+        ("7515-1", "芦田町大字福田字一箭", ["parcel_town_filled"]),
+        ("7515-2", "原典の町字", []),
+    ]
+    assert {(issue.label, issue.count) for issue in result.issues} == {
+        ("parcel_town_unmapped", 1), ("parcel_town_filled", 1),
+    }
+
+    fallback["sha256"] = "0" * 64
+    result = parcel.judge(ITEM, data, "ZIP", "342076", layout=layout)
+    assert [r["地番"] for r in result.rows] == ["7515-2"]
+    assert [(issue.label, issue.count) for issue in result.issues] == [
+        ("parcel_town_unmapped", 2),
+    ]

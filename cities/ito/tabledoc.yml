@@ -11,7 +11,11 @@ description: '静岡県伊東市が公開している自治体標準オープン
 
 
   出典：伊東市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC
+  BY 4.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
