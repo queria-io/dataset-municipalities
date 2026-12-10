@@ -56,12 +56,6 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
-    https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html: >-
-      須坂市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html)を Queria が加工したものです。
-      町字名は[アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁）の町字別地番と市の大字コード別地番を照合して付けました。
-      地番の出典は須坂市です。照合に使ったABR地番マスターはデジタル庁が[登記所備付地図データ（法務省）](https://front.geospatial.jp/moj-chizu-xml-readme/)を加工したものです。
-      [ABR利用規約](https://www.digital.go.jp/policies/base_registry_address_tos)に基づき、照合で用いた出典を明示しています。
-      市の筆界と、数字・カタカナの枝番で構成される地番を収録し、JGD2011平面直角第VIII系から経緯度に変換しました。
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       宇部市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。
       同梱表で大字・小字コードを照合し、一意に対応する名称をつなぎました。数字地番と有効な筆界が揃う行を抽出し、JGD2000平面直角第III系から経緯度へ変換しました。
@@ -80,6 +74,12 @@
       数字の本番・枝番・小枝番を収録しました。地番が0の区画と、ハイフンが連続する地番1件を除きました。
       同梱定義に従ってJGD2011平面直角座標系第VI系から経緯度に変換し、境界と面積を保てる自己接触の輪郭を補正しました。
       市の地番参考図は土地の権利関係の確認や求積には使えません。
+    https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html: >-
+      須坂市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html)を Queria が加工したものです。
+      町字名は[アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁）の町字別地番と市の大字コード別地番を照合して付けました。
+      地番の出典は須坂市です。照合に使ったABR地番マスターはデジタル庁が[登記所備付地図データ（法務省）](https://front.geospatial.jp/moj-chizu-xml-readme/)を加工したものです。
+      [ABR利用規約](https://www.digital.go.jp/policies/base_registry_address_tos)に基づき、照合で用いた出典を明示しています。
+      市の筆界と、数字・カタカナの枝番で構成される地番を収録し、JGD2011平面直角第VIII系から経緯度に変換しました。
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       富山市が公開する[地番参考図（2026年1月1日時点）](https://opdt.city.toyama.lg.jp/dataset/chiban)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -308,11 +308,6 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
-    https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html: >-
-      Queria processed [Suzaka City's parcel reference map as of January 1, 2026](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-      Queria assigned town names by comparing lot numbers grouped by city town code and by town name in the Digital Agency's [Address Base Registry](https://dataset.address-br.digital.go.jp/).
-      Lot numbers and boundaries come from Suzaka City. The Digital Agency's parcel master used for comparison is based on the Ministry of Justice's [cadastral map data](https://front.geospatial.jp/moj-chizu-xml-readme/), as described in the [ABR terms of use](https://www.digital.go.jp/policies/base_registry_address_tos).
-      Queria retained numeric lot numbers and katakana branch numbers and converted the coordinates from JGD2011 Japan Plane Rectangular CS VIII to longitude and latitude.
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       Queria processed [Ube City's parcel reference map as of January 1, 2026](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1), published under [CC BY](https://opendefinition.org/licenses/cc-by/).
       Queria joined town and subdivision codes to the bundled lookup, retained unambiguous names, numeric lot numbers, and valid parcel boundaries, and converted coordinates from JGD2000 Japan Plane Rectangular CS III to longitude and latitude.
@@ -332,6 +327,11 @@
       Coordinates were converted from JGD2011 Japan Plane Rectangular CS VI to longitude and latitude using the supplied projection definition.
       Self-touching rings were repaired where the boundary and area could be preserved.
       The reference map cannot be used to establish land rights or calculate areas.
+    https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html: >-
+      Queria processed [Suzaka City's parcel reference map as of January 1, 2026](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria assigned town names by comparing lot numbers grouped by city town code and by town name in the Digital Agency's [Address Base Registry](https://dataset.address-br.digital.go.jp/).
+      Lot numbers and boundaries come from Suzaka City. The Digital Agency's parcel master used for comparison is based on the Ministry of Justice's [cadastral map data](https://front.geospatial.jp/moj-chizu-xml-readme/), as described in the [ABR terms of use](https://www.digital.go.jp/policies/base_registry_address_tos).
+      Queria retained numeric lot numbers and katakana branch numbers and converted the coordinates from JGD2011 Japan Plane Rectangular CS VIII to longitude and latitude.
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       Queria processed the [Toyama parcel reference map as of January 1, 2026](https://opdt.city.toyama.lg.jp/dataset/chiban),
       published by Toyama City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -582,16 +582,6 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
-    - lg_code: '202070'
-      url: 'https://www.arcgis.com/sharing/rest/content/items/fa787ee4ec52458cbf9dd098db1b64dd/data'
-      format: ZIP
-      title: 須坂市 地番参考図（2026年1月1日時点）
-      page_url: 'https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html'
-      license: CC BY 4.0
-      crs: EPSG:6676
-      parts:
-        - url: 'https://www.arcgis.com/sharing/rest/content/items/fa787ee4ec52458cbf9dd098db1b64dd/data'
-          sha256: 67dd86835843e729af3e26ecaec186ff89ccdd6cc65796f23754d7c89518e032
     - lg_code: '352021'
       url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
       format: ZIP
@@ -619,6 +609,16 @@
           layout:
             # The town and the public cadastral map swap these two adjacent numbers.
             unverified_parcel_labels: [[長深, '1275-2'], [長深, '1276-2']]
+    - lg_code: '202070'
+      url: 'https://www.arcgis.com/sharing/rest/content/items/fa787ee4ec52458cbf9dd098db1b64dd/data'
+      format: ZIP
+      title: 須坂市 地番参考図（2026年1月1日時点）
+      page_url: 'https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html'
+      license: CC BY 4.0
+      crs: EPSG:6676
+      parts:
+        - url: 'https://www.arcgis.com/sharing/rest/content/items/fa787ee4ec52458cbf9dd098db1b64dd/data'
+          sha256: 67dd86835843e729af3e26ecaec186ff89ccdd6cc65796f23754d7c89518e032
     - lg_code: '272035'
       url: 'https://data.bodik.jp/dataset/f2044491-9eaf-43e4-ae53-b8da75fccd32/resource/0c713ae7-4935-424c-aa99-55c14e3622e8/download/chiban.zip'
       format: ZIP
@@ -1155,66 +1155,6 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
-    - lg_code: '202070'
-      layer: 筆界
-      shapefile_batch_size: 10000
-      town_code: AZACD
-      chiban: [TXTCD]
-      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*(?:-[ァ-ヴ](?:-[0-9]+)*)?'
-      skip_unmapped_town: true
-      wkt_precision: 10
-      skip_invalid_geometry: true
-      towns:
-        names:
-          '1': 大字須坂
-          '2': 大字小山
-          '3': 大字坂田
-          '4': 大字日滝
-          '5': 田の神
-          '11': 大字小河原
-          '12': 大字小島
-          '13': 大字相之島
-          '14': 旭ケ丘
-          '15': 北相之島
-          '16': 豊島
-          '21': 大字八重森
-          '22': 大字沼目
-          '23': 大字塩川
-          '24': 大字高梨
-          '25': 大字五閑
-          '26': 大字村山
-          '31': 大字井上
-          '32': 大字福島
-          '33': 大字中島
-          '34': 大字九反田
-          '35': 大字幸高
-          '36': 大字米持
-          '41': 大字八町
-          '42': 大字野辺
-          '43': 明徳
-          '44': 望岳台
-          '51': 大字仁礼
-          '52': 大字栃倉
-          '53': 大字亀倉
-          '54': 大字米子
-          '55': 大字塩野
-          '56': 大字豊丘
-          '60': 墨坂南一丁目
-          '61': 墨坂南二丁目
-          '62': 墨坂南三丁目
-          '63': 墨坂南四丁目
-          '64': 墨坂南五丁目
-          '66': 墨坂一丁目
-          '67': 墨坂二丁目
-          '68': 墨坂三丁目
-          '69': 墨坂四丁目
-          '70': 墨坂五丁目
-          '71': 臥竜一丁目
-          '72': 臥竜二丁目
-          '73': 臥竜三丁目
-          '74': 臥竜四丁目
-          '75': 臥竜五丁目
-          '76': 臥竜六丁目
     - lg_code: '352021'
       layer: 地番図データ
       shapefile_batch_size: 10000
@@ -1978,6 +1918,66 @@
     - {lg_code: '282294', town_code: [ATR1, ATR2], chiban: [TXTCODE1],
        towns: {member: 20250101_ooazakoaza.xlsx, format: XLSX, code: [大字, 小字], name: 名称}}
     - {lg_code: '041009', layer: tochi, town_code: ANAME, chiban: [DNO], wkt_precision: 10, repair_self_touching_rings: true}
+    - lg_code: '202070'
+      layer: 筆界
+      shapefile_batch_size: 10000
+      town_code: AZACD
+      chiban: [TXTCD]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*(?:-[ァ-ヴ](?:-[0-9]+)*)?'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      skip_invalid_geometry: true
+      towns:
+        names:
+          '1': 大字須坂
+          '2': 大字小山
+          '3': 大字坂田
+          '4': 大字日滝
+          '5': 田の神
+          '11': 大字小河原
+          '12': 大字小島
+          '13': 大字相之島
+          '14': 旭ケ丘
+          '15': 北相之島
+          '16': 豊島
+          '21': 大字八重森
+          '22': 大字沼目
+          '23': 大字塩川
+          '24': 大字高梨
+          '25': 大字五閑
+          '26': 大字村山
+          '31': 大字井上
+          '32': 大字福島
+          '33': 大字中島
+          '34': 大字九反田
+          '35': 大字幸高
+          '36': 大字米持
+          '41': 大字八町
+          '42': 大字野辺
+          '43': 明徳
+          '44': 望岳台
+          '51': 大字仁礼
+          '52': 大字栃倉
+          '53': 大字亀倉
+          '54': 大字米子
+          '55': 大字塩野
+          '56': 大字豊丘
+          '60': 墨坂南一丁目
+          '61': 墨坂南二丁目
+          '62': 墨坂南三丁目
+          '63': 墨坂南四丁目
+          '64': 墨坂南五丁目
+          '66': 墨坂一丁目
+          '67': 墨坂二丁目
+          '68': 墨坂三丁目
+          '69': 墨坂四丁目
+          '70': 墨坂五丁目
+          '71': 臥竜一丁目
+          '72': 臥竜二丁目
+          '73': 臥竜三丁目
+          '74': 臥竜四丁目
+          '75': 臥竜五丁目
+          '76': 臥竜六丁目
     - lg_code: '272035'
       layer: chiban
       town_code: TEXTCODE1
