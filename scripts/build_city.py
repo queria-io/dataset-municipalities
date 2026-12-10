@@ -87,26 +87,50 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
 
 
 def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict,
-                       parts: list[dict]) -> judge.Result:
+                       parts: list[dict], crs: str = "") -> judge.Result:
     """Build a complete parcel map from its required ZIPs, preserving each row's source."""
-    load_parcel_towns(layout)
+    layout = dict(layout)
+    shared_towns = "url" in layout.get("towns", {})
+    if shared_towns:
+        load_parcel_towns(layout)
     rows, issues = [], []
     for part in parts:
         url = part["url"]
-        prefixes = tuple(part["town_prefixes"]) if "town_prefixes" in part else (part["town_prefix"],)
+        prefixes = tuple(part.get("town_prefixes", ()))
+        if not prefixes and (prefix := part.get("town_prefix")):
+            prefixes = (prefix,)
+        if (not prefixes or "invalid_parcels" in part) and not part.get("sha256"):
+            raise ValueError(f"Parcel parts without town prefixes or with invalid parcels require a checksum: {url}")
         data = download_parcel_input(part, source.format)
-        result = parcel.judge(item, data, source.format, publisher, layout=layout | part.get("layout", {}))
+        overrides = part.get("layout", {})
+        part_layout = layout | overrides
+        if not shared_towns or "towns" in overrides:
+            load_parcel_towns(part_layout, data)
+        result = parcel.judge(item, data, source.format, publisher, crs, part_layout)
         if (not result.rows
-                or any(r["町字"] in prefixes or not r["町字"].startswith(prefixes)
-                       or not (r["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
-                       for r in result.rows)
-                or any(not any(r["町字"].startswith(prefix) for r in result.rows) for prefix in prefixes)):
-            raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes)}: {url}")
-        for row in result.rows:
+                or any(not row["町字"] or not (row["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON ("))
+                       for row in result.rows)
+                or (prefixes and any(row["町字"] in prefixes or not row["町字"].startswith(prefixes)
+                                    for row in result.rows))
+                or any(not any(row["町字"].startswith(prefix) for row in result.rows) for prefix in prefixes)):
+            raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes) or publisher}: {url}")
+        part_rows = result.rows
+        if "invalid_parcels" in part:
+            import shapely
+
+            validity = shapely.is_valid(shapely.from_wkt([row["形状"] for row in part_rows]))
+            invalid = [[row["町字"], row["地番"]] for row, valid in zip(part_rows, validity, strict=True) if not valid]
+            if sorted(invalid) != sorted(part["invalid_parcels"]):
+                raise ValueError(f"Unexpected invalid parcel keys: {url}")
+            part_rows = [row for row, valid in zip(part_rows, validity, strict=True) if valid]
+            if invalid:
+                issues.append(judge.Issue("parcel_invalid_shape_excluded", column="形状", original=url,
+                                          count=len(invalid)))
+        for row in part_rows:
             row["_source_url"] = url
-        rows.extend(result.rows)
+        rows.extend(part_rows)
         issues.extend(result.issues)
-        log.info("%s: %d parcels from %s", ", ".join(prefixes), len(result.rows), url)
+        log.info("%s: %d parcels from %s", ", ".join(prefixes) or publisher, len(part_rows), url)
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
@@ -126,10 +150,10 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         if source.format not in parcel.VECTOR:
             return source, parcel.judge(item, b"", source.format, m["lg_code"])
         layout = next((dict(x) for x in item.get("layouts", []) if x["lg_code"] == m["lg_code"]), {})
-        if parts := listed.get(m["lg_code"], {}).get("parts"):
-            # Let the build fail before overwriting a complete table if any part is missing.
-            return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts)
         entry = listed.get(m["lg_code"], {})
+        if parts := entry.get("parts"):
+            # Let the build fail before overwriting a complete table if any part is missing.
+            return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts, entry.get("crs", ""))
         archive_member = entry.get("archive_member")
         try:
             data = read.download(source.url, source.format)

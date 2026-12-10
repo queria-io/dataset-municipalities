@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：津山市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    津山市が公共データ利用規約1.0で公開する2025年1月1日時点の地籍図5地区 （[旧津山](https://tsuyama.dataeye.jp/datasets/6377)、[加茂](https://tsuyama.dataeye.jp/datasets/6378)、 [阿波](https://tsuyama.dataeye.jp/datasets/6379)、[勝北](https://tsuyama.dataeye.jp/datasets/6380)、 [久米](https://tsuyama.dataeye.jp/datasets/6381)）を Queria が加工したものです。 同梱の字コード表から町字を付け、世界測地系第V系の形状を経緯度に変換しました。 輪郭と面積を保てる自己接触は補正し、形状を確定できない7筆を除きました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Tsuyama City, Okayama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Tsuyama City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed Tsuyama City's cadastral maps for five districts as of January 1, 2025, released under the Public Data License v1.0 ([former Tsuyama](https://tsuyama.dataeye.jp/datasets/6377), [Kamo](https://tsuyama.dataeye.jp/datasets/6378), [Aba](https://tsuyama.dataeye.jp/datasets/6379), [Shoboku](https://tsuyama.dataeye.jp/datasets/6380), and [Kume](https://tsuyama.dataeye.jp/datasets/6381)). Town names come from the bundled code tables. Zone V coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved, and seven invalid parcels were excluded.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

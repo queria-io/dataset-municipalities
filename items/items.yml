@@ -61,6 +61,13 @@
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
       一部の自己接触する輪郭は、境界線と面積が保たれる場合に外側と内側のリングへ分けました。
       地番の配置を示す参考図であり、土地の筆界や権利関係の確認、申請の資料には使えません。
+    https://tsuyama.dataeye.jp/datasets/6377: >-
+      津山市が公共データ利用規約1.0で公開する2025年1月1日時点の地籍図5地区
+      （[旧津山](https://tsuyama.dataeye.jp/datasets/6377)、[加茂](https://tsuyama.dataeye.jp/datasets/6378)、
+      [阿波](https://tsuyama.dataeye.jp/datasets/6379)、[勝北](https://tsuyama.dataeye.jp/datasets/6380)、
+      [久米](https://tsuyama.dataeye.jp/datasets/6381)）を Queria が加工したものです。
+      同梱の字コード表から町字を付け、世界測地系第V系の形状を経緯度に変換しました。
+      輪郭と面積を保てる自己接触は補正し、形状を確定できない7筆を除きました。
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -143,6 +150,13 @@
       Queria added oaza names from the oaza layer, excluded roads, waterways, embankments and unnumbered areas, and standardized parcel numbers and coordinates.
       Some self-touching boundaries were split into outer and inner rings where their boundaries and areas could be preserved.
       The map shows the arrangement of parcel numbers for reference and cannot be used to establish boundaries or legal rights, or as supporting material for applications.
+    https://tsuyama.dataeye.jp/datasets/6377: >-
+      Queria processed Tsuyama City's cadastral maps for five districts as of January 1, 2025, released under
+      the Public Data License v1.0 ([former Tsuyama](https://tsuyama.dataeye.jp/datasets/6377),
+      [Kamo](https://tsuyama.dataeye.jp/datasets/6378), [Aba](https://tsuyama.dataeye.jp/datasets/6379),
+      [Shoboku](https://tsuyama.dataeye.jp/datasets/6380), and [Kume](https://tsuyama.dataeye.jp/datasets/6381)).
+      Town names come from the bundled code tables. Zone V coordinates were converted to longitude and latitude.
+      Self-touching rings were repaired where the boundary and area could be preserved, and seven invalid parcels were excluded.
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       The parcel number reference map of the 23 wards of Tokyo is the
       [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -236,6 +250,39 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '332038'
+      title: 津山市 地籍図5地区（2025年1月1日時点）
+      page_url: https://tsuyama.dataeye.jp/datasets/6377
+      format: ZIP
+      modified: '2025-09-12'
+      license: PDL1.0
+      crs: EPSG:6673
+      parts:
+        - url: https://tsuyama.dataeye.jp/resource_download/16384
+          sha256: 3490629218b878fd1a83431631f48b65748e261284dec4a5a0baeebe0b411b26
+          invalid_parcels: [[宮尾, '573-4']]
+          layout:
+            towns: {format: CSV, code: 字CD, name: 字名, member: 久米地区_名称字.csv}
+        - url: https://tsuyama.dataeye.jp/resource_download/16385
+          sha256: 92c52481f63662cf1b2d9d9734d9008d38450e21b34e87b2af4d6ca631121cf4
+          invalid_parcels: [[西中, '387-3']]
+          layout:
+            towns: {format: CSV, code: 字CD, name: 字名, member: 勝北地区_名称字.csv}
+        - url: https://tsuyama.dataeye.jp/resource_download/16386
+          sha256: 194e7527b39ce576c380f3806d6858b3d615ff407f53e490e9b9520f8a7b7486
+          invalid_parcels: []
+          layout:
+            towns: {format: CSV, code: 字CD, name: 字名, member: 阿波地区_名称字.csv}
+        - url: https://tsuyama.dataeye.jp/resource_download/16387
+          sha256: 9abdd551b09a497a64459f16f726c32f51bd0a091c6b4fad7a749ce6b3a337ff
+          invalid_parcels: []
+          layout:
+            towns: {format: CSV, code: 字CD, name: 字名, member: 加茂地区_名称字.csv}
+        - url: https://tsuyama.dataeye.jp/resource_download/16388
+          sha256: e4896c56d70c1667f6ceed86d1e896a7f95d55fcc0ed5352c4ce46aee344dc36
+          invalid_parcels: [[沼, '575-5'], [福田, '80-2'], [下田邑, '1749-2'], [山方, '2252-6'], [河面, '72380']]
+          layout:
+            towns: {format: CSV, code: 字CD, name: 字名, member: 旧津山市_名称字.csv}
     - {lg_code: '016314', url: 'https://www.harp.lg.jp/opendata/dataset/2035/resource/8972/016314_chiban_20260101.zip',
        format: ZIP, title: 音更町 地番図（2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2035.html',
        license: CC BY, crs: 'EPSG:6681'}
@@ -364,6 +411,8 @@
   layouts:
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
+       wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '332038', town_code: AZACD, town_code_width: 5, chiban: [TIBAN],
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '016314', town_code: 字名, chiban: [本番, 枝番],
        non_parcel_main_numbers: ['0', '9999'], wkt_precision: 10,
