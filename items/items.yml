@@ -65,6 +65,12 @@
       Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
       地番注記と大字名の表示位置を補正し、引出し線と筆界・大字界を使って対応が一意な筆を抽出し、経緯度に変換しました。
       地番の配置を示す参考図です。権利関係の確認や申請資料には使用できません。
+    https://opendata.pref.saitama.lg.jp/datasets/3366: >-
+      入間市の[地番図情報](https://opendata.pref.saitama.lg.jp/datasets/3366)を Queria が加工したものです。
+      [埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
+      筆界等の線を閉じて面を作り、地番注記の線が全体に収まり、対応する大字と数字地番が一意の面を抽出しました。
+      法務省の公開図との照合に基づきJGD2000平面直角第IX系と判定しました。
+      Queria は[国土地理院の座標補正パラメータ](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html)「平成23年（2011年）東北地方太平洋沖地震」Ver.4.0.0でJGD2011に補正し、経緯度に変換しました。
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       東員町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/243248_chibansankouzu)を Queria が加工したものです。地番注記が引出線の末端と一致する場合は反対側の端点で筆界に対応付け、ほかの注記は筆界内の位置で照合しました。町名は同梱の大字界と町の大字コード表から付け、世界測地系の平面直角第VI系から経緯度に変換しました。対応が一意な数字地番を収録しています。
     https://data.bodik.jp/dataset/272035_chibansanko: >-
@@ -311,6 +317,13 @@
       under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms).
       Queria corrected the display positions of lot and town labels, used leader lines and parcel and town boundaries to identify unambiguous matches,
       and converted the coordinates to longitude and latitude. The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
+    https://opendata.pref.saitama.lg.jp/datasets/3366: >-
+      Queria processed [Iruma City's parcel reference map](https://opendata.pref.saitama.lg.jp/datasets/3366)
+      under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms).
+      Queria polygonized the boundary lines and retained faces that entirely contain an annotation line with an unambiguous town and numeric lot number.
+      A comparison with published cadastral parcels identified JGD2000 Japan Plane Rectangular CS IX as the source coordinate system.
+      Queria applied version 4.0.0 of the [Geospatial Information Authority of Japan's correction parameters for the 2011 Tohoku earthquake](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html)
+      to transform the coordinates to JGD2011 and converted them to longitude and latitude.
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       Queria processed the [parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/243248_chibansankouzu) published by Toin Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). An annotation that exactly matches the end of a leader is assigned to the parcel containing its opposite end. Other annotations use their recorded position. Town names come from the bundled oaza boundaries and the town code table. Coordinates were converted from Japan Plane Rectangular CS VI on a global geodetic datum. The data includes unambiguous numeric parcel numbers.
     https://data.bodik.jp/dataset/272035_chibansanko: >-
@@ -582,6 +595,17 @@
         - url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
           sha256: 5c834d3423d96031d8ea8704c573723a1f8b067d4aa9943579c5351e356b11fd
           deduplicate_rows: true
+    - lg_code: '112259'
+      url: 'https://opendata.pref.saitama.lg.jp/resource_download/8785'
+      format: ZIP
+      title: 入間市 地番図情報
+      page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3366'
+      license: 公共データ利用規約 1.0
+      modified: '2026-06-08'
+      crs: EPSG:2451
+      parts:
+        - url: 'https://opendata.pref.saitama.lg.jp/resource_download/8785'
+          sha256: ace7df51178ba09f74aea27f66e2373fb107dea1738f60d775719f7b071c8cb3
     - lg_code: '243248'
       url: 'https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/2f1c0297-4481-4f38-adcd-cb9b311abfa7/download/243248_toin_chibansankouzu.zip'
       format: ZIP
@@ -1166,6 +1190,22 @@
       wkt_precision: 10
       skip_invalid_geometry: true
       parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+    - lg_code: '112259'
+      layer: 地番
+      parcel_boundary_layer: 筆界等
+      town_code: 大字
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      skip_invalid_geometry: true
+      patchjgd_parameters: iruma-patchjgd.par
+      unverified_parcel_labels:
+        - [下藤沢五丁目, '16-2']
+        - [向陽台一丁目, '300-7']
+        - [大字木蓮寺, '501-3']
+        - [大字木蓮寺, '501-4']
+        - [大字野田, '1195-11']
     - lg_code: '243248'
       layer: 筆界
       point_layer: 地番

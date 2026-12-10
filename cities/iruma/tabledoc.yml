@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：入間市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    入間市の[地番図情報](https://opendata.pref.saitama.lg.jp/datasets/3366)を Queria が加工したものです。 [埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。 筆界等の線を閉じて面を作り、地番注記の線が全体に収まり、対応する大字と数字地番が一意の面を抽出しました。 法務省の公開図との照合に基づきJGD2000平面直角第IX系と判定しました。 Queria は[国土地理院の座標補正パラメータ](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html)「平成23年（2011年）東北地方太平洋沖地震」Ver.4.0.0でJGD2011に補正し、経緯度に変換しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Iruma City, Saitama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Iruma City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Iruma City's parcel reference map](https://opendata.pref.saitama.lg.jp/datasets/3366) under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms). Queria polygonized the boundary lines and retained faces that entirely contain an annotation line with an unambiguous town and numeric lot number. A comparison with published cadastral parcels identified JGD2000 Japan Plane Rectangular CS IX as the source coordinate system. Queria applied version 4.0.0 of the [Geospatial Information Authority of Japan's correction parameters for the 2011 Tohoku earthquake](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html) to transform the coordinates to JGD2011 and converted them to longitude and latitude.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

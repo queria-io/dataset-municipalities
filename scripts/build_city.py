@@ -104,6 +104,8 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     shared_towns = "url" in layout.get("towns", {})
     if shared_towns:
         load_parcel_towns(layout)
+    if parameter_file := layout.get("patchjgd_parameters"):
+        layout["patchjgd_parameters"] = (ROOT / "items" / parameter_file).read_bytes()
     rows, issues = [], []
     for part in parts:
         url = part["url"]
