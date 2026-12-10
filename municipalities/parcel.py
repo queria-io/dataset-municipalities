@@ -478,7 +478,7 @@ def _join_parcel_leaders(
 
     def read_layer(key: str) -> tuple[list[str], list]:
         [(fields, rows, projection)] = _layers(data, format, workdir / key, layout[key])
-        if projection and not pyproj.CRS(projection).to_authority() == pyproj.CRS(crs).to_authority():
+        if projection and not pyproj.CRS(projection).equals(pyproj.CRS(crs)):
             raise ValueError(f"Unexpected coordinate system: {layout[key]}")
         return fields, rows
 
