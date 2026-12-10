@@ -14,6 +14,8 @@ description:
     秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529) の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一したものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
     加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式を統一しています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
+    知内町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)を Queria が加工したものです。町の資料で確認した大字コードから町字名を付け、本番と枝番を結合しました。数字の本番・枝番を収録し、境界と面積を保てる自己接触の輪郭を補正しました。座標は同梱の定義に従い、JGD2000平面直角座標系第XI系から経緯度に変換しています。
+
     水巻町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[登記地番データ](https://data.bodik.jp/dataset/403822_tk2026)を Queria が加工したものです。同梱の大字界を使って大字名を付け、土地キーから地番を取り出しました。地番が「N」の区画を除き、座標を経緯度に変換しています。
 
     白岡市が公共データ利用規約1.0で公開する[地番図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3782)を Queria が加工したものです。 同梱の字コード表から町字名を付け、地番と座標形式を統一しました。 地番欄が「N-」で始まる区画を対象から外し、境界と面積を保てる自己接触を補正しました。補正できない自己交差の1筆は除いています。
@@ -84,6 +86,8 @@ description:
 
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/3529). The land parcel boundaries and the oaza boundaries are joined by the oaza code, and Queria standardized the columns and the coordinate format. A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.
     The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+
+    Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
 
     Queria processed the [registered parcel data](https://data.bodik.jp/dataset/403822_tk2026) published by Mizumaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the bundled oaza boundaries to add oaza names and extracted lot numbers from the parcel keys. Features marked N were excluded, and coordinates were converted to longitude and latitude.
 
