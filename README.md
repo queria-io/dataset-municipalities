@@ -153,6 +153,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 京都市の地番参考図は、京都市の2024年1月1日時点の固定資産税地番図（CC BY 4.0）をもとにした国土交通省の共通仕様の試作データを取り込みます。先行する `municipal_chibanzu` の京都市も、同じ試作ZIPを使用しています。 [京都市の原典](https://data.city.kyoto.lg.jp/dataset/00677/) [国土交通省の配布元](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
+大牟田市の地番参考図は、市が CC BY 4.0 で公開する2026年1月1日時点の筆界図を加工したものです。筆界のキーを大字コードと地番に分けて同梱の大字名称に照合し、地番を数字と枝番で表せる150,410行を取り込みます。原典に座標系定義がなく、同じ地番の地価公示30地点との照合を基に世界測地系第II系を採用しました。30地点中27地点が対応する筆内、28地点が5m以内でした。出力は EPSG:6670 から経緯度に変換しています。[大牟田市の配布元](https://data.bodik.jp/dataset/402028_26) [国土数値情報 地価公示](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html)
+
 水巻町の地番参考図は、町が CC BY 4.0 で公開する2026年1月1日時点の登記地番を加工したものです。土地キーを同梱の大字界と照合し、地番が「N」の2区画を除く21,028行を取り込みます。JGD2000 平面直角座標系第II系から経緯度に変換し、町字・地番・形状の欠損と無効形状がないことを確認しました。[水巻町の配布元](https://data.bodik.jp/dataset/403822_tk2026)
 
 舟形町の地番参考図は、町が[CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html)で公開する地番参考図を加工したものです。公式の名称字一覧で町字を付け、シェープファイル同梱の座標系定義に従ってJGD2000の平面直角座標第X系から経緯度に変換しています。 [舟形町の配布元](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html)

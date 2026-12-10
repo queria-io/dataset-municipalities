@@ -68,6 +68,12 @@
       区名・町字名をまとめ、地番のない区画と有効な形状を持たない区画を除き、座標を経緯度に変換しました。
       再利用時は、データセットの文書に併載する京都市の利用規約原文とともに出典・加工内容を表示してください。
       [国土交通省の利用条件](https://www.mlit.go.jp/link.html)
+    https://data.bodik.jp/dataset/402028_26: >-
+      大牟田市が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/402028_26)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆界に記録されたキーを大字コードと地番に分け、同梱の大字名称を照合しました。
+      地番を数字と枝番で表せる区画を収録しました。原典に座標系定義がないため、地価公示の同じ地番と照合し、世界測地系平面直角第II系から経緯度に変換しました。
+      輪郭と面積を保てる自己接触を補正しています。
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -243,6 +249,13 @@
       Ward and town names were combined, features without a lot number or a valid shape were removed, and coordinates were converted to longitude and latitude.
       When reusing the data, credit the sources and modifications and include Kyoto City's original terms provided with this dataset.
       [MLIT terms of use](https://www.mlit.go.jp/link.html)
+    https://data.bodik.jp/dataset/402028_26: >-
+      Queria processed the [Omuta parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402028_26),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Parcel keys were split into oaza codes and lot numbers, and names were joined from the bundled oaza name layer.
+      Parcels with numeric lot numbers and branch numbers were included. The source files lack a CRS definition.
+      Queria matched official land price points to the same lot numbers and converted the shapes from Japan Plane Rectangular Zone II on a global geodetic datum to longitude and latitude.
+      Self-touching rings were repaired where the boundary and area could be preserved.
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -581,6 +594,18 @@
             - [京都市右京区鳴滝音戸山町, '4-233']
             - [京都市伏見区羽束師古川町, '705-2']
             - [京都市伏見区深草西浦町三丁目, '3-12']
+    - lg_code: '402028'
+      url: https://data.bodik.jp/dataset/e73098a5-613c-4927-982d-d292994daaee/resource/8972cb3c-4aca-49d1-8480-108a5a253d76/download/2026chizubansankouzu.zip
+      title: 大牟田市 地番参考図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/402028_26
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-08-07'
+      crs: EPSG:6670
+      parts:
+        - url: https://data.bodik.jp/dataset/e73098a5-613c-4927-982d-d292994daaee/resource/8972cb3c-4aca-49d1-8480-108a5a253d76/download/2026chizubansankouzu.zip
+          sha256: 834ef5f610f621aa17471dfef5763fd0d86c6619fb8589961ab5d7e9cf382140
+          invalid_parcels: []
     - lg_code: '403822'
       format: ZIP
       title: 水巻町 登記地番（2026年1月1日時点）
@@ -895,6 +920,20 @@
         name: 大字名
     - {lg_code: '261009', town_code: [市区町村名, 大字名, 小字名], town_separator: '', chiban: [地番],
        non_parcel_prefixes: [道路, 道, 水], wkt_precision: 10}
+    - lg_code: '402028'
+      layer: R8.1.1時点_大牟田市地番参考図（1_筆界）
+      town_code: KEYCODE
+      chiban: [KEYCODE]
+      town_chiban_separator: '-'
+      town_chiban_split_once: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        format: ZIP
+        layer: R8.1.1時点_大牟田市地番参考図（5_大字名称）
+        code: OOAZACODE
+        name: OOAZANAME
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー
