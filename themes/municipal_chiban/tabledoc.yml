@@ -22,6 +22,8 @@ description:
 
     中間市が公開する[地番図（2026年1月1日時点）](https://data.bodik.jp/dataset/402150_tibanzu) （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。 筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。 [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。 輪郭と面積を保てる自己接触は補正しています。
 
+    地番参考図は、国立市の[令和8年1月1日現在の地番図](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆ポリゴンの町字・地番を用い、「地番不明」の区画を除き、座標を経緯度に変換しました。
+
     水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 土地キーから大字コードと地番を読み取り、同梱の大字界から町字名を付けています。 無地番の区画を除き、JGD2000 平面直角座標系第II系から経緯度に変換しました。
 
     白岡市が公共データ利用規約1.0で公開する[地番図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3782)を Queria が加工したものです。 同梱の字コード表から町字名を付け、地番と座標形式を統一しました。 地番欄が「N-」で始まる区画を対象から外し、境界と面積を保てる自己接触を補正しました。補正できない自己交差の1筆は除いています。
@@ -98,6 +100,8 @@ description:
     Queria processed the [Omuta parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402028_26), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Parcel keys were split into oaza codes and lot numbers, and names were joined from the bundled oaza name layer. Parcels with numeric lot numbers and branch numbers were included. The source files lack a CRS definition. Queria matched official land price points to the same lot numbers and converted the shapes from Japan Plane Rectangular Zone II on a global geodetic datum to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
     Queria processed the [Nakama parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402150_tibanzu), published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria used the town names and lot numbers on the parcel polygons and included numeric lot numbers and their branches. Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html). Self-touching rings were repaired where the boundary and area could be preserved.
+
+    Queria processed the [Kunitachi City parcel map as of January 1, 2026](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the town names and lot numbers recorded in the parcel polygons, omitted areas with unknown lot numbers, and converted coordinates to longitude and latitude.
 
     Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria split the parcel key into the oaza code and lot number and mapped town names using the bundled oaza boundaries. Queria excluded unnumbered features and converted coordinates from JGD2000 Japan Plane Rectangular Zone II to longitude and latitude.
 

@@ -80,6 +80,10 @@
       筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。
       [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。
       輪郭と面積を保てる自己接触は補正しています。
+    https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
+      地番参考図は、国立市の[令和8年1月1日現在の地番図](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆ポリゴンの町字・地番を用い、「地番不明」の区画を除き、座標を経緯度に変換しました。
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -269,6 +273,10 @@
       Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the
       [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html).
       Self-touching rings were repaired where the boundary and area could be preserved.
+    https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
+      Queria processed the [Kunitachi City parcel map as of January 1, 2026](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the town names and lot numbers recorded in the parcel polygons, omitted areas with unknown lot numbers, and converted coordinates to longitude and latitude.
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -634,6 +642,17 @@
         shp: '13658fad3fb380b74721579815da46d2c709a37035f87132efe644a0f989276b'
         dbf: '9c174cd4ce276f9e874e4b5bdd1fd88ae626b3fb3e1984adcdf97dd100bb2fc4'
         shx: '9cda601870e6fd6078ba67d2d68b2c16a63b4a30f4cfaeffd81d9b6509019b5c'
+    - lg_code: '132152'
+      title: 国立市 地番図（2026年1月1日時点）
+      page_url: https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-08-17'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_Chiban_Shape.zip
+          sha256: e4df4f96a8a41bac101d0eb3297e59820ce88dd25430d3f35cec0ba69038b315
+          invalid_parcels: []
     - lg_code: '403822'
       format: ZIP
       title: 水巻町 登記地番（2026年1月1日時点）
@@ -969,6 +988,7 @@
       parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
       wkt_precision: 10
       repair_self_touching_rings: true
+    - {lg_code: '132152', layer: 固定資産筆_評価分割解除, town_code: 大字コード, chiban: [表示文字列]}
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー
