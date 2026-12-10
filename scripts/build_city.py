@@ -86,7 +86,8 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
                                         member=t.get("member", ""), layer=t.get("layer", ""),
                                         code_width=layout.get("town_code_width", 0),
                                         sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
-                                        quoted_lines=t.get("quoted_lines", False), field_names=t.get("field_names"))
+                                        quoted_lines=t.get("quoted_lines", False), field_names=t.get("field_names"),
+                                        strict_codes=bool(layout.get("town_chiban_separator")))
 
 
 def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layout: dict,
@@ -174,9 +175,11 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             result = parcel.judge(item, data, source.format, m["lg_code"], entry.get("crs", ""), layout)
             if archive_member and not result.rows:
                 raise ValueError(f"No parcel rows in {archive_member}: {source.url}")
+            if layout.get("town_chiban_separator") and not result.rows:
+                raise ValueError("No numbered parcels in the configured combined town and lot layer")
             return source, result
         except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-            if archive_member or layout.get("point_layer"):
+            if archive_member or layout.get("point_layer") or layout.get("town_chiban_separator"):
                 # A broken configured source must not replace the published parcel table.
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
