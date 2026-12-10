@@ -65,6 +65,12 @@
       [地番参考図](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html)を Queria が加工したものです。
       同じページの名称字一覧から町字を付け、同梱の座標系定義に従ってJGD2000の平面直角座標第X系から経緯度に変換しました。
       境界と面積を保てる場合は自己接触する輪郭を補正し、自己交差が残る20筆を除きました。
+    https://opendata.pref.saitama.lg.jp/datasets/3688: >-
+      草加市の地番参考図は、市が公共データ利用規約1.0で公開する2026年1月1日時点の
+      [地番図データ](https://opendata.pref.saitama.lg.jp/datasets/3688)を Queria が加工したものです。
+      同梱の地番情報テーブルで筆ポリゴンと地番を対応付け、大字界から町字名を付けています。
+      同じ筆に複数の地番が記載されている場合は、原典の対応を保持します。
+      地番のない区画を除き、境界と面積を保てる自己接触を補正しています。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -190,6 +196,12 @@
       [CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html). Town names come from the code list on the same page.
       Coordinates were converted from JGD2000 Japan Plane Rectangular CS X using the archive's projection definition.
       Self-touching rings were repaired where the boundary and area could be preserved. Twenty parcels with remaining self-intersections were excluded.
+    https://opendata.pref.saitama.lg.jp/datasets/3688: >-
+      The parcel reference map of Soka City uses the city's [Parcel Map Data](https://opendata.pref.saitama.lg.jp/datasets/3688)
+      as of January 1, 2026, published under the Public Data License 1.0 and processed by Queria.
+      Queria links the lot numbers to the polygons using the enclosed table and obtains town names from the oaza boundaries.
+      All source assignments are kept when a polygon has more than one lot number.
+      Queria excludes features without lot numbers and repairs self-touching contours where their boundaries and area can be preserved.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -364,6 +376,17 @@
             - [堀内字後山, '2253-61']
             - [堀内字前山手代森, '3117-74']
             - [堀内字前山手代森, '3317-47']
+    - lg_code: '112216'
+      url: https://opendata.pref.saitama.lg.jp/resource_download/9304
+      format: ZIP
+      title: 草加市 地番図データ（2026年1月1日時点）
+      page_url: https://opendata.pref.saitama.lg.jp/datasets/3688
+      license: 公共データ利用規約 1.0
+      modified: '2026-11-05'
+      parts:
+        - url: https://opendata.pref.saitama.lg.jp/resource_download/9304
+          sha256: 9714d03aaf60dd6906581dede89af795a0b67e11882e93f2642895a3ec166c3c
+          invalid_parcels: []
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -562,6 +585,15 @@
         code: 字CD
         name: 字名
         sha256: 5bb79211503ebf72f7d72c29f0636adbadd36ab724cd31368a932fe9e857d93b
+    - lg_code: '112216'
+      layer: 筆ポリゴン
+      town_code: MSTKEY
+      town_code_width: 3
+      chiban: [LABEL]
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      parcel_label_table: {member: 地番情報テーブル.txt, key: FUDEID, quotechar: "'"}
+      towns: {format: ZIP, layer: 大字界, code: code, name: NAME}
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
        wkt_precision: 10, repair_self_touching_rings: true}

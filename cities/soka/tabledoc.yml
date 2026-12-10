@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：草加市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    草加市の地番参考図は、市が公共データ利用規約1.0で公開する2026年1月1日時点の [地番図データ](https://opendata.pref.saitama.lg.jp/datasets/3688)を Queria が加工したものです。 同梱の地番情報テーブルで筆ポリゴンと地番を対応付け、大字界から町字名を付けています。 同じ筆に複数の地番が記載されている場合は、原典の対応を保持します。 地番のない区画を除き、境界と面積を保てる自己接触を補正しています。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Soka City, Saitama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Soka City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    The parcel reference map of Soka City uses the city's [Parcel Map Data](https://opendata.pref.saitama.lg.jp/datasets/3688) as of January 1, 2026, published under the Public Data License 1.0 and processed by Queria. Queria links the lot numbers to the polygons using the enclosed table and obtains town names from the oaza boundaries. All source assignments are kept when a polygon has more than one lot number. Queria excludes features without lot numbers and repairs self-touching contours where their boundaries and area can be preserved.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
