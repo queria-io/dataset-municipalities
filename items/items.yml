@@ -67,6 +67,11 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://data.bodik.jp/dataset/102016_tisekizu: >-
+      前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆界と地番注記は原典の地番キーで照合し、同梱の大字ポリゴンから町名を付けました。
+      原典の表示地番を使用し、形状は経緯度に変換しました。市の地籍図は参考資料です。
     https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html: >-
       町田市の地番参考図は、町田市が公開する
       [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html)
@@ -190,6 +195,9 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '102016', layer: 固定資産筆, point_layer: 固定資産地番, point_join_key: 地番キー,
+       town_code: 町コード, town_code_width: 4, chiban: [表示文字列], wkt_precision: 10,
+       towns: {format: ZIP, layer: 大字ポリゴン, code: 町ｺｰﾄﾞ, name: 町名}}
     - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
        towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
                format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}
