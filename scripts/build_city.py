@@ -169,9 +169,10 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts, entry.get("crs", ""))
         if sidecars := entry.get("shapefile_sidecars"):
             # A missing component must not overwrite a published parcel table with empty rows.
-            data = read.download_shapefile(source.url, sidecars, entry["shapefile_checksums"])
+            crs = entry.get("crs", "")
+            data = read.download_shapefile(source.url, sidecars, entry["shapefile_checksums"], require_projection=not crs)
             load_parcel_towns(layout, data)
-            result = parcel.judge(item, data, source.format, m["lg_code"], layout=layout)
+            result = parcel.judge(item, data, source.format, m["lg_code"], crs, layout)
             if not result.rows or any(not row["町字"] or not row["形状"] for row in result.rows):
                 raise ValueError(f"Missing parcel rows or town/shape values in the Shapefile at {source.url}")
             return source, result

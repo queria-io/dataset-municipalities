@@ -538,6 +538,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     town_fallback fills blank towns by exact key for a specific source checksum.
+    town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
@@ -595,6 +596,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         i_town, i_chiban = [len(fields)], [len(fields) + 1]
     town_separator = layout.get("town_separator")
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
+    town_name_replacements = layout.get("town_name_replacements", {})
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     parcel_number_pattern = re.compile(layout["parcel_number_pattern"]) if "parcel_number_pattern" in layout else None
@@ -648,6 +650,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         else:
             name = _text(record[i_town[0]])
         fixes = ["chiban_format"] if value != original else []
+        if name in town_name_replacements:
+            name = town_name_replacements[name]
+            fixes.append("parcel_town_name_normalized")
         if not name and fallback_index is not None:
             name = fallback["names"].get(_text(record[fallback_index]), "")
             if name:
@@ -677,6 +682,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
     if invalid_geometries:
         issues.append(Issue("parcel_geometry_invalid", column="形状", count=invalid_geometries))
+    normalized = sum("parcel_town_name_normalized" in row["_fixes"] for row in out)
+    if normalized:
+        issues.append(Issue("parcel_town_name_normalized", column="町字", count=normalized, fixed=True))
     filled = sum("parcel_town_filled" in r["_fixes"] for r in out)
     if filled:
         issues.append(Issue("parcel_town_filled", column="町字", count=filled, fixed=True))

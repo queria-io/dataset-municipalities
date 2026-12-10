@@ -45,12 +45,18 @@ def download(url: str, format: str = "") -> bytes:
         raise
 
 
-def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str]) -> bytes:
+def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str], *,
+                       require_projection: bool = True) -> bytes:
     """Bundle a verified version of the separately published components."""
+    extensions = ("shp", "dbf", "shx")
+    if require_projection or "prj" in sidecar_urls:
+        extensions += ("prj",)
+    if sidecar_urls.keys() != set(extensions[1:]) or checksums.keys() != set(extensions):
+        raise ValueError(f"Shapefile components and checksums must match {', '.join(extensions)}")
     components = {"shp": shp_url, **sidecar_urls}
     bundle = io.BytesIO()
     with zipfile.ZipFile(bundle, "w") as archive:
-        for extension in ("shp", "dbf", "shx", "prj"):
+        for extension in extensions:
             url = components[extension]
             checksum = checksums[extension]
             if extension != "shp":

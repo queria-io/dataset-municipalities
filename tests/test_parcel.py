@@ -753,6 +753,48 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
 
 
+def test_split_shapefile_without_projection_uses_documented_crs(monkeypatch):
+    from scripts import build_city
+
+    base_url = "https://example.test/nakama."
+    raw_name = "大\ue6a1町"
+    data = shp_zip(["大字名", "地番"], [[raw_name, "12-1"], ["七重町", "3"]], prj="")
+    extensions = ("shp", "dbf", "shx")
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = {ext: archive.read(f"fude.{ext}") for ext in extensions}
+    source = {
+        "lg_code": "999999", "url": base_url + "shp", "format": "SHP", "page_url": base_url,
+        "license": "CC BY 2.1 JP", "crs": "EPSG:2444",
+        "shapefile_sidecars": {ext: base_url + ext for ext in ("dbf", "shx")},
+        "shapefile_checksums": {ext: hashlib.sha256(raw).hexdigest() for ext, raw in files.items()},
+    }
+    layout = {"lg_code": "999999", "town_code": "大字名", "chiban": ["地番"],
+              "town_name_replacements": {raw_name: "大辻町"}}
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source], "layouts": [layout]}
+    calls = []
+
+    def download(url, item_format=""):
+        calls.append(url)
+        return files[url.rsplit(".", 1)[1]]
+
+    monkeypatch.setattr(build_city.read, "download", download)
+    monkeypatch.setattr(build_city.read.time, "sleep", lambda seconds: None)
+    _, result = build_city.judge_item({"lg_code": "999999"}, item, date(2026, 12, 10))
+    assert calls == [base_url + ext for ext in extensions]
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("大辻町", "12-1"), ("七重町", "3")]
+    assert result.issues == [parcel.Issue("parcel_town_name_normalized", column="町字", count=1, fixed=True)]
+    calls.clear()
+    checksum = source["shapefile_checksums"].pop("shx")
+    with pytest.raises(ValueError, match="components and checksums"):
+        build_city.judge_item({"lg_code": "999999"}, item, date(2026, 12, 10))
+    assert not calls
+    source["shapefile_checksums"]["shx"] = checksum
+    del source["crs"]
+    with pytest.raises(ValueError, match="shp, dbf, shx, prj"):
+        build_city.judge_item({"lg_code": "999999"}, item, date(2026, 12, 10))
+    assert not calls
+
+
 def test_shapefile_with_windows_paths_and_uppercase_extensions():
     source = shp_zip(["大字名", "地番"], [["東", "12-3"]])
     data = io.BytesIO()
