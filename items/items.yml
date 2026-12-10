@@ -56,6 +56,9 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://data.bodik.jp/dataset/_chibanzu: >-
+      伊賀市が公開する[令和8年地番図](https://data.bodik.jp/dataset/_chibanzu)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      大字名と小字名から町字をそろえ、地番の記載がない区画を除き、世界測地系平面直角第VI系から経緯度に変換しました。
     https://data.bodik.jp/dataset/406473_chiban20260101: >-
       築上町が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/406473_chiban20260101)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -246,6 +249,9 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://data.bodik.jp/dataset/_chibanzu: >-
+      Queria processed the [2026 Iga City parcel map](https://data.bodik.jp/dataset/_chibanzu) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria combined the town and subdistrict names, omitted features without lot numbers, and converted Japan Plane Rectangular Coordinate System zone VI to longitude and latitude.
     https://data.bodik.jp/dataset/406473_chiban20260101: >-
       Queria processed the [Chikujo parcel map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -459,6 +465,16 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '242161'
+      title: 伊賀市 令和8年地番図
+      page_url: https://data.bodik.jp/dataset/_chibanzu
+      format: ZIP
+      license: CC BY 4.0
+      crs: 'EPSG:6674'
+      parts:
+        - url: https://data.bodik.jp/dataset/d877c1df-02e1-49ad-8197-2a229ed98314/resource/907c78aa-d420-4e5e-a49b-2f33c954aa28/download/chibanzu.zip
+          sha256: ae3e96dae3c3f952df698e5b2e676c4756f7ed34cc8dc3d47b961bdaeb042e96
+          invalid_parcels: []
     - lg_code: '112461'
       title: 白岡市 地番図（2026年1月1日時点）
       page_url: https://opendata.pref.saitama.lg.jp/datasets/3782
@@ -858,6 +874,8 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '242161', layer: chibanzu, town_code: [大字名, 小字名], town_separator: 字,
+       town_chome_without_separator: true, chiban: [地番], wkt_precision: 10}
     - {lg_code: '112461', layer: 令和８年度地番図, town_code: AZACD, town_code_width: 10, chiban: [TIBAN],
        towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}, non_parcel_prefixes: ['N-'],
        wkt_precision: 10, repair_self_touching_rings: true}
