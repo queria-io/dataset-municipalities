@@ -333,6 +333,44 @@ def _join_parcel_labels_by_key(
     return [(labels[key][1], geometry) for key, (_, geometry) in zip(parcel_keys, parcel_rows)]
 
 
+def _join_parcel_table(data: bytes, format: str, workdir: Path, layout: dict) -> tuple[list[str], list, str]:
+    """Join each official lot label to its polygon, including multiple labels on one polygon."""
+    from municipalities import read
+
+    table = layout["parcel_label_table"]
+    [(fields, shape_rows, crs)] = _layers(data, format, workdir, layout["layer"])
+    shape_key_column = fields.index(table["key"])
+    geometries = {}
+    for row, geometry in shape_rows:
+        key = _code(row[shape_key_column])
+        if not key or key in geometries:
+            raise ValueError(f"Empty or duplicate parcel shape key: {key!r}")
+        geometries[key] = geometry
+
+    data = zip_member(data, table["member"])
+    header, *records = read.read(data, "CSV", quotechar=table.get("quotechar", '"')).rows
+    town_column, number_column = layout["town_code"], layout["chiban"][0]
+    key_index, town_index, number_index = (header.index(field) for field in (table["key"], town_column, number_column))
+    seen = set()
+    used_keys = set()
+    rows = []
+    for record in records:
+        key = _code(record[key_index])
+        number = record[number_index]
+        town, separator, suffix = record[town_index].partition("-")
+        if key not in geometries or not town or not separator or suffix != number:
+            raise ValueError(f"Invalid parcel label for shape key {key!r}")
+        label_key = (key, town, number)
+        if label_key in seen:
+            raise ValueError(f"Duplicate parcel label for shape key {key!r}")
+        seen.add(label_key)
+        used_keys.add(key)
+        rows.append(([town, number], geometries[key]))
+    if missing := geometries.keys() - used_keys:
+        raise ValueError(f"No parcel label for {len(missing)} distinct keys")
+    return [town_column, number_column], rows, crs
+
+
 def _join_parcel_points(
     data: bytes, format: str, workdir: Path, layout: dict
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -453,6 +491,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     point_join_key uses a shared source attribute instead of containment for point labels.
+    parcel_label_table joins source labels to polygons on the parcel identifier.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
@@ -465,7 +504,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
     with tempfile.TemporaryDirectory() as tmp:
-        if layout.get("point_layer"):
+        if layout.get("parcel_label_table"):
+            layers = [_join_parcel_table(data, format, Path(tmp), layout)]
+        elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
         else:
             layers = _layers(data, format, Path(tmp), layout.get("layer", ""), **geometry_options)
