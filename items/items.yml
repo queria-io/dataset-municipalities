@@ -56,6 +56,11 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.city.takasaki.gunma.jp/page/3130.html: >-
+      高崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://www.city.takasaki.gunma.jp/page/3130.html)を Queria が加工したものです。
+      引出線と注記を注記IDで結び、引出線のある地番は筆側の端点で、ほかの地番は注記点で筆ポリゴンに対応付けました。
+      [市の仕様書](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf)の大字コード表を使い、単一の数字地番が対応する筆を収録しました。
+      JGD2011平面直角座標系第IX系から経緯度に変換しました。原典は参考図で、境界や権利関係の証明、求積には使えません。
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       宇部市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。
       同梱表で大字・小字コードを照合し、一意に対応する名称をつなぎました。数字地番と有効な筆界が揃う行を抽出し、JGD2000平面直角第III系から経緯度へ変換しました。
@@ -314,6 +319,11 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.city.takasaki.gunma.jp/page/3130.html: >-
+      Queria processed [Takasaki City's parcel reference map as of January 1, 2026](https://www.city.takasaki.gunma.jp/page/3130.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria matched leaders to annotation IDs and used their parcel-side endpoints to assign lot numbers to polygons. Where no leader exists, Queria used the annotation point.
+      Queria used the town code table in the [city's specification](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf) and retained parcels with one numeric lot number assignment.
+      Coordinates were converted from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. The reference map cannot be used to establish boundaries or land rights, or to calculate areas.
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       Queria processed [Ube City's parcel reference map as of January 1, 2026](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1), published under [CC BY](https://opendefinition.org/licenses/cc-by/).
       Queria joined town and subdivision codes to the bundled lookup, retained unambiguous names, numeric lot numbers, and valid parcel boundaries, and converted coordinates from JGD2000 Japan Plane Rectangular CS III to longitude and latitude.
@@ -595,6 +605,22 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '102024'
+      url: 'https://www.city.takasaki.gunma.jp/uploaded/attachment/42714.zip'
+      sha256: fec7c8c079146cb47dca4412db212f1a22538c18276daf6513caceca48934b3c
+      format: ZIP
+      title: 高崎市 地番図（2026年1月1日時点）
+      page_url: 'https://www.city.takasaki.gunma.jp/page/3130.html'
+      license: CC BY 4.0
+      modified: '2026-08-04'
+      crs: EPSG:6677
+      parcel_annotation_sources:
+        points:
+          url: 'https://www.city.takasaki.gunma.jp/uploaded/attachment/42709.zip'
+          sha256: 92c2adca79cac0691b96dcfa6a72437fd92a0af660240b8d927bdbd3dce681ca
+        leaders:
+          url: 'https://www.city.takasaki.gunma.jp/uploaded/attachment/42712.zip'
+          sha256: 029a2c6c05ab0cb2e400a9ff35c50d47cc6e806fe836063e19008d519fc292c9
     - lg_code: '352021'
       url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
       format: ZIP
@@ -1179,6 +1205,294 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '102024'
+      layer: 筆ポリゴン_地番図
+      point_layer: 地番_地番図
+      point_leader_layer: 地番引出線_地番図
+      point_leader_key: chibanid
+      point_leader_tolerance: 0.001
+      town_code: oazacd
+      chiban: [label]
+      wkt_precision: 10
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      # Official town-name list: https://www.city.takasaki.gunma.jp/page/3218.html
+      town_name_replacements: {城山1丁目: 城山町1丁目, 城山2丁目: 城山町2丁目}
+      towns:
+        # Codes extracted from section 5 of the city specification, PDF 42707.
+        # SHA-256: 70b11ad8eee66659fad4e973c3c5b010bc990eacde41771ac73b10dea31d57e7
+        names:
+          '101': 相生町
+          '102': 赤坂町
+          '103': 旭町
+          '104': 東町
+          '105': あら町
+          '110': 請地町
+          '111': 歌川町
+          '115': 大橋町
+          '117': 鍛冶町
+          '118': 嘉多町
+          '119': 上和田町
+          '121': 北通町
+          '123': 九蔵町
+          '125': 鞘町
+          '127': 下横町
+          '129': 下和田町1丁目
+          '130': 下和田町2丁目
+          '131': 下和田町3丁目
+          '132': 下和田町4丁目
+          '133': 下和田町5丁目
+          '134': 昭和町
+          '135': 白銀町
+          '136': 真町
+          '137': 新紺屋町
+          '138': 新田町
+          '141': 末広町
+          '143': 砂賀町
+          '144': 住吉町
+          '147': 堰代町
+          '150': 田町
+          '151': 台町
+          '152': 高砂町
+          '153': 高松町
+          '154': 竜見町
+          '156': 椿町
+          '157': 鶴見町
+          '159': 通町
+          '160': 常盤町
+          '163': 中紺屋町
+          '164': 並榎町
+          '165': 成田町
+          '169': 檜物町
+          '172': 南町
+          '173': 宮元町
+          '176': 本町
+          '177': 元紺屋町
+          '179': 八島町
+          '180': 柳川町
+          '181': 山田町
+          '183': 弓町
+          '185': 四ツ屋町
+          '186': 寄合町
+          '188': 羅漢町
+          '190': 連雀町
+          '192': 若松町
+          '195': 和田町
+          '201': 飯玉町
+          '202': 飯塚町
+          '204': 稲荷町
+          '205': 岩押町
+          '210': 江木町
+          '215': 貝沢町
+          '216': 芝塚町
+          '220': 高関町
+          '225': 天神町
+          '228': 日光町
+          '231': 東貝沢町1丁目
+          '232': 東貝沢町2丁目
+          '233': 東貝沢町3丁目
+          '234': 東貝沢町4丁目
+          '241': 石原町
+          '246': 片岡町1丁目
+          '247': 片岡町2丁目
+          '248': 片岡町3丁目
+          '251': 寺尾町
+          '256': 乗附町
+          '260': 聖石町
+          '265': 八千代町1丁目
+          '266': 八千代町2丁目
+          '267': 八千代町3丁目
+          '268': 八千代町4丁目
+          '301': 上佐野町
+          '302': 佐野窪町
+          '304': 上中居町
+          '308': 北双葉町
+          '311': 栄町
+          '315': 下佐野町
+          '316': 下之城町
+          '317': 下中居町
+          '318': 新後閑町
+          '319': 中居町1丁目
+          '320': 中居町2丁目
+          '321': 中居町3丁目
+          '322': 中居町4丁目
+          '323': 双葉町
+          '330': 和田多中町
+          '351': 上小鳥町
+          '352': 上小塙町
+          '353': 上並榎町
+          '357': 下小鳥町
+          '358': 下小塙町
+          '362': 筑縄町
+          '381': 新保町
+          '382': 新保田中町
+          '388': 中尾町
+          '390': 日高町
+          '401': 井野町
+          '406': 大八木町
+          '409': 小八木町
+          '411': 大字管谷
+          '412': 正観寺町
+          '413': 問屋町西1丁目
+          '414': 問屋町西2丁目
+          '415': 問屋町1丁目
+          '416': 問屋町2丁目
+          '417': 問屋町3丁目
+          '418': 問屋町4丁目
+          '420': 浜尻町
+          '421': 緑町1丁目
+          '422': 緑町2丁目
+          '423': 緑町3丁目
+          '424': 緑町4丁目
+          '431': 金井淵町
+          '433': 剣崎町
+          '435': 下大島町
+          '438': 鼻高町
+          '440': 藤塚町
+          '443': 町屋町
+          '446': 八幡町
+          '449': 若田町
+          '461': 上豊岡町
+          '465': 下豊岡町
+          '468': 中豊岡町
+          '469': 北久保町
+          '481': 沖町
+          '483': 菊地町
+          '484': 北新波町
+          '485': 行力町
+          '488': 浜川町
+          '490': 南新波町
+          '493': 楽間町
+          '494': 大字下芝
+          '496': 我峰町
+          '511': 上大類町
+          '515': 宿大類町
+          '516': 柴崎町
+          '517': 下大類町
+          '522': 中大類町
+          '525': 南大類町
+          '541': 阿久津町
+          '545': 木部町
+          '546': 城山1丁目
+          '547': 城山2丁目
+          '550': 根小屋町
+          '553': 山名町
+          '571': 岩鼻町
+          '575': 栗崎町
+          '578': 台新田町
+          '582': 東中里町
+          '585': 矢中町
+          '588': 綿貫町
+          '601': 倉賀野町
+          '603': 宮原町
+          '611': 大沢町
+          '614': 京目町
+          '617': 島野町
+          '620': 西島町
+          '623': 萩原町
+          '626': 矢島町
+          '630': 元島名町
+          '641': 上滝町
+          '644': 宿横手町
+          '645': 下斎田町
+          '646': 下滝町
+          '649': 中島町
+          '651': 西横手町
+          '655': 八幡原町
+          '700': 倉渕町三ノ倉
+          '701': 倉渕町権田
+          '702': 倉渕町水沼
+          '703': 倉渕町岩氷
+          '704': 倉渕町川浦
+          '720': 箕郷町西明屋
+          '721': 箕郷町金敷平
+          '722': 箕郷町松之沢
+          '723': 箕郷町矢原
+          '724': 箕郷町東明屋
+          '725': 箕郷町上芝
+          '726': 箕郷町下芝
+          '727': 箕郷町富岡
+          '728': 箕郷町善地
+          '729': 箕郷町和田山
+          '730': 箕郷町白川
+          '731': 箕郷町中野
+          '732': 箕郷町柏木沢
+          '733': 箕郷町生原
+          '748': 箕郷町保渡田
+          '749': 箕郷町広馬場
+          '750': 金古町
+          '751': 足門町
+          '752': 引間町
+          '753': 塚田町
+          '754': 稲荷台町
+          '755': 冷水町
+          '756': 後疋間町
+          '757': 東国分町
+          '758': 西国分町
+          '759': 北原町
+          '760': 棟高町
+          '761': 菅谷町
+          '762': 三ツ寺町
+          '763': 中泉町
+          '764': 福島町
+          '765': 中里町
+          '766': 保渡田町
+          '767': 井出町
+          '774': 南部区画第1
+          '775': 南部区画第2
+          '776': 南部区画第3
+          '777': 南部区画第4
+          '778': 大字生原
+          '779': 大字正観寺
+          '780': 新町
+          '800': 下室田町
+          '802': 中室田町
+          '803': 上室田町
+          '804': 榛名山町
+          '805': 榛名湖町
+          '806': 上大島町
+          '807': 下里見町
+          '808': 中里見町
+          '809': 上里見町
+          '811': 本郷町
+          '812': 高浜町
+          '813': 白岩町
+          '814': 十文字町
+          '815': 宮沢町
+          '816': 三ツ子沢町
+          '817': 神戸町
+          '851': 吉井町吉井川
+          '852': 吉井町吉井
+          '853': 吉井町下長根
+          '854': 吉井町長根
+          '855': 吉井町小棚
+          '856': 吉井町片山
+          '857': 吉井町本郷
+          '858': 吉井町塩川
+          '859': 吉井町池
+          '860': 吉井町矢田
+          '861': 吉井町多胡
+          '862': 吉井町高
+          '863': 吉井町神保
+          '864': 吉井町塩
+          '865': 吉井町東谷
+          '866': 吉井町大沢
+          '867': 吉井町多比良
+          '868': 吉井町深沢
+          '869': 吉井町石神
+          '870': 吉井町中島
+          '871': 吉井町小串
+          '872': 吉井町黒熊
+          '873': 吉井町岩井
+          '874': 吉井町小暮
+          '875': 吉井町馬庭
+          '876': 吉井町南陽台一丁目
+          '877': 吉井町南陽台二丁目
+          '878': 吉井町南陽台三丁目
+          '879': 吉井町岩崎
+          '880': 吉井町下奥平
+          '881': 吉井町上奥平
+          '882': 吉井町坂口
+          '999': その他
     - lg_code: '352021'
       layer: 地番図データ
       shapefile_batch_size: 10000

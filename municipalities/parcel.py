@@ -606,6 +606,109 @@ def _unique_point_assignments(points: list, polygons: list) -> dict[int, int]:
     return {int(p): int(a) for p, a in zip(positions, areas, strict=True) if counts[p] == 1}
 
 
+def judge_parcel_annotation_archives(
+    item: dict, data: bytes, annotations: bytes, leaders: bytes,
+    publisher: str, crs: str, layout: dict,
+) -> Result:
+    """Read a polygon archive and two companion archives linked by annotation ID."""
+    from collections import defaultdict
+
+    import numpy as np
+    import pyproj
+    import shapefile
+    import shapely
+    from shapely.geometry import Point, shape
+
+    def verify_projection(projection: str, layer: str) -> None:
+        if not projection or pyproj.CRS(projection).to_epsg() != pyproj.CRS(crs).to_epsg():
+            raise ValueError(f"Unexpected coordinate system for {layer}")
+
+    def read_labels(archive: bytes, layer: str) -> tuple[list[str], list]:
+        [(fields, rows, projection)] = _layers(archive, "ZIP", workdir / layer, layer)
+        verify_projection(projection, layer)
+        return fields, rows
+
+    annotation_key = layout["point_leader_key"]
+    town_column = layout["town_code"]
+    number_column, = layout["chiban"]
+    with tempfile.TemporaryDirectory() as tmp:
+        workdir = Path(tmp)
+        layer = layout["layer"]
+        [path] = _extract_layers(data, "ZIP", workdir / layer, layer)
+        verify_projection(_shapefile_projection(path), layer)
+        # Keep the compact GEOS shapes for the spatial index, without retaining
+        # all Python coordinate tuples of the Shapefile at the same time.
+        with shapefile.Reader(str(path)) as reader:
+            polygons = np.array([
+                shape(geometry) if (geometry := _shape_geometry(entry, True)) else None
+                for entry in reader.iterShapes()
+            ], dtype=object)
+        fields, records = read_labels(annotations, layout["point_layer"])
+        key_index = fields.index(annotation_key)
+        town_index = fields.index(town_column)
+        number_index = fields.index(number_column)
+        labels = {
+            record[key_index]: (shape(geometry), record[town_index], record[number_index])
+            for record, geometry in records
+        }
+        if len(labels) != len(records) or None in labels:
+            raise ValueError("Missing or repeated parcel annotation ID")
+        del records
+
+        leader_fields, leader_rows = read_labels(leaders, layout["point_leader_layer"])
+        leader_index = leader_fields.index(annotation_key)
+        directed = {}
+        for record, geometry in leader_rows:
+            key = record[leader_index]
+            if key in directed or key not in labels:
+                raise ValueError("Missing or repeated leader annotation ID")
+            start, end = shape(geometry).coords
+            if Point(end).distance(labels[key][0]) > layout["point_leader_tolerance"]:
+                raise ValueError("A leader does not end at its annotation")
+            directed[key] = Point(start)
+
+    number_pattern = re.compile(layout["parcel_number_pattern"])
+    town_names = layout["towns"]
+    points, numbers = [], []
+    for key, (point, code, raw_number) in labels.items():
+        if not number_pattern.fullmatch(normalize_chiban(_text(raw_number))):
+            continue
+        if _code(code) not in town_names:
+            raise ValueError(f"No town name for parcel town code {code!r}")
+        points.append(directed.get(key, point))
+        numbers.append([code, raw_number])
+
+    valid = shapely.is_valid(polygons) & ~shapely.is_empty(polygons)
+    usable = np.flatnonzero(valid)
+    point_indexes, parcel_indexes = shapely.STRtree(polygons[usable]).query(points, predicate="within")
+    multiplicity = np.bincount(point_indexes, minlength=len(points))
+    parcel_labels = defaultdict(list)
+    ambiguous = set()
+    for i, j in zip(point_indexes, parcel_indexes, strict=True):
+        parcel_index = usable[j]
+        if multiplicity[i] == 1:
+            parcel_labels[parcel_index].append(numbers[i])
+        else:
+            ambiguous.add(parcel_index)
+
+    names = [c["name"] for c in item["columns"]]
+    out, issues = [], []
+    labeled = (
+        (records[0], polygons[index].__geo_interface__)
+        for index, records in sorted(parcel_labels.items()) if len(records) == 1 and index not in ambiguous
+    )
+    while batch := list(islice(labeled, 8192)):
+        result = _judge_records(names, data, publisher, crs, layout, ([town_column, number_column], batch, crs))
+        out.extend(result.rows)
+        issues.extend(result.issues)
+    combined = {}
+    for issue in issues:
+        key = (issue.label, issue.column)
+        previous = combined.get(key)
+        combined[key] = replace(issue, count=previous.count + issue.count) if previous else issue
+    return Result(list(combined.values()), names, out)
+
+
 def _join_offset_parcel_leaders(
     data: bytes, workdir: Path, crs: str, layout: dict,
 ) -> tuple[list[str], list[tuple[list, dict]], str]:

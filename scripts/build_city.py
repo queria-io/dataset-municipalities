@@ -14,6 +14,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 import tempfile
 from collections.abc import Iterable
 from datetime import date
@@ -201,6 +202,21 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         if parts := entry.get("parts"):
             # Let the build fail before overwriting a complete table if any part is missing.
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts, entry.get("crs", ""))
+        if annotation_sources := entry.get("parcel_annotation_sources"):
+            inputs = []
+            for index, part in enumerate((entry, annotation_sources["points"], annotation_sources["leaders"])):
+                if not part.get("sha256"):
+                    raise ValueError(f"Parcel annotation archives require a checksum: {part['url']}")
+                if index:
+                    time.sleep(1)
+                inputs.append(download_parcel_input(part, source.format))
+            load_parcel_towns(layout)
+            result = parcel.judge_parcel_annotation_archives(
+                item, *inputs, m["lg_code"], entry["crs"], layout,
+            )
+            if not result.rows:
+                raise ValueError(f"No numbered parcels in the configured annotation archives: {source.url}")
+            return source, result
         if sidecars := entry.get("shapefile_sidecars"):
             # A missing component must not overwrite a published parcel table with empty rows.
             crs = entry.get("crs", "")

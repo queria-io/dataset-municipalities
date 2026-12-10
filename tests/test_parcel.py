@@ -1281,3 +1281,54 @@ def test_shapefile_batches_exclude_undecodable_required_attributes():
         ("parcel_dbf_undecodable", "地番", 1),
         ("parcel_dbf_undecodable", "町字", 1),
     ]
+
+
+def test_annotation_archives_use_the_directed_leader_and_exclude_conflicts():
+    from shapely import from_wkt
+
+    def archive(name, kind, fields, rows):
+        shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
+        with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=kind, encoding="cp932") as writer:
+            for field in fields:
+                writer.field(field, "C", 12)
+            for method, geometry, record in rows:
+                getattr(writer, method)(*geometry)
+                writer.record(*record)
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as bundle:
+            for ext, stream in (("shp", shp), ("shx", shx), ("dbf", dbf)):
+                bundle.writestr(f"{name}.{ext}", stream.getvalue())
+            bundle.writestr(f"{name}.prj", ZONE9)
+        return out.getvalue()
+
+    polygons = archive("fude", shapefile.POLYGON, ["id"], [
+        ("poly", ([[(x + step, y) for x, y in SQUARE[0]]],), [str(step)])
+        for step in (0, 15, 30, 45, 50)
+    ])
+    points = archive("labels", shapefile.POINT, ["nid", "town", "lot"], [
+        ("point", (-27979, -35995), ["10", "01", "１２－３"]),
+        ("point", (-27980, -35995), ["21", "02", "15"]),
+        ("point", (-27965, -35995), ["31", "01", "99"]),
+        ("point", (-27964, -35995), ["32", "01", "98"]),
+        ("point", (-27948, -35995), ["41", "01", "70"]),
+        ("point", (-27953, -35995), ["42", "01", "71"]),
+    ])
+
+    def evaluate(end):
+        leaders = archive("leaders", shapefile.POLYLINE, ["nid"], [
+            ("line", ([[(-27995, -35995), end]],), ["10"]),
+        ])
+        return parcel.judge_parcel_annotation_archives(
+            ITEM, polygons, points, leaders, "102024", "EPSG:6677", {
+                "layer": "fude", "point_layer": "labels", "point_leader_layer": "leaders",
+                "point_leader_key": "nid", "point_leader_tolerance": 0.001,
+                "town_code": "town", "chiban": ["lot"], "towns": {"01": "東", "02": "西"},
+                "parcel_number_pattern": r"[0-9]+(?:-[0-9]+)*",
+            },
+        )
+
+    rows = evaluate((-27979.0005, -35995)).rows
+    assert [(r["町字"], r["地番"]) for r in rows] == [("東", "12-3"), ("西", "15")]
+    assert from_wkt(rows[0]["形状"]).centroid.x < from_wkt(rows[1]["形状"]).centroid.x
+    with pytest.raises(ValueError, match="does not end at its annotation"):
+        evaluate((-27995, -35995))
