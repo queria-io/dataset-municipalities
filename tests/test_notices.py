@@ -70,3 +70,13 @@ def test_date_extraction_rejects_invalid_dates_and_phone_prefixes():
         notices.DEADLINE,
         "提出期限 令和8年2月30日\n提出期限 令和8年3月2日",
     ) == "2026-03-02"
+
+
+def test_a_date_that_is_not_on_the_calendar_is_left_empty():
+    assert notices.first_date(notices.PUBLISHED, "更新日 0164年33月21日") == ""
+    assert notices.first_date(notices.PUBLISHED, "更新日：令和8年2月30日") == ""
+
+
+def test_a_date_not_on_the_calendar_is_kept_as_an_issue_of_the_page():
+    found = notices.bad_dates("132128", "https://c.jp/1.html", "更新日 0164年33月21日 提出期限 令和8年4月1日まで")
+    assert found == [notices.Issue("132128", "https://c.jp/1.html", "date_not_on_calendar", "更新日 0164年33月21")]
