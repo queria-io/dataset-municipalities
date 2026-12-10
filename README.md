@@ -97,6 +97,10 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 秩父市の地番参考図は、秩父市が公共データ利用規約1.0で公開する「土地筆界」と「大字界」を大字コードで結合し、Queria が列と座標形式をそろえたものです。自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。経緯度の出力は小数点以下8桁です。 [秩父市の配布ページ](https://opendata.pref.saitama.lg.jp/datasets/3529) [利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)
 
+町田市の地番参考図は、市が CC BY 4.0 で公開する2026年1月1日時点の「固定資産税（土地）地籍図」を加工したものです。`NAME` を町字、`CHIBAN` を地番として取り込みます。公開ファイルには座標系定義がないため、法務省の公共座標の筆と地価公示の標準地で、世界測地系の第IX系との整合を確認しました。JGD2000 と JGD2011 はこの照合では区別できず、取り込みには EPSG:6677 を指定します。 [町田市の配布元](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+2026年12月10日に、市の273,130形状を検証しました。地番に数字を含まない8,713件を除き、264,417件を取り込みます。経緯度を小数第10位まで出力し、丸めによる無効形状を避けます。元の輪郭が自己接触していた19件は、境界線と面積を保ったまま補正しました。出力の町字・地番・形状の欠損と無効形状はいずれも0件でした。
+
 小平市の地番参考図は、小平市の「固定資産税地番図」（2026年1月1日時点、CC BY 4.0）を加工したものです。固定資産土地レイヤーに大字名を補い、評価分割番を除いた地番と経緯度の形状にそろえています。[原典](https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html) [利用規約](https://www.city.kodaira.tokyo.jp/kurashi/104/104046.html)
 
 東京都の地番参考データは、東京都がCC BY 4.0で公開する2026年1月1日時点の地番参考データを加工したものです。WKTの小数桁を10桁にすることで、丸めで生じる自己交差や頂点の重なりを解消した区があります。原典で輪郭が自己接触している区画は、境界と面積を保てる場合に限ってリングを分け、補正ラベルを付けています。 [東京都の配布元](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) [利用上の注意](https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuui.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

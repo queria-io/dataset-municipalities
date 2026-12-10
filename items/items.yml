@@ -60,6 +60,12 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html: >-
+      町田市の地番参考図は、町田市が公開する
+      [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html)
+      （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。
+      自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -143,6 +149,8 @@
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
+    - {lg_code: '132098', url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.files/chisekizu.zip', format: ZIP, title: 町田市 固定資産税（土地）地籍図,
+       page_url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html', license: CC BY 4.0, crs: 'EPSG:6677'}
     - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
     - {lg_code: '085642', url: 'https://www.town.tone.ibaraki.jp/opendata_download.php?code=34',
        format: ZIP, title: 利根町 地番図（2026年1月1日時点）, page_url: 'https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail',
@@ -205,6 +213,7 @@
                code: コード, name: 名称, repeated_columns: true}}
     - {lg_code: '282103', layer: TOCHI, town_code: ATR1, town_code_width: 4, chiban: [TXTCODE1], wkt_precision: 12,
        remove_degenerate_holes: true, towns: {format: ZIP, layer: OOAZA, code: ATR1, name: NAME}}
+    - {lg_code: '132098', town_code: NAME, chiban: [CHIBAN], wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '132110', layer: 固定資産土地, town_code: 字コード, town_code_width: 3, wkt_precision: 8,
        chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4],
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
