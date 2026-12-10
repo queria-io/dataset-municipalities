@@ -82,7 +82,12 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
     if "names" in t:
         layout["towns"] = t["names"]
         return
-    towns_data = download_parcel_input(t, t["format"]) if "url" in t else data
+    if "file" in t:
+        towns_data = (ROOT / "items" / t["file"]).read_bytes()
+    elif "url" in t:
+        towns_data = download_parcel_input(t, t["format"])
+    else:
+        towns_data = data
     layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
                                         member=t.get("member", ""), layer=t.get("layer", ""),
                                         code_width=layout.get("town_code_width", 0),

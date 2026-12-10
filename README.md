@@ -128,6 +128,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 筆界データのPRJは空です。法務省の登記所備付地図から取った代表点と町字・地番で一意に照合できた90,661組のうち、世界測地系の平面直角第XII系を使うと88,960組が対応する筆から5 m以内に入りました。この結果に基づいて第XII系から経緯度に変換し、小数第8位まで保持します。自己接触のある6形状は境界と面積を保って補正し、出力後に空の形状や無効な形状がないことを確認しました。
 
+龍ケ崎市の[公式地番図と字コード表](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html)は、[龍ケ崎市オープンデータ利用規約](https://www.city.ryugasaki.ibaraki.jp/shisei/tokei/open-data/index.files/open-data_kiyaku.pdf)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）に基づき Queria が加工しました。2026年1月1日時点の筆界線294,009本から面を作り、形状・町字・数字地番が一意に決まる98,198筆を収録します。地番点に大字・小字コードが分かれて収録されるため、市の[字コード表PDF](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/azakoaza.pdf)の分割欄から町字名を転記しました。[字コード表の転記と参照行](items/ryugasaki-town-codes.csv)
+
+法務省の登記所備付地図に由来するアドレス・ベース・レジストリの代表点を位置と数字地番で照合しました。独立照合できた760組のコードのうち、大字名が異なった2組の12筆は収録対象外です。小字は市の字コード表に基づきます。JGD2011の平面直角第IX系から経緯度へ変換し、小数第8位まで保持しました。
+
 室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)

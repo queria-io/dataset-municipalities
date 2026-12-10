@@ -776,7 +776,7 @@ def _join_offset_parcel_leaders(
 def _polygonize_parcel_lines(
     data: bytes, format: str, workdir: Path, crs: str, layout: dict,
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
-    """Recover closed parcel faces from boundary lines and match entire lot annotations."""
+    """Recover closed parcel faces and match unambiguous lot points or entire annotations."""
     from collections import Counter, defaultdict
 
     import numpy as np
@@ -801,26 +801,32 @@ def _polygonize_parcel_lines(
     )
     incomplete_faces = set(nearby_faces[crossing_interior])
 
-    town_column = layout["town_code"]
-    lot_column, = layout["chiban"]
-    town_index = fields.index(town_column)
-    lot_index = fields.index(lot_column)
+    town_columns = layout["town_code"]
+    if isinstance(town_columns, str):
+        town_columns = [town_columns]
+    lot_columns = layout["chiban"]
+    town_indexes = [fields.index(column) for column in town_columns]
+    lot_indexes = [fields.index(column) for column in lot_columns]
+    keep_empty_components = layout.get("chiban_keep_empty_components", False)
     label_geometries = [shape(geometry) for _, geometry in label_rows]
     label_indices, face_indices = tree.query(label_geometries, predicate="within")
     labels_by_face = defaultdict(set)
     for label_index, face_index in zip(label_indices, face_indices, strict=True):
         record, _ = label_rows[label_index]
-        labels_by_face[face_index].add((_text(record[town_index]), normalize_chiban(_text(record[lot_index]))))
-    counts = Counter(pair for pairs in labels_by_face.values() for pair in pairs)
-    unverified = {tuple(pair) for pair in layout.get("unverified_parcel_labels", [])}
+        town = tuple(_text(record[index]) for index in town_indexes)
+        number = normalize_chiban(_chiban_text(record, lot_indexes, keep_empty_components))
+        labels_by_face[face_index].add((*town, number))
+    counts = Counter(key for keys in labels_by_face.values() for key in keys)
+    unverified = {tuple(key) for key in layout.get("unverified_parcel_labels", [])}
     rows = []
-    for index, pairs in sorted(labels_by_face.items()):
-        if len(pairs) != 1 or index in incomplete_faces:
+    lot_padding = [""] * (len(lot_columns) - 1)
+    for index, keys in sorted(labels_by_face.items()):
+        if len(keys) != 1 or index in incomplete_faces:
             continue
-        pair = next(iter(pairs))
-        if counts[pair] == 1 and pair not in unverified:
-            rows.append((list(pair), mapping(faces[index])))
-    return [town_column, lot_column], rows, projection or crs
+        key = next(iter(keys))
+        if counts[key] == 1 and key not in unverified:
+            rows.append(([*key, *lot_padding], mapping(faces[index])))
+    return [*town_columns, *lot_columns], rows, projection or crs
 
 
 def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
