@@ -88,7 +88,8 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
                                         code_width=layout.get("town_code_width", 0),
                                         sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
                                         quoted_lines=t.get("quoted_lines", False), field_names=t.get("field_names"),
-                                        strict_codes=bool(layout.get("town_chiban_separator")))
+                                        strict_codes=bool(layout.get("town_chiban_separator")
+                                                          or layout.get("compound_town_code_widths")))
     if suffix_sheet := t.get("suffix_sheet"):
         suffixes = parcel.town_names(towns_data, t["format"], t["code"], t["name"], sheet=suffix_sheet,
                                      code_width=layout.get("town_code_width", 0))

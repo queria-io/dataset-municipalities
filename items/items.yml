@@ -244,6 +244,10 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://www.harp.lg.jp/opendata/dataset/2084.html: >-
+      苫小牧市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図と大字コード表（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2084.html)を Queria が加工したものです。
+      市の大字・小字コードに町字名を付け、数字地番を持つ筆の形状を世界測地系の平面直角第XII系から経緯度へ変換しました。
+      自己接触する輪郭は、境界と面積が保たれる場合に補正しました。
     https://www.harp.lg.jp/opendata/dataset/2035.html: >-
       [音更町 地番図（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2035.html)
       （音更町、CC BY）を Queria が加工したものです。
@@ -577,6 +581,10 @@
       Queria processed the [Ito City Parcel Map](https://opendata.pref.shizuoka.jp/dataset/12868.html)
       as of January 1, 2026, published by Ito City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja).
       Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone VIII to longitude and latitude.
+    https://www.harp.lg.jp/opendata/dataset/2084.html: >-
+      Queria processed [Tomakomai City's parcel reference map as of January 1, 2026 and its town code table](https://www.harp.lg.jp/opendata/dataset/2084.html), both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria assigned town names using the city's town and subdivision codes and converted boundaries with numeric parcel numbers from Japan Plane Rectangular CS XII on a global geodetic datum to longitude and latitude.
+      Self-touching rings were corrected where the parcel boundary and area could be preserved.
     https://www.harp.lg.jp/opendata/dataset/2035.html: >-
       Queria processed the [Otofuke Town Parcel Map](https://www.harp.lg.jp/opendata/dataset/2035.html)
       as of January 1, 2026, published by Otofuke Town under a Creative Commons Attribution license.
@@ -1117,6 +1125,17 @@
     - {lg_code: '131237', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/edogawa.zip, format: ZIP, title: 東京都23区 地番参考データ（江戸川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '132136', url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Tochi_poly.zip', format: ZIP, title: 地形図（筆界）, page_url: 'https://catalog.data.metro.tokyo.lg.jp/dataset/t132136d0000000005', license: CC BY 4.0}
     - {lg_code: '014249', url: 'https://www.harp.lg.jp/opendata/dataset/2277/resource/9722/%E5%9C%B0%E7%95%AA%E3%83%87%E3%83%BC%E3%82%BFR7.1.1.zip', format: ZIP, title: 奈井江町 地番図, page_url: 'https://www.harp.lg.jp/opendata/dataset/2277.html', license: CC BY 4.0}
+    - lg_code: '012131'
+      url: 'https://www.harp.lg.jp/opendata/dataset/2084/resource/8702/012131_fudekai_polygon.zip'
+      format: ZIP
+      title: 苫小牧市 地番参考図（2026年1月1日時点）
+      page_url: 'https://www.harp.lg.jp/opendata/dataset/2084.html'
+      license: CC BY 4.0
+      crs: EPSG:6680
+      parts:
+        - url: 'https://www.harp.lg.jp/opendata/dataset/2084/resource/8702/012131_fudekai_polygon.zip'
+          sha256: f30351e31c178bb1d3f4ee7f8468263142ab56dfd36bbdf43600aca8fabefa46
+          invalid_parcels: []
     - {lg_code: '012173', url: 'https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/82749.zip',
        format: ZIP, title: 江別市地番図（2026年1月1日時点）, page_url: 'https://www.city.ebetsu.hokkaido.jp/soshiki/soumu/98250.html',
        license: CC BY 4.0, modified: '2026-07-14'}
@@ -2348,6 +2367,21 @@
         name: 町名
     - {lg_code: '132136', town_code: AZACD, chiban: [TXTCD],
        towns: {url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Ooaza_poly.zip', format: ZIP, code: AZACD, name: TXTCD}}
+    - lg_code: '012131'
+      layer: 筆界
+      shapefile_batch_size: 10000
+      town_code: [SAFIELD002, SAFIELD003]
+      compound_town_code_widths: [3, 2]
+      chiban: [SAFIELD006]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 8
+      towns:
+        url: 'https://www.harp.lg.jp/opendata/dataset/2084/resource/8708/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E3%81%A8%E5%A4%A7%E5%AD%97%E5%90%8D%E3%81%AE%E5%AF%BE%E5%BF%9C%E8%A1%A8.xlsx'
+        format: XLSX
+        code: "大字コード\n（大字3桁+小字2桁）※"
+        name: 大字コードの内容
+        sha256: 366a332f4b04808275a434983a1d9d69c8f43ce1780848b72290360e0d5da6d0
     - {lg_code: '012173', layer: T_Tochi_Polygon, town_code: COMMENT, chiban: [TEXTCODE],
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '012050', town_code: 町字名, chiban: [地番, 枝番], wkt_precision: 8,

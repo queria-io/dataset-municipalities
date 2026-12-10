@@ -723,6 +723,20 @@ def test_town_names_reads_the_workbook_from_a_nested_zip_member():
 
 
 
+def test_compound_town_codes_match_fixed_width_lookup_values():
+    data = shp_zip(["大字コード", "小字コード", "表示地番"], [["2", "01", "10-2"], ["12", "0", "123"]])
+    layout = {
+        "town_code": ["大字コード", "小字コード"],
+        "compound_town_code_widths": [3, 2],
+        "towns": {"00201": "東１丁目", "01200": "字西"},
+        "chiban": ["表示地番"],
+    }
+
+    result = parcel.judge(ITEM, data, "ZIP", "012131", layout=layout)
+
+    assert result.issues == []
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東１丁目", "10-2"), ("字西", "123")]
+
 def test_town_code_width_matches_numeric_and_zero_padded_codes():
     towns_data = shp_zip(["AZAC", "AZACNAM"], [["731", "新町"]])
     towns = parcel.town_names(towns_data, "ZIP", "AZAC", "AZACNAM", code_width=6)
