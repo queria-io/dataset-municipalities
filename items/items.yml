@@ -668,7 +668,7 @@
     - {lg_code: '082023', town_code: 字コード, chiban: [表示文字列], wkt_precision: 8,
        towns: {member: 字コード.csv, format: CSV, code: 字コード, name: 小字名称}}
     - {lg_code: '162043', repair_self_touching_rings: true}
-    - {lg_code: '092029', town_code: 大字名称}
+    - {lg_code: '092029', town_code: 大字名称, wkt_precision: 8}
     - {lg_code: '112071', town_code: AZACD, chiban: [TXTCD], wkt_precision: 8, repair_self_touching_rings: true,
        towns: {url: 'https://opendata.pref.saitama.lg.jp/resource_download/9087', format: ZIP, code: AZACD, name: TXTCD}}
     - {lg_code: '122271', town_code: SAFIELD001, chiban: [SAFIELD003, SAFIELD004, SAFIELD005],

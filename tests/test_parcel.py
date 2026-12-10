@@ -19,7 +19,7 @@ ZONE9 = ('PROJCS["JGD2011 / Japan Plane Rectangular CS IX",GEOGCS["JGD2011",DATU
          'PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["metre",1]]')
 
 
-def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=(), point_only_rows=()):
+def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, null_rows=(), point_only_rows=(), polygon=SQUARE):
     """A ZIP of a polygon Shapefile (and a point layer of labels when asked), in cp932."""
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
@@ -37,7 +37,7 @@ def shp_zip(fields, records, prj=ZONE9, labels=False, prj_encoding="utf-8", *, n
                     elif kind == shapefile.POINT:
                         w.point(-27995, -35995)
                     else:
-                        w.poly(SQUARE)
+                        w.poly(polygon)
                     w.record(*r)
             for ext, buf in (("shp", shp), ("shx", shx), ("dbf", dbf)):
                 z.writestr(f"{name}.{ext}", buf.getvalue())
@@ -484,6 +484,31 @@ def test_layout_can_keep_a_polygon_narrower_than_default_rounding():
     data = json.dumps({"features": [feature]}).encode()
     result = parcel.judge(ITEM, data, "GEOJSON", "112186", layout={"wkt_precision": 8})
     assert shapely.is_valid(shapely.from_wkt(result.rows[0]["形状"]))
+
+
+def test_ashikaga_parcels_keep_near_touching_vertices(monkeypatch):
+    from pyproj import Transformer
+    from shapely import from_wkt, is_valid
+    from scripts.build_city import judge_item, load_items, municipality
+
+    ring = [
+        (139.0, 36.0), (139.0, 36.01), (139.004, 36.01),
+        (139.005, 36.00000004), (139.005, 36.01), (139.01, 36.01),
+        (139.01, 36.0), (139.0, 36.0),
+    ]
+    project = Transformer.from_crs(4326, 6677, always_xy=True)
+    data = shp_zip(["大字コード", "大字名称", "地番"], [["5037", "名草下町", "3888-7"]],
+                   polygon=[[project.transform(*xy) for xy in ring]])
+    legacy = parcel.judge(ITEM, data, "ZIP", "092029", layout={"town_code": "大字名称"})
+    assert legacy.rows[0]["町字"] == "名草下町"
+    assert not is_valid(from_wkt(legacy.rows[0]["形状"]))
+
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data)
+    item = next(i for i in load_items() if i["id"] == "chiban")
+    _, result = judge_item(municipality("ashikaga"), item, date(2026, 12, 10))
+    row, = result.rows
+    assert (row["町字"], row["地番"]) == ("名草下町", "3888-7")
+    assert is_valid(from_wkt(row["形状"]))
 
 
 def test_town_names_reads_the_workbook_from_a_nested_zip_member():
