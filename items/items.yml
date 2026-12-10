@@ -61,6 +61,13 @@
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       町の定義書にある大字コード表から町字名を付けています。
       定義書に従って道路、水路、筆界未定地と、地番が確認できない区画を除き、JGD2000 平面直角座標系第II系から経緯度に変換しました。
+    https://data.city.kyoto.lg.jp/dataset/00677/: >-
+      京都市の地番参考図は、京都市の[固定資産税（土地）地番図データ](https://data.city.kyoto.lg.jp/dataset/00677/)
+      （2024年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を
+      国土交通省が[共通仕様の試作データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)に変換し、Queria が加工したものです。
+      区名・町字名をまとめ、地番のない区画と有効な形状を持たない区画を除き、座標を経緯度に変換しました。
+      再利用時は、データセットの文書に併載する京都市の利用規約原文とともに出典・加工内容を表示してください。
+      [国土交通省の利用条件](https://www.mlit.go.jp/link.html)
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -229,6 +236,13 @@
       Town names are from the oaza code table in the town's data specification.
       Queria excluded roads, waterways, parcels with undetermined boundaries, and features without verified lot numbers,
       and converted coordinates from JGD2000 Japan Plane Rectangular Zone II to longitude and latitude.
+    https://data.city.kyoto.lg.jp/dataset/00677/: >-
+      Queria processed the [MLIT prototype land-boundary data](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) derived from
+      [Kyoto City's property-tax parcel map](https://data.city.kyoto.lg.jp/dataset/00677/)
+      as of January 1, 2024 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+      Ward and town names were combined, features without a lot number or a valid shape were removed, and coordinates were converted to longitude and latitude.
+      When reusing the data, credit the sources and modifications and include Kyoto City's original terms provided with this dataset.
+      [MLIT terms of use](https://www.mlit.go.jp/link.html)
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -546,6 +560,27 @@
         - url: https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip
           sha256: ebdad766bacab2a08dc8ae277bc776f37dc5ba3e706adfa1a5bf73db9305d463
           invalid_parcels: []
+    - lg_code: '261009'
+      url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/26100_Shapefile.zip'
+      title: 京都市 固定資産税（土地）地番図データ（2024年1月1日時点、国土交通省変換版）
+      page_url: 'https://data.city.kyoto.lg.jp/dataset/00677/'
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2024-01-01'
+      parts:
+        - url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/26100_Shapefile.zip'
+          sha256: fe5784b439f63cf8f1ee4f632a34cf169cd0ee831d3c6a016b0cf508aa88ba50
+          invalid_parcels:
+            - [京都市北区出雲路俵町, '53-5']
+            - [京都市上京区安楽小路町, '432']
+            - [京都市左京区岩倉三宅町, '392-26']
+            - [京都市山科区椥辻番所ケ口町, '177-3']
+            - [京都市右京区太秦東蜂岡町, '5-1']
+            - [京都市右京区太秦安井松本町, '25-10']
+            - [京都市右京区山ノ内西八反田町, '35']
+            - [京都市右京区鳴滝音戸山町, '4-233']
+            - [京都市伏見区羽束師古川町, '705-2']
+            - [京都市伏見区深草西浦町三丁目, '3-12']
     - lg_code: '403822'
       format: ZIP
       title: 水巻町 登記地番（2026年1月1日時点）
@@ -858,6 +893,8 @@
         sheet: 大字テーブル
         code: 大字コード
         name: 大字名
+    - {lg_code: '261009', town_code: [市区町村名, 大字名, 小字名], town_separator: '', chiban: [地番],
+       non_parcel_prefixes: [道路, 道, 水], wkt_precision: 10}
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー

@@ -151,6 +151,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 築上町の地番参考図は、町が CC BY 4.0 で公開する2026年1月1日時点の筆界図を加工したものです。定義書の大字コード表で町字名を付け、道筆3,692区画、水筆3,076区画、筆界未定地191区画、地番が確認できない54区画を除く70,618行を取り込みます。JGD2000 平面直角座標系第II系から経緯度に変換しました。[築上町の配布元と定義書](https://data.bodik.jp/dataset/406473_chiban20260101)
 
+京都市の地番参考図は、京都市の2024年1月1日時点の固定資産税地番図（CC BY 4.0）をもとにした国土交通省の共通仕様の試作データを取り込みます。先行する `municipal_chibanzu` の京都市も、同じ試作ZIPを使用しています。 [京都市の原典](https://data.city.kyoto.lg.jp/dataset/00677/) [国土交通省の配布元](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
+
 水巻町の地番参考図は、町が CC BY 4.0 で公開する2026年1月1日時点の登記地番を加工したものです。土地キーを同梱の大字界と照合し、地番が「N」の2区画を除く21,028行を取り込みます。JGD2000 平面直角座標系第II系から経緯度に変換し、町字・地番・形状の欠損と無効形状がないことを確認しました。[水巻町の配布元](https://data.bodik.jp/dataset/403822_tk2026)
 
 舟形町の地番参考図は、町が[CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html)で公開する地番参考図を加工したものです。公式の名称字一覧で町字を付け、シェープファイル同梱の座標系定義に従ってJGD2000の平面直角座標第X系から経緯度に変換しています。 [舟形町の配布元](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html)

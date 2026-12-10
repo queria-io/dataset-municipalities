@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：京都市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    京都市の地番参考図は、京都市の[固定資産税（土地）地番図データ](https://data.city.kyoto.lg.jp/dataset/00677/) （2024年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を 国土交通省が[共通仕様の試作データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)に変換し、Queria が加工したものです。 区名・町字名をまとめ、地番のない区画と有効な形状を持たない区画を除き、座標を経緯度に変換しました。 再利用時は、データセットの文書に併載する京都市の利用規約原文とともに出典・加工内容を表示してください。 [国土交通省の利用条件](https://www.mlit.go.jp/link.html)
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Kyoto City, Kyoto Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Kyoto City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [MLIT prototype land-boundary data](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) derived from [Kyoto City's property-tax parcel map](https://data.city.kyoto.lg.jp/dataset/00677/) as of January 1, 2024 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Ward and town names were combined, features without a lot number or a valid shape were removed, and coordinates were converted to longitude and latitude. When reusing the data, credit the sources and modifications and include Kyoto City's original terms provided with this dataset. [MLIT terms of use](https://www.mlit.go.jp/link.html)
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
