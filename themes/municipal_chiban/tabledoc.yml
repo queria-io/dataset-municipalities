@@ -19,6 +19,11 @@ description: '各自治体が公開した「地番参考図」を、共通の列
   [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
 
+  地番参考図は、静岡県のカタログで伊豆の国市が公開する [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
+  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+  同梱の町丁目コード表から大字名を付け、地番が記載された区画の座標を経緯度に変換しています。 市によると、一部の山間部には地番図がありません。
+
+
   東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
   （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
   列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。

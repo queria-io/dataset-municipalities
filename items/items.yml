@@ -50,6 +50,12 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://opendata.pref.shizuoka.jp/dataset/12612.html: >-
+      地番参考図は、静岡県のカタログで伊豆の国市が公開する
+      [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      同梱の町丁目コード表から大字名を付け、地番が記載された区画の座標を経緯度に変換しています。
+      市によると、一部の山間部には地番図がありません。
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -78,6 +84,9 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '222259', url: 'https://opendata.pref.shizuoka.jp/fs/8/5/6/2/6/3/_/_____________R8.1.1________.zip',
+       format: ZIP, title: 伊豆の国市地番図（2026年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12612.html',
+       license: CC BY 4.0, modified: '2026-07-16'}
     - {lg_code: '012343', url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7112/20260101_kitahiroshima_chibanzu_polygon.zip',
        format: ZIP, title: 北広島市 地番図（画地ポリゴン・2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2061.html',
        license: CC BY 4.0}
@@ -175,6 +184,8 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '222259', layer: 固定資産土地, town_code: 大字コード, town_code_width: 3, chiban: [表示文字列], wkt_precision: 10,
+       towns: {member: 町丁目コード.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
        towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
                format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}

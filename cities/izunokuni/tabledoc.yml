@@ -11,7 +11,12 @@ description: '静岡県伊豆の国市が公開している自治体標準オー
 
 
   出典：伊豆の国市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  地番参考図は、静岡県のカタログで伊豆の国市が公開する [伊豆の国市地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12612.html)
+  （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+  同梱の町丁目コード表から大字名を付け、地番が記載された区画の座標を経緯度に変換しています。 市によると、一部の山間部には地番図がありません。'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
