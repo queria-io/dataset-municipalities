@@ -26,7 +26,12 @@ description: '各自治体が公開した「地番参考図」を、共通の列
 
   北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
   （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
-  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。'
+  大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+
+
+  町田市の地番参考図は、町田市が公開する [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html)
+  （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を
+  Queria が加工したものです。 町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。'
 topics:
 - 地番
 - 固定資産税
