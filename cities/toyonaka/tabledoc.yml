@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：豊中市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    豊中市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する [地番参考図（2025年1月1日時点）](https://data.bodik.jp/dataset/272035_chibansanko)を Queria が加工したものです。 地番の原典欄にある町コードを[豊中市の町名表](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c)に対応付け、 数字の本番・枝番・小枝番を収録しました。地番が0の区画と、ハイフンが連続する地番1件を除きました。 同梱定義に従ってJGD2011平面直角座標系第VI系から経緯度に変換し、境界と面積を保てる自己接触の輪郭を補正しました。 市の地番参考図は土地の権利関係の確認や求積には使えません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Toyonaka City, Osaka Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Toyonaka City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Toyonaka City's parcel reference map as of January 1, 2025](https://data.bodik.jp/dataset/272035_chibansanko), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched town codes in the source parcel identifier to the [city's town-name table](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c) and retained numeric main, branch and sub-branch lot numbers. Features numbered zero and one entry with consecutive hyphens were excluded. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VI to longitude and latitude using the supplied projection definition. Self-touching rings were repaired where the boundary and area could be preserved. The reference map cannot be used to establish land rights or calculate areas.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
