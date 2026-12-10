@@ -45,12 +45,16 @@ def download(url: str, format: str = "") -> bytes:
         raise
 
 
-def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str]) -> bytes:
-    """Bundle a verified version of the separately published components."""
+def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str], *,
+                       allow_without_prj: bool = False) -> bytes:
+    """Bundle verified components, requiring a projection unless the caller supplies one."""
     components = {"shp": shp_url, **sidecar_urls}
+    extensions = ("shp", "dbf", "shx")
+    if not allow_without_prj or "prj" in components:
+        extensions += ("prj",)
     bundle = io.BytesIO()
     with zipfile.ZipFile(bundle, "w") as archive:
-        for extension in ("shp", "dbf", "shx", "prj"):
+        for extension in extensions:
             url = components[extension]
             checksum = checksums[extension]
             if extension != "shp":

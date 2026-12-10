@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：中間市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    中間市が公開する[地番図（2026年1月1日時点）](https://data.bodik.jp/dataset/402150_tibanzu) （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。 筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。 [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。 輪郭と面積を保てる自己接触は補正しています。 外字で記録された町名は[市の住居表示別統計表](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5)に従い「大辻町」にそろえました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Nakama City, Fukuoka Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Nakama City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Nakama parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402150_tibanzu), published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria used the town names and lot numbers on the parcel polygons and included numeric lot numbers and their branches. Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html). Self-touching rings were repaired where the boundary and area could be preserved. The name encoded with a private-use character was normalized to 大辻町 using the [city's address statistics](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5).
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
@@ -28,6 +32,7 @@ topics:
 language: ja
 licenses:
 - CC-BY-4.0
+- CC-BY-2.1-JP
 contributors:
 - id: publisher
   title: 中間市

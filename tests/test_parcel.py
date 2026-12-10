@@ -205,6 +205,38 @@ def test_parcel_labels_join_by_official_key_instead_of_point_location(problem, m
         assert [(row["町字"], row["地番"]) for row in result.rows] == [("西町", "1"), ("東町", "2"), ("東町", "2")]
 
 
+@pytest.mark.parametrize("problem, message", [
+    (None, None),
+    ("missing", "No parcel label for 1 distinct keys"),
+    ("orphan", "Invalid parcel label for shape key"),
+    ("duplicate polygon", "Empty or duplicate parcel shape key"),
+])
+def test_parcel_attributes_preserve_multiple_numbers_per_polygon(problem, message):
+    shapes = [["1"], ["1" if problem == "duplicate polygon" else "2"]]
+    data = io.BytesIO(shp_zip(["FUDEID"], shapes))
+    text = "FUDEID,SORTKEY,LABEL\r\n1,100100001,１－イ\r\n1,100100002,２\r\n"
+    if problem != "missing":
+        key = "3" if problem == "orphan" else "2"
+        text += f"{key},所在なし000,他\r\n"
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("地番情報テーブル.txt", text.encode("cp932"))
+    layout = {
+        "layer": "fude",
+        "parcel_label_table": {"member": "地番情報テーブル.txt", "key": "FUDEID"},
+        "town_code": "SORTKEY",
+        "town_code_prefix_width": 4,
+        "towns": {"1001": "今市"},
+        "chiban": ["LABEL"],
+    }
+    if message:
+        with pytest.raises(ValueError, match=message):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "092061", layout=layout)
+    else:
+        result = parcel.judge(ITEM, data.getvalue(), "ZIP", "092061", layout=layout)
+        assert [(row["町字"], row["地番"]) for row in result.rows] == [("今市", "1-イ"), ("今市", "2")]
+        assert result.rows[0]["形状"] == result.rows[1]["形状"]
+
+
 def test_layout_keeps_named_town_components():
     data = shp_zip(
         ["大字コード", "小字コード", "地番"],
@@ -664,7 +696,7 @@ def test_parcel_parts_use_shared_quoted_utf16_lookup_and_part_field_names(monkey
 def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_keys(monkeypatch):
     from scripts import build_city
 
-    def archive(town, number, ring):
+    def archive(town, number, ring, missing_number=None):
         doc = {"type": "FeatureCollection", "features": [
             {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": number},
              "geometry": {"type": "Polygon", "coordinates": [ring]}},
@@ -672,6 +704,10 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
              "geometry": {"type": "Polygon", "coordinates": [[[133, 35], [133.01, 35],
                                                                [133.01, 35.01], [133, 35]]]}},
         ]}
+        if missing_number is not None:
+            doc["features"].append(
+                {"type": "Feature", "properties": {"AZACD": 1, "TIBAN": missing_number}, "geometry": None}
+            )
         zipped = io.BytesIO()
         with zipfile.ZipFile(zipped, "w") as archive:
             archive.writestr("parcel.geojson", json.dumps(doc))
@@ -682,12 +718,12 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
     west = "https://example.test/west.zip"
     files = {
         east: archive("東", "1", [[133, 35], [133.01, 35], [133.01, 35.01], [133, 35]]),
-        west: archive("西", "2", [[133, 35], [133.01, 35.01], [133.01, 35], [133, 35.01], [133, 35]]),
+        west: archive("西", "2", [[133, 35], [133.01, 35.01], [133.01, 35], [133, 35.01], [133, 35]], missing_number="3"),
     }
     parts = [
         {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "invalid_parcels": invalid,
          "layout": {"towns": {"format": "CSV", "member": "towns.csv", "code": "字CD", "name": "字名"}}}
-        for (url, data), invalid in zip(files.items(), [[], [["西", "2"]]], strict=True)
+        for (url, data), invalid in zip(files.items(), [[], [["西", "2"], ["西", "3"]]], strict=True)
     ]
     source = {"lg_code": "332038", "format": "ZIP", "license": "PDL1.0", "page_url": east, "parts": parts}
     layout = {"lg_code": "332038", "town_code": "AZACD", "town_code_width": 5, "chiban": ["TIBAN"]}
@@ -699,10 +735,13 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
         ("東", "1", east), ("東", "10", east), ("西", "10", west),
     ]
     assert [(issue.label, issue.count, issue.original) for issue in result.issues] == [
-        ("parcel_invalid_shape_excluded", 1, west),
+        ("parcel_invalid_shape_excluded", 2, west),
     ]
     parts[1]["invalid_parcels"] = [["西", "10"]]
     with pytest.raises(ValueError, match="Unexpected invalid parcel keys"):
+        build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
+    parts[1].pop("invalid_parcels")
+    with pytest.raises(ValueError, match="Missing parcel rows or town/shape values"):
         build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
 
 
@@ -751,6 +790,52 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
     del files[sidecars["prj"]]
     with pytest.raises(KeyError, match="chibanzu.prj"):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+
+
+def test_separately_published_shapefile_without_prj_requires_crs_and_checked_components(monkeypatch):
+    from shapely import from_wkt
+
+    from scripts import build_city
+
+    base = "https://example.test/parcel."
+    extensions = ("shp", "dbf", "shx")
+    with zipfile.ZipFile(io.BytesIO(shp_zip(["大字名", "地番"], [["中間", "12-3"]], prj=""))) as archive:
+        files = {base + ext: archive.read(f"fude.{ext}") for ext in extensions}
+    checksums = {ext: hashlib.sha256(files[base + ext]).hexdigest() for ext in extensions}
+    source = {
+        "lg_code": "402150", "url": base + "shp", "page_url": base, "format": "SHP", "license": "CC BY 2.1 JP",
+        "shapefile_sidecars": {ext: base + ext for ext in ("dbf", "shx")}, "shapefile_checksums": checksums,
+    }
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source]}
+    monkeypatch.setattr(build_city.read, "download", lambda url, fmt: files[url])
+    monkeypatch.setattr(build_city.read.time, "sleep", lambda seconds: None)
+
+    with pytest.raises(KeyError, match="prj"):
+        build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+
+    source["crs"] = "EPSG:2444"
+    _, result = build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+    [row] = result.rows
+    assert (row["町字"], row["地番"]) == ("中間", "12-3")
+    lng, lat = from_wkt(row["形状"]).centroid.coords[0]
+    assert 130.5 < lng < 130.8 and 32.5 < lat < 33.0
+
+    files[base + "shx"] += b"changed"
+    with pytest.raises(ValueError, match="component checksum changed"):
+        build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+
+
+def test_town_name_replacement_matches_only_the_exact_source_name():
+    town = "大\uE6A1町"
+    data = shp_zip(["大字名", "地番"], [[town, "12-1"], ["七重町", "3"]])
+    layout = {"town_name_replacements": {town: "大辻町"}}
+
+    result = parcel.judge(ITEM, data, "ZIP", "402150", layout=layout)
+
+    assert [(row["町字"], row["_fixes"]) for row in result.rows] == [
+        ("大辻町", ["parcel_town_name_normalized"]), ("七重町", []),
+    ]
+    assert result.issues == [parcel.Issue("parcel_town_name_normalized", column="町字", count=1, fixed=True)]
 
 
 def test_shapefile_with_windows_paths_and_uppercase_extensions():

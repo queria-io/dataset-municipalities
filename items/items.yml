@@ -66,6 +66,45 @@
       数字で地番を表せる筆を収録し、形状をJGD2011平面直角座標系第IX系から経緯度に変換しました。
       輪郭と面積を保てる自己接触は補正し、補正した行にラベルを付けました。
       市が固定資産税の賦課資料として作成した地番配置の参考図です。[宇都宮市の利用規約](https://data.city.utsunomiya.tochigi.jp/terms/)
+    https://www.city.nikko.lg.jp/torikumi/dx/5419.html: >-
+      地番参考図は、日光市の[市地番図データ（2026年1月1日時点）](https://www.city.nikko.lg.jp/torikumi/dx/5419.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆界と同梱の地番情報を市の筆IDで結合し、市の土地データ定義書から大字名を付けました。
+      1つの筆に複数の地番が付く場合はすべて載せ、地番のない区画を除きました。
+      筆の輪郭と面積を保てる場合に自己接触を補正し、座標を経緯度に変換しました。
+    https://data.city.kyoto.lg.jp/dataset/00677/: >-
+      京都市の地番参考図は、京都市の[固定資産税（土地）地番図データ](https://data.city.kyoto.lg.jp/dataset/00677/)
+      （2024年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を
+      国土交通省が[共通仕様の試作データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)に変換し、Queria が加工したものです。
+      区名・町字名をまとめ、地番のない区画と有効な形状を持たない区画を除き、座標を経緯度に変換しました。
+      再利用時は、データセットの文書に併載する京都市の利用規約原文とともに出典・加工内容を表示してください。
+      [国土交通省の利用条件](https://www.mlit.go.jp/link.html)
+    https://data.bodik.jp/dataset/402028_26: >-
+      大牟田市が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/402028_26)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆界に記録されたキーを大字コードと地番に分け、同梱の大字名称を照合しました。
+      地番を数字と枝番で表せる区画を収録しました。原典に座標系定義がないため、地価公示の同じ地番と照合し、世界測地系平面直角第II系から経緯度に変換しました。
+      輪郭と面積を保てる自己接触を補正しています。
+    https://data.bodik.jp/dataset/402150_tibanzu: >-
+      中間市が公開する[地番図（2026年1月1日時点）](https://data.bodik.jp/dataset/402150_tibanzu)
+      （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。
+      [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。
+      輪郭と面積を保てる自己接触は補正しています。
+      外字で記録された町名は[市の住居表示別統計表](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5)に従い「大辻町」にそろえました。
+    https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
+      地番参考図は、国立市の[令和8年1月1日現在の地番図](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆ポリゴンの町字・地番を用い、「地番不明」の区画を除き、座標を経緯度に変換しました。
+    https://data.bodik.jp/dataset/_chibanzu: >-
+      伊賀市が公開する[令和8年地番図](https://data.bodik.jp/dataset/_chibanzu)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      大字名と小字名から町字をそろえ、地番の記載がない区画を除き、世界測地系平面直角第VI系から経緯度に変換しました。
+    https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015: >-
+      地番参考図は、西東京市が東京都オープンデータカタログで公開する
+      [地番図（2026年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆の町字と地番を用い、地番のない道路や水路などの区画を除きました。
+      輪郭と面積を保てる自己接触を補正し、経緯度を小数点以下10桁で出力しました。
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[登記地番データ](https://data.bodik.jp/dataset/403822_tk2026)を Queria が加工したものです。同梱の大字界を使って大字名を付け、土地キーから地番を取り出しました。地番が「N」の区画を除き、座標を経緯度に変換しています。
     https://opendata.pref.saitama.lg.jp/datasets/3782: >-
@@ -242,6 +281,46 @@
       Parcels with numeric lot numbers are included, and coordinates were converted from JGD2011 Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude.
       Queria labeled self-touching rings that were corrected while preserving their boundaries and areas.
       The city prepared the map as a reference for assessing property tax. [City terms of use](https://data.city.utsunomiya.tochigi.jp/terms/)
+    https://www.city.nikko.lg.jp/torikumi/dx/5419.html: >-
+      Queria processed the [Nikko City parcel map as of January 1, 2026](https://www.city.nikko.lg.jp/torikumi/dx/5419.html),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria joined parcel boundaries to the included lot number table by the city's parcel ID and added oaza names from the city's data specification.
+      Every lot number attached to a parcel was retained. Unnumbered areas were omitted.
+      Queria repaired self-touching rings where their boundary and area could be preserved, and converted the coordinates to longitude and latitude.
+    https://data.city.kyoto.lg.jp/dataset/00677/: >-
+      Queria processed the [MLIT prototype land-boundary data](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) derived from
+      [Kyoto City's property-tax parcel map](https://data.city.kyoto.lg.jp/dataset/00677/)
+      as of January 1, 2024 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+      Ward and town names were combined, features without a lot number or a valid shape were removed, and coordinates were converted to longitude and latitude.
+      When reusing the data, credit the sources and modifications and include Kyoto City's original terms provided with this dataset.
+      [MLIT terms of use](https://www.mlit.go.jp/link.html)
+    https://data.bodik.jp/dataset/402028_26: >-
+      Queria processed the [Omuta parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402028_26),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Parcel keys were split into oaza codes and lot numbers, and names were joined from the bundled oaza name layer.
+      Parcels with numeric lot numbers and branch numbers were included. The source files lack a CRS definition.
+      Queria matched official land price points to the same lot numbers and converted the shapes from Japan Plane Rectangular Zone II on a global geodetic datum to longitude and latitude.
+      Self-touching rings were repaired where the boundary and area could be preserved.
+    https://data.bodik.jp/dataset/402150_tibanzu: >-
+      Queria processed the [Nakama parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402150_tibanzu),
+      published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/).
+      Queria used the town names and lot numbers on the parcel polygons and included numeric lot numbers and their branches.
+      Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the
+      [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html).
+      Self-touching rings were repaired where the boundary and area could be preserved.
+      The name encoded with a private-use character was normalized to 大辻町 using the [city's address statistics](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5).
+    https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html: >-
+      Queria processed the [Kunitachi City parcel map as of January 1, 2026](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the town names and lot numbers recorded in the parcel polygons, omitted areas with unknown lot numbers, and converted coordinates to longitude and latitude.
+    https://data.bodik.jp/dataset/_chibanzu: >-
+      Queria processed the [2026 Iga City parcel map](https://data.bodik.jp/dataset/_chibanzu) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria combined the town and subdistrict names, omitted features without lot numbers, and converted Japan Plane Rectangular Coordinate System zone VI to longitude and latitude.
+    https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015: >-
+      Queria processed the [Nishitokyo City parcel map as of January 1, 2026](https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015),
+      published through the Tokyo Open Data Catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the town names and lot numbers recorded in the parcel polygons and excluded unnumbered features such as roads and waterways.
+      Queria repaired self-touching rings where their boundary and area could be preserved and output longitude and latitude to ten decimal places.
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [registered parcel data](https://data.bodik.jp/dataset/403822_tk2026) published by Mizumaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the bundled oaza boundaries to add oaza names and extracted lot numbers from the parcel keys. Features marked N were excluded, and coordinates were converted to longitude and latitude.
     https://opendata.pref.saitama.lg.jp/datasets/3782: >-
@@ -453,6 +532,133 @@
         - url: 'https://www.town.shiriuchi.hokkaido.jp/files/00004900/00004995/013331_tiban_2025.zip'
           sha256: 81fb7accae4ec9bc4ef10d28efcd7994187d9b0ce627614b9d1b8f21eb0f3d3e
           invalid_parcels: []
+    - lg_code: '092011'
+      title: 宇都宮市 地籍図データ（2026年1月1日時点）
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101
+      format: ZIP
+      license: CC BY
+      modified: '2026-03-31'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/85dcff85-23b0-4b30-95cc-c16f02f2bb73/download/01_01.zip
+          sha256: 1fe0df5bfb53f9c44b9b7793762ef1381078f42f18706bf349d9c3e657050b5d
+          invalid_parcels: []
+          layout: {layer: 筆界線01}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/ed7e8f94-a6ca-4005-a2c3-453e94c86d16/download/02_02.zip
+          sha256: 598a0a7d9a93f82195b95675410939379fdd0b8377b0f26567ff026d994fa9d6
+          invalid_parcels: []
+          layout: {layer: 筆界線02}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/e6926520-849d-4c41-9ad4-854961bdfc0a/download/03_03.zip
+          sha256: 72574a273c4d1223f1ba4d50ded070c504f0ccaa31359e1443dc49a150aefea3
+          invalid_parcels: []
+          layout: {layer: 筆界線03}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/dfd6d882-29c8-4c17-988b-05052b534931/download/04_04.zip
+          sha256: 6f999ed65a0a95d463e694899443fc2847b5cebd4771dbe2345c50665ca0abd2
+          invalid_parcels: []
+          layout: {layer: 筆界線04}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/0fe9d862-2de1-4b35-8229-f4b34c9b098f/download/05_05.zip
+          sha256: d9a6ac9240e28f82a0b4fd66b5f9ef0a157462a88725773f52e19a1eeb78c8da
+          invalid_parcels: []
+          layout: {layer: 筆界線05}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/7c41618e-e492-4a2d-919a-87a6b7a22e7b/download/06_06.zip
+          sha256: 3e82ccf10cd715ac941b03b15c4cb15567a86f4f1448ad5c3b74a7898a73ed16
+          invalid_parcels: []
+          layout: {layer: 筆界線06}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/1ceae7a6-3637-484a-adaf-635c2de93a8b/download/07_07.zip
+          sha256: 44cc186e7d55d45d88dea08ceae55e6b6ec5d2ca8ab3af05bc4b8eea2d0ffdc6
+          invalid_parcels: []
+          layout: {layer: 筆界線07}
+    - lg_code: '092061'
+      title: 日光市 市地番図データ（2026年1月1日時点）
+      page_url: https://www.city.nikko.lg.jp/torikumi/dx/5419.html
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-06-18'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://www.city.nikko.lg.jp/section/map.zip
+          sha256: 585f3b2e00071de792367f2065c6844d3dce745710b3d7a24767c501172fa273
+          invalid_parcels: []
+    - lg_code: '261009'
+      url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/26100_Shapefile.zip'
+      title: 京都市 固定資産税（土地）地番図データ（2024年1月1日時点、国土交通省変換版）
+      page_url: 'https://data.city.kyoto.lg.jp/dataset/00677/'
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2024-01-01'
+      parts:
+        - url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/26100_Shapefile.zip'
+          sha256: fe5784b439f63cf8f1ee4f632a34cf169cd0ee831d3c6a016b0cf508aa88ba50
+          invalid_parcels:
+            - [京都市北区出雲路俵町, '53-5']
+            - [京都市上京区安楽小路町, '432']
+            - [京都市左京区岩倉三宅町, '392-26']
+            - [京都市山科区椥辻番所ケ口町, '177-3']
+            - [京都市右京区太秦東蜂岡町, '5-1']
+            - [京都市右京区太秦安井松本町, '25-10']
+            - [京都市右京区山ノ内西八反田町, '35']
+            - [京都市右京区鳴滝音戸山町, '4-233']
+            - [京都市伏見区羽束師古川町, '705-2']
+            - [京都市伏見区深草西浦町三丁目, '3-12']
+    - lg_code: '402028'
+      url: https://data.bodik.jp/dataset/e73098a5-613c-4927-982d-d292994daaee/resource/8972cb3c-4aca-49d1-8480-108a5a253d76/download/2026chizubansankouzu.zip
+      title: 大牟田市 地番参考図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/402028_26
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-08-07'
+      crs: EPSG:6670
+      parts:
+        - url: https://data.bodik.jp/dataset/e73098a5-613c-4927-982d-d292994daaee/resource/8972cb3c-4aca-49d1-8480-108a5a253d76/download/2026chizubansankouzu.zip
+          sha256: 834ef5f610f621aa17471dfef5763fd0d86c6619fb8589961ab5d7e9cf382140
+          invalid_parcels: []
+    - lg_code: '402150'
+      url: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/ac0a03db-42f3-45d9-8bc3-8cf35ed5ce95/download/tochi_poly.shp
+      format: SHP
+      title: 中間市 地番図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/402150_tibanzu
+      license: CC BY 2.1 JP
+      modified: '2026-06-09'
+      crs: EPSG:2444
+      shapefile_sidecars:
+        dbf: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/9574c881-269a-44b2-8c8a-06f5f6ee359a/download/tochi_poly.dbf
+        shx: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/077fa9b7-4e80-4410-82fa-9c8c2aef7a43/download/tochi_poly.shx
+      shapefile_checksums:
+        shp: '13658fad3fb380b74721579815da46d2c709a37035f87132efe644a0f989276b'
+        dbf: '9c174cd4ce276f9e874e4b5bdd1fd88ae626b3fb3e1984adcdf97dd100bb2fc4'
+        shx: '9cda601870e6fd6078ba67d2d68b2c16a63b4a30f4cfaeffd81d9b6509019b5c'
+    - lg_code: '132152'
+      title: 国立市 地番図（2026年1月1日時点）
+      page_url: https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-08-17'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_Chiban_Shape.zip
+          sha256: e4df4f96a8a41bac101d0eb3297e59820ce88dd25430d3f35cec0ba69038b315
+          invalid_parcels: []
+    - lg_code: '242161'
+      title: 伊賀市 令和8年地番図
+      page_url: https://data.bodik.jp/dataset/_chibanzu
+      format: ZIP
+      license: CC BY 4.0
+      crs: 'EPSG:6674'
+      parts:
+        - url: https://data.bodik.jp/dataset/d877c1df-02e1-49ad-8197-2a229ed98314/resource/907c78aa-d420-4e5e-a49b-2f33c954aa28/download/chibanzu.zip
+          sha256: ae3e96dae3c3f952df698e5b2e676c4756f7ed34cc8dc3d47b961bdaeb042e96
+          invalid_parcels: []
+    - lg_code: '132292'
+      title: 西東京市 地番図（2026年1月1日時点）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-07-24'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_Chiban_Shape.zip
+          sha256: 29fc57d43d8e43d151bb4bf564f4098f9c84af13294bf1ea24f6974af5f9ddf2
+          invalid_parcels: []
     - lg_code: '403822'
       url: 'https://data.bodik.jp/dataset/13bfa3f2-b063-4784-9fe3-ce0e7066cf14/resource/c19f3637-fc2f-4fbf-9845-7b9e62f525a0/download/toukitibann.zip'
       format: ZIP
@@ -592,42 +798,6 @@
           sha256: 8172a35529a1971835f166abf0822c7182d54624034f862820d9b691f4b6d5a6
           archive_member: 土地.zip
           invalid_parcels: []
-    - lg_code: '092011'
-      title: 宇都宮市 地籍図データ（2026年1月1日時点）
-      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101
-      format: ZIP
-      license: CC BY
-      modified: '2026-03-31'
-      crs: 'EPSG:6677'
-      parts:
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/85dcff85-23b0-4b30-95cc-c16f02f2bb73/download/01_01.zip
-          sha256: 1fe0df5bfb53f9c44b9b7793762ef1381078f42f18706bf349d9c3e657050b5d
-          invalid_parcels: []
-          layout: {layer: 筆界線01}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/ed7e8f94-a6ca-4005-a2c3-453e94c86d16/download/02_02.zip
-          sha256: 598a0a7d9a93f82195b95675410939379fdd0b8377b0f26567ff026d994fa9d6
-          invalid_parcels: []
-          layout: {layer: 筆界線02}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/e6926520-849d-4c41-9ad4-854961bdfc0a/download/03_03.zip
-          sha256: 72574a273c4d1223f1ba4d50ded070c504f0ccaa31359e1443dc49a150aefea3
-          invalid_parcels: []
-          layout: {layer: 筆界線03}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/dfd6d882-29c8-4c17-988b-05052b534931/download/04_04.zip
-          sha256: 6f999ed65a0a95d463e694899443fc2847b5cebd4771dbe2345c50665ca0abd2
-          invalid_parcels: []
-          layout: {layer: 筆界線04}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/0fe9d862-2de1-4b35-8229-f4b34c9b098f/download/05_05.zip
-          sha256: d9a6ac9240e28f82a0b4fd66b5f9ef0a157462a88725773f52e19a1eeb78c8da
-          invalid_parcels: []
-          layout: {layer: 筆界線05}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/7c41618e-e492-4a2d-919a-87a6b7a22e7b/download/06_06.zip
-          sha256: 3e82ccf10cd715ac941b03b15c4cb15567a86f4f1448ad5c3b74a7898a73ed16
-          invalid_parcels: []
-          layout: {layer: 筆界線06}
-        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/1ceae7a6-3637-484a-adaf-635c2de93a8b/download/07_07.zip
-          sha256: 44cc186e7d55d45d88dea08ceae55e6b6ec5d2ca8ab3af05bc4b8eea2d0ffdc6
-          invalid_parcels: []
-          layout: {layer: 筆界線07}
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -854,6 +1024,213 @@
           '000006': 字元町
           '000007': 字涌元
           '000008': 字小谷石
+    - lg_code: '092011'
+      town_code: SYO_CHO_CD
+      town_code_width: 4
+      chiban: [SYO_HON, SYO_EDA, SYO_KOEDA]
+      chiban_zero_padding: true
+      parcel_number_pattern: '[1-9][0-9]*(?:-[1-9][0-9]*){0,2}'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/f06facb1-da83-40cc-9291-d8eb647b65c7/download/00_.zip
+        sha256: 9a1a8ab2f9e2136d26024d296ded3247619204cce0e097e5cc0e63189a4623b4
+        format: ZIP
+        layer: 大字界
+        code: CYO_CD
+        name: CYO_MEI
+    - lg_code: '092061'
+      layer: 筆界
+      parcel_label_table: {member: 地番情報テーブル.txt, key: FUDEID}
+      town_code: SORTKEY
+      town_code_prefix_width: 4
+      chiban: [LABEL]
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns:
+        # 大字コード一覧（2026年1月1日時点）
+        # https://www.city.nikko.lg.jp/material/files/group/1/tochidate_teigisyo.pdf
+        names:
+          '1001': 今市
+          '1002': 瀬川
+          '1003': 平ケ崎
+          '1004': 千本木
+          '1005': 下ノ内
+          '1006': 室瀬
+          '1007': 吉沢
+          '1008': 土沢
+          '1009': 瀬尾
+          '1010': 今市本町
+          '1011': 並木町
+          '1012': 駅間ＪＲ今市区画整理
+          '1013': 中央町
+          '1101': 文挾町
+          '1102': 小倉
+          '1103': 小代
+          '1104': 長畑
+          '1105': 明神
+          '1106': 板橋
+          '1107': 手岡
+          '1108': 岩崎
+          '1109': 富岡
+          '1110': 武子
+          '1111': 板荷
+          '1201': 大桑町
+          '1202': 川室
+          '1203': 大渡
+          '1204': 町谷
+          '1205': 轟
+          '1206': 芹沼
+          '1207': 豊田
+          '1208': 倉ケ崎新田
+          '1209': 倉ケ崎
+          '1210': 小百
+          '1211': 原宿
+          '1212': 佐下部
+          '1213': 栗原
+          '1214': 高柴
+          '1301': 大沢町
+          '1302': 水無
+          '1303': 森友
+          '1304': 荊沢
+          '1305': 針貝
+          '1306': 大室
+          '1307': 薄井沢
+          '1308': 根室
+          '1309': 山口
+          '1310': 猪倉
+          '1311': 木和田島
+          '1401': 塩野室町
+          '1402': 矢野口
+          '1403': 沢又
+          '1404': 沓掛
+          '1405': 嘉多蔵
+          '1406': 小林
+          '1407': 宮山田
+          '2010': 上鉢石町
+          '2020': 中鉢石町
+          '2030': 下鉢石町
+          '2040': 稲荷町一丁目
+          '2050': 稲荷町二丁目
+          '2060': 稲荷町三丁目
+          '2070': 御幸町
+          '2080': 石屋町
+          '2090': 松原町
+          '2100': 相生町
+          '2110': 東和町
+          '2120': 若杉町
+          '2130': 宝殿
+          '2140': 安川町
+          '2150': 匠町
+          '2160': 本町
+          '2170': 山内
+          '2180': 萩垣面
+          '2190': 花石町
+          '2200': 久次良町
+          '2210': 清滝安良沢町
+          '2220': 清滝和の代町
+          '2230': 清滝桜ケ丘町
+          '2240': 清滝丹勢町
+          '2250': 清滝中安戸町
+          '2260': 清滝新細尾町
+          '2270': 清滝町
+          '2280': 清滝一丁目
+          '2290': 清滝二丁目
+          '2300': 清滝三丁目
+          '2310': 清滝四丁目
+          '2320': 細尾町
+          '2330': 中宮祠
+          '2340': 湯元
+          '2350': 所野
+          '2360': 七里
+          '2370': 野口
+          '2380': 和泉
+          '2390': 山久保
+          '2400': 日光
+          '2410': 丹勢
+          '3010': 南小来川
+          '3020': 宮小来川
+          '3030': 東小来川
+          '3040': 中小来川
+          '3050': 西小来川
+          '3060': 滝ケ原
+          '4001': 川治温泉川治
+          '4002': 川治温泉高原
+          '4003': 藤原
+          '4004': 鬼怒川温泉滝
+          '4005': 鬼怒川温泉大原
+          '4006': 小佐越
+          '4007': 柄倉
+          '4008': 高徳
+          '4009': 横川
+          '4010': 上三依
+          '4011': 中三依
+          '4012': 芹沢
+          '4013': 独鈷沢
+          '4014': 五十里
+          '4015': 川治温泉滝
+          '4016': 高原
+          '5001': 足尾町本山
+          '5002': 足尾町愛宕下
+          '5003': 足尾町赤倉
+          '5004': 足尾町南橋
+          '5005': 足尾町深沢
+          '5006': 足尾町上間藤
+          '5007': 足尾町上の平
+          '5008': 足尾町下間藤
+          '5009': 足尾町下向
+          '5010': 足尾町森前
+          '5011': 足尾町原レ
+          '5012': 足尾町下タ平
+          '5013': 足尾町下ノ平
+          '5014': 足尾町掛水
+          '5015': 足尾町道下
+          '5016': 足尾町島根
+          '5017': 足尾町向原
+          '5018': 足尾町赤沢
+          '5019': 足尾町松原
+          '5020': 足尾町通洞
+          '5021': 足尾町砂畑
+          '5022': 足尾町中才
+          '5023': 足尾町遠下
+          '5030': 足尾町
+          '6010': 黒部
+          '6020': 土呂部
+          '6030': 湯西川
+          '6040': 西川
+          '6050': 日向
+          '6060': 日蔭
+          '6070': 上栗山
+          '6075': 若間
+          '6080': 野門
+          '6090': 川俣
+    - {lg_code: '261009', town_code: [市区町村名, 大字名, 小字名], town_separator: '', chiban: [地番],
+       non_parcel_prefixes: [道路, 道, 水], wkt_precision: 10}
+    - lg_code: '402028'
+      layer: R8.1.1時点_大牟田市地番参考図（1_筆界）
+      town_code: KEYCODE
+      chiban: [KEYCODE]
+      town_chiban_separator: '-'
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        format: ZIP
+        layer: R8.1.1時点_大牟田市地番参考図（5_大字名称）
+        code: OOAZACODE
+        name: OOAZANAME
+    - lg_code: '402150'
+      layer: parcel
+      town_code: 大字名
+      chiban: [地番]
+      town_name_replacements: {"大\uE6A1町": 大辻町}
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+    - {lg_code: '132152', layer: 固定資産筆_評価分割解除, town_code: 大字コード, chiban: [表示文字列]}
+    - {lg_code: '242161', layer: chibanzu, town_code: [大字名, 小字名], town_separator: 字,
+       town_chome_without_separator: true, chiban: [地番], wkt_precision: 10}
+    - {lg_code: '132292', layer: 土地課税エリア, town_code: ooaza, chiban: [Chiban], wkt_precision: 10, repair_self_touching_rings: true}
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー
@@ -1090,21 +1467,6 @@
     - {lg_code: '282103', layer: TOCHI, town_code: ATR1, town_code_width: 4, chiban: [TXTCODE1], wkt_precision: 12,
        remove_degenerate_holes: true, towns: {format: ZIP, layer: OOAZA, code: ATR1, name: NAME}}
     - {lg_code: '132098', town_code: NAME, chiban: [CHIBAN], wkt_precision: 10, repair_self_touching_rings: true}
-    - lg_code: '092011'
-      town_code: SYO_CHO_CD
-      town_code_width: 4
-      chiban: [SYO_HON, SYO_EDA, SYO_KOEDA]
-      chiban_zero_padding: true
-      parcel_number_pattern: '[1-9][0-9]*(?:-[1-9][0-9]*){0,2}'
-      wkt_precision: 10
-      repair_self_touching_rings: true
-      towns:
-        url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/f06facb1-da83-40cc-9291-d8eb647b65c7/download/00_.zip
-        sha256: 9a1a8ab2f9e2136d26024d296ded3247619204cce0e097e5cc0e63189a4623b4
-        format: ZIP
-        layer: 大字界
-        code: CYO_CD
-        name: CYO_MEI
     - {lg_code: '132110', layer: 固定資産土地, town_code: 字コード, town_code_width: 3, wkt_precision: 8,
        chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4],
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
