@@ -1,0 +1,104 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: イベント一覧（標準形式、全国の自治体）
+  en: Event List (standard format, all municipalities)
+description:
+  ja: |-
+    各自治体が公開した「イベント一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一したものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+    元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+    全国の都道府県・市区町村の行をまとめたテーブルです。
+  en: |-
+    This table has the "Event List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments". The corrections that Queria made are recorded for each row in the corrections column as label codes. The meaning of each label is in the label table of open_data_coverage.
+
+    When the original file differs greatly from the format of the specification, the table has no rows.
+
+    This table combines the rows of all prefectures and municipalities across Japan.
+topics:
+- 自治体標準オープンデータセット
+- イベント一覧
+columns:
+- name: 全国地方公共団体コード
+- name: 法人番号
+- name: ID
+- name: 地方公共団体名
+- name: イベント名
+- name: 言語コード
+- name: イベント通称
+- name: サブタイトル
+- name: イベント名_カナ
+- name: イベント名_英語
+- name: コンテンツURL
+- name: 状態
+- name: キーワード
+- name: タグ
+- name: 対象となる産業
+- name: 開催パターン
+- name: 開始日
+- name: 終了日
+- name: 開始時間
+- name: 終了時間
+- name: 開始日時特記事項
+- name: 所要時間
+- name: 掲載開始日
+- name: 掲載終了日
+- name: 概要
+- name: 説明
+- name: サブイベント
+- name: イベント種類
+- name: 料金(基本)
+- name: 料金(詳細)
+- name: 連絡先名称
+- name: 連絡先電話番号
+- name: 連絡先内線番号
+- name: 主催者
+- name: 共催団体
+- name: 関連組織
+- name: 対象者
+- name: 対象者備考
+- name: 場所名称
+- name: 集合（受付）場所
+- name: 所在地_全国地方公共団体コード
+- name: 町字ID
+- name: 所在地_連結表記
+- name: 所在地_都道府県
+- name: 所在地_市区町村
+- name: 所在地_町字
+- name: 所在地_番地以下
+- name: 建物名等(方書)
+- name: 緯度
+- name: 経度
+- name: アクセス方法
+- name: 駐車場情報
+- name: 駐車場料金
+- name: 駐輪場情報
+- name: Web開催
+- name: Web開催URL
+- name: ツール・環境
+- name: 定員
+- name: 定員備考
+- name: 料金種別
+- name: 決済種別
+- name: 外国語対応
+- name: 外国語対応備考
+- name: 開催条件
+- name: 参加申込終了日
+- name: 参加申込終了時間
+- name: 参加申込方法
+- name: 申込開始日
+- name: 申込開始時刻
+- name: 申込URL
+- name: URL
+- name: 授乳室
+- name: おむつ替えコーナー
+- name: 飲食可否
+- name: ベビーカー貸出
+- name: ベビーカー利用
+- name: 画像
+- name: 画像_ライセンス
+- name: 備考
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

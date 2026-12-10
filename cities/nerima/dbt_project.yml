@@ -6,6 +6,9 @@ model-paths: ["models", "city_models"]
 macro-paths: ["../../shared/macros", "macros"]
 test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   nerima:
     +database: nerima
@@ -25,7 +28,7 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
-    bosai:
+    disaster_prevention:
       raw:
         +materialized: ephemeral
       stg:

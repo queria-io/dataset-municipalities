@@ -2,8 +2,6 @@
    pipelines/labour_force_activity.py が
    data/labour_force_activity/source.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_force_activity/source.ndjson',

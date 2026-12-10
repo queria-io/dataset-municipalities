@@ -48,8 +48,12 @@
   fixable: true
   requirement: 共通コード
 - code: parcel_town_unmapped
-  text: 原典の町字コード表で「{column}」を特定できない筆を {count} 件除きました
+  text: 原典から「{column}」を特定できない筆を {count} 件除きました
   fixable: false
+  requirement: 項目の統一
+- code: parcel_town_filled
+  text: 過去の地番図で地番と形状が一致する筆の「{column}」を {count} 件補いました
+  fixable: true
   requirement: 項目の統一
 - code: invalid_lg_code
   text: 「{column}」に全国地方公共団体コードとして読めない値があります（{count} 件）
@@ -82,6 +86,10 @@
   requirement: 項目の統一
 - code: parcel_ring_repaired
   text: 筆の輪郭に自己交差があります（{count} 件）。Queria は輪郭と面積を保って内側のリングを分離しました
+  fixable: true
+  requirement: 項目の統一
+- code: parcel_nested_shell_repaired
+  text: 筆の輪郭に入れ子があります（{count} 件）。Queria は元の境界線を保ち、内側の輪郭を穴として扱いました
   fixable: true
   requirement: 項目の統一
 - code: parcel_degenerate_hole_removed

@@ -1,8 +1,10 @@
 description: >-
   地番参考図の原典は魚津市が公開する令和8年1月1日時点の地番参考図
   (https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403) です。
-  Queria が列と座標形式を共通の仕様にそろえました。
+  Queria が列と座標形式を共通の仕様に統一しました。
   自己交差する輪郭は、境界線と面積を維持できる場合に外側と内側のリングへ分けています。
   公共データ利用規約1.0と配布ページに記載された市の利用条件が適用されます。
 licenses:
 - JP-PDL-1.0
+description_en: >-
+  The original of the parcel number reference map is the one as of January 1, Reiwa 8, published by Uozu City (https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403). Queria standardized the columns and the coordinate format to a common specification. A self-intersecting contour is split into an outer ring and inner rings when the boundary line and the area can be maintained. The Public Data License 1.0 and the city's terms of use on the distribution page apply.

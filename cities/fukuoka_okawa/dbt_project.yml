@@ -5,6 +5,9 @@ profile: "fukuoka_okawa"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   fukuoka_okawa:
     +database: fukuoka_okawa

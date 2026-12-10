@@ -1,8 +1,6 @@
 {# 自治体標準ODS「ゴミ集積所一覧」の生データ。
    pipelines/ods.py が日野市公開の CSV を標準キーに正規化して data/ods/garbage_collection_place.ndjson に保存する。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/ods/garbage_collection_place.ndjson',

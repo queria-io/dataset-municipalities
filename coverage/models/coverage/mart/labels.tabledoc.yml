@@ -1,0 +1,22 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 定義書との違いのラベル
+  en: Labels of differences from the specification
+description:
+  ja: |-
+    定義書との違いの種類です。1 行が 1 つのラベルです。text の { } の中には、判定のたびに列名や件数が入ります。
+
+    requirement は、整理されたオープンデータの 4 要件（レコードの単位・項目の統一・共通コード・バージョン）のどれに当たるかです。共通コードの違いは段階 2 と 3 を分け、それ以外の違い（バージョンを除く）は段階 1 にします。
+  en: |-
+    The kinds of differences from the specification. Each row is one label. The part of text inside { } is filled with column names or counts at each check.
+
+    requirement is which of the four requirements of organized open data it corresponds to (unit of records, uniformity of items, common codes, and version). A difference in common codes separates stage 2 from stage 3, and any other difference (except the version) puts the file at stage 1.
+columns:
+  - name: label
+    title: ラベルのコード
+  - name: text
+    title: 文言
+  - name: fixable
+    title: Queria が直せるか
+  - name: requirement
+    title: 4 要件のどれか

@@ -1,11 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 定義書との違い
-description: |-
-  公開されたファイルを定義書と照らして見つけた違いです。1 行が 1 件の違いです。文言はラベルごとに決まっていて、列名と件数だけが変わります。
+title:
+  ja: 定義書との違い
+  en: Differences from the specification
+description:
+  ja: |-
+    公開されたファイルを定義書と照らして見つけた違いです。1 行が 1 件の違いです。文言はラベルごとに決まっていて、列名と件数だけが変わります。
 
-  fixed が true の違いは、Queria が ods スキーマのテーブルで直しています。元のファイルは変えていません。
+    fixed が true の違いは、Queria が ods スキーマのテーブルで直しています。元のファイルは変えていません。
+  en: |-
+    The differences found by comparing the published file with the specification. Each row is one difference. The wording is fixed for each label, and only the column names and counts change.
+
+    For a difference with fixed set to true, Queria corrected it in the table of the ods schema. The original file is not changed.
 columns:
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: item

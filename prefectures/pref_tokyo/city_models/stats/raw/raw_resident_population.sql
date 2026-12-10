@@ -4,8 +4,6 @@
    data/resident_population/resident_population.ndjson に保存する。
    取り込んだ月と取得元 URL は raw_resident_population_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/resident_population/resident_population.ndjson',

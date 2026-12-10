@@ -52,7 +52,7 @@ def main() -> None:
         city_count, = con.execute("SELECT count(*) FROM city.ods.residential_address").fetchone()
         national_count, matching_count, source_date = con.execute(
             """SELECT count(*), count(*) FILTER (WHERE source_version = ?), min(source_date)
-               FROM national.main.residential_address WHERE source_dataset = ?""",
+               FROM national.ods.residential_address WHERE source_dataset = ?""",
             [city_version, CITY],
         ).fetchone()
         if not city_count or (national_count, matching_count) != (city_count, city_count):
@@ -61,7 +61,7 @@ def main() -> None:
             """SELECT * FROM city.ods.residential_address
                EXCEPT ALL
                SELECT * EXCLUDE (source_dataset, source_version)
-               FROM national.main.residential_address WHERE source_dataset = ?
+               FROM national.ods.residential_address WHERE source_dataset = ?
                LIMIT 1""",
             [CITY],
         ).fetchone()

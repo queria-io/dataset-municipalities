@@ -1,4 +1,6 @@
 description: >-
   たつの市が CC BY 4.0 で公開する地番参考図
   (https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html)
-  の土地筆と大字・小字の対応表を結合し、Queria が列と座標形式をそろえました。
+  の土地筆と大字・小字の対応表を結合し、Queria が列と座標形式を統一しました。
+description_en: >-
+  Queria joined the land parcels of the parcel number reference map that Tatsuno City publishes under CC BY 4.0 (https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html) with the correspondence table of oaza and koaza, and standardized the columns and the coordinate format.

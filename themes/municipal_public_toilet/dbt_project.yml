@@ -5,11 +5,14 @@ profile: "municipal_public_toilet"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   municipal_public_toilet:
     +database: municipal_public_toilet
     +materialized: table
-    main:
+    ods:
       raw:
         +materialized: ephemeral
       stg:

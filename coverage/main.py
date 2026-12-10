@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import registry  # noqa: E402
+from municipalities import published, registry  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -72,11 +72,17 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
 
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
     cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
-    for table in ("checks.coverage", "checks.issue", "checks.source"):
-        union = " UNION ALL BY NAME ".join(f"SELECT * FROM {d}.{table}" for d in cities)
-        name = table.replace(".", "_")
-        con.execute(f"COPY ({union}) TO '{BUILD}/{name}.parquet' (FORMAT parquet)")
-        log.info("%s: %d cities", table, len(cities))
+    tables = ("coverage", "issue", "source")
+    columns = published.columns(con, "checks", tables)
+    for table in tables:
+        union = " UNION ALL BY NAME ".join(
+            published.select_with_renames(
+                f"{city}.checks.{table}", columns[(city, table)], {"lg_code": "local_government_code"},
+            )
+            for city in cities
+        )
+        con.execute(f"COPY ({union}) TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
+        log.info("checks.%s: %d cities", table, len(cities))
 
 
 def main() -> None:

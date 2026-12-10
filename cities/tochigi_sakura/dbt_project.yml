@@ -5,6 +5,9 @@ profile: "tochigi_sakura"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   tochigi_sakura:
     +database: tochigi_sakura

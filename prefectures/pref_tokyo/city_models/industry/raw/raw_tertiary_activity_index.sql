@@ -3,8 +3,6 @@
    業種 × 月 × 指数の種類の縦持ちに直して data/tertiary_activity_index/tertiary_activity_index.ndjson
    に保存する。取得元 URL は raw_tertiary_activity_index_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/tertiary_activity_index/tertiary_activity_index.ndjson',

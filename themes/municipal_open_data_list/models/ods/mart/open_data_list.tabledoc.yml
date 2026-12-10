@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: オープンデータ一覧（標準形式、全国の自治体）
+  en: Open Data List (standard format, all municipalities)
+description:
+  ja: |-
+    各自治体が公開した「オープンデータ一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一したものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。ラベルの意味は open_data_coverage の label テーブルにあります。
+
+    元のファイルが定義書の形式から大きく外れているときは、行がありません。
+
+    全国の都道府県・市区町村の行をまとめたテーブルです。
+  en: |-
+    This table has the "Open Data List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments". The corrections that Queria made are recorded for each row in the corrections column as label codes. The meaning of each label is in the label table of open_data_coverage.
+
+    When the original file differs greatly from the format of the specification, the table has no rows.
+
+    This table combines the rows of all prefectures and municipalities across Japan.
+topics:
+- 自治体標準オープンデータセット
+- オープンデータ一覧
+columns:
+- name: データセット_ID
+- name: 全国地方公共団体コード
+- name: 地方公共団体名
+- name: データセット_タイトル
+- name: データセット_サブタイトル
+- name: データセット_概要
+- name: データセット_キーワード
+- name: データセット_分類
+- name: データセット_ユニバーサルメニュー
+- name: データセット_公開日
+- name: データセット_最終更新日
+- name: データセット_バージョン
+- name: データセット_言語
+- name: データセット_URL
+- name: データセット_更新頻度
+- name: データセット_準拠する標準
+- name: データセット_関連ドキュメント
+- name: データセット_来歴情報
+- name: データセット_対象地域
+- name: データセット_対象期間
+- name: データセット_作成者
+- name: データセット_連絡先名称
+- name: データセット_連絡先メールアドレス
+- name: データセット_連絡先電話番号
+- name: データセット_連絡先内線番号
+- name: データセット_連絡先FormURL
+- name: データセット_連絡先備考（その他、SNSなど）
+- name: データセット_備考
+- name: ファイル_ID
+- name: ファイル_タイトル
+- name: ファイル_アクセスURL
+- name: ファイル_ダウンロードURL
+- name: ファイル_説明
+- name: ファイル形式
+- name: ファイル_ライセンス
+- name: ファイル_ステータス
+- name: ファイル_サイズ
+- name: ファイル_公開日
+- name: ファイル_最終更新日
+- name: ファイル_利用規約
+- name: ファイル_関連ドキュメント
+- name: ファイル_言語
+- name: ファイル_準拠する標準
+- name: ファイル_API対応有無
+- name: ファイル_著作権表記
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

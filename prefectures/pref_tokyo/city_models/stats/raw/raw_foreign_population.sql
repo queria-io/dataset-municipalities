@@ -4,8 +4,6 @@
    data/foreign_population/foreign_population.ndjson に保存する。
    取得元 URL は raw_foreign_population_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/foreign_population/foreign_population.ndjson',

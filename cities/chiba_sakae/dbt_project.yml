@@ -5,6 +5,9 @@ profile: "chiba_sakae"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
 models:
   chiba_sakae:
     +database: chiba_sakae

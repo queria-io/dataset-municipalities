@@ -1,14 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: municipal_food_business
-title: 食品等営業許可・届出一覧（全国の自治体）
-description: '各自治体が公開した「食品等営業許可・届出一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びにそろえ、全国分を 1
-  つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
+title:
+  ja: 食品等営業許可・届出一覧（全国の自治体）
+  en: Food Business License and Notification List (all municipalities)
+description:
+  ja: |-
+    各自治体が公開した「食品等営業許可・届出一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一し、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
 
+    どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
-  どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
+    出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+  en: |-
+    A dataset that combines the "Food Business License and Notification List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
+    Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
-  出典：各自治体が公開したオープンデータ（行ごとの URL は「出典URL」の列にあります）。Queria が加工したものです。'
+    Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

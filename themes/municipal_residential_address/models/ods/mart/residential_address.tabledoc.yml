@@ -1,0 +1,47 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住居表示（全国の市区町村）
+  en: Residential Address Indication (Juko Hyoji) (all municipalities)
+description:
+  ja: 自治体が公開する住居表示台帳から、住居番号に対応する地点と、街区を照合するための形状をまとめたテーブルです。 収録している自治体は local_government_code、利用した市区町村データセットのバージョンは source_version で確認できます。
+  en: A table of the points that correspond to residence numbers and the shapes used to match blocks, taken from the residential address indication registers that municipalities publish. The municipalities included are in local_government_code, and the version of the municipality dataset used is in source_version.
+topics:
+- 住所
+- 住居番号
+- GIS
+- 住居表示
+columns:
+- name: local_government_code
+  description: 全国地方公共団体コード（例：131148 は東京都中野区）
+- name: town_name
+  description: 自治体資料の町名・丁目（例：中野一丁目）
+- name: block_number
+  description: 住居表示の街区符号（例：住所が中野一丁目1番2号なら1）
+- name: residence_number
+  description: 住居表示の住居番号の本番（例：住所が中野一丁目1番2号なら2）
+- name: residence_branch_number
+  description: 住居番号の枝番（例：2号の3なら3）。枝番が無いときはNULL
+- name: longitude
+  description: 住居番号点の経度（JGD2011・十進度）
+- name: latitude
+  description: 住居番号点の緯度（JGD2011・十進度）
+- name: source_block_id
+  description: 自治体資料内で街区の形状と住居番号点を対応付ける識別子
+- name: frontage_hull_wkt
+  description: 街区の照合に使う点の凸包（WKT）
+- name: frontage_hull_crs
+  description: 街区の凸包の座標参照系（例：EPSG:6677）
+- name: candidate_town_names
+  description: 台帳上の街区に対応しうる町名・丁目の候補
+- name: source_url
+  description: この行を作るために利用した自治体資料の公開ページ
+- name: license
+  description: 自治体資料の利用条件
+- name: license_url
+  description: 自治体資料の利用条件を確認できるページ
+- name: source_date
+  description: 自治体資料から読み取った基準日
+- name: source_dataset
+  description: この行を取得した市区町村のQueriaデータセット（例：tokyo_nakano）
+- name: source_version
+  description: 集約時に読んだ市区町村データセットのFDLバージョンID

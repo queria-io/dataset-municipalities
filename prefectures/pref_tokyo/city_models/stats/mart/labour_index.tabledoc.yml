@@ -1,14 +1,26 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 毎月勤労統計調査 規模・産業別の賃金・労働時間・雇用指数
-description: |-
-  毎月勤労統計調査（地方調査）の、東京都の名目賃金指数・実質賃金指数・労働時間指数・常用雇用指数です。1 行が 1 指数・年・月（または年平均）・事業所規模・産業で、2013 年からです。
+title:
+  ja: 毎月勤労統計調査 規模・産業別の賃金・労働時間・雇用指数
+  en: "Monthly Labour Survey: wage, working hours, and employment indices by establishment size and industry"
+description:
+  ja: |-
+    毎月勤労統計調査（地方調査）の、東京都の名目賃金指数・実質賃金指数・労働時間指数・常用雇用指数です。1 行が 1 指数・年・月（または年平均）・事業所規模・産業で、2013 年からです。
 
-  - 指数の種類は 9 つです。名目賃金指数（現金給与総額・きまって支給する給与・所定内給与）、実質賃金指数（現金給与総額・きまって支給する給与）、労働時間指数（総実労働時間・所定内労働時間・所定外労働時間）、常用雇用指数
-  - 指数の基準年は年によって違います（2013〜2016 年は 2010 年、2017〜2021 年は 2015 年、2022 年からは 2020 年を 100 とする）。基準年が違う年の指数どうしは比べられません。年をまたぐ変化は前年比・前年同月比を使ってください
-  - 実質賃金指数は、名目賃金指数を東京都区部の消費者物価指数（帰属家賃を除く総合。年報によっては持家の帰属家賃を除く総合）で割った値です
-  - 前年比・前年同月比は原典の値です。2015 年（常用雇用指数を除く）と 2024 年の値は、前年の指数から計算した値と一致しません。2024 年は前年の値をベンチマーク更新後の参考値に置き換えて計算されています
-  - 事業所規模の「5人以上」は「30人以上」の事業所を含みます
-  - 産業は調査産業計と大分類の 17 区分です（2017〜2021 年は鉱業が無く 16 区分）
+    - 指数の種類は 9 つです。名目賃金指数（現金給与総額・きまって支給する給与・所定内給与）、実質賃金指数（現金給与総額・きまって支給する給与）、労働時間指数（総実労働時間・所定内労働時間・所定外労働時間）、常用雇用指数
+    - 指数の基準年は年によって違います（2013〜2016 年は 2010 年、2017〜2021 年は 2015 年、2022 年からは 2020 年を 100 とする）。基準年が違う年の指数どうしは比べられません。年をまたぐ変化は前年比・前年同月比を使ってください
+    - 実質賃金指数は、名目賃金指数を東京都区部の消費者物価指数（帰属家賃を除く総合。年報によっては持家の帰属家賃を除く総合）で割った値です
+    - 前年比・前年同月比は原典の値です。2015 年（常用雇用指数を除く）と 2024 年の値は、前年の指数から計算した値と一致しません。2024 年は前年の値をベンチマーク更新後の参考値に置き換えて計算されています
+    - 事業所規模の「5人以上」は「30人以上」の事業所を含みます
+    - 産業は調査産業計と大分類の 17 区分です（2017〜2021 年は鉱業が無く 16 区分）
+  en: |-
+    The nominal wage index, real wage index, working hours index, and regular employment index of Tokyo, from the Monthly Labour Survey (local survey). Each row is one index, year, month (or annual average), establishment size, and industry, starting in 2013.
+
+    - There are 9 types of index: the nominal wage index (total cash earnings, scheduled cash earnings, contractual cash earnings), the real wage index (total cash earnings, scheduled cash earnings), the working hours index (total hours worked, scheduled hours worked, non-scheduled hours worked), and the regular employment index
+    - The base year of the index differs by year (2010 = 100 for 2013 to 2016, 2015 = 100 for 2017 to 2021, and 2020 = 100 from 2022). Indices of years with different base years cannot be compared. For changes across years, use the change from the previous year or from the same month of the previous year
+    - The real wage index is the nominal wage index divided by the consumer price index of the Tokyo wards area (all items excluding imputed rent; in some annual reports, all items excluding imputed rent of owner-occupied housing)
+    - The change from the previous year or the same month of the previous year is the value of the original. The values of 2015 (except for the regular employment index) and 2024 do not match the values calculated from the previous year's index. For 2024, the calculation replaces the previous year's value with the reference value after the benchmark update
+    - The "5 or more" establishment size includes the "30 or more" establishments
+    - The industries are the total of the surveyed industries and the 17 major categories (16 categories for 2017 to 2021, which have no mining)
 topics:
   - 東京都
   - 毎月勤労統計

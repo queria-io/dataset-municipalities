@@ -4,8 +4,6 @@
    同じ四半期の値が複数の表に載るので、report_year・report_quarter（どの年・四半期の表か）を残している。
    取得元 URL は raw_labour_force_unemployment_rate_quarterly_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_force_unemployment_rate_quarterly/labour_force_unemployment_rate_quarterly.ndjson',

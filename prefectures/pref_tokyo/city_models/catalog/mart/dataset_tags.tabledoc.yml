@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: データセットタグ
-description: 東京都オープンデータカタログのデータセットとタグの対応です。「自治体標準オープンデータセット」などのタグでデータセットを絞り込めます。
+title:
+  ja: データセットタグ
+  en: Dataset tags
+description:
+  ja: |-
+    東京都オープンデータカタログのデータセットとタグの対応です。「自治体標準オープンデータセット」などのタグでデータセットを絞り込めます。
+  en: |-
+    The correspondence between the datasets of the Tokyo Open Data Catalog and their tags. You can filter datasets with tags such as "Standard Open Dataset for Local Governments" (自治体標準オープンデータセット).
 topics:
   - 東京都
   - オープンデータ

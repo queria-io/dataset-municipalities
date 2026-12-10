@@ -4,8 +4,6 @@
    同じ年の値が複数の年の表に載るので、report_year（どの年の表か）を残している。
    取得元 URL は raw_labour_force_unemployment_rate_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_force_unemployment_rate/labour_force_unemployment_rate.ndjson',

@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 世帯と人口（年齢別）
-description: |-
-  練馬区が公開する「世帯と人口（年齢別）」です。住民基本台帳による 1 歳刻みの人口を月次で持ち、1 行が調査年月 × 年齢 × 性別です。2017 年 4 月からです。
+title:
+  ja: 世帯と人口（年齢別）
+  en: Households and population by age
+description:
+  ja: |-
+    練馬区が公開する「世帯と人口（年齢別）」です。住民基本台帳による 1 歳刻みの人口を月次で持ち、1 行が調査年月 × 年齢 × 性別です。2017 年 4 月からです。
 
-  - 総計と年齢不詳の行を含みます。年齢を足すときは is_total = false で絞ってください
-  - 2021 年 10〜12 月と 2024 年 6 月は原典に無く、行がありません
-  - 2026 年 6 月は性別の「合計」の行が無く、男性と女性だけです
+    - 総計と年齢不詳の行を含みます。年齢を足すときは is_total = false で絞ってください
+    - 2021 年 10〜12 月と 2024 年 6 月は原典に無く、行がありません
+    - 2026 年 6 月は性別の「合計」の行が無く、男性と女性だけです
+  en: |-
+    The "Households and Population (by Age)" published by Nerima Ward. It has the monthly population by single year of age from the resident register, and each row is one survey month, age, and sex. It starts in April 2017.
+
+    - Includes rows for the total and for unknown age. When you add up ages, filter with is_total = false
+    - October to December 2021 and June 2024 are not in the original and have no rows
+    - June 2026 has no "total" row for sex, only male and female
 topics:
   - 練馬区
   - 東京都

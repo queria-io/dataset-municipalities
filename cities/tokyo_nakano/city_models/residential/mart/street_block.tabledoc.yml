@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 街区符号表示点
-description: 中野区が街区符号レイヤーで示す点です。町丁目と街区符号を表示名から取り出し、緯度経度を平面直角座標に変換しています。同じ街区に複数の点がある場合があります。
+title:
+  ja: 街区符号表示点
+  en: Block number display points
+description:
+  ja: |-
+    中野区が街区符号レイヤーで示す点です。町丁目と街区符号を表示名から取り出し、緯度経度を平面直角座標に変換しています。同じ街区に複数の点がある場合があります。
+  en: |-
+    The points that Nakano Ward shows in the block number layer. The town (chome) and the block number are extracted from the display name, and the latitude and longitude are converted to plane rectangular coordinates. A block may have several points.
 sources:
 - residential_register
 columns:
@@ -9,7 +15,7 @@ columns:
   description: 住居表示台帳図で中野区が使う町丁目コードです。
 - name: town_name
   title: 町丁目名
-  description: 街区符号レイヤーの表示名から取り出した町丁目名です。丁目の漢数字は算用数字にそろえています。
+  description: 街区符号レイヤーの表示名から取り出した町丁目名です。丁目の漢数字は算用数字に統一しています。
 - name: block_number
   title: 表示上の街区符号
   description: 住居表示の「番」の番号です。

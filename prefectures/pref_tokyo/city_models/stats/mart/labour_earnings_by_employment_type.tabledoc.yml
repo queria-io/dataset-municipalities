@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 毎月勤労統計調査 就業形態別月間現金給与額
-description: |-
-  毎月勤労統計調査（地方調査）の、東京都の月間現金給与額を一般労働者とパートタイム労働者に分けたものです。1 行が 1 年・月（または年平均）・事業所規模・産業で、2013 年からです。
+title:
+  ja: 毎月勤労統計調査 就業形態別月間現金給与額
+  en: "Monthly Labour Survey: monthly cash earnings by employment type"
+description:
+  ja: |-
+    毎月勤労統計調査（地方調査）の、東京都の月間現金給与額を一般労働者とパートタイム労働者に分けたものです。1 行が 1 年・月（または年平均）・事業所規模・産業で、2013 年からです。
 
-  - 事業所規模の「5人以上」は「30人以上」の事業所を含みます。2 つの区分を足さないでください
-  - 就業形態を合わせた値は `labour_earnings` にあります
+    - 事業所規模の「5人以上」は「30人以上」の事業所を含みます。2 つの区分を足さないでください
+    - 就業形態を合わせた値は `labour_earnings` にあります
+  en: |-
+    The monthly cash earnings in Tokyo divided into general workers and part-time workers, from the Monthly Labour Survey (local survey). Each row is one year, month (or annual average), establishment size, and industry, starting in 2013.
+
+    - The "5 or more" establishment size includes the "30 or more" establishments. Do not add the two categories
+    - The values for both employment types combined are in `labour_earnings`
 topics:
   - 東京都
   - 毎月勤労統計

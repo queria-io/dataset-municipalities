@@ -1,6 +1,6 @@
-# 東京都だけのテーブル（city_models の catalog・childcare・hokenjo・stats・industry）の説明。scripts/generate.py が tabledoc.yml に足す
+# 東京都だけのテーブル（city_models の catalog・childcare・public_health_centers・stats・industry）の説明。scripts/generate.py が tabledoc.yml に足す
 description: |-
-  catalog スキーマに東京都オープンデータカタログに登録された全データセットのメタデータを、childcare スキーマに都内の認可保育所と児童館を、hokenjo スキーマに保健所台帳の食品関係営業と環境衛生施設を、stats スキーマに住民基本台帳による世帯と人口・外国人人口・毎月勤労統計調査・東京の労働力・都民のくらしむきを、industry スキーマに第3次産業活動指数を持ちます。出典は東京都オープンデータカタログ、東京都福祉局、東京都保健医療局、東京都総務局統計部（CC BY 4.0）です。
+  catalog スキーマに東京都オープンデータカタログに登録された全データセットのメタデータを、childcare スキーマに都内の認可保育所と児童館を、public_health_centers スキーマに保健所台帳の食品関係営業と環境衛生施設を、stats スキーマに住民基本台帳による世帯と人口・外国人人口・毎月勤労統計調査・東京の労働力・都民のくらしむきを、industry スキーマに第3次産業活動指数を持ちます。出典は東京都オープンデータカタログ、東京都福祉局、東京都保健医療局、東京都総務局統計部（CC BY 4.0）です。
 image: cover.png
 topics: [子育て, 保育所, 児童館, 施設, GIS, カタログ, メタデータ, 人口, 世帯, 外国人, 賃金, 賞与, 労働時間, 雇用, 入職率, 離職率, 賃金指数, 食品衛生, 営業許可, 飲食店, 生活衛生, 産業]
 synonyms: [東京都オープンデータ, 東京都オープンデータカタログ, CKAN]
@@ -44,9 +44,11 @@ schemas:
     title: カタログ
   - name: childcare
     title: 子育て施設
-  - name: hokenjo
+  - name: public_health_centers
     title: 保健所台帳
   - name: stats
     title: 都の統計
   - name: industry
     title: 産業活動指数
+description_en: |-
+  The catalog schema has the metadata of all datasets registered in the Tokyo Open Data Catalog, the childcare schema has the licensed nursery schools and children's centers in Tokyo, the public_health_centers schema has the food-related businesses and environmental sanitation facilities of the public health center register, the stats schema has the households and population from the resident register, the foreign population, the Monthly Labour Survey, the Labour Force in Tokyo, and the Living Conditions of Tokyo Residents, and the industry schema has the Tertiary Industry Activity Index. The sources are the Tokyo Open Data Catalog, the Bureau of Social Welfare, the Bureau of Public Health and Medical Care, and the Statistics Division of the Bureau of General Affairs of the Tokyo Metropolitan Government (CC BY 4.0).

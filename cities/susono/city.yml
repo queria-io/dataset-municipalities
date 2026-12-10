@@ -2,4 +2,6 @@ description: >-
   裾野市の固定資産税評価用土地図面
   (https://opendata.pref.shizuoka.jp/dataset/12593.html)
   の2026年1月1日時点の代表地番を収録します。
-  Queria が大字・小字の名称をつなぎ、列と座標形式をそろえました。
+  Queria が大字・小字の名称を結合し、列と座標形式を統一しました。
+description_en: >-
+  The representative lot numbers of Susono City's land drawings for fixed asset tax valuation (https://opendata.pref.shizuoka.jp/dataset/12593.html), as of January 1, 2026. Queria joined the oaza and koaza names and standardized the columns and the coordinate format.

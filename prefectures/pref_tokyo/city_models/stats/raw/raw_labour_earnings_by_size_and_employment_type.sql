@@ -3,8 +3,6 @@
    data/labour_earnings_by_size_and_employment_type/labour_earnings_by_size_and_employment_type.ndjson に保存する。
    取得元 URL は raw_labour_earnings_by_size_and_employment_type_source を参照。 #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_json(
     'data/labour_earnings_by_size_and_employment_type/labour_earnings_by_size_and_employment_type.ndjson',
