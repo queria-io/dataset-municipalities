@@ -6,6 +6,7 @@ columns of the town and the 地番. Shapes are returned as WKT in longitude and 
 """
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -415,6 +416,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_join_key uses a shared source attribute instead of containment for point labels.
     town_separator joins town name components when the source names them in separate columns.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
+    town_fallback fills blank towns by exact key for a specific source checksum.
     A source with self-touching rings can set repair_self_touching_rings in its layout."""
     layout = layout or {}
     names = [c["name"] for c in item["columns"]]
@@ -460,6 +462,10 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_separator = layout.get("town_separator")
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
+    fallback = layout.get("town_fallback")
+    if fallback and hashlib.sha256(data).hexdigest() != fallback["sha256"]:
+        fallback = None
+    fallback_index = fields.index(fallback["field"]) if fallback else None
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
@@ -479,10 +485,14 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             name = town_separator.join(component for component in components if component)
         else:
             name = _text(record[i_town[0]])
+        fixes = ["chiban_format"] if value != original else []
+        if not name and fallback_index is not None:
+            name = fallback["names"].get(_text(record[fallback_index]), "")
+            if name:
+                fixes.append("parcel_town_filled")
         if not name and layout.get("skip_unmapped_town"):
             unmapped_towns += 1
             continue
-        fixes = ["chiban_format"] if value != original else []
         if i in repaired:
             fixes.append(repaired[i])
         out.append({"全国地方公共団体コード": publisher,
@@ -501,6 +511,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
+    filled = sum("parcel_town_filled" in r["_fixes"] for r in out)
+    if filled:
+        issues.append(Issue("parcel_town_filled", column="町字", count=filled, fixed=True))
     for label in dict.fromkeys(repaired.values()):
         count = sum(label in row["_fixes"] for row in out)
         if count:

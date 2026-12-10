@@ -8,7 +8,8 @@ Each page and each link on a list page is sorted by keyword rules; the matched r
 import re
 import time
 import urllib.parse
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
+from datetime import date
 
 import io
 import json
@@ -53,7 +54,7 @@ PDF_SUBJECT = (
 COLLECTED = {"proposal", "tender_result", "tender_notice", "subsidy"}
 
 ERA = {"令和": 2018, "平成": 1988}
-DATE = r"(令和|平成)\s*(\d+|元)\s*年\s*(\d+)\s*月\s*(\d+)\s*日|(\d{4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})"
+DATE = r"(令和|平成)\s*(\d+|元)\s*年\s*(\d+)\s*月\s*(\d+)\s*日|(\d{4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})(?!\d)"
 PUBLISHED = re.compile(r"(?:更新日|掲載日|公開日|登録日)[：:\s]*(?:" + DATE + ")")
 DEADLINE = re.compile(r"(?:締切|締め切り|提出期限|受付期限|申請期限|受付期間|募集期間|申請期間|提出期間)[^。\n]{0,40}?(?:～|~|〜|から|まで|：|:|\s)\s*(?:" + DATE + ")")
 
@@ -97,15 +98,36 @@ def breadcrumb(page: str) -> str:
 
 
 def to_date(m: re.Match) -> str:
+    """The date as YYYY-MM-DD; empty when it is not a calendar date (a page's typo)."""
     era, year, month, day, y, mo, d = m.groups()[-7:]
     if era:
-        return f"{ERA[era] + (1 if year == '元' else int(year)):04d}-{int(month):02d}-{int(day):02d}"
-    return f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
+        y, mo, d = ERA[era] + (1 if year == "元" else int(year)), month, day
+    try:
+        return date(int(y), int(mo), int(d)).isoformat()
+    except ValueError:
+        return ""
 
 
 def first_date(pattern: re.Pattern, body: str) -> str:
-    m = pattern.search(body)
-    return to_date(m) if m else ""
+    for match in pattern.finditer(body):
+        if value := to_date(match):
+            return value
+    return ""
+
+
+@dataclass(frozen=True)
+class Issue:
+    """A problem in a municipality's page, kept so that it can be reported to the municipality."""
+    lg_code: str
+    page_url: str
+    problem: str  # date_not_on_calendar
+    value: str
+
+
+def bad_dates(lg_code: str, url: str, body: str) -> list[Issue]:
+    """The published and deadline dates of a page that are not on the calendar."""
+    found = [m for p in (PUBLISHED, DEADLINE) for m in [p.search(body)] if m and not to_date(m)]
+    return [Issue(lg_code, url, "date_not_on_calendar", m[0]) for m in found]
 
 
 def is_list(links: list[tuple[str, str]]) -> bool:
@@ -190,6 +212,7 @@ class Crawl:
     seconds: int
     error: str
     notices: list[Notice]
+    issues: list[Issue] = field(default_factory=list)
 
     def summary(self) -> dict:
         d = asdict(self)
@@ -223,14 +246,17 @@ def crawl(lg_code: str, top: str) -> Crawl:
     if not entries:
         entries = sitemap(origin(base), lambda u: bool(TOPIC_PATH.search(u)))[:50]
     queue = list(dict.fromkeys((u, 0) for u in entries if not SKIP.search(u)))
-    seen, found, fetched = {u for u, _ in queue}, [], 0
+    seen, found, issues, fetched = {u for u, _ in queue}, [], [], 0
     while queue and fetched < MAX_PAGES:
         url, depth = queue.pop(0)
         final, page = get(url, html_only=True)
         fetched += 1
         if not page or host(final) != own or not in_section(page):
             continue
-        found += notices(lg_code, final, page)
+        page_notices = notices(lg_code, final, page)
+        found += page_notices
+        if page_notices:
+            issues += bad_dates(lg_code, final, text(page))
         if depth >= MAX_DEPTH:
             continue
         for u, t in anchors(final, page):
@@ -241,7 +267,8 @@ def crawl(lg_code: str, top: str) -> Crawl:
     pdfs = [n for n in unique if n.page_type == "pdf"][:MAX_PDFS]
     unique = [n for n in unique if n.page_type != "pdf"] + [titled(n) for n in pdfs]
     error = "no section found" if not seen else ""
-    return Crawl(lg_code, top, fetched, round(time.monotonic() - started), error, unique)
+    issues = list(dict.fromkeys(issues))
+    return Crawl(lg_code, top, fetched, round(time.monotonic() - started), error, unique, issues)
 
 
 # The columns of the tables built from the crawl, in order; crawled_at is the day of the crawl
@@ -270,6 +297,11 @@ def write_parquet(path: Path, types: dict[str, str], rows: list[list]) -> None:
         )
 
 
-def write_tables(build: Path, notices: list[list], crawls: list[list]) -> None:
+ISSUE_TYPES = {"lg_code": "VARCHAR", "page_url": "VARCHAR", "problem": "VARCHAR", "value": "VARCHAR",
+               "crawled_at": "DATE"}
+
+
+def write_tables(build: Path, notices: list[list], crawls: list[list], issues: list[list]) -> None:
     write_parquet(build / "notice.parquet", NOTICE_COLUMNS, notices)
     write_parquet(build / "crawl.parquet", CRAWL_TYPES, crawls)
+    write_parquet(build / "issue.parquet", ISSUE_TYPES, issues)
