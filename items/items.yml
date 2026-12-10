@@ -1167,10 +1167,7 @@
       skip_unmapped_town: true
       wkt_precision: 10
       skip_invalid_geometry: true
-      patchjgd_parameters:
-        url: https://www.gsi.go.jp/common/000184959.zip
-        sha256: 04b2200a442f33a1bbf9101ece49a8cce1fd741ed4e64c07a24ce735ec233eaa
-        member: touhokutaiheiyouoki2011.par
+      patchjgd_parameters: iruma-patchjgd.par
       unverified_parcel_labels:
         - [下藤沢五丁目, '16-2']
         - [向陽台一丁目, '300-7']
