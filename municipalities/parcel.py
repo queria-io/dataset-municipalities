@@ -319,9 +319,12 @@ def _town_key(row: list, indexes: list[int], code_width: int = 0) -> str | tuple
     return parts[0] if len(parts) == 1 else parts
 
 
-def _chiban_text(record: list, indexes: list[int], keep_empty_components: bool = False) -> str:
+def _chiban_text(
+    record: list, indexes: list[int], keep_empty_components: bool = False, empty_value: str = "",
+) -> str:
     parts = [_text(record[i]) for i in indexes]
     if keep_empty_components:
+        parts = ["" if part == empty_value else part for part in parts]
         end = max((i for i, part in enumerate(parts, 1) if part), default=0)
         return "-".join(parts[:end])
     return "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
@@ -910,6 +913,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
+    chiban_prefix prepends a source column to the number without a separator.
+    chiban_empty_value marks a source value as blank when preserving empty components.
     chiban_keep_empty_components preserves the separators for blank components before the last nonempty component.
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_name_replacements maps exact source town names to verified spellings.
@@ -1049,6 +1054,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         fallback = None
     fallback_index = fields.index(fallback["field"]) if fallback else None
     keep_empty_components = layout.get("chiban_keep_empty_components", False)
+    empty_value = layout.get("chiban_empty_value", "")
+    prefix_column = layout.get("chiban_prefix")
+    prefix_index = fields.index(prefix_column) if prefix_column else None
     out = []
     unmapped_towns = 0
     invalid_geometries = 0
@@ -1072,13 +1080,14 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
-        original = _chiban_text(record, i_chiban, keep_empty_components)
+        prefix = _text(record[prefix_index]) if prefix_index is not None else ""
+        original = prefix + _chiban_text(record, i_chiban, keep_empty_components, empty_value)
         if skip_undecodable and "\ufffd" in original:
             undecodable_numbers += 1
             continue
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
-            value = "-".join(filter(None, parts))
+            value = normalize_chiban(prefix) + "-".join(filter(None, parts))
         else:
             value = normalize_chiban(original)
         if (not _has_parcel_number(value, non_parcel_prefixes)

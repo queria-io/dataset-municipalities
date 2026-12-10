@@ -60,6 +60,22 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
 
 
+def test_split_chiban_preserves_prefix_and_empty_branch():
+    data = shp_zip(
+        ["大字名", "記号", "本番", "枝番", "孫番"],
+        [["東", "A", "23", "4", "0"], ["東", "", "496", "0", "2"], ["東", "", "23", "0", "0"]],
+    )
+    result = parcel.judge(ITEM, data, "ZIP", "132152", layout={
+        "layer": "fude",
+        "chiban": ["本番", "枝番", "孫番"],
+        "chiban_prefix": "記号",
+        "chiban_keep_empty_components": True,
+        "chiban_empty_value": "0",
+    })
+    assert [row["地番"] for row in result.rows] == ["A23-4", "496--2", "23"]
+    assert result.rows[0]["_fixes"] == []
+
+
 def test_shapefile_batches_keep_record_order_and_sum_normalizations():
     data = shp_zip(["大字名", "表示地番"], [["東", "１２－３"], ["東", "13"], ["西", "１４"]], labels=True)
     exact = parcel.judge(ITEM, data, "ZIP", "132152", layout={"layer": "fude"})
