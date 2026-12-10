@@ -1,0 +1,17 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 元のページの問題
+description: 巡回したページで見つけた、元のページの記載の問題です。1 行が 1 ページの 1 件です。市区町村へ知らせて直してもらうための一覧で、notice の日付はこの行のものを空にしています。
+columns:
+  - name: lg_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: page_url
+    title: ページの URL
+  - name: problem
+    title: 問題の種類
+    description: date_not_on_calendar（「更新日」「提出期限」などの日付が暦に無い。13 月や 2 月 30 日など）
+  - name: value
+    title: ページの記載
+    description: 問題の箇所の文字列をそのまま入れています。
+  - name: crawled_at
+    title: 巡回した日
