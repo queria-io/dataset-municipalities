@@ -765,6 +765,59 @@ def test_shapefile_with_windows_paths_and_uppercase_extensions():
     assert [(r["町字"], r["地番"]) for r in result.rows] == [("東", "12-3")]
 
 
+@pytest.mark.parametrize(("shape_keys", "attribute_keys", "error"), [
+    (["12", "13"], [12, 12, 12, 13], None),
+    (["12", "13"], [12, 12, 12, 14], "Parcel attribute has no polygon"),
+    (["12", "13"], [12, 12, 12, 12], "No parcel attributes"),
+    (["12", "12"], [12, 12, 12, 13], "Empty or duplicate parcel shape key"),
+])
+def test_access_table_joins_multiple_lot_numbers_to_official_parcel_key(monkeypatch, shape_keys, attribute_keys, error):
+    import access_parser
+    from pathlib import Path
+
+    class Parser:
+        def __init__(self, path):
+            assert Path(path).read_bytes() == b"fixture database"
+
+        def parse_table(self, name):
+            assert name == "地番属性"
+            return {"UserID": attribute_keys, "大字": ["01"] * 4, "小字": ["1", "1", "1", None],
+                    "表示地番": ["3-2", "3-3", "3-3", "20"]}
+
+    monkeypatch.setattr(access_parser, "AccessParser", Parser)
+    zipped = io.BytesIO(shp_zip(["UserID"], [[key] for key in shape_keys]))
+    with zipfile.ZipFile(zipped, "a") as archive:
+        archive.writestr("files/地番属性.mdb", b"fixture database")
+    layout = {"layer": "fude", "town_code": ["大字", "小字"], "town_code_width": 3,
+              "chiban": ["表示地番"], "towns": {("001", ""): "東", ("001", "001"): "東１丁目"},
+              "parcel_access_table": {"member": "地番属性.mdb", "table": "地番属性", "key": "UserID"}}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            parcel.judge(ITEM, zipped.getvalue(), "ZIP", "302031", layout=layout)
+        return
+
+    result = parcel.judge(ITEM, zipped.getvalue(), "ZIP", "302031", layout=layout)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東１丁目", "3-2"), ("東１丁目", "3-3"), ("東", "20")]
+
+
+def test_parcel_town_names_combine_oaza_and_suffix_workbook_sheets():
+    from scripts import build_city
+
+    workbook = Workbook()
+    workbook.active.title = "oaza"
+    workbook.active.append(["Code", "Value"])
+    workbook.active.append([2, "東"])
+    suffix = workbook.create_sheet("koaza")
+    suffix.append(["Code", "Value"])
+    suffix.append([3, "３丁目"])
+    content = io.BytesIO()
+    workbook.save(content)
+    layout = {"town_code_width": 3, "towns": {"format": "XLSX", "code": "Code", "name": "Value",
+                                               "sheet": "oaza", "suffix_sheet": "koaza"}}
+    build_city.load_parcel_towns(layout, content.getvalue())
+    assert layout["towns"] == {("002", ""): "東", ("002", "003"): "東３丁目"}
+
+
 def test_shapefile_in_7z_archive():
     import py7zr
 

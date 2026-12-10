@@ -375,6 +375,43 @@ def _join_parcel_table(data: bytes, format: str, workdir: Path, layout: dict) ->
     return [town_column, number_column], rows, crs
 
 
+def _join_parcel_access_table(
+    data: bytes, format: str, workdir: Path, layout: dict
+) -> tuple[list[str], list, str]:
+    """Use the publisher's parcel IDs to attach the Access table's lot labels."""
+    from access_parser import AccessParser
+
+    table = layout["parcel_access_table"]
+    [(fields, shape_rows, crs)] = _layers(data, format, workdir, layout["layer"])
+    key_name = table["key"]
+    key_index = fields.index(key_name)
+    geometries = {}
+    for record, geometry in shape_rows:
+        key = _code(record[key_index])
+        if not key or key in geometries:
+            raise ValueError(f"Empty or duplicate parcel shape key: {key!r}")
+        geometries[key] = geometry
+
+    database = workdir / "labels.mdb"
+    database.write_bytes(zip_member(data, table["member"]))
+    attrs = AccessParser(str(database)).parse_table(table["table"])
+    label_fields = [*layout["town_code"], *layout["chiban"]]
+    joined, used_keys, seen = [], set(), set()
+    for raw_key, *values in zip(*(attrs[name] for name in [key_name, *label_fields]), strict=True):
+        key = _code(raw_key)
+        if key not in geometries:
+            raise ValueError(f"Parcel attribute has no polygon: {key!r}")
+        used_keys.add(key)
+        label = (key, *values)
+        if label in seen:
+            continue
+        seen.add(label)
+        joined.append((values, geometries[key]))
+    if missing := geometries.keys() - used_keys:
+        raise ValueError(f"No parcel attributes for {len(missing)} distinct keys")
+    return label_fields, joined, crs
+
+
 def _join_parcel_points(
     data: bytes, format: str, workdir: Path, layout: dict
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -496,6 +533,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     point_join_key uses a shared source attribute instead of containment for point labels.
     parcel_label_table joins source labels to polygons on the parcel identifier.
+    parcel_access_table joins a publisher-supplied Access label table on the parcel identifier.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
@@ -510,6 +548,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     with tempfile.TemporaryDirectory() as tmp:
         if layout.get("parcel_label_table"):
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
+        elif layout.get("parcel_access_table"):
+            layers = [_join_parcel_access_table(data, format, Path(tmp), layout)]
         elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
         else:

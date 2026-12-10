@@ -92,6 +92,12 @@
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       町の定義書に従って大字コードを大字名に変換し、地番のない区画、道路・水路の区画、複数の地番をまとめて表示した筆界未定地を除きました。
       座標を経緯度に変換しています。地番の配置を示す参考資料であり、権利関係の確認や面積計算には使えません。
+    https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html: >-
+      橋本市が公開する[地番図（2026年1月1日時点）](https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html)（[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      同梱の地番属性表と筆界を市の筆IDで結び、大字・小字コード表から町字名を付け、平面直角座標第VI系の形状を経緯度に変換しました。
+      数字の本番と枝番で表される地番を収録し、同じ筆に付く異なる地番の対応は保持しています。
+      地番のない注記と所在符号付きの表記、町字コードを照合できない行、同じ筆の重複地番を除いています。
+      地番の概略配置を示す参考図です。山間部など図面のない地域があり、権利関係の確認や証明・申請には使用できません。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -255,6 +261,12 @@
       Queria used the town's specification to map oaza codes to names and excluded areas without a lot number,
       road and waterway polygons, and areas with undetermined boundaries that carry multiple lot numbers.
       The coordinates were converted to longitude and latitude. The map shows the lot number arrangement for reference and cannot be used to establish rights or calculate areas.
+    https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html: >-
+      Queria processed the [Hashimoto City parcel map as of January 1, 2026](https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html), released under [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/).
+      Queria joined the bundled parcel attributes to their polygons using the city's parcel IDs, obtained town and block names from the city's code lists, and converted Zone VI coordinates to longitude and latitude.
+      Numeric main and branch numbers are included. Distinct parcel numbers assigned to the same polygon are retained.
+      Labels without a lot number or with special notation, entries without a matching town or block code, and duplicate labels for the same polygon are excluded.
+      This map is a reference for the approximate arrangement of parcel numbers. Some mountainous areas are not mapped, and the map cannot be used to establish rights or as evidence for applications.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -524,6 +536,17 @@
       parts:
         - url: 'https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip'
           sha256: ebdad766bacab2a08dc8ae277bc776f37dc5ba3e706adfa1a5bf73db9305d463
+    - lg_code: '302031'
+      title: 橋本市 地番図（2026年1月1日時点）
+      page_url: https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html
+      url: https://www.city.hashimoto.lg.jp/material/files/group/36/20260101_tochi.zip
+      format: ZIP
+      modified: '2026-08-03'
+      license: CC BY 2.1 JP
+      parts:
+        - url: https://www.city.hashimoto.lg.jp/material/files/group/36/20260101_tochi.zip
+          sha256: 8172a35529a1971835f166abf0822c7182d54624034f862820d9b691f4b6d5a6
+          archive_member: 土地.zip
           invalid_parcels: []
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
@@ -784,6 +807,24 @@
         sheet: 大字テーブル
         code: 大字コード
         name: 大字名
+    - lg_code: '302031'
+      layer: 筆界
+      town_code: [大字, 小字]
+      town_code_width: 3
+      chiban: [表示地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      parcel_access_table: {member: 地番属性.mdb, table: 地番属性, key: UserID}
+      towns:
+        url: https://www.city.hashimoto.lg.jp/material/files/group/36/azaetc_code_list.xlsx
+        sha256: 65337cbdfbd534604a324a47484167b340dab3b9dfbaeec367e39f574aeafeb7
+        format: XLSX
+        sheet: 大字コード（CD701）
+        suffix_sheet: 小字コード
+        code: Code
+        name: Value
     - {lg_code: '292010', wkt_precision: 10}
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
