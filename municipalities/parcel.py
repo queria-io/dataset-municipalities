@@ -773,7 +773,7 @@ def _join_offset_parcel_leaders(
 def _polygonize_parcel_lines(
     data: bytes, format: str, workdir: Path, crs: str, layout: dict,
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
-    """Recover closed parcel faces from boundary lines and match entire lot annotations."""
+    """Recover closed parcel faces and match unambiguous lot points or entire annotations."""
     from collections import Counter, defaultdict
 
     import numpy as np

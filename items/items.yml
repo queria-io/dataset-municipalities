@@ -56,6 +56,9 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
+      龍ケ崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する地番図と字コード表を Queria が加工しました。
+      公式の筆界線から面を作成し、数字地番の注記と、公式の字コード表で名称を確認した町字を付けました。
     https://www.city.takasaki.gunma.jp/page/3130.html: >-
       高崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://www.city.takasaki.gunma.jp/page/3130.html)を Queria が加工したものです。
       引出線と注記を注記IDで結び、引出線のある地番は筆側の端点で、ほかの地番は注記点で筆ポリゴンに対応付けました。
@@ -323,6 +326,9 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html: >-
+      Queria processed Ryugasaki City's parcel map and town code table published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria built polygons from official parcel boundary lines and assigned numeric lot numbers and town names verified against the official code table.
     https://www.city.takasaki.gunma.jp/page/3130.html: >-
       Queria processed [Takasaki City's parcel reference map as of January 1, 2026](https://www.city.takasaki.gunma.jp/page/3130.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Queria matched leaders to annotation IDs and used their parcel-side endpoints to assign lot numbers to polygons. Where no leader exists, Queria used the annotation point.
@@ -613,6 +619,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '082082'
+      url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/shapetibannzu.zip
+      page_url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html
+      title: 龍ケ崎市 地番参考図（2026年1月1日時点）
+      format: ZIP
+      license: CC BY 4.0
+      crs: EPSG:6677
+      parts:
+        - url: https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/shapetibannzu.zip
+          sha256: c14378385ce5e443d69f404685c2871c4a1b27c79f2fa500093fbecd4b8f1153
+          invalid_parcels: []
     - lg_code: '102024'
       url: 'https://www.city.takasaki.gunma.jp/uploaded/attachment/42714.zip'
       sha256: fec7c8c079146cb47dca4412db212f1a22538c18276daf6513caceca48934b3c
@@ -1224,6 +1241,20 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '082082'
+      layer: 固定資産地番
+      parcel_boundary_layer: 固定資産境界
+      town_code: [大字コード, 小字コード]
+      compound_town_code_widths: [3, 3]
+      chiban: [本番, 枝番, 枝1]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 8
+      towns:
+        file: ryugasaki-town-codes.csv
+        format: CSV
+        code: code
+        name: name
     - lg_code: '102024'
       layer: 筆ポリゴン_地番図
       point_layer: 地番_地番図
