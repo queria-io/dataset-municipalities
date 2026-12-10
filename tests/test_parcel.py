@@ -577,7 +577,9 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
         files = {file_url: archive.read(f"fude.{extension}")
                  for extension, file_url in ({"shp": url} | sidecars).items()}
     source = {"lg_code": "462161", "url": url, "page_url": base_url, "format": "SHP",
-              "license": "CC BY 4.0", "shapefile_sidecars": sidecars}
+              "license": "CC BY 4.0", "shapefile_sidecars": sidecars,
+              "shapefile_checksums": {ext: hashlib.sha256(files[file_url]).hexdigest()
+                                      for ext, file_url in ({"shp": url} | sidecars).items()}}
     layout = {"lg_code": "462161", "town_code": "大字コード", "chiban": ["本番", "枝番"],
               "towns": {"names": {"105": "東市来町神之川", "301": "日吉町神之川"}}}
     item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source], "layouts": [layout]}
@@ -600,6 +602,12 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
     with pytest.raises(ValueError, match="Missing parcel rows or town/shape values"):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
     town_names["301"] = town
+    dbf_url = sidecars["dbf"]
+    dbf = files[dbf_url]
+    files[dbf_url] += b"unexpected version"
+    with pytest.raises(ValueError, match="component checksum changed"):
+        build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+    files[dbf_url] = dbf
     del files[sidecars["prj"]]
     with pytest.raises(KeyError, match="chibanzu.prj"):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))

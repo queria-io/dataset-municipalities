@@ -309,6 +309,11 @@
         dbf: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/9ee01803-3312-4494-b9e1-08d9ff21a807/download/chibanzu.dbf'
         shx: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/324571bd-749f-4255-82f2-691fc64f9438/download/chibanzu.shx'
         prj: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/e670f4af-7eee-4961-98d4-344b71ef9a54/download/chibanzu.prj'
+      shapefile_checksums:
+        shp: '0d08058967791116e0397e9d0a404ef7ba0376e022ede8068c67b9bff52e3c49'
+        dbf: 'e04f3c1aab6d6f3d216d015af09e9add42f7ee77b4016cb0e472a89fb6a1aa08'
+        shx: 'cde78cad89aa8af811649e6a82b39229f176c48487eed6100ae21228ef043178'
+        prj: 'fd596d294905d9b1194463fe03e086700f83950653599aa0a4753e17dfdb2d61'
     - {lg_code: '016314', url: 'https://www.harp.lg.jp/opendata/dataset/2035/resource/8972/016314_chiban_20260101.zip',
        format: ZIP, title: 音更町 地番図（2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2035.html',
        license: CC BY, crs: 'EPSG:6681'}

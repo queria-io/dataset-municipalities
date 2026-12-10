@@ -1,6 +1,7 @@
 """Download a file and read it into rows of strings, as the publisher wrote them."""
 
 import csv
+import hashlib
 import io
 import json
 import time
@@ -44,14 +45,20 @@ def download(url: str, format: str = "") -> bytes:
         raise
 
 
-def download_shapefile(shp_url: str, sidecar_urls: dict[str, str]) -> bytes:
-    """Bundle separately published components for the existing Shapefile reader."""
+def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: dict[str, str]) -> bytes:
+    """Bundle a verified version of the separately published components."""
+    components = {"shp": shp_url, **sidecar_urls}
     bundle = io.BytesIO()
     with zipfile.ZipFile(bundle, "w") as archive:
-        archive.writestr("parcel.shp", download(shp_url, "SHP"))
-        for extension in ("dbf", "shx", "prj"):
-            time.sleep(1)
-            archive.writestr(f"parcel.{extension}", download(sidecar_urls[extension]))
+        for extension in ("shp", "dbf", "shx", "prj"):
+            url = components[extension]
+            checksum = checksums[extension]
+            if extension != "shp":
+                time.sleep(1)
+            data = download(url, "SHP" if extension == "shp" else "")
+            if hashlib.sha256(data).hexdigest() != checksum:
+                raise ValueError(f"Shapefile component checksum changed: {url}")
+            archive.writestr(f"parcel.{extension}", data)
     return bundle.getvalue()
 
 
