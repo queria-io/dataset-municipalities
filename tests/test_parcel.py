@@ -206,9 +206,9 @@ def test_parcel_labels_join_by_official_key_instead_of_point_location(problem, m
 
 @pytest.mark.parametrize("problem, message", [
     (None, None),
-    ("missing", "No parcel attributes for 1 distinct keys"),
-    ("orphan", "No polygon for parcel attribute key"),
-    ("duplicate polygon", "Parcel join keys must be nonempty and unique"),
+    ("missing", "No parcel label for 1 distinct keys"),
+    ("orphan", "Invalid parcel label for shape key"),
+    ("duplicate polygon", "Empty or duplicate parcel shape key"),
 ])
 def test_parcel_attributes_preserve_multiple_numbers_per_polygon(problem, message):
     shapes = [["1"], ["1" if problem == "duplicate polygon" else "2"]]
@@ -221,7 +221,7 @@ def test_parcel_attributes_preserve_multiple_numbers_per_polygon(problem, messag
         archive.writestr("地番情報テーブル.txt", text.encode("cp932"))
     layout = {
         "layer": "fude",
-        "attribute_table": {"member": "地番情報テーブル.txt", "join_key": "FUDEID"},
+        "parcel_label_table": {"member": "地番情報テーブル.txt", "key": "FUDEID"},
         "town_code": "SORTKEY",
         "town_code_prefix_width": 4,
         "towns": {"1001": "今市"},
@@ -400,6 +400,31 @@ def test_license_gate():
     assert parcel.license_issue("CC-BY-SA-4.0").label == "license_restricted"
     assert parcel.license_issue("").label == "license_unknown"
     assert parcel.license_issue("none").label == "license_unknown"
+
+@pytest.mark.parametrize(("extra", "error"), [
+    ("", None),
+    ("'44','001-20','20'\n", "Invalid parcel label for shape key '44'"),
+    ("'12','001-20','21'\n", "Invalid parcel label for shape key '12'"),
+    ("'12','001-3-2','3-2'\n", "Duplicate parcel label for shape key '12'"),
+])
+def test_parcel_label_table_retains_all_publisher_labels(extra, error):
+    data = io.BytesIO(shp_zip(["FUDEID"], [["12"], ["13"]]))
+    table = "FUDEID,MSTKEY,LABEL\n'12','001-3-2','3-2'\n'12','001-3-3','3-3'\n'13','002-道','道'\n"
+    with zipfile.ZipFile(data, "a") as archive:
+        archive.writestr("shapes/地番情報テーブル.txt", (table + extra).encode("cp932"))
+    layout = {"layer": "fude", "town_code": "MSTKEY", "chiban": ["LABEL"],
+              "towns": {"001": "東", "002": "西"},
+              "parcel_label_table": {"member": "地番情報テーブル.txt", "key": "FUDEID", "quotechar": "'"}}
+    if error:
+        with pytest.raises(ValueError, match=error):
+            parcel.judge(ITEM, data.getvalue(), "ZIP", "112216", layout=layout)
+        return
+
+    result = parcel.judge(ITEM, data.getvalue(), "ZIP", "112216", layout=layout)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東", "3-2"), ("東", "3-3")]
+    assert result.rows[0]["形状"] == result.rows[1]["形状"]
+
+
 def test_layout_names_coded_towns_and_joins_split_chiban():
     data = shp_zip(["CYOU_NO", "TIBAN", "EDABAN"], [["1001", "540", "13"], ["1001", "541", "0"], ["1001", "", ""]])
     layout = {"town_code": "CYOU_NO", "chiban": ["TIBAN", "EDABAN"], "towns": {"1001": "清風荘1丁目"}}

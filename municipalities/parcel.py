@@ -333,38 +333,46 @@ def _join_parcel_labels_by_key(
     return [(labels[key][1], geometry) for key, (_, geometry) in zip(parcel_keys, parcel_rows)]
 
 
-def _join_parcel_attributes(
-    data: bytes, format: str, workdir: Path, layout: dict
-) -> tuple[list[str], list[tuple[list, dict | None]], str]:
-    """Attach every row of an archive's attribute table to its source polygon."""
+def _join_parcel_table(data: bytes, format: str, workdir: Path, layout: dict) -> tuple[list[str], list, str]:
+    """Join each official lot label to its polygon, including multiple labels on one polygon."""
     from municipalities import read
 
-    [(parcel_fields, parcel_rows, prj)] = _layers(data, format, workdir, layout["layer"])
-    table_layout = layout["attribute_table"]
-    key_column = table_layout["join_key"]
-    parcel_index = parcel_fields.index(key_column)
-    geometries = {_code(record[parcel_index]): geometry for record, geometry in parcel_rows}
-    if not geometries or "" in geometries or len(geometries) != len(parcel_rows):
-        raise ValueError("Parcel join keys must be nonempty and unique")
+    table = layout["parcel_label_table"]
+    [(fields, shape_rows, crs)] = _layers(data, format, workdir, layout["layer"])
+    shape_key_column = fields.index(table["key"])
+    geometries = {}
+    for row, geometry in shape_rows:
+        key = _code(row[shape_key_column])
+        if not key or key in geometries:
+            raise ValueError(f"Empty or duplicate parcel shape key: {key!r}")
+        geometries[key] = geometry
 
-    table = read.read(zip_member(data, table_layout["member"]), "CSV")
-    if table.encoding == "unknown" or not table.rows:
-        raise ValueError("Parcel attribute table must have decodable rows")
-    fields, *records = table.rows
-    key_index = fields.index(key_column)
-    matched = set()
+    data = zip_member(data, table["member"])
+    header, *records = read.read(data, "CSV", quotechar=table.get("quotechar", '"')).rows
+    town_column, number_column = layout["town_code"], layout["chiban"][0]
+    key_index, town_index, number_index = (header.index(field) for field in (table["key"], town_column, number_column))
+    seen = set()
+    used_keys = set()
     rows = []
     for record in records:
-        if len(record) != len(fields):
-            raise ValueError("Parcel attribute row does not match the table header")
         key = _code(record[key_index])
-        if key not in geometries:
-            raise ValueError(f"No polygon for parcel attribute key {key!r}")
-        rows.append((record, geometries[key]))
-        matched.add(key)
-    if missing := geometries.keys() - matched:
-        raise ValueError(f"No parcel attributes for {len(missing)} distinct keys")
-    return fields, rows, prj
+        number = record[number_index]
+        town = record[town_index]
+        if not layout.get("town_code_prefix_width"):
+            town, separator, suffix = town.partition("-")
+            if not separator or suffix != number:
+                raise ValueError(f"Invalid parcel label for shape key {key!r}")
+        if key not in geometries or not town:
+            raise ValueError(f"Invalid parcel label for shape key {key!r}")
+        label_key = (key, town, number)
+        if label_key in seen:
+            raise ValueError(f"Duplicate parcel label for shape key {key!r}")
+        seen.add(label_key)
+        used_keys.add(key)
+        rows.append(([town, number], geometries[key]))
+    if missing := geometries.keys() - used_keys:
+        raise ValueError(f"No parcel label for {len(missing)} distinct keys")
+    return [town_column, number_column], rows, crs
 
 
 def _join_parcel_points(
@@ -487,7 +495,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
     point_join_key uses a shared source attribute instead of containment for point labels.
-    attribute_table uses a shared key to take parcel labels from an archive member.
+    parcel_label_table joins source labels to polygons on the parcel identifier.
     town_code_prefix_width reads the first characters of a compound town code column.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
@@ -502,10 +510,10 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
     with tempfile.TemporaryDirectory() as tmp:
-        if layout.get("point_layer"):
+        if layout.get("parcel_label_table"):
+            layers = [_join_parcel_table(data, format, Path(tmp), layout)]
+        elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
-        elif layout.get("attribute_table"):
-            layers = [_join_parcel_attributes(data, format, Path(tmp), layout)]
         else:
             layers = _layers(data, format, Path(tmp), layout.get("layer", ""), **geometry_options)
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),

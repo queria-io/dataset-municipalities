@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：射水市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    射水市の地番参考図は、市が公開する[地番参考図（2026年1月1日時点）](https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 同梱の名称字表を使って大字名を付け、座標を経緯度に変換しています。 数字の本番と枝番で構成される地番を収録し、道路や水路などの表示と、地番として照合できていない文字付きの表記を除いています。 境界線と面積を保てる自己接触の輪郭は、外側と内側のリングへ分けています。 地番の概略配置を示す資料です。境界や権利関係の確認、面積計算、証明を目的とする申請には使えません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Imizu City, Toyama Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Imizu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [Imizu parcel reference map as of January 1, 2026](https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data), published by Imizu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added oaza names from the included table and converted the coordinates to longitude and latitude. The dataset includes numeric main and branch lot numbers and excludes labels for roads and waterways, as well as labels with letters or kana that have not been verified as lot numbers. Self-touching rings were split into outer and inner rings where the boundary and area could be preserved. The map shows the approximate arrangement of lot numbers. It cannot be used to establish boundaries or rights, calculate areas, or provide evidence for applications.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

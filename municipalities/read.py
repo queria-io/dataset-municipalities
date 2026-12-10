@@ -119,7 +119,7 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
-def read(data: bytes, format: str, *, sheet: str = "") -> Table:
+def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> Table:
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
@@ -128,4 +128,4 @@ def read(data: bytes, format: str, *, sheet: str = "") -> Table:
     if format in ("XLS", "XLSX"):
         return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
-    return Table([row for row in csv.reader(io.StringIO(text))], encoding)
+    return Table([row for row in csv.reader(io.StringIO(text), quotechar=quotechar)], encoding)
