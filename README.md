@@ -100,6 +100,10 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×項目の段階）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
+三郷市の地番参考図は、[三郷市の地番図データ（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3737)を Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
+
+2026年12月10日に公式 ZIP の88,051筆を検証しました。地番注記の位置を表示角度に沿って2 m、大字名の位置を南へ4 m補正すると、地番と大字名の引出し線の末端にそれぞれ全14,722本と42本が一致しました。引出し線がある場合は反対側の端点で対応する筆界・大字界を特定し、それ以外は補正後の注記位置で特定しました。町字と数字地番が一意で、有効な筆界を持つ85,668筆を収録しました。地価公示で単一地番を照合できた22地点は全件が対応する筆の内側でした。[国土交通省 地価公示データ（2026年）](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html)
+
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
 2026年12月10日に国土交通省の配布ファイル415,474件を検証しました。取り込み対象の地番付き397,699件は、変換版の原座標でも、経緯度への変換直後でも全件有効でした。WKT の経緯度を小数第7位に丸めると36件が無効になり、第8位では別の4件、第9位では別の1件が無効になりました。小数第10位まで保持する設定に変更し、同じ397,699件で町字・地番・形状の欠損と無効形状が0件であることを確認しました。

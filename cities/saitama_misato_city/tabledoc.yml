@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：三郷市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    三郷市の[地番図データ（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3737)を Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。 地番注記と大字名の表示位置を補正し、引出し線と筆界・大字界を使って対応が一意な筆を抽出し、経緯度に変換しました。 地番の配置を示す参考図です。権利関係の確認や申請資料には使用できません。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Misato City, Saitama, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Misato City, Saitama (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Misato City's parcel reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3737) under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms). Queria corrected the display positions of lot and town labels, used leader lines and parcel and town boundaries to identify unambiguous matches, and converted the coordinates to longitude and latitude. The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

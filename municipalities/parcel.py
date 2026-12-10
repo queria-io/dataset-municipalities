@@ -558,6 +558,104 @@ def _join_parcel_leaders(
     return [code_column, number_column], rows, crs
 
 
+def _offset_annotation_points(label_rows: list, leader_rows: list, distance: int, angle_field: int | None):
+    """Recover label anchors and require one exact association per directed leader."""
+    from collections import defaultdict
+    from math import cos, radians, sin
+
+    from shapely.geometry import Point, shape
+
+    points = []
+    by_anchor = defaultdict(list)
+    for index, (record, geometry) in enumerate(label_rows):
+        x, y = shape(geometry).coords[0]
+        angle = radians(record[angle_field]) if angle_field is not None else 0
+        anchor = (round(x + distance * sin(angle), 3), round(y - distance * cos(angle), 3))
+        points.append(Point(anchor))
+        by_anchor[anchor].append(index)
+    assigned = set()
+    for _, geometry in leader_rows:
+        origin, label_end = shape(geometry).coords
+        indexes = by_anchor[tuple(round(value, 3) for value in label_end)]
+        if len(indexes) != 1 or indexes[0] in assigned:
+            raise ValueError("An offset leader must match exactly one previously unassigned label")
+        index = indexes[0]
+        assigned.add(index)
+        points[index] = Point(origin)
+    return points
+
+
+def _unique_point_assignments(points: list, polygons: list) -> dict[int, int]:
+    from collections import Counter
+
+    from shapely import STRtree
+
+    positions, areas = STRtree(polygons).query(points, predicate="within")
+    counts = Counter(positions)
+    return {int(p): int(a) for p, a in zip(positions, areas, strict=True) if counts[p] == 1}
+
+
+def _join_offset_parcel_leaders(
+    data: bytes, workdir: Path, crs: str, layout: dict,
+) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Join separate nested Shapefiles when map labels were displaced for display."""
+    from collections import Counter, defaultdict
+
+    import pyproj
+    from shapely import STRtree
+    from shapely.geometry import shape
+
+    def read_layer(layer: str) -> tuple[list[str], list]:
+        member = zip_member(data, f"{layer}.zip")
+        [(fields, rows, projection)] = _layers(member, "ZIP", workdir / layer, layer)
+        if not projection or pyproj.CRS(projection).to_epsg() != pyproj.CRS(crs).to_epsg():
+            raise ValueError(f"Unexpected coordinate system for {layer}")
+        return fields, rows
+
+    _, parcel_rows = read_layer(layout["layer"])
+    _, town_bounds = read_layer(layout["parcel_town_layer"])
+    number_fields, numbers = read_layer(layout["point_layer"])
+    _, number_leaders = read_layer(layout["point_leader_layer"])
+    town_fields, towns = read_layer(layout["town_name_layer"])
+    _, town_leaders = read_layer(layout["town_leader_layer"])
+    number_column, = layout["chiban"]
+    number_index = number_fields.index(number_column)
+    town_column = layout["town_code"]
+    town_index = town_fields.index(town_column)
+
+    parcels = [shape(geometry) for _, geometry in parcel_rows]
+    bounds = [shape(geometry) for _, geometry in town_bounds]
+    parcel_points = _offset_annotation_points(
+        numbers, number_leaders, layout["parcel_label_offset"], number_fields.index(layout["point_angle"]),
+    )
+    plot_matches = _unique_point_assignments(parcel_points, parcels)
+    if len(plot_matches) != len(numbers):
+        raise ValueError("A corrected annotation does not fall in exactly one parcel")
+    town_points = _offset_annotation_points(towns, town_leaders, layout["town_label_offset"], None)
+    names_by_town = defaultdict(set)
+    for label, bound in _unique_point_assignments(town_points, bounds).items():
+        names_by_town[bound].add(_text(towns[label][0][town_index]))
+
+    labels_by_parcel = defaultdict(set)
+    for label, parcel_index in plot_matches.items():
+        labels_by_parcel[parcel_index].add(normalize_chiban(_text(numbers[label][0][number_index])))
+    town_tree = STRtree(bounds)
+    keys = Counter()
+    candidates = []
+    number_pattern = re.compile(layout["parcel_number_pattern"])
+    for parcel_index, labels in sorted(labels_by_parcel.items()):
+        polygon = parcels[parcel_index]
+        town_hits = town_tree.query(polygon, predicate="covered_by")
+        possible_towns = town_hits if len(town_hits) == 1 else town_tree.query(polygon, predicate="intersects")
+        names = {name for index in possible_towns for name in names_by_town[int(index)] if name}
+        numeric = {n for n in labels if number_pattern.fullmatch(n)}
+        keys.update((name, number) for name in names for number in numeric)
+        if len(town_hits) == len(names) == len(labels) == len(numeric) == 1 and polygon.is_valid:
+            candidates.append((next(iter(names)), next(iter(numeric)), parcel_rows[parcel_index][1]))
+    rows = [([name, number], geometry) for name, number, geometry in candidates if keys[name, number] == 1]
+    return [town_column, number_column], rows, crs
+
+
 def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
     """Stack a code table whose headings repeat in side-by-side blocks."""
     header_index = next((i for i, row in enumerate(rows) if code in row and name in row), None)
@@ -664,6 +762,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
         elif layout.get("parcel_access_table"):
             layers = [_join_parcel_access_table(data, format, Path(tmp), layout)]
+        elif layout.get("parcel_label_offset"):
+            layers = [_join_offset_parcel_leaders(data, Path(tmp), crs, layout)]
         elif layout.get("point_leader_layer"):
             layers = [_join_parcel_leaders(data, format, Path(tmp), crs, layout)]
         elif layout.get("point_layer"):
