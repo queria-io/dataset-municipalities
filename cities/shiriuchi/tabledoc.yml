@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：知内町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    知内町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)を Queria が加工したものです。町の資料で確認した大字コードから町字名を付け、本番と枝番を結合しました。数字の本番・枝番を収録し、境界と面積を保てる自己接触の輪郭を補正しました。座標は同梱の定義に従い、JGD2000平面直角座標系第XI系から経緯度に変換しています。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Shiriuchi Town, Hokkaido, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Shiriuchi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

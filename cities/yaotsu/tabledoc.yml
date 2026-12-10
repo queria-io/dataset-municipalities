@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：八百津町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    八百津町の地番参考図（2026年1月1日時点）を Queria が加工したものです。[岐阜県オープンデータカタログサイト](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027)で[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)により公開されています。原典ポリゴンの大字名称・小字名称と地番を使い、数字の本番と枝番を収録しました。町の資料が示す世界測地系平面直角座標系第VII系から経緯度へ変換しました。地番の配置を示す参考図です。[八百津町の注意事項](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf)・[岐阜県の利用規約](https://www.pref.gifu.lg.jp/page/75247.html)
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Yaotsu Town, Gifu Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Yaotsu Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the Yaotsu Town parcel reference map as of January 1, 2026, published in the [Gifu Prefecture Open Data Catalog](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the polygon attributes for oaza names, koaza names and numeric parcel numbers and converted coordinates from Japan Plane Rectangular CS VII on a global geodetic datum. The map shows the arrangement of lot numbers for reference. [Yaotsu Town guidance](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf) and [Gifu Prefecture terms](https://www.pref.gifu.lg.jp/page/75247.html).
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

@@ -56,6 +56,16 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
+      八百津町の地番参考図（2026年1月1日時点）を Queria が加工したものです。[岐阜県オープンデータカタログサイト](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027)で[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)により公開されています。原典ポリゴンの大字名称・小字名称と地番を使い、数字の本番と枝番を収録しました。町の資料が示す世界測地系平面直角座標系第VII系から経緯度へ変換しました。地番の配置を示す参考図です。[八百津町の注意事項](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf)・[岐阜県の利用規約](https://www.pref.gifu.lg.jp/page/75247.html)
+    https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
+      知内町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html)を Queria が加工したものです。町の資料で確認した大字コードから町字名を付け、本番と枝番を結合しました。数字の本番・枝番を収録し、境界と面積を保てる自己接触の輪郭を補正しました。座標は同梱の定義に従い、JGD2000平面直角座標系第XI系から経緯度に変換しています。
+    https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101: >-
+      宇都宮市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地籍図データ（2026年1月1日時点）](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101)を Queria が加工したものです。
+      全7地区の筆界に町名コードで大字名を付け、本番・枝番・小枝番を地番にまとめました。
+      数字で地番を表せる筆を収録し、形状をJGD2011平面直角座標系第IX系から経緯度に変換しました。
+      輪郭と面積を保てる自己接触は補正し、補正した行にラベルを付けました。
+      市が固定資産税の賦課資料として作成した地番配置の参考図です。[宇都宮市の利用規約](https://data.city.utsunomiya.tochigi.jp/terms/)
     https://www.city.nikko.lg.jp/torikumi/dx/5419.html: >-
       地番参考図は、日光市の[市地番図データ（2026年1月1日時点）](https://www.city.nikko.lg.jp/torikumi/dx/5419.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -268,6 +278,16 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
+      Queria processed the Yaotsu Town parcel reference map as of January 1, 2026, published in the [Gifu Prefecture Open Data Catalog](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the polygon attributes for oaza names, koaza names and numeric parcel numbers and converted coordinates from Japan Plane Rectangular CS VII on a global geodetic datum. The map shows the arrangement of lot numbers for reference. [Yaotsu Town guidance](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf) and [Gifu Prefecture terms](https://www.pref.gifu.lg.jp/page/75247.html).
+    https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
+      Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
+    https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101: >-
+      Queria processed the [cadastral map as of January 1, 2026](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101) published by Utsunomiya City under [CC BY](https://opendefinition.org/licenses/cc-by/).
+      Queria added town names by town code and combined the main, branch and sub-branch lot numbers for all seven sections.
+      Parcels with numeric lot numbers are included, and coordinates were converted from JGD2011 Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude.
+      Queria labeled self-touching rings that were corrected while preserving their boundaries and areas.
+      The city prepared the map as a reference for assessing property tax. [City terms of use](https://data.city.utsunomiya.tochigi.jp/terms/)
     https://www.city.nikko.lg.jp/torikumi/dx/5419.html: >-
       Queria processed the [Nikko City parcel map as of January 1, 2026](https://www.city.nikko.lg.jp/torikumi/dx/5419.html),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -502,6 +522,66 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '215058'
+      url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/3d3f0eea-c374-4f00-9b1f-c914edcbf547/download/yaotsu_shape.zip'
+      format: ZIP
+      title: 八百津町 地番参考図（2026年1月1日時点）
+      page_url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027'
+      license: CC BY 4.0
+      modified: '2026-10-09'
+      # The town's specification gives global geodetic datum and Zone VII.
+      crs: EPSG:6675
+      parts:
+        - url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/3d3f0eea-c374-4f00-9b1f-c914edcbf547/download/yaotsu_shape.zip'
+          sha256: 1a7f3e69d082107f59e6080bbcd6c7e7e673eb64a7d31f131cbcd0109cbf1af7
+          invalid_parcels: []
+    - lg_code: '013331'
+      url: 'https://www.town.shiriuchi.hokkaido.jp/files/00004900/00004995/013331_tiban_2025.zip'
+      format: ZIP
+      title: 知内町 地番参考図
+      page_url: 'https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html'
+      license: CC BY 4.0
+      modified: '2026-08-20'
+      parts:
+        - url: 'https://www.town.shiriuchi.hokkaido.jp/files/00004900/00004995/013331_tiban_2025.zip'
+          sha256: 81fb7accae4ec9bc4ef10d28efcd7994187d9b0ce627614b9d1b8f21eb0f3d3e
+          invalid_parcels: []
+    - lg_code: '092011'
+      title: 宇都宮市 地籍図データ（2026年1月1日時点）
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101
+      format: ZIP
+      license: CC BY
+      modified: '2026-03-31'
+      crs: 'EPSG:6677'
+      parts:
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/85dcff85-23b0-4b30-95cc-c16f02f2bb73/download/01_01.zip
+          sha256: 1fe0df5bfb53f9c44b9b7793762ef1381078f42f18706bf349d9c3e657050b5d
+          invalid_parcels: []
+          layout: {layer: 筆界線01}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/ed7e8f94-a6ca-4005-a2c3-453e94c86d16/download/02_02.zip
+          sha256: 598a0a7d9a93f82195b95675410939379fdd0b8377b0f26567ff026d994fa9d6
+          invalid_parcels: []
+          layout: {layer: 筆界線02}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/e6926520-849d-4c41-9ad4-854961bdfc0a/download/03_03.zip
+          sha256: 72574a273c4d1223f1ba4d50ded070c504f0ccaa31359e1443dc49a150aefea3
+          invalid_parcels: []
+          layout: {layer: 筆界線03}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/dfd6d882-29c8-4c17-988b-05052b534931/download/04_04.zip
+          sha256: 6f999ed65a0a95d463e694899443fc2847b5cebd4771dbe2345c50665ca0abd2
+          invalid_parcels: []
+          layout: {layer: 筆界線04}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/0fe9d862-2de1-4b35-8229-f4b34c9b098f/download/05_05.zip
+          sha256: d9a6ac9240e28f82a0b4fd66b5f9ef0a157462a88725773f52e19a1eeb78c8da
+          invalid_parcels: []
+          layout: {layer: 筆界線05}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/7c41618e-e492-4a2d-919a-87a6b7a22e7b/download/06_06.zip
+          sha256: 3e82ccf10cd715ac941b03b15c4cb15567a86f4f1448ad5c3b74a7898a73ed16
+          invalid_parcels: []
+          layout: {layer: 筆界線06}
+        - url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/1ceae7a6-3637-484a-adaf-635c2de93a8b/download/07_07.zip
+          sha256: 44cc186e7d55d45d88dea08ceae55e6b6ec5d2ca8ab3af05bc4b8eea2d0ffdc6
+          invalid_parcels: []
+          layout: {layer: 筆界線07}
     - lg_code: '092061'
       title: 日光市 市地番図データ（2026年1月1日時点）
       page_url: https://www.city.nikko.lg.jp/torikumi/dx/5419.html
@@ -946,6 +1026,44 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '215058'
+      layer: yaotsu_2026_polygon_sanitized_2026_08_25-20_00
+      town_code: [大字名称, 小字名称]
+      town_separator: 字
+      # 地番 already includes the branches that appear separately in 枝1 through 枝4.
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+    - lg_code: '013331'
+      town_code: 大字コード
+      chiban: [本番, 枝番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        names:
+          '000001': 字中ノ川
+          '000002': 字森越
+          '000003': 字重内
+          '000004': 字上雷
+          '000005': 字湯ノ里
+          '000006': 字元町
+          '000007': 字涌元
+          '000008': 字小谷石
+    - lg_code: '092011'
+      town_code: SYO_CHO_CD
+      town_code_width: 4
+      chiban: [SYO_HON, SYO_EDA, SYO_KOEDA]
+      chiban_zero_padding: true
+      parcel_number_pattern: '[1-9][0-9]*(?:-[1-9][0-9]*){0,2}'
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        url: https://catalog.city.utsunomiya.tochigi.jp/dataset/cfb84636-4468-4051-ab14-ea3485653934/resource/f06facb1-da83-40cc-9291-d8eb647b65c7/download/00_.zip
+        sha256: 9a1a8ab2f9e2136d26024d296ded3247619204cce0e097e5cc0e63189a4623b4
+        format: ZIP
+        layer: 大字界
+        code: CYO_CD
+        name: CYO_MEI
     - lg_code: '092061'
       layer: 筆界
       parcel_label_table: {member: 地番情報テーブル.txt, key: FUDEID}
