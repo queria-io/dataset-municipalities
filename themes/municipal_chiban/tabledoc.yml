@@ -24,6 +24,12 @@ description: '各自治体が公開した「地番参考図」を、共通の列
   列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
 
 
+  福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を
+  Queria が加工したものです。 筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。 地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する
+  [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。
+  [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
+
+
   北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
   （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
   大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
