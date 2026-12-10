@@ -83,7 +83,7 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
                                         member=t.get("member", ""), layer=t.get("layer", ""),
                                         code_width=layout.get("town_code_width", 0),
                                         sheet=t.get("sheet", ""), repeated_columns=t.get("repeated_columns", False),
-                                        quoted_lines=t.get("quoted_lines", False),
+                                        quoted_lines=t.get("quoted_lines", False), field_names=t.get("field_names"),
                                         strict_codes=bool(layout.get("town_chiban_separator")))
 
 
