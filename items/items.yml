@@ -2190,3 +2190,145 @@
       fields: {area_name: 区名, source_area_code: 地区, population: 人口, households: 世帯}
       area_names: {"18": 櫛渕町}
       total_row: 合計
+
+- id: land_number_crosswalk
+  name: 住居表示と土地の地番の対照表
+  name_en: Residential addresses and land numbers
+  kind: land_number_crosswalk
+  sources_only: true
+  city_only: true
+  keywords: []
+  excludes: []
+  identifiers: [local_government_code]
+  column_types: {reference_date: DATE}
+  table_description: >-
+    自治体の公開対照表に記録された住居表示と土地の地番です。亀山市は原表の旧町名・旧番号、島田市は住居表示実施前の番地または住居番号設定時の代表地番、焼津市、岩国市、久留米市、静岡市は住居表示実施前の地番を収録します。
+    地番は現在の登記と異なる場合があります。番号や枝番は原表の表記を保ち、対応先が空欄の行も収録します。
+  table_description_en: >-
+    Residential addresses and land numbers as recorded in municipal crosswalks. Kameyama preserves the listed former town and lot number. Shimada lists addresses before the implementation of residential addressing or the representative land number at assignment. Yaizu, Iwakuni, Kurume and Shizuoka list land numbers before implementation.
+    Land numbers may differ from current registration records. Values retain the source notation, and rows with missing counterparts are retained.
+  topics: [住居表示, 地番]
+  licenses: [CC-BY-4.0]
+  sources:
+    - lg_code: '242101'
+      title: 亀山市 住居番号と土地の地番の対照表
+      page_url: https://data.bodik.jp/dataset/242101_jukyobango_tochichiban
+      url: https://data.bodik.jp/dataset/514328df-2c34-4e30-b376-862f4425d55f/resource/3c336ba4-dbb3-44a5-8c48-2a72188b4486/download/jukyobango_tochichiban.csv
+      download_url: https://relay.data-n.jp/p/bodik/514328df-2c34-4e30-b376-862f4425d55f?r=3c336ba4-dbb3-44a5-8c48-2a72188b4486
+      format: CSV
+      license: CC-BY-4.0
+      reference_date: '2025-09-16'
+      land_number_basis: before_or_at_assignment
+      sha256: f85c86ecc8dea430c6179e3e29fc3a5232e29831ac14f6d25c9c2fb3e7fc3dbc
+      expected_rows: 5031
+      header: [町名, 街区符号, 住居番号, 旧町名, 旧番号, 実施日]
+      fields: {residential_town: 0, block_number: 1, residence_number: 2, land_town: 3, land_number: 4, effective_date_text: 5}
+    - lg_code: '222097'
+      title: 島田市 住居番号と土地の地番の対照表
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8824.html
+      url: https://opendata.pref.shizuoka.jp/dataset/8824/resource/56411/jyukyohyoji20211209.csv
+      format: CSV
+      license: CC-BY-4.0
+      reference_date: '2021-12-09'
+      land_number_basis: before_or_at_assignment
+      sha256: 4f903a9b9455f32c224f49006b98a3f57c230cbf8a4c606e959fba68ce901ca6
+      expected_rows: 6729
+      header: [No., 町名, 街区符号, 住居番号, 地番の本番, 地番の枝番, 実施(設定）年月日]
+      fields: {residential_town: 1, block_number: 2, residence_number: 3, land_number: 4, land_number_suffix: 5, effective_date_text: 6}
+    - lg_code: '222127'
+      title: 焼津市 新旧地番対照表（住居表示地区）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/11065.html
+      url: https://opendata.pref.shizuoka.jp/dataset/11065/resource/85185/222127_shinkyuuchibantaishyouhyou.csv
+      format: CSV
+      license: CC-BY-4.0
+      reference_date: '2026-04-14'
+      land_number_basis: before_implementation
+      sha256: 06ba2f1d9a003f566231215b19aaff76759cd1999fb2f1006e57a421d3bc48f9
+      expected_rows: 11201
+      header: ['No', 市区町村コード, 都道府県, 市区町村, 区分, 新町名, 新表示_街区（番）（番地の）, 新表示_住居（号）（枝番）, 旧表示_町・字名, 旧表示_番地, 旧表示_枝番1, 旧表示_枝番2, 摘要, 施行]
+      filter: {4: 住}
+      fields: {residential_town: 5, block_number: 6, residence_number: 7, land_town: 8, land_number: 9, land_number_suffix: 10, land_number_second_suffix: 11, effective_date_text: 13}
+    - lg_code: '352080'
+      title: 岩国市 住居表示新旧対照表（旧岩国市）
+      page_url: https://yamaguchi-opendata.jp/ckan/dataset/35208_jukyo_hyoji_new_old
+      url: https://yamaguchi-opendata.jp/ckan/dataset/9f8599dd-8942-4233-8dfa-cd02f90892ce/resource/78ec6cac-1123-4a28-8a5b-6082ba0a1a18/download/35208_jukyo_hyoji_new_old.csv
+      format: CSV
+      license: CC-BY-4.0
+      reference_date: '2026-03-26'
+      land_number_basis: before_implementation
+      sha256: a8881b91768b2cf0849d7f0a4b64a5853f52ec9862e87b20efea225f1663a7a3
+      expected_rows: 33353
+      header_row: 1
+      header: [町名, 街区符号, 住居番号, 大字, 地番]
+      fields: {residential_town: 0, block_number: 1, residence_number: 2, land_town: 3, land_number: 4}
+    - lg_code: '352080'
+      title: 岩国市 住居表示新旧対照表（由宇地域）
+      page_url: https://yamaguchi-opendata.jp/ckan/dataset/35208_jukyo_hyoji_new_old
+      url: https://yamaguchi-opendata.jp/ckan/dataset/9f8599dd-8942-4233-8dfa-cd02f90892ce/resource/4d30f74c-c416-4924-8c0c-a47e3eac9b1a/download/35208_jukyo_hyoji_yuu_new_old.csv
+      format: CSV
+      license: CC-BY-4.0
+      reference_date: '2026-06-30'
+      land_number_basis: before_implementation
+      sha256: f85550972d12bbbb51e34980df65f0235728a77b9083dbd97a1ffae729ab49e6
+      expected_rows: 2507
+      header_row: 1
+      header: [町名, 街区符号, 住居番号, 町名, 番地]
+      fields: {residential_town: 0, block_number: 1, residence_number: 2, land_town: 3, land_number: 4}
+    - lg_code: '402036'
+      title: 久留米市 住居表示新旧対照表
+      page_url: https://data.bodik.jp/dataset/402036_0000800_00014
+      url: https://data.bodik.jp/dataset/402036_0000800_00014/resource/46949d6b-cb0b-4b1d-b78a-307322859038
+      download_url: https://relay.data-n.jp/p/bodik/82dac06a-6491-40eb-8bc4-0f4ea4407196?r=46949d6b-cb0b-4b1d-b78a-307322859038
+      format: CSV
+      license: CC-BY-4.0
+      reference_month: '2020-01'
+      land_number_basis: before_implementation
+      sha256: da3f7f58dec59d90af4353c3dcf0a9edb2141de5525f3cde26118cc8b63ba99b
+      expected_rows: 18939
+      header: [地区名, 旧住居表示（旧町名_旧地番）, 新町名（新住居表示街区符号_住居番号）, 住居表示設定日（西暦）, 住居表示設定日（和暦）]
+      fields: {land_address: 1, residential_address: 2, effective_date_text: 3}
+      parse:
+        residential_address: '(?P<residential_town>.+?)(?P<block_number>[0-9]+)_(?P<residence_number>[0-9]+(?:[-の][0-9]+)*)'
+        land_address: '(?P<land_town>.+?[^0-9-])(?P<land_number>[0-9]+(?:番地(?:の?[0-9]+(?:[-の][0-9]+)*)?|(?:-[0-9]+)*))'
+    - lg_code: '221007'
+      title: 静岡市 住居表示新旧変更対照表（葵区）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12334.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/2/6/8/2/3/_/juukyohyoujishinkyuaoi.xls
+      format: XLS
+      sheet: '葵区【抽出】'
+      license: CC-BY-4.0
+      modified: '2025-06-13'
+      land_number_basis: before_implementation
+      sha256: 586352f071ed6cad6080a5fbfa9b82bb5a3a841d799b3f32fadb5b925210d515
+      expected_rows: 55432
+      header_row: 1
+      header: [実施日, 旧町名, 旧番地, 旧枝番1, 旧枝番2, 新町名, 番, 号, 号枝]
+      fields: {effective_date_text: 0, land_town: 1, land_number: 2, land_number_suffix: 3, land_number_second_suffix: 4, residential_town: 5, block_number: 6, residence_number: 7, residence_number_suffix: 8}
+    - lg_code: '221007'
+      title: 静岡市 住居表示新旧変更対照表（駿河区）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12334.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/2/6/8/2/6/_/juukyohyoujishinkyusuruga.xls
+      format: XLS
+      sheet: '駿河区【抽出】'
+      license: CC-BY-4.0
+      modified: '2025-06-13'
+      land_number_basis: before_implementation
+      sha256: d1f5a307d665988d00654a12b657bc171325abed5ae1b032aede498322c63ed1
+      expected_rows: 32507
+      header_row: 1
+      header: [実施日, 旧町名, 旧番地, 旧枝番1, 旧枝番2, 町名, 番, 号, 号枝]
+      fields: {effective_date_text: 0, land_town: 1, land_number: 2, land_number_suffix: 3, land_number_second_suffix: 4, residential_town: 5, block_number: 6, residence_number: 7, residence_number_suffix: 8}
+    - lg_code: '221007'
+      title: 静岡市 住居表示新旧変更対照表（清水区）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12334.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/2/6/8/2/9/_/juukyohyoujishinkyushimizu.xls
+      format: XLS
+      sheet: '清水区【抽出】'
+      license: CC-BY-4.0
+      modified: '2025-06-13'
+      land_number_basis: before_implementation
+      sha256: 1dce39501d601cc01dee02a9ca67a46b523b350343475d873c6584f7e1f7ea26
+      expected_rows: 33554
+      header_row: 1
+      header: [実施日, 旧町名, 旧番地, 旧枝番1, 旧枝番2, 町名, 番, 号, 号枝]
+      fields: {effective_date_text: 0, land_town: 1, land_number: 2, land_number_suffix: 3, land_number_second_suffix: 4, residential_town: 5, block_number: 6, residence_number: 7, residence_number_suffix: 8}

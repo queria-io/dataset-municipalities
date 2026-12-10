@@ -58,6 +58,13 @@ def _public_ca_context() -> ssl.SSLContext:
     return ssl.create_default_context(cafile=certifi.where())
 
 
+@cache
+def _yamaguchi_ca_context() -> ssl.SSLContext:
+    context = ssl.create_default_context(cafile=certifi.where())
+    context.set_ciphers("DEFAULT:AES256-SHA256")
+    return context
+
+
 class _SameOriginRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if origin(req.full_url) != origin(newurl):
@@ -66,14 +73,19 @@ class _SameOriginRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def open_url(request: urllib.request.Request, *, timeout: int, same_origin: bool = False):
+    yamaguchi = host(request.full_url) == "yamaguchi-opendata.jp"
+
     def fetch(context=None):
-        if same_origin:
+        if same_origin or yamaguchi:
             opener = urllib.request.build_opener(_SameOriginRedirect(), urllib.request.HTTPSHandler(context=context))
             return opener.open(request, timeout=timeout)
         if context is None:
             return urllib.request.urlopen(request, timeout=timeout)
         return urllib.request.urlopen(request, timeout=timeout, context=context)
 
+    if yamaguchi:
+        # The catalog negotiates this TLS 1.2 cipher with clients that offer it.
+        return fetch(_yamaguchi_ca_context())
     try:
         return fetch()
     except urllib.error.URLError as error:

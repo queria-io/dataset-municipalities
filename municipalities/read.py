@@ -91,6 +91,15 @@ def _xls(data: bytes, sheet_name: str) -> list[list[str]]:
     return [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
 
 
+def read_legacy_workbook(data: bytes, sheet: str) -> Table:
+    """Read published legacy Excel files that use an extended OLE allocation table."""
+    from python_calamine import CalamineWorkbook
+
+    with CalamineWorkbook.from_filelike(io.BytesIO(data)) as workbook:
+        rows = workbook.get_sheet_by_name(sheet).to_python()
+    return Table([[_cell(value) for value in row] for row in rows], "")
+
+
 def _xlsx(data: bytes, sheet_name: str) -> list[list[str]]:
     import openpyxl
 

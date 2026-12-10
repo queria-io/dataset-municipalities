@@ -1,0 +1,17 @@
+no,name,requirement,format,description
+1,local_government_code,必須,文字列,全国地方公共団体コード（6桁）
+2,reference_date,任意,日付（YYYY-MM-DD）,自治体の対照表の基準日
+3,reference_month,任意,文字列,日が公表されていない場合の基準月（YYYY-MM）
+4,residential_address,任意,文字列,住居表示が一つの列で提供される場合の原表の値
+5,land_address,任意,文字列,旧町名と旧地番が一つの列で提供される場合の原表の値
+6,residential_town,任意,文字列,住居表示の町名
+7,block_number,任意,文字列,住居表示の街区符号
+8,residence_number,任意,文字列,原表の住居番号（枝番号や地先の表記を含む）
+9,residence_number_suffix,任意,文字列,原表が別の列で示す住居番号の枝番号
+10,land_town,任意,文字列,原表にある土地の町・字名
+11,land_number,任意,文字列,原表の地番または地番の本番
+12,land_number_suffix,任意,文字列,原表の地番の枝番
+13,land_number_second_suffix,任意,文字列,原表の地番の小枝番
+14,effective_date_text,任意,文字列,原表の住居表示の実施日または設定日の表記
+15,land_number_basis,必須,文字列,地番の時点区分（before_or_at_assignment・before_implementation）
+16,source_license,必須,文字列,配布データの利用条件

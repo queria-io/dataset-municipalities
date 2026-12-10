@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住居表示と土地の地番の対照表
+  en: Residential addresses and land numbers
+description:
+  ja: 自治体の公開対照表に記録された住居表示と土地の地番です。亀山市は原表の旧町名・旧番号、島田市は住居表示実施前の番地または住居番号設定時の代表地番、焼津市、岩国市、久留米市、静岡市は住居表示実施前の地番を収録します。 地番は現在の登記と異なる場合があります。番号や枝番は原表の表記を保ち、対応先が空欄の行も収録します。
+  en: Residential addresses and land numbers as recorded in municipal crosswalks. Kameyama preserves the listed former town and lot number. Shimada lists addresses before the implementation of residential addressing or the representative land number at assignment. Yaizu, Iwakuni, Kurume and Shizuoka list land numbers before implementation. Land numbers may differ from current registration records. Values retain the source notation, and rows with missing counterparts are retained.
+topics:
+- 住居表示
+- 地番
+- 住居表示と土地の地番の対照表
+columns:
+- name: local_government_code
+- name: reference_date
+- name: reference_month
+- name: residential_address
+- name: land_address
+- name: residential_town
+- name: block_number
+- name: residence_number
+- name: residence_number_suffix
+- name: land_town
+- name: land_number
+- name: land_number_suffix
+- name: land_number_second_suffix
+- name: effective_date_text
+- name: land_number_basis
+- name: source_license
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード
