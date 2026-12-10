@@ -196,6 +196,35 @@ def test_layout_keeps_named_town_components():
         ("平松字赤石", "391-2"), ("平松字滝ノ窪", "391-2"), ("須山", "1"),
     ]
 
+def test_kamisu_parcels_preserve_named_aza_and_join_chome_directly(monkeypatch):
+    from scripts.build_city import judge_item, load_items, municipality
+
+    raw = shp_zip(["大字名", "小字名", "表示文字列"], [
+        ["鰐川", "鰐川", "300-10"],
+        ["知手", "知手新開", "39"],
+        ["土合", "本町２丁目", "9809-135"],
+        ["土合", "本町５丁目", "9809-135"],
+        ["東和田", "　", "１"],
+        ["矢田部", "萩沼", "水"],
+    ])
+    data = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(raw)) as source, zipfile.ZipFile(data, "w") as archive:
+        for name in source.namelist():
+            archive.writestr(name.replace("fude.", "固定資産筆."), source.read(name))
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data.getvalue())
+    item = next(item for item in load_items() if item["id"] == "chiban")
+
+    _, result = judge_item(municipality("kamisu"), item, date(2026, 12, 9))
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("鰐川字鰐川", "300-10"),
+        ("知手字知手新開", "39"),
+        ("土合本町２丁目", "9809-135"),
+        ("土合本町５丁目", "9809-135"),
+        ("東和田", "1"),
+    ]
+
+
 def test_no_prj_uses_the_prefecture_zone():
     r = parcel.judge(ITEM, shp_zip(["町字名", "地番"], [["東", "1"]], prj=""), "ZIP", "132152")
     assert [(i.label, i.original, i.fixed) for i in r.issues] == [("no_crs", "EPSG:6677", True)]

@@ -67,6 +67,12 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html: >-
+      神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      原典の大字と小字を保持し、丁目は区切りなし、それ以外の小字には字を挟んで町字を表示します。
+      座標を経緯度に変換し、小数点以下10桁で出力します。
+      地番図は神栖市の参考資料で、登記、求積、権利関係の確認には使用できません。
     https://data.bodik.jp/dataset/102016_tisekizu: >-
       前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -96,6 +102,9 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '082325', url: 'https://www.city.kamisu.ibaraki.jp/_res/projects/default_project/_page_/001/014/174/20260101chibanzu_1.zip',
+       format: ZIP, title: 神栖市 地番図データ（2026年1月1日時点）, page_url: 'https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html',
+       license: CC BY 4.0}
     - {lg_code: '012343', url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7112/20260101_kitahiroshima_chibanzu_polygon.zip',
        format: ZIP, title: 北広島市 地番図（画地ポリゴン・2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2061.html',
        license: CC BY 4.0}
@@ -195,6 +204,8 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '082325', layer: 固定資産筆, town_code: [大字名, 小字名], town_separator: 字,
+       town_chome_without_separator: true, chiban: [表示文字列], wkt_precision: 10}
     - {lg_code: '102016', layer: 固定資産筆, point_layer: 固定資産地番, point_join_key: 地番キー,
        town_code: 町コード, town_code_width: 4, chiban: [表示文字列], wkt_precision: 10,
        towns: {format: ZIP, layer: 大字ポリゴン, code: 町ｺｰﾄﾞ, name: 町名}}
