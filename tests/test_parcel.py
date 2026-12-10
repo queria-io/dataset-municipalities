@@ -566,6 +566,45 @@ def test_parcel_parts_use_embedded_town_tables_and_allow_only_verified_invalid_k
         build_city.judge_item({"lg_code": "332038"}, item, date(2026, 12, 10))
 
 
+def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
+    from scripts import build_city
+
+    base_url = "https://example.test/chibanzu."
+    url = base_url + "shp"
+    sidecars = {extension: base_url + extension for extension in ("dbf", "shx", "prj")}
+    data = shp_zip(["大字コード", "本番", "枝番"], [["105", "12", "1"], ["301", "12", "1"]])
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = {file_url: archive.read(f"fude.{extension}")
+                 for extension, file_url in ({"shp": url} | sidecars).items()}
+    source = {"lg_code": "462161", "url": url, "page_url": base_url, "format": "SHP",
+              "license": "CC BY 4.0", "shapefile_sidecars": sidecars}
+    layout = {"lg_code": "462161", "town_code": "大字コード", "chiban": ["本番", "枝番"],
+              "towns": {"names": {"105": "東市来町神之川", "301": "日吉町神之川"}}}
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source], "layouts": [layout]}
+    calls = []
+
+    def download(file_url, item_format=""):
+        calls.append(file_url)
+        return files[file_url]
+
+    monkeypatch.setattr(build_city.read, "download", download)
+    monkeypatch.setattr(build_city.read.time, "sleep", lambda seconds: None)
+    chosen, result = build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+    assert chosen.url == url
+    assert calls == [url, *sidecars.values()]
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [
+        ("東市来町神之川", "12-1"), ("日吉町神之川", "12-1"),
+    ]
+    town_names = layout["towns"]["names"]
+    town = town_names.pop("301")
+    with pytest.raises(ValueError, match="Missing parcel rows or town/shape values"):
+        build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+    town_names["301"] = town
+    del files[sidecars["prj"]]
+    with pytest.raises(KeyError, match="chibanzu.prj"):
+        build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
+
+
 def test_shapefile_in_7z_archive():
     import py7zr
 

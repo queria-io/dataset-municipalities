@@ -68,6 +68,13 @@
       [久米](https://tsuyama.dataeye.jp/datasets/6381)）を Queria が加工したものです。
       同梱の字コード表から町字を付け、世界測地系第V系の形状を経緯度に変換しました。
       輪郭と面積を保てる自己接触は補正し、形状を確定できない7筆を除きました。
+    https://data.bodik.jp/dataset/462161_chibanzudata: >-
+      日置市の地番参考図は、市が公開する[地番図データ](https://data.bodik.jp/dataset/462161_chibanzudata)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      大字コードを市の住所表示に照合して町字名を付け、本番と枝番をつなぎ、座標を経緯度に変換しています。
+      地番のない区画と、本番欄が「#」で始まり地番としての意味を確認できない区画を除いています。
+      [日置市の住所表示](https://www.city.hioki.kagoshima.jp/shimin/shisejoho/gaiyo/gaiyo/jushohyoji.html)
+      [日置市の規則に記載された町字名](https://www.city.hioki.kagoshima.jp/reiki/reiki_honbun/r359RG00001440.html)
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       東京23区の地番参考図は、東京都主税局が公開する
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -157,6 +164,14 @@
       [Shoboku](https://tsuyama.dataeye.jp/datasets/6380), and [Kume](https://tsuyama.dataeye.jp/datasets/6381)).
       Town names come from the bundled code tables. Zone V coordinates were converted to longitude and latitude.
       Self-touching rings were repaired where the boundary and area could be preserved, and seven invalid parcels were excluded.
+    https://data.bodik.jp/dataset/462161_chibanzudata: >-
+      The parcel number reference map of Hioki City uses the city's [Parcel Map Data](https://data.bodik.jp/dataset/462161_chibanzudata)
+      ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), processed by Queria.
+      Queria maps the oaza codes to the city's official town names, joins the main and branch numbers,
+      and converts parcel geometries to longitude and latitude. Features without lot numbers and features with an
+      unverified # prefix in the main lot number field are excluded.
+      [Official address list](https://www.city.hioki.kagoshima.jp/shimin/shisejoho/gaiyo/gaiyo/jushohyoji.html)
+      [Official town names in city regulations](https://www.city.hioki.kagoshima.jp/reiki/reiki_honbun/r359RG00001440.html)
     https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016: >-
       The parcel number reference map of the 23 wards of Tokyo is the
       [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
@@ -283,6 +298,17 @@
           invalid_parcels: [[沼, '575-5'], [福田, '80-2'], [下田邑, '1749-2'], [山方, '2252-6'], [河面, '72380']]
           layout:
             towns: {format: CSV, code: 字CD, name: 字名, member: 旧津山市_名称字.csv}
+    - lg_code: '462161'
+      url: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/6c0d1698-3b70-4141-93f2-831b8e1c0461/download/chibanzu.shp'
+      format: SHP
+      title: 日置市 地番図データ
+      page_url: 'https://data.bodik.jp/dataset/462161_chibanzudata'
+      license: CC BY 4.0
+      modified: '2026-11-09'
+      shapefile_sidecars:
+        dbf: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/9ee01803-3312-4494-b9e1-08d9ff21a807/download/chibanzu.dbf'
+        shx: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/324571bd-749f-4255-82f2-691fc64f9438/download/chibanzu.shx'
+        prj: 'https://data.bodik.jp/dataset/3cdcda16-c20a-487b-8d4a-618652c09e2d/resource/e670f4af-7eee-4961-98d4-344b71ef9a54/download/chibanzu.prj'
     - {lg_code: '016314', url: 'https://www.harp.lg.jp/opendata/dataset/2035/resource/8972/016314_chiban_20260101.zip',
        format: ZIP, title: 音更町 地番図（2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2035.html',
        license: CC BY, crs: 'EPSG:6681'}
@@ -414,6 +440,66 @@
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '332038', town_code: AZACD, town_code_width: 5, chiban: [TIBAN],
        wkt_precision: 10, repair_self_touching_rings: true}
+    - lg_code: '462161'
+      town_code: 大字コード
+      chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4]
+      non_parcel_prefixes: ['#']
+      wkt_precision: 10
+      towns:
+        # 地番図の大字コードと、日置市の住所表示・農地利用最適化推進委員の選任規則を照合した町字名。
+        names:
+          '101': 東市来町養母
+          '102': 東市来町長里
+          '103': 東市来町湯田
+          '104': 東市来町伊作田
+          '105': 東市来町神之川
+          '106': 東市来町南神之川
+          '107': 東市来町美山
+          '108': 東市来町美山元寺脇
+          '109': 東市来町寺脇
+          '110': 東市来町宮田
+          '201': 伊集院町下谷口
+          '202': 伊集院町大田
+          '203': 伊集院町飯牟礼
+          '204': 伊集院町古城
+          '205': 伊集院町恋之原
+          '206': 伊集院町徳重
+          '207': 伊集院町猪鹿倉
+          '208': 伊集院町清藤
+          '209': 伊集院町郡
+          '210': 伊集院町土橋
+          '211': 伊集院町中川
+          '212': 伊集院町竹之山
+          '213': 伊集院町上神殿
+          '214': 伊集院町麦生田
+          '215': 伊集院町下神殿
+          '216': 伊集院町桑畑
+          '217': 伊集院町野田
+          '218': 伊集院町寺脇
+          '219': 伊集院町妙円寺一丁目
+          '220': 伊集院町妙円寺二丁目
+          '221': 伊集院町妙円寺三丁目
+          '222': 伊集院町郡一丁目
+          '223': 伊集院町郡二丁目
+          '224': 伊集院町徳重一丁目
+          '225': 伊集院町徳重二丁目
+          '226': 伊集院町徳重三丁目
+          '227': 伊集院町猪鹿倉一丁目
+          '301': 日吉町神之川
+          '302': 日吉町山田
+          '303': 日吉町日置
+          '304': 日吉町吉利
+          '401': 吹上町中原
+          '402': 吹上町中之里
+          '403': 吹上町入来
+          '404': 吹上町今田
+          '405': 吹上町花熟里
+          '406': 吹上町小野
+          '407': 吹上町永吉
+          '408': 吹上町田尻
+          '409': 吹上町与倉
+          '410': 吹上町湯之浦
+          '411': 吹上町和田
     - {lg_code: '016314', town_code: 字名, chiban: [本番, 枝番],
        non_parcel_main_numbers: ['0', '9999'], wkt_precision: 10,
        repair_self_touching_rings: true, repair_nested_shells: true}

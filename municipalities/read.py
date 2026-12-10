@@ -3,8 +3,10 @@
 import csv
 import io
 import json
+import time
 import urllib.error
 import urllib.parse
+import zipfile
 from dataclasses import dataclass
 
 from municipalities.catalog import _fetch
@@ -40,6 +42,17 @@ def download(url: str, format: str = "") -> bytes:
         if e.code == 404 and "/resource_download/" in url:
             return _fetch(url.replace("/resource_download/", "/resource_link/"))
         raise
+
+
+def download_shapefile(shp_url: str, sidecar_urls: dict[str, str]) -> bytes:
+    """Bundle separately published components for the existing Shapefile reader."""
+    bundle = io.BytesIO()
+    with zipfile.ZipFile(bundle, "w") as archive:
+        archive.writestr("parcel.shp", download(shp_url, "SHP"))
+        for extension in ("dbf", "shx", "prj"):
+            time.sleep(1)
+            archive.writestr(f"parcel.{extension}", download(sidecar_urls[extension]))
+    return bundle.getvalue()
 
 
 def _decode(data: bytes) -> tuple[str, str]:

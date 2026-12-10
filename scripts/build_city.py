@@ -78,6 +78,9 @@ def load_parcel_towns(layout: dict, data: bytes = b"") -> None:
     if "towns" not in layout:
         return
     t = layout["towns"]
+    if "names" in t:
+        layout["towns"] = t["names"]
+        return
     towns_data = download_parcel_input(t, t["format"]) if "url" in t else data
     layout["towns"] = parcel.town_names(towns_data, t["format"], t["code"], t["name"],
                                         member=t.get("member", ""), layer=t.get("layer", ""),
@@ -154,6 +157,14 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         if parts := entry.get("parts"):
             # Let the build fail before overwriting a complete table if any part is missing.
             return source, judge_parcel_parts(item, source, m["lg_code"], layout, parts, entry.get("crs", ""))
+        if sidecars := entry.get("shapefile_sidecars"):
+            # A missing component must not overwrite a published parcel table with empty rows.
+            data = read.download_shapefile(source.url, sidecars)
+            load_parcel_towns(layout, data)
+            result = parcel.judge(item, data, source.format, m["lg_code"], layout=layout)
+            if not result.rows or any(not row["町字"] or not row["形状"] for row in result.rows):
+                raise ValueError(f"Missing parcel rows or town/shape values in the Shapefile at {source.url}")
+            return source, result
         archive_member = entry.get("archive_member")
         try:
             data = read.download(source.url, source.format)
