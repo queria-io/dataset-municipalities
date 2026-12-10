@@ -466,6 +466,98 @@ def _join_parcel_points(
     return fields, [(labels[i][0], geometries[j]) for i, j in zip(point_indexes, parcel_indexes)], parcel_prj
 
 
+def _join_parcel_leaders(
+    data: bytes, format: str, workdir: Path, crs: str, layout: dict,
+) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Use directed leader endpoints and keep unambiguous parcel labels."""
+    from collections import Counter, defaultdict
+
+    import pyproj
+    from shapely import STRtree, union_all
+    from shapely.geometry import Point, shape
+
+    def read_layer(key: str) -> tuple[list[str], list]:
+        [(fields, rows, projection)] = _layers(data, format, workdir / key, layout[key])
+        if projection and not pyproj.CRS(projection).equals(pyproj.CRS(crs)):
+            raise ValueError(f"Unexpected coordinate system: {layout[key]}")
+        return fields, rows
+
+    if not crs:
+        raise ValueError("Parcel leaders require an explicitly verified coordinate system")
+    _, parcel_rows = read_layer("layer")
+    fields, label_rows = read_layer("point_layer")
+    _, leader_rows = read_layer("point_leader_layer")
+    _, linked_rows = read_layer("point_link_layer")
+    town_fields, town_rows = read_layer("parcel_town_layer")
+
+    parcel_shapes = [shape(g) for _, g in parcel_rows]
+    points = [shape(g) for _, g in label_rows]
+    coordinates = [tuple(point.coords[0]) for point in points]
+    annotation_counts = Counter(coordinates)
+    anchors = {}
+    for _, geometry in leader_rows:
+        leader = shape(geometry)
+        parcel_end, label_end = tuple(leader.coords[0]), tuple(leader.coords[-1])
+        if annotation_counts[label_end] != 1 or label_end in anchors or annotation_counts[parcel_end]:
+            raise ValueError("A parcel leader does not have one unambiguous annotation endpoint")
+        anchors[label_end] = Point(parcel_end)
+
+    parcel_tree = STRtree(parcel_shapes)
+    label_indexes, parcel_indexes = parcel_tree.query(
+        [anchors.get(xy, point) for xy, point in zip(coordinates, points, strict=True)], predicate="within",
+    )
+    if len(label_indexes) != len(points) or len(set(label_indexes)) != len(points):
+        raise ValueError("A parcel label or leader origin is not in exactly one parcel")
+
+    linked = set()
+    for _, geometry in linked_rows:
+        connector = shape(geometry)
+        for end in (connector.coords[0], connector.coords[-1]):
+            linked.update(int(i) for i in parcel_tree.query(Point(end), predicate="intersects"))
+
+    number_column, = layout["chiban"]
+    number_index = fields.index(number_column)
+    labels_by_parcel = defaultdict(set)
+    for label_index, parcel_index in zip(label_indexes, parcel_indexes, strict=True):
+        record, _ = label_rows[label_index]
+        labels_by_parcel[int(parcel_index)].add(normalize_chiban(_text(record[number_index])))
+
+    code_column = layout["town_code"]
+    code_index = town_fields.index(code_column)
+    town_pieces = defaultdict(list)
+    for record, geometry in town_rows:
+        town_pieces[_code(record[code_index])].append(shape(geometry))
+    town_codes = list(town_pieces)
+    town_tree = STRtree([union_all(town_pieces[code]) for code in town_codes])
+    number_pattern = re.compile(layout["parcel_number_pattern"])
+    key_counts = Counter()
+    candidates = []
+    for parcel_index, labels in sorted(labels_by_parcel.items()):
+        numbers = [label for label in labels if number_pattern.fullmatch(label)]
+        polygon = parcel_shapes[parcel_index]
+        if not numbers or not polygon.is_valid:
+            continue
+        town_hits = town_tree.query(polygon, predicate="covered_by")
+        # A label on a parcel that crosses a town boundary is ambiguous in every town it overlaps.
+        possible_towns = town_hits if len(town_hits) == 1 else [
+            i for i in town_tree.query(polygon, predicate="intersects")
+            if polygon.intersection(town_tree.geometries[i]).area > 0
+        ]
+        names = {layout["towns"].get(town_codes[i]) for i in possible_towns}
+        key_counts.update((name, number) for name in names if name for number in numbers)
+        if parcel_index not in linked and len(labels) == 1 and len(town_hits) == 1:
+            code = town_codes[town_hits[0]]
+            name = layout["towns"].get(code)
+            if name:
+                candidates.append((code, name, numbers[0], parcel_rows[parcel_index][1]))
+
+    # No sub-town code is associated with these labels.
+    unverified = {tuple(pair) for pair in layout.get("unverified_parcel_labels", [])}
+    rows = [([code, number], geometry) for code, name, number, geometry in candidates
+            if key_counts[name, number] == 1 and (name, number) not in unverified]
+    return [code_column, number_column], rows, crs
+
+
 def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
     """Stack a code table whose headings repeat in side-by-side blocks."""
     header_index = next((i for i, row in enumerate(rows) if code in row and name in row), None)
@@ -572,6 +664,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
         elif layout.get("parcel_access_table"):
             layers = [_join_parcel_access_table(data, format, Path(tmp), layout)]
+        elif layout.get("point_leader_layer"):
+            layers = [_join_parcel_leaders(data, format, Path(tmp), crs, layout)]
         elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
         else:

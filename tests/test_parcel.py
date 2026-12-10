@@ -170,6 +170,44 @@ def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
                 for row in result.rows] == [("東", "2", "140.02"), ("西", "1", "140")]
 
 
+@pytest.mark.parametrize("reverse_leader", [False, True])
+def test_directed_leader_resolves_parcel_and_omits_ambiguous_labels(monkeypatch, reverse_leader):
+    from shapely import LineString, Point, box, from_wkt
+    from shapely.geometry import mapping
+
+    polygons = [([], mapping(box(x, 0, x + 10, 10))) for x in range(0, 80, 10)]
+    leader = [(4, 5), (14, 5)]
+    if reverse_leader:
+        leader.reverse()
+    layers = {
+        "parcel": ([], polygons, ""),
+        "label": (["number"], [
+            ([number], mapping(Point(x, 5)))
+            for number, x in [("12", 14), ("13", 16), ("14", 24), ("14", 34),
+                              ("15", 44), ("13", 46), ("17", 54), ("18", 74)]
+        ], ""),
+        "leader": ([], [([], mapping(LineString(leader)))], ""),
+        "connector": ([], [([], mapping(LineString([(55, 7), (65, 7)])))], ""),
+        "town": (["code"], [(["1"], mapping(box(-1, -1, 85, 11)))], ""),
+    }
+    monkeypatch.setattr(parcel, "_layers", lambda data, fmt, path, layer: [layers[layer]])
+    layout = {
+        "layer": "parcel", "point_layer": "label", "point_leader_layer": "leader",
+        "point_link_layer": "connector", "parcel_town_layer": "town",
+        "town_code": "code", "towns": {"1": "東"}, "chiban": ["number"],
+        "parcel_number_pattern": "[0-9]+",
+    }
+    selected = ("EPSG:6674", layout)
+    if reverse_leader:
+        with pytest.raises(ValueError, match="unambiguous annotation endpoint"):
+            parcel.judge(ITEM, b"", "ZIP", "243248", *selected)
+        return
+    result = parcel.judge(ITEM, b"", "ZIP", "243248", *selected)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("東", "12"), ("東", "18")]
+    left, right = from_wkt([r["形状"] for r in result.rows])
+    assert left.centroid.x < right.centroid.x
+
+
 @pytest.mark.parametrize("problem, message", [
     (None, None),
     ("missing", "No parcel label for 1 distinct keys"),

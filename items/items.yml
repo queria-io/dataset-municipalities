@@ -56,6 +56,8 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://data.bodik.jp/dataset/243248_chibansankouzu: >-
+      東員町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/243248_chibansankouzu)を Queria が加工したものです。地番注記が引出線の末端と一致する場合は反対側の端点で筆界に対応付け、ほかの注記は筆界内の位置で照合しました。町名は同梱の大字界と町の大字コード表から付け、世界測地系の平面直角第VI系から経緯度に変換しました。対応が一意な数字地番を収録しています。
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       富山市が公開する[地番参考図（2026年1月1日時点）](https://opdt.city.toyama.lg.jp/dataset/chiban)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -284,6 +286,8 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://data.bodik.jp/dataset/243248_chibansankouzu: >-
+      Queria processed the [parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/243248_chibansankouzu) published by Toin Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). An annotation that exactly matches the end of a leader is assigned to the parcel containing its opposite end. Other annotations use their recorded position. Town names come from the bundled oaza boundaries and the town code table. Coordinates were converted from Japan Plane Rectangular CS VI on a global geodetic datum. The data includes unambiguous numeric parcel numbers.
     https://opdt.city.toyama.lg.jp/dataset/chiban: >-
       Queria processed the [Toyama parcel reference map as of January 1, 2026](https://opdt.city.toyama.lg.jp/dataset/chiban),
       published by Toyama City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -534,6 +538,22 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '243248'
+      url: 'https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/2f1c0297-4481-4f38-adcd-cb9b311abfa7/download/243248_toin_chibansankouzu.zip'
+      format: ZIP
+      title: 東員町 地番参考図（2026年1月1日時点）
+      page_url: 'https://data.bodik.jp/dataset/243248_chibansankouzu'
+      license: CC BY 4.0
+      modified: '2026-07-17'
+      # The archive has no PRJ. Published land-price points corroborate global datum, Zone VI.
+      crs: EPSG:6674
+      parts:
+        - url: 'https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/2f1c0297-4481-4f38-adcd-cb9b311abfa7/download/243248_toin_chibansankouzu.zip'
+          sha256: 50b0fd3879a4c49cfc089c91e057476fb5da87c0f44cf20bcbf7cf28a2ad87d8
+          invalid_parcels: []
+          layout:
+            # The town and the public cadastral map swap these two adjacent numbers.
+            unverified_parcel_labels: [[長深, '1275-2'], [長深, '1276-2']]
     - lg_code: '162019'
       url: 'https://opdt.city.toyama.lg.jp/dataset/856f5ec8-8277-4c1e-b766-f1d494add874/resource/95844c7a-5e3b-4c96-bcbe-db2d315f6d42/download/r080101.zip'
       format: ZIP
@@ -1049,6 +1069,23 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '243248'
+      layer: 筆界
+      point_layer: 地番
+      point_leader_layer: 地番引出線
+      wkt_precision: 10
+      point_link_layer: 地番メガネ線
+      parcel_town_layer: 大字界
+      chiban: [text]
+      town_code: ooaza_no
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      towns:
+        url: 'https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/f5d46406-e079-4c01-9bc4-7ea8b986a15d/download/243248_toin_code.xls'
+        sha256: dd7a79a97eca767ea3a3406d90845e72aafa80729c462c516648ee08c4f3535f
+        format: XLS
+        sheet: 大字コード
+        code: 大字コード
+        name: 大字名称
     - lg_code: '162019'
       layer: Tochi_Poly
       shapefile_batch_size: 4096
