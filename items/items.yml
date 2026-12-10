@@ -55,6 +55,13 @@
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       列名と座標形式をそろえ、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+    https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map: >-
+      福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の
+      [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を Queria が加工したものです。
+      筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。
+      地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する
+      [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。
+      [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
     https://www.harp.lg.jp/opendata/dataset/2061.html: >-
       北海道北広島市の地番参考図は、北広島市が公開する
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
@@ -84,6 +91,23 @@
     https://opendata.pref.shizuoka.jp/dataset/12868.html: >-
       伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC BY 4.0）を Queria が加工したものです。
       同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。
+    https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html: >-
+      神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      原典の大字と小字を保持し、丁目は区切りなし、それ以外の小字には字を挟んで町字を表示します。
+      座標を経緯度に変換し、小数点以下10桁で出力します。
+      地番図は神栖市の参考資料で、登記、求積、権利関係の確認には使用できません。
+    https://data.bodik.jp/dataset/102016_tisekizu: >-
+      前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      筆界と地番注記は原典の地番キーで照合し、同梱の大字ポリゴンから町名を付けました。
+      原典の表示地番を使用し、形状は経緯度に変換しました。市の地籍図は参考資料です。
+    https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html: >-
+      町田市の地番参考図は、町田市が公開する
+      [固定資産税（土地）地籍図](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html)
+      （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。
+      自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -119,6 +143,9 @@
     - {lg_code: '222089', url: 'https://opendata.pref.shizuoka.jp/dataset/12868/resource/106707/%E5%9C%B0%E7%95%AA%E5%9B%B3%28R8.1.1%29.zip',
         format: ZIP, title: 伊東市 地番図（令和8年1月1日時点）, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12868.html', license: CC
           BY 4.0, crs: 'EPSG:6676'}
+    - {lg_code: '082325', url: 'https://www.city.kamisu.ibaraki.jp/_res/projects/default_project/_page_/001/014/174/20260101chibanzu_1.zip',
+       format: ZIP, title: 神栖市 地番図データ（2026年1月1日時点）, page_url: 'https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html',
+       license: CC BY 4.0}
     - {lg_code: '012343', url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7112/20260101_kitahiroshima_chibanzu_polygon.zip',
        format: ZIP, title: 北広島市 地番図（画地ポリゴン・2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2061.html',
        license: CC BY 4.0}
@@ -158,7 +185,7 @@
     - {lg_code: '082015', url: 'https://www.city.mito.lg.jp/opendata/data.zip', format: ZIP, title: 水戸市 地形地番集成編纂図, page_url: 'https://www.city.mito.lg.jp/site/opendata-portal/117543.html', license: CC BY 4.0}
     - {lg_code: '222208', url: 'https://opendata.pref.shizuoka.jp/dataset/12593/resource/106697/R8.1.1%E5%9C%B0%E7%95%AA%E5%9B%B3.zip', format: ZIP, title: 裾野市 固定資産税評価用土地図面, page_url: 'https://opendata.pref.shizuoka.jp/dataset/12593.html', license: CC BY 4.0}
     - {lg_code: '431001', url: 'https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/a60b5c49-f3c1-4d83-af50-08df94ee4ca2/download/utf8_r080101_chibansankouzu_kumamotocity.zip', format: ZIP, title: 熊本市_地番参考図, page_url: 'https://data.bodik.jp/dataset/040001_chibansankouzu', license: 公共データ利用規約 1.0}
-    - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY}
+    - {lg_code: '342076', url: 'https://data.city.fukuyama.hiroshima.jp/dataset/8eb0229c-3666-4945-b4fc-560f749ab9cf/resource/93328fe8-64fb-4321-9964-84eab4f68fcd/download/.zip', format: ZIP, title: 福山市地番図データ, page_url: 'https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map', license: CC BY, crs: 'EPSG:6671'}
     - {lg_code: '292010', url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/content/29201_Shapefile.zip', format: ZIP, title: 奈良市 土地境界データ（地番現況図）試作データ, page_url: 'https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html', license: CC BY 2.1 JP}
     - {lg_code: '012041', url: 'https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431_d/fil/012041_GIS_050502.zip', format: ZIP,
        title: 旭川市 地番参考図（土地・2026年1月1日時点）, page_url: 'https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html', license: CC BY 2.1 JP, crs: 'EPSG:6680'}
@@ -178,12 +205,14 @@
          {town_prefix: 早良区, url: 'https://webmap.city.fukuoka.lg.jp/fukuoka/fukuoka/opendatafile/map_66/SHAPE/opendata_178.zip'}]}
     - {lg_code: '092029', url: 'https://www.city.ashikaga.tochigi.jp/manage/contents/upload/%283%29%E5%9B%BA%E5%AE%9A%E8%B3%87%E7%94%A3%E5%9C%9F%E5%9C%B0.zip', format: ZIP, title: 足利市 地番図データ（固定資産土地）, page_url: 'https://www.city.ashikaga.tochigi.jp/living/000016/000121/000536/p008510.html', license: 公共データ利用規約 1.0}
     - {lg_code: '112186', url: 'https://opendata.pref.saitama.lg.jp/resource_download/7492', format: ZIP, title: 深谷市 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/1923', license: 公共データ利用規約 1.0}
-    - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:30165'}
+    - {lg_code: '282294', url: 'https://www.city.tatsuno.lg.jp/section/R7tibansannkouzudata/tibansankozu.zip', format: ZIP, title: たつの市 地番参考図, page_url: 'https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html', license: CC BY 4.0, crs: 'EPSG:6673'}
     - {lg_code: '072044', url: 'https://www.city.iwaki.lg.jp/chibansankouzu/chibansankouzu.zip', format: ZIP, title: いわき市 地番参考図, page_url: 'https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '112071', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9089', format: ZIP, title: 秩父市 地番参考図（土地筆界）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3529', license: 公共データ利用規約 1.0}
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
+    - {lg_code: '132098', url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.files/chisekizu.zip', format: ZIP, title: 町田市 固定資産税（土地）地籍図,
+       page_url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html', license: CC BY 4.0, crs: 'EPSG:6677'}
     - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
     - {lg_code: '085642', url: 'https://www.town.tone.ibaraki.jp/opendata_download.php?code=34',
        format: ZIP, title: 利根町 地番図（2026年1月1日時点）, page_url: 'https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail',
@@ -232,6 +261,11 @@
         skip_unmapped_town: true, non_parcel_prefixes: [R-], towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}}
     - {lg_code: '222089', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], wkt_precision: 10, repair_self_touching_rings: true,
         skip_unmapped_town: true, towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}}
+    - {lg_code: '082325', layer: 固定資産筆, town_code: [大字名, 小字名], town_separator: 字,
+       town_chome_without_separator: true, chiban: [表示文字列], wkt_precision: 10}
+    - {lg_code: '102016', layer: 固定資産筆, point_layer: 固定資産地番, point_join_key: 地番キー,
+       town_code: 町コード, town_code_width: 4, chiban: [表示文字列], wkt_precision: 10,
+       towns: {format: ZIP, layer: 大字ポリゴン, code: 町ｺｰﾄﾞ, name: 町名}}
     - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
        towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
                format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}
@@ -262,6 +296,7 @@
                code: コード, name: 名称, repeated_columns: true}}
     - {lg_code: '282103', layer: TOCHI, town_code: ATR1, town_code_width: 4, chiban: [TXTCODE1], wkt_precision: 12,
        remove_degenerate_holes: true, towns: {format: ZIP, layer: OOAZA, code: ATR1, name: NAME}}
+    - {lg_code: '132098', town_code: NAME, chiban: [CHIBAN], wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '132110', layer: 固定資産土地, town_code: 字コード, town_code_width: 3, wkt_precision: 8,
        chiban: [本番, 枝番, 枝1, 枝2, 枝3, 枝4],
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
@@ -289,7 +324,11 @@
                              幌萌川-, 中幌萌川-, 市原-, 鉄軌道用-, 鉄軌道用地-, 水-]}
     - {lg_code: '401307', town_code: [区名, 町丁目名], town_separator: '', wkt_precision: 10,
        non_parcel_prefixes: [道-, 水-, 無地番-, 無地番地-, 市道-, 河川-, 堤-, 長狭物不明-, 長挟物不明-, 不接合余白-]}
-    - {lg_code: '342076', town_code: KOAZA_小字}
+    - {lg_code: '342076', layer: 筆界_面, town_code: KOAZA_小字, wkt_precision: 10,
+       repair_self_touching_rings: true, skip_unmapped_town: true,
+       town_fallback: {sha256: 35f27b1671bdbc8956033aa7b8ab2320280312e314efd7b48717cdb28a11f082,
+                       field: LINKKEY,
+                       names: {'7130514500/7515-1': 芦田町大字福田字一箭, '7130514500/7515-2': 芦田町大字福田字一箭}}}
     - {lg_code: '082015', town_code: 大字コード, town_code_width: 3, wkt_precision: 10,
        towns: {member: 大字コード.csv, format: CSV, code: 大字コード, name: 大字名称}}
     - {lg_code: '431001', town_code: [ku, name], town_separator: '', wkt_precision: 8,

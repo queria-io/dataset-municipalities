@@ -11,7 +11,13 @@ description: '広島県福山市が公開している自治体標準オープン
 
 
   出典：福山市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria
-  が加工したものです。'
+  が加工したものです。
+
+
+  福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を
+  Queria が加工したものです。 筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。 地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する
+  [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。
+  [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)'
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
