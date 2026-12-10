@@ -54,7 +54,7 @@ PDF_SUBJECT = (
 COLLECTED = {"proposal", "tender_result", "tender_notice", "subsidy"}
 
 ERA = {"令和": 2018, "平成": 1988}
-DATE = r"(令和|平成)\s*(\d+|元)\s*年\s*(\d+)\s*月\s*(\d+)\s*日|(\d{4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})"
+DATE = r"(令和|平成)\s*(\d+|元)\s*年\s*(\d+)\s*月\s*(\d+)\s*日|(\d{4})\s*[年/.-]\s*(\d{1,2})\s*[月/.-]\s*(\d{1,2})(?!\d)"
 PUBLISHED = re.compile(r"(?:更新日|掲載日|公開日|登録日)[：:\s]*(?:" + DATE + ")")
 DEADLINE = re.compile(r"(?:締切|締め切り|提出期限|受付期限|申請期限|受付期間|募集期間|申請期間|提出期間)[^。\n]{0,40}?(?:～|~|〜|から|まで|：|:|\s)\s*(?:" + DATE + ")")
 
@@ -109,8 +109,10 @@ def to_date(m: re.Match) -> str:
 
 
 def first_date(pattern: re.Pattern, body: str) -> str:
-    m = pattern.search(body)
-    return to_date(m) if m else ""
+    for match in pattern.finditer(body):
+        if value := to_date(match):
+            return value
+    return ""
 
 
 @dataclass(frozen=True)
