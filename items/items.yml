@@ -310,6 +310,10 @@
       （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       町字・地番を共通の列にそろえ、地番のない区画を除いて、形状を経緯度に変換しました。
       自己接触する輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分けています。
+    https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
+      善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。
+      大字名と小字名をつなぎ、数字地番のある筆を収録し、JGD2000平面直角第IV系から経緯度に変換しました。
+      境界と面積を保てる輪郭の自己接触を補正しました。
   source_note_en: >-
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0
     (https://opendata.pref.saitama.lg.jp/datasets/3529).
@@ -595,6 +599,10 @@
       as of January 1, 2026, published by Higashiomi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Town names were matched to the accompanying oaza code table, and parcel coordinates were converted to longitude and latitude.
       Self-touching boundaries were repaired where the boundary and area could be preserved.
+    https://opendata.pref.kagawa.lg.jp/dataset/701.html: >-
+      Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria combined town and subdivision names, retained parcels with numeric lot numbers, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude.
+      Self-touching rings were repaired where the parcel boundary and area could be preserved.
   topics: [地番, 固定資産税]
   licenses:
     - CC-BY-4.0
@@ -1173,6 +1181,18 @@
     - {lg_code: '285013', url: 'https://www.town.sayo.lg.jp/cms-sypher/open_imgs/service/0000028126.zip', format: ZIP, title: 佐用町 地番参考図, page_url: 'https://www.town.sayo.lg.jp/cms-sypher/www/service/detail.jsp?id=9343', license: CC BY 4.0}
     - {lg_code: '072010', url: 'https://www.city.fukushima.fukushima.jp/section/file/chibansankouzu.zip', format: ZIP, title: 福島市 地番参考図, page_url: 'https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/3217.html', license: CC BY 2.1 JP, crs: 'EPSG:6677'}
     - {lg_code: '372030', url: 'https://www.city.sakaide.lg.jp/uploaded/library/sakaide_city_chiban.zip', format: ZIP, title: 坂出市 地番図データ, page_url: 'https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html', license: CC BY 4.0, crs: 'EPSG:6672'}
+    - lg_code: '372048'
+      url: 'https://opendata.pref.kagawa.lg.jp/dataset/701/resource/16052/%E5%96%84%E9%80%9A%E5%AF%BA%E5%B8%82_R8%E5%9C%B0%E7%95%AA%E5%9B%B3.zip'
+      format: ZIP
+      title: 善通寺市 地番図（2026年1月1日時点）
+      page_url: 'https://opendata.pref.kagawa.lg.jp/dataset/701.html'
+      license: CC BY 4.0
+      modified: '2026-04-17'
+      crs: EPSG:2446
+      parts:
+        - url: 'https://opendata.pref.kagawa.lg.jp/dataset/701/resource/16052/%E5%96%84%E9%80%9A%E5%AF%BA%E5%B8%82_R8%E5%9C%B0%E7%95%AA%E5%9B%B3.zip'
+          sha256: a8146b21a9cb0108a2fa06d8b7436bd0b4f259fe34cbac8195ba7be9517a888c
+          invalid_parcels: []
     - {lg_code: '132098', url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.files/chisekizu.zip', format: ZIP, title: 町田市 固定資産税（土地）地籍図,
        page_url: 'https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html', license: CC BY 4.0, crs: 'EPSG:6677'}
     - {lg_code: '132110', url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000002.zip', format: ZIP, title: 小平市 固定資産税地番図（2026年1月1日時点）, page_url: 'https://www.city.kodaira.tokyo.jp/kurashi/111/111978.html', license: CC BY 4.0}
@@ -2281,6 +2301,15 @@
        towns: {url: 'https://www.city.kodaira.tokyo.jp/kurashi/files/111978/111978/att_0000003.xlsx', format: XLSX,
                sheet: 大字テーブル, code: 大字コード, name: 大字名}}
     - {lg_code: '372030', town_code: 大字名称, chiban: [地番名漢字], wkt_precision: 10}
+    - lg_code: '372048'
+      layer: 筆界線
+      town_code: [大字名, 小字名]
+      town_separator: 字
+      chiban: [記号１, 本番, 記号２, 枝番, 孫番, 記号３]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 8
+      repair_self_touching_rings: true
+      shapefile_batch_size: 10000
     - {lg_code: '285013', wkt_precision: 8, repair_self_touching_rings: true, town_code: OOAZA,
        towns: {member: 大字コード表.xlsx, format: XLSX, code: 大字コード, name: 大字名称}}
     - {lg_code: '112186', wkt_precision: 8, town_code: 大字名称, chiban: [本番, 枝番, 小枝番]}
