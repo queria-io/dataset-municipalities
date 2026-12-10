@@ -43,6 +43,7 @@ lg_code,portal,portal_organization
 022039,"site+http://www.city.hachinohe.aomori.jp/index.cfm/8,98085,35,516,html",
 022063,https://opendata.pref.aomori.lg.jp,十和田市
 022080,https://opendata.pref.aomori.lg.jp,むつ市
+024023,site+https://www.town.shichinohe.lg.jp/gyosei/zaisei/kaikaku/post-269.html,
 024457,https://opendata.pref.aomori.lg.jp,南部町
 030007,https://iwate.dataeye.jp,2
 032018,https://iwate.dataeye.jp,4
@@ -146,6 +147,7 @@ lg_code,portal,portal_organization
 082309,https://hub.arcgis.com,aXilrVBkyvU8YSUS
 082325,site+https://www.city.kamisu.ibaraki.jp/opendata/index.html,
 085219,site+https://www.town.ibaraki-yachiyo.lg.jp/page/page007019.html,
+085464,site+https://www.town.ibaraki-sakai.lg.jp/page/page002514.html,
 090000,https://data.bodik.jp,090000
 092011,https://catalog.city.utsunomiya.tochigi.jp,
 092029,site+https://www.city.ashikaga.tochigi.jp/goverment/000082/000456/index.html,
@@ -523,6 +525,7 @@ lg_code,portal,portal_organization
 264652,https://data.bodik.jp,264652
 270008,https://data.bodik.jp,270008
 271403,https://data.bodik.jp,271403
+272027,,
 272035,https://data.bodik.jp,272035
 272078,https://data.bodik.jp,272078
 272086,https://data.bodik.jp,272086

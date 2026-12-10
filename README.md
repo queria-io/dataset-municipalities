@@ -128,6 +128,12 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 筆界データのPRJは空です。法務省の登記所備付地図から取った代表点と町字・地番で一意に照合できた90,661組のうち、世界測地系の平面直角第XII系を使うと88,960組が対応する筆から5 m以内に入りました。この結果に基づいて第XII系から経緯度に変換し、小数第8位まで保持します。自己接触のある6形状は境界と面積を保って補正し、出力後に空の形状や無効な形状がないことを確認しました。
 
+七戸町の[筆界](https://www2.wagmap.jp/shichinohe/OpenDataDetail?lid=510&mids=50)は、[CC BY 2.1 日本の利用許諾](https://www2.wagmap.jp/shichinohe/OpenDataAgreement)に基づき Queria が加工しました。配布データ81,134形状のうち、小字と数字地番がある77,851行を収録します。配布元での最終更新日は2024年2月16日です。SHPの経緯度は同じ配布元のKMLと照合し、小数第10位まで保持します。
+
+茨城県境町の[地番図](https://www.town.ibaraki-sakai.lg.jp/page/page002514.html)は、[CC BY 4.0の利用規約](https://www.town.ibaraki-sakai.lg.jp/data/doc/1785399333_doc_9_0.pdf)に基づき Queria が加工しました。同梱の字コード表を使い、数字地番58,607形状から町字を確認できない1形状を除いた58,606行を収録します。境界と面積を維持できる自己接触8形状を補正しました。
+
+岸和田市の[2026年度の地番図](https://www.city.kishiwada.lg.jp/page/16-tochi-chibankrnnsakuichiranhyou.html)は、[CC BY 4.0の利用規約](https://odcs.bodik.jp/272027/tos/)に基づき Queria が加工しました。原典178,575形状から、地番として確認できなかった `99991` の11形状と数字地番に合わない5形状を除いた178,559行を収録します。市の町名コード表で名称を付け、JGD2000平面直角第VI系から経緯度に変換しました。
+
 室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)

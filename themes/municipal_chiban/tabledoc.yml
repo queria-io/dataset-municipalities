@@ -14,6 +14,12 @@ description:
     秩父市の行は、秩父市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/3529) の土地筆界と大字界を大字コードで結合し、Queria が列と座標形式を統一したものです。 自己接触のある輪郭は、境界線と面積を保てる場合に外側と内側のリングへ分け、補正した行にラベルを付けています。
     加古川市の地番参考図は、市が公開する「令和8年度 加古川市地番参考図（土地家屋図）データ」 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) を Queria が加工したものです。 同梱の大字界から大字名を付け、地番と座標の形式を統一しています。 筆界の内側にある面積ゼロの輪郭のうち、異なる頂点が3点未満のものを除き、筆の外側の輪郭と面積を保ちました。 [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
+    七戸町が[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する筆界を Queria が加工しました。 小字・地番の列をそろえ、数字地番のある形状を収録します。
+
+    境町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する地番図を Queria が加工しました。 同梱の字コード表で町字を付け、経緯度に変換し、境界と面積を維持できる輪郭の自己接触を補正しました。
+
+    岸和田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年度の地番図を Queria が加工しました。 市の町名コード表で町字を付け、座標を経緯度に変換しました。
+
     高崎市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://www.city.takasaki.gunma.jp/page/3130.html)を Queria が加工したものです。 引出線と注記を注記IDで結び、引出線のある地番は筆側の端点で、ほかの地番は注記点で筆ポリゴンに対応付けました。 [市の仕様書](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf)の大字コード表を使い、単一の数字地番が対応する筆を収録しました。 JGD2011平面直角座標系第IX系から経緯度に変換しました。原典は参考図で、境界や権利関係の証明、求積には使えません。
 
     宇部市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。 同梱表で大字・小字コードを照合し、一意に対応する名称をつなぎました。数字地番と有効な筆界が揃う行を抽出し、JGD2000平面直角第III系から経緯度へ変換しました。 市が公図を参考に作成した地番配置の参考図です。権利関係の確認や申請資料には使用できません。
@@ -124,6 +130,12 @@ description:
 
     The rows of Chichibu City come from the parcel number reference map that Chichibu City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/3529). The land parcel boundaries and the oaza boundaries are joined by the oaza code, and Queria standardized the columns and the coordinate format. A contour that touches itself is split into outer and inner rings when the boundary line and the area can be preserved, and the corrected rows are given a label.
     The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
+
+    Queria processed Shichinohe Town's parcel boundaries published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria standardized the town and parcel number columns and retained geometries with numeric parcel numbers.
+
+    Queria processed Sakai Town's parcel map published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the official code table, converted coordinates to longitude and latitude, and repaired self-touching rings where the boundary and area could be preserved.
+
+    Queria processed Kishiwada City's fiscal year 2026 parcel map published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the city's code table and converted coordinates to longitude and latitude.
 
     Queria processed [Takasaki City's parcel reference map as of January 1, 2026](https://www.city.takasaki.gunma.jp/page/3130.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched leaders to annotation IDs and used their parcel-side endpoints to assign lot numbers to polygons. Where no leader exists, Queria used the annotation point. Queria used the town code table in the [city's specification](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf) and retained parcels with one numeric lot number assignment. Coordinates were converted from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. The reference map cannot be used to establish boundaries or land rights, or to calculate areas.
 
