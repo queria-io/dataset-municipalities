@@ -803,6 +803,39 @@ def test_separately_published_shapefile_uses_official_town_names(monkeypatch):
         build_city.judge_item({"lg_code": "462161"}, item, date(2026, 12, 10))
 
 
+def test_separately_published_shapefile_without_prj_requires_crs_and_checked_components(monkeypatch):
+    from shapely import from_wkt
+
+    from scripts import build_city
+
+    base = "https://example.test/parcel."
+    extensions = ("shp", "dbf", "shx")
+    with zipfile.ZipFile(io.BytesIO(shp_zip(["大字名", "地番"], [["中間", "12-3"]], prj=""))) as archive:
+        files = {base + ext: archive.read(f"fude.{ext}") for ext in extensions}
+    checksums = {ext: hashlib.sha256(files[base + ext]).hexdigest() for ext in extensions}
+    source = {
+        "lg_code": "402150", "url": base + "shp", "page_url": base, "format": "SHP", "license": "CC BY 2.1 JP",
+        "shapefile_sidecars": {ext: base + ext for ext in ("dbf", "shx")}, "shapefile_checksums": checksums,
+    }
+    item = ITEM | {"id": "chiban", "kind": "parcel_map", "sources": [source]}
+    monkeypatch.setattr(build_city.read, "download", lambda url, fmt: files[url])
+    monkeypatch.setattr(build_city.read.time, "sleep", lambda seconds: None)
+
+    with pytest.raises(KeyError, match="prj"):
+        build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+
+    source["crs"] = "EPSG:2444"
+    _, result = build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+    [row] = result.rows
+    assert (row["町字"], row["地番"]) == ("中間", "12-3")
+    lng, lat = from_wkt(row["形状"]).centroid.coords[0]
+    assert 130.5 < lng < 130.8 and 32.5 < lat < 33.0
+
+    files[base + "shx"] += b"changed"
+    with pytest.raises(ValueError, match="component checksum changed"):
+        build_city.judge_item({"lg_code": "402150"}, item, date(2026, 12, 10))
+
+
 def test_shapefile_in_7z_archive():
     import py7zr
 

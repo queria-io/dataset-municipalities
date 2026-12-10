@@ -74,6 +74,12 @@
       筆界に記録されたキーを大字コードと地番に分け、同梱の大字名称を照合しました。
       地番を数字と枝番で表せる区画を収録しました。原典に座標系定義がないため、地価公示の同じ地番と照合し、世界測地系平面直角第II系から経緯度に変換しました。
       輪郭と面積を保てる自己接触を補正しています。
+    https://data.bodik.jp/dataset/402150_tibanzu: >-
+      中間市が公開する[地番図（2026年1月1日時点）](https://data.bodik.jp/dataset/402150_tibanzu)
+      （[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。
+      筆ポリゴンに記載された大字名と地番を使い、地番を数字と枝番で表せる区画を収録しました。
+      [市の案内とコード表](https://www.city.nakama.lg.jp/soshiki/11/19316.html)に記載されたJGD2000 平面直角第II系を使い、形状を経緯度に変換しました。
+      輪郭と面積を保てる自己接触は補正しています。
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -255,6 +261,13 @@
       Parcel keys were split into oaza codes and lot numbers, and names were joined from the bundled oaza name layer.
       Parcels with numeric lot numbers and branch numbers were included. The source files lack a CRS definition.
       Queria matched official land price points to the same lot numbers and converted the shapes from Japan Plane Rectangular Zone II on a global geodetic datum to longitude and latitude.
+      Self-touching rings were repaired where the boundary and area could be preserved.
+    https://data.bodik.jp/dataset/402150_tibanzu: >-
+      Queria processed the [Nakama parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402150_tibanzu),
+      published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/).
+      Queria used the town names and lot numbers on the parcel polygons and included numeric lot numbers and their branches.
+      Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the
+      [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html).
       Self-touching rings were repaired where the boundary and area could be preserved.
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
@@ -606,6 +619,21 @@
         - url: https://data.bodik.jp/dataset/e73098a5-613c-4927-982d-d292994daaee/resource/8972cb3c-4aca-49d1-8480-108a5a253d76/download/2026chizubansankouzu.zip
           sha256: 834ef5f610f621aa17471dfef5763fd0d86c6619fb8589961ab5d7e9cf382140
           invalid_parcels: []
+    - lg_code: '402150'
+      url: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/ac0a03db-42f3-45d9-8bc3-8cf35ed5ce95/download/tochi_poly.shp
+      format: SHP
+      title: 中間市 地番図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/402150_tibanzu
+      license: CC BY 2.1 JP
+      modified: '2026-06-09'
+      crs: EPSG:2444
+      shapefile_sidecars:
+        dbf: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/9574c881-269a-44b2-8c8a-06f5f6ee359a/download/tochi_poly.dbf
+        shx: https://data.bodik.jp/dataset/a3df0bfa-0618-46bb-b1b6-db6d47b40cea/resource/077fa9b7-4e80-4410-82fa-9c8c2aef7a43/download/tochi_poly.shx
+      shapefile_checksums:
+        shp: '13658fad3fb380b74721579815da46d2c709a37035f87132efe644a0f989276b'
+        dbf: '9c174cd4ce276f9e874e4b5bdd1fd88ae626b3fb3e1984adcdf97dd100bb2fc4'
+        shx: '9cda601870e6fd6078ba67d2d68b2c16a63b4a30f4cfaeffd81d9b6509019b5c'
     - lg_code: '403822'
       format: ZIP
       title: 水巻町 登記地番（2026年1月1日時点）
@@ -934,6 +962,13 @@
         layer: R8.1.1時点_大牟田市地番参考図（5_大字名称）
         code: OOAZACODE
         name: OOAZANAME
+    - lg_code: '402150'
+      layer: parcel
+      town_code: 大字名
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー
