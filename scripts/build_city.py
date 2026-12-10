@@ -130,14 +130,22 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
         if "invalid_parcels" in part:
             import shapely
 
-            shapes = shapely.from_wkt([row["形状"] or None for row in part_rows])
-            types = shapely.get_type_id(shapes)
-            polygons = (types == shapely.GeometryType.POLYGON) | (types == shapely.GeometryType.MULTIPOLYGON)
-            validity = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
-            invalid = [[row["町字"], row["地番"]] for row, valid in zip(part_rows, validity, strict=True) if not valid]
+            valid_rows, invalid = [], []
+            batch_size = part_layout.get("shapefile_batch_size", len(part_rows))
+            for start in range(0, len(part_rows), batch_size):
+                batch = part_rows[start:start + batch_size]
+                shapes = shapely.from_wkt([row["形状"] or None for row in batch])
+                types = shapely.get_type_id(shapes)
+                polygons = (types == shapely.GeometryType.POLYGON) | (types == shapely.GeometryType.MULTIPOLYGON)
+                validity = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
+                for row, valid in zip(batch, validity, strict=True):
+                    if valid:
+                        valid_rows.append(row)
+                    else:
+                        invalid.append([row["町字"], row["地番"]])
             if sorted(invalid) != sorted(part["invalid_parcels"]):
                 raise ValueError(f"Unexpected invalid parcel keys: {url}")
-            part_rows = [row for row, valid in zip(part_rows, validity, strict=True) if valid]
+            part_rows = valid_rows
             if invalid:
                 issues.append(judge.Issue("parcel_invalid_shape_excluded", column="形状", original=url,
                                           count=len(invalid)))

@@ -15,6 +15,8 @@ import struct
 import tempfile
 import unicodedata
 import zipfile
+from dataclasses import replace
+from itertools import islice
 from pathlib import Path, PureWindowsPath
 
 from municipalities.judge import Issue, Result
@@ -119,6 +121,10 @@ def _records_shp(path: Path, skip_invalid_geometry: bool = False) -> tuple[list[
         except (UnicodeDecodeError, shapefile.ShapefileException):
             if encoding == "cp932":
                 raise
+    return names, rows, _shapefile_projection(path)
+
+
+def _shapefile_projection(path: Path) -> str:
     prj_file = path.with_suffix(".prj")
     if not prj_file.is_file():
         prj_file = path.with_suffix(".PRJ")
@@ -133,7 +139,7 @@ def _records_shp(path: Path, skip_invalid_geometry: bool = False) -> tuple[list[
                 continue
         else:
             projection = raw_projection.decode("utf-8", errors="replace")
-    return names, rows, projection
+    return projection
 
 
 def _records_geojson(data: bytes) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -150,6 +156,11 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "", *,
     """Every layer of the file: a GeoJSON, a Shapefile, or a ZIP of them."""
     if format == "GEOJSON" and data[:2] != b"PK":
         return [_records_geojson(data)]
+    return [_records_shp(p, skip_invalid_geometry) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
+            for p in _extract_layers(data, format, workdir, layer)]
+
+
+def _extract_layers(data: bytes, format: str, workdir: Path, layer: str) -> list[Path]:
     if format == "7Z":
         import py7zr
 
@@ -174,9 +185,7 @@ def _layers(data: bytes, format: str, workdir: Path, layer: str = "", *,
             with zipfile.ZipFile(io.BytesIO(data), metadata_encoding="cp932") as archive:
                 members = [name for name in archive.namelist() if PureWindowsPath(name).stem == layer]
                 archive.extractall(workdir, members)
-    paths = sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
-    return [_records_shp(p, skip_invalid_geometry) if p.suffix.lower() == ".shp" else _records_geojson(p.read_bytes())
-            for p in paths]
+    return sorted(p for p in workdir.rglob("*") if p.suffix.lower() in (".shp", ".geojson", ".json"))
 
 
 def _repair_self_touching_rings(shapes: list) -> dict[int, object]:
@@ -545,13 +554,16 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
-    A source with self-touching rings can set repair_self_touching_rings in its layout."""
+    A source with self-touching rings can set repair_self_touching_rings in its layout.
+    shapefile_batch_size limits memory for a single explicitly named polygon Shapefile."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
     names = [c["name"] for c in item["columns"]]
     if format not in VECTOR:
         return Result([Issue("not_vector", original=format or "不明")], names, [])
     with tempfile.TemporaryDirectory() as tmp:
+        if "shapefile_batch_size" in layout:
+            return _judge_shapefile_batches(data, format, Path(tmp), publisher, crs, layout, names)
         if layout.get("parcel_label_table"):
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
         elif layout.get("parcel_access_table"):
@@ -568,7 +580,61 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     if not usable:
         issue = Issue("other_format", count=2, original="0") if layers else Issue("not_vector", original=format)
         return Result([issue], names, [])
-    fields, rows, prj = max(usable, key=lambda layer: len(layer[1]))
+    selected = max(usable, key=lambda layer: len(layer[1]))
+    return _judge_records(names, data, publisher, crs, layout, selected)
+
+
+def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher: str, crs: str,
+                              layout: dict, names: list[str]) -> Result:
+    import shapefile
+
+    batch_size = layout["shapefile_batch_size"]
+    layer = layout.get("layer")
+    if (type(batch_size) is not int or batch_size < 1 or not layer or format == "GEOJSON"
+            or any(layout.get(key) for key in ("point_layer", "parcel_label_table", "parcel_access_table"))):
+        raise ValueError("Shapefile batching requires one named polygon layer without a label join")
+    paths = _extract_layers(data, format, workdir, layer)
+    if len(paths) != 1 or paths[0].suffix.lower() != ".shp":
+        raise ValueError(f"Expected one polygon Shapefile for {layer!r}")
+    path = paths[0]
+    projection = _shapefile_projection(path)
+    if not (projection or crs):
+        raise ValueError("Shapefile batching requires a declared coordinate system")
+
+    for encoding in ("utf-8", "cp932"):
+        try:
+            output = []
+            issues = {}
+            processed = 0
+            with shapefile.Reader(str(path), encoding=encoding) as reader:
+                fields = [field[0] for field in reader.fields[1:]]
+                has_chiban = (set(layout["chiban"]) <= set(fields) if "chiban" in layout
+                              else _column(fields, CHIBAN))
+                if reader.shapeType not in (shapefile.POLYGON, shapefile.POLYGONM, shapefile.POLYGONZ):
+                    raise ValueError(f"Expected a polygon Shapefile for {layer!r}")
+                if not has_chiban:
+                    return Result([Issue("other_format", count=2, original="0")], names, [])
+                records = zip(reader.iterRecords(), reader.iterShapes(), strict=True)
+                while batch := list(islice(records, batch_size)):
+                    rows = [(list(record), _shape_geometry(shape, layout.get("skip_invalid_geometry", False)))
+                            for record, shape in batch]
+                    result = _judge_records(names, data, publisher, crs, layout, (fields, rows, projection))
+                    output.extend(result.rows)
+                    for issue in result.issues:
+                        key = replace(issue, count=0)
+                        issues[key] = issues.get(key, 0) + issue.count
+                    processed += len(rows)
+                if processed != len(reader):
+                    raise ValueError(f"Missing Shapefile records or shapes for {layer!r}")
+            return Result([replace(issue, count=count) for issue, count in issues.items()], names, output)
+        except (UnicodeDecodeError, shapefile.ShapefileException):
+            if encoding == "cp932":
+                raise
+
+
+def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layout: dict,
+                   layer: tuple[list[str], list, str]) -> Result:
+    fields, rows, prj = layer
     town = layout.get("town_code") or _column(fields, TOWN)
     town_columns = [town] if isinstance(town, str) else town or []
     if not all(column in fields for column in town_columns):
