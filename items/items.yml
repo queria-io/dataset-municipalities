@@ -67,6 +67,11 @@
       [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。
+    https://www.harp.lg.jp/opendata/dataset/2035.html: >-
+      [音更町 地番図（2026年1月1日時点）](https://www.harp.lg.jp/opendata/dataset/2035.html)
+      （音更町、CC BY）を Queria が加工したものです。
+      本番の記載が有効な筆を抽出し、町字と地番をそろえ、座標を経緯度に変換しました。
+      筆の輪郭を保てる場合に自己接触や内側の輪郭の扱いを補正しています。
     https://opendata.pref.saitama.lg.jp/datasets/3472: >-
       川越市が公開する[川越市 地番図データ（令和8年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3472)（公共データ利用規約 1.0）を Queria が加工したものです。
       同梱の大字界から町字を付け、世界測地系第IX系の形状を経緯度に変換しました。
@@ -126,6 +131,9 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {lg_code: '016314', url: 'https://www.harp.lg.jp/opendata/dataset/2035/resource/8972/016314_chiban_20260101.zip',
+       format: ZIP, title: 音更町 地番図（2026年1月1日時点）, page_url: 'https://www.harp.lg.jp/opendata/dataset/2035.html',
+       license: CC BY, crs: 'EPSG:6681'}
     - {lg_code: '112011', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8971', format: ZIP, title: 川越市 地番図データ（令和8年1月1日時点）,
         page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3472', license: 公共データ利用規約 1.0, crs: 'EPSG:6677'}
     - {lg_code: '112101', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9361', format: ZIP, title: 加須市 地番図（参考）,
@@ -245,6 +253,9 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '016314', town_code: 字名, chiban: [本番, 枝番],
+       non_parcel_main_numbers: ['0', '9999'], wkt_precision: 10,
+       repair_self_touching_rings: true, repair_nested_shells: true}
     - {lg_code: '112011', layer: Tochi_poly, town_code: AZACD, chiban: [TXTCD], town_code_width: 6, towns: {format: ZIP,
           layer: Ooaza_poly, code: AZACD, name: TXTCD}, wkt_precision: 10, non_parcel_prefixes: [F, 道]}
     - {lg_code: '112101', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD], towns: {format: ZIP, layer: ooaza_poly,

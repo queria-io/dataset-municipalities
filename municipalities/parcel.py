@@ -182,6 +182,22 @@ def _repair_self_touching_rings(shapes: list) -> dict[int, object]:
     return repairs
 
 
+def _repair_nested_shells(shapes: list) -> dict[int, object]:
+    """Interpret enclosed shells as holes when every original edge is preserved."""
+    import shapely
+
+    repairs = {}
+    for i, reason in enumerate(shapely.is_valid_reason(shapes)):
+        if not reason or not reason.startswith("Nested shells"):
+            continue
+        geometry = shapes[i]
+        candidate = shapely.build_area(geometry.boundary)
+        if (candidate.geom_type in ("Polygon", "MultiPolygon") and not candidate.is_empty
+                and candidate.is_valid and candidate.boundary.equals(geometry.boundary)):
+            repairs[i] = candidate
+    return repairs
+
+
 def _remove_degenerate_holes(shapes: list) -> dict[int, object]:
     """Remove only interior rings with fewer than three distinct vertices."""
     from shapely.geometry import Polygon
@@ -225,6 +241,8 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
     repairs = []
     if layout.get("repair_self_touching_rings"):
         repairs.append(("parcel_ring_repaired", _repair_self_touching_rings(shapes)))
+    if layout.get("repair_nested_shells"):
+        repairs.append(("parcel_nested_shell_repaired", _repair_nested_shells(shapes)))
     if layout.get("remove_degenerate_holes"):
         repairs.append(("parcel_degenerate_hole_removed", _remove_degenerate_holes(shapes)))
     for label, candidates in repairs:
@@ -464,6 +482,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
+    non_parcel_main_numbers = frozenset(layout.get("non_parcel_main_numbers", ()))
     fallback = layout.get("town_fallback")
     if fallback and hashlib.sha256(data).hexdigest() != fallback["sha256"]:
         fallback = None
@@ -471,6 +490,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     out = []
     unmapped_towns = 0
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
+        if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
+            continue
         original = _chiban_text(record, i_chiban)
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]

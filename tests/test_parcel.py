@@ -538,6 +538,40 @@ def test_urayasu_removes_fixed_width_padding_and_excludes_unnamed_parcels():
     ]
 
 
+def test_otofuke_excludes_invalid_main_numbers_and_repairs_nested_shell(monkeypatch):
+    import shapely
+    from shapely.geometry import MultiPolygon, box, mapping
+
+    from scripts.build_city import judge_item, load_items, load_labels, message
+
+    outer = box(-85600, -109990, -85590, -109980)
+    shell = MultiPolygon([outer, box(-85598, -109988, -85595, -109985)])
+    assert not shell.is_valid
+    data = json.dumps({
+        "type": "FeatureCollection", "crs": {"properties": {"name": "EPSG:6681"}},
+        "features": [
+            {"type": "Feature", "geometry": mapping(shape),
+             "properties": {"字名": "共栄台東12丁目", "本番": main, "枝番": branch}}
+            for shape, main, branch in [(shell, "4", "23"), (outer, "9999", "1"), (outer, "0", "2")]
+        ],
+    }).encode()
+    item = next(item for item in load_items() if item["id"] == "chiban")
+    source = next(source for source in item["sources"] if source["lg_code"] == "016314")
+    source["format"] = "GEOJSON"
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data)
+
+    _, result = judge_item({"lg_code": "016314"}, item, date(2026, 12, 9))
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("共栄台東12丁目", "4-23")]
+    assert result.rows[0]["_fixes"] == ["parcel_nested_shell_repaired"]
+    repaired = shapely.from_wkt(result.rows[0]["形状"])
+    assert repaired.is_valid and len(repaired.interiors) == 1
+
+    issue = next(issue for issue in result.issues if issue.label == "parcel_nested_shell_repaired")
+    assert issue.count == 1 and issue.fixed
+    assert message(load_labels()[issue.label], issue)
+
+
 def test_town_fallback_matches_only_blank_rows_in_the_expected_source():
     data = shp_zip(
         ["KOAZA_小字", "TXTCD", "LINKKEY"],

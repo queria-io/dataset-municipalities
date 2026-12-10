@@ -109,6 +109,8 @@ open_data_coverage は、`coverage`（市区町村×項目の段階）、`issue`
 
 東京都の地番参考データは、東京都がCC BY 4.0で公開する2026年1月1日時点の地番参考データを加工したものです。WKTの小数桁を10桁にすることで、丸めで生じる自己交差や頂点の重なりを解消した区があります。原典で輪郭が自己接触している区画は、境界と面積を保てる場合に限ってリングを分け、補正ラベルを付けています。 [東京都の配布元](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) [利用上の注意](https://data.storage.data.metro.tokyo.lg.jp/syuzei/chuui.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+音更町の地番参考図は、町がCC BYで公開する2026年1月1日時点の地番図（89,305形状）をQueriaが加工したものです。無地番管理番号の本番 `9999` が付いた4,484件と、正の本番がない16件を除き、84,805件を取り込みます。配布ZIPには座標系定義がないため、町公開の地積測量図と同じ筆の全7頂点が一致した世界測地系の第XIII系（EPSG:6681）で変換します。輪郭を保てる9件の自己接触と12件の輪郭の入れ子を補正し、補正した行にラベルを付けています。 [音更町の配布元](https://www.harp.lg.jp/opendata/dataset/2035.html) [音更町の地積測量図](https://www.town.otofuke.hokkaido.jp/files/00005800/00005800/setsumeisyo3-1.pdf#page=5) [無地番管理番号の標準仕様](https://recpas.or.jp/new/jigyo/report_web/pdf/H.12/h12genkyo_shiyou.pdf#page=43)
+
 神栖市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点の地番図を加工したものです。大字と小字を保持し、丁目は区切りなし、それ以外の小字は「字」を挟んで表記しています。地番欄に数字が入る136,179件を対象に、経緯度への変換で細い筆界がつぶれないよう小数点以下10桁で出力します。 [神栖市の配布元・利用条件](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html)
 
 前橋市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点の地籍図を加工したものです。筆と表示地番は共通の地番キーで、大字ポリゴンの町名は町コードで照合しました。数字を含む表示地番の433,447形状を対象に、経緯度を小数点以下10桁で出力しています。 [前橋市の配布元](https://data.bodik.jp/dataset/102016_tisekizu)
