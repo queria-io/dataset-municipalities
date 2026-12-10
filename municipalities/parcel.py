@@ -249,19 +249,30 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
     shapes = [shape(g) if g and g.get("coordinates") else None for g in geometries]
     source = pyproj.CRS.from_user_input(crs)
     target = pyproj.CRS.from_epsg(4326)
-    transformer = (None if source.equals(target, ignore_axis_order=True)
-                   else pyproj.Transformer.from_crs(source, target, always_xy=True))
+    transform = (None if source.equals(target, ignore_axis_order=True)
+                 else pyproj.Transformer.from_crs(source, target, always_xy=True).transform)
+    parameters = layout.get("patchjgd_parameters")
+    if parameters:
+        from municipalities import patchjgd
+
+        transform = patchjgd.transformer(source, parameters)
+    precision = layout.get("wkt_precision", 7)
+
+    def convert(coordinates):
+        return np.column_stack(transform(coordinates[:, 0], coordinates[:, 1]))
 
     def to_wkt(geometry):
         if geometry is None:
             return ""
-        if transformer is not None:
-            geometry = shapely.transform(
-                geometry, lambda a: np.column_stack(transformer.transform(a[:, 0], a[:, 1]))
-            )
-        return shapely.to_wkt(geometry, rounding_precision=layout.get("wkt_precision", 7))
+        if transform is not None:
+            geometry = shapely.transform(geometry, convert)
+        return shapely.to_wkt(geometry, rounding_precision=precision)
 
-    wkt = [to_wkt(geometry) for geometry in shapes]
+    if parameters:
+        transformed = shapely.transform(shapes, convert)
+        wkt = [value or "" for value in shapely.to_wkt(transformed, rounding_precision=precision)]
+    else:
+        wkt = [to_wkt(geometry) for geometry in shapes]
     repaired = {}
     repairs = []
     if layout.get("repair_self_touching_rings"):
@@ -656,6 +667,56 @@ def _join_offset_parcel_leaders(
     return [town_column, number_column], rows, crs
 
 
+def _polygonize_parcel_lines(
+    data: bytes, format: str, workdir: Path, crs: str, layout: dict,
+) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Recover closed parcel faces from boundary lines and match entire lot annotations."""
+    from collections import Counter, defaultdict
+
+    import numpy as np
+    import shapely
+    from shapely.geometry import mapping, shape
+
+    [(_, boundary_rows, projection)] = _layers(data, format, workdir / "boundaries", layout["parcel_boundary_layer"])
+    [(fields, label_rows, _)] = _layers(data, format, workdir / "labels", layout["layer"])
+    boundaries = [shape(geometry) for _, geometry in boundary_rows]
+    network = shapely.union_all(boundaries)
+    closed, cuts, dangles, invalid = shapely.polygonize_full(shapely.get_parts(network))
+    if not invalid.is_empty:
+        raise ValueError("Parcel boundaries form invalid rings")
+    faces = shapely.get_parts(closed)
+    tree = shapely.STRtree(faces)
+
+    # An unclosed line inside a polygon can be a boundary separating two parcels.
+    incomplete = np.concatenate([shapely.get_parts(cuts), shapely.get_parts(dangles)])
+    bits, nearby_faces = tree.query(incomplete, predicate="intersects")
+    crossing_interior = shapely.relate_pattern(
+        faces[nearby_faces], incomplete[bits], "T********",
+    )
+    incomplete_faces = set(nearby_faces[crossing_interior])
+
+    town_column = layout["town_code"]
+    lot_column, = layout["chiban"]
+    town_index = fields.index(town_column)
+    lot_index = fields.index(lot_column)
+    label_geometries = [shape(geometry) for _, geometry in label_rows]
+    label_indices, face_indices = tree.query(label_geometries, predicate="within")
+    labels_by_face = defaultdict(set)
+    for label_index, face_index in zip(label_indices, face_indices, strict=True):
+        record, _ = label_rows[label_index]
+        labels_by_face[face_index].add((_text(record[town_index]), normalize_chiban(_text(record[lot_index]))))
+    counts = Counter(pair for pairs in labels_by_face.values() for pair in pairs)
+    unverified = {tuple(pair) for pair in layout.get("unverified_parcel_labels", [])}
+    rows = []
+    for index, pairs in sorted(labels_by_face.items()):
+        if len(pairs) != 1 or index in incomplete_faces:
+            continue
+        pair = next(iter(pairs))
+        if counts[pair] == 1 and pair not in unverified:
+            rows.append((list(pair), mapping(faces[index])))
+    return [town_column, lot_column], rows, projection or crs
+
+
 def _repeated_town_columns(rows: list[list], code: str, name: str) -> list[list]:
     """Stack a code table whose headings repeat in side-by-side blocks."""
     header_index = next((i for i, row in enumerate(rows) if code in row and name in row), None)
@@ -763,6 +824,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             layers = [_join_parcel_table(data, format, Path(tmp), layout)]
         elif layout.get("parcel_access_table"):
             layers = [_join_parcel_access_table(data, format, Path(tmp), layout)]
+        elif layout.get("parcel_boundary_layer"):
+            layers = [_polygonize_parcel_lines(data, format, Path(tmp), crs, layout)]
         elif layout.get("parcel_label_offset"):
             layers = [_join_offset_parcel_leaders(data, Path(tmp), crs, layout)]
         elif layout.get("point_leader_layer"):

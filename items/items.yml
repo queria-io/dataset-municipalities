@@ -56,6 +56,12 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://opendata.pref.saitama.lg.jp/datasets/3366: >-
+      入間市の[地番図情報](https://opendata.pref.saitama.lg.jp/datasets/3366)を Queria が加工したものです。
+      [埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
+      筆界等の線を閉じて面を作り、地番注記の線が全体に収まり、対応する大字と数字地番が一意の面を抽出しました。
+      法務省の公開図との照合に基づきJGD2000平面直角第IX系と判定しました。
+      Queria は[国土地理院の座標補正パラメータ](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html)「平成23年（2011年）東北地方太平洋沖地震」Ver.4.0.0でJGD2011に補正し、経緯度に変換しました。
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       宇部市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地番図データ（2026年1月1日時点）](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1)を Queria が加工したものです。
       同梱表で大字・小字コードを照合し、一意に対応する名称をつなぎました。数字地番と有効な筆界が揃う行を抽出し、JGD2000平面直角第III系から経緯度へ変換しました。
@@ -302,6 +308,13 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://opendata.pref.saitama.lg.jp/datasets/3366: >-
+      Queria processed [Iruma City's parcel reference map](https://opendata.pref.saitama.lg.jp/datasets/3366)
+      under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms).
+      Queria polygonized the boundary lines and retained faces that entirely contain an annotation line with an unambiguous town and numeric lot number.
+      A comparison with published cadastral parcels identified JGD2000 Japan Plane Rectangular CS IX as the source coordinate system.
+      Queria applied version 4.0.0 of the [Geospatial Information Authority of Japan's correction parameters for the 2011 Tohoku earthquake](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html)
+      to transform the coordinates to JGD2011 and converted them to longitude and latitude.
     https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1: >-
       Queria processed [Ube City's parcel reference map as of January 1, 2026](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1), published under [CC BY](https://opendefinition.org/licenses/cc-by/).
       Queria joined town and subdivision codes to the bundled lookup, retained unambiguous names, numeric lot numbers, and valid parcel boundaries, and converted coordinates from JGD2000 Japan Plane Rectangular CS III to longitude and latitude.
@@ -571,6 +584,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '112259'
+      url: 'https://opendata.pref.saitama.lg.jp/resource_download/8785'
+      format: ZIP
+      title: 入間市 地番図情報
+      page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3366'
+      license: 公共データ利用規約 1.0
+      modified: '2026-06-08'
+      crs: EPSG:2451
+      parts:
+        - url: 'https://opendata.pref.saitama.lg.jp/resource_download/8785'
+          sha256: ace7df51178ba09f74aea27f66e2373fb107dea1738f60d775719f7b071c8cb3
     - lg_code: '352021'
       url: 'https://yamaguchi-opendata.jp/ckan/dataset/fa3dc83d-9914-4552-b0d7-ec20539321d5/resource/c2d6f3d9-6e39-46af-93d7-3db47b55fa48/download/r8chibanzu.zip'
       format: ZIP
@@ -1134,6 +1158,25 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '112259'
+      layer: 地番
+      parcel_boundary_layer: 筆界等
+      town_code: 大字
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      wkt_precision: 10
+      skip_invalid_geometry: true
+      patchjgd_parameters:
+        url: https://www.gsi.go.jp/common/000184959.zip
+        sha256: 04b2200a442f33a1bbf9101ece49a8cce1fd741ed4e64c07a24ce735ec233eaa
+        member: touhokutaiheiyouoki2011.par
+      unverified_parcel_labels:
+        - [下藤沢五丁目, '16-2']
+        - [向陽台一丁目, '300-7']
+        - [大字木蓮寺, '501-3']
+        - [大字木蓮寺, '501-4']
+        - [大字野田, '1195-11']
     - lg_code: '352021'
       layer: 地番図データ
       shapefile_batch_size: 10000

@@ -104,6 +104,9 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     shared_towns = "url" in layout.get("towns", {})
     if shared_towns:
         load_parcel_towns(layout)
+    if parameters := layout.get("patchjgd_parameters"):
+        archive = download_parcel_input(parameters, "ZIP")
+        layout["patchjgd_parameters"] = parcel.zip_member(archive, parameters["member"])
     rows, issues = [], []
     for part in parts:
         url = part["url"]
