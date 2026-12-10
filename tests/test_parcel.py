@@ -511,6 +511,28 @@ def test_ashikaga_parcels_keep_near_touching_vertices(monkeypatch):
     assert is_valid(from_wkt(row["形状"]))
 
 
+def test_nara_parcels_keep_vertices_that_would_merge_at_nine_decimal_places(monkeypatch):
+    from pyproj import CRS, Transformer
+    from shapely import from_wkt, is_valid
+    from scripts.build_city import judge_item, load_items, municipality
+
+    crs = CRS.from_epsg(6674)
+    project = Transformer.from_crs(4326, crs, always_xy=True)
+    ring = [(135.0, 34.0), (135.0, 34.001), (135.0000000004, 34.001),
+            (135.0000000004, 34.0), (135.0, 34.0)]
+    data = shp_zip(["大字名", "地番"], [["登美ヶ丘五丁目", "937-83"]], prj=crs.to_wkt(),
+                   polygon=[[project.transform(*xy) for xy in ring]])
+    rounded = parcel.judge(ITEM, data, "ZIP", "292010", layout={"wkt_precision": 9})
+    assert not is_valid(from_wkt(rounded.rows[0]["形状"]))
+
+    monkeypatch.setattr("municipalities.read.download", lambda *_: data)
+    item = next(i for i in load_items() if i["id"] == "chiban")
+    _, result = judge_item(municipality("nara"), item, date(2026, 12, 10))
+    row, = result.rows
+    assert (row["町字"], row["地番"]) == ("登美ヶ丘五丁目", "937-83")
+    assert is_valid(from_wkt(row["形状"]))
+
+
 def test_town_names_reads_the_workbook_from_a_nested_zip_member():
     book = Workbook()
     book.active.append(["大字コード", "大字名称"])
