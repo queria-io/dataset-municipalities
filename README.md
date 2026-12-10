@@ -85,6 +85,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 奈良市の地番参考図は、奈良市の「地番図オープンデータ」（CC BY 2.1 JP）を国土交通省が試作データに変換し、Queria が列と座標形式をそろえたものです。 [奈良市の原典](https://www.city.nara.lg.jp/soshiki/14/104605.html) [原典のライセンス](https://creativecommons.org/licenses/by/2.1/jp/) [国土交通省の変換版](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)
 
+2026年12月10日に国土交通省の配布ファイル415,474件を検証しました。取り込み対象の地番付き397,699件は、変換版の原座標でも、経緯度への変換直後でも全件有効でした。WKT の経緯度を小数第7位に丸めると36件が無効になり、第8位では別の4件、第9位では別の1件が無効になりました。小数第10位まで保持する設定に変更し、同じ397,699件で町字・地番・形状の欠損と無効形状が0件であることを確認しました。
+
 江別市の地番参考図は、江別市が公開する2026年1月1日時点の「江別市地番図」（CC BY 4.0）を Queria が加工したものです。筆ポリゴンの町字と地番を共通の列にそろえ、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものは外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.city.ebetsu.hokkaido.jp/soshiki/soumu/98250.html) [江別市の利用規約](https://www.city.ebetsu.hokkaido.jp/uploaded/attachment/54296.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 たつの市の地番参考図は、たつの市が公開する2025年1月1日時点の地番参考図（CC BY 4.0）を Queria が加工したものです。同梱の定義書には「日本測地系」とあります。アドレス・ベース・レジストリの同じ地番の点と地価公示・地価調査の座標で確認した結果に基づき、収録時は世界測地系の平面直角座標系第V系（EPSG:6673）として経緯度に変換します。 [たつの市の配布元](https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html)
