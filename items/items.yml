@@ -56,6 +56,12 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://opdt.city.toyama.lg.jp/dataset/chiban: >-
+      富山市が公開する[地番参考図（2026年1月1日時点）](https://opdt.city.toyama.lg.jp/dataset/chiban)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      原典の大字と小字から町字名を付け、数字の本番・枝番で構成される地番を収録しました。
+      筆の座標をJGD2000平面直角座標系第VII系から経緯度に変換しました。境界線と面積を保てる自己接触の輪郭は補正しました。
+      市によると、一部の地域は未作図です。参考図は筆界や権利関係の確認、求積、公的な証明を目的とした申請には使えません。
     https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
       八百津町の地番参考図（2026年1月1日時点）を Queria が加工したものです。[岐阜県オープンデータカタログサイト](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027)で[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)により公開されています。原典ポリゴンの大字名称・小字名称と地番を使い、数字の本番と枝番を収録しました。町の資料が示す世界測地系平面直角座標系第VII系から経緯度へ変換しました。地番の配置を示す参考図です。[八百津町の注意事項](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf)・[岐阜県の利用規約](https://www.pref.gifu.lg.jp/page/75247.html)
     https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
@@ -278,6 +284,12 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://opdt.city.toyama.lg.jp/dataset/chiban: >-
+      Queria processed the [Toyama parcel reference map as of January 1, 2026](https://opdt.city.toyama.lg.jp/dataset/chiban),
+      published by Toyama City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Queria used the source oaza and koaza names and included numeric main and branch lot numbers.
+      Coordinates were converted from JGD2000 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+      The city reports that some areas are not covered. The map cannot be used to establish boundaries or rights, calculate areas, or provide evidence for applications.
     https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027: >-
       Queria processed the Yaotsu Town parcel reference map as of January 1, 2026, published in the [Gifu Prefecture Open Data Catalog](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the polygon attributes for oaza names, koaza names and numeric parcel numbers and converted coordinates from Japan Plane Rectangular CS VII on a global geodetic datum. The map shows the arrangement of lot numbers for reference. [Yaotsu Town guidance](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf) and [Gifu Prefecture terms](https://www.pref.gifu.lg.jp/page/75247.html).
     https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html: >-
@@ -522,6 +534,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '162019'
+      url: 'https://opdt.city.toyama.lg.jp/dataset/856f5ec8-8277-4c1e-b766-f1d494add874/resource/95844c7a-5e3b-4c96-bcbe-db2d315f6d42/download/r080101.zip'
+      format: ZIP
+      title: 富山市 地番参考図（2026年1月1日時点）
+      page_url: 'https://opdt.city.toyama.lg.jp/dataset/chiban'
+      license: CC BY 4.0
+      modified: '2026-06-30'
+      parts:
+        - url: 'https://opdt.city.toyama.lg.jp/dataset/856f5ec8-8277-4c1e-b766-f1d494add874/resource/95844c7a-5e3b-4c96-bcbe-db2d315f6d42/download/r080101.zip'
+          sha256: eec4f8eaed4f50f2ec639932bc0923d42a5e8ab869b0cb78212e9ff7bfeb065f
+          invalid_parcels: []
     - lg_code: '215058'
       url: 'https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/3d3f0eea-c374-4f00-9b1f-c914edcbf547/download/yaotsu_shape.zip'
       format: ZIP
@@ -1026,6 +1049,15 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '162019'
+      layer: Tochi_Poly
+      shapefile_batch_size: 4096
+      town_code: [大字名, 小字名]
+      town_separator: 字
+      chiban: [TXTCD]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      repair_self_touching_rings: true
     - lg_code: '215058'
       layer: yaotsu_2026_polygon_sanitized_2026_08_25-20_00
       town_code: [大字名称, 小字名称]

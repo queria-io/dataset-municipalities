@@ -56,6 +56,14 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
 
 
+def test_shapefile_batches_keep_record_order_and_sum_normalizations():
+    data = shp_zip(["大字名", "表示地番"], [["東", "１２－３"], ["東", "13"], ["西", "１４"]], labels=True)
+    exact = parcel.judge(ITEM, data, "ZIP", "132152", layout={"layer": "fude"})
+    batched = parcel.judge(ITEM, data, "ZIP", "132152", layout={"layer": "fude", "shapefile_batch_size": 2})
+    assert batched == exact
+    assert [(issue.label, issue.count) for issue in batched.issues] == [("chiban_format", 2)]
+
+
 def test_numbered_parcels_keep_only_valid_polygon_rows_with_a_town():
     towns = parcel.town_names(
         "1010001,日下町\n1010002,向江田町\n".encode("cp932"), "CSV", "字コード", "字名",
