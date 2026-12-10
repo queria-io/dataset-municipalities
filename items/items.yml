@@ -56,6 +56,11 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://data.bodik.jp/dataset/406473_chiban20260101: >-
+      築上町が公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/406473_chiban20260101)
+      （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
+      町の定義書にある大字コード表から町字名を付けています。
+      定義書に従って道路、水路、筆界未定地と、地番が確認できない区画を除き、JGD2000 平面直角座標系第II系から経緯度に変換しました。
     https://data.bodik.jp/dataset/403822_tk2026: >-
       水巻町が公開する[登記地番（2026年1月1日時点）](https://data.bodik.jp/dataset/403822_tk2026)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
@@ -218,6 +223,12 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://data.bodik.jp/dataset/406473_chiban20260101: >-
+      Queria processed the [Chikujo parcel map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101),
+      published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Town names are from the oaza code table in the town's data specification.
+      Queria excluded roads, waterways, parcels with undetermined boundaries, and features without verified lot numbers,
+      and converted coordinates from JGD2000 Japan Plane Rectangular Zone II to longitude and latitude.
     https://data.bodik.jp/dataset/403822_tk2026: >-
       Queria processed the [Mizumaki parcel map as of January 1, 2026](https://data.bodik.jp/dataset/403822_tk2026),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -524,6 +535,17 @@
         page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3460', license: 公共データ利用規約 1.0}
     - {lg_code: '113654', url: 'https://opendata.pref.saitama.lg.jp/resource_download/8794', format: ZIP, title: 小鹿野町
           地番参考図（令和8年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3374', license: 公共データ利用規約 1.0}
+    - lg_code: '406473'
+      url: https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip
+      title: 築上町 地番参考図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/406473_chiban20260101
+      format: ZIP
+      license: CC BY 4.0
+      modified: '2026-08-14'
+      parts:
+        - url: https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/dc08757f-5c9d-48a3-b6cc-4fc71cb3b0da/download/_r8.1.1.zip
+          sha256: ebdad766bacab2a08dc8ae277bc776f37dc5ba3e706adfa1a5bf73db9305d463
+          invalid_parcels: []
     - lg_code: '403822'
       format: ZIP
       title: 水巻町 登記地番（2026年1月1日時点）
@@ -823,6 +845,19 @@
           '409': 吹上町与倉
           '410': 吹上町湯之浦
           '411': 吹上町和田
+    - lg_code: '406473'
+      layer: 地番参考図_令和8年1月1日時点
+      town_code: OazaCD
+      chiban: [Tiban]
+      parcel_number_pattern: '(?![56][0-9]{3}(?:-|$))[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      towns:
+        url: https://data.bodik.jp/dataset/b02673cd-c83a-460d-88de-7a3bcdd8a989/resource/e81f036a-8eea-4622-89dd-e7f415cba264/download/_shape__.xlsx
+        sha256: bf767dd95228ebe069ce0ef4c070c8df8e2f3525f73c3bf4cd5be95b38f1cd34
+        format: XLSX
+        sheet: 大字テーブル
+        code: 大字コード
+        name: 大字名
     - lg_code: '403822'
       layer: 登記交付筆界線
       town_code: 土地キー
