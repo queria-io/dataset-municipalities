@@ -64,6 +64,59 @@ def test_shapefile_batches_keep_record_order_and_sum_normalizations():
     assert [(issue.label, issue.count) for issue in batched.issues] == [("chiban_format", 2)]
 
 
+def test_boundary_lines_exclude_unclosed_faces_and_repeated_lot_numbers():
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        for name, fields in [("boundary", ["type"]), ("label", ["town", "lot"])]:
+            shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
+            with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=shapefile.POLYLINE) as writer:
+                for field in fields:
+                    writer.field(field, "C", 20)
+                for i, number in enumerate(["12", "13", "14", "14"]):
+                    x = -28000 + 20 * i
+                    y = -36000
+                    if name == "boundary":
+                        writer.line([[(x, y), (x + 10, y), (x + 10, y + 10), (x, y + 10), (x, y)]])
+                        writer.record("edge")
+                        if i == 1:
+                            writer.line([[(x, y + 5), (x + 4, y + 5)]])
+                            writer.record("open")
+                    else:
+                        writer.line([[(x + 3, y + 3), (x + 7, y + 3)]])
+                        writer.record("東", number)
+            for ext, buf in [("shp", shp), ("shx", shx), ("dbf", dbf)]:
+                z.writestr(f"{name}.{ext}", buf.getvalue())
+
+    result = parcel.judge(ITEM, archive.getvalue(), "ZIP", "112259", "EPSG:6677", {
+        "layer": "label", "parcel_boundary_layer": "boundary", "town_code": "town", "chiban": ["lot"],
+    })
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "12")]
+
+
+def test_patchjgd_interpolates_latitude_and_longitude_at_third_mesh_nodes():
+    import numpy as np
+    from pyproj import Transformer
+
+    from municipalities import patchjgd
+
+    grid = b"""MeshCode dLat dLon
+53396301 1 2
+53396302 3 4
+53396311 5 6
+53396312 7 8
+"""
+    longitude, latitude = 139.39375, 35.8375
+    to_projected = Transformer.from_crs(4612, 2451, always_xy=True)
+    x, y = to_projected.transform(np.array([longitude]), np.array([latitude]))
+
+    result = patchjgd.transformer("EPSG:2451", grid)(x, y)
+
+    assert result[0][0] == pytest.approx(longitude + 5 / 3600, abs=1e-9, rel=0)
+    assert result[1][0] == pytest.approx(latitude + 4 / 3600, abs=1e-9, rel=0)
+    with pytest.raises(ValueError, match="does not cover"):
+        patchjgd.transformer("EPSG:2451", grid.replace(b"53396312", b"53396313"))(x, y)
+
 def test_numbered_parcels_keep_only_valid_polygon_rows_with_a_town():
     towns = parcel.town_names(
         "1010001,日下町\n1010002,向江田町\n".encode("cp932"), "CSV", "字コード", "字名",
@@ -1142,57 +1195,3 @@ def test_shapefile_batches_exclude_undecodable_required_attributes():
         ("parcel_dbf_undecodable", "地番", 1),
         ("parcel_dbf_undecodable", "町字", 1),
     ]
-
-
-def test_boundary_lines_exclude_unclosed_faces_and_repeated_lot_numbers():
-    archive = io.BytesIO()
-    with zipfile.ZipFile(archive, "w") as z:
-        for name, fields in [("boundary", ["type"]), ("label", ["town", "lot"])]:
-            shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
-            with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=shapefile.POLYLINE) as writer:
-                for field in fields:
-                    writer.field(field, "C", 20)
-                for i, number in enumerate(["12", "13", "14", "14"]):
-                    x = -28000 + 20 * i
-                    y = -36000
-                    if name == "boundary":
-                        writer.line([[(x, y), (x + 10, y), (x + 10, y + 10), (x, y + 10), (x, y)]])
-                        writer.record("edge")
-                        if i == 1:
-                            writer.line([[(x, y + 5), (x + 4, y + 5)]])
-                            writer.record("open")
-                    else:
-                        writer.line([[(x + 3, y + 3), (x + 7, y + 3)]])
-                        writer.record("東", number)
-            for ext, buf in [("shp", shp), ("shx", shx), ("dbf", dbf)]:
-                z.writestr(f"{name}.{ext}", buf.getvalue())
-
-    result = parcel.judge(ITEM, archive.getvalue(), "ZIP", "112259", "EPSG:6677", {
-        "layer": "label", "parcel_boundary_layer": "boundary", "town_code": "town", "chiban": ["lot"],
-    })
-
-    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "12")]
-
-
-def test_patchjgd_interpolates_latitude_and_longitude_at_third_mesh_nodes():
-    import numpy as np
-    from pyproj import Transformer
-
-    from municipalities import patchjgd
-
-    grid = b"""MeshCode dLat dLon
-53396301 1 2
-53396302 3 4
-53396311 5 6
-53396312 7 8
-"""
-    longitude, latitude = 139.39375, 35.8375
-    to_projected = Transformer.from_crs(4612, 2451, always_xy=True)
-    x, y = to_projected.transform(np.array([longitude]), np.array([latitude]))
-
-    result = patchjgd.transformer("EPSG:2451", grid)(x, y)
-
-    assert result[0][0] == pytest.approx(longitude + 5 / 3600, abs=1e-9, rel=0)
-    assert result[1][0] == pytest.approx(latitude + 4 / 3600, abs=1e-9, rel=0)
-    with pytest.raises(ValueError, match="does not cover"):
-        patchjgd.transformer("EPSG:2451", grid.replace(b"53396312", b"53396313"))(x, y)
