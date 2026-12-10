@@ -151,6 +151,14 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
                                           count=len(invalid)))
         if any(not (row["形状"] or "").startswith(("POLYGON (", "MULTIPOLYGON (")) for row in part_rows):
             raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes) or publisher}: {url}")
+        if part.get("deduplicate_rows"):
+            unique_rows = {}
+            for row in part_rows:
+                key = (row["町字"], row["地番"], row["形状"])
+                unique_rows.setdefault(key, row)
+            if duplicates := len(part_rows) - len(unique_rows):
+                issues.append(judge.Issue("duplicate_row", count=duplicates, fixed=True))
+            part_rows = list(unique_rows.values())
         for row in part_rows:
             row["_source_url"] = url
         rows.extend(part_rows)

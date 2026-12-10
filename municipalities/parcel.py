@@ -684,7 +684,7 @@ def zip_member(data: bytes, name: str) -> bytes:
         return archive.read(matches[0])
 
 
-def town_names(data: bytes, format: str, code: str | list[str], name: str,
+def town_names(data: bytes, format: str, code: str | list[str], name: str | list[str],
                member: str = "", layer: str = "", code_width: int = 0, *,
                sheet: str = "", repeated_columns: bool = False,
                quoted_lines: bool = False, field_names: list[str] | None = None,
@@ -693,19 +693,20 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
     from municipalities import read
 
     codes = [code] if isinstance(code, str) else code
+    names = [name] if isinstance(name, str) else name
     if member:
         data = zip_member(data, member)
 
     if format in ("ZIP", "SHP"):
         with tempfile.TemporaryDirectory() as tmp:
             layers = _layers(data, format, Path(tmp), layer)
-        fields, rows, _ = next(layer for layer in layers if set(codes + [name]) <= set(layer[0]))
+        fields, rows, _ = next(layer for layer in layers if set(codes + names) <= set(layer[0]))
         records = [record for record, _ in rows]
     elif repeated_columns:
-        if len(codes) != 1:
-            raise ValueError("Repeating town tables support one code column per block")
-        fields = [codes[0], name]
-        records = _repeated_town_columns(read.read(data, format, sheet=sheet).rows, codes[0], name)
+        if len(codes) != 1 or len(names) != 1:
+            raise ValueError("Repeating town tables support one code and one name column per block")
+        fields = [codes[0], names[0]]
+        records = _repeated_town_columns(read.read(data, format, sheet=sheet).rows, *fields)
     else:
         table = read.read(data, format, sheet=sheet)
         if quoted_lines:
@@ -716,14 +717,14 @@ def town_names(data: bytes, format: str, code: str | list[str], name: str,
         else:
             fields, *records = table.rows
     indexes = [fields.index(column) for column in codes]
-    name_index = fields.index(name)
-    required_index = max(*indexes, name_index)
+    name_indexes = [fields.index(column) for column in names]
+    required_index = max(*indexes, *name_indexes)
     result = {}
     for record in records:
         if len(record) <= required_index:
             continue
         key = _town_key(record, indexes, code_width)
-        value = _text(record[name_index])
+        value = "".join(_text(record[index]) for index in name_indexes)
         if key in result and result[key] != value and (strict_codes or len(codes) > 1 or code_width or repeated_columns):
             raise ValueError(f"Conflicting town names for code {key}")
         result[key] = value
@@ -804,7 +805,8 @@ def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher:
             output = []
             issues = {}
             processed = 0
-            with shapefile.Reader(str(path), encoding=encoding) as reader:
+            errors = "replace" if encoding == "cp932" and layout.get("skip_undecodable_dbf") else "strict"
+            with shapefile.Reader(str(path), encoding=encoding, encodingErrors=errors) as reader:
                 fields = [field[0] for field in reader.fields[1:]]
                 has_chiban = (set(layout["chiban"]) <= set(fields) if "chiban" in layout
                               else _column(fields, CHIBAN))
@@ -879,6 +881,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     out = []
     unmapped_towns = 0
     invalid_geometries = 0
+    undecodable_numbers = 0
+    undecodable_towns = 0
+    skip_undecodable = layout.get("skip_undecodable_dbf", False)
     valid_geometries = None
     if layout.get("skip_invalid_geometry"):
         import shapely
@@ -897,6 +902,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
         original = _chiban_text(record, i_chiban, keep_empty_components)
+        if skip_undecodable and "\ufffd" in original:
+            undecodable_numbers += 1
+            continue
         if layout.get("chiban_zero_padding"):
             parts = [normalize_chiban(_text(record[index])).lstrip("0") for index in i_chiban]
             value = "-".join(filter(None, parts))
@@ -908,6 +916,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
             continue
         if valid_geometries is not None and not valid_geometries[i]:
             invalid_geometries += 1
+            continue
+        if skip_undecodable and any("\ufffd" in _text(record[index]) for index in i_town):
+            undecodable_towns += 1
             continue
         if towns is not None:
             town_key = _town_key(record, i_town, code_width)
@@ -956,6 +967,10 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
+    if undecodable_numbers:
+        issues.append(Issue("parcel_dbf_undecodable", column="地番", count=undecodable_numbers))
+    if undecodable_towns:
+        issues.append(Issue("parcel_dbf_undecodable", column="町字", count=undecodable_towns))
     if invalid_geometries:
         issues.append(Issue("parcel_geometry_invalid", column="形状", count=invalid_geometries))
     normalized = sum("parcel_town_name_normalized" in row["_fixes"] for row in out)

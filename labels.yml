@@ -51,6 +51,10 @@
   text: 原典から「{column}」を特定できない筆を {count} 件除きました
   fixable: false
   requirement: 項目の統一
+- code: parcel_dbf_undecodable
+  text: 原典の「{column}」を復号できない筆を {count} 件除きました
+  fixable: false
+  requirement: 項目の統一
 - code: parcel_geometry_invalid
   text: 原典に形状がないか、有効な筆の形状に変換できなかった地番を {count} 件除きました
   fixable: false
