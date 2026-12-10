@@ -56,6 +56,10 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://opendata.pref.saitama.lg.jp/datasets/3782: >-
+      白岡市が公共データ利用規約1.0で公開する[地番図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3782)を Queria が加工したものです。
+      同梱の字コード表から町字名を付け、地番と座標形式を統一しました。
+      地番欄が「N-」で始まる区画を対象から外し、境界と面積を保てる自己接触を補正しました。補正できない自己交差の1筆は除いています。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -170,6 +174,12 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://opendata.pref.saitama.lg.jp/datasets/3782: >-
+      Queria processed the [Shiraoka parcel map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3782),
+      published by Shiraoka City under the Public Data License 1.0.
+      Town names come from the bundled code table. Parcel numbers and coordinates were standardized.
+      Features with numbers beginning with N- were excluded. Self-touching rings were repaired where boundaries and areas could be preserved.
+      One parcel with an unrepairable self-intersection was excluded.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -302,6 +312,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '112461'
+      title: 白岡市 地番図（2026年1月1日時点）
+      page_url: https://opendata.pref.saitama.lg.jp/datasets/3782
+      url: https://opendata.pref.saitama.lg.jp/resource_download/9427
+      format: ZIP
+      license: 公共データ利用規約 1.0
+      modified: '2026-12-02'
+      parts:
+        - url: https://opendata.pref.saitama.lg.jp/resource_download/9427
+          sha256: '9f5cf3ba0f43db4ab8cd84c44ee8989dbc8065afaa22a0a6fdfab0b27a74742a'
+          invalid_parcels: [["爪田ケ谷　字原", '774-2']]
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -485,6 +506,9 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {lg_code: '112461', layer: 令和８年度地番図, town_code: AZACD, town_code_width: 10, chiban: [TIBAN],
+       towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}, non_parcel_prefixes: ['N-'],
+       wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
        wkt_precision: 10, repair_self_touching_rings: true}
