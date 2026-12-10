@@ -274,6 +274,35 @@ def _has_parcel_number(value: str, non_parcel_prefixes: tuple[str, ...]) -> bool
     return bool(re.search(r"\d", value)) and not value.startswith(non_parcel_prefixes)
 
 
+def _join_parcel_labels_by_key(
+    parcel_fields: list[str], parcel_rows: list, label_fields: list[str], label_rows: list, layout: dict
+) -> list[tuple[list, dict | None]]:
+    """Use the publisher's parcel key where annotation points can be displaced."""
+    key_column = layout["point_join_key"]
+    parcel_index = parcel_fields.index(key_column)
+    label_index = label_fields.index(key_column)
+    town = layout.get("town_code") or _column(label_fields, TOWN)
+    town_columns = [town] if isinstance(town, str) else town or []
+    value_indexes = [label_fields.index(field) for field in town_columns + layout["chiban"]]
+    parcel_keys = [_code(record[parcel_index]) for record, _ in parcel_rows]
+    needed = set(parcel_keys)
+    if "" in needed:
+        raise ValueError("A parcel has no join key")
+
+    labels = {}
+    for record, _ in label_rows:
+        key = _code(record[label_index])
+        if key not in needed:
+            continue
+        values = tuple(_code(record[i]) for i in value_indexes)
+        existing_values, _ = labels.setdefault(key, (values, record))
+        if existing_values != values:
+            raise ValueError(f"Conflicting town or parcel numbers for key {key}")
+    if missing := needed - labels.keys():
+        raise ValueError(f"No parcel label for {len(missing)} distinct keys")
+    return [(labels[key][1], geometry) for key, (_, geometry) in zip(parcel_keys, parcel_rows)]
+
+
 def _join_parcel_points(
     data: bytes, format: str, workdir: Path, layout: dict
 ) -> tuple[list[str], list[tuple[list, dict]], str]:
@@ -282,12 +311,15 @@ def _join_parcel_points(
     from shapely import STRtree
     from shapely.geometry import shape
 
-    [(_, parcel_rows, parcel_prj)] = _layers(data, format, workdir / "parcels", layout["layer"])
+    [(parcel_fields, parcel_rows, parcel_prj)] = _layers(data, format, workdir / "parcels", layout["layer"])
     [(fields, point_rows, point_prj)] = _layers(data, format, workdir / "points", layout["point_layer"])
     if not parcel_prj or not point_prj or not pyproj.CRS(parcel_prj).equals(pyproj.CRS(point_prj)):
         raise ValueError("Parcel and point layers must declare the same coordinate system")
     if not _polygons(parcel_rows):
         raise ValueError("Parcel layer has no polygons")
+    if layout.get("point_join_key"):
+        rows = _join_parcel_labels_by_key(parcel_fields, parcel_rows, fields, point_rows, layout)
+        return fields, rows, parcel_prj
 
     indexes = [fields.index(column) for column in layout["chiban"]]
     prefixes = tuple(layout.get("non_parcel_prefixes", ()))
@@ -381,6 +413,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     layout is for a map that writes the town as a code or splits the 地番 (items.yml layouts):
     town_code (the parcel layer's column), towns (code -> name), chiban (columns joined by '-').
     point_layer supplies the town and parcel number from points contained in the parcel layer.
+    point_join_key uses a shared source attribute instead of containment for point labels.
     town_separator joins town name components when the source names them in separate columns.
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
