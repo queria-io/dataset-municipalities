@@ -98,23 +98,6 @@ def test_boundary_lines_exclude_unclosed_faces_and_repeated_lot_numbers():
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "12")]
 
 
-def test_source_geometry_validation_rejects_ring_that_appears_valid_after_rounding():
-    spike = [(140, 37), (141, 37), (141, 38), (140.5, 38), (140.5, 38.0000000001),
-             (140.5, 38), (140, 38), (140, 37)]
-    data = json.dumps({"type": "FeatureCollection", "features": [{
-        "type": "Feature", "properties": {"字": "大町", "地番": "1"},
-        "geometry": {"type": "Polygon", "coordinates": [spike]},
-    }]}).encode()
-    layout = {"town_code": "字", "skip_invalid_geometry": True}
-
-    assert len(parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326", layout).rows) == 1
-
-    result = parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326",
-                          layout | {"require_valid_source_geometry": True})
-    assert not result.rows
-    assert [(issue.label, issue.count) for issue in result.issues] == [("parcel_geometry_invalid", 1)]
-
-
 def test_patchjgd_interpolates_latitude_and_longitude_at_third_mesh_nodes():
     import numpy as np
     from pyproj import Transformer
@@ -1363,3 +1346,20 @@ def test_annotation_archives_use_the_directed_leader_and_exclude_conflicts():
     assert from_wkt(rows[0]["形状"]).centroid.x < from_wkt(rows[1]["形状"]).centroid.x
     with pytest.raises(ValueError, match="does not end at its annotation"):
         evaluate((-27995, -35995))
+
+
+def test_source_geometry_validation_rejects_ring_that_appears_valid_after_rounding():
+    spike = [(140, 37), (141, 37), (141, 38), (140.5, 38), (140.5, 38.0000000001),
+             (140.5, 38), (140, 38), (140, 37)]
+    data = json.dumps({"type": "FeatureCollection", "features": [{
+        "type": "Feature", "properties": {"字": "大町", "地番": "1"},
+        "geometry": {"type": "Polygon", "coordinates": [spike]},
+    }]}).encode()
+    layout = {"town_code": "字", "skip_invalid_geometry": True}
+
+    assert len(parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326", layout).rows) == 1
+
+    result = parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326",
+                          layout | {"require_valid_source_geometry": True})
+    assert not result.rows
+    assert [(issue.label, issue.count) for issue in result.issues] == [("parcel_geometry_invalid", 1)]
