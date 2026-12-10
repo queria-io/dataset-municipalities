@@ -56,6 +56,7 @@ class Resource:
     url: str
     format: str
     modified: str
+    license: str = ""
 
 
 @dataclass(frozen=True)
@@ -79,7 +80,7 @@ def _fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for wait in RETRY_WAITS + (None,):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with site.open_url(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
@@ -234,7 +235,7 @@ def shirasagi_search(portal: str, keyword: str) -> list[dict]:
             return out
 
 
-def _shirasagi(portal: str, organization: str, keyword: str) -> list[Package]:
+def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str = "") -> list[Package]:
     return [
         Package(
             id=str(p["id"]),
@@ -248,6 +249,7 @@ def _shirasagi(portal: str, organization: str, keyword: str) -> list[Package]:
                     url=r.get("url") or r.get("download_url"),
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("updated") or "")[:10],
+                    license=(r.get("license") or {}).get("name", ""),
                 )
                 for r in p.get("resources") or []
                 if r.get("url") or r.get("download_url")
@@ -256,7 +258,10 @@ def _shirasagi(portal: str, organization: str, keyword: str) -> list[Package]:
             organization_name=p.get("author") or "",
         )
         for p in shirasagi_search(portal, keyword)
-        if not organization or p.get("author") == organization
+        if (
+            str((p.get("user") or {}).get("id") or "") == publisher_id if publisher_id
+            else not organization or p.get("author") == organization
+        )
     ]
 
 
@@ -407,7 +412,7 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
         "ckan": lambda k: _ckan(portal, organization, k),
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
         "arcgis": lambda k: _arcgis(portal, organization, k),
-        "shirasagi": lambda k: _shirasagi(portal, organization, k),
+        "shirasagi": lambda k: _shirasagi(portal, organization, k, item.get("shirasagi_publisher_id", "")),
         "site": lambda k: _site(portal, k),
     }[kind(portal)]
     titled = {p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}

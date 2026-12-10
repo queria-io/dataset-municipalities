@@ -1,0 +1,24 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_town_population
+title:
+  ja: 町丁・地区別の人口と世帯数（全国集約）
+  en: Population and households by town or district (nationwide collection)
+description:
+  ja: |-
+    対象の市区町村が公開した「町丁・地区別の人口と世帯数」を、自治体コード・基準日・地区名と人口・世帯数を共通の列にそろえ、1つのテーブルにまとめたデータセットです。各行に元のファイルと利用条件を記録します。
+
+    [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータを使用します。 Queriaが列を統一し、合計行を除きました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。
+  en: |-
+    This dataset combines the Population and households by town or district from the participating municipalities, arranged in common columns for municipality, reference date, district, population and households. Each row records the source file and license.
+
+    [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan, and Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html). Queria aligned the columns and removed totals. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release.
+topics:
+- 住民基本台帳
+- 人口
+- 世帯数
+- オープンデータ
+- 町丁・地区別の人口と世帯数
+language: ja
+licenses:
+- CC-BY-4.0
+- CC-BY-2.1-JP

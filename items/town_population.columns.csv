@@ -1,0 +1,8 @@
+no,name,requirement,format,description
+1,local_government_code,必須,文字列,全国地方公共団体コード（6桁）
+2,reference_date,必須,日付（YYYY-MM-DD）,人口と世帯数を集計した基準日
+3,area_name,必須,文字列,自治体の原表に記載された町丁・地区名
+4,source_area_code,任意,文字列,自治体の原表に地区コードがある場合の値（先頭ゼロを保持）
+5,population,必須,数値（半角数字）,基準日時点の地区の住民基本台帳人口（人）
+6,households,必須,数値（半角数字）,基準日時点の地区の住民基本台帳の世帯数（世帯）
+7,source_license,必須,文字列,配布データの利用条件

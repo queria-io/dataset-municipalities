@@ -57,6 +57,31 @@ def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict) 
     return queries
 
 
+def scoped_queries(con, item, targets) -> list[str]:
+    """Require a complete snapshot from each publisher before replacing the national table."""
+    table = registry.table(item)
+    by_code = {target["lg_code"]: target["dataset"] for target in targets}
+    queries = []
+    for source in item["sources"]:
+        code = source["lg_code"]
+        dataset = by_code[code]
+        if not attach(con, dataset):
+            raise ValueError(f"{dataset}: cannot read {table}")
+        published_table = f"{dataset}.ods.{table}"
+        total, valid, dates = con.execute(
+            f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ? AND reference_date IS NOT NULL"
+            f" AND population >= 0 AND households >= 0 AND source_url IS NOT NULL), count(DISTINCT reference_date)"
+            f" FROM {published_table}",
+            [code],
+        ).fetchone()
+        if not total or total != valid or dates != 1:
+            raise ValueError(f"{dataset}: invalid or missing {table} snapshot")
+        queries.append(f"SELECT * FROM {published_table}")
+    if not queries:
+        raise ValueError(f"{item['id']}: no publishers configured")
+    return queries
+
+
 def literal(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
@@ -140,6 +165,8 @@ def main() -> None:
         if not isinstance(pins, dict) or any(not isinstance(pin, str) or not pin for pin in pins.values()):
             raise ValueError("CITY_VERSION_PINS must map dataset names to published version IDs")
         union = registered_union(con, item, targets, pins)
+    elif item.get("sources_only"):
+        union = " UNION ALL BY NAME ".join(scoped_queries(con, item, targets))
     else:
         cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
         queries = item_queries(con, cities, item)
