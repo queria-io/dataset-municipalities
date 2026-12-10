@@ -1100,3 +1100,14 @@ def test_town_fallback_matches_only_blank_rows_in_the_expected_source():
     assert [(issue.label, issue.count) for issue in result.issues] == [
         ("parcel_town_unmapped", 2),
     ]
+
+
+def test_offset_parcel_annotations_follow_the_label_angle_and_leader():
+    from shapely.geometry import LineString, Point, mapping
+
+    labels = [([90], mapping(Point(1, 2))), ([180], mapping(Point(7, 8)))]
+    leaders = [([], mapping(LineString([(20, 30), (3, 2)])))]
+
+    assert parcel._offset_annotation_points(labels, leaders, 2, 0) == [Point(20, 30), Point(7, 10)]
+    with pytest.raises(ValueError, match="exactly one"):
+        parcel._offset_annotation_points(labels, leaders * 2, 2, 0)

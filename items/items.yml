@@ -56,6 +56,11 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://opendata.pref.saitama.lg.jp/datasets/3737: >-
+      三郷市の[地番図データ（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3737)を
+      Queria が加工したものです。[埼玉県オープンデータポータルサイト利用規約（公共データ利用規約1.0）](https://opendata.pref.saitama.lg.jp/pages/terms)に基づき掲載します。
+      地番注記と大字名の表示位置を補正し、引出し線と筆界・大字界を使って対応が一意な筆を抽出し、経緯度に変換しました。
+      地番の配置を示す参考図です。権利関係の確認や申請資料には使用できません。
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       東員町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番参考図（2026年1月1日時点）](https://data.bodik.jp/dataset/243248_chibansankouzu)を Queria が加工したものです。地番注記が引出線の末端と一致する場合は反対側の端点で筆界に対応付け、ほかの注記は筆界内の位置で照合しました。町名は同梱の大字界と町の大字コード表から付け、世界測地系の平面直角第VI系から経緯度に変換しました。対応が一意な数字地番を収録しています。
     https://data.bodik.jp/dataset/272035_chibansanko: >-
@@ -293,6 +298,11 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://opendata.pref.saitama.lg.jp/datasets/3737: >-
+      Queria processed [Misato City's parcel reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3737)
+      under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms).
+      Queria corrected the display positions of lot and town labels, used leader lines and parcel and town boundaries to identify unambiguous matches,
+      and converted the coordinates to longitude and latitude. The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
     https://data.bodik.jp/dataset/243248_chibansankouzu: >-
       Queria processed the [parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/243248_chibansankouzu) published by Toin Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). An annotation that exactly matches the end of a leader is assigned to the parcel containing its opposite end. Other annotations use their recorded position. Town names come from the bundled oaza boundaries and the town code table. Coordinates were converted from Japan Plane Rectangular CS VI on a global geodetic datum. The data includes unambiguous numeric parcel numbers.
     https://data.bodik.jp/dataset/272035_chibansanko: >-
@@ -1086,6 +1096,16 @@
        format: ZIP, title: 横瀬町 地番参考図（2026年1月1日時点）, page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3442',
        license: 公共データ利用規約 1.0, modified: '2026-11-26',
        archive_member: '横瀬町基礎図形データ(令和8年1月1日時点).zip'}
+    - lg_code: '112372'
+      url: 'https://opendata.pref.saitama.lg.jp/resource_download/9359'
+      format: ZIP
+      title: 三郷市 地番図データ（2026年1月1日時点）
+      page_url: 'https://opendata.pref.saitama.lg.jp/datasets/3737'
+      license: 公共データ利用規約 1.0
+      crs: EPSG:2451
+      parts:
+        - url: 'https://opendata.pref.saitama.lg.jp/resource_download/9359'
+          sha256: b908b09b77c72dfd676a602d8b54c8bd0b174e7ad593125d99570b842d1e807e
     - {lg_code: '113859', url: 'https://opendata.pref.saitama.lg.jp/resource_download/9184',
        format: ZIP, title: 上里町 地番参考図, page_url: 'https://opendata.pref.saitama.lg.jp/resources/9184',
        license: 公共データ利用規約 1.0, modified: '2026-01-01'}
@@ -1095,6 +1115,21 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '112372'
+      layer: 筆界
+      parcel_town_layer: 大字界
+      town_name_layer: 大字名
+      town_leader_layer: 大字名引出し線
+      point_layer: 地番注記
+      point_leader_layer: 地番引出し線
+      point_angle: Angle
+      parcel_label_offset: 2
+      town_label_offset: 4
+      town_code: Name
+      chiban: [label]
+      wkt_precision: 10
+      skip_invalid_geometry: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
     - lg_code: '243248'
       layer: 筆界
       point_layer: 地番
