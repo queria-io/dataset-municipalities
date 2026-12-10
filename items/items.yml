@@ -60,6 +60,11 @@
       白岡市が公共データ利用規約1.0で公開する[地番図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3782)を Queria が加工したものです。
       同梱の字コード表から町字名を付け、地番と座標形式を統一しました。
       地番欄が「N-」で始まる区画を対象から外し、境界と面積を保てる自己接触を補正しました。補正できない自己交差の1筆は除いています。
+    https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html: >-
+      舟形町が[CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html)で公開する
+      [地番参考図](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html)を Queria が加工したものです。
+      同じページの名称字一覧から町字を付け、同梱の座標系定義に従ってJGD2000の平面直角座標第X系から経緯度に変換しました。
+      境界と面積を保てる場合は自己接触する輪郭を補正し、自己交差が残る20筆を除きました。
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       横瀬町が公共データ利用規約1.0で公開する[地番参考図（2026年1月1日時点）](https://opendata.pref.saitama.lg.jp/datasets/3442)を Queria が加工したものです。
       大字界から大字名を付け、道路・水路・堤・無地番の区画を対象から外し、地番と座標の形式を統一しました。
@@ -180,6 +185,11 @@
       Town names come from the bundled code table. Parcel numbers and coordinates were standardized.
       Features with numbers beginning with N- were excluded. Self-touching rings were repaired where boundaries and areas could be preserved.
       One parcel with an unrepairable self-intersection was excluded.
+    https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html: >-
+      Queria processed [Funagata's parcel number reference map](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html), published by the town under
+      [CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html). Town names come from the code list on the same page.
+      Coordinates were converted from JGD2000 Japan Plane Rectangular CS X using the archive's projection definition.
+      Self-touching rings were repaired where the boundary and area could be preserved. Twenty parcels with remaining self-intersections were excluded.
     https://opendata.pref.saitama.lg.jp/datasets/3442: >-
       Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442),
       published by Yokoze Town under the Public Data License 1.0.
@@ -323,6 +333,37 @@
         - url: https://opendata.pref.saitama.lg.jp/resource_download/9427
           sha256: '9f5cf3ba0f43db4ab8cd84c44ee8989dbc8065afaa22a0a6fdfab0b27a74742a'
           invalid_parcels: [["爪田ケ谷　字原", '774-2']]
+    - lg_code: '063631'
+      title: 舟形町 地番参考図（2026年7月28日更新）
+      page_url: https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html
+      url: https://www.town.funagata.yamagata.jp/s012/opendata/010/010/shape.zip
+      format: ZIP
+      modified: '2026-07-28'
+      license: CC BY 4.0
+      parts:
+        - url: https://www.town.funagata.yamagata.jp/s012/opendata/010/010/shape.zip
+          sha256: e75e772deda6f88867b7155b8ea72436de5f9a04969b4f607e73db6bb6b3d131
+          invalid_parcels:
+            - [長沢字長沢, '1231-1']
+            - [長沢字長沢, '1231-2']
+            - [長沢字野田, '1742-132']
+            - [長沢字大平, '7697-1']
+            - [舟形字舟形, '100-26']
+            - [舟形字ハリヨ, '4533-1']
+            - [舟形字ハリヨ, '4533-17']
+            - [舟形字大堀, '2080-25']
+            - [舟形字宮田, '600-8']
+            - [舟形字小田山, '319-5']
+            - [長者原字福寿野, '858-12']
+            - [長者原字福寿野, '1428-19']
+            - [富田字アケビ沢, '2387-122']
+            - [堀内字堀内, '14-7']
+            - [堀内字瀬脇, '3465-2']
+            - [堀内字堂ヶ沢, '3184-12']
+            - [堀内字後山, '2253-40']
+            - [堀内字後山, '2253-61']
+            - [堀内字前山手代森, '3117-74']
+            - [堀内字前山手代森, '3317-47']
     - lg_code: '332038'
       title: 津山市 地籍図5地区（2025年1月1日時点）
       page_url: https://tsuyama.dataeye.jp/datasets/6377
@@ -509,6 +550,18 @@
     - {lg_code: '112461', layer: 令和８年度地番図, town_code: AZACD, town_code_width: 10, chiban: [TIBAN],
        towns: {format: CSV, member: 名称字.csv, code: 字CD, name: 字名}, non_parcel_prefixes: ['N-'],
        wkt_precision: 10, repair_self_touching_rings: true}
+    - lg_code: '063631'
+      town_code: AZACD
+      town_code_width: 5
+      chiban: [TIBAN]
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        url: https://www.town.funagata.yamagata.jp/s012/opendata/010/010/meisyouazaitiran.csv
+        format: CSV
+        code: 字CD
+        name: 字名
+        sha256: 5bb79211503ebf72f7d72c29f0636adbadd36ab724cd31368a932fe9e857d93b
     - {lg_code: '113611', layer: tochi_poly, town_code: AZACD, chiban: [TXTCD],
        towns: {format: ZIP, layer: ooaza_poly, code: AZACD, name: TXTCD}, non_parcel_prefixes: [N, R, T, W],
        wkt_precision: 10, repair_self_touching_rings: true}
