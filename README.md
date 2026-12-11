@@ -72,6 +72,8 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 地番参考図の公式配布元と原典の利用条件は、[自治体別の提供元一覧](themes/municipal_chiban/README.md#自治体別の提供元と利用条件) で自治体コードから確認できます。
 
+自治体一覧やカタログ情報だけを更新する場合は、`coverage/` で `COVERAGE_REUSE_PUBLISHED_CHECKS=1 ../shared/scripts/build-fdl.sh` を実行します。直前のバージョンから判定結果と日付を引き継ぎます。引き継げる判定表が無いとビルドは停止します。
+
 住居表示は、市区町村の `ods.residential_address` を、地番図と同じ `scripts/build_theme.py` で `municipal_residential_address.ods.residential_address` に集約します。公開条件を確認した市区町村を `items/items.yml` の `city_codes` に登録します。全国版は、利用した市区町村データセットの名前と公開バージョンを各行に記録します。
 
 中野区と住居表示の全国版は、国内の Mac で `uv run python scripts/refresh_nakano_address.py` を実行して更新します。中野区の公開版を読み戻してから、同じ版を指定して全国版を作り、その版が全国版に入ったことを確認します。
