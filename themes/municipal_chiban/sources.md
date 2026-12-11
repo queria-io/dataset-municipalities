@@ -1,5 +1,13 @@
 # 地番参考図の出典と利用条件
 
+豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
+岬町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する令和8年度の[地番参考図](https://data.bodik.jp/dataset/273660_chibann08)を Queria が加工しました。 同梱の大字界とラベルで照合した大字コード表から町字を付け、原典の地番を使用しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。 [利用規約](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
+
+長与町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日の[地番参考図](https://data.bodik.jp/dataset/423076_tibansankouzu)を Queria が加工しました。 郷名の原典表記を用い、数字の本番と枝番で構成される地番を収録しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。
+
+直方市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日の[地番参考図](https://data.bodik.jp/dataset/402044_land_lot_correspondence_map)を Queria が加工しました。 大字名を用い、無地番の例として市が挙げる99999系統を除いた数字地番を収録しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。
+
 伊丹市が[クリエイティブ・コモンズ 表示](https://opendefinition.org/licenses/cc-by/)で公開する2026年1月時点の地番参考図を Queria が加工しました。 筆全体を覆う大字界から町字名を付け、地番と形状が同じ管理キーの重複行を除き、経緯度に変換しました。 [原典](https://www.geospatial.jp/ckan/dataset/chiban_2026)
 
 泉南市が公開する2026年1月1日時点の地番参考図を Queria が加工しました。地番と大字名のある筆を収録し、世界測地系から経緯度へ変換しました。 [利用条件](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
@@ -133,6 +141,14 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed the [parcel reference map](https://data.bodik.jp/dataset/273660_chibann08) published by Misaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names come from the oaza code mapping verified against the bundled boundaries and labels. Published lot numbers are retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Town terms](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
+
+Queria processed the [parcel reference map](https://data.bodik.jp/dataset/423076_tibansankouzu) published by Nagayo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The published go names and numeric lot and branch numbers were retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed the [parcel reference map](https://data.bodik.jp/dataset/402044_land_lot_correspondence_map) published by Nogata City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Oaza names and numeric lot numbers were used, excluding the 99999 series identified by the city as an example of an unnumbered area. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
 Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/). Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
 

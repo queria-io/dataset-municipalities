@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：豊田市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Toyota City, Aichi Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Toyota City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
