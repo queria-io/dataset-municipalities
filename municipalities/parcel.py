@@ -287,6 +287,10 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
             if shapely.from_wkt(fixed_wkt).is_valid:
                 wkt[i] = fixed_wkt
                 repaired[i] = label
+    if layout.get("require_valid_source_geometry"):
+        for i in np.flatnonzero(~shapely.is_valid(shapes)):
+            if i not in repaired:
+                wkt[i] = ""
     return wkt, repaired
 
 
@@ -925,7 +929,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_fallback fills blank towns by exact key for a specific source checksum.
     town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
+    town_from_chiban splits a town name immediately followed by a numeric parcel number.
     A source with self-touching rings can set repair_self_touching_rings in its layout.
+    require_valid_source_geometry excludes unrepaired invalid inputs even if projection makes them valid.
     shapefile_batch_size limits memory for a single explicitly named polygon Shapefile."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
@@ -1042,9 +1048,10 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
                             or any(type(width) is not int or width < 1 for width in compound_widths)):
         raise ValueError("Compound town code widths must match the town code columns")
     combined_separator = layout.get("town_chiban_separator")
+    town_from_chiban = layout.get("town_from_chiban", False)
     combined_index = None
-    if combined_separator:
-        if i_town != i_chiban or len(i_town) != 1 or towns is None:
+    if combined_separator or town_from_chiban:
+        if i_town != i_chiban or len(i_town) != 1 or (combined_separator and towns is None):
             raise ValueError("A combined town and parcel number needs one shared column and a town table")
         combined_index = i_chiban[0]
         i_town, i_chiban = [len(fields)], [len(fields) + 1]
@@ -1070,7 +1077,7 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     undecodable_towns = 0
     skip_undecodable = layout.get("skip_undecodable_dbf", False)
     valid_geometries = None
-    if layout.get("skip_invalid_geometry"):
+    if layout.get("skip_invalid_geometry") or layout.get("require_valid_source_geometry"):
         import shapely
 
         shapes = shapely.from_wkt([value or None for value in wkt])
@@ -1078,11 +1085,23 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         polygons = (shape_types == shapely.GeometryType.POLYGON) | (shape_types == shapely.GeometryType.MULTIPOLYGON)
         valid_geometries = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
     for i, ((record, _), shape) in enumerate(zip(rows, wkt)):
+        normalized_combined = False
         if combined_index is not None:
-            town_code, separator, chiban = _text(record[combined_index]).partition(combined_separator)
-            repeated_separator = combined_separator in chiban and parcel_number_pattern is None
-            if not separator or not town_code.strip() or repeated_separator:
-                raise ValueError("Invalid combined town and parcel number")
+            combined = _text(record[combined_index])
+            if town_from_chiban:
+                if not combined:
+                    continue
+                normalized = normalize_chiban(combined)
+                match = re.fullmatch(r"([^0-9]+)([0-9]+(?:-[0-9]+)*)", normalized)
+                if not match or not match[1].strip():
+                    raise ValueError(f"Cannot split town and parcel number: {combined}")
+                town_code, chiban = match.groups()
+                normalized_combined = combined != normalized
+            else:
+                town_code, separator, chiban = combined.partition(combined_separator)
+                repeated_separator = combined_separator in chiban and parcel_number_pattern is None
+                if not separator or not town_code.strip() or repeated_separator:
+                    raise ValueError("Invalid combined town and parcel number")
             record = [*record, town_code, chiban]
         if _code(record[i_chiban[0]]) in non_parcel_main_numbers:
             continue
@@ -1129,7 +1148,7 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
                 name = town_separator.join(components)
         else:
             name = _text(record[i_town[0]])
-        fixes = ["chiban_format"] if value != original else []
+        fixes = ["chiban_format"] if normalized_combined or value != original else []
         if name in town_name_replacements:
             name = town_name_replacements[name]
             fixes.append("parcel_town_name_normalized")

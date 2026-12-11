@@ -235,6 +235,18 @@ def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
     assert fixed.equals(Polygon(shell, [valid_hole]))
 
 
+def test_combined_parcel_label_skips_blank_and_rejects_malformed_nonblank():
+    data = shp_zip(["地番"], [["美川４９６－５"], [""], ["忠類元忠類123"]])
+    layout = {"town_code": "地番", "chiban": ["地番"], "town_from_chiban": True}
+    result = parcel.judge(ITEM, data, "ZIP", "016438", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("美川", "496-5"), ("忠類元忠類", "123")]
+    assert [row["_fixes"] for row in result.rows] == [["chiban_format"], []]
+
+    malformed = shp_zip(["地番"], [["10"], [""]])
+    with pytest.raises(ValueError, match="Cannot split town and parcel number"):
+        parcel.judge(ITEM, malformed, "ZIP", "016438", layout=layout)
+
+
 def test_polygons_are_chosen_over_label_points():
     data = shp_zip(["町字名", "地番"], [["東", "1"]], labels=True)
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")
@@ -1393,3 +1405,20 @@ def test_annotation_archives_use_the_directed_leader_and_exclude_conflicts():
     assert from_wkt(rows[0]["形状"]).centroid.x < from_wkt(rows[1]["形状"]).centroid.x
     with pytest.raises(ValueError, match="does not end at its annotation"):
         evaluate((-27995, -35995))
+
+
+def test_source_geometry_validation_rejects_ring_that_appears_valid_after_rounding():
+    spike = [(140, 37), (141, 37), (141, 38), (140.5, 38), (140.5, 38.0000000001),
+             (140.5, 38), (140, 38), (140, 37)]
+    data = json.dumps({"type": "FeatureCollection", "features": [{
+        "type": "Feature", "properties": {"字": "大町", "地番": "1"},
+        "geometry": {"type": "Polygon", "coordinates": [spike]},
+    }]}).encode()
+    layout = {"town_code": "字", "skip_invalid_geometry": True}
+
+    assert len(parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326", layout).rows) == 1
+
+    result = parcel.judge(ITEM, data, "GEOJSON", "074667", "EPSG:4326",
+                          layout | {"require_valid_source_geometry": True})
+    assert not result.rows
+    assert [(issue.label, issue.count) for issue in result.issues] == [("parcel_geometry_invalid", 1)]

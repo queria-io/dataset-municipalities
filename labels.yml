@@ -56,7 +56,7 @@
   fixable: false
   requirement: 項目の統一
 - code: parcel_geometry_invalid
-  text: 原典に形状がないか、有効な筆の形状に変換できなかった地番を {count} 件除きました
+  text: 原典または座標変換後の「{column}」が無効で、補正できなかった筆を {count} 件除きました
   fixable: false
   requirement: 項目の統一
 - code: parcel_town_filled
