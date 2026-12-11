@@ -357,7 +357,7 @@ def audit_previous_ids(dataset: str, results: list) -> None:
     tables = tuple(dict.fromkeys(table for item, _ in candidates for table in id_history.table_names(item)))
     with duckdb.connect() as con:
         try:
-            con.execute("LOAD ducklake; LOAD sqlite; LOAD httpfs")
+            con.execute("LOAD ducklake; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
             con.execute(
                 f"ATTACH '{metadata}' AS previous (DATA_PATH '{data_path}', "
                 "OVERRIDE_DATA_PATH true, META_TYPE 'sqlite', READ_ONLY)"
