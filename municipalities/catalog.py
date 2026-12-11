@@ -343,7 +343,12 @@ def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
     return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
 
 
-def _site(portal: str, keyword: str) -> list[Package]:
+def _file_stem(url: str) -> str:
+    path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
+    return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
+
+
+def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     """The files named by the keyword on the open data page, on the pages it links to under
     its own path, and on the pages those link to by the keyword."""
     top = portal.removeprefix(SITE)
@@ -367,7 +372,9 @@ def _site(portal: str, keyword: str) -> list[Package]:
                                          _japanese_date(text))])
         for page, page_title, page_links in first + second
         for url, text in page_links
-        if FILE.search(url) and word in normalize(f"{page_title} {text}")
+        if FILE.search(url) and (
+            word in normalize(f"{page_title} {text}") or (slug and _file_stem(url).endswith(f"_{slug}"))
+        )
     }.values())
 
 
@@ -405,8 +412,7 @@ def _named(item: dict, package: Package) -> Package | None:
     slug = _slug(item)
 
     def named(r: Resource) -> bool:
-        stem = r.url.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
-        return stem.endswith(f"_{slug}")
+        return bool(slug) and _file_stem(r.url).endswith(f"_{slug}")
 
     resources = [r for r in package.resources if named(r)]
     excluded = any(normalize(e) in normalize(package.title) for e in item["excludes"])
@@ -414,17 +420,23 @@ def _named(item: dict, package: Package) -> Package | None:
 
 
 def packages(portal: str, organization: str, item: dict) -> list[Package]:
+    source_kind = kind(portal)
+    slug = _slug(item)
     by_kind = {
         "ckan": lambda k: _ckan(portal, organization, k),
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
         "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k, item.get("shirasagi_publisher_id", "")),
-        "site": lambda k: _site(portal, k),
-    }[kind(portal)]
-    titled = {p.id: p for k in item["keywords"] for p in by_kind(k) if _matches(item, p.title)}
+        "site": lambda k: _site(portal, k, slug),
+    }[source_kind]
+    titled = {
+        p.id: p for k in item["keywords"] for p in by_kind(k)
+        if _matches(item, p.title) or (source_kind == "site" and _named(item, p))
+    }
     # A file named as the standard datasets name it, whatever the title of its package
-    slug = _slug(item) if kind(portal) == "ckan" else ""
-    found = [_named(item, p) for p in (_ckan(portal, organization, slug, field="res_url") if slug else [])]
+    found = [_named(item, p) for p in (
+        _ckan(portal, organization, slug, field="res_url") if slug and source_kind == "ckan" else []
+    )]
     named = {p.id: p for p in found if p and p.id not in titled}
     return list((titled | named).values())
 
