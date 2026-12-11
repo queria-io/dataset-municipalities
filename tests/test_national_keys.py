@@ -89,3 +89,21 @@ def test_scope_and_key_namespaces_are_distinct():
     untouched = [{"町字": "字A", "地番": "1"}]
     assert national_keys.assign({"id": "chiban"}, "252018", untouched) == []
     assert "national_key" not in untouched[0]
+
+
+def test_matching_non_spatial_fields_use_only_accepted_coordinates_to_resolve_ties():
+    item = standard_items()["polling_place"]
+    base = {"名称": "投票所", "連結表記": "大津市1", "経度": "135.9", "座標参照系コード": "4326"}
+    before = [base | {"緯度": "35.1234561"}, base | {"緯度": "35.1234562"}, base | {"緯度": "0"}]
+    after = deepcopy(before[::-1])
+    for rows in (before, after):
+        national_keys.assign(item, "252018", rows)
+    assert before == after[::-1]
+    assert len({row["national_key"] for row in before}) == 3
+    first, second, rejected = (row["national_key"].split(":") for row in before)
+    assert len(first) == len(second) == len(rejected) + 1
+    assert first[:-2] == second[:-2] == rejected[:-1]
+
+    invalid = [{"緯度": "35.1", "経度": "135.9", "座標参照系コード": "6677"} for _ in range(2)]
+    national_keys.assign(item, "252018", invalid)
+    assert all(len(row["national_key"].split(":")) == len(rejected) for row in invalid)

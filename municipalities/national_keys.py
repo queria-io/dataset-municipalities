@@ -3,9 +3,11 @@
 import hashlib
 import json
 from collections import Counter
+from decimal import Decimal
+from unicodedata import normalize as unicode_normalize
 from urllib.parse import quote
 
-from municipalities.judge import Issue, normalize
+from municipalities.judge import NUMBER, Issue, normalize
 
 # The remaining standard items define a single column named ID. A school's ID
 # identifies the school, not an individual row of its school district table.
@@ -19,6 +21,11 @@ ID_COLUMNS = {
 }
 ADDRESS_COLUMNS = ("所在地_都道府県", "所在地_市区町村", "所在地_町字", "所在地_番地以下")
 POLLING_ADDRESS_COLUMNS = ("都道府県", "市区町村", "町字", "番地以下")
+GEOGRAPHIC_CRS = {
+    "4326": "WGS84", "EPSG:4326": "WGS84", "WGS84": "WGS84",
+    "4612": "JGD2000", "EPSG:4612": "JGD2000", "JGD2000": "JGD2000",
+    "6668": "JGD2011", "EPSG:6668": "JGD2011", "JGD2011": "JGD2011",
+}
 OTHER_IDENTITY_COLUMNS = {
     "aed": ("建物名等(方書)", "設置位置"),
     "polling_place": ("建物名等_方書", "投票所区分", "投票区名", "選挙区分"),
@@ -45,6 +52,21 @@ def _digest(values: tuple[str, ...]) -> str:
 def _value(row: dict, column: str) -> str:
     value = row.get(column)
     return str(value) if value is not None else ""
+
+
+def _accepted_coordinates(row: dict) -> tuple[str, ...]:
+    declarations = {normalize(_value(row, col)).upper() for col in ("座標参照系", "座標参照系コード")}
+    references = {GEOGRAPHIC_CRS.get(value) for value in declarations if value}
+    if None in references or len(references) > 1:
+        return ()
+
+    values = tuple(unicode_normalize("NFKC", _value(row, col)).strip() for col in ("緯度", "経度"))
+    if not all(NUMBER.fullmatch(value) for value in values):
+        return ()
+    latitude, longitude = map(Decimal, values)
+    if not (20 <= latitude <= 46 and 122 <= longitude <= 154):
+        return ()
+    return tuple(format(value.normalize(), "f") for value in (latitude, longitude))
 
 
 def id_fields(item: dict) -> tuple[str, ...]:
@@ -93,18 +115,22 @@ def assign(item: dict, publisher: str, rows: list[dict]) -> list[Issue]:
         labels[label] += 1
         key_counts[row["national_key"]] += 1
 
-    # A name and address can describe multiple records. Use their remaining
-    # published fields to distinguish them. Identical values keep a set of
-    # ordinal suffixes to retain every row.
+    # A name and address can describe multiple records. First distinguish
+    # them by their other fields, then by an accepted coordinate pair when
+    # it is the only difference. Ordinals retain any indistinguishable rows.
     if any(count > 1 for count in key_counts.values()):
         columns = [col["name"] for col in item["columns"] if col["name"] not in {"緯度", "経度"}]
+        collisions = [
+            (row, row["national_key"] + ":" + _digest(tuple(_value(row, col) for col in columns)))
+            for row in rows if key_counts[row["national_key"]] > 1
+        ]
+        content_counts = Counter(key for _, key in collisions)
         occurrences: Counter[str] = Counter()
-        for row in rows:
-            key = row["national_key"]
-            if key_counts[key] > 1:
-                key += ":" + _digest(tuple(_value(row, col) for col in columns))
-                occurrences[key] += 1
-                row["national_key"] = f"{key}:{occurrences[key]}"
+        for row, key in collisions:
+            if content_counts[key] > 1 and (coordinates := _accepted_coordinates(row)):
+                key += ":" + _digest(coordinates)
+            occurrences[key] += 1
+            row["national_key"] = f"{key}:{occurrences[key]}"
 
     return [
         Issue(label, column="・".join(id_columns), count=count, fixed=True)
