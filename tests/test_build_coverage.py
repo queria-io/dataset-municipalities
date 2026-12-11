@@ -2,6 +2,7 @@ import runpy
 from pathlib import Path
 
 import duckdb
+import pytest
 
 
 def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
@@ -33,3 +34,68 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
             )
             assert [column[0] for column in result.description] == ["local_government_code"]
             assert result.fetchall() == [("102016",), ("112011",)]
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_reuse_published_checks_keeps_the_checked_pairs(tmp_path, monkeypatch, legacy):
+    script = Path(__file__).resolve().parents[1] / "coverage" / "main.py"
+    export = runpy.run_path(str(script))["export_published_checks"]
+    monkeypatch.setitem(export.__globals__, "BUILD", tmp_path)
+    if legacy:
+        monkeypatch.setitem(export.__globals__, "previous_checks_date", lambda _: "2026-12-08")
+
+    schema = "main" if legacy else "coverage"
+    suffix = "" if legacy else "s"
+    code = "lg_code" if legacy else "local_government_code"
+    with duckdb.connect() as con:
+        con.execute("ATTACH ':memory:' AS prior_checks")
+        con.execute("CREATE SCHEMA IF NOT EXISTS prior_checks.coverage")
+        con.execute(f"""
+            CREATE TABLE prior_checks.{schema}.source{suffix} AS
+                SELECT '112011' AS {code}, 'aed' AS item, 'AED' AS title, 'aed.csv' AS file_name,
+                       'https://example.com/aed.csv' AS url, 'https://example.com/' AS page_url,
+                       'CSV' AS format, NULL::VARCHAR AS license, DATE '2026-12-01' AS modified
+        """)
+        con.execute(f"""
+            CREATE TABLE prior_checks.{schema}.issue{suffix} AS
+                SELECT {code}, item, 'missing_column' AS label, 'code' AS column_name,
+                       1 AS count, 'column missing' AS message, false AS fixed
+                FROM prior_checks.{schema}.source{suffix}
+        """)
+        coverages = "coverage" if legacy else "coverages"
+        con.execute(f"""
+            CREATE TABLE prior_checks.{schema}.{coverages} AS
+                SELECT code AS {code}, item, stage, checked, false AS stale, 'test' AS name,
+                       NULL::VARCHAR AS url, NULL::DATE AS modified, 0 AS rows
+                FROM (VALUES ('112011', 'aed', 1, true), ('112011', 'new', 0, false),
+                             ('102016', 'aed', 0, false)) AS t(code, item, stage, checked)
+        """)
+        if legacy:
+            con.execute("ALTER TABLE prior_checks.main.coverage DROP COLUMN checked")
+        else:
+            con.execute("""
+                CREATE TABLE prior_checks.coverage.web_snapshot AS
+                    SELECT '{"metadata":{"checksGeneratedAt":"2026-12-08"}}' AS snapshot
+            """)
+        assert export(con) == "2026-12-08"
+        rows = con.execute(
+            "SELECT * FROM read_parquet(?)", [str(tmp_path / "checks_coverage.parquet")],
+        )
+        assert [column[0] for column in rows.description] == [
+            "local_government_code", "item", "stage", "stale", "url", "modified", "rows",
+        ]
+        assert rows.fetchall() == [("112011", "aed", 1, False, None, None, 0)]
+        for table in ("issue", "source"):
+            assert con.execute(
+                "SELECT local_government_code, item FROM read_parquet(?)",
+                [str(tmp_path / f"checks_{table}.parquet")],
+            ).fetchall() == [("112011", "aed")]
+
+
+def test_reuse_published_checks_stops_when_tables_are_missing():
+    script = Path(__file__).resolve().parents[1] / "coverage" / "main.py"
+    export = runpy.run_path(str(script))["export_published_checks"]
+    with duckdb.connect() as con:
+        con.execute("ATTACH ':memory:' AS prior_checks")
+        with pytest.raises(ValueError, match="does not contain the published checks tables"):
+            export(con)
