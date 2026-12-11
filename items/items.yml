@@ -60,6 +60,7 @@
       format: XLSX
       license: cc-by-40-intl
       modified: '2023-02-16'
+    - {"lg_code": "272051", "title": "地域・年齢別人口", "page_url": "https://www.city.suita.osaka.jp/shisei/1019075/1019077/1005453.html", "url": "https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/005/453/050810.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
 - id: chiban
   dataset: municipal_chiban
   table: parcel_numbers
@@ -2889,6 +2890,7 @@
   sources:
     - {"lg_code": "054348", "title": "公共施設一覧", "page_url": "https://www.town.misato.akita.jp/archive/p20260217165415", "url": "https://www.town.misato.akita.jp/uploads/public/archive_0000002887_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%BE%8E%E9%83%B7%E7%94%BA%E3%80%80%E5%85%AC%E5%85%B1%E6%96%BD%E8%A8%AD%E4%B8%80%E8%A6%A7%EF%BC%8820260109%E7%8F%BE%E5%9C%A8%EF%BC%89.csv", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "232149", "title": "公共施設一覧", "page_url": "https://opendata-east-mikawa.jp/node/2738", "url": "https://opendata-east-mikawa.jp/node/2738/download", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "272108", "title": "公共施設一覧", "page_url": "https://www.city.hirakata.osaka.jp/0000023332.html", "url": "https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000023/23332/shisetsu.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
