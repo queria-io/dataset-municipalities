@@ -1,0 +1,29 @@
+# scripts/generate.py が書いたファイル
+name: "sammu"
+version: "1.0.0"
+profile: "sammu"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  sammu:
+    +database: sammu
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
