@@ -83,6 +83,11 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html: >-
+      川西市が[クリエイティブ・コモンズ表示2.1日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する
+      2026年1月1日時点の[固定資産（土地）地番参考図](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html)を Queria が加工しました。
+      筆界と大字・地番を大字コードで照合し、数字の地番を収録しました。旧日本測地系の平面直角座標第V系から経緯度へ変換しました。
+      地番の配置を示す参考図で、権利、境界、面積の証明や申請には使用できません。 [市の利用条件](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/index.html)
     https://data.bodik.jp/dataset/232114_chibanzu: >-
       豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。
       原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。
@@ -402,6 +407,11 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html: >-
+      Queria processed the [property-tax parcel reference map](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html) as of January 1, 2026, published by Kawanishi City under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/).
+      Town names come from the accompanying oaza layer, joined by the publisher's oaza code. Numeric lot numbers were retained.
+      Coordinates were converted from the Tokyo datum, Japan Plane Rectangular CS V, to longitude and latitude.
+      The map shows the approximate arrangement of lot numbers and cannot serve as evidence of rights, boundaries or areas or support applications.
     https://data.bodik.jp/dataset/232114_chibanzu: >-
       Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted.
@@ -753,6 +763,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '282171'
+      url: https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/016/648/R8TOCHIP.zip
+      format: ZIP
+      title: 川西市 地番参考図（筆界）（2026年1月1日時点）
+      page_url: https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html
+      license: CC BY 2.1 日本
+      crs: EPSG:30165
+      parts:
+        - url: https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/016/648/R8TOCHIP.zip
+          sha256: be662fab5035efe378d43e750df3dbc5b13dfe60eb0ecf154732dc1fefd13bf6
+          invalid_parcels: []
     - lg_code: '232114'
       url: https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/db7a5e51-41a2-4f6d-b200-a35ba536f5aa/download/01_.zip
       format: ZIP
@@ -1585,6 +1606,19 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '282171'
+      layer: TOCHI
+      town_code: ATR1
+      chiban: [TXTCODE1]
+      parcel_number_pattern: '(?!0$)[0-9]+(?:-[0-9]+)*'
+      wkt_precision: 10
+      towns:
+        url: https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/016/648/R8OOAZA.zip
+        sha256: d275cd898abb65885e0ab8459dbcebd1f694e344bef8dc101aa606f95b9f20af
+        format: ZIP
+        layer: OOAZA
+        code: ATR1
+        name: NAME
     - lg_code: '232114'
       layer: Tochi
       shapefile_batch_size: 10000

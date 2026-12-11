@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+川西市が[クリエイティブ・コモンズ表示2.1日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する 2026年1月1日時点の[固定資産（土地）地番参考図](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html)を Queria が加工しました。 筆界と大字・地番を大字コードで照合し、数字の地番を収録しました。旧日本測地系の平面直角座標第V系から経緯度へ変換しました。 地番の配置を示す参考図で、権利、境界、面積の証明や申請には使用できません。 [市の利用条件](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/index.html)
+
 豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
 
 岬町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する令和8年度の[地番参考図](https://data.bodik.jp/dataset/273660_chibann08)を Queria が加工しました。 同梱の大字界とラベルで照合した大字コード表から町字を付け、原典の地番を使用しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。 [利用規約](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
@@ -141,6 +143,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed the [property-tax parcel reference map](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html) as of January 1, 2026, published by Kawanishi City under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the accompanying oaza layer, joined by the publisher's oaza code. Numeric lot numbers were retained. Coordinates were converted from the Tokyo datum, Japan Plane Rectangular CS V, to longitude and latitude. The map shows the approximate arrangement of lot numbers and cannot serve as evidence of rights, boundaries or areas or support applications.
 
 Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
