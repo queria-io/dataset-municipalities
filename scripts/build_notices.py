@@ -39,10 +39,20 @@ def sites() -> list[tuple[str, str]]:
     con = duckdb.connect()
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
     con.execute(f"ATTACH '{OFFICIAL_SITES}' AS official_sites (READ_ONLY)")
-    rows = con.execute(
-        "SELECT lg_code, url FROM official_sites.main.official_site "
-        f"WHERE organization_type IN {TYPES} AND url IS NOT NULL ORDER BY lg_code"
-    ).fetchall()
+    try:
+        rows = con.execute(
+            "SELECT local_government_code, website_url FROM official_sites.websites.official_sites "
+            f"WHERE organization_type IN {TYPES} AND local_government_code IS NOT NULL "
+            "AND website_url IS NOT NULL ORDER BY local_government_code"
+        ).fetchall()
+    except duckdb.CatalogException:
+        if "OFFICIAL_SITES" not in os.environ:
+            raise
+        # Local trials can still point to snapshots built with the previous schema.
+        rows = con.execute(
+            "SELECT lg_code, url FROM official_sites.main.official_site "
+            f"WHERE organization_type IN {TYPES} AND url IS NOT NULL ORDER BY lg_code"
+        ).fetchall()
     codes = os.environ.get("NOTICES_CODES", "").split()
     return [r for r in rows if not codes or r[0] in codes]
 

@@ -1,7 +1,6 @@
 name: Apply
 
-# 各市区町村のサイトを巡回して municipal_notices (notices/) を作り、市区町村ごとのデータセット
-# (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage と項目ごとのデータセットを作る。
+# 市区町村ごとのデータセット (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage と項目ごとのデータセットを作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
 # 市区町村は数百あり matrix の上限 (256) を超えるので、50 ずつの組にして 1 つの job で順に作る。
 
@@ -33,22 +32,9 @@ jobs:
           # 市区町村を 50 ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
           python3 scripts/groups.py >> "$GITHUB_OUTPUT"
 
-  notices:
-    # 入札・プロポーザル・補助金の巡回。市区町村ごとのデータセットはここから自分の行を写す
-    permissions:
-      contents: read
-      id-token: write
-    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
-    with:
-      directory: notices
-      timeout_minutes: 360
-    secrets:
-      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-
   city:
-    needs: [plan, notices]
-    # 巡回が落ちても、前回の municipal_notices を写して作る
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: plan
+    # 入札・プロポーザル・補助金は notices.yml が作った municipal_notices から自分の行を写す
     # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
     permissions:
       contents: read

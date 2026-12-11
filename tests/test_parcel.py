@@ -60,6 +60,22 @@ def test_shapefile_to_wgs84_and_chiban_normalized():
     assert 139.5 < lng < 139.6 and 35.6 < lat < 35.7
 
 
+def test_split_chiban_preserves_prefix_and_empty_branch():
+    data = shp_zip(
+        ["大字名", "記号", "本番", "枝番", "孫番"],
+        [["東", "A", "23", "4", "0"], ["東", "", "496", "0", "2"], ["東", "", "23", "0", "0"]],
+    )
+    result = parcel.judge(ITEM, data, "ZIP", "132152", layout={
+        "layer": "fude",
+        "chiban": ["本番", "枝番", "孫番"],
+        "chiban_prefix": "記号",
+        "chiban_keep_empty_components": True,
+        "chiban_empty_value": "0",
+    })
+    assert [row["地番"] for row in result.rows] == ["A23-4", "496--2", "23"]
+    assert result.rows[0]["_fixes"] == []
+
+
 def test_shapefile_batches_keep_record_order_and_sum_normalizations():
     data = shp_zip(["大字名", "表示地番"], [["東", "１２－３"], ["東", "13"], ["西", "１４"]], labels=True)
     exact = parcel.judge(ITEM, data, "ZIP", "132152", layout={"layer": "fude"})
@@ -96,6 +112,37 @@ def test_boundary_lines_exclude_unclosed_faces_and_repeated_lot_numbers():
     })
 
     assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "12")]
+
+
+def test_boundary_lines_preserve_split_town_and_lot_fields():
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
+        with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=shapefile.POLYLINE) as writer:
+            writer.field("type", "C", 20)
+            for dx in (0, 20, 40):
+                writer.line([[(x + dx, y) for x, y in SQUARE[0]]])
+                writer.record("edge")
+        for ext, buf in [("shp", shp), ("shx", shx), ("dbf", dbf)]:
+            z.writestr(f"boundary.{ext}", buf.getvalue())
+        shp, shx, dbf = io.BytesIO(), io.BytesIO(), io.BytesIO()
+        with shapefile.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=shapefile.POINT) as writer:
+            for field in ("large", "small", "main", "branch", "sub"):
+                writer.field(field, "C", 20)
+            for dx, small in [(0, "007"), (20, "008"), (40, "008")]:
+                writer.point(-27995 + dx, -35995)
+                writer.record("123", small, "42", "5", "2")
+        for ext, buf in [("shp", shp), ("shx", shx), ("dbf", dbf)]:
+            z.writestr(f"label.{ext}", buf.getvalue())
+
+    result = parcel.judge(ITEM, archive.getvalue(), "ZIP", "082082", "EPSG:6677", {
+        "layer": "label", "parcel_boundary_layer": "boundary",
+        "town_code": ["large", "small"], "compound_town_code_widths": [3, 3],
+        "towns": {"123007": "東", "123008": "西"},
+        "chiban": ["main", "branch", "sub"],
+    })
+
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("東", "42-5-2")]
 
 
 def test_patchjgd_interpolates_latitude_and_longitude_at_third_mesh_nodes():
