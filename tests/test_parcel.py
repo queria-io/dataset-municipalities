@@ -235,6 +235,34 @@ def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
     assert fixed.equals(Polygon(shell, [valid_hole]))
 
 
+def test_numbered_parcels_are_covered_by_one_town_and_deduplicated(monkeypatch, tmp_path):
+    from shapely.geometry import box, mapping
+
+    town_bounds = [
+        (["1", "東"], mapping(box(0, 0, 1, 1))),
+        (["2", "西"], mapping(box(1, 0, 2, 1))),
+    ]
+    east_parcel = (["1", "a", "1-5"], mapping(box(0.1, 0.1, 0.4, 0.4)))
+    parcels = [
+        east_parcel, east_parcel,
+        (["2", "b", "2-1"], mapping(box(1.1, 0.1, 1.4, 0.4))),
+        (["", "c", "0"], mapping(box(0.9, 0.1, 1.1, 0.4))),
+    ]
+    def layers(data, format, workdir, layer):
+        return [(["code", "name"], town_bounds, "EPSG:2447")] if layer == "towns" else [
+            (["lot_id", "land_id", "number"], parcels, "EPSG:2447"),
+        ]
+    monkeypatch.setattr(parcel, "_layers", layers)
+    layout = {"layer": "parcels", "town_code": "name", "chiban": ["number"],
+              "parcel_town_polygons": {"layer": "towns", "code": "code", "identity": ["lot_id", "land_id"],
+                  "unnumbered": {"lot_id": "", "number": "0"}}}
+    _, rows, _ = parcel._join_parcel_town_polygons(b"", "ZIP", tmp_path, "EPSG:2447", layout)
+    assert [record for record, _ in rows] == [["東", "1-5"], ["西", "2-1"]]
+    parcels.append((["3", "d", "3-1"], mapping(box(0.9, 0.1, 1.1, 0.4))))
+    with pytest.raises(ValueError, match="not covered by exactly one town"):
+        parcel._join_parcel_town_polygons(b"", "ZIP", tmp_path, "EPSG:2447", layout)
+
+
 def test_polygons_are_chosen_over_label_points():
     data = shp_zip(["町字名", "地番"], [["東", "1"]], labels=True)
     assert parcel.judge(ITEM, data, "ZIP", "132152").rows[0]["形状"].startswith("POLYGON")

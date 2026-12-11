@@ -56,6 +56,9 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.geospatial.jp/ckan/dataset/chiban_2026: >-
+      伊丹市が[クリエイティブ・コモンズ 表示](https://opendefinition.org/licenses/cc-by/)で公開する2026年1月時点の地番参考図を Queria が加工しました。
+      筆全体を覆う大字界から町字名を付け、地番と形状が同じ管理キーの重複行を除き、経緯度に変換しました。 [原典](https://www.geospatial.jp/ckan/dataset/chiban_2026)
     https://www.harp.lg.jp/opendata/dataset/2256.html: 恵庭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆界ポリゴンを
       Queria が加工しました。原典の字名と数字地番を使い、座標を経緯度に変換しました。境界と面積を保てる自己接触の形状は補正しました。 [原典](https://www.harp.lg.jp/opendata/dataset/2256.html)
     https://www.city.koshu.yamanashi.jp/docs/2026100600016/: 甲州市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を
@@ -350,6 +353,9 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.geospatial.jp/ckan/dataset/chiban_2026: >-
+      Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/).
+      Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
     https://www.harp.lg.jp/opendata/dataset/2256.html: Queria processed Eniwa City's parcel boundaries as of January
       1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot
       numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired
@@ -676,6 +682,17 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '282073'
+      url: https://www.geospatial.jp/ckan/dataset/2e067e8a-24b7-45ed-bda1-cc63aa3166db/resource/77c27064-40e8-4f30-9e8f-f67d5d75f93e/download/chiban-sanko_20260427.zip
+      format: ZIP
+      title: 伊丹市 地番参考図（2026年1月時点）
+      page_url: https://www.geospatial.jp/ckan/dataset/chiban_2026
+      license: CC BY
+      crs: EPSG:2447
+      parts:
+      - url: https://www.geospatial.jp/ckan/dataset/2e067e8a-24b7-45ed-bda1-cc63aa3166db/resource/77c27064-40e8-4f30-9e8f-f67d5d75f93e/download/chiban-sanko_20260427.zip
+        sha256: 7191a08f545cc7cc95e54d68c1ba07504f6af3b840608f470645c1f45be5fee0
+        invalid_parcels: []
     - lg_code: 012319
       url: https://www.harp.lg.jp/opendata/dataset/2256/resource/8999/%E3%80%90%E6%81%B5%E5%BA%AD%E5%B8%82%E3%80%91R8.1.1%E7%AD%86%E7%95%8C%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3.zip
       format: ZIP
@@ -1396,6 +1413,21 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '282073'
+      layer: 筆界線
+      town_code: 大字名
+      chiban:
+      - 所在地地番
+      wkt_precision: 10
+      parcel_town_polygons:
+        layer: 大字界
+        code: 大字コード
+        identity:
+        - 地番key
+        - 土地key
+        unnumbered:
+          所在地地番: '0'
+          地番key: ''
     - lg_code: 012319
       town_code: 字名
       wkt_precision: 10

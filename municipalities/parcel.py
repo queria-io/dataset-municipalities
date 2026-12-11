@@ -576,6 +576,70 @@ def _join_parcel_leaders(
     return [code_column, number_column], rows, crs
 
 
+def _join_parcel_town_polygons(
+    data: bytes, format: str, workdir: Path, crs: str, layout: dict,
+) -> tuple[list[str], list[tuple[list, dict]], str]:
+    """Find the one town that covers each numbered parcel in the source CRS."""
+    from collections import defaultdict
+
+    import pyproj
+    from shapely import STRtree, union_all
+    from shapely.geometry import shape
+
+    expected_epsg = pyproj.CRS(crs).to_epsg() if crs else None
+    if expected_epsg is None:
+        raise ValueError("Parcel town polygons require a verified EPSG coordinate system")
+
+    def read_layer(layer: str) -> tuple[list[str], list]:
+        [(fields, rows, projection)] = _layers(data, format, workdir / layer, layer)
+        if not projection or pyproj.CRS(projection).to_epsg() != expected_epsg:
+            raise ValueError(f"Unexpected coordinate system: {layer}")
+        return fields, rows
+
+    town_spec = layout["parcel_town_polygons"]
+    town_fields, town_rows = read_layer(town_spec["layer"])
+    code_index = town_fields.index(town_spec["code"])
+    name_index = town_fields.index(layout["town_code"])
+    town_pieces = defaultdict(list)
+    names = {}
+    for record, geometry in town_rows:
+        code, name = _code(record[code_index]), _text(record[name_index])
+        if not code and not name:
+            continue
+        if not code or not name or names.setdefault(code, name) != name:
+            raise ValueError("A town polygon has a missing or conflicting name")
+        town_pieces[code].append(shape(geometry))
+    town_codes = list(town_pieces)
+    town_tree = STRtree([union_all(town_pieces[code]) for code in town_codes])
+
+    fields, parcel_rows = read_layer(layout["layer"])
+    number_column, = layout["chiban"]
+    number_index = fields.index(number_column)
+    id_indexes = [fields.index(name) for name in town_spec["identity"]]
+    unnumbered = [(fields.index(key), value) for key, value in town_spec["unnumbered"].items()]
+    seen = {}
+    output = []
+    for record, geometry in parcel_rows:
+        if all(_text(record[index]) == sentinel for index, sentinel in unnumbered):
+            continue
+        number = _text(record[number_index])
+        identity = tuple(_text(record[index]) for index in id_indexes)
+        polygon = shape(geometry)
+        if not number or not all(identity) or not polygon.is_valid or polygon.is_empty:
+            raise ValueError(f"A numbered parcel has missing or invalid source data: {identity!r}")
+        value = number, polygon.wkb
+        if identity in seen:
+            if seen[identity] != value:
+                raise ValueError(f"A parcel identity points to different source rows: {identity!r}")
+            continue
+        seen[identity] = value
+        hits = town_tree.query(polygon, predicate="covered_by")
+        if len(hits) != 1:
+            raise ValueError(f"Parcel {identity!r} is not covered by exactly one town")
+        output.append(([names[town_codes[hits[0]]], number], geometry))
+    return [layout["town_code"], number_column], output, crs
+
+
 def _offset_annotation_points(label_rows: list, leader_rows: list, distance: int, angle_field: int | None):
     """Recover label anchors and require one exact association per directed leader."""
     from collections import defaultdict
@@ -952,6 +1016,8 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             layers = [_join_parcel_leaders(data, format, Path(tmp), crs, layout)]
         elif layout.get("point_layer"):
             layers = [_join_parcel_points(data, format, Path(tmp), layout)]
+        elif layout.get("parcel_town_polygons"):
+            layers = [_join_parcel_town_polygons(data, format, Path(tmp), crs, layout)]
         else:
             layers = _layers(data, format, Path(tmp), layout.get("layer", ""), **geometry_options)
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
