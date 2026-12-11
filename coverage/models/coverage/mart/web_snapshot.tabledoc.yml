@@ -1,0 +1,11 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 自治体公開状況のスナップショット
+  en: Open data coverage snapshot
+description:
+  ja: 自治体一覧、カタログで見つかった項目、定義書との照合結果を、同じ公開バージョンから読めるようにまとめたJSONです。
+  en: JSON with the municipality directory, catalogue title inventory, and specification checks from one published version.
+hidden: true
+columns:
+  - name: snapshot
+    title: 集計のJSON
