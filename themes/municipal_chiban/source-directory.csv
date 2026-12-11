@@ -97,7 +97,7 @@ city_code,city_name,source_page,download_url,format,basis_date,terms,terms_url
 24216,伊賀市,https://data.bodik.jp/dataset/_chibanzu,,SHP,,CC BY 4.0,
 24324,東員町,https://data.bodik.jp/dataset/243248_chibansankouzu,https://data.bodik.jp/ja/dataset/53e52956-f782-4344-bd11-0894f47898a0/resource/2f1c0297-4481-4f38-adcd-cb9b311abfa7/download/243248_toin_chibansankouzu.zip,SHP（ZIP）・XLS,2026-01-01,CC BY 4.0,
 25212,高島市,https://data.bodik.jp/dataset/252123_chibanzu,,SHP,,CC BY 4.0,
-26100,京都市,https://data.city.kyoto.lg.jp/,,SHP,,CC BY 4.0,
+26100,京都市,https://data.city.kyoto.lg.jp/dataset/00677/,https://data.city.kyoto.lg.jp/resource/?id=20504,SHP ZIP,2024-01-01,CC BY 4.0,https://data.city.kyoto.lg.jp/resource/?id=20502
 26101,京都市北区,https://data.city.kyoto.lg.jp/dataset/00677/,,SHP,2024-01-01,CC BY 4.0,
 26102,京都市上京区,https://data.city.kyoto.lg.jp/dataset/00677/,,SHP,2024-01-01,CC BY 4.0,
 26103,京都市左京区,https://data.city.kyoto.lg.jp/dataset/00677/,,SHP,2024-01-01,CC BY 4.0,
