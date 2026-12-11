@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+伊丹市が[クリエイティブ・コモンズ 表示](https://opendefinition.org/licenses/cc-by/)で公開する2026年1月時点の地番参考図を Queria が加工しました。 筆全体を覆う大字界から町字名を付け、地番と形状が同じ管理キーの重複行を除き、経緯度に変換しました。 [原典](https://www.geospatial.jp/ckan/dataset/chiban_2026)
+
 泉南市が公開する2026年1月1日時点の地番参考図を Queria が加工しました。地番と大字名のある筆を収録し、世界測地系から経緯度へ変換しました。 [利用条件](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
 
 上島町が公開する2026年1月1日時点の生名・岩城・弓削の地籍図を Queria が加工しました。字名と地番をそろえ、経緯度へ変換しました。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
@@ -131,6 +133,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/). Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
 
 Queria processed Sennan City’s parcel reference map as of January 1, 2026, retaining numbered parcels with a town name and converting the coordinates to longitude and latitude. [Terms](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
 
