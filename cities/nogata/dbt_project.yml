@@ -1,7 +1,7 @@
 # scripts/generate.py が書いたファイル
-name: "ogoori"
+name: "nogata"
 version: "1.0.0"
-profile: "ogoori"
+profile: "nogata"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
@@ -9,8 +9,8 @@ vars:
   public_names: true
   standard_tables: ["ods.*"]
 models:
-  ogoori:
-    +database: ogoori
+  nogata:
+    +database: nogata
     +materialized: table
     ods:
       raw:
