@@ -13,6 +13,9 @@
   row_name: 名称
   # 段階 3 の判定で埋まっているかを見る識別子の列
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  sources:
+    - {"lg_code": "232319", "title": "AED設置箇所一覧", "page_url": "https://opendata-east-mikawa.jp/node/2138", "url": "https://opendata-east-mikawa.jp/node/2138/download", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "235610", "title": "AED設置箇所一覧", "page_url": "https://opendata-east-mikawa.jp/node/850", "url": "https://opendata-east-mikawa.jp/node/850/download", "format": "CSV", "license": "CC-BY-2.1-JP"}
 - id: evacuation_space
   dataset: municipal_evacuation_space
   ods_no: 3
@@ -2704,6 +2707,8 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 利用可能日時特記事項: 利用可能時間特記事項}
+  sources:
+    - {"lg_code": "232149", "title": "公共施設一覧", "page_url": "https://opendata-east-mikawa.jp/node/2738", "url": "https://opendata-east-mikawa.jp/node/2738/download", "format": "CSV", "license": "CC-BY-4.0"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
