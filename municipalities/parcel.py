@@ -287,6 +287,10 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
             if shapely.from_wkt(fixed_wkt).is_valid:
                 wkt[i] = fixed_wkt
                 repaired[i] = label
+    if layout.get("require_valid_source_geometry"):
+        for i in np.flatnonzero(~shapely.is_valid(shapes)):
+            if i not in repaired:
+                wkt[i] = ""
     return wkt, repaired
 
 
@@ -926,6 +930,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_name_replacements maps exact source town names to verified spellings.
     town_chiban_separator splits a single field shared by town_code and chiban.
     A source with self-touching rings can set repair_self_touching_rings in its layout.
+    require_valid_source_geometry excludes unrepaired invalid inputs even if projection makes them valid.
     shapefile_batch_size limits memory for a single explicitly named polygon Shapefile."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
@@ -1070,7 +1075,7 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     undecodable_towns = 0
     skip_undecodable = layout.get("skip_undecodable_dbf", False)
     valid_geometries = None
-    if layout.get("skip_invalid_geometry"):
+    if layout.get("skip_invalid_geometry") or layout.get("require_valid_source_geometry"):
         import shapely
 
         shapes = shapely.from_wkt([value or None for value in wkt])
