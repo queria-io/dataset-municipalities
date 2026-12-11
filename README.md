@@ -128,6 +128,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 筆界データのPRJは空です。法務省の登記所備付地図から取った代表点と町字・地番で一意に照合できた90,661組のうち、世界測地系の平面直角第XII系を使うと88,960組が対応する筆から5 m以内に入りました。この結果に基づいて第XII系から経緯度に変換し、小数第8位まで保持します。自己接触のある6形状は境界と面積を保って補正し、出力後に空の形状や無効な形状がないことを確認しました。
 
+龍ケ崎市の[公式地番図と字コード表](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html)は、[龍ケ崎市オープンデータ利用規約](https://www.city.ryugasaki.ibaraki.jp/shisei/tokei/open-data/index.files/open-data_kiyaku.pdf)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）に基づき Queria が加工しました。2026年1月1日時点の筆界線294,009本から面を作り、形状・町字・数字地番が一意に決まる98,198筆を収録します。地番点に大字・小字コードが分かれて収録されるため、市の[字コード表PDF](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/azakoaza.pdf)の分割欄から町字名を転記しました。[字コード表の転記と参照行](items/ryugasaki-town-codes.csv)
+
+法務省の登記所備付地図に由来するアドレス・ベース・レジストリの代表点を位置と数字地番で照合しました。独立照合できた760組のコードのうち、大字名が異なった2組の12筆は収録対象外です。小字は市の字コード表に基づきます。JGD2011の平面直角第IX系から経緯度へ変換し、小数第8位まで保持しました。
+
 七戸町の[筆界](https://www2.wagmap.jp/shichinohe/OpenDataDetail?lid=510&mids=50)は、[CC BY 2.1 日本の利用許諾](https://www2.wagmap.jp/shichinohe/OpenDataAgreement)に基づき Queria が加工しました。配布データ81,134形状のうち、小字と数字地番がある77,851行を収録します。配布元での最終更新日は2024年2月16日です。SHPの経緯度は同じ配布元のKMLと照合し、小数第10位まで保持します。
 
 茨城県境町の[地番図](https://www.town.ibaraki-sakai.lg.jp/page/page002514.html)は、[CC BY 4.0の利用規約](https://www.town.ibaraki-sakai.lg.jp/data/doc/1785399333_doc_9_0.pdf)に基づき Queria が加工しました。同梱の字コード表を使い、数字地番58,607形状から町字を確認できない1形状を除いた58,606行を収録します。境界と面積を維持できる自己接触8形状を補正しました。
@@ -139,6 +143,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
 
 熊本市の地番参考図は、熊本市の「地番参考図」（2026年1月1日時点、[公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)）を加工したものです。区名と町字名、本番と枝番をそれぞれ連結して、座標を経緯度に変換しています。地番欄に含まれる記号は、Queria の通常の表記正規化を適用したうえで残します。 [原典](https://data.bodik.jp/dataset/040001_chibansankouzu)
+
+善通寺市の[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を、[香川県オープンデータカタログサイト利用規約](https://opendata.pref.kagawa.lg.jp/privacy.html)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）に基づいて Queria が加工しました。公式ZIPの筆界69,999形状のうち、地番属性がある53,724筆を収録します。記号付きの72筆と枝番が空欄の「496--2」は、市の地番点と照合し、原典の地番表記を保持しました。
+
+大字名と小字名を「字」でつなぎ、本番・枝番・孫番を地番にしました。JGD2000平面直角第IV系から経緯度に変換し、境界と面積を保てた輪郭の自己接触1筆を補正しました。
 
 福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の「福山市地番図データ」を Queria が加工したものです。2026年12月9日の検証では、平面直角座標第III系から経緯度に変換し、WKTを小数点以下10桁で保存することで、丸めによる無効形状35件が解消しました。境界と面積を保てる6件を補正しました。町字の欠損2件は、国土交通省が公開する前年の地番図の変換データで地番と形状が完全に一致する筆から補いました。地番のない区画を除く728,530件を取り込みます。町字・地番・形状の欠損と出力の無効形状は0件です。 [福山市の配布元](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map) [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
 
@@ -222,7 +230,7 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 ## 入札・プロポーザル・補助金の巡回
 
-`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。Apply は市区町村のデータセットより先にこれを作り、各市区町村のデータセットは自分の行を `notices.notice` に写します（列は `local_government_code`）。巡回が失敗した月は前回の行を写します。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で、毎月 28 日と、巡回のコードを変えたときに動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う
