@@ -1,0 +1,29 @@
+# scripts/generate.py が書いたファイル
+name: "nabari"
+version: "1.0.0"
+profile: "nabari"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  nabari:
+    +database: nabari
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
