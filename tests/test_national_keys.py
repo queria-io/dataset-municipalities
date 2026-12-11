@@ -75,6 +75,20 @@ def test_colliding_fallbacks_have_same_keys_after_reordering():
     assert len({row["national_key"] for row in before}) == 3
 
 
+def test_single_source_id_is_kept_verbatim_in_the_key():
+    item = standard_items()["aed"]
+    identifiers = ["001", " 001 ", "設置:01%2F", "設置%3A01%252F", "  "]
+    rows = [{"ID": identifier, "名称": f"施設{index}"} for index, identifier in enumerate(identifiers)]
+    issues = national_keys.assign(item, "252018", rows)
+
+    assert [row["ID"] for row in rows] == identifiers
+    assert [row["national_key"] for row in rows[:-1]] == [
+        f"252018:aed:id:{identifier}" for identifier in identifiers[:-1]
+    ]
+    assert rows[-1]["national_key"].startswith("252018:aed:derived:")
+    assert [(issue.label, issue.count) for issue in issues] == [("national_key_missing_id", 1)]
+
+
 def test_scope_and_key_namespaces_are_distinct():
     item = standard_items()["open_data_list"]
     rows = [

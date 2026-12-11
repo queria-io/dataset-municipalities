@@ -74,6 +74,12 @@ def id_fields(item: dict) -> tuple[str, ...]:
     return ID_COLUMNS.get(item["id"], ("ID",)) if "ods_no" in item else ()
 
 
+def source_identifier(row: dict, columns: tuple[str, ...]) -> tuple[str, ...]:
+    """Read the identifier fields as published, with whitespace-only fields treated as empty."""
+    values = (_value(row, column) for column in columns)
+    return tuple(value if value.strip() else "" for value in values)
+
+
 def row_identity(item: dict, row: dict) -> tuple[str, ...]:
     """Return the source name, address and item-specific identity values."""
     if item["id"] == "polling_place":
@@ -94,14 +100,18 @@ def assign(item: dict, publisher: str, rows: list[dict]) -> list[Issue]:
 
     prefix = f"{publisher}:{item['id']}"
     id_columns = id_fields(item)
-    identifiers = [tuple(_value(row, col).strip() for col in id_columns) for row in rows]
+    identifiers = [source_identifier(row, id_columns) for row in rows]
     counts = Counter(identifier for identifier in identifiers if identifier and all(identifier))
     key_counts: Counter[str] = Counter()
     labels: Counter[str] = Counter()
     for row, identifier in zip(rows, identifiers, strict=True):
         if counts[identifier] == 1:
-            encoded = ":".join(quote(value, safe="") for value in identifier)
-            row["national_key"] = f"{prefix}:id:{encoded}"
+            # A single ID can occupy the entire suffix, including any separator.
+            if len(identifier) == 1:
+                suffix = identifier[0]
+            else:
+                suffix = ":".join(quote(value, safe="") for value in identifier)
+            row["national_key"] = f"{prefix}:id:{suffix}"
             continue
 
         if not id_columns:

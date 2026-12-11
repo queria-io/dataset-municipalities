@@ -16,7 +16,7 @@ def index_rows(item, fields, rows):
     by_identity = defaultdict(list)
     unidentified = 0
     for row in rows:
-        identifier = tuple(value(row, field) for field in ids)
+        identifier = national_keys.source_identifier(row, ids)
         if all(identifier):
             identifiers[identifier] += 1
         identity = national_keys.row_identity(item, row)
