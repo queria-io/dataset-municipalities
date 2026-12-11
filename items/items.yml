@@ -83,6 +83,10 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html: >-
+      河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。
+      2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。
+      平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
     https://data.bodik.jp/dataset/232114_chibanzu: >-
       豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。
       原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。
@@ -402,6 +406,10 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html: >-
+      Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved.
+      Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
     https://data.bodik.jp/dataset/232114_chibanzu: >-
       Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted.
@@ -753,6 +761,14 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '272167'
+      url: https://www.city.kawachinagano.lg.jp/uploaded/attachment/48320.zip
+      format: ZIP
+      title: 河内長野市 地番参考図（2026年1月1日時点）
+      page_url: https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html
+      license: CC BY 4.0
+      crs: EPSG:2448
+      modified: '2026-01-01'
     - lg_code: '232114'
       url: https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/db7a5e51-41a2-4f6d-b200-a35ba536f5aa/download/01_.zip
       format: ZIP
@@ -1585,6 +1601,22 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '272167'
+      layer: 筆ポリゴン
+      town_code: OAZACD
+      town_code_width: 3
+      chiban: [HONBAN, EDA1, EDA2, EDA3, EDA4, EDA5]
+      chiban_keep_empty_components: true
+      parcel_number_pattern: '[0-9]+(?:-+[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns:
+        # 河内長野市の2025年版に同梱の大字CD.xlsx（OOAZACD）
+        # https://www.city.kawachinagano.lg.jp/uploaded/attachment/48785.zip
+        file: kawachinagano-town-codes.csv
+        format: CSV
+        code: code
+        name: name
     - lg_code: '232114'
       layer: Tochi
       shapefile_batch_size: 10000
