@@ -31,6 +31,14 @@
   prefer: [緊急避難場所, 避難場所]
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  sources:
+    - lg_code: '465305'
+      title: 指定緊急避難場所一覧
+      page_url: https://data.bodik.jp/dataset/465305_
+      url: https://data.bodik.jp/dataset/80c84e40-2d2b-4933-b92e-5611c6870e67/resource/3d54c58f-3733-4edb-84fd-f598537828b5/download/465305_evacuation_space.csv
+      format: CSV
+      license: CC-BY-2.1-JP
+      modified: '2026-10-23'
 - id: population
   dataset: municipal_population
   ods_no: 4
