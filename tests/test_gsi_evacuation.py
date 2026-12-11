@@ -22,7 +22,7 @@ def test_gsi_sources_keep_an_explicit_source_and_publish_gsi_attribution(tmp_pat
 
 def test_gsi_download_rejects_a_csv_for_another_municipality(monkeypatch):
     data = "共通ID,施設・場所名\nE0151800000001,公民館\n".encode()
-    monkeypatch.setattr(read, "_fetch", lambda url: data)
+    monkeypatch.setattr(read.site, "get_bytes", lambda url, *, same_origin: data)
     with pytest.raises(ValueError, match="municipality 01517"):
         read.download(CSV, "CSV")
     assert read.download(CSV.replace("01517", "01518"), "CSV") == data

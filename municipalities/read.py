@@ -10,7 +10,7 @@ import urllib.parse
 import zipfile
 from dataclasses import dataclass
 
-from municipalities import gsi_evacuation
+from municipalities import gsi_evacuation, site
 from municipalities.catalog import _fetch
 
 
@@ -37,11 +37,14 @@ def _feature_service(url: str) -> bytes:
 def download(url: str, format: str = "") -> bytes:
     if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
         return _feature_service(url)
-    try:
-        data = _fetch(url)
-        if prefix := gsi_evacuation.municipality_prefix(url):
-            gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
+    if prefix := gsi_evacuation.municipality_prefix(url):
+        data = site.get_bytes(url, same_origin=True)
+        if not data:
+            raise OSError(f"Unable to read GSI CSV for municipality {prefix}")
+        gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
         return data
+    try:
+        return _fetch(url)
     except urllib.error.HTTPError as e:
         # dataeye serves an uploaded file at /resource_download/<id> and a linked one at /resource_link/<id>
         if e.code == 404 and "/resource_download/" in url:
