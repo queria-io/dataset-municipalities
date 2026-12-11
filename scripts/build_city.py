@@ -25,7 +25,18 @@ import yaml
 from dbt.cli.main import dbtRunner
 
 from municipalities import (
-    catalog, id_history, judge, land_number_crosswalk, national_keys, notices, parcel, published, read, registry, town_population,
+    catalog,
+    gsi_evacuation,
+    id_history,
+    judge,
+    land_number_crosswalk,
+    national_keys,
+    notices,
+    parcel,
+    published,
+    read,
+    registry,
+    town_population,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -256,14 +267,20 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
+    gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         table = read.read(read.download(source.url, source.format), source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+        if gsi_source and m["lg_code"] in listed:
+            raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
     # The item's own earlier names (items.yml aliases) over the ones shared by every item
     aliases = load_aliases() | item.get("aliases", {})
+    if gsi_source:
+        # The GSI common ID identifies the facility. NO is just the row number.
+        aliases = gsi_evacuation.ALIASES | aliases
     result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)

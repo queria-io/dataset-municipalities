@@ -50,7 +50,7 @@ lg_code,name,kind,url,title,via
 050008,秋田県,site,https://www.pref.akita.lg.jp/pages/archive/32419,秋田県オープンデータカタログについて | 美の国あきたネット,list
 050008,秋田県,ckan,https://ckan.pref.akita.lg.jp,秋田県オープンデータポータルサイト,list
 052078,湯沢市,site,https://www.city-yuzawa.jp/site/opendata/,湯沢市オープンデータ - 湯沢市ホームページ,list
-052078,湯沢市,other,https://5stardata.info/ja/,5つ星オープンデータ,https://www.city-yuzawa.jp/site/opendata/
+052078,湯沢市,site,https://www.city-yuzawa.jp/site/opendata/5780.html,自治体標準オープンデータセット - 湯沢市ホームページ,https://www.city-yuzawa.jp/site/opendata/
 072010,福島市,unreachable,https://www.city.fukushima.fukushima.jp/jouhouka-seisaku/shise/opendate.html,,list
 072010,福島市,site,https://www.city.fukushima.fukushima.jp/shisei/johokokai-kojinjohohogo/10461.html,福島市オープンデータ／福島市公式ホームページ,section
 072010,福島市,site,https://www.city.fukushima.fukushima.jp/faq/shisei/4/index.html,オープンデータ／福島市公式ホームページ,section

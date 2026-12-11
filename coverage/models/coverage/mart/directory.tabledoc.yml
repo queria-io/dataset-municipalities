@@ -1,0 +1,37 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 自治体オープンデータの基本情報
+  en: Municipal open data directory
+description:
+  ja: 全国の自治体が公開するオープンデータの掲載先と、デジタル庁の一覧への登録情報をまとめます。
+  en: Lists where every Japanese local government publishes its open data and its registration details in the Digital Agency directory.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: name
+    title: 自治体名
+  - name: prefecture
+    title: 都道府県名
+  - name: level
+    title: 自治体の種類
+  - name: registered_name
+    title: 一覧に登録された名称
+  - name: portal_page_url
+    title: 一覧に登録されたオープンデータの案内ページ
+  - name: sites
+    title: オープンデータの掲載サイト
+  - name: api
+    title: APIの有無に関する登録
+  - name: license
+    title: 利用条件に関する登録
+  - name: first_registered_at
+    title: 取組開始日
+  - name: updated_at
+    title: 一覧の登録情報の最終更新日
+  - name: categories
+    title: 公開データの分類に関する登録
+  - name: dead_site_count
+    title: 到達できなかった登録URLの数
+  - name: listed
+    title: デジタル庁の一覧に登録されているか
