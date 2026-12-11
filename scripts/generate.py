@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import registry  # noqa: E402
+from municipalities import gsi_evacuation, registry  # noqa: E402
 # The two columns Queria adds to the definition's columns are written by build_city.py under their
 # Japanese names; the stg model gives them public names.
 STG_RENAME = 'select * rename ("出典URL" as source_url, "直した箇所" as corrections) from {{{{ ref(\'{raw}\') }}}}\n'
@@ -389,6 +389,8 @@ def city(m: dict, all_items: list[dict]) -> None:
     for item in all_items:
         sources = item.get("sources", [])
         city_pages = {source.get("page_url") for source in sources if source["lg_code"] == m["lg_code"]}
+        if gsi_evacuation.PAGE in city_pages and gsi_evacuation.LICENSE_DEFINITION not in doc["licenses"]:
+            doc["licenses"].append(gsi_evacuation.LICENSE_DEFINITION)
         for page, attribution in item.get("source_attributions", {}).items():
             if page in city_pages:
                 doc["description"]["ja"] += "\n\n" + attribution.strip()

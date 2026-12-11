@@ -75,3 +75,14 @@ def test_files_named_as_the_standard_datasets():
     assert [r.name for r in catalog._named(item, package).resources] == ["data"]
     assert catalog._named(item, catalog.replace(package, title="休日診療所")) is None
     assert catalog._named({**item, "ods_no": None} | {"id": "x"}, package) is None
+
+
+def test_own_site_accepts_a_standard_filename_under_generic_link_text(monkeypatch):
+    url = "https://town.example/data/index.html"
+    named = "https://town.example/293440_aed.csv?download=1"
+    excluded = "https://town.example/archive/293440_aed.csv"
+    extra = "https://town.example/293440_aed_metadata.csv"
+    pages = {url: ("オープンデータ", [(named, "ダウンロード"), (excluded, "廃止"), (extra, "データ")])}
+    monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
+    item = {"id": "aed", "ods_no": 8, "keywords": ["AED設置箇所"], "excludes": ["廃止"]}
+    assert [package.resources[0].url for package in catalog.packages("site+" + url, "", item)] == [named]
