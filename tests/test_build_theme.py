@@ -1,6 +1,8 @@
 import duckdb
+import pytest
 
-from scripts.build_theme import item_queries
+from municipalities import registry
+from scripts.build_theme import item_queries, verify_national_keys
 
 
 def test_theme_reads_new_and_legacy_parcel_tables_once():
@@ -29,3 +31,34 @@ def test_theme_reads_new_and_legacy_parcel_tables_once():
             ("new", "new URL", ["new correction"]),
             ("old", "old URL", ["old correction"]),
         ]
+
+
+def test_standard_theme_keys_legacy_and_updated_city_tables():
+    item = next(item for item in registry.items() if item["id"] == "aed")
+    with duckdb.connect() as con:
+        con.execute("ATTACH ':memory:' AS legacy")
+        con.execute("CREATE SCHEMA legacy.ods")
+        con.execute("""
+            CREATE TABLE legacy.ods.aed AS SELECT * FROM (VALUES
+                ('1', 'Alpha', 'A', ['existing']), ('1', 'Beta', 'B', []),
+                ('2', 'Gamma', 'C', []), (NULL, 'Delta', 'D', NULL)
+            ) AS t("ID", "名称", "所在地_連結表記", "直した箇所")
+        """)
+        con.execute("ATTACH ':memory:' AS current")
+        con.execute("CREATE SCHEMA current.ods")
+        con.execute("""
+            CREATE TABLE current.ods.aed AS
+            SELECT '2' AS "ID", '041009:aed:id:2' AS national_key, []::VARCHAR[] AS corrections
+        """)
+        queries = item_queries(con, ["legacy", "current"], item, {"legacy": "011002", "current": "041009"})
+        union = " UNION ALL BY NAME ".join(queries)
+        verify_national_keys(con, union, item["id"])
+        rows = con.execute(f'SELECT "ID", national_key, corrections FROM ({union}) ORDER BY national_key').fetchall()
+        assert len(rows) == 5
+        assert ("2", "011002:aed:id:2", []) in rows
+        assert ("2", "041009:aed:id:2", []) in rows
+        assert any(key.startswith("011002:aed:derived:") and fixes == ["existing", "national_key_duplicate_id"]
+                   for _, key, fixes in rows)
+        assert any(original is None and fixes == ["national_key_missing_id"] for original, _, fixes in rows)
+        with pytest.raises(ValueError, match="2 blank national keys, 1 duplicate national keys"):
+            verify_national_keys(con, "SELECT * FROM (VALUES (NULL), (''), ('x'), ('x')) AS t(national_key)", "aed")

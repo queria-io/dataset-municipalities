@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import published, registry  # noqa: E402
+from municipalities import national_keys, published, registry  # noqa: E402
 
 BUILD = Path("build")
 PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
@@ -43,16 +43,49 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
         return False
 
 
-def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict) -> list[str]:
+def key_legacy_table(con, query: str, names: set[str], city: str, code: str, item: dict) -> str:
+    """Add keys to one published table that predates the national_key column."""
+    table = f"legacy_ods_{city}"
+    correction = "" if {"corrections", "直した箇所"} & names else ", NULL::VARCHAR[] AS corrections"
+    con.execute(
+        f"CREATE TEMP TABLE {table} AS SELECT *, row_number() OVER () AS _ods_row, "
+        f"NULL::VARCHAR AS national_key{correction} FROM ({query})"
+    )
+    fields = [column["name"] for column in item["columns"] if column["name"] in names]
+    quoted = ['"' + name.replace('"', '""') + '"' for name in fields]
+    selected = ", ".join(["_ods_row", "corrections", *quoted])
+    positions, rows = [], []
+    for position, corrections, *values in con.execute(f"SELECT {selected} FROM {table}").fetchall():
+        positions.append(position)
+        rows.append(dict(zip(fields, values, strict=True)) | {"_fixes": list(corrections or [])})
+    national_keys.assign(item, code, rows)
+    con.execute(
+        f"UPDATE {table} AS original SET national_key = keyed.key, corrections = keyed.fixes "
+        "FROM (SELECT unnest(?::BIGINT[]) AS position, unnest(?::VARCHAR[]) AS key, "
+        "unnest(?::VARCHAR[][]) AS fixes) AS keyed WHERE original._ods_row = keyed.position",
+        [positions, [row["national_key"] for row in rows], [row["_fixes"] for row in rows]],
+    )
+    return f"SELECT * EXCLUDE (_ods_row) FROM {table}"
+
+
+def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict, codes: dict[str, str] | None = None) -> list[str]:
+    if "ods_no" in item:
+        with (ROOT / "items" / f"{item['id']}.columns.csv").open(encoding="utf-8") as schema:
+            item = item | {"columns": list(csv.DictReader(schema))}
     tables = tuple(dict.fromkeys((registry.table(item), item["id"])))
     available = published.columns(con, "ods", tables)
     queries = []
     for city in cities:
         for table in tables:
             if names := available.get((city, table)):
-                queries.append(published.select_with_renames(
+                query = published.select_with_renames(
                     f"{city}.ods.{table}", names, {"出典URL": "source_url", "直した箇所": "corrections"},
-                ))
+                )
+                if "ods_no" in item and "national_key" not in names:
+                    if codes is None:
+                        raise ValueError("municipality codes are required for standard ODS tables")
+                    query = key_legacy_table(con, query, names, city, codes[city], item)
+                queries.append(query)
                 break
     return queries
 
@@ -153,6 +186,16 @@ def registered_union(con, item, targets, pins, resolve=public_source) -> str:
     return " UNION ALL BY NAME ".join(parts)
 
 
+def verify_national_keys(con, union: str, item_id: str) -> None:
+    blank, duplicate = con.execute(
+        "SELECT count(*) FILTER (WHERE national_key IS NULL OR trim(national_key) = ''), "
+        "count(national_key) - count(DISTINCT national_key) "
+        f"FROM ({union})"
+    ).fetchone()
+    if blank or duplicate:
+        raise ValueError(f"{item_id}: {blank} blank national keys, {duplicate} duplicate national keys")
+
+
 def main() -> None:
     theme = Path.cwd().name
     item = next(i for i in registry.items() if i["dataset"] == theme)
@@ -169,12 +212,16 @@ def main() -> None:
         union = " UNION ALL BY NAME ".join(scoped_queries(con, item, targets))
     else:
         cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
-        queries = item_queries(con, cities, item)
+        codes = {m["dataset"]: m["lg_code"] for m in targets}
+        queries = item_queries(con, cities, item, codes)
         if not queries:
             raise SystemExit(f"no city published the {item['id']} table")
         union = " UNION ALL BY NAME ".join(queries)
         log.info("%s: %d cities", item["id"], len(queries))
-    con.execute(f"COPY ({union}) TO '{BUILD}/{item['id']}.parquet' (FORMAT parquet)")
+    parquet = literal(str(BUILD / f"{item['id']}.parquet"))
+    con.execute(f"COPY ({union}) TO {parquet} (FORMAT parquet)")
+    if "ods_no" in item:
+        verify_national_keys(con, f"SELECT national_key FROM read_parquet({parquet})", item["id"])
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
         raise SystemExit("dbt build failed")

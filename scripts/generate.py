@@ -120,6 +120,11 @@ def item_models(item: dict) -> None:
             {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],
     }
+    if "ods_no" in item:
+        doc["columns"].append({
+            "name": "national_key",
+            "description": "公開元の全国地方公共団体コードと項目に、原典の識別子または Queria が行の値から作った識別子を組み合わせたキー",
+        })
     if item.get("sources_only"):
         doc["title"] = lang(item["name"], item["name_en"])
         doc["description"] = lang(
