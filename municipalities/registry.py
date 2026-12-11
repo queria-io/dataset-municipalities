@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from municipalities import gsi_evacuation
+from municipalities.registrations import read_registrations
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,7 +70,7 @@ def listed() -> list[dict]:
 def targets() -> list[dict]:
     """The municipalities built, with lg_code, name, prefecture, dataset, portal and portal_organization."""
     by_code = {n["lg_code"]: n for n in names()}
-    found = _read("municipalities.csv")
+    found = read_registrations(ROOT)
     have = {t["lg_code"] for t in found}
     extra = [t for t in listed() if t["lg_code"] not in have and by_code.get(t["lg_code"], {}).get("dataset")]
     return sorted((by_code[t["lg_code"]] | t for t in found + extra), key=lambda t: t["lg_code"])

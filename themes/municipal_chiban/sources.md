@@ -1,5 +1,15 @@
 # 地番参考図の出典と利用条件
 
+伊丹市が[クリエイティブ・コモンズ 表示](https://opendefinition.org/licenses/cc-by/)で公開する2026年1月時点の地番参考図を Queria が加工しました。 筆全体を覆う大字界から町字名を付け、地番と形状が同じ管理キーの重複行を除き、経緯度に変換しました。 [原典](https://www.geospatial.jp/ckan/dataset/chiban_2026)
+
+泉南市が公開する2026年1月1日時点の地番参考図を Queria が加工しました。地番と大字名のある筆を収録し、世界測地系から経緯度へ変換しました。 [利用条件](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
+
+上島町が公開する2026年1月1日時点の生名・岩城・弓削の地籍図を Queria が加工しました。字名と地番をそろえ、経緯度へ変換しました。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
+
+幕別町が公開する筆界を Queria が加工しました。地番欄から町字と地番を分け、原典の経緯度を使用しました。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
+
+下野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を Queria が加工しました。 同梱定義書の大字コード表で町字を付け、無地番を除き、座標を経緯度に変換しました。 [下野市の配布元](https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html)
+
 恵庭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆界ポリゴンを Queria が加工しました。原典の字名と数字地番を使い、座標を経緯度に変換しました。境界と面積を保てる自己接触の形状は補正しました。 [原典](https://www.harp.lg.jp/opendata/dataset/2256.html)
 
 甲州市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を Queria が加工しました。原典の大字名と小字名を結合し、数字地番を収録しました。平面直角座標系第VIII系から経緯度に変換し、境界と面積を保てる自己接触は補正しました。 [原典](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
@@ -123,6 +133,16 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/). Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
+
+Queria processed Sennan City’s parcel reference map as of January 1, 2026, retaining numbered parcels with a town name and converting the coordinates to longitude and latitude. [Terms](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
+
+Queria processed Kamijima Town’s cadastral maps as of January 1, 2026, for Ikina, Iwagi and Yuge, standardizing town and lot names and converting coordinates to longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
+
+Queria processed Makubetsu Town’s parcel boundaries, separating town names and lot numbers from the source field and preserving the source longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
+
+Queria processed Shimotsuke City's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names come from the accompanying code list. Unnumbered features were excluded and coordinates converted to longitude and latitude. [Source](https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html)
 
 Queria processed Eniwa City's parcel boundaries as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.harp.lg.jp/opendata/dataset/2256.html)
 
