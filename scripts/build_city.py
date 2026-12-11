@@ -282,6 +282,8 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
     result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    if gsi_source and m["lg_code"] in listed and not result.rows:
+        raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 

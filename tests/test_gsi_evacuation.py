@@ -59,6 +59,20 @@ def test_unavailable_gsi_source_stops_the_item_build(tmp_path, monkeypatch):
         build_city.judge_item({"lg_code": "015172"}, item, date(2026, 1, 1))
 
 
+def test_gsi_source_with_valid_ids_but_missing_required_columns_stops_the_build(tmp_path, monkeypatch):
+    (tmp_path / "01.csv").write_text(f"lg_code,url,modified\n015172,{CSV},\n")
+    item = next(item for item in build_city.load_items() if item["id"] == "evacuation_space")
+    item = gsi_evacuation.with_sources(item, tmp_path)
+    data = (
+        "NO,共通ID,施設・場所名,洪水,緯度,経度\n"
+        "1,E0151700127208,内路自治会館,1,45.389054667713,141.05373236801\n"
+    ).encode()
+    monkeypatch.setattr(read.site, "get_bytes", lambda url, *, same_origin: data)
+
+    with pytest.raises(ValueError, match="No standard evacuation site rows"):
+        build_city.judge_item({"lg_code": "015172"}, item, date(2026, 1, 1))
+
+
 def test_gsi_city_description_records_license_and_required_use_notes(tmp_path, monkeypatch):
     (tmp_path / "01.csv").write_text(f"lg_code,url,modified\n015172,{CSV},\n")
     item = {"id": "evacuation_space", "name": "指定緊急避難場所一覧", "name_en": "Emergency Evacuation Site List"}
