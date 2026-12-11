@@ -34,6 +34,8 @@
   identifiers: [全国地方公共団体コード]
   # 候補が複数あるとき、地域の単位が細かい名前のデータセットを先に選ぶ
   prefer: [町丁, 町字, 校区, 地区, 地域]
+  sources:
+    - {"lg_code": "272051", "title": "地域・年齢別人口", "page_url": "https://www.city.suita.osaka.jp/shisei/1019075/1019077/1005453.html", "url": "https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/005/453/050810.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
 - id: chiban
   dataset: municipal_chiban
   table: parcel_numbers
@@ -2704,6 +2706,8 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 利用可能日時特記事項: 利用可能時間特記事項}
+  sources:
+    - {"lg_code": "272108", "title": "公共施設一覧", "page_url": "https://www.city.hirakata.osaka.jp/0000023332.html", "url": "https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000023/23332/shisetsu.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
