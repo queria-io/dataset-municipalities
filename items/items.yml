@@ -13,6 +13,14 @@
   row_name: 名称
   # 段階 3 の判定で埋まっているかを見る識別子の列
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  sources:
+    - lg_code: '223441'
+      title: AED設置箇所一覧
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8284.html
+      url: https://opendata.pref.shizuoka.jp/fs/4/1/6/8/1/_/223441_aed.csv
+      format: CSV
+      license: 表示（CC BY）
+      modified: '2024-02-22'
 - id: evacuation_space
   dataset: municipal_evacuation_space
   ods_no: 3
