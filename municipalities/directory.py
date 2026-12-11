@@ -4,6 +4,7 @@ import csv
 import json
 import os
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -76,7 +77,9 @@ def previous_discovery(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[list[i
         con.execute("DETACH previous")
 
 
-def copy_directory(con: duckdb.DuckDBPyConnection, build: Path, names: list[dict]) -> None:
+def copy_directory(
+    con: duckdb.DuckDBPyConnection, build: Path, names: list[dict], *, checks_date: str | None = None,
+) -> None:
     baseline = json.loads((REFERENCE / "directory.json").read_text(encoding="utf-8"))
     inventory = json.loads((REFERENCE / "catalog-discovery.json").read_text(encoding="utf-8"))
     with (ROOT / "catalogs.csv").open(encoding="utf-8", newline="") as source:
@@ -135,6 +138,7 @@ def copy_directory(con: duckdb.DuckDBPyConnection, build: Path, names: list[dict
 
     metadata = {key: baseline[key] for key in ("asOf", "sourcePageUrl", "sourceUrl", "survey")}
     metadata.update(
+        checksGeneratedAt=checks_date or date.today().isoformat(),
         discoveryMeasuredAt=min((date for _, _, date in measured), default=inventory["measuredAt"]),
         discoveryMethod=inventory["method"],
     )

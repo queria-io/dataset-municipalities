@@ -235,6 +235,18 @@ def test_removing_degenerate_hole_preserves_shell_and_valid_hole():
     assert fixed.equals(Polygon(shell, [valid_hole]))
 
 
+def test_combined_parcel_label_skips_blank_and_rejects_malformed_nonblank():
+    data = shp_zip(["地番"], [["美川４９６－５"], [""], ["忠類元忠類123"]])
+    layout = {"town_code": "地番", "chiban": ["地番"], "town_from_chiban": True}
+    result = parcel.judge(ITEM, data, "ZIP", "016438", layout=layout)
+    assert [(row["町字"], row["地番"]) for row in result.rows] == [("美川", "496-5"), ("忠類元忠類", "123")]
+    assert [row["_fixes"] for row in result.rows] == [["chiban_format"], []]
+
+    malformed = shp_zip(["地番"], [["10"], [""]])
+    with pytest.raises(ValueError, match="Cannot split town and parcel number"):
+        parcel.judge(ITEM, malformed, "ZIP", "016438", layout=layout)
+
+
 def test_numbered_parcels_are_covered_by_one_town_and_deduplicated(monkeypatch, tmp_path):
     from shapely.geometry import box, mapping
 

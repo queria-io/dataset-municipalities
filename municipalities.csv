@@ -39,6 +39,7 @@ lg_code,portal,portal_organization
 015865,site+https://www.harp.lg.jp/opendata/dataset/,
 016021,site+https://www.town.biratori.hokkaido.jp/choseijoho/johokokai/975.html,
 016314,https://hub.arcgis.com,tsKXQsjKbg51LvL9
+016438,site+https://www.town.makubetsu.lg.jp/chosei/choseiunei/johokokai/1102.html,
 020001,https://opendata.pref.aomori.lg.jp,青森県　総務部　行政経営課　自治体DX推進グループ|青森県　総務部　市町村課　総務・行政グループ|青森県　総務部　税務課　指導グループ|青森県　健康福祉部　がん・生活習慣病対策課　がん対策推進グループ
 022039,"site+http://www.city.hachinohe.aomori.jp/index.cfm/8,98085,35,516,html",
 022063,https://opendata.pref.aomori.lg.jp,十和田市
@@ -157,6 +158,7 @@ lg_code,portal,portal_organization
 092096,https://data.bodik.jp,092096
 092118,site+https://www.city.yaita.tochigi.jp/site/opendata/public-dataset.html,
 092142,site+https://www.city.tochigi-sakura.lg.jp/government/000052/index.html,
+092169,site+https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html,
 093017,site+https://www.town.kaminokawa.lg.jp/0303/info-0000002199-0.html,
 093611,site+http://www.town.mibu.tochigi.jp/docs/2019110600022/,
 102016,https://ckan.odp.jig.jp,jp-gunma-maebashi
@@ -539,6 +541,7 @@ lg_code,portal,portal_organization
 272230,https://data.bodik.jp,272230
 272248,https://data.bodik.jp,272248
 272272,https://data.bodik.jp,272272
+272281,https://data.bodik.jp,272281
 272299,https://data.bodik.jp,272299
 272311,https://data.bodik.jp,272311
 272329,https://data.bodik.jp,272329
@@ -677,6 +680,7 @@ lg_code,portal,portal_organization
 382108,site+https://www.city.iyo.lg.jp/shise/opendata/index.html,
 382132,site+https://www.city.shikokuchuo.ehime.jp/site/opendate/,
 382159,site+https://www.city.toon.ehime.jp/life/4/26/93/,
+383562,site+https://www.town.kamijima.lg.jp/site/opendata/,
 384011,site+https://www.town.masaki.ehime.jp/site/opendata/,
 384020,https://data.bodik.jp,384020
 384224,site+https://www.town.uchiko.ehime.jp/site/open-data/,
