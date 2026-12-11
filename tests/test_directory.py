@@ -1,0 +1,119 @@
+import json
+import duckdb
+import pytest
+
+from municipalities import directory, discovery, registry
+
+
+def test_directory_preserves_registration_and_prioritizes_catalog_survey():
+    names = [{"lg_code": "012131"}, {"lg_code": "012025"}, {"lg_code": "012033"}]
+    baseline = [{
+        "code": "012131",
+        "name": "北海道苫小牧市",
+        "listed": True,
+        "sites": [
+            {"url": "https://example.org/old", "name": "旧URL"},
+            {"url": "https://example.org/extra", "name": "公式掲載先"},
+        ],
+    }]
+    records = [
+        {"lg_code": "012131", "kind": "unreachable", "url": "https://example.org/old", "title": ""},
+        {"lg_code": "012131", "kind": "site", "url": "https://example.org/new", "title": "新URL"},
+        {"lg_code": "012131", "kind": "site", "url": "javascript:example", "title": "不正なURL"},
+        {"lg_code": "012025", "kind": "ckan", "url": "https://example.com", "title": "函館市"},
+    ]
+
+    registered, newly_discovered, unmeasured = list(directory.directory_rows(names, baseline, records))
+
+    assert registered[3] == [
+        {"url": "https://example.org/new", "name": "新URL"},
+        {"url": "https://example.org/extra", "name": "公式掲載先"},
+    ]
+    assert registered[-2:] == (1, True)
+    assert newly_discovered[3] == [{"url": "https://example.com", "name": "函館市"}]
+    assert newly_discovered[-1] is False
+    assert unmeasured[3] == []
+
+
+def test_catalog_discovery_distinguishes_missing_and_measured_empty(tmp_path, monkeypatch):
+    monkeypatch.delenv("FDL_WORKING", raising=False)
+    monkeypatch.delenv("SYNC_MODE", raising=False)
+    names = registry.names()
+    with duckdb.connect() as con:
+        directory.copy_directory(con, tmp_path, names)
+        assert con.execute("SELECT count(*) FROM directory_reference").fetchone() == (len(names),)
+        assert con.execute("SELECT count(*) FROM catalog_items").fetchone() == (31,)
+        assert con.execute("SELECT count(*) FROM catalog_item_discovery").fetchone() == (499,)
+        rows = con.execute("""
+            SELECT local_government_code, item_numbers
+            FROM catalog_item_discovery
+            WHERE local_government_code IN ('012106', '011002')
+        """).fetchall()
+        assert rows == [("012106", [])]
+        counts = con.execute("""
+            SELECT n, count(*) FROM (SELECT unnest(item_numbers) AS n FROM catalog_item_discovery)
+            GROUP BY n ORDER BY n
+        """).fetchall()
+        assert dict(counts)[8] == 199
+
+
+def test_discovery_refuses_incomplete_catalogue_page(monkeypatch):
+    replies = iter([
+        {"result": {"count": 2, "results": [{"id": "first", "title": "AED"}]}},
+        {"result": {"count": 2, "results": [{"id": "first", "title": "AED"}]}},
+    ])
+    monkeypatch.setattr(discovery.site, "get_bytes", lambda *args, **kwargs: json.dumps(next(replies)).encode())
+    with pytest.raises(ValueError, match="incomplete or repeated"):
+        discovery.collect("https://example.org/ckan", 1)
+
+
+def test_discovery_refresh_requires_attribution_and_preserves_measured_empty(monkeypatch):
+    registry_rows = [
+        {"lg_code": "012131", "name": "苫小牧市"},
+        {"lg_code": "012025", "name": "函館市"},
+        {"lg_code": "012033", "name": "小樽市"},
+    ]
+    entries = [
+        {"code": "012131", "sites": [{"url": "https://odcs.bodik.jp/012131/"}]},
+        {"code": "012025", "sites": [{"url": "https://data.bodik.jp"}]},
+        {"code": "012033", "sites": [{"url": "https://data.bodik.jp"}, {"url": "https://example.net"}]},
+    ]
+    items = [{"no": 8, "keywords": ["AED"], "excludes": []}]
+    monkeypatch.setattr(discovery, "collect", lambda *args: [
+        {"title": "AED", "organization": {"name": "012131"}},
+        {"title": "未分類", "organization": {"name": "012025"}},
+        {"title": "AED", "organization": {"name": "012033"}},
+        {"title": "AED", "organization": {"name": "unknown"}},
+    ])
+
+    results = discovery.refresh(entries, registry_rows, items)
+    assert {code: nums for code, (nums, _) in results.items()} == {"012131": [8], "012025": []}
+
+
+
+def test_ckan_title_requires_exact_municipality_organization():
+    records = [
+        {"title": title, "organization": {"name": code}}
+        for title, code in [
+            ("known long code", "012131"),
+            ("known short code", "01213"),
+            ("Tokyo prefix", "t131016"),
+            ("invalid check digit", "012139"),
+            ("unrelated slug", "chapter-012131"),
+            ("unexpected prefix", "t012131"),
+        ]
+    ]
+    assert list(discovery.title_by_code(records, "ckan", {"01213": "012131", "13101": "131016"}, {})) == [
+        ("012131", "known long code"),
+        ("012131", "known short code"),
+        ("131016", "Tokyo prefix"),
+    ]
+
+
+
+def test_measurement_uses_current_portal_after_migration():
+    previous = [{"url": "https://odcs.bodik.jp/012131/"}]
+    new_catalog = {"url": "https://www.harp.lg.jp/opendata/"}
+    information_page = {"url": "https://example.org/about"}
+    assert discovery.measurement_sites(previous, [information_page, new_catalog]) == [new_catalog]
+    assert discovery.measurement_sites(previous, [*previous, information_page]) == previous
