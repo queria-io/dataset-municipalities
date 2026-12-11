@@ -1,5 +1,5 @@
 from municipalities import registry
-from scripts.check_id_reassignments import compare
+from municipalities.id_history import compare
 
 
 def test_compare_reports_id_changes_and_reused_ids_without_guessing():

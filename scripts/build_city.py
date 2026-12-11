@@ -25,7 +25,7 @@ import yaml
 from dbt.cli.main import dbtRunner
 
 from municipalities import (
-    catalog, judge, land_number_crosswalk, national_keys, notices, parcel, published, read, registry, town_population,
+    catalog, id_history, judge, land_number_crosswalk, national_keys, notices, parcel, published, read, registry, town_population,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -324,6 +324,42 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
+def audit_previous_ids(dataset: str, results: list) -> None:
+    """Compare source IDs against the last build before dbt replaces the ODS tables."""
+    work, data_path = os.environ.get("FDL_WORKING"), os.environ.get("FDL_DATA_PATH")
+    if not work or not data_path or not Path(work).is_file():
+        return
+    candidates = [(item, result) for item, _, result in results
+                  if result is not None and result.rows and national_keys.id_fields(item)]
+    if not candidates:
+        return
+    metadata = ("ducklake:" + work).replace("'", "''")
+    data_path = data_path.replace("'", "''")
+    tables = tuple(dict.fromkeys(table for item, _ in candidates for table in id_history.table_names(item)))
+    with duckdb.connect() as con:
+        try:
+            con.execute("LOAD ducklake; LOAD sqlite; LOAD httpfs")
+            con.execute(
+                f"ATTACH '{metadata}' AS previous (DATA_PATH '{data_path}', "
+                "OVERRIDE_DATA_PATH true, META_TYPE 'sqlite', READ_ONLY)"
+            )
+            available = published.columns(con, "ods", tables)
+        except duckdb.Error as error:
+            log.warning("%s: could not compare IDs to the previous build (%s)", dataset, error)
+            return
+        for item, result in candidates:
+            try:
+                if not (previous := id_history.published_rows(con, "previous", item, available)):
+                    continue
+                report = id_history.compare(item, (column["name"] for column in item["columns"]), previous, result.rows)
+                level = logging.WARNING if report["reassigned"] else logging.INFO
+                log.log(level, "%s %s: source IDs compared=%d reassigned=%d missing=%d duplicate=%d ambiguous=%d",
+                        dataset, item["id"], report["compared"], report["reassigned"], report["missing_id"],
+                        report["duplicate_id"], report["ambiguous_matches"])
+            except duckdb.Error as error:
+                log.warning("%s %s: could not compare IDs to the previous build (%s)", dataset, item["id"], error)
+
+
 def main() -> None:
     dataset = Path.cwd().name
     m = municipality(dataset)
@@ -332,6 +368,7 @@ def main() -> None:
     BUILD.mkdir(exist_ok=True)
     results = [(item, *judge_item(m, item, today)) for item in load_items() if registry.applies(item, m["lg_code"])]
 
+    audit_previous_ids(dataset, results)
     sources, issues, coverage = [], [], []
     for item, source, result in results:
         found = result.issues if result else []

@@ -9,7 +9,6 @@ import argparse
 import csv
 import json
 import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
 import duckdb
@@ -18,96 +17,15 @@ from fdl.stores import open_store
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import national_keys, published, registry  # noqa: E402
+from municipalities import id_history, national_keys, published, registry  # noqa: E402
 from scripts.build_theme import PUBLIC_DATASETS, attach_version  # noqa: E402
-
-
-def value(row, field):
-    item = row.get(field)
-    return "" if item is None else str(item).strip()
-
-
-def index_rows(item, fields, rows):
-    ids = national_keys.id_fields(item)
-    identifiers = Counter()
-    by_identity = defaultdict(list)
-    unidentified = 0
-    for row in rows:
-        identifier = tuple(value(row, field) for field in ids)
-        if all(identifier):
-            identifiers[identifier] += 1
-        identity = national_keys.row_identity(item, row)
-        if len(identity) >= 2 and all(identity[:2]):
-            key = ("identity", identity)
-        else:
-            # Without a complete name and address, require the same record
-            # content and enough published values to support a comparison.
-            record = tuple(value(row, field) for field in fields)
-            if not value(row, item["row_name"]) or sum(map(bool, record)) < 2:
-                unidentified += 1
-                continue
-            key = ("record", record)
-        by_identity[key].append(identifier)
-    return identifiers, by_identity, unidentified
-
-
-def compare(item, columns, before, after):
-    ids = national_keys.id_fields(item)
-    if not ids:
-        return {"status": "no_defined_id"}
-    fields = tuple(field for field in columns if field not in ids)
-    before_ids, old, old_unidentified = index_rows(item, fields, before)
-    after_ids, new, new_unidentified = index_rows(item, fields, after)
-    totals = dict.fromkeys(("matched", "unchanged", "missing_id", "duplicate_id", "ambiguous_matches"), 0)
-    changes = []
-    for key in sorted(old.keys() & new.keys()):
-        if len(old[key]) != 1 or len(new[key]) != 1:
-            totals["ambiguous_matches"] += 1
-            continue
-        totals["matched"] += 1
-        previous, current = old[key][0], new[key][0]
-        if not all(previous) or not all(current):
-            totals["missing_id"] += 1
-        elif before_ids[previous] != 1 or after_ids[current] != 1:
-            totals["duplicate_id"] += 1
-        elif previous == current:
-            totals["unchanged"] += 1
-        else:
-            changes.append({"before_id": previous, "after_id": current})
-    totals["compared"] = totals["unchanged"] + len(changes)
-    return {
-        "status": "compared" if totals["compared"] else "no_comparable_ids",
-        "id_fields": ids,
-        "before_rows": len(before),
-        "after_rows": len(after),
-        "before_without_identity": old_unidentified,
-        "after_without_identity": new_unidentified,
-        "before_sources": source_urls(before),
-        "after_sources": source_urls(after),
-        "before_unmatched_rows": sum(len(old[key]) for key in old.keys() - new.keys()),
-        "after_unmatched_rows": sum(len(new[key]) for key in new.keys() - old.keys()),
-        **totals,
-        "reassigned": len(changes),
-        "changes": changes,
-    }
-
-
-def source_urls(rows):
-    urls = {value(row, "source_url") or value(row, "出典URL") for row in rows}
-    return sorted(urls - {""})
 
 
 def snapshot_rows(con, store, version, alias, item):
     metadata = f"{store.url.rstrip('/')}/{layout.version_metadata(version)}"
     attach_version(con, alias, f"ducklake:{metadata}", repo.data_url(store))
-    tables = tuple(dict.fromkeys((registry.table(item), item["id"])))
-    columns = published.columns(con, "ods", tables)
-    for table in tables:
-        if (alias, table) in columns:
-            result = con.execute(f"SELECT * FROM {alias}.ods.{table}")
-            names = [description[0] for description in result.description]
-            return [dict(zip(names, row)) for row in result.fetchall()]
-    return None
+    available = published.columns(con, "ods", id_history.table_names(item))
+    return id_history.published_rows(con, alias, item, available)
 
 
 def audit(dataset, item, before_id, after_id):
@@ -132,7 +50,7 @@ def audit(dataset, item, before_id, after_id):
         return report | {"status": "table_missing", "before_has_table": old is not None, "after_has_table": new is not None}
     with (ROOT / "items" / f"{item['id']}.columns.csv").open(encoding="utf-8", newline="") as schema:
         columns = [column["name"] for column in csv.DictReader(schema)]
-    return report | compare(item, columns, old, new)
+    return report | id_history.compare(item, columns, old, new)
 
 
 def main():
