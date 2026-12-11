@@ -3,6 +3,7 @@
 # requirement: 整理されたオープンデータの 4 要件のどれに当たるか
 # （レコードの単位・項目の統一・共通コード・バージョン）。
 # 共通コードの違いは段階 2 と 3 を分け、それ以外の違いは段階 1 にする。
+# affects_stage が false のラベルは、段階の判定に使わない。
 - code: rows_before_header
   text: 見出しの前に表題などの行が {count} 行あります
   fixable: true
@@ -75,6 +76,21 @@
   text: 緯度と経度が入れ替わっています（{count} 件）
   fixable: true
   requirement: 共通コード
+- code: national_key_missing_id
+  text: 「{column}」に空欄がある {count} 行は、原典の行の値から全国共通のキーを作りました
+  fixable: true
+  requirement: 共通コード
+  affects_stage: false
+- code: national_key_duplicate_id
+  text: 「{column}」の値の組み合わせが同じ {count} 行は、原典の行の値から全国共通のキーを作りました
+  fixable: true
+  requirement: 共通コード
+  affects_stage: false
+- code: national_key_derived
+  text: 定義書に行ごとの識別子の指定がないため、原典の行の値から全国共通のキーを作りました（{count} 行）
+  fixable: true
+  requirement: 共通コード
+  affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
   fixable: false

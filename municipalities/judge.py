@@ -212,7 +212,10 @@ def stage(found: bool, issues: list[Issue], labels: dict[str, dict]) -> int:
     """
     if not found:
         return 0
-    kinds = {labels[i.label]["requirement"] for i in issues if i.label != "stale"}
+    kinds = {
+        labels[i.label]["requirement"] for i in issues
+        if i.label != "stale" and labels[i.label].get("affects_stage", True)
+    }
     if kinds - {"共通コード"}:
         return 1
     return 2 if "共通コード" in kinds else 3

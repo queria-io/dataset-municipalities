@@ -24,7 +24,9 @@ import duckdb
 import yaml
 from dbt.cli.main import dbtRunner
 
-from municipalities import catalog, judge, land_number_crosswalk, notices, parcel, published, read, registry, town_population
+from municipalities import (
+    catalog, judge, land_number_crosswalk, national_keys, notices, parcel, published, read, registry, town_population,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 log = logging.getLogger(__name__)
@@ -262,8 +264,9 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                                     [c["name"] for c in item["columns"]], [])
     # The item's own earlier names (items.yml aliases) over the ones shared by every item
     aliases = load_aliases() | item.get("aliases", {})
-    return source, judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"],
-                               source.modified, today)
+    result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    key_issues = national_keys.assign(item, m["lg_code"], result.rows)
+    return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 
 
 def find(m: dict, item: dict) -> catalog.Source | None:
@@ -342,6 +345,8 @@ def main() -> None:
                          source and source.url, (source and source.modified) or None,
                          text(len(result.rows) if result else 0)])
         names = [c["name"] for c in item["columns"]]
+        if "ods_no" in item:
+            names.append("national_key")
         write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した箇所"],
                       ([r[n] for n in names] + [r.get("_source_url", source.url), r["_fixes"]]
                        for r in (result.rows if result else [])))
