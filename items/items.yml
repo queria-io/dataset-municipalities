@@ -83,6 +83,19 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://data.bodik.jp/dataset/232114_chibanzu: >-
+      豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。
+      原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。
+      [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+    https://data.bodik.jp/dataset/273660_chibann08: >-
+      岬町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する令和8年度の[地番参考図](https://data.bodik.jp/dataset/273660_chibann08)を Queria が加工しました。
+      同梱の大字界とラベルで照合した大字コード表から町字を付け、原典の地番を使用しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。 [利用規約](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
+    https://data.bodik.jp/dataset/423076_tibansankouzu: >-
+      長与町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日の[地番参考図](https://data.bodik.jp/dataset/423076_tibansankouzu)を Queria が加工しました。
+      郷名の原典表記を用い、数字の本番と枝番で構成される地番を収録しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。
+    https://data.bodik.jp/dataset/402044_land_lot_correspondence_map: >-
+      直方市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日の[地番参考図](https://data.bodik.jp/dataset/402044_land_lot_correspondence_map)を Queria が加工しました。
+      大字名を用い、無地番の例として市が挙げる99999系統を除いた数字地番を収録しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。
     https://www.geospatial.jp/ckan/dataset/chiban_2026: >-
       伊丹市が[クリエイティブ・コモンズ 表示](https://opendefinition.org/licenses/cc-by/)で公開する2026年1月時点の地番参考図を Queria が加工しました。
       筆全体を覆う大字界から町字名を付け、地番と形状が同じ管理キーの重複行を除き、経緯度に変換しました。 [原典](https://www.geospatial.jp/ckan/dataset/chiban_2026)
@@ -389,6 +402,19 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://data.bodik.jp/dataset/232114_chibanzu: >-
+      Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted.
+      Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+    https://data.bodik.jp/dataset/273660_chibann08: >-
+      Queria processed the [parcel reference map](https://data.bodik.jp/dataset/273660_chibann08) published by Misaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Town names come from the oaza code mapping verified against the bundled boundaries and labels. Published lot numbers are retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Town terms](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
+    https://data.bodik.jp/dataset/423076_tibansankouzu: >-
+      Queria processed the [parcel reference map](https://data.bodik.jp/dataset/423076_tibansankouzu) published by Nagayo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      The published go names and numeric lot and branch numbers were retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+    https://data.bodik.jp/dataset/402044_land_lot_correspondence_map: >-
+      Queria processed the [parcel reference map](https://data.bodik.jp/dataset/402044_land_lot_correspondence_map) published by Nogata City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Oaza names and numeric lot numbers were used, excluding the 99999 series identified by the city as an example of an unnumbered area. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
     https://www.geospatial.jp/ckan/dataset/chiban_2026: >-
       Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/).
       Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
@@ -727,6 +753,52 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '232114'
+      url: https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/db7a5e51-41a2-4f6d-b200-a35ba536f5aa/download/01_.zip
+      format: ZIP
+      title: 豊田市 地番参考図（2026年1月1日時点）
+      page_url: https://data.bodik.jp/dataset/232114_chibanzu
+      license: CC BY 4.0
+      crs: EPSG:6675
+      parts:
+        - url: https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/db7a5e51-41a2-4f6d-b200-a35ba536f5aa/download/01_.zip
+          sha256: 784ddafa6a4466b06f36b5bdf0ea0a864ac1da199d0d76d2c6f0aebe21e3431c
+          invalid_parcels: []
+    - lg_code: '273660'
+      url: https://data.bodik.jp/dataset/e1b0f6c5-3f4c-418f-87c1-c51c606f2ab3/resource/0ac99617-d84d-4749-a346-c57143fad826/download/8_.zip
+      format: ZIP
+      title: 岬町 地番参考図（令和8年度）
+      page_url: https://data.bodik.jp/dataset/273660_chibann08
+      license: CC BY 4.0
+      crs: EPSG:2448
+      parts:
+        - url: https://data.bodik.jp/dataset/e1b0f6c5-3f4c-418f-87c1-c51c606f2ab3/resource/0ac99617-d84d-4749-a346-c57143fad826/download/8_.zip
+          sha256: 61b968a9b7dac9605002688dd3517606738bbf59b7ab0082f2623bf6e0f4794f
+          invalid_parcels: []
+          archive_member: 筆界.zip
+    - lg_code: '423076'
+      url: https://data.bodik.jp/dataset/d0a359f1-88ba-45a7-b198-1f51e33eb06d/resource/d226ff56-c3c8-4b6d-bc6c-ec052fff435a/download/r8_tibansankouzu.zip
+      format: ZIP
+      title: 長与町 地番参考図（2026年1月1日）
+      page_url: https://data.bodik.jp/dataset/423076_tibansankouzu
+      license: CC BY 4.0
+      crs: EPSG:2443
+      parts:
+        - url: https://data.bodik.jp/dataset/d0a359f1-88ba-45a7-b198-1f51e33eb06d/resource/d226ff56-c3c8-4b6d-bc6c-ec052fff435a/download/r8_tibansankouzu.zip
+          sha256: 3bd4f4455a005b1363c93c51dc95bb8d1eafb1b0f43eacdf86d7521377e24fb3
+          invalid_parcels: []
+          archive_member: 筆界.zip
+    - lg_code: '402044'
+      url: https://data.bodik.jp/dataset/b0251f61-519e-4005-b7b8-6fe22cd0c661/resource/4393e36e-728e-4274-a098-67ffca122398/download/2026.1.1.zip
+      format: ZIP
+      title: 直方市 地番参考図（2026年1月1日）
+      page_url: https://data.bodik.jp/dataset/402044_land_lot_correspondence_map
+      license: CC BY 4.0
+      crs: EPSG:2444
+      parts:
+        - url: https://data.bodik.jp/dataset/b0251f61-519e-4005-b7b8-6fe22cd0c661/resource/4393e36e-728e-4274-a098-67ffca122398/download/2026.1.1.zip
+          sha256: 0a518a4d9f407e95ac16d3ccf41b5b1516870f12613dcdd9bb2fa2b921008dd4
+          invalid_parcels: []
     - lg_code: '282073'
       url: https://www.geospatial.jp/ckan/dataset/2e067e8a-24b7-45ed-bda1-cc63aa3166db/resource/77c27064-40e8-4f30-9e8f-f67d5d75f93e/download/chiban-sanko_20260427.zip
       format: ZIP
@@ -1513,6 +1585,43 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '232114'
+      layer: Tochi
+      shapefile_batch_size: 10000
+      town_code: 町字名
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
+    - lg_code: '273660'
+      town_code: SAFIELD000
+      town_code_width: 3
+      chiban: [SAFIELD007]
+      repair_self_touching_rings: true
+      towns:
+        names:
+          '001': 孝子
+          '002': 多奈川小島
+          '003': 多奈川谷川
+          '004': 多奈川西畑
+          '005': 多奈川東畑
+          '006': 淡輪
+          '007': 深日
+          '008': 淡輪山中
+          '009': 望海坂1丁目
+          '010': 望海坂2丁目
+          '011': 望海坂3丁目
+    - lg_code: '423076'
+      town_code: SAFIELD001
+      chiban: [SAFIELD003]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+    - lg_code: '402044'
+      town_code: 大字
+      chiban: [地番]
+      parcel_number_pattern: '(?!99999(?:-|$))[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
     - lg_code: '282073'
       layer: 筆界線
       town_code: 大字名
