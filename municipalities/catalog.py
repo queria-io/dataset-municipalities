@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from municipalities import site
 
@@ -176,8 +176,13 @@ def _text(fragment: str) -> str:
 
 
 def _japanese_date(text: str) -> str:
-    m = re.search(r"(\d{4})(?:年|-|/)(\d{1,2})(?:月|-|/)(\d{1,2})", text)
-    return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
+    m = re.search(r"(?<!\d)(\d{4})(?:年|-|/)(\d{1,2})(?:月|-|/)(\d{1,2})(?!\d)", text)
+    if not m:
+        return ""
+    try:
+        return date(int(m[1]), int(m[2]), int(m[3])).isoformat()
+    except ValueError:
+        return ""
 
 
 def dataeye_dataset(portal: str, dataset_id: str) -> Package:
@@ -185,7 +190,8 @@ def dataeye_dataset(portal: str, dataset_id: str) -> Package:
     title = _text(re.search(r"<title>(.*?)\|", page, re.S)[1])
     org = re.search(r'datasets\?organization_id=(\d+)">([^<]*)<', page)
     dates = [re.search(rf"{label}</td>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
-    modified = next((_japanese_date(d[1]) for d in dates if d), "")
+    parsed_dates = (_japanese_date(match[1]) for match in dates if match)
+    modified = next(filter(None, parsed_dates), "")
     resources = [
         Resource(name=_text(name), url=f"{portal}/resource_download/{rid}", format=fmt.upper(), modified=modified)
         for rid, name, fmt in re.findall(
