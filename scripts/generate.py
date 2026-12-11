@@ -204,9 +204,19 @@ def theme(item: dict, table_doc: dict) -> None:
     if source_note := item.get("source_note"):
         doc["description"]["ja"] += "\n\n" + source_note.strip()
         doc["description"]["en"] += "\n\n" + item["source_note_en"].strip()
-    for page, attribution in item.get("source_attributions", {}).items():
-        doc["description"]["ja"] += "\n\n" + attribution.strip()
-        doc["description"]["en"] += "\n\n" + item["source_attributions_en"][page].strip()
+    attributions = item.get("source_attributions", {})
+    attributions_en = item.get("source_attributions_en", {})
+    if i == "chiban":
+        # Keep the full credits in a published document so the bilingual catalog index fits.
+        sections = ["# 地番参考図の出典と利用条件", *attributions.values(),
+                    "# Parcel map sources and terms of use", *attributions_en.values()]
+        write(base / "sources.md", "\n\n".join(section.strip() for section in sections) + "\n")
+        doc["description"]["ja"] += "\n\n出典と利用条件の一覧は、ドキュメントの「地番参考図の出典と利用条件」にあります。"
+        doc["description"]["en"] += "\n\nSee Parcel map sources and terms of use in the dataset documents."
+    else:
+        for page, attribution in attributions.items():
+            doc["description"]["ja"] += "\n\n" + attribution.strip()
+            doc["description"]["en"] += "\n\n" + attributions_en[page].strip()
     write(base / "tabledoc.yml", dump(doc))
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
