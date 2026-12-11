@@ -64,6 +64,15 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    'https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html': >-
+      泉南市が公開する2026年1月1日時点の地番参考図を Queria が加工しました。地番と大字名のある筆を収録し、世界測地系から経緯度へ変換しました。 [利用条件](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
+    'https://www.town.kamijima.lg.jp/soshiki/5/28145.html': >-
+      上島町が公開する2026年1月1日時点の生名・岩城・弓削の地籍図を Queria が加工しました。字名と地番をそろえ、経緯度へ変換しました。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
+    'https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6': >-
+      幕別町が公開する筆界を Queria が加工しました。地番欄から町字と地番を分け、原典の経緯度を使用しました。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [原典](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
+    https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html: >-
+      下野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を Queria が加工しました。
+      同梱定義書の大字コード表で町字を付け、無地番を除き、座標を経緯度に変換しました。 [下野市の配布元](https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html)
     https://www.harp.lg.jp/opendata/dataset/2256.html: 恵庭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆界ポリゴンを
       Queria が加工しました。原典の字名と数字地番を使い、座標を経緯度に変換しました。境界と面積を保てる自己接触の形状は補正しました。 [原典](https://www.harp.lg.jp/opendata/dataset/2256.html)
     https://www.city.koshu.yamanashi.jp/docs/2026100600016/: 甲州市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の地番図を
@@ -358,6 +367,15 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    'https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html': >-
+      Queria processed Sennan City’s parcel reference map as of January 1, 2026, retaining numbered parcels with a town name and converting the coordinates to longitude and latitude. [Terms](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
+    'https://www.town.kamijima.lg.jp/soshiki/5/28145.html': >-
+      Queria processed Kamijima Town’s cadastral maps as of January 1, 2026, for Ikina, Iwagi and Yuge, standardizing town and lot names and converting coordinates to longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
+    'https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6': >-
+      Queria processed Makubetsu Town’s parcel boundaries, separating town names and lot numbers from the source field and preserving the source longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
+    https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html: >-
+      Queria processed Shimotsuke City's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Town names come from the accompanying code list. Unnumbered features were excluded and coordinates converted to longitude and latitude. [Source](https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html)
     https://www.harp.lg.jp/opendata/dataset/2256.html: Queria processed Eniwa City's parcel boundaries as of January
       1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot
       numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired
@@ -684,6 +702,61 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - lg_code: '272281'
+      url: https://www.city.sennan.lg.jp/material/files/group/9/tibannsannkouzu_world.zip
+      format: ZIP
+      title: 泉南市 地番参考図（2026年1月1日時点）
+      page_url: https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html
+      license: CC BY 4.0
+      crs: EPSG:2448
+      parts:
+      - url: https://www.city.sennan.lg.jp/material/files/group/9/tibannsannkouzu_world.zip
+        sha256: 04243ee3b0c3bdae9f0c494e19e2b101c1b8daff08971fc55faf092474df61cb
+        invalid_parcels: []
+    - lg_code: '383562'
+      url: https://www.town.kamijima.lg.jp/uploaded/attachment/7800.zip
+      format: ZIP
+      title: 上島町 地籍図（2026年1月1日時点）
+      page_url: https://www.town.kamijima.lg.jp/soshiki/5/28145.html
+      license: CC BY 4.0
+      crs: EPSG:6672
+      parts:
+      - url: https://www.town.kamijima.lg.jp/uploaded/attachment/7800.zip
+        sha256: 119f5c59864a8b19ca55e0bdc935549d7b33a9c2644ff00a414c0f82b89ff6e1
+        invalid_parcels: []
+        layout:
+          layer: ikina
+      - url: https://www.town.kamijima.lg.jp/uploaded/attachment/7800.zip
+        sha256: 119f5c59864a8b19ca55e0bdc935549d7b33a9c2644ff00a414c0f82b89ff6e1
+        invalid_parcels: []
+        layout:
+          layer: iwagi
+      - url: https://www.town.kamijima.lg.jp/uploaded/attachment/7800.zip
+        sha256: 119f5c59864a8b19ca55e0bdc935549d7b33a9c2644ff00a414c0f82b89ff6e1
+        invalid_parcels: []
+        layout:
+          layer: yuge
+    - lg_code: 016438
+      url: https://www2.wagmap.jp/makubetsu/makubetsu/opendata/map/SHAPE/opendata_23.zip
+      format: ZIP
+      title: 幕別町 筆界
+      page_url: https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6
+      license: CC BY 4.0
+      parts:
+      - url: https://www2.wagmap.jp/makubetsu/makubetsu/opendata/map/SHAPE/opendata_23.zip
+        sha256: 0bb2fca3d78fae1bcb4df65d3685e99c05dc7c2149fb989767dedf184e65aaf0
+        invalid_parcels: []
+    - lg_code: 092169
+      url: https://www.city.shimotsuke.lg.jp/manage/contents/upload/69f2c346c4554.zip
+      format: ZIP
+      title: 下野市 地番図（2026年1月1日時点）
+      page_url: https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html
+      license: CC BY 4.0
+      crs: EPSG:6677
+      parts:
+      - url: https://www.city.shimotsuke.lg.jp/manage/contents/upload/69f2c346c4554.zip
+        sha256: 88ea6aea8b4b77e2f2d8761fc70578d5636ad89b40d5ea287268747281a33779
+        invalid_parcels: []
     - lg_code: 012319
       url: https://www.harp.lg.jp/opendata/dataset/2256/resource/8999/%E3%80%90%E6%81%B5%E5%BA%AD%E5%B8%82%E3%80%91R8.1.1%E7%AD%86%E7%95%8C%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3.zip
       format: ZIP
@@ -1404,6 +1477,57 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '272281'
+      layer: 土地
+      town_code: 大字名
+      chiban:
+      - 表示文字列
+      skip_unmapped_town: true
+      wkt_precision: 10
+      repair_self_touching_rings: true
+    - lg_code: '383562'
+      town_code: 字
+      chiban:
+      - 地番
+      towns:
+        names:
+          生名: 生名
+          岩城: 岩城
+          上弓削: 弓削上弓削
+          下弓削: 弓削下弓削
+          久司浦: 弓削久司浦
+          佐島: 弓削佐島
+          土生: 弓削土生
+          大谷: 弓削大谷
+          太田: 弓削太田
+          引野: 弓削引野
+          日比: 弓削日比
+          明神: 弓削明神
+          沢津: 弓削沢津
+          狩尾: 弓削狩尾
+          藤谷: 弓削藤谷
+          豊島: 弓削豊島
+          鎌田: 弓削鎌田
+      wkt_precision: 10
+    - lg_code: 016438
+      town_code: 地番
+      chiban:
+      - 地番
+      town_from_chiban: true
+    - lg_code: 092169
+      layer: 筆界
+      town_code: AZACD
+      town_code_width: 4
+      chiban:
+      - TXTCD
+      parcel_number_pattern: (?!(?:N|R|W|欠)$).+
+      wkt_precision: 10
+      repair_self_touching_rings: true
+      towns:
+        file: shimotsuke-town-codes.csv
+        format: CSV
+        code: code
+        name: name
     - lg_code: 012319
       town_code: 字名
       wkt_precision: 10
