@@ -1,0 +1,15 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: カタログで見つかった自治体標準オープンデータセットの項目
+  en: Standard open dataset items found in catalogues
+description:
+  ja: 機械で読めたカタログのデータセット名に基づく市区町村ごとの集計です。対象の全掲載サイトを読めた市区町村を記録します。項目番号の配列が空の場合は、名前が照合条件に合うデータセットがありませんでした。行がない自治体は未測定です。
+  en: A municipality-level inventory based on titles in machine-readable catalogues. Each row represents a municipality for which all listed catalogue hosts could be read. An empty item array means no dataset title matched. A missing row means the municipality was not measured.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item_numbers
+    title: 照合条件に合うデータセット名があった項目の番号
+  - name: measured_at
+    title: カタログを調査した日
