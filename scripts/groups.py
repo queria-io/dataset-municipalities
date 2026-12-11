@@ -11,6 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from municipalities.registrations import read_registrations  # noqa: E402
+
 SIZE = 50
 # These datasets are built by a dedicated schedule on a domestic machine.
 DOMESTIC_SCHEDULED = {"tokyo_nakano"}
@@ -21,7 +24,7 @@ DOMESTIC_THEMES = {"municipal_residential_address"}
 
 def local_cities() -> set[str]:
     local = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == "local"}
-    codes = {m["lg_code"] for m in csv.DictReader(open(ROOT / "municipalities.csv")) if m["portal"] in local}
+    codes = {m["lg_code"] for m in read_registrations(ROOT) if m["portal"] in local}
     return {n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv")) if n["lg_code"] in codes}
 
 

@@ -32,6 +32,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities import catalog, judge, registry  # noqa: E402
+from municipalities.registrations import read_registrations  # noqa: E402
 
 
 def matcher(prefecture: str | None):
@@ -115,7 +116,7 @@ def add(rows: list[dict]) -> int:
     targets = list(csv.DictReader(open(ROOT / "municipalities.csv")))
     # Datasets another repository builds (names_manual.csv elsewhere) are left to it
     elsewhere = {r["lg_code"] for r in csv.DictReader(open(ROOT / "names_manual.csv")) if r["elsewhere"]}
-    have = {t["lg_code"] for t in targets} | elsewhere
+    have = {t["lg_code"] for t in read_registrations(ROOT)} | elsewhere
     # Only prefectures and municipalities with a dataset name (names.csv)
     named = {n["lg_code"] for n in registry.names() if n["dataset"]}
     added = [r for r in rows if r["lg_code"] not in have and r["lg_code"] in named]
@@ -183,7 +184,7 @@ if __name__ == "__main__":
         prefectures()
         sys.exit()
     for portal, prefecture, city, own in portals():
-        if portal.startswith(catalog.SITE) and city in {t["lg_code"] for t in csv.DictReader(open(ROOT / "municipalities.csv"))}:
+        if portal.startswith(catalog.SITE) and city in {t["lg_code"] for t in read_registrations(ROOT)}:
             continue
         print(portal, flush=True)
         try:
