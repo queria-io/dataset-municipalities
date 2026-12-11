@@ -9,6 +9,7 @@ from pathlib import Path
 
 import yaml
 
+from municipalities import gsi_evacuation
 from municipalities.registrations import read_registrations
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +23,10 @@ def _read(name: str) -> list[dict]:
 def items(*, catalog_only: bool = False) -> list[dict]:
     """Items discovered from catalogs or built from designated city models."""
     items = yaml.safe_load((ROOT / "items/items.yml").read_text())
-    return [item for item in items if not catalog_only or "city_codes" not in item]
+    return [
+        gsi_evacuation.with_sources(item, ROOT / "items/gsi_evacuation") if item["id"] == "evacuation_space" else item
+        for item in items if not catalog_only or "city_codes" not in item
+    ]
 
 
 def applies(item: dict, lg_code: str) -> bool:
