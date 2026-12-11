@@ -70,6 +70,10 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 `items/items.yml` に登録した地番図の配布ファイルを取得・処理できない場合や、処理結果が 0 件の場合は、その自治体のビルドを停止します。公開済みの地番図は、次にビルドと公開が成功するまで参照できます。
 
+地番参考図の公式配布元と原典の利用条件は、[自治体別の提供元一覧](themes/municipal_chiban/README.md#自治体別の提供元と利用条件) で自治体コードから確認できます。
+
+自治体一覧やカタログ情報だけを更新する場合は、`coverage/` で `COVERAGE_REUSE_PUBLISHED_CHECKS=1 ../shared/scripts/build-fdl.sh` を実行します。直前のバージョンから判定結果と日付を引き継ぎます。引き継げる判定表が無いとビルドは停止します。
+
 住居表示は、市区町村の `ods.residential_address` を、地番図と同じ `scripts/build_theme.py` で `municipal_residential_address.ods.residential_address` に集約します。公開条件を確認した市区町村を `items/items.yml` の `city_codes` に登録します。全国版は、利用した市区町村データセットの名前と公開バージョンを各行に記録します。
 
 中野区と住居表示の全国版は、国内の Mac で `uv run python scripts/refresh_nakano_address.py` を実行して更新します。中野区の公開版を読み戻してから、同じ版を指定して全国版を作り、その版が全国版に入ったことを確認します。
@@ -102,6 +106,13 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×項目の段階）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
+`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と `coverage/reference/directory.json` を読みます。登録情報の出典と基準日は同 JSON に記録しています。
+
+`coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
+
+月次の Apply と手動実行ではカタログの調査を更新します。カタログを取得できなかった市区町村や、取得したデータセットを団体に対応付けられなかった市区町村は、前回の測定結果と測定日を引き継ぎます。初回集計の基準日と測定方法は `coverage/reference/catalog-discovery.json` に記録しています。
+
+
 入間市の地番参考図は、[入間市 地番図情報](https://opendata.pref.saitama.lg.jp/datasets/3366)を Queria が加工したものです。2026年12月10日に公式ZIPの境界線361,387本、地番注記116,893本を検証しました。境界線を閉じてできた116,295面から、未閉合の線が内部になく、線で表した注記全体が収まり、町字・数字地番が一意に対応する105,255筆を収録します。法務省の公開図との位置・地番の対応を確認できなかった5筆は収録対象外です。
 
 原典の座標は法務省の測量成果との比較でJGD2000平面直角第IX系に整合しました。Queria は国土地理院「平成23年（2011年）東北地方太平洋沖地震」の補正パラメータ Ver.4.0.0 を使い、JGD2011へ補正してから経緯度に変換しました。収録対象のうち法務省の測量成果と町字・地番が双方一意に対応する4,369筆は、法務省の代表点が全件で対応する筆の内側でした。2026年地価公示23地点と地価調査12地点も、地番で対応付けた筆の内側でした。[国土地理院の補正パラメータ](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html) [法務省 登記所備付地図データ（入間市）](https://www.geospatial.jp/ckan/dataset/aigid-moj-11225) [地価公示](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html) [地価調査](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L02-2026.html)
@@ -131,6 +142,12 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 龍ケ崎市の[公式地番図と字コード表](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.html)は、[龍ケ崎市オープンデータ利用規約](https://www.city.ryugasaki.ibaraki.jp/shisei/tokei/open-data/index.files/open-data_kiyaku.pdf)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）に基づき Queria が加工しました。2026年1月1日時点の筆界線294,009本から面を作り、形状・町字・数字地番が一意に決まる98,198筆を収録します。地番点に大字・小字コードが分かれて収録されるため、市の[字コード表PDF](https://www.city.ryugasaki.ibaraki.jp/kurashi/zeikin/koteishisan/chibanzu/zeimu0626.files/azakoaza.pdf)の分割欄から町字名を転記しました。[字コード表の転記と参照行](items/ryugasaki-town-codes.csv)
 
 法務省の登記所備付地図に由来するアドレス・ベース・レジストリの代表点を位置と数字地番で照合しました。独立照合できた760組のコードのうち、大字名が異なった2組の12筆は収録対象外です。小字は市の字コード表に基づきます。JGD2011の平面直角第IX系から経緯度へ変換し、小数第8位まで保持しました。
+
+七戸町の[筆界](https://www2.wagmap.jp/shichinohe/OpenDataDetail?lid=510&mids=50)は、[CC BY 2.1 日本の利用許諾](https://www2.wagmap.jp/shichinohe/OpenDataAgreement)に基づき Queria が加工しました。配布データ81,134形状のうち、小字と数字地番がある77,851行を収録します。配布元での最終更新日は2024年2月16日です。SHPの経緯度は同じ配布元のKMLと照合し、小数第10位まで保持します。
+
+茨城県境町の[地番図](https://www.town.ibaraki-sakai.lg.jp/page/page002514.html)は、[CC BY 4.0の利用規約](https://www.town.ibaraki-sakai.lg.jp/data/doc/1785399333_doc_9_0.pdf)に基づき Queria が加工しました。同梱の字コード表を使い、数字地番58,607形状から町字を確認できない1形状を除いた58,606行を収録します。境界と面積を維持できる自己接触8形状を補正しました。
+
+岸和田市の[2026年度の地番図](https://www.city.kishiwada.lg.jp/page/16-tochi-chibankrnnsakuichiranhyou.html)は、[CC BY 4.0の利用規約](https://odcs.bodik.jp/272027/tos/)に基づき Queria が加工しました。原典178,575形状から、地番として確認できなかった `99991` の11形状と数字地番に合わない5形状を除いた178,559行を収録します。市の町名コード表で名称を付け、JGD2000平面直角第VI系から経緯度に変換しました。
 
 室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
@@ -171,6 +188,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 前橋市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点の地籍図を加工したものです。筆と表示地番は共通の地番キーで、大字ポリゴンの町名は町コードで照合しました。数字を含む表示地番の433,447形状を対象に、経緯度を小数点以下10桁で出力しています。 [前橋市の配布元](https://data.bodik.jp/dataset/102016_tisekizu)
 
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+矢吹町の[2026年1月1日時点のGIS地番図](https://www.town.yabuki.fukushima.jp/opendata.php?mode=detail&code=40)は、[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)に基づき Queria が加工しました。原典66,847形状から、地番欄が「道」の1件、原典で無効で補正できなかった576件、原典が有効で座標変換後に無効となった50件を除き、66,220筆を収録します。境界と面積を保てる自己接触9件を補正しました。原典が無効で座標変換後に有効に見える29件は、原典で無効な576件に含まれます。
 
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
 

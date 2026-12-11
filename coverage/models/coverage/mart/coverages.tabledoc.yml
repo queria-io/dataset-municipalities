@@ -6,14 +6,14 @@ description:
   ja: |-
     都道府県・市区町村と項目のすべての組について、公開されたファイルの段階を判定した結果です。1 行が 1 つの自治体の 1 つの項目です。段階は、ファイルを公開した自治体ごとに決めます。都道府県が公開したファイルは都道府県の行にあり、市区町村の段階には含めません。
 
-    - 0: カタログにファイルが無い（まだ判定していない自治体も 0）
+    - 0: カタログにファイルが無い。未判定の組も 0 で、checked は false
     - 1: レコードの単位・項目の統一に定義書と違う箇所がある
     - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
     - 3: 定義書どおりで、共通コードも埋まっている
   en: |-
     The result of determining the stage of the published file for every pair of a prefecture or municipality and an item. Each row is one item of one municipality. The stage is decided for each municipality that published the file. A file published by a prefecture is in the row of the prefecture and is not included in the stage of a municipality.
 
-    - 0: The catalog has no file (also 0 for a municipality that has not been checked yet)
+    - 0: The catalog has no file. Unchecked pairs also use 0 and have checked set to false
     - 1: The unit of records or the uniformity of items differs from the specification
     - 2: Matches the specification except that the common codes (local government code, latitude and longitude, and so on) differ from the specification
     - 3: Matches the specification, and the common codes are also filled in
@@ -40,3 +40,8 @@ columns:
     title: ファイルの最終更新日
   - name: rows
     title: 直したあとの行数
+  - name: checked
+    title: 判定済み
+    description:
+      ja: この自治体と項目に判定結果があるか
+      en: Whether this municipality and item have a check result
