@@ -2704,6 +2704,8 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 利用可能日時特記事項: 利用可能時間特記事項}
+  sources:
+    - {"lg_code": "054348", "title": "公共施設一覧", "page_url": "https://www.town.misato.akita.jp/archive/p20260217165415", "url": "https://www.town.misato.akita.jp/uploads/public/archive_0000002887_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%BE%8E%E9%83%B7%E7%94%BA%E3%80%80%E5%85%AC%E5%85%B1%E6%96%BD%E8%A8%AD%E4%B8%80%E8%A6%A7%EF%BC%8820260109%E7%8F%BE%E5%9C%A8%EF%BC%89.csv", "format": "CSV", "license": "JP-PDL-1.0"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
