@@ -180,6 +180,7 @@ lg_code,portal,portal_organization
 112020,https://opendata.pref.saitama.lg.jp,27
 112038,https://opendata.pref.saitama.lg.jp,28
 112062,https://opendata.pref.saitama.lg.jp,29
+112089,https://opendata.pref.saitama.lg.jp,31
 112097,https://opendata.pref.saitama.lg.jp,32
 112101,https://opendata.pref.saitama.lg.jp,33
 112119,https://opendata.pref.saitama.lg.jp,34
@@ -199,7 +200,9 @@ lg_code,portal,portal_organization
 112283,https://opendata.pref.saitama.lg.jp,48
 112291,https://opendata.pref.saitama.lg.jp,49
 112305,https://opendata.pref.saitama.lg.jp,50
+112313,https://opendata.pref.saitama.lg.jp,51
 112321,https://opendata.pref.saitama.lg.jp,52
+112330,https://opendata.pref.saitama.lg.jp,53
 112348,https://opendata.pref.saitama.lg.jp,54
 112356,https://opendata.pref.saitama.lg.jp,55
 112372,https://opendata.pref.saitama.lg.jp,56
@@ -214,6 +217,8 @@ lg_code,portal,portal_organization
 113018,https://opendata.pref.saitama.lg.jp,65
 113247,site+https://www.town.saitama-miyoshi.lg.jp/town/chosa/opendata.html,
 113263,https://opendata.pref.saitama.lg.jp,67
+113271,https://opendata.pref.saitama.lg.jp,68
+113417,https://opendata.pref.saitama.lg.jp,69
 113425,https://opendata.pref.saitama.lg.jp,70
 113433,https://opendata.pref.saitama.lg.jp,71
 113468,https://opendata.pref.saitama.lg.jp,72
@@ -222,8 +227,11 @@ lg_code,portal,portal_organization
 113492,https://opendata.pref.saitama.lg.jp,75
 113611,https://opendata.pref.saitama.lg.jp,76
 113620,https://opendata.pref.saitama.lg.jp,77
+113638,https://opendata.pref.saitama.lg.jp,78
 113654,https://opendata.pref.saitama.lg.jp,79
 113697,https://opendata.pref.saitama.lg.jp,80
+113816,https://opendata.pref.saitama.lg.jp,81
+113832,https://opendata.pref.saitama.lg.jp,82
 113859,https://opendata.pref.saitama.lg.jp,83
 114081,https://opendata.pref.saitama.lg.jp,84
 114421,https://opendata.pref.saitama.lg.jp,85
