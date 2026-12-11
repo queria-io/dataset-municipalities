@@ -1,8 +1,38 @@
+import io
 import json
+from http.client import HTTPResponse, IncompleteRead
+
+import pytest
 
 from municipalities import catalog, read
 
 ITEM = {"keywords": ["AED"], "excludes": [], "prefer": []}
+
+
+@pytest.mark.parametrize("body", [b"complete", b"part"])
+def test_download_retries_incomplete_http_body(monkeypatch, body):
+    attempts = iter((b"part", body))
+    waits = []
+
+    class FakeSocket:
+        def makefile(self, *_):
+            return io.BytesIO(b"HTTP/1.1 200 OK\r\nContent-Length: 8\r\n\r\n" + next(attempts))
+
+    def open_url(*args, **kwargs):
+        response = HTTPResponse(FakeSocket())
+        response.begin()
+        return response
+
+    monkeypatch.setattr(catalog.site, "open_url", open_url)
+    monkeypatch.setattr(catalog, "RETRY_WAITS", (30,))
+    monkeypatch.setattr(catalog.time, "sleep", waits.append)
+    url = "https://catalog.example.jp/parcel.zip"
+    if body == b"complete":
+        assert read.download(url, "ZIP") == body
+    else:
+        with pytest.raises(IncompleteRead):
+            read.download(url, "ZIP")
+    assert waits == [30]
 
 
 def test_kind_follows_the_portal():
