@@ -132,6 +132,12 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 法務省の登記所備付地図に由来するアドレス・ベース・レジストリの代表点を位置と数字地番で照合しました。独立照合できた760組のコードのうち、大字名が異なった2組の12筆は収録対象外です。小字は市の字コード表に基づきます。JGD2011の平面直角第IX系から経緯度へ変換し、小数第8位まで保持しました。
 
+七戸町の[筆界](https://www2.wagmap.jp/shichinohe/OpenDataDetail?lid=510&mids=50)は、[CC BY 2.1 日本の利用許諾](https://www2.wagmap.jp/shichinohe/OpenDataAgreement)に基づき Queria が加工しました。配布データ81,134形状のうち、小字と数字地番がある77,851行を収録します。配布元での最終更新日は2024年2月16日です。SHPの経緯度は同じ配布元のKMLと照合し、小数第10位まで保持します。
+
+茨城県境町の[地番図](https://www.town.ibaraki-sakai.lg.jp/page/page002514.html)は、[CC BY 4.0の利用規約](https://www.town.ibaraki-sakai.lg.jp/data/doc/1785399333_doc_9_0.pdf)に基づき Queria が加工しました。同梱の字コード表を使い、数字地番58,607形状から町字を確認できない1形状を除いた58,606行を収録します。境界と面積を維持できる自己接触8形状を補正しました。
+
+岸和田市の[2026年度の地番図](https://www.city.kishiwada.lg.jp/page/16-tochi-chibankrnnsakuichiranhyou.html)は、[CC BY 4.0の利用規約](https://odcs.bodik.jp/272027/tos/)に基づき Queria が加工しました。原典178,575形状から、地番として確認できなかった `99991` の11形状と数字地番に合わない5形状を除いた178,559行を収録します。市の町名コード表で名称を付け、JGD2000平面直角第VI系から経緯度に変換しました。
+
 室蘭市の地番参考図は、室蘭市が公共データ利用規約1.0で公開する「地番図2024」（2024年1月1日時点）の土地筆界を、Queria が加工したものです。地番と枝番をつなぎ、地番の代わりに道路や河川などの名称が付いた区画を除いて、形状を経緯度に変換しています。 [室蘭市の配布元](https://www.harp.lg.jp/opendata/dataset/180.html) [公共データ利用規約1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
 魚津市の地番参考図は、魚津市が公開する令和8年1月1日時点の地番参考図を、Queria が列と座標形式をそろえたものです。自己交差する輪郭のうち、境界線と面積を維持できるものは外側と内側のリングに分け、補正した行にラベルを付けています。利用には公共データ利用規約1.0と市の利用条件が適用されます。 [魚津市の配布ページ・利用条件](https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=27403)
@@ -171,6 +177,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 前橋市の地番参考図は、市がCC BY 4.0で公開する2026年1月1日時点の地籍図を加工したものです。筆と表示地番は共通の地番キーで、大字ポリゴンの町名は町コードで照合しました。数字を含む表示地番の433,447形状を対象に、経緯度を小数点以下10桁で出力しています。 [前橋市の配布元](https://data.bodik.jp/dataset/102016_tisekizu)
 
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+矢吹町の[2026年1月1日時点のGIS地番図](https://www.town.yabuki.fukushima.jp/opendata.php?mode=detail&code=40)は、[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)に基づき Queria が加工しました。原典66,847形状から、地番欄が「道」の1件、原典で無効で補正できなかった576件、原典が有効で座標変換後に無効となった50件を除き、66,220筆を収録します。境界と面積を保てる自己接触9件を補正しました。原典が無効で座標変換後に有効に見える29件は、原典で無効な576件に含まれます。
 
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
 
