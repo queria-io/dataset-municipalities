@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。 2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。 平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
 豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
 
 岬町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する令和8年度の[地番参考図](https://data.bodik.jp/dataset/273660_chibann08)を Queria が加工しました。 同梱の大字界とラベルで照合した大字コード表から町字を付け、原典の地番を使用しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。 [利用規約](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
@@ -141,6 +143,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
 Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
