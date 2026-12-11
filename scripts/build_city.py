@@ -150,13 +150,15 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
             raise ValueError(f"Missing parcel rows or town/shape values for {', '.join(prefixes) or publisher}: {url}")
         part_rows = result.rows
         if "invalid_parcels" in part:
+            import numpy as np
             import shapely
 
             valid_rows, invalid = [], []
             batch_size = part_layout.get("shapefile_batch_size", len(part_rows))
             for start in range(0, len(part_rows), batch_size):
                 batch = part_rows[start:start + batch_size]
-                shapes = shapely.from_wkt([row["形状"] or None for row in batch])
+                wkt = np.asarray([row["形状"] or None for row in batch], dtype=object)
+                shapes = shapely.from_wkt(wkt)
                 types = shapely.get_type_id(shapes)
                 polygons = (types == shapely.GeometryType.POLYGON) | (types == shapely.GeometryType.MULTIPOLYGON)
                 validity = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
