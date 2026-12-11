@@ -1,0 +1,16 @@
+city_code,city_name,scope,delivery_type,status,evidence_urls,checked_on
+01578,白老町,白老町都市計画情報閲覧サービス 地番図(参考図),public_gis,reference_only_permission_unconfirmed,https://www.town.shiraoi.hokkaido.jp/docs/8351.html|https://www.arcgis.com/sharing/rest/content/items/f932891af7a54aa389588e2e6a6c9723/data?f=json,2026-12-11
+01610,新ひだか町,新ひだか町・町全域の地籍図接合電子データ,paid_delivery,license_unverified,https://www.shinhidaka-hokkaido.jp/reiki_int/reiki_honbun/r344RG00000132.html|https://www.shinhidaka-hokkaido.jp/reiki_int/reiki_honbun/r344RG00000498.html,2026-12-11
+01692,中標津町,なかしべつマップ 地番図_最新版_公開用,public_gis,restricted_without_individual_permission,https://www.nakashibetsu.jp/chousei/nakashibetsu_map/|https://www.nakashibetsu.jp/file/contents/5050/40705/nakashibetsu_map20230622.pdf,2026-12-11
+07422,湯川村,湯川村地番図システム FeatureServer/7,public_gis,individual_permission_unconfirmed,https://www.vill.yugawa.fukushima.jp/site/kurashi-top/chibanzu.html,2026-12-11
+08208,龍ケ崎市,龍まっぷ ArcGIS地番点,public_gis,restricted_without_individual_permission,https://www.arcgis.com/sharing/rest/content/items/4049346a5eeb4a6187c64cfe8b1b8dc8/data?f=json,2026-12-11
+12210,茂原市,茂原市・市全域の地番図Shapefile,paid_delivery,restricted_republication,https://www.city.mobara.chiba.jp/0000009372.html|https://www.city.mobara.chiba.jp/cmsfiles/contents/0000000/185/kazeishiryoukouhushinnseisyo.pdf,2026-12-11
+21216,瑞穂市,瑞穂市・市全域の土地地番図または市の加工物,paid_delivery,license_unverified,https://www.city.mizuho.lg.jp/reiki_int/reiki_honbun/r011RG00000134.html,2026-12-11
+21362,関ケ原町,関ケ原町・町全域の土地地番図Shapefile,paid_delivery,license_unverified,https://www.town.sekigahara.gifu.jp/2875.htm|https://www.town.sekigahara.gifu.jp/secure/6897/gijiroku20230303.pdf#page=51,2026-12-11
+21381,神戸町,神戸町・町全域の土地地番図とその加工物,paid_delivery,license_unverified,https://www.town.godo.gifu.jp/life/to_sho_shin/to_sho_shin22.html|https://www.town.godo.gifu.jp/life/to_sho_shin/pdf/syurui_01.pdf,2026-12-11
+21383,安八町,安八町・町内全域の地番図,paid_delivery,license_unverified,https://www.town.anpachi.lg.jp/0000000527.html|https://www1.g-reiki.net/anpachi/reiki_honbun/i329RG00000112.html,2026-12-11
+21404,池田町,岐阜県池田町・町全域の地番図データ,paid_delivery,license_unverified,https://www.town.gifu-ikeda.lg.jp/0000000381.html,2026-12-11
+21421,北方町,北方町・町全域の土地図面または町の加工物,paid_delivery,license_unverified,https://www.town.kitagata.gifu.jp/section/town.kitagata/reiki_honbun/h500RG00000495.html,2026-12-11
+28213,西脇市,にしわきマップ 地番参考図 筆界,public_gis,restricted_without_individual_permission,https://www.city.nishiwaki.lg.jp/kakukanogoannai/soumubu/joho/j_suishin/29136.html|https://www.arcgis.com/sharing/rest/content/items/a41dc68e8b214f45962f1501d5152c12/data?f=json,2026-12-11
+43216,合志市,合志市 地番図GIS,public_gis,restricted_without_individual_permission,https://www.arcgis.com/sharing/rest/content/items/c037974f856a45abb8d8ffda7e8446f5/data?f=json,2026-12-11
+44213,由布市,由布市・大字単位の地番図データ,paid_delivery,license_unverified,https://www1.g-reiki.net/yufu/reiki_honbun/r222RG00000156.html|https://www.city.yufu.oita.jp/newly/article_80561|https://www.city.yufu.oita.jp/kurashi/zeikin/zeikin_cate_1/article_80848,2026-12-11
