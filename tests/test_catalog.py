@@ -38,6 +38,17 @@ def test_dates_in_either_style():
     assert catalog._japanese_date("2026年2月9日") == "2026-02-09"
     assert catalog._japanese_date("2017-07-06") == "2017-07-06"
     assert catalog._japanese_date("") == ""
+    assert catalog._japanese_date("2026-13-01") == ""
+    assert catalog._japanese_date("2026年2月30日") == ""
+    assert catalog._japanese_date("電話：0285-32-8896") == ""
+
+
+def test_dataeye_uses_the_first_valid_catalog_date(monkeypatch):
+    page = """<title>AED | Data catalog</title>
+        <tr><td>最終更新日</td><td>2026/02/30</td></tr>
+        <tr><td>公開日</td><td>2026/01/05</td></tr>"""
+    monkeypatch.setattr(catalog, "_fetch", lambda url: page.encode())
+    assert catalog.dataeye_dataset("https://catalog.example.jp", "1").modified == "2026-01-05"
 
 
 def test_excel_by_signature():
