@@ -178,6 +178,8 @@ open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×
 
 利根町の地番参考図は、利根町が公開する2026年1月1日時点の「地番図」（CC BY 4.0）を Queria が加工したものです。筆界ポリゴンのうち、地番欄に数字を含まない「道」「N」「不明」の11件を除き、形状を経緯度に変換しています。自己接触のある輪郭のうち、境界と面積を保てるものを外側と内側のリングに分け、補正した行にラベルを付けています。 [配布元](https://www.town.tone.ibaraki.jp/opendata.php?code=19&mode=detail) [利根町の利用規約](https://www.town.tone.ibaraki.jp/opendata.php?mode=kiyaku) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+矢吹町の[2026年1月1日時点のGIS地番図](https://www.town.yabuki.fukushima.jp/opendata.php?mode=detail&code=40)は、[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)に基づき Queria が加工しました。原典66,847形状から、地番欄が「道」の1件、原典で無効で補正できなかった576件、原典が有効で座標変換後に無効となった50件を除き、66,220筆を収録します。境界と面積を保てる自己接触9件を補正しました。原典が無効で座標変換後に有効に見える29件は、原典で無効な576件に含まれます。
+
 鹿嶋市の地番参考図は、鹿嶋市の「地番現況図」（CC BY 4.0）を加工したものです。地番点を、その点を内部に含む筆界に一対一で結合し、同梱のコード表で町字名を補っています。市の配布ページは2026年10月1日現在と記載しています。同梱の定義書には2026年1月1日と記載があり、データの基準日は確定していません。[配布元・利用規約](https://www.city.kashima.ibaraki.jp/site/opendate/94184.html)
 
 城陽市の地番参考図は、2026年1月1日時点の固定資産税地番図を加工したものです。市の字名称一覧表から町字名を付け、地番の途中に空欄があるときは市の地番概要図に合わせてハイフンを残しています。町字や地番を特定できない区画を除いた74,272筆を収録し、輪郭と面積を保てる10筆の自己接触を補正しました。配布ZIPに座標系定義がないため、地価公示17地点が同じ町字・地番の筆内に入ることを確認した世界測地系平面直角第VI系で経緯度へ変換しました。 [地番図と字名称一覧表](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu) [城陽市の利用規約](https://odcs.bodik.jp/262072/tos/) [令和8年地価公示](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html)

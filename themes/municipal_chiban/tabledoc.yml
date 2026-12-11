@@ -124,6 +124,8 @@ description:
 
     市川市が公開する[市川市 地籍図（令和8年1月1日時点）](https://www.city.ichikawa.lg.jp/page/4744.html)（CC BY 4.0）を Queria が加工したものです。 同梱の字コード表で町字を補い、地番と座標形式をそろえました。
 
+    矢吹町が[CC BY 2.1 日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する2026年1月1日時点のGIS地番図を Queria が加工しました。 地番があり原典と変換後で有効な形状を収録します。輪郭の自己接触は境界と面積が保たれる場合に補正しました。
+
     伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC BY 4.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。
 
     神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 原典の大字と小字を保持し、丁目は区切りなし、それ以外の小字には字を挟んで町字を表示します。 座標を経緯度に変換し、小数点以下10桁で出力します。 地番図は神栖市の参考資料で、登記、求積、権利関係の確認には使用できません。
@@ -252,6 +254,8 @@ description:
     Queria processed the [Ogano Town Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3374) as of January 1, 2026, published by Ogano Town under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries, and town names, lot numbers, and coordinate formats were standardized.
 
     Queria processed the [Ichikawa City cadastral map](https://www.city.ichikawa.lg.jp/page/4744.html) as of January 1, 2026, published by Ichikawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying aza code table, and lot numbers and coordinate formats were standardized.
+
+    Queria processed Yabuki Town's parcel reference map as of January 1, 2026, published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria retained numbered parcels with valid source and output geometries, repairing self-touching rings where the boundary and area could be preserved.
 
     Queria processed the [Ito City Parcel Map](https://opendata.pref.shizuoka.jp/dataset/12868.html) as of January 1, 2026, published by Ito City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone VIII to longitude and latitude.
 
