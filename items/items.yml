@@ -42,6 +42,14 @@
   identifiers: [全国地方公共団体コード]
   # 候補が複数あるとき、地域の単位が細かい名前のデータセットを先に選ぶ
   prefer: [町丁, 町字, 校区, 地区, 地域]
+  sources:
+    - lg_code: '473014'
+      title: 地域・年齢・性別ごとの人口（沖縄県国頭村）
+      page_url: https://data.bodik.jp/dataset/473014_tiikinenreibetuzinkou01
+      url: https://data.bodik.jp/dataset/d5e40e8c-50d7-488c-9607-3589514e8083/resource/0a58ef80-5ff8-4f47-af08-1abeac1fa1fe/download/473014_population_20230213.xlsx
+      format: XLSX
+      license: cc-by-40-intl
+      modified: '2023-02-16'
 - id: chiban
   dataset: municipal_chiban
   table: parcel_numbers
