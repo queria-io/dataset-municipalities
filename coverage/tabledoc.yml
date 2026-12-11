@@ -10,6 +10,8 @@ description:
     - coverages: 自治体 × 項目の段階（0 ファイルが見つからない、1 定義書と違う箇所がある、2 共通コードだけが定義書と違う、3 共通コードまで埋まっている）
     - issues: ファイルごとの定義書との違い。文言はラベルごとに決まっています
     - labels: 定義書との違いのラベルと文言、Queria が直せるか
+    - directory: 全国の自治体のオープンデータの掲載先と登録情報
+    - catalog_items、catalog_item_discovery: 31項目の定義と、カタログのデータセット名に基づく公開状況の調査
 
     段階は公開されたファイルで決め、Queria が直したあとの行では決めません。直したあとの行は、項目ごとのデータセット（municipal_aed など）にあります。このデータセットは、都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
 
@@ -20,6 +22,8 @@ description:
     - coverages: the stage by municipality and item (0: file not found, 1: differs from the specification, 2: only the common codes differ from the specification, 3: common codes are also filled in)
     - issues: the differences from the specification for each file. The wording is fixed for each label
     - labels: the labels and wording of the differences from the specification, and whether Queria can correct them
+    - directory: open data websites and registration details for all Japanese local governments
+    - catalog_items and catalog_item_discovery: the 31 item definitions and an inventory based on catalogue dataset titles
 
     The stage is decided by the published file, not by the rows after Queria's corrections. The corrected rows are in the dataset of each item (such as municipal_aed). This dataset is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 

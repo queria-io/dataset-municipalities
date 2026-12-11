@@ -102,6 +102,13 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 open_data_coverage は、`coverage` スキーマに `coverages`（市区町村×項目の段階）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
+`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と `coverage/reference/directory.json` を読みます。登録情報の出典と基準日は同 JSON に記録しています。
+
+`coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
+
+月次の Apply と手動実行ではカタログの調査を更新します。カタログを取得できなかった市区町村や、取得したデータセットを団体に対応付けられなかった市区町村は、前回の測定結果と測定日を引き継ぎます。初回集計の基準日と測定方法は `coverage/reference/catalog-discovery.json` に記録しています。
+
+
 入間市の地番参考図は、[入間市 地番図情報](https://opendata.pref.saitama.lg.jp/datasets/3366)を Queria が加工したものです。2026年12月10日に公式ZIPの境界線361,387本、地番注記116,893本を検証しました。境界線を閉じてできた116,295面から、未閉合の線が内部になく、線で表した注記全体が収まり、町字・数字地番が一意に対応する105,255筆を収録します。法務省の公開図との位置・地番の対応を確認できなかった5筆は収録対象外です。
 
 原典の座標は法務省の測量成果との比較でJGD2000平面直角第IX系に整合しました。Queria は国土地理院「平成23年（2011年）東北地方太平洋沖地震」の補正パラメータ Ver.4.0.0 を使い、JGD2011へ補正してから経緯度に変換しました。収録対象のうち法務省の測量成果と町字・地番が双方一意に対応する4,369筆は、法務省の代表点が全件で対応する筆の内側でした。2026年地価公示23地点と地価調査12地点も、地番で対応付けた筆の内側でした。[国土地理院の補正パラメータ](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html) [法務省 登記所備付地図データ（入間市）](https://www.geospatial.jp/ckan/dataset/aigid-moj-11225) [地価公示](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html) [地価調査](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L02-2026.html)

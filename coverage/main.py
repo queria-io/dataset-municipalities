@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import published, registry  # noqa: E402
+from municipalities import directory, published, registry  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -41,11 +41,13 @@ def copy_reference(con: duckdb.DuckDBPyConnection) -> None:
     # Every prefecture and municipality in Japan; dataset is set only for the ones built
     built = {m["lg_code"] for m in registry.targets()}
     con.execute("CREATE TABLE municipality (lg_code VARCHAR, name VARCHAR, prefecture VARCHAR, level VARCHAR, dataset VARCHAR)")
+    names = registry.names()
     con.executemany("INSERT INTO municipality VALUES (?, ?, ?, ?, ?)",
                     [[n["lg_code"], n["name"], n["prefecture"],
                       "prefecture" if registry.is_prefecture(n["lg_code"]) else "municipality",
                       (n["dataset"] or None) if n["lg_code"] in built else None]
-                     for n in registry.names()])
+                     for n in names])
+    directory.copy_directory(con, BUILD, names)
     for table in ("item", "label", "municipality"):
         con.execute(f"COPY {table} TO '{BUILD}/{table}.parquet' (FORMAT parquet)")
 
