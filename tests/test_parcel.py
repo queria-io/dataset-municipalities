@@ -285,7 +285,19 @@ def test_polygons_are_chosen_over_label_points():
     ([140.02, 36.0], "exactly one parcel"),
     ([140.021, 36.005], "same parcel"),
 ])
-def test_parcel_numbers_join_by_strict_point_containment(extra_label, error):
+def test_parcel_numbers_join_by_strict_point_containment(extra_label, error, monkeypatch):
+    import numpy as np
+    import shapely
+
+    from_wkt = shapely.from_wkt
+
+    def read_wkt(values):
+        # Large inputs must not be converted to a fixed-width Unicode array.
+        assert isinstance(values, np.ndarray) and values.dtype == np.dtype(object)
+        return from_wkt(values)
+
+    monkeypatch.setattr(shapely, "from_wkt", read_wkt)
+
     def feature(geometry_type, coordinates, **properties):
         return {"geometry": {"type": geometry_type, "coordinates": coordinates}, "properties": properties}
 

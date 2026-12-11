@@ -1144,9 +1144,10 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     skip_undecodable = layout.get("skip_undecodable_dbf", False)
     valid_geometries = None
     if layout.get("skip_invalid_geometry") or layout.get("require_valid_source_geometry"):
+        import numpy as np
         import shapely
 
-        shapes = shapely.from_wkt([value or None for value in wkt])
+        shapes = shapely.from_wkt(np.asarray([value or None for value in wkt], dtype=object))
         shape_types = shapely.get_type_id(shapes)
         polygons = (shape_types == shapely.GeometryType.POLYGON) | (shape_types == shapely.GeometryType.MULTIPOLYGON)
         valid_geometries = polygons & shapely.is_valid(shapes) & ~shapely.is_empty(shapes)
@@ -1234,11 +1235,14 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
                     "地番": value, "形状": shape,
                     "_fixes": fixes})
     if layout.get("point_layer"):
+        import numpy as np
         import shapely
 
         if not all(r["町字"] and r["形状"] for r in out):
             raise ValueError("A numbered parcel has no town or shape")
-        if not shapely.is_valid(shapely.from_wkt([r["形状"] for r in out])).all():
+        # NumPy would otherwise size every string slot for the longest WKT.
+        shapes = shapely.from_wkt(np.asarray([r["形状"] for r in out], dtype=object))
+        if not shapely.is_valid(shapes).all():
             raise ValueError("A numbered parcel has invalid geometry")
     changed = sum("chiban_format" in r["_fixes"] for r in out)
     if changed:
