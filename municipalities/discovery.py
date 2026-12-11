@@ -1,0 +1,166 @@
+"""Measure the 31 standard items from complete catalogue title listings."""
+
+import json
+import logging
+import re
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from urllib.parse import urlencode
+
+from municipalities import site
+
+log = logging.getLogger(__name__)
+
+# These are the catalogues in the initial inventory. The host aliases are the
+# public front ends of the same catalogues, not separate sources.
+PORTALS = (
+    ("data.bodik.jp", "https://data.bodik.jp/api/3/action/package_search", "ckan", 500),
+    ("www.harp.lg.jp", "https://www.harp.lg.jp/opendata/api/package_search", "shirasagi", 500),
+    ("opendata.pref.saitama.lg.jp", "https://opendata.pref.saitama.lg.jp/ckan_api/package_search", "dataeye", 100),
+    ("opendata.pref.shizuoka.jp", "https://opendata.pref.shizuoka.jp/api/package_search", "shirasagi", 500),
+    ("opendata.pref.aomori.lg.jp", "https://opendata.pref.aomori.lg.jp/api/package_search", "shirasagi", 500),
+    ("miyagi.dataeye.jp", "https://miyagi.dataeye.jp/ckan_api/package_search", "dataeye", 100),
+    ("hiroshima-opendata.dataeye.jp", "https://hiroshima-opendata.dataeye.jp/ckan_api/package_search", "dataeye", 100),
+    ("opendata.pref.tokushima.lg.jp", "https://opendata.pref.tokushima.lg.jp/api/package_search", "shirasagi", 500),
+    ("shimane-opendata.jp", "https://shimane-opendata.jp/ckan_api/package_search", "dataeye", 100),
+    ("catalog.data.metro.tokyo.lg.jp", "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search", "ckan", 500),
+    ("yamaguchi-opendata.jp", "https://yamaguchi-opendata.jp/ckan/api/3/action/package_search", "ckan", 500),
+    ("iwate.dataeye.jp", "https://iwate.dataeye.jp/ckan_api/package_search", "dataeye", 100),
+)
+ALIASES = {"odcs.bodik.jp": "data.bodik.jp"}
+
+
+def portal_host(url: str) -> str:
+    host = site.host(url)
+    return ALIASES.get(host, host)
+
+
+def measurement_sites(baseline: list[dict], sites: list[dict]) -> list[dict]:
+    """Use reconciled links, retaining active established measurement scope.
+
+    Government information pages can sit alongside the API-backed catalogue.
+    A new link on its own extends the measurement scope only if we know which
+    catalogue API lists its items. Active original links still count even
+    when their host cannot be queried.
+    """
+    supported = {portal[0] for portal in PORTALS}
+    baseline_urls = {link["url"] for link in baseline}
+    return [
+        link for link in sites
+        if link["url"] in baseline_urls or portal_host(link["url"]) in supported
+    ]
+
+
+def collect(endpoint: str, page_size: int) -> list[dict]:
+    rows = []
+    seen = set()
+    expected = None
+    for _ in range(500):
+        url = endpoint + "?" + urlencode({"rows": page_size, "start": len(rows)})
+        # The shared reader obeys robots.txt, spaces requests to each origin and
+        # returns no body on refusal or exception. Stop this portal on failure.
+        body = site.get_bytes(url, limit=50_000_000, same_origin=True)
+        if not body:
+            raise ValueError("catalogue could not be read")
+        response = json.loads(body)
+        result = response.get("result", response)
+        batch, total = result.get("results"), result.get("count")
+        if (response.get("success") is False or not isinstance(batch, list)
+                or type(total) is not int or total <= 0):
+            raise ValueError("catalogue did not return results and a positive count")
+        if expected is not None and expected != total:
+            raise ValueError("catalogue count changed during pagination")
+        expected = total
+        ids = {row.get("id") for row in batch}
+        if not batch or None in ids or len(ids) != len(batch) or seen.intersection(ids):
+            raise ValueError("catalogue returned an incomplete or repeated page")
+        seen.update(ids)
+        rows.extend(
+            {key: row[key] for key in ("name", "title", "groups", "organization") if key in row}
+            for row in batch
+        )
+        if len(rows) == total:
+            return rows
+        if len(rows) > total:
+            break
+    raise ValueError("catalogue pagination did not finish")
+
+
+def normalized(name: str) -> str:
+    return re.sub(r'[\s「」｢｣（）()]', '', re.sub(r'^(北海道|東京都|(?:京都|大阪)府|.{2,3}県)', '', name))
+
+
+def title_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dict[str, str]):
+    for row in rows:
+        if kind == "shirasagi":
+            title = row.get("name") or ""
+            organization_names = (g.get("name") or "" for g in row.get("groups") or [])
+            code = next((match for org in organization_names for part in org.split("/")
+                         if (match := names.get(normalized(part)))), None)
+        else:
+            title = row.get("title") or ""
+            organization = row.get("organization") or {}
+            if kind == "ckan":
+                org = organization.get("name") or ""
+                # The Digital Agency codes are either five digits or six
+                # digits including the check digit. Tokyo also prefixes "t".
+                if re.fullmatch(r"t13[0-9]{4}", org):
+                    org = org[1:]
+                code = codes.get(org[:5]) if re.fullmatch(r"[0-9]{5,6}", org) else None
+                if len(org) == 6 and code != org:
+                    code = None
+            else:
+                code = names.get(normalized(organization.get("title") or ""))
+        if code and title:
+            yield code, title
+
+
+def classify(title: str, items: list[dict]) -> set[int]:
+    return {
+        item["no"] for item in items
+        if any(word in title for word in item["keywords"])
+        and not any(word in title for word in item["excludes"])
+    }
+
+
+def refresh(directory: list[dict], registry: list[dict], items: list[dict]) -> dict[str, tuple[list[int], str]]:
+    # Avoid treating shared catalogues that cannot be mapped to an organization
+    # as an observed absence. Only known public front ends participate.
+    sites = {
+        row["code"]: {portal_host(link["url"]) for link in row["sites"]}
+        for row in directory
+        if row["code"][2:5] != "000" and row["sites"]
+    }
+    hosts = set().union(*sites.values())
+    codes = {row["lg_code"][:5]: row["lg_code"] for row in registry if row["lg_code"][2:5] != "000"}
+    municipalities = [row for row in registry if row["lg_code"][2:5] != "000"]
+    name_counts = Counter(normalized(row["name"]) for row in municipalities)
+    names = {normalized(row["name"]): row["lg_code"] for row in municipalities
+             if name_counts[normalized(row["name"])] == 1}
+    titles = defaultdict(set)
+    observed_hosts = defaultdict(set)
+
+    def read(portal):
+        host, endpoint, kind, page_size = portal
+        try:
+            rows = list(title_by_code(collect(endpoint, page_size), kind, codes, names))
+            if not rows:
+                raise ValueError("no local government codes could be matched")
+            return host, rows
+        except (ValueError, TypeError, AttributeError) as error:
+            log.warning("%s: catalog discovery not updated (%s)", host, error)
+            return host, []
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for host, rows in pool.map(read, [portal for portal in PORTALS if portal[0] in hosts]):
+            for code, title in rows:
+                if host in sites.get(code, ()):
+                    observed_hosts[code].add(host)
+                    titles[code].update(classify(title, items))
+
+    measured_at = datetime.now(UTC).date().isoformat()
+    return {
+        code: (sorted(titles[code]), measured_at)
+        for code, row_hosts in sites.items() if row_hosts <= observed_hosts[code]
+    }

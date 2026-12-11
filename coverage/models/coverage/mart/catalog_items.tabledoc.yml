@@ -1,0 +1,18 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: カタログ調査の31項目
+  en: The 31 items of the catalogue inventory
+description:
+  ja: 自治体標準オープンデータセットの31項目と、カタログ上のデータセット名を集計するための語です。
+  en: The 31 standard items and the keywords used to count datasets by catalogue title.
+columns:
+  - name: ods_no
+    title: 自治体標準オープンデータセットの項目番号
+  - name: name
+    title: 項目名
+  - name: book
+    title: データ項目定義書の記号
+  - name: keywords
+    title: 照合するキーワード
+  - name: excludes
+    title: 除外するキーワード

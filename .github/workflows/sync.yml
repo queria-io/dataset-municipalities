@@ -71,7 +71,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       directory: coverage
-      timeout_minutes: 30
+      mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'refresh-discovery' || '' }}
+      timeout_minutes: 45
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
