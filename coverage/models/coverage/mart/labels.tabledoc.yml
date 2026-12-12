@@ -16,6 +16,11 @@ columns:
     title: ラベルのコード
   - name: text
     title: 文言
+  - name: fix
+    title: 直し方
+    description:
+      ja: 自治体がファイルをどう直せばこの違いが無くなるか。{column} には列名が入ります
+      en: How the municipality can change the file so that the difference goes away. {column} is filled with the column name
   - name: fixable
     title: Queria が直せるか
   - name: requirement
