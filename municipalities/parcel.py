@@ -247,6 +247,8 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
     from shapely.geometry import shape
 
     shapes = [shape(g) if g and g.get("coordinates") else None for g in geometries]
+    if grid_size := layout.get("source_coordinate_grid"):
+        shapes = shapely.set_precision(shapes, grid_size, mode="pointwise")
     source = pyproj.CRS.from_user_input(crs)
     target = pyproj.CRS.from_epsg(4326)
     transform = (None if source.equals(target, ignore_axis_order=True)
@@ -996,7 +998,9 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_from_chiban splits a town name immediately followed by a numeric parcel number.
     A source with self-touching rings can set repair_self_touching_rings in its layout.
     require_valid_source_geometry excludes unrepaired invalid inputs even if projection makes them valid.
-    shapefile_batch_size limits memory for a single explicitly named polygon Shapefile."""
+    shapefile_batch_size limits memory for a single explicitly named polygon Shapefile.
+    shapefile_zero_width_text_fields lists empty DBF descriptors to remove in batch mode.
+    source_coordinate_grid rounds vertices in the source CRS before validation and projection."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
     names = [c["name"] for c in item["columns"]]
@@ -1033,6 +1037,27 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     return _judge_records(names, data, publisher, crs, layout, selected)
 
 
+def _remove_zero_width_dbf_fields(path: Path, names: list[str]) -> None:
+    """Remove named, empty descriptors from an extracted DBF, keeping all record bytes."""
+    data = path.read_bytes()
+    header_size, record_size = struct.unpack_from("<HH", data, 8)
+    if not 33 <= header_size <= len(data) or (header_size - 33) % 32 or data[header_size - 1] != 13:
+        raise ValueError("Unexpected DBF header")
+    keep = []
+    for offset in range(32, header_size - 1, 32):
+        field = data[offset:offset + 32]
+        if field[11] == ord("C") and field[16] == 0:
+            name = field[:11].split(b"\0", 1)[0]
+            if any(name == expected.encode("cp932") or name == expected.encode("utf-8") for expected in names):
+                continue
+        keep.append(field)
+    if (header_size - 33) // 32 - len(keep) != len(names) or 1 + sum(field[16] for field in keep) != record_size:
+        raise ValueError("Unexpected empty fields or record size in DBF")
+    header = bytearray(data[:32])
+    struct.pack_into("<H", header, 8, 33 + 32 * len(keep))
+    path.write_bytes(bytes(header) + b"".join(keep) + data[header_size - 1:])
+
+
 def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher: str, crs: str,
                               layout: dict, names: list[str]) -> Result:
     import shapefile
@@ -1046,6 +1071,8 @@ def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher:
     if len(paths) != 1 or paths[0].suffix.lower() != ".shp":
         raise ValueError(f"Expected one polygon Shapefile for {layer!r}")
     path = paths[0]
+    if empty_fields := layout.get("shapefile_zero_width_text_fields"):
+        _remove_zero_width_dbf_fields(path.with_suffix(".dbf"), empty_fields)
     projection = _shapefile_projection(path)
     if not (projection or crs):
         raise ValueError("Shapefile batching requires a declared coordinate system")
