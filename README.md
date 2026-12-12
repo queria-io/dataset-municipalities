@@ -61,6 +61,8 @@ open_data_coverage は、都道府県・市区町村と項目のすべての組�
 
 状況は公開されたファイルで決めます。Queria が直したテーブルでは状況を変えません。ラベルが状況をどう決めるかは `labels.yml` の `effect` に書きます。値の欠け（`empty_code` など）と最終更新から 1 年以上（`stale`）は状況を変えず、`coverages` の `marks` にラベルのコードで並べます。取得できない（`unreachable`）と利用条件（`license_unknown` など）は、Queria が中身を読んでいないので状況をカタログに掲載にし、同じく `marks` に並べます。
 
+ラベルごとに、自治体がファイルをどう直せばその違いが無くなるかを `labels.yml` の `fix` に書き、open_data_coverage の `issues` の `fix` 列に出します。文言に差し込むのは列名だけです。
+
 状況は `municipalities/status.py` が open_data_coverage のビルドで導きます。使う事実は、自治体のデータセットの判定（`checks.coverage` と `checks.issue`）と、カタログの調査（`catalog_item_discovery`）です。カタログの調査は 31 項目のデータセット名だけを照らすので、項目番号の無い項目（地番参考図など）は、自治体のデータセットが探したときだけ「見つかっていません」になります。
 
 自治体のデータセットの `checks.coverage` には、次の段階も記録します。

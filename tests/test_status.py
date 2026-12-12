@@ -1,3 +1,5 @@
+import re
+
 import yaml
 
 from municipalities import status
@@ -86,3 +88,12 @@ def test_rows_cover_every_entity_and_item():
         ("013030", "aed", "unchecked", []),
         ("013030", "chiban", "unchecked", []),
     ]
+
+
+def test_every_label_that_shows_has_a_fix():
+    labels = yaml.safe_load((status.ROOT / "labels.yml").read_text())
+    for label in labels:
+        if label["effect"] != "none":
+            assert label.get("fix"), label["code"]
+            # Only the column name is in the issues table, so only it can be filled in
+            assert set(re.findall(r"\{(\w+)\}", label["fix"])) <= {"column"}, label["code"]
