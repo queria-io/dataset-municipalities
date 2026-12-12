@@ -5,27 +5,29 @@ title:
   en: Publication status of the Standard Open Dataset for Local Governments
 description:
   ja: |-
-    都道府県・市区町村が自治体標準オープンデータセットをどの段階で公開しているかを、項目ごとに判定した結果です。公開されたファイルを定義書と照らし、定義書との違いをラベルで記録しています。
+    都道府県・市区町村が自治体標準オープンデータセットをどのような状況で公開しているかを、項目ごとにまとめた結果です。公開されたファイルを定義書と照らし、定義書との違いをラベルで記録しています。
 
-    - coverages: 自治体 × 項目の段階（0 ファイルが見つからない、1 定義書と違う箇所がある、2 共通コードだけが定義書と違う、3 共通コードまで埋まっている）
+    - coverages: 自治体 × 項目の状況（まだ確かめていません、見つかっていません、カタログに掲載、文書で公開、表で公開（項目が異なる）、表で公開（そろえて使えます）、定義書どおり）
+    - statuses: 状況の一覧と文言
     - issues: ファイルごとの定義書との違い。文言はラベルごとに決まっています
     - labels: 定義書との違いのラベルと文言、Queria が直せるか
     - directory: 全国の自治体のオープンデータの掲載先と登録情報
     - catalog_items、catalog_item_discovery: 31項目の定義と、カタログのデータセット名に基づく公開状況の調査
 
-    段階は公開されたファイルで決め、Queria が直したあとの行では決めません。直したあとの行は、項目ごとのデータセット（municipal_aed など）にあります。このデータセットは、都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
+    状況は公開されたファイルとカタログの調査で決め、Queria が直したあとの行では決めません。直したあとの行は、項目ごとのデータセット（municipal_aed など）にあります。このデータセットは、都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。
 
     出典：各自治体が公開したオープンデータ（ファイルの URL は sources にあります）。Queria が作成したものです。
   en: |-
-    The result of determining, for each item, the stage at which each prefecture and municipality publishes the Standard Open Dataset for Local Governments. Published files are compared with the specification, and the differences from the specification are recorded as labels.
+    The status, for each item, in which each prefecture and municipality publishes the Standard Open Dataset for Local Governments. Published files are compared with the specification, and the differences from the specification are recorded as labels.
 
-    - coverages: the stage by municipality and item (0: file not found, 1: differs from the specification, 2: only the common codes differ from the specification, 3: common codes are also filled in)
+    - coverages: the status by municipality and item (not checked yet, not found, listed in a catalog, published as a document, published as a table with different columns, published as a table usable once aligned, as the specification says)
+    - statuses: the statuses and their wording
     - issues: the differences from the specification for each file. The wording is fixed for each label
     - labels: the labels and wording of the differences from the specification, and whether Queria can correct them
     - directory: open data websites and registration details for all Japanese local governments
     - catalog_items and catalog_item_discovery: the 31 item definitions and an inventory based on catalogue dataset titles
 
-    The stage is decided by the published file, not by the rows after Queria's corrections. The corrected rows are in the dataset of each item (such as municipal_aed). This dataset is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
+    The status is decided by the published file and the catalog survey, not by the rows after Queria's corrections. The corrected rows are in the dataset of each item (such as municipal_aed). This dataset is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
     Source: Open data published by each municipality (the URL of each file is in sources). Created by Queria.
 topics:

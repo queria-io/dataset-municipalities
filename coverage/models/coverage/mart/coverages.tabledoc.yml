@@ -1,17 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: 自治体 × 項目の段階
-  en: Stage by municipality and item
+  ja: 自治体 × 項目の状況
+  en: Status by municipality and item
 description:
   ja: |-
-    都道府県・市区町村と項目のすべての組について、公開されたファイルの段階を判定した結果です。1 行が 1 つの自治体の 1 つの項目です。段階は、ファイルを公開した自治体ごとに決めます。都道府県が公開したファイルは都道府県の行にあり、市区町村の段階には含めません。
+    都道府県・市区町村と項目のすべての組について、公開されたものの状況です。1 行が 1 つの自治体の 1 つの項目です。状況は、ファイルを公開した自治体ごとに決めます。都道府県が公開したファイルは都道府県の行にあり、市区町村の状況には含めません。
+
+    status の値と文言は statuses にあります。値の欠け、1 年以上の更新なし、取得できないことなどは状況を変えず、marks にラベルのコードで並べます。
+
+    stage は前の判定の段階で、status に移るまで残します。
 
     - 0: カタログにファイルが無い。未判定の組も 0 で、checked は false
     - 1: レコードの単位・項目の統一に定義書と違う箇所がある
     - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
     - 3: 定義書どおりで、共通コードも埋まっている
   en: |-
-    The result of determining the stage of the published file for every pair of a prefecture or municipality and an item. Each row is one item of one municipality. The stage is decided for each municipality that published the file. A file published by a prefecture is in the row of the prefecture and is not included in the stage of a municipality.
+    The status of what is published for every pair of a prefecture or municipality and an item. Each row is one item of one municipality. The status is decided for each municipality that published the file. A file published by a prefecture is in the row of the prefecture and is not included in the status of a municipality.
+
+    The values of status and their wording are in statuses. Missing values, no update for a year or more, a file that cannot be fetched and the like do not change the status; marks lists them as label codes.
+
+    stage is the stage of the earlier judgement, kept until status replaces it.
 
     - 0: The catalog has no file. Unchecked pairs also use 0 and have checked set to false
     - 1: The unit of records or the uniformity of items differs from the specification
@@ -30,6 +38,16 @@ columns:
     description: 都道府県は prefecture、市区町村は municipality
   - name: item
     title: 項目
+  - name: status
+    title: 状況
+    description:
+      ja: statuses の status のどれか
+      en: One of status in statuses
+  - name: marks
+    title: 目印
+    description:
+      ja: 状況を変えずに示すラベルのコード（labels の effect が unread か flag のもの）
+      en: Codes of labels shown without changing the status (labels whose effect is unread or flag)
   - name: stage
     title: 段階
   - name: stale

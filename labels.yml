@@ -4,131 +4,169 @@
 # （レコードの単位・項目の統一・共通コード・バージョン）。
 # 共通コードの違いは段階 2 と 3 を分け、それ以外の違いは段階 1 にする。
 # affects_stage が false のラベルは、段階の判定に使わない。
+# effect: 状況（statuses.yml）をどう決めるか。municipalities/status.py が使う。
+#   document  文書で公開されている
+#   different 定義書の必須の列がそろわない
+#   aligned   Queria が定義書の形にそろえた
+#   unread    Queria が中身を読んでいない（取得できない、利用条件）。状況はカタログに掲載にし、目印に出す
+#   flag      状況を変えず、目印に出す（値の欠け、更新、全国キーの作り方）
+#   none      状況を変えず、目印にも出さない
 - code: rows_before_header
   text: 見出しの前に表題などの行が {count} 行あります
   fixable: true
   requirement: レコードの単位
+  effect: aligned
 - code: total_row
   text: 合計の行が含まれています（{count} 行）
   fixable: true
   requirement: レコードの単位
+  effect: aligned
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fixable: true
   requirement: レコードの単位
+  effect: aligned
 - code: unreachable
   text: ファイルを取得できません（{present}）
   fixable: false
   requirement: 項目の統一
+  effect: unread
 - code: other_format
   text: 定義書の必須の列 {count} 列のうち {present} 列があります
   fixable: false
   requirement: 項目の統一
+  effect: different
 - code: missing_column
   text: 定義書の必須の列「{column}」がありません
   fixable: false
   requirement: 項目の統一
+  effect: different
 - code: renamed_column
   text: 列「{original}」は定義書では「{column}」です
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: date_format
   text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: number_format
   text: 「{column}」の数値に桁区切りのカンマが入っています（{count} 件）
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: empty_code
   text: 「{column}」の列が {count} 件空いています
   fixable: false
   requirement: 共通コード
+  effect: flag
 - code: missing_code
   text: 定義書の「{column}」の列がありません
   fixable: true
   requirement: 共通コード
+  effect: aligned
 - code: parcel_town_unmapped
   text: 原典から「{column}」を特定できない筆を {count} 件除きました
   fixable: false
   requirement: 項目の統一
+  effect: flag
 - code: parcel_dbf_undecodable
   text: 原典の「{column}」を復号できない筆を {count} 件除きました
   fixable: false
   requirement: 項目の統一
+  effect: flag
 - code: parcel_geometry_invalid
   text: 原典または座標変換後の「{column}」が無効で、補正できなかった筆を {count} 件除きました
   fixable: false
   requirement: 項目の統一
+  effect: flag
 - code: parcel_town_filled
   text: 過去の地番図で地番と形状が一致する筆の「{column}」を {count} 件補いました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: parcel_town_name_normalized
   text: 原典の「{column}」を自治体の公表表記に {count} 件そろえました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: invalid_lg_code
   text: 「{column}」に全国地方公共団体コードとして読めない値があります（{count} 件）
   fixable: true
   requirement: 共通コード
+  effect: aligned
 - code: latlng_swapped
   text: 緯度と経度が入れ替わっています（{count} 件）
   fixable: true
   requirement: 共通コード
+  effect: aligned
 - code: national_key_missing_id
   text: 「{column}」に空欄がある {count} 行は、原典の行の値から全国共通のキーを作りました
   fixable: true
   requirement: 共通コード
+  effect: flag
   affects_stage: false
 - code: national_key_duplicate_id
   text: 「{column}」の値の組み合わせが同じ {count} 行は、原典の行の値から全国共通のキーを作りました
   fixable: true
   requirement: 共通コード
+  effect: flag
   affects_stage: false
 - code: national_key_derived
   text: 定義書に行ごとの識別子の指定がないため、原典の行の値から全国共通のキーを作りました（{count} 行）
   fixable: true
   requirement: 共通コード
+  effect: none
   affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
   fixable: false
   requirement: バージョン
+  effect: flag
 # 地番参考図（chiban）だけで使うラベル。定義書が無いので、GIS のデータか・利用条件・地番と町字の列があるかを見る
 - code: not_vector
   text: '{original} で公開されています。GIS のデータ（Shapefile・GeoJSON）だと、筆の形と地番を取り込めます'
   fixable: false
   requirement: 項目の統一
+  effect: document
 - code: license_restricted
   text: 利用条件に「{original}」とあるため、Queria では取り込んでいません
   fixable: false
   requirement: 利用条件
+  effect: unread
 - code: no_crs
   text: ファイルに座標系の情報（.prj）がありません。Queria は {original} として読みました
   fixable: true
   requirement: 共通コード
+  effect: aligned
 - code: chiban_format
   text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角にそろえました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: parcel_ring_repaired
   text: 筆の輪郭に自己交差があります（{count} 件）。Queria は輪郭と面積を保って内側のリングを分離しました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: parcel_nested_shell_repaired
   text: 筆の輪郭に入れ子があります（{count} 件）。Queria は元の境界線を保ち、内側の輪郭を穴として扱いました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: parcel_degenerate_hole_removed
   text: 筆の内側の輪郭に、点が3種類未満で面積のないものがあります（{count} 件）。Queria は筆の外側の輪郭と面積を保って除きました
   fixable: true
   requirement: 項目の統一
+  effect: aligned
 - code: parcel_invalid_shape_excluded
   text: 原典の自己交差などで形状を確定できない筆を {count} 件除きました（{original}）
   fixable: false
   requirement: 項目の統一
+  effect: flag
 - code: license_unknown
   text: カタログの利用条件（{original}）からは取り込んでよいか分からないため、Queria では取り込んでいません
   fixable: false
   requirement: 利用条件
+  effect: unread

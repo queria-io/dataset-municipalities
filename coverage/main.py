@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import directory, published, registry  # noqa: E402
+from municipalities import directory, published, registry, status  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -37,9 +37,14 @@ def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
     labels = yaml.safe_load((ROOT / "labels.yml").read_text())
     con.execute("CREATE TABLE item (item VARCHAR, ods_no INTEGER, name VARCHAR)")
     con.executemany("INSERT INTO item VALUES (?, ?, ?)", [[i["id"], i.get("ods_no"), i["name"]] for i in items])
-    con.execute("CREATE TABLE label (label VARCHAR, text VARCHAR, fixable BOOLEAN, requirement VARCHAR)")
-    con.executemany("INSERT INTO label VALUES (?, ?, ?, ?)",
-                    [[x["code"], x["text"], x["fixable"], x["requirement"]] for x in labels])
+    con.execute("CREATE TABLE label (label VARCHAR, text VARCHAR, fixable BOOLEAN, requirement VARCHAR, effect VARCHAR)")
+    con.executemany("INSERT INTO label VALUES (?, ?, ?, ?, ?)",
+                    [[x["code"], x["text"], x["fixable"], x["requirement"], x["effect"]] for x in labels])
+    con.execute("CREATE TABLE status_definition (status VARCHAR, position INTEGER, text VARCHAR, text_en VARCHAR,"
+                " description VARCHAR, description_en VARCHAR)")
+    con.executemany("INSERT INTO status_definition VALUES (?, ?, ?, ?, ?, ?)",
+                    [[d["code"], n, d["text"], d["text_en"], d["description"], d["description_en"]]
+                     for n, d in enumerate(status.definitions(), 1)])
     # Every prefecture and municipality in Japan; dataset is set only for the ones built
     built = {m["lg_code"] for m in registry.targets()}
     con.execute("CREATE TABLE municipality (lg_code VARCHAR, name VARCHAR, prefecture VARCHAR, level VARCHAR, dataset VARCHAR)")
@@ -50,8 +55,36 @@ def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
                       (n["dataset"] or None) if n["lg_code"] in built else None]
                      for n in names])
     directory.copy_directory(con, BUILD, names, checks_date=checks_date)
-    for table in ("item", "label", "municipality"):
+    for table in ("item", "label", "status_definition", "municipality"):
         con.execute(f"COPY {table} TO '{BUILD}/{table}.parquet' (FORMAT parquet)")
+
+
+def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
+    """The status of every prefecture and municipality and item, from the checks and the catalog survey."""
+    items = registry.items(catalog_only=True)
+    effects = {x["code"]: x["effect"] for x in yaml.safe_load((ROOT / "labels.yml").read_text())}
+    checks = {(code, item): found for code, item, found in con.execute(
+        f"SELECT local_government_code, item, CAST(stage AS INTEGER) > 0 FROM '{BUILD}/checks_coverage.parquet'"
+    ).fetchall()}
+    issues: dict[tuple[str, str], set[str]] = {}
+    for code, item, label in con.execute(
+        f"SELECT local_government_code, item, label FROM '{BUILD}/checks_issue.parquet'"
+    ).fetchall():
+        issues.setdefault((code, item), set()).add(label)
+    discovery = {code: set(numbers) for code, numbers in con.execute(
+        "SELECT local_government_code, item_numbers FROM catalog_item_discovery"
+    ).fetchall()}
+    # The pairs whose checks were read, where the dataset had somewhere to look: its catalog, or the
+    # sources items.yml lists. A dataset with no catalog still writes a row for every item it applies.
+    portals = {t["lg_code"] for t in registry.targets() if t["portal"]}
+    sources = {(s["lg_code"], item["id"]) for item in items for s in item.get("sources", [])}
+    searched = {(code, item) for code, item in checks if code in portals or (code, item) in sources}
+    entities = [n["lg_code"] for n in registry.names()]
+    con.execute("CREATE TABLE status (local_government_code VARCHAR, item VARCHAR, status VARCHAR, marks VARCHAR[])")
+    con.executemany("INSERT INTO status VALUES (?, ?, ?, ?)", status.rows(
+        entities, items, effects, checks=checks, issues=issues, searched=searched, discovery=discovery,
+    ))
+    con.execute(f"COPY status TO '{BUILD}/status.parquet' (FORMAT parquet)")
 
 
 def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
@@ -184,6 +217,7 @@ def main() -> None:
         copy_cities(con)
         checks_date = date.today().isoformat()
     copy_reference(con, checks_date)
+    copy_statuses(con)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
         raise SystemExit("dbt build failed")

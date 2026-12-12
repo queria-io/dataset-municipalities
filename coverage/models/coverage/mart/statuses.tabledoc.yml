@@ -1,0 +1,26 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 状況
+  en: Statuses
+description:
+  ja: |-
+    自治体 × 項目の状況の一覧です。1 行が 1 つの状況で、position の順に、公開されたものが定義書に近づきます。
+
+    状況は、市区町村のデータセットが公開されたファイルを定義書と照らした結果（違いのラベル）と、カタログの調査で見つかったデータセット名から決めます。Queria が直したあとの行では決めません。ラベルが状況をどう決めるかは labels の effect にあります。
+  en: |-
+    The statuses of a municipality and an item. Each row is one status, and in the order of position the published data comes closer to the specification.
+
+    A status is decided from the result of comparing the published file with the specification in the municipality's dataset (the labels of differences) and from the dataset titles found in the catalog survey. It is not decided from the rows after Queria fixed them. How a label decides the status is in effect of labels.
+columns:
+  - name: status
+    title: 状況のコード
+  - name: position
+    title: 順番
+  - name: text
+    title: 文言
+  - name: text_en
+    title: 文言（英語）
+  - name: description
+    title: 説明
+  - name: description_en
+    title: 説明（英語）
