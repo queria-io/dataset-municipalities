@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
+from http.client import IncompleteRead
 
 from municipalities import site
 
@@ -86,8 +87,8 @@ def _fetch(url: str) -> bytes:
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
-        except OSError:
-            # Connection reset or closed without a response
+        except (OSError, IncompleteRead):
+            # Connection reset, closed without a response or interrupted mid-response
             if wait is None:
                 raise
             time.sleep(wait)
