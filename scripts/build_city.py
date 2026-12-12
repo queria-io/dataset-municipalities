@@ -82,7 +82,9 @@ def listed_source(entry: dict) -> catalog.Source:
 
 
 def download_parcel_input(entry: dict, format: str) -> bytes:
-    data = read.download(entry["url"], format)
+    if "download_url" in entry and not entry.get("sha256"):
+        raise ValueError(f"An alternate parcel download requires a checksum: {entry['url']}")
+    data = read.download(entry.get("download_url", entry["url"]), format)
     if "sha256" in entry and hashlib.sha256(data).hexdigest() != entry["sha256"]:
         raise ValueError(f"Parcel file checksum changed: {entry['url']}")
     return data
