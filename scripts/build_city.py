@@ -387,8 +387,13 @@ def main() -> None:
     labels = load_labels()
     today = date.today()
     BUILD.mkdir(exist_ok=True)
-    results = [(item, *judge_item(m, item, today)) for item in load_items() if registry.applies(item, m["lg_code"])]
+    results = []
+    for item in load_items():
+        if registry.applies(item, m["lg_code"]):
+            log.info("%s: checking source for %s", dataset, item["id"])
+            results.append((item, *judge_item(m, item, today)))
 
+    log.info("%s: comparing source IDs with the previous build", dataset)
     audit_previous_ids(dataset, results)
     sources, issues, coverage = [], [], []
     for item, source, result in results:
@@ -419,6 +424,7 @@ def main() -> None:
     write_parquet("checks_coverage", ["lg_code", "item", "stage", "stale", "url", "modified", "rows"],
                   coverage)
 
+    log.info("%s: copying municipal notices", dataset)
     copy_notices(m["lg_code"])
 
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
