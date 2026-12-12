@@ -84,6 +84,35 @@ def test_shapefile_batches_keep_record_order_and_sum_normalizations():
     assert [(issue.label, issue.count) for issue in batched.issues] == [("chiban_format", 2)]
 
 
+def test_shapefile_batches_drop_only_expected_empty_dbf_fields_and_round_source_coordinates():
+    fields = ["大字名", "表示地番"]
+    records = [["東", "12"]]
+    jittered = [[(x + 0.0000002, y - 0.0000002) for x, y in SQUARE[0]]]
+    original = shp_zip(fields, records, polygon=jittered)
+    modified = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(original)) as before, zipfile.ZipFile(modified, "w") as after:
+        for name in before.namelist():
+            data = before.read(name)
+            if name.endswith(".dbf"):
+                header = bytearray(data[:32])
+                header_size, = struct.unpack_from("<H", header, 8)
+                struct.pack_into("<H", header, 8, header_size + 32)
+                empty = bytearray(32)
+                empty[:4] = "小字".encode("cp932")
+                empty[11] = ord("C")
+                data = bytes(header) + bytes(empty) + data[32:]
+            after.writestr(name, data)
+
+    layout = {"layer": "fude", "shapefile_batch_size": 1, "shapefile_zero_width_text_fields": ["小字"],
+              "source_coordinate_grid": 0.001, "require_valid_source_geometry": True, "wkt_precision": 10}
+    standard = parcel.judge(ITEM, shp_zip(fields, records), "ZIP", "132152", layout={"wkt_precision": 10})
+    result = parcel.judge(ITEM, modified.getvalue(), "ZIP", "132152", layout=layout)
+    assert result == standard
+    with pytest.raises(ValueError, match="Unexpected empty fields"):
+        parcel.judge(ITEM, modified.getvalue(), "ZIP", "132152",
+                     layout=layout | {"shapefile_zero_width_text_fields": ["合番"]})
+
+
 def test_boundary_lines_exclude_unclosed_faces_and_repeated_lot_numbers():
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, "w") as z:

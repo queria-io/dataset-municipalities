@@ -1585,6 +1585,16 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - lg_code: '232262'
+      layer: 土地.筆界.一筆地
+      shapefile_batch_size: 1000
+      shapefile_zero_width_text_fields: [小字, 合番, 曾孫番]
+      town_code: 所在
+      chiban: [表示地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      source_coordinate_grid: 0.001
+      require_valid_source_geometry: true
+      wkt_precision: 10
     - lg_code: '232114'
       layer: Tochi
       shapefile_batch_size: 10000
