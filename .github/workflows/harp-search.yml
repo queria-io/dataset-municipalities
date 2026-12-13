@@ -1,0 +1,32 @@
+# One-off: search the Hokkaido portal's area search page of each municipality in harp-gap.csv
+name: Harp search
+
+on:
+  push:
+    branches: [claude/targets-search]
+    paths: [.github/workflows/harp-search.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: |
+          head -1 portals.csv > p && mv p portals.csv
+          cp harp-gap.csv catalogs.csv
+      - run: uv run python scripts/targets.py 2>&1 | tee harp-search.log
+      - run: mkdir -p harp-cache && cp build/targets/*.json harp-cache/
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898283+github-actions[bot]@users.noreply.github.com
+          git add harp-search.log harp-cache
+          git commit -m "chore: 北海道ポータルの地域検索の結果"
+          git pull -q --rebase && git push
