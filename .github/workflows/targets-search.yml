@@ -1,5 +1,5 @@
 # One-off: search every catalog and municipal open data page for item files (scripts/targets.py)
-# and commit what it adds to municipalities.csv, with the log, back to this branch.
+# in shards, and print what each shard found to its log (the cache of build/targets).
 name: Targets search
 
 on:
@@ -7,31 +7,44 @@ on:
     branches: [claude/targets-search]
     paths: [.github/workflows/targets-search.yml]
 
-permissions:
-  contents: write
-
 jobs:
   search:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
-      # The Hokkaido portal's top pages reach every town's files; those towns get area search pages by hand
-      - run: grep -v -e ',https://www.harp.lg.jp/opendata/,' -e ',https://www.harp.lg.jp/opendata/dataset/,' catalogs.csv > c && mv c catalogs.csv
-      - run: uv run python scripts/targets.py 2>&1 | tee targets.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: targets
-          path: |
-            build/targets
-            targets.log
-      - name: Commit the result
+      # Shard 0 searches the catalogs of portals.csv; every shard searches its share of the
+      # municipal pages, with the Hokkaido portal's area search pages in place of its top pages
+      - run: |
+          python3 - <<'PY'
+          import csv
+          shard, n = ${{ matrix.shard }}, 12
+          rows = [r for r in csv.DictReader(open("catalogs.csv"))
+                  if r["kind"] == "site" and r["url"].rstrip("/") not in
+                  ("https://www.harp.lg.jp/opendata", "https://www.harp.lg.jp/opendata/dataset")]
+          rows += list(csv.DictReader(open("harp-gap.csv")))
+          mine = [r for i, r in enumerate(rows) if i % n == shard]
+          with open("catalogs.csv", "w", newline="") as f:
+              w = csv.DictWriter(f, ["lg_code", "name", "kind", "url", "title", "via"], lineterminator="\n")
+              w.writeheader(); w.writerows(mine)
+          if shard:
+              head = open("portals.csv").readline()
+              open("portals.csv", "w").write(head)
+          print(len(mine), "pages")
+          PY
+      - run: uv run python scripts/targets.py
+      - name: What was found
         if: always()
         run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898283+github-actions[bot]@users.noreply.github.com
-          git add municipalities.csv targets.log
-          git commit -m "chore: targets.py の検索結果" && git push
+          python3 -c "
+          import json, pathlib
+          for f in sorted(pathlib.Path('build/targets').glob('*.json')):
+              print('CACHE', f.name, json.dumps(json.loads(f.read_text()), ensure_ascii=False))
+          "
+          git diff -U0 municipalities.csv | grep '^+[0-9]' || true
