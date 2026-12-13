@@ -88,6 +88,9 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
             if not city and org not in entry["organization"].split("|"):
                 entry["organization"] = "|".join(o for o in [*entry["organization"].split("|"), org] if o)
             source = catalog.choose(item, packages)
+            # A document taken when there is no table does not make the municipality a target
+            if source and "formats" not in item and source.format in catalog.DOCUMENT:
+                source = None
             entry["found"][item["id"]] = entry["found"].get(item["id"]) or (source and source.url)
     for entry in found.values():
         for item in items:

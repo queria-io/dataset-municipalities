@@ -116,3 +116,15 @@ def test_own_site_accepts_a_standard_filename_under_generic_link_text(monkeypatc
     monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
     item = {"id": "aed", "ods_no": 8, "keywords": ["AED設置箇所"], "excludes": ["廃止"]}
     assert [package.resources[0].url for package in catalog.packages("site+" + url, "", item)] == [named]
+
+
+def test_a_document_is_taken_when_there_is_no_table():
+    pdf = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("pdf", "d", "PDF", "2026-02-01")])
+    assert catalog.choose(ITEM, [pdf]).format == "PDF"
+    table = catalog.Package("2", "AED", "2025-01-01", "q", "", [catalog.Resource("csv", "c", "CSV", "2025-01-01")])
+    assert catalog.choose(ITEM, [pdf, table]).format == "CSV"
+
+
+def test_an_archive_is_not_taken_as_a_document():
+    archive = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("zip", "z", "ZIP", "2026-02-01")])
+    assert catalog.choose(ITEM, [archive]) is None
