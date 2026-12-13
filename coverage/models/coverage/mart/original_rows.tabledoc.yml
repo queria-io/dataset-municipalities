@@ -1,0 +1,27 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 判定したファイルの先頭の行
+  en: First rows of the judged files
+description:
+  ja: |-
+    都道府県・市区町村のデータセットで定義書と照らし合わせた表のファイル（CSV・Excel）の先頭 50 行を、読んだままの形で残したものです。1 行がファイルの 1 行で、見出しの前の行や見出しの行も含みます。列をそろえた後の行は、項目ごとのデータセット（municipal_aed など）にあります。
+  en: |-
+    The first 50 rows of each table file (CSV or Excel) judged against the specification in the datasets of the prefectures and municipalities, as they were read. Each row is one row of the file, including the rows before the header and the header itself. The aligned rows are in the dataset of each item (such as municipal_aed).
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: url
+    title: 判定したファイルの URL
+  - name: row_number
+    title: ファイルの行の番号
+    description:
+      ja: 1 から数えます
+      en: Counted from 1
+  - name: cells
+    title: セルの値
+    description:
+      ja: 左の列から順に、読んだままの文字列
+      en: The values from the leftmost column, as the strings that were read
