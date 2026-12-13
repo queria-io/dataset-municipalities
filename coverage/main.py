@@ -9,6 +9,7 @@
 COVERAGE_REUSE_PUBLISHED_CHECKS=1 で、FDL_WORKING にある公開済みの判定表を再利用する。
 """
 
+import json
 import logging
 import os
 import sys
@@ -110,6 +111,40 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
     return True
 
 
+READABILITY = {
+    "readability": "local_government_code VARCHAR, item VARCHAR, url VARCHAR, level INTEGER, score INTEGER,"
+                   " passed INTEGER, total INTEGER, not_run INTEGER, forced_zero BOOLEAN",
+    "readability_rule": "local_government_code VARCHAR, item VARCHAR, url VARCHAR, rule_id VARCHAR, level INTEGER,"
+                        " run BOOLEAN, passed BOOLEAN, severity VARCHAR, violations INTEGER",
+}
+
+
+def copy_readability(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str]]) -> None:
+    """The machine readability scores, from the tables given for each (a version built before scoring
+    has none). Written empty when there are none, so the models always have the columns."""
+    for table, schema in READABILITY.items():
+        con.execute(f"CREATE OR REPLACE TABLE {table} ({schema})")
+        for source in sources[table]:
+            con.execute(f"INSERT INTO {table} BY NAME SELECT * FROM {source}")
+        con.execute(f"COPY {table} TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
+        log.info("checks.%s: %d tables", table, len(sources[table]))
+
+
+def copy_rules(con: duckdb.DuckDBPyConnection) -> None:
+    """The machine readability rules, in the Digital Agency's words that harunobu ships with."""
+    import harunobu
+
+    path = Path(harunobu.__file__).parent / "resources" / "original_rule_descriptions.json"
+    rules = json.loads(path.read_text(encoding="utf-8"))
+    con.execute("CREATE TABLE readability_rule_definition (rule_id VARCHAR, level INTEGER, name VARCHAR,"
+                " description VARCHAR)")
+    con.executemany("INSERT INTO readability_rule_definition VALUES (?, ?, ?, ?)", [
+        [rule_id, int(rule["level"].removeprefix("Level")), rule["name"], rule["description"]]
+        for rule_id, rule in sorted(rules.items())
+    ])
+    con.execute(f"COPY readability_rule_definition TO '{BUILD}/readability_rule_definition.parquet' (FORMAT parquet)")
+
+
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
     cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
     tables = ("coverage", "issue", "source")
@@ -123,6 +158,9 @@ def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
         )
         con.execute(f"COPY ({union}) TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
         log.info("checks.%s: %d cities", table, len(cities))
+    scored = published.columns(con, "checks", tuple(READABILITY))
+    copy_readability(con, {table: [f"{city}.checks.{table}" for city in cities if (city, table) in scored]
+                           for table in READABILITY})
 
 
 
@@ -188,6 +226,11 @@ def export_published_checks(con: duckdb.DuckDBPyConnection) -> str:
     checks_date = previous_checks_date(con)
     for name, select in selections.items():
         con.execute(f"COPY ({select}) TO ? (FORMAT parquet)", [str(BUILD / f"checks_{name}.parquet")])
+    published_scores = published.columns(con, "coverage", ("readability", "readability_rules"))
+    copy_readability(con, {
+        table: [f"prior_checks.coverage.{name}"] if ("prior_checks", name) in published_scores else []
+        for table, name in zip(READABILITY, ("readability", "readability_rules"), strict=True)
+    })
     log.info("reusing published checks from %s", checks_date)
     return checks_date
 
@@ -220,6 +263,7 @@ def main() -> None:
         copy_cities(con)
         checks_date = date.today().isoformat()
     copy_reference(con, checks_date)
+    copy_rules(con)
     copy_statuses(con)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:

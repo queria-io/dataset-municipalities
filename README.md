@@ -76,6 +76,12 @@ open_data_coverage は、都道府県・市区町村と項目のすべての組�
 | 2 | 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う |
 | 3 | 定義書どおりで、共通コードも埋まっている |
 
+## 機械判読性の採点
+
+自治体のデータセットを作るときに、取得した CSV と Excel（.xlsx）のファイルを、デジタル庁の「行政データにおける機械可読性に関するルール」の判定ツール [harunobu](https://github.com/digital-go-jp/machine_readability_rule) で採点します（`municipalities/readability.py`）。harunobu のバージョンは `pyproject.toml` でコミットを指定して固定します。AI による補完は環境変数 `HARUNOBU_AI_DISABLED` で止めます。30 MB を超えるファイルと、harunobu が読めないファイルは採点しません。
+
+harunobu は実行できなかったルールをそのレベルの点から外すので、点の横に実行できなかったルールの数（`not_run`）を残します。シートや表が複数あるファイルでは、点は harunobu のとおり表ごとに減点した値で、ルールの数はファイル全体で 1 ルール 1 件と数えます。このルールの対象は国の行政機関で、地方公共団体は対象に入っていません。採点の結果は状況を変えません。
+
 ## 全国キー
 
 定義書のある22項目の標準テーブルでは、団体・項目の中で一意な元のIDを、そのまま行の識別に使えます。全国で照合するときは、公開元の6桁の団体コード、項目ID、元のIDを組み合わせた `national_key` を使います。たとえば大津市のAEDで元のIDが `001` なら、全国キーは `252018:aed:id:001` です。文字列として記録された元のIDは、先頭のゼロ、空白、記号も保持します。Excelで数値セルの表示形式だけにゼロ埋めがある場合は、セルに保存された数値を使います。複数の列で1行を識別する項目では、各列の値をURLエンコードしてからコロンでつなぎます。
@@ -131,6 +137,8 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 | `checks.source` | 項目ごとに判定したファイル |
 | `checks.issue` | ファイルの定義書との違い 1 件 |
 | `checks.coverage` | 項目ごとの段階 |
+| `checks.readability` | ファイルの機械判読性の 1 つのレベルの点 |
+| `checks.readability_rule` | ファイルが機械判読性の 1 つのルールを満たすか |
 
 open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項目の状況）、`statuses`（状況の一覧と文言）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 

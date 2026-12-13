@@ -18,6 +18,7 @@ dependencies = [
     "pypdf>=5",
     "py7zr>=1.1.4",
     "python-calamine>=0.10.0",
+    "harunobu",
 ]
 
 [dependency-groups]
@@ -28,6 +29,9 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+harunobu = { git = "https://github.com/digital-go-jp/machine_readability_rule", rev = "bf1ae3fd587528cd4390454cb2d9e3dccab86e1e" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
