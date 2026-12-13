@@ -1,0 +1,100 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 23区内 都道の路上工事
+  en: Roadworks on metropolitan roads in the 23 wards
+description:
+  ja: |-
+    東京都建設局が公表している、23 区内の都道で予定しているおもな路上工事の一覧です。1 行が 1 件の工事で、道路名・事業者・方向・起点と終点の住所・車線の制限・工事の内容と目的・工事の期間・作業の時間を持ちます。
+
+    - 一覧は 2 か月ごとに公表されます。period が公表の期間の始まりの月で、同じ工事が続く期間には毎回行があります。今の工事だけを見るときは period が最新の行に絞ってください
+    - 公表から外れた期間の一覧も残しています。同じ期間の一覧が差し替えられたときは、一番新しく取得したものの行です
+    - 起点・終点の座標は住所をアドレス・ベース・レジストリで照合したもので、丁目・町字の代表点です。工事の正確な場所ではありません。照合できない住所は空です
+    - 終点の住所が空の行は、起点の付近だけの工事です
+    - 作業の時間は 22:00〜6:00 のように日をまたぐことがあります。作業の時間が 2 つある工事は _2 の列にも値があります
+  en: |-
+    A list of the main roadworks planned on metropolitan roads in the 23 wards, published by the Bureau of Construction, Tokyo Metropolitan Government. Each row is one work, with the road name, the operator, the direction, the start and end addresses, the lane restriction, the type and purpose of the work, the period of the work, and the working hours.
+
+    - The list is published every two months. `period` is the first month of the published period, and a work that continues has a row in each period. To see only the current works, filter to the latest `period`
+    - Lists of periods no longer published are kept. When the list of the same period is replaced, the rows are from the one retrieved last
+    - The coordinates of the start and end are the addresses matched with the Address Base Registry, at the representative point of the chome or town. They are not the exact location of the work. They are empty when the address cannot be matched
+    - A row with an empty end address is a work only near the start
+    - Working hours can cross midnight, such as 22:00 to 6:00. A work with two working hours also has values in the `_2` columns
+topics:
+  - 東京都
+  - 道路
+  - 工事
+  - 路上工事
+  - 交通規制
+  - 車線規制
+sources:
+  - t000014
+columns:
+  - name: period
+    title: 公表の期間
+    description: 一覧の期間の始まりの月（YYYY-MM）。リソース名の「2026年12月～2027年1月」の始まり
+  - name: line_number
+    title: 行番号
+    description: 原本の CSV の行番号（見出しが 1 行目）
+  - name: road_name
+    title: 道路名
+  - name: operator_name
+    title: 事業者名
+    description: 工事をする事業者（東京電力・東京都水道局など）
+  - name: direction
+    title: 方向
+    description: 原典のまま（上・下・上下・内・外・内外・上中下など）
+  - name: start_address
+    title: 起点の住所
+    description: 区名から始まる住所（原典のまま）
+  - name: end_address
+    title: 終点の住所
+  - name: start_latitude
+    title: 起点の緯度
+    description: 起点の住所をアドレス・ベース・レジストリで照合した緯度
+  - name: start_longitude
+    title: 起点の経度
+  - name: start_geo_level
+    title: 起点の座標の粒度
+    description: 細かい順に residential_detail・residential_block・machiaza_detail・machiaza
+  - name: end_latitude
+    title: 終点の緯度
+  - name: end_longitude
+    title: 終点の経度
+  - name: end_geo_level
+    title: 終点の座標の粒度
+  - name: lane_restriction
+    title: 車線の制限
+    description: 原典の「制限車線数/現車線数」（全角の数字と斜線は半角にした）。「規制なし」は制限しない
+  - name: restricted_lanes
+    title: 制限する車線数
+    description: 「規制なし」は 0
+  - name: lanes
+    title: 今の車線数
+  - name: work_type
+    title: 工事の内容
+    description: 電気工事・水道工事・道路工事など
+  - name: purpose
+    title: 工事の目的
+  - name: start_month
+    title: 工事の開始月
+    description: 月の初日の日付。原典の年が下 2 桁のときは 2000 年代として読んだ
+  - name: end_month
+    title: 工事の終了月
+    description: 月の初日の日付
+  - name: start_time_1
+    title: 作業の開始時刻
+  - name: end_time_1
+    title: 作業の終了時刻
+  - name: start_time_2
+    title: 作業の開始時刻（2 つ目）
+  - name: end_time_2
+    title: 作業の終了時刻（2 つ目）
+  - name: source_url
+    title: 出典 URL
+    description: 行を取った CSV の URL
+  - name: source_sha256
+    title: 原本
+    description: 行を取った CSV の sha256。source_files の sha256
+primary_key:
+  - period
+  - line_number

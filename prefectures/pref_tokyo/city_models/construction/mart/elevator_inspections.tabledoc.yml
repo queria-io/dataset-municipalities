@@ -1,0 +1,96 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都営地下鉄のエレベーター点検・工事日程
+  en: Elevator inspection and work schedule of Toei Subway stations
+description:
+  ja: |-
+    東京都交通局が毎月公表している、都営地下鉄の各駅のエレベーターの点検・工事の日程です。1 行が 1 基のエレベーターの 1 回の点検で、路線・駅・エレベーター・停止階・設置場所・点検日と時間を持ちます。点検の時間はそのエレベーターを使えません。
+
+    - 毎月、同じ URL の一覧が翌月の分に差し替えられます。公表から外れた月の一覧も残しています
+    - railway_id・station_id は公共交通オープンデータ（ODPT）の路線・駅の ID の形（Toei.Asakusa など）です
+    - barrier_free_route は、ワンルート（駅の出入口からホームまで段差なく移動できる 1 つの経路）に対応したエレベーターかどうかです
+    - 更新工事で長い期間使えないエレベーターは inspection_date が空です。点検の時間は「終車」から「始発」までのこともあります
+    - 原典の緯度・経度は空のことが多いです
+  en: |-
+    The schedule of inspections and works of the elevators at each Toei Subway station, published monthly by the Bureau of Transportation, Tokyo Metropolitan Government. Each row is one inspection of one elevator, with the line, the station, the elevator, the floors served, the location, and the inspection date and hours. The elevator cannot be used during the inspection.
+
+    - Every month, the list at the same URL is replaced with that of the next month. Lists of months no longer published are kept
+    - `railway_id` and `station_id` follow the form of the railway and station IDs of the Open Data for Public Transportation (ODPT), such as Toei.Asakusa
+    - `barrier_free_route` tells whether the elevator is on the "one route", a step-free route from a station entrance to the platform
+    - An elevator out of use for a long time due to renewal work has an empty `inspection_date`. The inspection hours can be from the last train (終車) to the first train (始発)
+    - The latitude and longitude of the original are often empty
+topics:
+  - 東京都
+  - 都営地下鉄
+  - 駅
+  - エレベーター
+  - バリアフリー
+  - 点検
+sources:
+  - t000018
+columns:
+  - name: period
+    title: 公表の期間
+    description: 一覧の月（YYYY-MM）
+  - name: line_number
+    title: 行番号
+    description: 原本の CSV の行番号（見出しが 1 行目）
+  - name: railway_id
+    title: 路線 ID
+  - name: railway_code
+    title: 路線コード
+    description: A・I・S・E など
+  - name: railway_name
+    title: 路線名
+  - name: railway_name_en
+    title: 路線名（英語）
+  - name: station_id
+    title: 駅 ID
+  - name: station_code
+    title: 駅ナンバリング
+    description: A-02 など
+  - name: station_order
+    title: 駅の並び
+  - name: station_name
+    title: 駅名
+  - name: station_name_en
+    title: 駅名（英語）
+  - name: elevator_id
+    title: エレベーター ID
+    description: 駅ナンバリングと番号（A-02_01 など）
+  - name: floors
+    title: 停止階
+    description: 1F～B1F など
+  - name: location
+    title: 設置場所
+    description: A3地上出入口～改札口 など
+  - name: latitude
+    title: 緯度
+    description: 設置場所の緯度。原典で緯度と経度が逆の行は入れ替えた
+  - name: longitude
+    title: 経度
+  - name: weight_limit
+    title: 重量制限
+    description: 原典の値（項目定義書に単位の記載は無い）
+  - name: time_of_day
+    title: 点検の時間帯
+    description: 原典のまま（daytime など）
+  - name: inspection_date
+    title: 点検日
+    description: 更新工事で長い期間使えないときは空
+  - name: start_time
+    title: 点検の開始時刻
+    description: 10:00 のような時刻、または「終車」
+  - name: end_time
+    title: 点検の終了時刻
+    description: 16:00 のような時刻、または「始発」
+  - name: barrier_free_route
+    title: バリアフリー 1 ルート
+  - name: source_url
+    title: 出典 URL
+  - name: source_sha256
+    title: 原本
+    description: 行を取った CSV の sha256。source_files の sha256
+primary_key:
+  - period
+  - line_number

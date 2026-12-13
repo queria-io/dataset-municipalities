@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: road_works
+    access: public
+  - name: elevator_inspections
+    access: public
+  - name: source_files
+    access: public

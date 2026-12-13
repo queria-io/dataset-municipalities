@@ -1,0 +1,51 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 工事情報の原本ファイル
+  en: Original files of the construction information
+description:
+  ja: |-
+    road_works と elevator_inspections を作った CSV の一覧です。1 行が 1 つの原本で、取得した URL・カタログのページ・期間・取得日時と、ファイルの sha256 を持ちます。
+
+    - 原本はこのデータセットのアセットとして保存しています。sha256 の列からファイルを取得できます
+    - カタログに載るのは今の期間の CSV だけです。掲載から外れたファイルもこの一覧に残します
+    - 同じ URL のファイルが差し替えられたときは、sha256 ごとに行が分かれます。各テーブルは期間ごとに一番新しく取得した原本から作ります
+  en: |-
+    A list of the CSV files that `road_works` and `elevator_inspections` are built from. Each row is one original file, with the URL, the catalog page, the period, the retrieval time, and the sha256 of the file.
+
+    - The originals are stored as assets of this dataset. You can obtain a file by using the `sha256` column.
+    - The catalog lists only the CSV of the current period. Files no longer listed are kept in this list.
+    - When the file at the same URL is replaced, there is a separate row for each sha256. Each table is built from the original retrieved last for each period.
+topics:
+  - 原本
+  - CSV
+sources:
+  - t000014
+  - t000018
+columns:
+  - name: table_name
+    title: テーブル
+    description: road_works または elevator_inspections
+  - name: package_id
+    title: カタログのデータセット ID
+  - name: resource_name
+    title: リソース名
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: カタログのページの URL
+  - name: period
+    title: 期間
+    description: リソースの期間の始まりの月（YYYY-MM）
+  - name: sha256
+    title: 原本
+    description: ファイルの sha256。原本はアセットとして保存している
+    asset: true
+  - name: bytes
+    title: バイト数
+  - name: first_seen_at
+    title: 初めて取得した日時
+  - name: last_seen_at
+    title: 最後に掲載を確認した日時
+primary_key:
+  - source_url
+  - sha256

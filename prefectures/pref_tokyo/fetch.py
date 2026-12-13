@@ -1,9 +1,10 @@
-"""東京都の都だけのテーブル（city_models の catalog・childcare・hokenjo・stats・industry）の元のファイルを
+"""東京都の都だけのテーブル（city_models の catalog・childcare・construction・hokenjo・stats・industry）の元のファイルを
 data/ に取得する。main.py が build_city.py の前に実行する"""
 
 import logging
 
 from pipelines.childcare import download_childcare
+from pipelines.construction import download_construction
 from pipelines.ckan import download_catalog
 from pipelines.foreign_population import download_foreign_population
 from pipelines.geocode import geocode
@@ -68,6 +69,10 @@ def main() -> None:
     # 3. 都の保健所台帳（配布ページから CSV のリンクを解決）
     logger.info("hokenjo (保健所台帳)")
     download_hokenjo("data/hokenjo")
+
+    # 3b. 工事情報（路上工事の住所をジオコーディングするので、その前に取る）
+    logger.info("construction (工事情報)")
+    download_construction("data/construction")
 
     # 4. 住所のジオコーディング（ods と hokenjo が書いた NDJSON の住所を読む）
     logger.info("geocode (住所のジオコーディング)")

@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: stg_construction_road_works
+  - name: stg_construction_elevator_inspections
+  - name: stg_construction_source_files
