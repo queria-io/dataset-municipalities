@@ -25,3 +25,24 @@ def test_a_municipality_takes_any_file_of_its_organization(monkeypatch):
                         lambda portal, org, item: [package("split", "https://example.jp/split", "2026-02-01")])
     chiyoda = {"lg_code": "131016", "portal": "https://catalog.example.jp", "portal_organization": "t131016"}
     assert build_city.find(chiyoda, CHIBAN).resource_name == "split"
+
+
+AED = {"id": "aed", "keywords": ["AED"], "excludes": [], "columns": [{"name": "名称"}]}
+LABELS = {"document_only": {"requirement": "項目の統一"}, "not_vector": {"requirement": "項目の統一"}}
+
+
+def test_a_document_is_recorded_without_reading_it(monkeypatch):
+    pdf = catalog.Package("1", "AED", "2026-01-01", "https://example.jp/aed", "",
+                          [catalog.Resource("aed", "https://example.jp/aed.pdf", "PDF", "2026-01-01")])
+    monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: [pdf])
+    monkeypatch.setattr(build_city.read, "download", lambda *a: (_ for _ in ()).throw(AssertionError("downloaded")))
+    city = {"lg_code": "252018", "portal": "https://catalog.example.jp", "portal_organization": "o"}
+    source, result = build_city.judge_item(city, AED, None)
+    assert [(i.label, i.original) for i in result.issues] == [("document_only", "PDF")]
+    assert build_city.stage(source, result.issues, LABELS) == 0
+
+
+def test_a_parcel_map_in_pdf_keeps_its_stage():
+    source = catalog.Source("地番図", "地番図", "https://example.jp/a.pdf", "PDF", "", "https://example.jp", "")
+    issues = [build_city.judge.Issue("not_vector", original="PDF")]
+    assert build_city.stage(source, issues, LABELS) == 1

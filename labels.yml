@@ -147,6 +147,12 @@
   fixable: false
   requirement: バージョン
   effect: flag
+- code: document_only
+  text: '{original} で公開されています'
+  fix: CSV か Excel の表のファイルでも公開してください。定義書の様式で書くと、そのまま取り込めます
+  fixable: false
+  requirement: 項目の統一
+  effect: document
 # 地番参考図（chiban）だけで使うラベル。定義書が無いので、GIS のデータか・利用条件・地番と町字の列があるかを見る
 - code: not_vector
   text: '{original} で公開されています。GIS のデータ（Shapefile・GeoJSON）だと、筆の形と地番を取り込めます'

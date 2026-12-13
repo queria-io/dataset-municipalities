@@ -65,8 +65,9 @@ def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
     """The status of every prefecture and municipality and item, from the checks and the catalog survey."""
     items = registry.items(catalog_only=True)
     effects = {x["code"]: x["effect"] for x in yaml.safe_load((ROOT / "labels.yml").read_text())}
+    # A file was found when the row has its URL. A document keeps stage 0, so the stage cannot tell
     checks = {(code, item): found for code, item, found in con.execute(
-        f"SELECT local_government_code, item, CAST(stage AS INTEGER) > 0 FROM '{BUILD}/checks_coverage.parquet'"
+        f"SELECT local_government_code, item, url IS NOT NULL FROM '{BUILD}/checks_coverage.parquet'"
     ).fetchall()}
     issues: dict[tuple[str, str], set[str]] = {}
     for code, item, label in con.execute(

@@ -38,6 +38,11 @@ SHIRASAGI_HOSTS = {
     "dos-green-ci-tea.com",
 }
 READABLE = ("CSV", "XLSX", "XLS", "GEOJSON")
+# Formats that hold the item for people to read. Taken when the catalog has no readable file,
+# so the status shows the item is published as a document. ZIP, JSON and the like are not among them:
+# what they hold is not known without opening them. Nor is HTML: a catalog gives that format to
+# links to a description page or a map viewer as well.
+DOCUMENT = ("PDF", "DOCX", "DOC", "PNG", "JPG", "JPEG")
 
 
 @dataclass(frozen=True)
@@ -451,9 +456,10 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     # Finer areas first (item's prefer), then the newest
     newest = sorted(candidates, key=lambda p: p.modified, reverse=True)
     formats = tuple(item.get("formats", READABLE))
-    # An item that names its formats also takes a file in another format (a PDF), to judge it
+    # An item that names its formats also takes a file in any other format (a PDF), to judge it.
+    # Other items take a document when there is no readable file.
     anyway = tuple(sorted({r.format for p in candidates for r in p.resources} - set(formats)))
-    passes = (formats, anyway) if "formats" in item else (formats,)
+    passes = (formats, anyway) if "formats" in item else (formats, DOCUMENT)
     for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
         resource = _resource(package, wanted)
         if resource:

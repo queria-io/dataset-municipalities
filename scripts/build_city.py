@@ -269,6 +269,9 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
+    if source.format in catalog.DOCUMENT:
+        # Read by people, not judged against the columns
+        return source, judge.Result([judge.Issue("document_only", original=source.format)], names, [])
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         table = read.read(read.download(source.url, source.format), source.format)
@@ -288,6 +291,12 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
+
+
+def stage(source: catalog.Source | None, issues: list[judge.Issue], labels: dict[str, dict]) -> int:
+    """The stage of the item. A document taken when there was no table leaves it at 0."""
+    judged = source is not None and not any(i.label == "document_only" for i in issues)
+    return judge.stage(judged, issues, labels)
 
 
 def find(m: dict, item: dict) -> catalog.Source | None:
@@ -403,7 +412,7 @@ def main() -> None:
                             source.url, source.page_url, source.format, source.license, source.modified or None])
         issues += [[m["lg_code"], item["id"], i.label, i.column, text(i.count or None),
                     message(labels[i.label], i), text(i.fixed).lower()] for i in found]
-        coverage.append([m["lg_code"], item["id"], text(judge.stage(source is not None, found, labels)),
+        coverage.append([m["lg_code"], item["id"], text(stage(source, found, labels)),
                          text(any(i.label == "stale" for i in found)).lower(),
                          source and source.url, (source and source.modified) or None,
                          text(len(result.rows) if result else 0)])
