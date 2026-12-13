@@ -1,0 +1,48 @@
+name: Apply themes
+
+# 項目ごとに全市区町村の行をまとめたデータセット（themes/<dataset>、municipal_aed など）を作る。
+# 市区町村のデータセットは作らず、公開済みのものを読んで集める。
+# Apply (sync.yml) から分けているのは、main への push のたびに新しい Apply が前の Apply を
+# 止め、push の Apply では最後の themes まで届かないため。毎週の定期実行で、市区町村の
+# 公開版が変わればテーマのデータセットも 1 週間以内に追いつく。
+# テーマの作り方を変えた push と、手動でも動く。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - themes/**
+      - scripts/build_theme.py
+      - .github/workflows/themes.yml
+  schedule:
+    # 毎週月曜 06:00 JST
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: themes
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      themes: ${{ steps.themes.outputs.themes }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: themes
+        run: python3 scripts/groups.py | grep '^themes=' >> "$GITHUB_OUTPUT"
+
+  themes:
+    needs: plan
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: ${{ needs.plan.outputs.themes }}
+      timeout_minutes: 120
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

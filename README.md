@@ -30,7 +30,7 @@
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
-| `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分ける。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
+| `scripts/groups.py` | Apply が作る市区町村を 50 ずつの組に分け、themes.yml が作るテーマのデータセットを並べる。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
@@ -100,7 +100,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 50 ずつの組にして作り、最後にテーマのデータセットと open_data_coverage を作ります。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 50 ずつの組にして作り、最後に open_data_coverage を作ります。テーマのデータセットは別のワークフロー（`.github/workflows/themes.yml`）で、毎週月曜と、テーマの作り方を変えたときに、公開済みの市区町村のデータセットから作ります。push の Apply は次の push が来ると最後まで進まないので、テーマを分けて毎週作ることで、市区町村の公開版の更新が 1 週間以内に全国のテーブルに届きます。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
 
 `items/items.yml` に登録した地番図の配布ファイルを取得・処理できない場合や、処理結果が 0 件の場合は、その自治体のビルドを停止します。公開済みの地番図は、次にビルドと公開が成功するまで参照できます。
 

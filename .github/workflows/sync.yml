@@ -1,6 +1,7 @@
 name: Apply
 
-# 市区町村ごとのデータセット (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage と項目ごとのデータセットを作る。
+# 市区町村ごとのデータセット (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage を作る。
+# 項目ごとのデータセット (themes/<dataset>) は themes.yml が毎週作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
 # 市区町村は数百あり matrix の上限 (256) を超えるので、50 ずつの組にして 1 つの job で順に作る。
 
@@ -22,7 +23,6 @@ jobs:
     outputs:
       groups: ${{ steps.cities.outputs.groups }}
       local: ${{ steps.cities.outputs.local }}
-      themes: ${{ steps.cities.outputs.themes }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -73,19 +73,5 @@ jobs:
       directory: coverage
       mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'refresh-discovery' || '' }}
       timeout_minutes: 45
-    secrets:
-      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-
-  themes:
-    needs: [plan, city]
-    # 項目ごとに全市区町村の行をまとめたデータセット（themes/<dataset>）
-    if: ${{ !cancelled() }}
-    permissions:
-      contents: read
-      id-token: write
-    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
-    with:
-      directory: ${{ needs.plan.outputs.themes }}
-      timeout_minutes: 60
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
