@@ -354,6 +354,8 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     # Several organizations: the catalog is searched once and the packages kept by publisher
     packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
+    if catalog.kind(m["portal"]) == "site":
+        packages = catalog.owned_by(m["lg_code"], packages)
     if registry.is_prefecture(m["lg_code"]):
         # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
         theirs = {s.get("page_url") for s in item.get("sources", [])}
