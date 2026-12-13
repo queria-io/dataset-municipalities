@@ -22,11 +22,19 @@ jobs:
           cp harp-gap.csv catalogs.csv
       - run: uv run python scripts/targets.py 2>&1 | tee harp-search.log
       - run: mkdir -p harp-cache && cp build/targets/*.json harp-cache/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harp
+          path: |
+            build/targets
+            harp-search.log
       - name: Commit the result
         if: always()
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898283+github-actions[bot]@users.noreply.github.com
+          git checkout -- portals.csv catalogs.csv
           git add harp-search.log harp-cache
           git commit -m "chore: 北海道ポータルの地域検索の結果"
           git pull -q --rebase && git push
