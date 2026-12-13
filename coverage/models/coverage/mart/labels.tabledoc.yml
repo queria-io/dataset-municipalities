@@ -16,7 +16,17 @@ columns:
     title: ラベルのコード
   - name: text
     title: 文言
+  - name: fix
+    title: 直し方
+    description:
+      ja: 自治体がファイルをどう直せばこの違いが無くなるか。{column} には列名が入ります
+      en: How the municipality can change the file so that the difference goes away. {column} is filled with the column name
   - name: fixable
     title: Queria が直せるか
   - name: requirement
     title: 4 要件のどれか
+  - name: effect
+    title: 状況への効き方
+    description:
+      ja: document は文書で公開、different は表で公開（項目が異なる）、aligned は表で公開（そろえて使えます）にします。unread は Queria が中身を読んでいないので、カタログに掲載にして目印に出します。flag は状況を変えずに目印に出し、none は目印にも出しません
+      en: document makes the status published as a document, different published as a table with different columns, and aligned published as a table usable once aligned. unread means Queria did not read the content, so the status is listed in a catalog and the label is shown as a mark. flag is shown as a mark without changing the status, and none is not shown
