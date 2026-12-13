@@ -1,0 +1,31 @@
+# One-off: the area numbers of the Hokkaido open data portal's search form, for area search pages
+name: Harp areas
+
+on:
+  push:
+    branches: [claude/targets-search]
+    paths: [.github/workflows/harp-areas.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  areas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSL 'https://www.harp.lg.jp/opendata/dataset/search/' -o harp.html
+          python3 -c "
+          import re, html
+          s = open('harp.html', encoding='utf-8').read()
+          sel = re.search(r'<select[^>]*area_id[^>]*>(.*?)</select>', s, re.S)[1]
+          for v, t in re.findall(r'<option[^>]*value=\"(\d+)\"[^>]*>([^<]*)</option>', sel):
+              print(v, html.unescape(t).strip(), sep='\t')
+          " > harp-areas.tsv
+          wc -l harp-areas.tsv
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898283+github-actions[bot]@users.noreply.github.com
+          git pull -q --rebase || true
+          git add harp-areas.tsv && git commit -m "chore: 北海道ポータルの地域番号" && git push
