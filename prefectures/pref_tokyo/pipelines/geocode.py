@@ -1,6 +1,6 @@
 """住所を ABR（アドレス・ベース・レジストリ）でジオコーディングする。
 
-EXTRA_ADDRESS_FILES（保健所台帳）の住所を abr-geocoder に通し、結果を
+EXTRA_ADDRESS_FILES（保健所台帳・路上工事）の住所を abr-geocoder に通し、結果を
 (組織コード, 住所) 単位で data/geocode/addresses.ndjson に出力する。
 city_models/hokenjo/raw/raw_geocode.sql がこれを読む。hokenjo の台帳は緯度経度を持たないので、
 座標はここだけから来る。
@@ -102,6 +102,7 @@ GEOCODED_DATASETS: list[str] = []
 EXTRA_ADDRESS_FILES = [
     "data/hokenjo/food_establishment.ndjson",
     "data/hokenjo/sanitation_facility.ndjson",
+    "data/construction/addresses.ndjson",
 ]
 
 #: address 列を持たない種別と、代わりに連結する列。
