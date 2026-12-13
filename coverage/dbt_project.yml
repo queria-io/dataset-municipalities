@@ -4,6 +4,9 @@ profile: "open_data_coverage"
 model-paths: ["models"]
 macro-paths: ["../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+# 市区町村ごとに読む表があるので、行グループを小さくして団体コードの統計で読み飛ばせるようにする
+on-run-start:
+  - "CALL open_data_coverage.set_option('parquet_row_group_size', 4096)"
 vars:
   public_names: true
 models:
