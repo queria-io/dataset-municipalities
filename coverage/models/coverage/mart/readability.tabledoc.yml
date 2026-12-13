@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 機械判読性の点
+  en: Machine readability scores
+description:
+  ja: |-
+    都道府県・市区町村のデータセットで判定したファイルを、デジタル庁の「行政データにおける機械可読性に関するルール」の判定ツール harunobu で採点した結果です。1 行が 1 つのファイルの 1 つのレベルです。ルールごとの結果は readability_rules、ルールの名前と本文は readability_rule_definitions にあります。採点したのは CSV と Excel（.xlsx）のファイルで、AI による補完は使っていません。
+
+    harunobu は、実行できなかったルールをそのレベルの点から外します。not_run が多いファイルは、点が実際より高く出ることがあります。このルールの対象は国の行政機関で、地方公共団体は対象に入っていません。
+  en: |-
+    The result of scoring each file judged in the datasets of the prefectures and municipalities, with harunobu, the Digital Agency's checker of the machine readability rules for administrative data. Each row is one level of one file. The result for each rule is in readability_rules, and the name and text of each rule in readability_rule_definitions. CSV and Excel (.xlsx) files are scored, without the AI completion.
+
+    harunobu leaves the rules it could not run out of the level's score. A file with many rules in not_run may score higher than it should. The rules are for national government bodies and do not cover local governments.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: url
+    title: 採点したファイルの URL
+  - name: level
+    title: レベル
+    description:
+      ja: 1 から 3。1 は機械が読める形か、2 は値をそのまま使えるか、3 はほかのデータとつなげられるかを見ます
+      en: 1 to 3. Level 1 checks whether a machine can read the file, 2 whether the values can be used as they are, and 3 whether the data can be linked with other data
+  - name: score
+    title: 点
+    description:
+      ja: harunobu が付けた 100 点満点の点。harunobu はシートや表ごとに減点するので、表の多いファイルでは同じルールの違反を表の数だけ数えます。実行できたルールが無いときは空
+      en: The score out of 100 given by harunobu. harunobu takes points off for each sheet or table, so in a file with several tables a broken rule counts once for each table. Empty when no rule of the level ran
+  - name: passed
+    title: 満たしたルールの数
+    description:
+      ja: 実行できたすべての表で満たしたルールの数
+      en: The rules met in every table they ran on
+  - name: total
+    title: 実行できたルールの数
+    description:
+      ja: いずれかの表で実行できたルールの数。total と not_run を足すと、そのレベルのルールの数になります
+      en: The rules that ran on some table. total and not_run add up to the rules of the level
+  - name: not_run
+    title: 実行できなかったルールの数
+  - name: forced_zero
+    title: 致命的なルールを満たさず 0 点になったか

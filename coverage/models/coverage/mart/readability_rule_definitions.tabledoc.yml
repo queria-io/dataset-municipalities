@@ -1,0 +1,18 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 機械判読性のルール
+  en: Machine readability rules
+description:
+  ja: |-
+    デジタル庁の「行政データにおける機械可読性に関するルール」の各ルールです。1 行が 1 つのルールです。名前と本文は、判定ツール harunobu（https://github.com/digital-go-jp/machine_readability_rule）に同梱された原文のままです。
+  en: |-
+    The rules of the Digital Agency's machine readability rules for administrative data. Each row is one rule. The names and texts are the original Japanese ones that come with harunobu (https://github.com/digital-go-jp/machine_readability_rule).
+columns:
+  - name: rule_id
+    title: ルールの番号
+  - name: level
+    title: レベル
+  - name: name
+    title: ルールの名前
+  - name: description
+    title: ルールの本文

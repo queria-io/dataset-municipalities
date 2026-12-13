@@ -35,6 +35,7 @@ from municipalities import (
     parcel,
     published,
     read,
+    readability,
     registry,
     town_population,
 )
@@ -193,7 +194,10 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
-def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None, judge.Result | None]:
+def judge_item(m: dict, item: dict, today: date, files: dict[str, tuple[str, bytes]] | None = None,
+               ) -> tuple[catalog.Source | None, judge.Result | None]:
+    """The item's file and the result of judging it. files gets the bytes of a table file read here,
+    by item, for scoring its machine readability."""
     names = [c["name"] for c in item["columns"]]
     excluded = {e["lg_code"]: e for e in item.get("exclude", [])}
     if m["lg_code"] in excluded:
@@ -274,13 +278,16 @@ def judge_item(m: dict, item: dict, today: date) -> tuple[catalog.Source | None,
         return source, judge.Result([judge.Issue("document_only", original=source.format)], names, [])
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
-        table = read.read(read.download(source.url, source.format), source.format)
+        data = read.download(source.url, source.format)
+        table = read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if gsi_source and m["lg_code"] in listed:
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
+    if files is not None:
+        files[item["id"]] = (source.format, data)
     # The item's own earlier names (items.yml aliases) over the ones shared by every item
     aliases = load_aliases() | item.get("aliases", {})
     if gsi_source:
@@ -297,6 +304,23 @@ def stage(source: catalog.Source | None, issues: list[judge.Issue], labels: dict
     """The stage of the item. A document taken when there was no table leaves it at 0."""
     judged = source is not None and not any(i.label == "document_only" for i in issues)
     return judge.stage(judged, issues, labels)
+
+
+def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, tuple[str, bytes]]) -> None:
+    """checks.readability (a file and a level) and checks.readability_rule (a file and a rule)."""
+    levels, rules = [], []
+    for item, (format, data) in files.items():
+        score = readability.score(data, format)
+        if score is None:
+            continue
+        levels += [[lg_code, item, urls[item], text(x.level), text(x.score), text(x.passed), text(x.total),
+                    text(x.not_run), text(x.forced_zero).lower()] for x in score.levels]
+        rules += [[lg_code, item, urls[item], r.rule_id, text(r.level), text(r.run).lower(),
+                   text(r.passed).lower(), r.severity, text(r.violations)] for r in score.rules]
+    write_parquet("checks_readability", ["lg_code", "item", "url", "level", "score", "passed", "total",
+                                         "not_run", "forced_zero"], levels)
+    write_parquet("checks_readability_rule", ["lg_code", "item", "url", "rule_id", "level", "run", "passed",
+                                              "severity", "violations"], rules)
 
 
 def find(m: dict, item: dict) -> catalog.Source | None:
@@ -397,10 +421,14 @@ def main() -> None:
     today = date.today()
     BUILD.mkdir(exist_ok=True)
     results = []
+    files: dict[str, tuple[str, bytes]] = {}
     for item in load_items():
         if registry.applies(item, m["lg_code"]):
             log.info("%s: checking source for %s", dataset, item["id"])
-            results.append((item, *judge_item(m, item, today)))
+            results.append((item, *judge_item(m, item, today, files)))
+
+    log.info("%s: scoring machine readability", dataset)
+    write_readability(m["lg_code"], {item["id"]: source.url for item, source, _ in results if source}, files)
 
     log.info("%s: comparing source IDs with the previous build", dataset)
     audit_previous_ids(dataset, results)

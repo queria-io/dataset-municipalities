@@ -1,0 +1,38 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 機械判読性のルールごとの結果
+  en: Machine readability results by rule
+description:
+  ja: |-
+    都道府県・市区町村のデータセットで判定したファイルが、デジタル庁の「行政データにおける機械可読性に関するルール」の各ルールを満たすかを、判定ツール harunobu で確かめた結果です。1 行が 1 つのファイルの 1 つのルールです。シートや表が複数あるファイルでは、実行できたすべての表でルールを満たしたときに passed が true になります。
+  en: |-
+    Whether each file judged in the datasets of the prefectures and municipalities meets each of the Digital Agency's machine readability rules for administrative data, checked with harunobu. Each row is one rule of one file. For a file with several sheets or tables, passed is true when the rule is met in every table it ran on.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: url
+    title: 採点したファイルの URL
+  - name: rule_id
+    title: ルールの番号
+    description:
+      ja: L1-01 などの、ルールの一覧の ID。名前と本文は readability_rule_definitions にあります
+      en: The rule's ID in the list of rules, such as L1-01. Its name and text are in readability_rule_definitions
+  - name: level
+    title: レベル
+  - name: run
+    title: 実行できたか
+  - name: passed
+    title: 満たしたか
+    description:
+      ja: 実行できなかったルールでは false
+      en: False for a rule that did not run
+  - name: severity
+    title: 重大度
+    description:
+      ja: fatal（満たさないとレベルが 0 点）、critical、major、minor
+      en: fatal (the level scores 0 when it is not met), critical, major or minor
+  - name: violations
+    title: 満たさない箇所の数
