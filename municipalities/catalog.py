@@ -354,6 +354,21 @@ def _file_stem(url: str) -> str:
     return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
 
 
+# A file whose name starts with a local government code: <code>_<item>.csv, as the standard datasets name it
+OWNER = re.compile(r"^(\d{6})_")
+
+
+def owned_by(lg_code: str, packages: list[Package]) -> list[Package]:
+    """The packages without the files named with another local government's code. A shared portal
+    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them."""
+    def ours(r: Resource) -> bool:
+        owner = OWNER.match(_file_stem(r.url))
+        return not owner or owner[1] == lg_code
+
+    kept = (replace(p, resources=[r for r in p.resources if ours(r)]) for p in packages)
+    return [p for p in kept if p.resources]
+
+
 def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     """The files named by the keyword on the open data page, on the pages it links to under
     its own path, and on the pages those link to by the keyword."""

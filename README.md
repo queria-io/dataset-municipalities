@@ -11,7 +11,7 @@
 | `names.csv` | 全国の都道府県・市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を `|` で区切って並べる（組織の名前に空白を含むカタログがあるため） |
-| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
+| `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。北海道オープンデータポータルのように複数の団体が載るサイトは、その団体の地域で絞り込んだ検索ページを書く。`site+` で見つけたファイルのうち、名前が別の団体コード（`<団体コード>_<項目>.csv`）で始まるものは使わない。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
 | `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |

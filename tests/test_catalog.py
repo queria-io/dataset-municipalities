@@ -118,6 +118,17 @@ def test_own_site_accepts_a_standard_filename_under_generic_link_text(monkeypatc
     assert [package.resources[0].url for package in catalog.packages("site+" + url, "", item)] == [named]
 
 
+def test_files_named_with_another_municipalitys_code_are_left_out():
+    package = catalog.Package("1", "避難場所", "2026-01-01", "p", "", [
+        catalog.Resource("own", "https://example.jp/015857_evacuation_space.csv", "CSV", "2026-01-01"),
+        catalog.Resource("other", "https://example.jp/014028_%E5%B2%A9%E5%86%85%E7%94%BA.csv", "CSV", "2026-01-01"),
+        catalog.Resource("unnamed", "https://example.jp/%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80.csv", "CSV", "2026-01-01"),
+    ])
+    other = catalog.replace(package, id="2", resources=package.resources[1:2])
+    kept = catalog.owned_by("015857", [package, other])
+    assert [r.name for p in kept for r in p.resources] == ["own", "unnamed"]
+
+
 def test_a_document_is_taken_when_there_is_no_table():
     pdf = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("pdf", "d", "PDF", "2026-02-01")])
     assert catalog.choose(ITEM, [pdf]).format == "PDF"
