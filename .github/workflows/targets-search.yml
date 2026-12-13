@@ -1,0 +1,37 @@
+# One-off: search every catalog and municipal open data page for item files (scripts/targets.py)
+# and commit what it adds to municipalities.csv, with the log, back to this branch.
+name: Targets search
+
+on:
+  push:
+    branches: [claude/targets-search]
+    paths: [.github/workflows/targets-search.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      # The Hokkaido portal's top pages reach every town's files; those towns get area search pages by hand
+      - run: grep -v -e ',https://www.harp.lg.jp/opendata/,' -e ',https://www.harp.lg.jp/opendata/dataset/,' catalogs.csv > c && mv c catalogs.csv
+      - run: uv run python scripts/targets.py 2>&1 | tee targets.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targets
+          path: |
+            build/targets
+            targets.log
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898283+github-actions[bot]@users.noreply.github.com
+          git add municipalities.csv targets.log
+          git commit -m "chore: targets.py の検索結果" && git push

@@ -78,7 +78,11 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
     found: dict[str, dict] = {}
     for item in items:
         by_org: dict[str, list[catalog.Package]] = defaultdict(list)
-        for p in catalog.packages(portal, "", item):
+        packages = catalog.packages(portal, "", item)
+        # A municipality's own page on a shared portal links other municipalities' files too
+        if city and catalog.kind(portal) == "site":
+            packages = catalog.owned_by(city, packages)
+        for p in packages:
             by_org[p.organization].append(p)
         for org, packages in by_org.items():
             code = city or match(org, packages[0].organization_name)
