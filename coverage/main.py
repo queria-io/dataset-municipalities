@@ -111,18 +111,23 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
     return True
 
 
-READABILITY = {
-    "readability": "local_government_code VARCHAR, item VARCHAR, url VARCHAR, level INTEGER, score INTEGER,"
-                   " passed INTEGER, total INTEGER, not_run INTEGER, forced_zero BOOLEAN",
-    "readability_rule": "local_government_code VARCHAR, item VARCHAR, url VARCHAR, rule_id VARCHAR, level INTEGER,"
-                        " run BOOLEAN, passed BOOLEAN, severity VARCHAR, violations INTEGER",
+# The tables about each judged file: the name in the cities' checks schema, its schema, and the name
+# this dataset publishes it under in the coverage schema
+FILE_CHECKS = {
+    "readability": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, level INTEGER, score INTEGER,"
+                    " passed INTEGER, total INTEGER, not_run INTEGER, forced_zero BOOLEAN", "readability"),
+    "readability_rule": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, rule_id VARCHAR,"
+                         " level INTEGER, run BOOLEAN, passed BOOLEAN, severity VARCHAR, violations INTEGER",
+                         "readability_rules"),
+    "original_rows": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, row_number INTEGER,"
+                      " cells VARCHAR[]", "original_rows"),
 }
 
 
-def copy_readability(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str]]) -> None:
-    """The machine readability scores, from the tables given for each (a version built before scoring
-    has none). Written empty when there are none, so the models always have the columns."""
-    for table, schema in READABILITY.items():
+def copy_file_checks(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str]]) -> None:
+    """The tables about each judged file, from the tables given for each (a version built before a
+    table was added has none). Written empty when there are none, so the models always have the columns."""
+    for table, (schema, _) in FILE_CHECKS.items():
         con.execute(f"CREATE OR REPLACE TABLE {table} ({schema})")
         for source in sources[table]:
             con.execute(f"INSERT INTO {table} BY NAME SELECT * FROM {source}")
@@ -158,9 +163,9 @@ def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
         )
         con.execute(f"COPY ({union}) TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
         log.info("checks.%s: %d cities", table, len(cities))
-    scored = published.columns(con, "checks", tuple(READABILITY))
-    copy_readability(con, {table: [f"{city}.checks.{table}" for city in cities if (city, table) in scored]
-                           for table in READABILITY})
+    present = published.columns(con, "checks", tuple(FILE_CHECKS))
+    copy_file_checks(con, {table: [f"{city}.checks.{table}" for city in cities if (city, table) in present]
+                           for table in FILE_CHECKS})
 
 
 
@@ -226,10 +231,11 @@ def export_published_checks(con: duckdb.DuckDBPyConnection) -> str:
     checks_date = previous_checks_date(con)
     for name, select in selections.items():
         con.execute(f"COPY ({select}) TO ? (FORMAT parquet)", [str(BUILD / f"checks_{name}.parquet")])
-    published_scores = published.columns(con, "coverage", ("readability", "readability_rules"))
-    copy_readability(con, {
-        table: [f"prior_checks.coverage.{name}"] if ("prior_checks", name) in published_scores else []
-        for table, name in zip(READABILITY, ("readability", "readability_rules"), strict=True)
+    names = {table: name for table, (_, name) in FILE_CHECKS.items()}
+    published_tables = published.columns(con, "coverage", tuple(names.values()))
+    copy_file_checks(con, {
+        table: [f"prior_checks.coverage.{name}"] if ("prior_checks", name) in published_tables else []
+        for table, name in names.items()
     })
     log.info("reusing published checks from %s", checks_date)
     return checks_date

@@ -17,6 +17,7 @@ import os
 import time
 import tempfile
 from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
@@ -48,6 +49,18 @@ BUILD = Path("build")
 NOTICES_CATALOG = os.environ.get(
     "NOTICES_CATALOG", "ducklake:https://data.queria.io/datasets/queria/municipal_notices/metadata.db"
 )
+# The rows of a table file kept as they were read, for a preview beside the aligned table
+ORIGINAL_ROWS = 50
+# The formats whose rows are the file's own. The rows of a GeoJSON file are a table built from it
+ORIGINAL_FORMATS = {"CSV", "XLSX", "XLS"}
+
+
+@dataclass(frozen=True)
+class ReadFile:
+    """A table file read for an item: its format, its bytes and its rows as read."""
+    format: str
+    data: bytes
+    rows: list[list[str]]
 
 
 def load_items() -> list[dict]:
@@ -194,10 +207,10 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
-def judge_item(m: dict, item: dict, today: date, files: dict[str, tuple[str, bytes]] | None = None,
+def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
-    """The item's file and the result of judging it. files gets the bytes of a table file read here,
-    by item, for scoring its machine readability."""
+    """The item's file and the result of judging it. files gets a table file read here, by item,
+    for scoring its machine readability and keeping its first rows as they were read."""
     names = [c["name"] for c in item["columns"]]
     excluded = {e["lg_code"]: e for e in item.get("exclude", [])}
     if m["lg_code"] in excluded:
@@ -287,7 +300,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, tuple[str, byt
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
     if files is not None:
-        files[item["id"]] = (source.format, data)
+        files[item["id"]] = ReadFile(source.format, data, table.rows)
     # The item's own earlier names (items.yml aliases) over the ones shared by every item
     aliases = load_aliases() | item.get("aliases", {})
     if gsi_source:
@@ -306,11 +319,11 @@ def stage(source: catalog.Source | None, issues: list[judge.Issue], labels: dict
     return judge.stage(judged, issues, labels)
 
 
-def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, tuple[str, bytes]]) -> None:
+def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:
     """checks.readability (a file and a level) and checks.readability_rule (a file and a rule)."""
     levels, rules = [], []
-    for item, (format, data) in files.items():
-        score = readability.score(data, format)
+    for item, file in files.items():
+        score = readability.score(file.data, file.format)
         if score is None:
             continue
         levels += [[lg_code, item, urls[item], text(x.level), text(x.score), text(x.passed), text(x.total),
@@ -321,6 +334,16 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, tuple
                                          "not_run", "forced_zero"], levels)
     write_parquet("checks_readability_rule", ["lg_code", "item", "url", "rule_id", "level", "run", "passed",
                                               "severity", "violations"], rules)
+
+
+def write_original_rows(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:
+    """checks.original_rows: the first rows of each table file as they were read, before the header
+    was looked for or the columns were aligned, so that a reader can compare them with the aligned table."""
+    rows = [[lg_code, item, urls[item], text(n), cells]
+            for item, file in files.items() if file.format in ORIGINAL_FORMATS
+            for n, cells in enumerate(file.rows[:ORIGINAL_ROWS], 1)]
+    write_parquet("checks_original_rows", ["lg_code", "item", "url", "row_number", "cells"], rows,
+                  lists=("cells",))
 
 
 def find(m: dict, item: dict) -> catalog.Source | None:
@@ -343,10 +366,11 @@ def _reason(e: Exception) -> str:
     return f"HTTP {code}" if isinstance(code, int) else type(e).__name__
 
 
-def write_parquet(name: str, columns: list[str], rows: Iterable[list]) -> None:
-    """Write rows of strings (lists for the last column of ods tables) with every column named.
+def write_parquet(name: str, columns: list[str], rows: Iterable[list],
+                  lists: tuple[str, ...] = ("直した箇所",)) -> None:
+    """Write rows of strings (lists for the columns in lists) with every column named.
     The rows go through a JSON lines file: inserting them one by one is slow for large items."""
-    types = {c: "VARCHAR[]" if c == "直した箇所" else "VARCHAR" for c in columns}
+    types = {c: "VARCHAR[]" if c in lists else "VARCHAR" for c in columns}
     spec = "{" + ", ".join(f"'{c}': '{t}'" for c, t in types.items()) + "}"
     with tempfile.NamedTemporaryFile("w", suffix=".jsonl", encoding="utf-8") as f:
         for row in rows:
@@ -421,14 +445,16 @@ def main() -> None:
     today = date.today()
     BUILD.mkdir(exist_ok=True)
     results = []
-    files: dict[str, tuple[str, bytes]] = {}
+    files: dict[str, ReadFile] = {}
     for item in load_items():
         if registry.applies(item, m["lg_code"]):
             log.info("%s: checking source for %s", dataset, item["id"])
             results.append((item, *judge_item(m, item, today, files)))
 
     log.info("%s: scoring machine readability", dataset)
-    write_readability(m["lg_code"], {item["id"]: source.url for item, source, _ in results if source}, files)
+    urls = {item["id"]: source.url for item, source, _ in results if source}
+    write_readability(m["lg_code"], urls, files)
+    write_original_rows(m["lg_code"], urls, files)
 
     log.info("%s: comparing source IDs with the previous build", dataset)
     audit_previous_ids(dataset, results)

@@ -46,3 +46,20 @@ def test_a_parcel_map_in_pdf_keeps_its_stage():
     source = catalog.Source("地番図", "地番図", "https://example.jp/a.pdf", "PDF", "", "https://example.jp", "")
     issues = [build_city.judge.Issue("not_vector", original="PDF")]
     assert build_city.stage(source, issues, LABELS) == 1
+
+
+def test_the_first_rows_of_a_table_file_are_kept_as_they_were_read(tmp_path, monkeypatch):
+    import duckdb
+
+    monkeypatch.setattr(build_city, "BUILD", tmp_path)
+    rows = [["AED設置箇所一覧", ""], ["名称", "緯度"]] + [[f"施設{i}", "35.1"] for i in range(60)]
+    # A GeoJSON file's rows are a table built from it, not the file's own rows
+    files = {"aed": build_city.ReadFile("CSV", b"", rows),
+             "toilet": build_city.ReadFile("GEOJSON", b"", rows)}
+    build_city.write_original_rows("131016", {"aed": "https://example.com/aed.csv", "toilet": "https://example.com/t.geojson"}, files)
+    kept = duckdb.connect().execute(
+        f"SELECT row_number, cells FROM '{tmp_path}/checks_original_rows.parquet' ORDER BY cast(row_number AS int)"
+    ).fetchall()
+    assert len(kept) == build_city.ORIGINAL_ROWS
+    assert kept[0] == ("1", ["AED設置箇所一覧", ""])
+    assert kept[1] == ("2", ["名称", "緯度"])
