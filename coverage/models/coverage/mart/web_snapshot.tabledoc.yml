@@ -3,8 +3,8 @@ title:
   ja: 自治体公開状況のスナップショット
   en: Open data coverage snapshot
 description:
-  ja: 自治体一覧、カタログで見つかった項目、定義書との照合結果を、同じ公開バージョンから読めるようにまとめたJSONです。
-  en: JSON with the municipality directory, catalogue title inventory, and specification checks from one published version.
+  ja: 自治体一覧、カタログで見つかった項目、定義書との照合結果、市区町村×項目の状況を、同じ公開バージョンから読めるようにまとめたJSONです。
+  en: JSON with the municipality directory, catalogue title inventory, specification checks, and the status of each municipality and item from one published version.
 hidden: true
 columns:
   - name: snapshot
