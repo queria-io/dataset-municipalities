@@ -10,12 +10,16 @@ description:
     どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
     出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+
+    かほく市のAED設置箇所の出典は[石川中央都市圏オープンデータ](https://portal-data.city.kanazawa.ishikawa.jp/)です。Queria が加工しました。
   en: |-
     A dataset that combines the "AED Location List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
     Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
+
+    AED locations in Kahoku are from the [Ishikawa Central Urban Area Open Data portal](https://portal-data.city.kanazawa.ishikawa.jp/). Processed by Queria.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

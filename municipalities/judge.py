@@ -116,6 +116,9 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         return Result([Issue("other_format", count=len(required), original=str(len(present)))] + stale,
                       names, [])
     body = [r for r in rows[header_at + 1:] if any(v.strip() for v in r)]
+    if header[:1] == ["#property"]:
+        # LinkData spreadsheets put the RDF schema immediately below the column names.
+        body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
     records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
 
     issues: list[Issue] = []

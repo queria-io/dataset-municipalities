@@ -72,6 +72,12 @@
     serial_number: ID
     AED設置主体\n（団体名）: 団体名
     corporate_name: 団体名
+  source_attributions:
+    https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-aed:
+      "かほく市のAED設置箇所の出典は[石川中央都市圏オープンデータ](https://portal-data.city.kanazawa.ishikawa.jp/)です。Queria が加工しました。"
+  source_attributions_en:
+    https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-aed:
+      "AED locations in Kahoku are from the [Ishikawa Central Urban Area Open Data portal](https://portal-data.city.kanazawa.ishikawa.jp/). Processed by Queria."
   sources:
     - lg_code: '011002'
       title: "市有施設に設置されており一般市民が利用可能なAED一覧"
@@ -338,6 +344,210 @@
       url: https://opendata-east-mikawa.jp/node/850/download
       format: CSV
       license: "CC-BY-2.1-JP"
+    - lg_code: '131164'
+      title: "AED設置箇所一覧"
+      page_url: https://www.city.toshima.lg.jp/020/kuse/electronic/open-data/1511041608.html
+      url: https://www.city.toshima.lg.jp/documents/11459/r5_aed.csv
+      format: CSV
+      license: "CC-BY-2.1-JP"
+    - lg_code: '132055'
+      title: "東京都青梅市におけるAED設置箇所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132055d0000000002
+      url: https://www.opendata.metro.tokyo.lg.jp/ome/132055_aed.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-03-21"
+    - lg_code: '132098'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.city.machida.tokyo.jp/dataset/shisetsu_aed
+      url: https://www.city.machida.tokyo.jp/shisei/opendata/shisetsu/aed.files/132098_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-11-09"
+    - lg_code: '132101'
+      title: "AED設置箇所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132101d0000000026
+      url: https://www.opendata.metro.tokyo.lg.jp/koganei/08_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2025-08-22"
+    - lg_code: '132195'
+      title: "市内公共施設AED設置箇所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132195d0000000005
+      url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2024-02-09"
+    - lg_code: '132292'
+      title: "AED設置個所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d0000000007
+      url: https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_aed.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2023-12-14"
+    - lg_code: '153427'
+      title: "AED設置箇所"
+      page_url: https://www.arcgis.com/home/item.html?id=ccc36adb9a73454dac448b1b33560fcb
+      url: https://services7.arcgis.com/7mXnSlMYnMxBsiQb/arcgis/rest/services/AED%E8%A8%AD%E7%BD%AE%E7%AE%87%E6%89%80/FeatureServer
+      format: GEOJSON
+      license: "CC-BY-2.1-JP"
+      modified: "2023-12-04"
+    - lg_code: '172090'
+      title: "かほく市 AED設置箇所一覧"
+      page_url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-aed
+      url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/62b43729-2afb-4e2d-b43c-2e8b942fd1a6/resource/693ceabe-0f24-4562-85b2-8952dbcad5aa/download/172090_aed.csv
+      format: CSV
+      license: "cc-by"
+      modified: "2026-05-21"
+    - lg_code: '212024'
+      title: "【大垣市】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212024-013
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/19cdddbe-a497-4aa3-99cf-28ac9a4104a5/resource/524364c4-12e2-41ac-8ae5-1eea7c066bcd/download/aed_202603_ogaki.csv
+      format: CSV
+      license: "その他（表示）"
+      modified: "2026-04-17"
+    - lg_code: '212067'
+      title: "【中津川市】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212067-017
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/bdd1bc25-f93e-420a-b41c-b666856f79a0/resource/092e24e1-d391-4ad6-a930-8876a2a93caf/download/aed_202603_nakatsugawa2.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-04-17"
+    - lg_code: '212121'
+      title: "【土岐市】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212121-016
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/51fccd9b-e36e-458c-a69d-477f90959d40/resource/6f05721a-ec6d-4b3d-b4e8-d2e3945cf5de/download/aed_202603_toki.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-04-17"
+    - lg_code: '212181'
+      title: "【本巣市】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212181-024
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/9c1a91a8-a7ef-401d-b3a7-0ca205540fdc/resource/d5bf9dee-2f2a-46ef-ba9f-f1880b3670cb/download/aed_202603_motosu.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-04-17"
+    - lg_code: '213411'
+      title: "【養老郡養老町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213411-016
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/4b5c5d76-ace8-47dc-b5b7-607c7f6ec5c9/resource/49360d1f-8aee-4b19-9ff1-964f88eb1167/download/aed_202603_yoro.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-04-17"
+      aliases:
+        "35.3366757": 緯度
+    - lg_code: '213616'
+      title: "【不破郡垂井町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213616-017
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/aaf29d99-1ae1-489e-a54b-3a66d3a07fae/resource/3f360fd7-4ea3-403e-aa15-79816e9eb815/download/213616_aed_20260401.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-11-13"
+    - lg_code: '213624'
+      title: "【不破郡関ケ原町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213624-016
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/06df54e1-37f5-4283-97e5-79fd63bb62e0/resource/939b580d-b837-4708-9254-674384b4f674/download/aed_202603_sekigahara.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-04-17"
+    - lg_code: '213829'
+      title: "【安八郡輪之内町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213829-019
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/586f8112-0ec3-4b9a-b8a9-766f9b37f04d/resource/ed6628cd-3bf0-4557-8ff9-9d770de82df4/download/aed_202603_wanouchi.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-04-17"
+    - lg_code: '214035'
+      title: "【揖斐郡大野町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c214035-017
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/67d54e87-e26d-4631-8e10-f928c40d0c74/resource/fb97b374-b688-41d4-bb6e-2d90e77db54a/download/ono_aed_202604.csv
+      format: CSV
+      license: "cc-by"
+      modified: "2026-11-09"
+    - lg_code: '214213'
+      title: "【本巣郡北方町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c214213-016
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/6169d4ff-b79f-45cb-9da2-f2e72fa7143d/resource/0eb92128-bdf3-4cc1-9254-10889ca8ced7/download/aed_202604_kitagata.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-11-09"
+    - lg_code: '215031'
+      title: "【加茂郡川辺町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215031-017
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/341c0367-ee09-42aa-b0b2-c2d85567e6ee/resource/f92904c5-9696-4487-a940-5a34c13fd9e9/download/aed_202603_kawabe.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-04-17"
+    - lg_code: '215040'
+      title: "【加茂郡七宗町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215040-015
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/ac9b88ab-766d-4136-921b-1454ca5e0eee/resource/f2d8193e-d16e-446a-8fb7-7daa348b673c/download/aed_202603_shichiso.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-04-17"
+    - lg_code: '215058'
+      title: "【加茂郡八百津町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-025
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/f9daea90-d157-4046-a90f-49bb8dbf9512/resource/4d7c9e72-2026-40d5-a188-31272998f482/download/aed_202603_yaotsu.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-04-17"
+    - lg_code: '215210'
+      title: "【可児郡御嵩町】AED設置場所一覧"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215210-017
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/b2ad0561-abb5-480b-a694-73e221502176/resource/313c1a15-df6c-4f3f-bbc2-5a9556d2e09f/download/aed_202603_mitake.xlsx
+      format: XLSX
+      license: "cc-by"
+      modified: "2026-04-17"
+    - lg_code: '222119'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/9724.html
+      url: https://opendata.pref.shizuoka.jp/fs/9/0/2/4/7/_/aed_suisyo.xls
+      format: XLS
+      license: "CC-BY-4.0"
+    - lg_code: '222127'
+      title: "焼津市_0001_AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8711.html
+      url: https://opendata.pref.shizuoka.jp/fs/4/4/6/0/7/6/_/222127_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '222194'
+      title: "下田市AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/9497.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/9/4/8/0/_/01____AED______.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '222216'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12694.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/9/6/6/8/_/222216_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '222241'
+      title: "菊川市AED設置場所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-1013.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/8/9/6/6/_/222241_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '223042'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12713.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/0/0/3/9/_/08.AED______.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '223051'
+      title: "AED設置個所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12635.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/7/4/1/1/_/223051_AED.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '223417'
+      title: "AED設置個所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12719.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/0/0/9/5/_/223417_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+
 - id: evacuation_space
   dataset: municipal_evacuation_space
   ods_no: 3
