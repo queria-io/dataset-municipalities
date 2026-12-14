@@ -117,6 +117,7 @@ lg_code,portal,portal_organization
 063614,site+https://www.town.kaneyama.yamagata.jp/kurashi/chosei/machinosugata/3721.html,
 063631,https://hub.arcgis.com,LwqN5HhqoMnu9bhC
 063665,site+https://www.vill.sakegawa.yamagata.jp/government/jigyo-keikaku/1247,
+064033,https://hub.arcgis.com,uZkP92AhhtvGeaag
 064262,site+https://www.town.mikawa.yamagata.jp/town/matisiryou/opendata.html,
 064289,site+https://www.town.shonai.lg.jp/kurashi/dx/kikaku0520231208153252047.html,
 072028,https://hub.arcgis.com,Sg9gBvx912jkVYU6
@@ -471,12 +472,19 @@ lg_code,portal,portal_organization
 223255,https://opendata.pref.shizuoka.jp,函南町
 223417,https://opendata.pref.shizuoka.jp,清水町
 223425,https://hub.arcgis.com,qKPveEHULwuCeMMn
+223441,https://opendata.pref.shizuoka.jp,小山町
 224243,https://opendata.pref.shizuoka.jp,静岡県/吉田町
 224294,https://opendata.pref.shizuoka.jp,川根本町
 224618,https://opendata.pref.shizuoka.jp,森町
 231002,https://data.bodik.jp,231002
+232017,https://ckan.odp.jig.jp,jp-aichi-toyohashi
 232114,https://data.bodik.jp,232114
+232122,https://ckan.odp.jig.jp,jp-aichi-anjo
 232131,site+https://www.city.nishio.aichi.jp/shisei/tokei/1001558/index.html,
+232262,https://ckan.odp.jig.jp,jp-aichi-owariasahi
+232301,https://data.bodik.jp,232301
+232386,https://ckan.odp.jig.jp,jp-aichi-nagakute
+233421,https://ckan.odp.jig.jp,jp-aichi-toyoyama
 240001,https://data.bodik.jp,240001
 242021,https://data.bodik.jp,242021
 242039,https://hub.arcgis.com,SX0d9EWUIcdyfaJS
@@ -493,6 +501,7 @@ lg_code,portal,portal_organization
 243434,site+https://www2.town.asahi.mie.jp/www/contents/1678670670845/index.html,
 243442,site+https://www.town.kawagoe.mie.jp/gyousei/e-services/1002132/index.html,
 244422,https://data.bodik.jp,244422
+244619,https://data.bodik.jp,244619
 244716,https://data.bodik.jp,244716
 244724,site+https://www.town.minamiise.lg.jp/admin/shoshiki/machizukuri/gy_sonotaoshirase/5438.html,
 245437,https://data.bodik.jp,245437
@@ -560,6 +569,7 @@ lg_code,portal,portal_organization
 272329,https://data.bodik.jp,272329
 273015,https://data.bodik.jp,273015
 273619,https://data.bodik.jp,273619
+273660,https://data.bodik.jp,273660
 281000,https://catalog.city.kobe.lg.jp,
 282031,site+https://www.city.akashi.lg.jp/soumu/j_kanri_ka/shise/opendata/index.html,
 282057,https://data.city.sumoto.lg.jp,
@@ -612,6 +622,7 @@ lg_code,portal,portal_organization
 322091,https://shimane-opendata.jp,4
 323438,https://shimane-opendata.jp,6
 324418,https://hiroshima-opendata.dataeye.jp,142
+324485,https://shimane-opendata.jp,19
 324493,https://hiroshima-opendata.dataeye.jp,140
 325015,https://shimane-opendata.jp,16
 325058,https://hiroshima-opendata.dataeye.jp,145
@@ -677,13 +688,16 @@ lg_code,portal,portal_organization
 364011,https://opendata.pref.tokushima.lg.jp,松茂町 総務課
 364029,https://opendata.pref.tokushima.lg.jp,北島町 危機情報管理課
 364037,https://opendata.pref.tokushima.lg.jp,藍住町　総務企画課　危機管理室
+364045,https://opendata.pref.tokushima.lg.jp,板野町 総務課
 370002,https://opendata.pref.kagawa.lg.jp,香川県 健康福祉部 医療政策課 政策医療グループ|香川県/教育委員会事務局/総務課/香川県 教育委員会事務局 総務課 企画・広報グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 DX推進グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 総務・スマート県庁推進グループ|香川県 健康福祉部 生活衛生課 食品衛生・諸営業グループ|香川県 政策部 政策課 総務･分権・連携グループ
 372013,https://opendata.smartcity-takamatsu.jp/ckan,
 372030,site+https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html,
 372048,https://opendata.pref.kagawa.lg.jp,善通寺市
+372064,https://opendata.pref.kagawa.lg.jp,さぬき市
 372081,https://opendata.pref.kagawa.lg.jp,三豊市
 373249,site+https://www.town.shodoshima.lg.jp/gyousei/choseijoho/opendeta/5455.html,
 373419,site+https://www.town.miki.lg.jp/life/dtl.php?hdnKey=6927,
+373869,https://opendata.pref.kagawa.lg.jp,宇多津町
 373877,site+https://www.town.ayagawa.lg.jp/docs/2021032800015/,
 374032,site+https://www.town.kotohira.kagawa.jp/soshiki/2/6607.html,
 382019,site+http://www.city.matsuyama.ehime.jp/shisei/opendata/top.html,
@@ -867,6 +881,7 @@ lg_code,portal,portal_organization
 464902,https://data.bodik.jp,464902
 464911,https://data.bodik.jp,464911
 465011,https://data.bodik.jp,465011
+465305,https://data.bodik.jp,465305
 465313,https://data.bodik.jp,465313
 465348,https://data.bodik.jp,465348
 470007,https://data.bodik.jp,470007
