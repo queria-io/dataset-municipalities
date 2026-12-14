@@ -828,7 +828,6 @@
     - {"lg_code": "313891", "title": "南部町指定緊急避難場所一覧", "page_url": "https://odp-pref-tottori.tori-info.co.jp/dataset/1865.html", "url": "https://odp-pref-tottori.tori-info.co.jp/fs/5/7/4/9/0/7/_/313891_evacuation_space.csv", "format": "CSV", "license": "表示（CC BY）", "modified": "2026-07-28"}
     - {"lg_code": "314021", "title": "日野町指定緊急避難所一覧", "page_url": "https://odp-pref-tottori.tori-info.co.jp/dataset/1842.html", "url": "https://odp-pref-tottori.tori-info.co.jp/fs/5/7/4/7/9/0/_/314021_evacuation_space.csv", "format": "CSV", "license": "表示（CC BY）", "modified": "2026-02-17"}
     - {"lg_code": "322041", "title": "【益田市】指定緊急避難場所一覧", "page_url": "https://shimane-opendata.jp/datasets/200", "url": "https://shimane-opendata.jp/resource_download/34769", "format": "XLSX", "license": "CC BY 4.0", "modified": "2026-04-28"}
-    - {"lg_code": "322059", "title": "【大田市】避難所一覧", "page_url": "https://shimane-opendata.jp/datasets/253", "url": "https://shimane-opendata.jp/resource_download/34900", "format": "XLSX", "license": "CC BY", "modified": "2022-05-31"}
     - {"lg_code": "322091", "title": "【雲南市】指定避難所", "page_url": "https://shimane-opendata.jp/datasets/270", "url": "https://shimane-opendata.jp/resource_download/37621", "format": "CSV", "license": "CC BY", "modified": "2025-07-01"}
     - {"lg_code": "323438", "title": "【奥出雲町】指定緊急避難場所一覧", "page_url": "https://shimane-opendata.jp/datasets/259", "url": "https://shimane-opendata.jp/resource_download/34906", "format": "XLSX", "license": "CC BY 4.0", "modified": "2022-05-31"}
     - {"lg_code": "324493", "title": "【邑南町】指定緊急避難場所一覧", "page_url": "https://shimane-opendata.jp/datasets/256", "url": "https://shimane-opendata.jp/resource_download/34903", "format": "XLSX", "license": "CC BY", "modified": "2022-05-31"}
@@ -1421,12 +1420,6 @@
       url: https://opendata.pref.shizuoka.jp/fs/4/9/6/5/1/_/222038_evacuation_space.csv
       format: CSV
       license: '表示（CC BY）'
-    - lg_code: '222097'
-      title: '第一次避難所'
-      page_url: http://dos-green-ci-tea.com/dataset/162.html
-      url: http://dos-green-ci-tea.com/fs/1/0/3/7/7/4/_/___________.csv
-      format: CSV
-      license: '表示（CC BY）'
     - lg_code: '222101'
       title: '指定緊急避難場所・指定避難所・広域避難地一覧'
       page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-630.html
@@ -1475,12 +1468,6 @@
       url: https://opendata.pref.shizuoka.jp/fs/8/4/9/5/7/5/_/224243_evacuation_space.xlsx
       format: XLSX
       license: '表示（CC BY）'
-    - lg_code: '224294'
-      title: '川根本町内の「避難地」「避難所」'
-      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-1093.html
-      url: https://opendata.pref.shizuoka.jp/fs/2/6/4/8/7/_/_________.csv
-      format: CSV
-      license: '表示（CC BY）'
     - lg_code: '224618'
       title: '【森町】ハザードマップ（指定緊急避難場所）'
       page_url: https://opendata.pref.shizuoka.jp/dataset/12550.html
@@ -1499,29 +1486,11 @@
       url: https://data.bodik.jp/dataset/1c9a9b38-e547-4b97-87b4-aa234faa24ee/resource/132bc6a5-41b0-4e02-b06a-e8db9f9c4f93/download/242021_evacuation_space.csv
       format: .CSV
       license: 'cc-by-40-intl'
-    - lg_code: '252034'
-      title: '指定緊急避難場所一覧'
-      page_url: https://data.bodik.jp/dataset/252034_evacuation_space
-      url: https://data.bodik.jp/ja/dataset/56761318-6996-4b27-94d1-6991b8b6de75/resource/d06ae702-a119-422d-804f-17e73e8c9ff4/download/252034_evacuation_space.csv
-      format: CSV
-      license: 'cc-by-40-intl'
     - lg_code: '252042'
       title: '近江八幡市　指定緊急避難場所一覧'
       page_url: https://data.bodik.jp/dataset/252042_evacuation_space
       url: https://data.bodik.jp/ja/dataset/ce0fdf24-32db-441c-acf0-cf89183db621/resource/b81eb15f-7ab5-48ee-a0fc-5607a3062a15/download/252042_evacuation_space.xlsx
       format: XLSX
-      license: 'cc-by-40-intl'
-    - lg_code: '252085'
-      title: '栗東市指定避難所一覧'
-      page_url: https://data.bodik.jp/dataset/252085_hinannbasyo
-      url: https://data.bodik.jp/dataset/c4575902-a3d4-4c3b-9ea0-8bd9b8e6d055/resource/e00110c2-756f-4a26-a838-a3a66ea662be/download/252085_evacuation_shelter.xlsx
-      format: XLSX
-      license: 'cc-by-40-intl'
-    - lg_code: '252093'
-      title: '指定避難所一覧'
-      page_url: https://data.bodik.jp/dataset/252093_hinansyo
-      url: https://data.bodik.jp/dataset/6d3fa45c-b6a4-40da-b03f-a5cdd042c01f/resource/1ed524d5-056b-4fd6-be16-4d0ed225bcba/download/hinansyo.csv
-      format: CSV
       license: 'cc-by-40-intl'
     - lg_code: '252107'
       title: '野洲市指定緊急避難場所一覧'
@@ -1535,18 +1504,6 @@
       url: https://data.bodik.jp/dataset/0e1ba7cf-8745-42b5-a6c1-93eb93d8adbd/resource/68b6c6c4-2ba0-4084-8290-6448afa8b884/download/252115_evacuation_shelter.csv
       format: CSV
       license: 'odc-by'
-    - lg_code: '252123'
-      title: '高島市　避難所一覧'
-      page_url: https://data.bodik.jp/dataset/252123_evacuation_space
-      url: https://data.bodik.jp/dataset/d43b29d6-7c59-48bb-afa7-47b7974a0e24/resource/6c320c48-5229-42c1-9cca-c2b2b8daea9e/download/252123_evacuation_space.csv
-      format: CSV
-      license: 'cc-by-40-intl'
-    - lg_code: '252140'
-      title: '指定避難所情報'
-      page_url: https://data.bodik.jp/dataset/252140_evacuation_shelter
-      url: https://data.bodik.jp/dataset/498b4ddf-919b-49c7-8e16-51251e02235c/resource/53c3ccc7-c2bc-491a-ad1c-06bc7c4263da/download/252140_evacuation_shelter.csv
-      format: CSV
-      license: 'cc-by-40-intl'
     - lg_code: '253839'
       title: '指定緊急避難所一覧'
       page_url: https://data.bodik.jp/dataset/hino_evacuation_space
@@ -1607,29 +1564,11 @@
       url: https://data.bodik.jp/ja/dataset/d97c6232-7296-4953-b2c2-a7ee687ee53c/resource/2adf0ef7-b9fb-4481-b2fc-e0df855bc285/download/264075_evacuation_space.xlsx
       format: XLSX
       license: 'cc-by-40-intl'
-    - lg_code: '271403'
-      title: '堺市指定避難所一覧'
-      page_url: https://data.bodik.jp/dataset/271403_sakai_shiteihinansho
-      url: https://data.bodik.jp/ja/dataset/5b787c86-e12b-47e4-be72-a7ef42a16e4d/resource/c2d520a0-4bbd-4cd1-8f5a-d72ab0d902d0/download/siteihinansyo-kikikanri.csv
-      format: CSV
-      license: 'cc-by-40-intl'
     - lg_code: '272035'
       title: '指定避難場所一覧（豊中市）'
       page_url: https://data.bodik.jp/dataset/272035_evacuation_space
       url: https://data.bodik.jp/dataset/30c2abcb-9db4-4257-a5ce-04c256b70dfc/resource/a0fb9d23-b8c1-452c-bb00-b9547e191ba8/download/272035_evacuation_space.xlsx
       format: XLSX
-      license: 'cc-by-40-intl'
-    - lg_code: '272078'
-      title: '避難場所・施設'
-      page_url: https://data.bodik.jp/dataset/272078_hinanjyo
-      url: https://data.bodik.jp/dataset/0a60d8fa-dc04-4c4c-86ec-2a3d075e24f3/resource/991d916c-29fe-45a0-8ed6-847df5a4100c/download/hinanjo.csv
-      format: CSV
-      license: 'cc-by-40-intl'
-    - lg_code: '272116'
-      title: '茨木市指定一般避難所・指定緊急避難場所一覧表（令和8年10月現在）'
-      page_url: https://data.bodik.jp/dataset/272116_p_35876_35876
-      url: https://data.bodik.jp/dataset/28487c3c-0b6c-4e41-a2d5-8e67bf075bce/resource/b188feb2-e147-425a-a8d4-3ae2a4f6832c/download/od358762026100100300.csv
-      format: CSV
       license: 'cc-by-40-intl'
     - lg_code: '272141'
       title: '指定緊急避難場所'
@@ -1667,24 +1606,12 @@
       url: https://data.bodik.jp/dataset/fa843472-743e-4253-afdf-86520274375a/resource/90e55eab-6b43-4fbf-aaf2-b09c90df833a/download/273015_evacuation_space.csv
       format: CSV
       license: 'cc-by-40-intl'
-    - lg_code: '281000'
-      title: '神戸市避難場所'
-      page_url: https://catalog.city.kobe.lg.jp/dataset/evacuation
-      url: https://catalog.city.kobe.lg.jp/dataset/6d86ab08-8c8d-4439-89d2-5b4a53149c70/resource/b9d5b8f8-5737-4c86-8b3f-ea35c4f18da6/download/csv
-      format: CSV
-      license: 'cc-by'
     - lg_code: '282057'
       title: '洲本市指定緊急避難場所一覧'
       page_url: https://data.city.sumoto.lg.jp/dataset/evacuation_space
       url: https://data.city.sumoto.lg.jp/dataset/26e874e5-7c9c-4b86-b175-ce35cd2aca21/resource/c824dc89-d23d-4ca1-a4fc-657063e71837/download/282057_evacuation_space.csv
       format: CSV
       license: 'cc-by'
-    - lg_code: '282227'
-      title: '養父市＿指定避難所一覧'
-      page_url: https://data.bodik.jp/dataset/282227_hinanjo
-      url: https://data.bodik.jp/ja/dataset/bd7a668f-410b-41d0-912f-68fab2ae34ce/resource/95bde4b2-7909-4883-adac-f16dd8906a0a/download/282227_hinanjo.csv
-      format: CSV
-      license: 'cc-by-40-intl'
     - lg_code: '282235'
       title: '指定緊急避難場所一覧'
       page_url: https://data.bodik.jp/dataset/282235_hinanbasho
