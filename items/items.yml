@@ -305,6 +305,168 @@
       url: https://miyagi.dataeye.jp/resource_download/224
       format: CSV
       license: "CC BY 4.0"
+    - lg_code: '044458'
+      title: "【加美町】指定緊急避難場所一覧（R04.09.30）"
+      page_url: https://miyagi.dataeye.jp/datasets/206
+      url: https://miyagi.dataeye.jp/resource_download/217
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '045012'
+      title: "【涌谷町】指定緊急避難場所一覧（R04.09.13）"
+      page_url: https://miyagi.dataeye.jp/datasets/83
+      url: https://miyagi.dataeye.jp/resource_download/91
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '045055'
+      title: "【美里町】指定避難所一覧（R04.09.30）"
+      page_url: https://miyagi.dataeye.jp/datasets/192
+      url: https://miyagi.dataeye.jp/resource_download/203
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '045811'
+      title: "【女川町】避難所一覧_20220930"
+      page_url: https://miyagi.dataeye.jp/datasets/203
+      url: https://miyagi.dataeye.jp/resource_download/214
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '046060'
+      title: "【南三陸町】指定避難所一覧（2022.09.30）"
+      page_url: https://miyagi.dataeye.jp/datasets/204
+      url: https://miyagi.dataeye.jp/resource_download/215
+      format: XLSX
+      license: "cc-by4_0"
+    - lg_code: '052094'
+      title: "指定緊急避難場所一覧"
+      page_url: https://data.bodik.jp/dataset/052094_p_9429_9429
+      url: https://data.bodik.jp/dataset/1afe8556-7048-4b26-9931-63f664b904ff/resource/3da1e1fb-b5a4-40f2-8759-ff10dc13b1ab/download/od94292025032500600.csv
+      format: CSV
+      license: "cc-by-40-intl"
+    - lg_code: '063240'
+      title: "大江町　避難所一覧"
+      page_url: https://data.bodik.jp/dataset/063240_polling_place
+      url: https://data.bodik.jp/dataset/823a6f82-10c8-4ba4-9065-d4c72a251913/resource/8db3e769-20fd-41b0-982f-47b0fff06115/download/063240_evacuation_space.csv
+      format: CSV
+      license: "PDL1.0"
+    - lg_code: '072079'
+      title: "指定緊急避難場所一覧(自治体標準オープンデータセット)"
+      page_url: https://data.bodik.jp/dataset/072079_3515_1015948
+      url: https://data.bodik.jp/dataset/5cd44cff-0178-4518-a06f-a6f16d8b6d13/resource/9b457652-78c9-4088-93d2-33b916bd739a/download/10_072079_0803_evacuation_space.xlsx
+      format: XLSX
+      license: "cc-by-40-intl"
+    - lg_code: '092011'
+      title: "指定緊急避難場所一覧（自治体標準オープンデータセット準拠）"
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/shiteikinkyuuhinanbashoichiran
+      url: https://catalog.city.utsunomiya.tochigi.jp/dataset/4d41b0e3-b48a-4079-8896-7de6f6f1a850/resource/ab7c2ca6-9ce3-409a-947b-4744fcfec7c6/download/092011_evacuation_space_sanitized_new.csv
+      format: CSV
+      license: "cc-by"
+    - lg_code: '092096'
+      title: "指定緊急避難場所・避難所一覧"
+      page_url: https://data.bodik.jp/dataset/092096_p_7017_7017
+      url: https://data.bodik.jp/dataset/a79be3cf-ccb3-4b57-b474-4eb97f419d63/resource/dc2614f7-0045-4623-819e-7c082fa58836/download/od70172025061944500.csv
+      format: CSV
+      license: "cc-by-21-jp"
+    - lg_code: '112330'
+      title: "【北本市】指定緊急避難場所一覧"
+      page_url: https://opendata.pref.saitama.lg.jp/datasets/2451
+      url: https://opendata.pref.saitama.lg.jp/resource_download/7204
+      format: CSV
+      license: "pdl"
+    - lg_code: '122173'
+      title: "【柏市】指定緊急避難場所・指定避難所一覧"
+      page_url: https://opendata.pref.chiba.lg.jp/datasets/3372
+      url: https://opendata.pref.chiba.lg.jp/resource_download/54870
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '122203'
+      title: "【流山市】避難所・避難場所"
+      page_url: https://opendata.pref.chiba.lg.jp/datasets/3456
+      url: https://opendata.pref.chiba.lg.jp/resource_download/55095
+      format: CSV
+      license: "cc-by4_0"
+    - lg_code: '122211'
+      title: "【八千代市】避難場所（指定緊急避難場所）一覧"
+      page_url: https://opendata.pref.chiba.lg.jp/datasets/3635
+      url: https://opendata.pref.chiba.lg.jp/resource_download/55459
+      format: XLSX
+      license: "cc-by4_0"
+    - lg_code: '122271'
+      title: "【浦安市】指定緊急避難場所一覧（オープンデータ）"
+      page_url: https://opendata.pref.chiba.lg.jp/datasets/3761
+      url: https://opendata.pref.chiba.lg.jp/resource_download/56255
+      format: XLSX
+      license: "cc-by4_0"
+    - lg_code: '131024'
+      title: "指定緊急避難所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000030
+      url: https://www.city.chuo.lg.jp/documents/984/shiteikinkyuuhinan.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '131067'
+      title: "避難場所"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000250
+      url: https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/sisetu_29.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '131105'
+      title: "地域避難所"
+      page_url: https://data.bodik.jp/dataset/131105_evacuation_space
+      url: https://data.bodik.jp/dataset/ca5cf1d5-ed5d-4445-96df-3d60f9ed0eac/resource/2eab6c3a-520d-4cc4-99f2-5ac306c86da0/download/131105_evacuation_space_r8.10.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '131130'
+      title: "避難所・避難場所・一時集合場所一覧"
+      page_url: https://www.arcgis.com/home/item.html?id=95b3c58f32524641a5998fe41992467e
+      url: https://services3.arcgis.com/UtdeFTavkHfI94t2/arcgis/rest/services/131130_evacuation_space/FeatureServer
+      format: GEOJSON
+      license: "CC-BY-4.0"
+    - lg_code: '131202'
+      title: "指定緊急避難場所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000130
+      url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/bosai/evacuation_space.files/131202_evacuation_space.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '132055'
+      title: "東京都青梅市における避難所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132055d0000000006
+      url: https://www.opendata.metro.tokyo.lg.jp/ome/132055_evacuation_space.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '132101'
+      title: "指定緊急避難場所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132101d0000000022
+      url: https://www.opendata.metro.tokyo.lg.jp/koganei/03_shiteihinanbasyo.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '132292'
+      title: "指定緊急避難場所一覧"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d0000000011
+      url: https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_evacuation_space.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '143839'
+      title: "避難場所"
+      page_url: https://data.bodik.jp/dataset/143839_hinanbasyo
+      url: https://data.bodik.jp/dataset/cfe571b8-0ad8-48a1-a244-c0a5a4e8bbe5/resource/59fd883d-0dec-4115-bc87-2f28170daec3/download/opendata_28.csv
+      format: CSV
+      license: "cc-by-40-intl"
+    - lg_code: '162019'
+      title: "指定緊急避難場所・指定避難所"
+      page_url: https://opdt.city.toyama.lg.jp/dataset/shiteikinkyuhinanbasho
+      url: https://opdt.city.toyama.lg.jp/dataset/bb370886-6611-44b9-814e-b2ed96552f49/resource/e3fd2401-5e2d-4d5c-a46b-b17da0bfc4a7/download/shiteikinkyuhinanbasho-.xlsx
+      format: XLSX
+      license: "cc-by"
+    - lg_code: '172090'
+      title: "かほく市 指定緊急避難場所一覧"
+      page_url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-evacuation-space
+      url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/86de0456-181f-4615-868f-f267f7a3644a/resource/5fae830e-d526-4d07-999c-5eb4927bc948/download/172090-evacuation-space.csv
+      format: CSV
+      license: "cc-by"
+    - lg_code: '173614'
+      title: "津幡町 指定緊急避難場所一覧"
+      page_url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/173614-evacuation-space
+      url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/493b68a5-cfb7-4d53-bdcf-aea79d9b0ef2/resource/a5581a1d-64e7-4981-a87e-5dc9988e8616/download/173614-evacuation-space.csv
+      format: CSV
+      license: "cc-by"
 - id: population
   dataset: municipal_population
   ods_no: 4
