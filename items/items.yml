@@ -37,12 +37,16 @@
     AED設置施設の住所: 所在地_連結表記
     設置施設の所在地\n※住所: 所在地_連結表記
     施設所在地: 所在地_連結表記
+    全国地方記公共団体コード: 全国地方公共団体コード
     所  在  地: 所在地_連結表記
     所在など: 所在地_連結表記
     住　　　所: 所在地_連結表記
     address: 所在地_連結表記
     設置場所_住所: 所在地_連結表記
+    所在地_連結標記: 所在地_連結表記
     設置場所: 設置位置
+    設置箇所: 設置位置
+    場所: 設置位置
     施設内設置位置: 設置位置
     AED設置位置: 設置位置
     layout: 設置位置
@@ -547,6 +551,230 @@
       url: https://opendata.pref.shizuoka.jp/fs/8/5/0/0/9/5/_/223417_aed.csv
       format: CSV
       license: "CC-BY-4.0"
+    - lg_code: '223441'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10966.html
+      url: https://opendata.pref.shizuoka.jp/fs/1/1/5/7/8/4/_/222097_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2024-02-22"
+    - lg_code: '224618'
+      title: "AED設置箇所一覧"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12664.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/8/2/0/8/_/AED______.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-01-27"
+    - lg_code: '231002'
+      title: "【名古屋市】地下鉄駅のAED設置状況"
+      page_url: https://data.bodik.jp/dataset/231002_7107010000_subway-stationaed
+      url: https://data.bodik.jp/dataset/b1528cac-e9e8-4733-b88c-95be646e4dfc/resource/32ec9eef-5cf9-4dd2-8a3b-057ea095d7fb/download/231002_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2024-11-15"
+    - lg_code: '232301'
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/232301_p_7794_7794
+      url: https://data.bodik.jp/dataset/f8437e88-d09b-400d-aeff-be199bf5ba5e/resource/0d3762c2-4e88-41f0-8c48-3074d896de7f/download/od77942026062600200.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-06-26"
+    - lg_code: '242021'
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/242021_00127
+      url: https://data.bodik.jp/dataset/422f8da8-0b3c-4d84-b8dd-d88d18e914ce/resource/2a5eee8b-c455-4c2e-8553-b0d3d36e5ef2/download/242021_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2025-01-24"
+    - lg_code: '242128'
+      title: "熊野市AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/242128_aed
+      url: https://data.bodik.jp/dataset/0756f23e-3bf6-4da4-b32e-bb5334388eb6/resource/3ef95ab8-bc27-4fde-83d1-2a71ac40146a/download/242128_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-02-22"
+    - lg_code: '243248'
+      title: "【三重県東員町】AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/243248_aed
+      url: https://data.bodik.jp/dataset/23ff4a9e-eafa-4110-a430-eb5f5adbbd4f/resource/a2546b4b-b39e-40fe-afbf-2b7bbd14791c/download/243248_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2024-11-28"
+    - lg_code: '262048'
+      title: "【宇治市】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/262048_r5_aed
+      url: https://data.bodik.jp/dataset/55f33296-d0d2-4cab-b600-f5149c54e4db/resource/4fada9e5-3954-4c2a-a7bd-fada1ce010a3/download/r5ujiaed_2024030414283184.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-03-04"
+    - lg_code: '262056'
+      title: "【宮津市】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/262056_aed2
+      url: https://data.bodik.jp/dataset/bc004321-9dd5-4982-a851-09172ac676bd/resource/bc236881-33ce-4850-b90c-44e11a78006b/download/26205.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '262081'
+      title: "【向日市】AED設置箇所"
+      page_url: https://data.bodik.jp/dataset/262081_aed
+      url: https://data.bodik.jp/dataset/92b94d8e-e222-4fae-9bba-181222130930/resource/62186c3d-ceb8-4337-974d-ab433d3ec27c/download/_aed.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-12-09"
+    - lg_code: '262099'
+      title: "【長岡京市】AED一覧_自治体標準データセット"
+      page_url: https://data.bodik.jp/dataset/262099_aed1
+      url: https://data.bodik.jp/dataset/596d8000-e658-4024-a1cb-a2b1d678a178/resource/9b10d4f7-e951-43bb-95b8-9fcd504d55e1/download/_aed_2024022810353996.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-02-28"
+    - lg_code: '262102'
+      title: "【京都府八幡市】AED設置箇所_自治体標準オープンデータセット"
+      page_url: https://data.bodik.jp/dataset/262102_aedsettikasyo
+      url: https://data.bodik.jp/ja/dataset/c7294204-a2af-4a12-9fb6-975252831be2/resource/28b3d36f-d83a-41be-8381-1714176d99f8/download/262102_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2025-01-20"
+    - lg_code: '262111'
+      title: "【京田辺市】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/262111_aed
+      url: https://data.bodik.jp/dataset/c3697ad7-b52e-4fec-acf5-049efaf78f45/resource/b09191c4-e8e4-4eea-ab5d-e1c1bd65ba6d/download/aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2025-01-28"
+    - lg_code: '262129'
+      title: "【京丹後市】AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/262129_aed
+      url: https://data.bodik.jp/ja/dataset/288cce4d-94f3-4ddd-834f-4d0e7f61731a/resource/a2be6a0b-bf4c-4038-90f4-00a8027d9eee/download/262129_aed-.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-09-28"
+    - lg_code: '262137'
+      title: "【南丹市】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/262137_aed
+      url: https://data.bodik.jp/dataset/02f78cfa-d3f3-4d65-b971-032be1f8aad3/resource/f571e571-a5e7-4a0e-ae08-ae36f9cf0561/download/26213.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '263036'
+      title: "【大山崎町】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/263036_aed
+      url: https://data.bodik.jp/ja/dataset/1ba9c16a-013a-4f7e-a5c9-4338a0e5aa1c/resource/5c689d56-8d4d-498e-8d51-dcff958d4e3f/download/26303.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '263443'
+      title: "【宇治田原町】AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/263443_aed2
+      url: https://data.bodik.jp/dataset/0be4b96b-61e4-4047-8641-f4379903e397/resource/9cfc18fe-59e3-4ca2-8019-851dfd6d179e/download/aed_20240229.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-03-01"
+    - lg_code: '263656'
+      title: "【和束町】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/263656_aed
+      url: https://data.bodik.jp/dataset/efeba11d-f4aa-40d6-8512-ed8c3eb39e49/resource/5c569ca4-610a-4be0-adaf-c0829ad7be5c/download/26365.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '263664'
+      title: "【精華町】AED設置箇所一覧_自治体標準オープンデータセット"
+      page_url: https://data.bodik.jp/dataset/263664_aed
+      url: https://data.bodik.jp/dataset/99bf5433-38e9-4148-86f8-871f965e15a2/resource/b882dd8f-a740-40ed-9c74-7bcf152db8f2/download/aed_20240229.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-02-29"
+    - lg_code: '263672'
+      title: "【南山城村】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/263672_aed
+      url: https://data.bodik.jp/dataset/80f9e3ff-3849-4f59-8633-17edf21f8cca/resource/2cfa2a15-dde9-4f43-875f-f5308d918104/download/26367.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '264075'
+      title: "【京丹波町】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/264075_list_of_aed01
+      url: https://data.bodik.jp/dataset/48e0e09f-bc2b-443a-874a-2d299d3e9c7a/resource/7310c486-1d74-4924-a404-282b5f8c8e14/download/_aed.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2024-02-26"
+    - lg_code: '264652'
+      title: "【与謝野町】AED設置場所"
+      page_url: https://data.bodik.jp/dataset/264652_aed
+      url: https://data.bodik.jp/dataset/66041ff2-60e3-48e6-a6a3-87a5c836768b/resource/dd2f28b5-5b83-419a-b715-42e10c6bbc70/download/26465.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-09-24"
+    - lg_code: '272116'
+      title: "茨木市公共施設AED設置一覧表（令和6年4月1日現在）"
+      page_url: https://data.bodik.jp/dataset/272116_p_36258_36258
+      url: https://data.bodik.jp/ja/dataset/a2f31ca1-42c4-4320-8878-5d837638f8e9/resource/aa6e5507-7a91-43cc-a0e6-df67971395f0/download/od362582026062700200.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-06-26"
+    - lg_code: '272141'
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/272141_aed
+      url: https://data.bodik.jp/dataset/79a0e0e5-ab72-438b-975c-d9839e69d83a/resource/3f9a6650-0cee-40d9-a7dd-092e8bee0f50/download/08.aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-04-06"
+    - lg_code: '272205'
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/272205_aed
+      url: https://data.bodik.jp/dataset/479ae393-b8db-49b9-8307-9c5621e710c6/resource/804b9230-3ebc-472f-88b2-dddeab329eef/download/272205_aed.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+      modified: "2026-12-08"
+    - lg_code: '272299'
+      title: "四條畷市_AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/272299_7
+      url: https://data.bodik.jp/ja/dataset/62890e90-acb0-4c22-a718-7c57d83704b6/resource/bf335655-80af-420e-91c2-cfc1705f5a80/download/272299_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2026-11-25"
+    - lg_code: '273619'
+      title: "AED一覧"
+      page_url: https://data.bodik.jp/dataset/273619_aed
+      url: https://data.bodik.jp/dataset/2a40b81d-fa22-4a3c-84ce-cdafea5811b8/resource/401a0e4e-da8f-402f-a03b-3cf81586b6da/download/273619_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2024-12-12"
+    - lg_code: '282197'
+      title: "三田市AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/282197_aed
+      url: https://data.bodik.jp/dataset/0e6ea972-0282-48c9-8b31-bf0ebac598a3/resource/bd021c04-c59a-4a72-92e3-977096326e56/download/aedsettikasyo_1.xlsx
+      format: XLSX
+      license: "CC-BY-2.1-JP"
+      modified: "2022-12-21"
+    - lg_code: '282227'
+      title: "養父市＿AED設置場所一覧"
+      page_url: https://data.bodik.jp/dataset/282227_yabu_aed
+      url: https://data.bodik.jp/dataset/ce36e997-398a-46d8-b684-bf44a2b6a9b5/resource/4e056540-e8cb-4a45-9d5c-0899b75ffa14/download/282227_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-03-24"
+    - lg_code: '285854'
+      title: "香美町_ＡＥＤ設置施設"
+      page_url: https://data.bodik.jp/dataset/285854_aed
+      url: https://data.bodik.jp/dataset/7d49932b-d742-4a97-9a22-3003858a7968/resource/c34317c5-5a8c-435b-871a-52c46160f56a/download/kami_aed.csv
+      format: CSV
+      license: "CC-BY-4.0"
+      modified: "2021-02-20"
+    - lg_code: '293431'
+      title: "公共施設AED設置箇所"
+      page_url: https://data.bodik.jp/dataset/293431_aed
+      url: https://data.bodik.jp/dataset/762970ae-0e7b-433c-bcf4-61ca5f93b317/resource/3d885ccd-ffc7-4a63-a5a2-0c54f56ce9b6/download/293431_aed.xlsx
+      format: XLSX
+      license: "PDL-1.0"
+      modified: "2026-04-21"
+    - lg_code: '302015'
+      title: "001_AED設置箇所一覧_和歌山市"
+      page_url: https://data.bodik.jp/dataset/302015_aed
+      url: https://data.bodik.jp/dataset/92fd1e59-b6ff-4c6f-9691-9142dc20d1a9/resource/e5617047-70fb-4801-acee-470429bbe50a/download/302015_aed.csv
+      format: CSV
+      license: "PDL-1.0"
+      modified: "2026-06-04"
 
 - id: evacuation_space
   dataset: municipal_evacuation_space
