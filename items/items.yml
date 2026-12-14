@@ -467,6 +467,216 @@
       url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/493b68a5-cfb7-4d53-bdcf-aea79d9b0ef2/resource/a5581a1d-64e7-4981-a87e-5dc9988e8616/download/173614-evacuation-space.csv
       format: CSV
       license: "cc-by"
+    - lg_code: '212024'
+      title: '【大垣市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212024-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/f7494a5a-1b94-461a-913e-a44eef69246b/resource/316983f1-5d8f-49a9-a794-cb6a14f793ee/download/emergency_shelter_202603_ogaki.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '212041'
+      title: '【多治見市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212041-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/d42ed3c9-357d-4e15-9cd1-d6be3a71daf7/resource/d3c6bff7-ba74-405f-8faa-ce58332b3fa2/download/emergency_shelter_202603_tajimi.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '212059'
+      title: '【関市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212059-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/d8123de1-27df-42b5-863a-143b6a406778/resource/e7ffa27c-27fa-4122-afe3-aff14a3cebee/download/212059evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '212067'
+      title: '【中津川市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212067-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/7306be83-71a1-4518-98f5-dedf4d6e7a35/resource/01b4b519-2ba2-40fd-bf69-94d864e37d3a/download/212067evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '212075'
+      title: '【美濃市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212075-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/76ab5b27-0d90-4c3d-88fc-2231e7684c67/resource/4f48aa4b-01cc-49cd-b3b8-953888c3cb06/download/212075evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '212083'
+      title: '【瑞浪市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212083-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/3706559f-46d3-4508-a345-2882680e9d3d/resource/363d9156-4ae4-457b-a92d-98763fb90fe1/download/212083evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '212113'
+      title: '【美濃加茂市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212113-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/f91617e7-48b4-4311-925a-3e09c265e87c/resource/ceab6f3b-48b2-4bfb-bb35-27a36bbf3aaa/download/emergency_shelter_202603_minokamo.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '212121'
+      title: '【土岐市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212121-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/9dd8936a-3950-4f00-99e5-737c70812ae1/resource/15e54ebc-f5ad-4d93-9e31-2276a75a0351/download/212121evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '212181'
+      title: '【本巣市】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212181-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/47c9e77b-bef3-4737-8609-27fb12838368/resource/08d90f63-299f-4266-a815-027e2ac491f7/download/212181evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '213411'
+      title: '【養老郡養老町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213411-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/fb2a7f07-e757-493c-a9df-48010b02e1f8/resource/147137d1-bd91-4c05-b37a-bce4b6be3543/download/213411evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '213616'
+      title: '【不破郡垂井町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213616-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/426cd163-36a2-4bac-b800-ec15a8561530/resource/49a260d9-f8d2-46a5-9d99-f14d35d05a2c/download/emergency_shelter_202603_tarui.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '213624'
+      title: '【不破郡関ケ原町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213624-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/8eca7e66-4157-4939-a89d-e0164471b257/resource/ed226f4a-685a-46a6-92a8-478c6f4da95f/download/emergency_shelter_202603_sekigahara.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '213829'
+      title: '【安八郡輪之内町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c213829-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/97e48eb4-b980-4464-bd3f-ec5eece43324/resource/480fb4be-f52e-4750-8acf-e412cc1f00fb/download/213829evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '214035'
+      title: '【揖斐郡大野町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c214035-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/64844df4-fb0e-486c-afb6-98aa6e002e85/resource/37fc8a8d-2e77-454f-9692-c17a24bf683c/download/emergency_shelter_202603_oono.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '214213'
+      title: '【本巣郡北方町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c214213-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/d01cf1a3-ea33-412d-a363-8465159266f8/resource/c5061598-0c36-42fe-abe9-0f43a7550562/download/emergency_shelter_202603_kitagata.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '215015'
+      title: '【加茂郡坂祝町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215015-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/8a4d7d56-d50f-4ce7-99b6-731c413202b3/resource/4c41cefe-bc3f-44b2-ad25-61b6d6306440/download/215015evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '215023'
+      title: '【加茂郡富加町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215023-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/7cd99b80-9979-41d4-ba6e-09753cf928af/resource/8012c4c5-8371-4910-8a15-a0c60e478d2f/download/215023evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '215031'
+      title: '【加茂郡川辺町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215031-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c302ff7d-93b1-4348-9d47-65624ab8703b/resource/0a36f505-5855-47d6-bb48-85483bd07220/download/215031evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '215040'
+      title: '【加茂郡七宗町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215040-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/073932b3-9023-4e4f-9382-f1e57bbb453f/resource/89cf9e69-0c14-4dd6-8fbc-3fced8d0749b/download/emergency_shelter_202603_shichiso.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '215058'
+      title: '【加茂郡八百津町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/714d0757-5287-4748-94c1-bc9c356d527f/resource/5704cc99-d97a-4b16-a2ad-7f36c0530fd2/download/emergency_shelter_202603_yaotsu.xlsx
+      format: XLSX
+      license: 'cc-by-21-jp'
+    - lg_code: '215210'
+      title: '【可児郡御嵩町】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c215210-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/89e6eca2-a08e-4881-a343-e456279fe733/resource/000a1de9-a057-497d-aeb5-e74ce69ec3d1/download/215210evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '216046'
+      title: '【大野郡白川村】指定緊急避難場所'
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c216046-001
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/d0d519ca-a71a-460d-b142-1407c1052555/resource/51e96517-6759-49b7-ad83-c8d44dfae5e5/download/216046evacuationspace201806.csv
+      format: CSV
+      license: 'cc-by-21-jp'
+    - lg_code: '222038'
+      title: '沼津市指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8474.html
+      url: https://opendata.pref.shizuoka.jp/fs/4/9/6/5/1/_/222038_evacuation_space.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '222097'
+      title: '第一次避難所'
+      page_url: http://dos-green-ci-tea.com/dataset/162.html
+      url: http://dos-green-ci-tea.com/fs/1/0/3/7/7/4/_/___________.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '222101'
+      title: '指定緊急避難場所・指定避難所・広域避難地一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-630.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/1/7/5/2/1/_/________.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '222208'
+      title: '裾野市\u3000003_指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10915.html
+      url: https://opendata.pref.shizuoka.jp/fs/1/1/4/0/4/4/_/222208_susono_03hinanbasho.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '222216'
+      title: '指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12740.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/1/2/5/3/_/222216_evacuation_space.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '223042'
+      title: '指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12710.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/0/0/3/6/_/03.__________.xlsx
+      format: XLSX
+      license: '表示（CC BY）'
+    - lg_code: '223051'
+      title: '指定緊急避難所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12632.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/7/4/0/7/_/223051_evacuation_space.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '223069'
+      title: '指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8445.html
+      url: https://opendata.pref.shizuoka.jp/fs/1/1/0/2/5/3/_/223069_evacuation_space.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '223441'
+      title: '指定緊急避難場所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8288.html
+      url: https://opendata.pref.shizuoka.jp/fs/4/1/6/8/5/_/223441_evacuation_space.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '224243'
+      title: '指定緊急避難所一覧'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12693.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/9/5/7/5/_/224243_evacuation_space.xlsx
+      format: XLSX
+      license: '表示（CC BY）'
+    - lg_code: '224294'
+      title: '川根本町内の「避難地」「避難所」'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-1093.html
+      url: https://opendata.pref.shizuoka.jp/fs/2/6/4/8/7/_/_________.csv
+      format: CSV
+      license: '表示（CC BY）'
+    - lg_code: '224618'
+      title: '【森町】ハザードマップ（指定緊急避難場所）'
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12550.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/9/2/3/0/_/__________.csv
+      format: CSV
+      license: '表示 4.0 国際（CC BY 4.0）'
+    - lg_code: '232301'
+      title: '指定緊急避難場所一覧'
+      page_url: https://data.bodik.jp/dataset/232301_p_15801
+      url: https://data.bodik.jp/dataset/9e2c5ed3-d224-4ff4-a034-129698981df6/resource/349a5b1d-6fe7-4f60-9a22-05c8320b4b38/download/od158012026062900600.csv
+      format: CSV
+      license: 'cc-by-40-intl'
 - id: population
   dataset: municipal_population
   ods_no: 4
