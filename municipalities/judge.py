@@ -82,7 +82,11 @@ def _fix_lg_code(value: str, publisher: str) -> str:
 
 
 def _fix_date(value: str) -> str:
-    m = LOOSE_DATE.match(unicodedata.normalize("NFKC", value).strip())
+    normalized = unicodedata.normalize("NFKC", value).strip()
+    date_value = normalized.removesuffix(" 00:00:00")
+    if date_value != normalized and DATE.fullmatch(date_value):
+        return date_value
+    m = LOOSE_DATE.match(normalized)
     return f"{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}" if m else value
 
 

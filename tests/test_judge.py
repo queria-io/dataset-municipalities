@@ -119,3 +119,20 @@ def test_linkdata_schema_rows_do_not_become_records():
     [row] = run(rows).rows
     assert row["名称"] == "A小学校"
     assert row["所在地_連結表記"] == "滋賀県大津市1"
+
+
+
+def test_spreadsheet_midnight_is_normalized_for_date_columns():
+    columns = [{"name": "名称", "requirement": "必須", "format": "文字列"},
+               {"name": "調査年月日", "requirement": "必須", "format": "日付（YYYY-MM-DD）"}]
+    rows = [
+        ["名称", "調査年月日"],
+        ["地区A", "2026-03-12 00:00:00"],
+        ["地区B", "2026-03-12"],
+        ["地区C", "2026-03-12 01:30:00"],
+    ]
+    result = judge.judge({"row_name": "名称", "identifiers": []}, columns, {}, rows, "", "", TODAY)
+    assert [row["調査年月日"] for row in result.rows] == [
+        "2026-03-12", "2026-03-12", "2026-03-12 01:30:00",
+    ]
+    assert [row["_fixes"] for row in result.rows] == [["date_format"], [], []]
