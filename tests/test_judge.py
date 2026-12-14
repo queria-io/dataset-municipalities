@@ -106,3 +106,16 @@ def test_missing_lg_code_column_is_filled_with_the_publisher():
     assert result.rows[0]["全国地方公共団体コード"] == "252018"
     assert result.rows[0]["_fixes"] == ["missing_code"]
     assert judge.stage(True, result.issues, LABELS | {"missing_code": {"requirement": "共通コード"}}) == 2
+
+
+
+def test_linkdata_schema_rows_do_not_become_records():
+    rows = [
+        ["#property", "名称", "住所", "緯度", "経度"],
+        ["#object_type_xsd", "string", "string", "string", "string"],
+        ["#property_context", "Assertion", "Assertion", "Assertion", "Assertion"],
+        ["1", "A小学校", "滋賀県大津市1", "35.0", "135.9"],
+    ]
+    [row] = run(rows).rows
+    assert row["名称"] == "A小学校"
+    assert row["所在地_連結表記"] == "滋賀県大津市1"
