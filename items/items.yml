@@ -3266,6 +3266,162 @@
       format: XLSX
       license: "cc-by-40-intl"
       modified: '2023-02-16'
+    - lg_code: '132055'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132055d0000000030
+      url: https://www.opendata.metro.tokyo.lg.jp/ome/ods/132055_population.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '132063'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132063d0000000014
+      url: https://www.city.fuchu.tokyo.jp/gyosei/opendata/index.files/13206_population_20240101.xlsx
+      format: XLSX
+      license: "CC-BY-4.0"
+    - lg_code: '132098'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132098d0000000005
+      url: https://www.city.machida.tokyo.jp/shisei/opendata/jinko/chiikinenreibetsujinkou.files/132098_population_20180101.csv
+      format: CSV
+      license: "cc-by"
+    - lg_code: '132101'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132101d0000000023
+      url: https://www.opendata.metro.tokyo.lg.jp/koganei/04_tiikinenreibetsu.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '132110'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132110d0000000004
+      url: https://www.opendata.metro.tokyo.lg.jp/kodaira/132110_population.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '132144'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132144d3100000008
+      url: https://www.opendata.metro.tokyo.lg.jp/kokubunji/132144_population.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '132292'
+      title: "年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d0000000006
+      url: https://www.opendata.metro.tokyo.lg.jp/nishitokyo/zinko/132292_population_20210201.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '133621'
+      title: "地域・年齢別人口"
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t133621d0000000003
+      url: https://www.opendata.metro.tokyo.lg.jp/toshimamura/133621_population.csv
+      format: CSV
+      license: "CC-BY-4.0"
+    - lg_code: '162019'
+      title: "（推奨データセット）富山市地域・年齢別人口（H30.10.1時点）"
+      page_url: https://opdt.city.toyama.lg.jp/dataset/h30-10-1
+      url: https://opdt.city.toyama.lg.jp/dataset/2585b8cf-e176-4273-bac1-a082eff60ca1/resource/baf32eb5-df09-4959-b4e7-0e26b4436cf1/download/162019population20181001.csv
+      format: CSV
+      license: "cc-by"
+    - lg_code: '173614'
+      title: "津幡町 地域年齢別人口"
+      page_url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/173614_population
+      url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/60b27944-9c79-406f-a94e-79d717b4fb68/resource/9ea8d3e1-5cbf-40c1-8ec3-46c64f8641a0/download/2022
+      format: CSV
+      license: "cc-by"
+    - lg_code: '173657'
+      title: "内灘町 地域・年齢別人口"
+      page_url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/173657_population
+      url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/4d528b8f-4cf0-4c79-a246-ce17e589c160/resource/d0f7739d-6c68-43f6-8d6b-e1f794e4758d/download/173657_population.csv
+      format: CSV
+      license: "cc-by"
+    - lg_code: '212024'
+      title: "【大垣市】地域・年齢別人口"
+      page_url: https://gifu-opendata.pref.gifu.lg.jp/dataset/c212024-019
+      url: https://gifu-opendata.pref.gifu.lg.jp/dataset/5df0b99a-f93e-4803-b1fd-ef07e0589ef7/resource/a46a2bc6-7913-48a8-976b-b1741ef25c77/download/212024_population.csv
+      format: CSV
+      license: "CC-BY-2.0"
+    - lg_code: '222038'
+      title: "沼津市中学校区・年齢別人口（5歳刻み）"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8354.html
+      url: https://opendata.pref.shizuoka.jp/fs/4/4/0/9/6/_/222038_population_20230401.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '222054'
+      title: "熱海市_地域・年齢別人口（令和５年５月末時点）"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10129.html
+      url: https://opendata.pref.shizuoka.jp/fs/9/8/1/7/2/_/222054_population_20230531.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '222071'
+      title: "富士宮市地域・年齢別人口（大字別）"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/7466.html
+      url: https://opendata.pref.shizuoka.jp/dataset/7466/resource/34988/222071_population_ooaza_20130701.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '222119'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/9578.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/6/9/9/2/_/suisyo_town_and_age_group_040331_.xls
+      format: XLS
+      license: "表示（CC BY）"
+    - lg_code: '222127'
+      title: "焼津市_0011_地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10776.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/6/4/0/6/3/_/222127_population.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '222216'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10938.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/0/6/6/5/_/222216_population.CSV
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '222241'
+      title: "令和5年6月菊川市年齢別及び自治会別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10136.html
+      url: https://opendata.pref.shizuoka.jp/fs/9/8/7/6/8/_/222241_population_20230630.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '223042'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12711.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/5/0/0/3/7/_/04.________.xlsx
+      format: XLSX
+      license: "表示（CC BY）"
+    - lg_code: '223051'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12633.html
+      url: https://opendata.pref.shizuoka.jp/fs/8/4/7/4/0/8/_/R7_4_zinkou.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '223069'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/8081.html
+      url: https://opendata.pref.shizuoka.jp/fs/7/2/0/5/5/9/_/223069_population.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '224243'
+      title: "地域・年齢別人口"
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10989.html
+      url: https://opendata.pref.shizuoka.jp/fs/1/1/6/1/3/9/_/224243_population.csv
+      format: CSV
+      license: "表示（CC BY）"
+    - lg_code: '242128'
+      title: "熊野市地域・年齢別人口"
+      page_url: https://data.bodik.jp/dataset/242128_population
+      url: https://data.bodik.jp/dataset/5d34e3eb-adeb-40a4-a774-7b7397ebcba8/resource/d0dd30fd-a5cc-4c51-8418-e1ce971b45c0/download/242128_population_20190401.csv
+      format: CSV
+      license: "cc-by-40-intl"
+    - lg_code: '252034'
+      title: "地域・年齢別人口"
+      page_url: https://data.bodik.jp/dataset/252034_population
+      url: https://data.bodik.jp/dataset/b8bb50ad-ce12-4d4c-9382-163b5c962304/resource/cbf2c9ad-231c-4606-8010-3c333e18333b/download/252034_population_20201001.csv
+      format: CSV
+      license: "cc-by-40-intl"
+    - lg_code: '252123'
+      title: "高島市　地域・年齢別人口一覧（平成２８年分）"
+      page_url: https://data.bodik.jp/dataset/252123_population_2016
+      url: https://data.bodik.jp/dataset/99cef2d4-1891-4410-83a4-9fd712d002fd/resource/8a9f7f56-c4ca-445a-8dbb-4f042cc4a954/download/252123_population_20160131.csv
+      format: CSV
+      license: "cc-by-40-intl"
 - id: chiban
   dataset: municipal_chiban
   table: parcel_numbers
