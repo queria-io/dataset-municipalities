@@ -44,7 +44,7 @@ def main() -> None:
         f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
         if d.is_dir() and d.name not in DOMESTIC_THEMES
     )
-    print(f"themes={' '.join(themes)}")
+    print(f"themes={json.dumps(themes)}")
 
 
 if __name__ == "__main__":

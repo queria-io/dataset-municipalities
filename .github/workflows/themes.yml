@@ -35,14 +35,24 @@ jobs:
       - id: themes
         run: python3 scripts/groups.py | grep '^themes=' >> "$GITHUB_OUTPUT"
 
+  # テーマごとに 1 つの job にする。1 つの job で全テーマを順に回すと、1 テーマ 15〜30 分かかるので
+  # 120 分の打ち切りまでに 6 テーマほどしか届かず、後ろのテーマ (municipal_evacuation_space など) が
+  # いつまでも公開されなかった (run 49080202032)。job ごとに打ち切りまでの時間が数えられる。
+  # カタログへの push は shared の sync.yml が concurrency group で直列にするので、ここも 1 つずつ流す
   themes:
     needs: plan
     permissions:
       contents: read
       id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        theme: ${{ fromJson(needs.plan.outputs.themes) }}
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
-      directory: ${{ needs.plan.outputs.themes }}
-      timeout_minutes: 120
+      directory: ${{ matrix.theme }}
+      # 2026-12-13 の実測で 1 テーマ 15〜30 分 (municipal_aed が 29 分)
+      timeout_minutes: 60
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
