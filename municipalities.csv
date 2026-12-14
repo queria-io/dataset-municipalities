@@ -102,6 +102,7 @@ lg_code,portal,portal_organization
 022063,https://opendata.pref.aomori.lg.jp,十和田市
 022080,https://opendata.pref.aomori.lg.jp,むつ市
 024023,site+https://www.town.shichinohe.lg.jp/gyosei/zaisei/kaikaku/post-269.html,
+024252,site+https://www.kazamaura.jp/2020/09/11/%E9%A2%A8%E9%96%93%E6%B5%A6%E6%9D%91%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/,
 024457,https://opendata.pref.aomori.lg.jp,南部町
 030007,https://iwate.dataeye.jp,2
 032018,https://iwate.dataeye.jp,4
@@ -159,7 +160,9 @@ lg_code,portal,portal_organization
 050008,https://ckan.pref.akita.lg.jp,
 052027,site+https://www.city.noshiro.lg.jp/section/kikaku/chiiki-joho/joho-ka/18418,
 052035,site+https://www.city.yokote.lg.jp/shisei/1001176/1001461/1005572/index.html,
+052078,site+https://www.city-yuzawa.jp/site/opendata/5780.html,
 052124,site+https://www.city.daisen.lg.jp/open-data/dataset/,
+054348,site+https://www.town.misato.akita.jp/archive/p20260217165415,
 062014,site+https://www.city.yamagata-yamagata.lg.jp/opendata/index.html,
 062031,site+https://www.city.tsuruoka.lg.jp/shisei/gaiyo/tokei/open_data.html,
 062049,site+http://www.city.sakata.lg.jp/shisei/opendata/index.html,
@@ -206,6 +209,7 @@ lg_code,portal,portal_organization
 082031,site+https://www.city.tsuchiura.lg.jp/opendata.php,
 082040,site+https://www.city.ibaraki-koga.lg.jp/lifetop/soshiki/ITsenryaku/jyohoseisaku/14028.html,
 082082,https://hub.arcgis.com,ZMdUEcr9jaR9qJyU
+082121,site+http://www.city.hitachiota.ibaraki.jp/opendata.php,
 082155,site+https://www.city.kitaibaraki.lg.jp/docs/2021021800019/,
 082228,site+https://www.city.kashima.ibaraki.jp/site/opendate/,
 082309,https://hub.arcgis.com,aXilrVBkyvU8YSUS
@@ -220,6 +224,7 @@ lg_code,portal,portal_organization
 092096,https://data.bodik.jp,092096
 092118,site+https://www.city.yaita.tochigi.jp/site/opendata/public-dataset.html,
 092142,site+https://www.city.tochigi-sakura.lg.jp/government/000052/index.html,
+092151,site+https://www.city.nasukarasuyama.lg.jp/opendata.php,
 092169,site+https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html,
 093017,site+https://www.town.kaminokawa.lg.jp/0303/info-0000002199-0.html,
 093611,site+http://www.town.mibu.tochigi.jp/docs/2019110600022/,
@@ -368,6 +373,7 @@ lg_code,portal,portal_organization
 132187,site+https://www.city.fussa.tokyo.jp/municipal/outline/opendata/index.html,
 132195,https://catalog.data.metro.tokyo.lg.jp,t132195
 132209,https://catalog.data.metro.tokyo.lg.jp,t132209
+132217,site+https://www.city.kiyose.lg.jp/opendata/index.html,
 132225,https://catalog.data.metro.tokyo.lg.jp,t132225
 132276,https://catalog.data.metro.tokyo.lg.jp,t132276
 132284,https://catalog.data.metro.tokyo.lg.jp,t132284
@@ -646,9 +652,11 @@ lg_code,portal,portal_organization
 285854,https://data.bodik.jp,285854
 285862,site+https://www.town.shinonsen.hyogo.jp/page/index.php?mode=detail&page_id=11af08fd321c24319b24e40295771b09,
 292010,https://ckan.odp.jig.jp,jp-nara-nara
+292028,site+https://www.city.yamatotakada.nara.jp/shisei/gaiyo/tokei_opendata/4846.html,
 292052,https://data.bodik.jp,292052
 292095,https://data.bodik.jp,292095
 293431,https://data.bodik.jp,293431
+294535,site+http://www.vill.higashiyoshino.nara.jp/life/opendata/,
 300004,https://data.bodik.jp,300004
 302015,https://data.bodik.jp,302015
 302023,https://data.bodik.jp,302023
@@ -751,6 +759,7 @@ lg_code,portal,portal_organization
 372030,site+https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html,
 372048,https://opendata.pref.kagawa.lg.jp,善通寺市
 372064,https://opendata.pref.kagawa.lg.jp,さぬき市
+372072,site+https://www.higashikagawa.jp/shiseijoho/shinogaiyo/tokei_opendata/index.html,
 372081,https://opendata.pref.kagawa.lg.jp,三豊市
 373249,site+https://www.town.shodoshima.lg.jp/gyousei/choseijoho/opendeta/5455.html,
 373419,site+https://www.town.miki.lg.jp/life/dtl.php?hdnKey=6927,
@@ -760,6 +769,7 @@ lg_code,portal,portal_organization
 382019,site+http://www.city.matsuyama.ehime.jp/shisei/opendata/top.html,
 382035,site+https://www.city.uwajima.ehime.jp/site/opendata-catalog/population.html,
 382043,site+http://www.city.yawatahama.ehime.jp/docs/2020121500041/,
+382051,site+http://www.city.niihama.lg.jp/site/opendata/,
 382060,site+https://www.city.saijo.ehime.jp/soshiki/ictsuishin/opendata.html,
 382108,site+https://www.city.iyo.lg.jp/shise/opendata/index.html,
 382132,site+https://www.city.shikokuchuo.ehime.jp/site/opendate/,
@@ -772,6 +782,7 @@ lg_code,portal,portal_organization
 384887,site+https://www.town.kihoku.ehime.jp/soshiki/bousai/17934.html,
 392014,site+https://www.city.kochi.kochi.jp/soshiki/80/kochicity-opendata.html,
 392049,site+https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=6794,
+392081,site+http://www.city.sukumo.kochi.jp/06/14/,
 393860,site+https://www.town.ino.kochi.jp/chosei/kohokocho/6919/,
 394017,site+https://www.town.nakatosa.lg.jp/opendata/,
 394050,site+https://www.town.yusuhara.lg.jp/life/detail.php?hdnKey=564,
