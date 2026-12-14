@@ -301,8 +301,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                                     [c["name"] for c in item["columns"]], [])
     if files is not None:
         files[item["id"]] = ReadFile(source.format, data, table.rows)
-    # The item's own earlier names (items.yml aliases) over the ones shared by every item
-    aliases = load_aliases() | item.get("aliases", {})
+    # A configured source can refine its own columns without affecting other sources.
+    aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
