@@ -105,3 +105,36 @@ def test_evacuations_address_alias_only_applies_to_its_configured_source(monkeyp
     _, other = build_city.judge_item({"lg_code": "433683"}, item, today)
     assert [row["所在地_連結表記"] for row in configured.rows] == ["市内1番地"]
     assert not other.rows
+
+
+
+def test_configured_spreadsheet_can_select_data_sheet(monkeypatch):
+    from datetime import date
+    from io import BytesIO
+
+    from openpyxl import Workbook
+
+    workbook = Workbook()
+    workbook.active.append(["Example sheet"])
+    data_sheet = workbook.create_sheet("Results")
+    data_sheet.append(["名称"])
+    data_sheet.append(["市民会館"])
+    output = BytesIO()
+    workbook.save(output)
+    monkeypatch.setattr(build_city.read, "download", lambda *_: output.getvalue())
+    item = {
+        "id": "fixture",
+        "columns": [{"name": "名称", "requirement": "必須", "format": "文字列"}],
+        "row_name": "名称",
+        "identifiers": [],
+        "sources": [{
+            "lg_code": "252018",
+            "title": "公開データ",
+            "page_url": "https://example.jp/",
+            "url": "https://example.jp/results.xlsx",
+            "format": "XLSX",
+            "sheet": "Results",
+        }],
+    }
+    _, result = build_city.judge_item({"lg_code": "252018"}, item, date(2026, 12, 15))
+    assert [row["名称"] for row in result.rows] == ["市民会館"]

@@ -292,7 +292,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
-        table = read.read(data, source.format)
+        sheet = listed.get(m["lg_code"], {}).get("sheet")
+        table = read.read(data, source.format, sheet=sheet) if sheet else read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if gsi_source and m["lg_code"] in listed:
             raise  # A broken configured source must not replace the published data.
