@@ -63,3 +63,45 @@ def test_the_first_rows_of_a_table_file_are_kept_as_they_were_read(tmp_path, mon
     assert len(kept) == build_city.ORIGINAL_ROWS
     assert kept[0] == ("1", ["AED設置箇所一覧", ""])
     assert kept[1] == ("2", ["名称", "緯度"])
+
+
+
+def test_evacuations_address_alias_only_applies_to_its_configured_source(monkeypatch):
+    from datetime import date
+
+    item = {
+        "id": "evacuation_space",
+        "row_name": "名称",
+        "columns": [
+            {"name": "名称", "requirement": "必須", "format": "文字列"},
+            {"name": "所在地_連結表記", "requirement": "必須", "format": "文字列"},
+        ],
+        "identifiers": [],
+        "sources": [
+            {
+                "lg_code": "432164",
+                "title": "指定緊急避難場所一覧",
+                "url": "https://example.jp/koshi.csv",
+                "page_url": "https://example.jp/koshi",
+                "format": "CSV",
+                "license": "CC BY 4.0",
+                "aliases": {"所在地_連結標記": "所在地_連結表記"},
+            },
+            {
+                "lg_code": "433683",
+                "title": "指定緊急避難場所一覧",
+                "url": "https://example.jp/nagasu.csv",
+                "page_url": "https://example.jp/nagasu",
+                "format": "CSV",
+                "license": "CC BY 4.0",
+            },
+        ],
+    }
+    original = "名称,所在地_連結標記\n公園,市内1番地\n".encode()
+    monkeypatch.setattr(build_city.read, "download", lambda url, format: original)
+    today = date(2026, 12, 14)
+
+    _, configured = build_city.judge_item({"lg_code": "432164"}, item, today)
+    _, other = build_city.judge_item({"lg_code": "433683"}, item, today)
+    assert [row["所在地_連結表記"] for row in configured.rows] == ["市内1番地"]
+    assert not other.rows
