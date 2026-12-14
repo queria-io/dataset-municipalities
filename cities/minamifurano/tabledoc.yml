@@ -33,3 +33,8 @@ contributors:
   title: 南富良野町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

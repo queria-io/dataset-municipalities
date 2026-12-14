@@ -77,3 +77,8 @@ sources:
 - id: '1026911'
   url: https://www.city.hino.lg.jp/opendata/about/1026816/1026911.html
 update_frequency: irregular
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

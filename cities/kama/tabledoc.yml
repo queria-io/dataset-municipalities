@@ -38,3 +38,8 @@ contributors:
   title: 嘉麻市
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

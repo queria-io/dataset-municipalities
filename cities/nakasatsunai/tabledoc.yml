@@ -42,3 +42,8 @@ contributors:
   title: 中札内村
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

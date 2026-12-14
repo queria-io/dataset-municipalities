@@ -417,6 +417,10 @@ def city(m: dict, all_items: list[dict]) -> None:
                 doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
             else:
                 doc[key] = value
+    schemas = {schema["name"]: schema for schema in doc.get("schemas", [])}
+    for name_to_hide in ("checks", "notices"):
+        schemas.setdefault(name_to_hide, {"name": name_to_hide})["hidden"] = True
+    doc["schemas"] = list(schemas.values())
     write(base / "tabledoc.yml", dump(doc))
     fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
     write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""

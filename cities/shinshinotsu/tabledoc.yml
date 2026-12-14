@@ -33,3 +33,8 @@ contributors:
   title: 新篠津村
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

@@ -42,3 +42,8 @@ contributors:
   title: 小牧市
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

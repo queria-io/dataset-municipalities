@@ -33,3 +33,8 @@ contributors:
   title: 湯梨浜町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

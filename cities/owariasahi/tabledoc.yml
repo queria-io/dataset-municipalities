@@ -42,3 +42,8 @@ contributors:
   title: 尾張旭市
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true
