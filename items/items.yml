@@ -41,6 +41,270 @@
       format: CSV
       license: CC-BY-2.1-JP
       modified: '2026-10-23'
+    - lg_code: '011002'
+      title: "札幌市内の避難場所一覧"
+      page_url: https://ckan.pf-sapporo.jp/dataset/hinanjyo
+      url: https://ckan.pf-sapporo.jp/dataset/ecea06a2-c373-4b0d-ab69-446b356955e0/resource/1c84bc63-0c3a-484a-84f4-c7dec44b42a7/download/hinanjoichiran.xlsx
+      format: XLSX
+      license: "CC BY 4.0"
+    - lg_code: '012033'
+      title: "小樽市_指定避難所等一覧（CSV）"
+      page_url: https://ckan.hoda.jp/dataset/otaru-hinanzyo
+      url: https://ckan.hoda.jp/dataset/00824227-d166-43cd-87c4-d96ba58b3e6e/resource/3b670038-1fcb-43c6-aa81-b338cbfbfb83/download/r7hinanjyo.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '012050'
+      title: "避難所(北海道室蘭市)"
+      page_url: https://ckan.odp.jig.jp/dataset/jp-hokkaido-muroran-456-odp
+      url: https://data.odp.jig.jp/viewcsv/jp/hokkaido/muroran/456.csv
+      format: CSV
+      license: "CC BY 2.1 JP"
+    - lg_code: '012165'
+      title: "芦別市_指定緊急避難場所一覧"
+      page_url: https://ckan.hoda.jp/dataset/012165_evacuation_space
+      url: https://ckan.hoda.jp/dataset/ca3dd253-cc0b-4d02-ab52-2ed8a76f91be/resource/fdf85678-26c8-4108-9d62-b57549c771db/download/012165_evacuation_space.xlsx
+      format: XLSX
+      license: "CC0 1.0"
+    - lg_code: '012220'
+      title: "指定緊急避難場所一覧【三笠市】"
+      page_url: https://ckan.hoda.jp/dataset/evacuation_space
+      url: https://ckan.hoda.jp/dataset/ece629d5-ac62-4675-9016-c9b130db505c/resource/64658065-e1c9-4421-9a5e-74c0590e43ff/download/012220_evacuation_space.xlsx
+      format: XLSX
+      license: "CC BY 4.0"
+    - lg_code: '012301'
+      title: "指定緊急避難場所一覧"
+      page_url: https://ckan.hoda.jp/dataset/noboribetsuevacuationspace
+      url: https://ckan.hoda.jp/dataset/56fd809f-f471-4937-ae2d-7baa66a410eb/resource/438bcf10-3ce6-4d58-8bc3-3c8173d923a6/download/012301_evacuation_space.csv.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '014621'
+      title: "【南富良野町】指定緊急避難場所一覧"
+      page_url: https://ckan.hoda.jp/dataset/evacuation_space1-001
+      url: https://ckan.hoda.jp/dataset/5d76ae8d-476b-41e1-9b6d-ebb581280d07/resource/309144df-16df-4444-9cb8-996ddf9b2444/download/014621_evacuation_space-2.csv
+      format: CSV
+      license: "CC0 1.0"
+    - lg_code: '014818'
+      title: "増毛町指定緊急避難所一覧"
+      page_url: https://ckan.hoda.jp/dataset/mashike_evacuation_space
+      url: https://ckan.hoda.jp/dataset/0dc4c655-20df-450e-a6e3-d41843d6aedd/resource/267e6979-8617-4d30-86e6-c41fb8b57346/download/014818_evacuation_space.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '015148'
+      title: "枝幸町指定避難所"
+      page_url: https://ckan.hoda.jp/dataset/esashi-esashi_evacuation_shelter
+      url: https://ckan.hoda.jp/dataset/17eb48b0-a9ca-4dc9-8168-ba244ecfc021/resource/1e80ddeb-c42c-438a-a84e-d25ba884a859/download/015148_evacuation_shelter.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '015458'
+      title: "斜里町_指定緊急避難場所一覧"
+      page_url: https://ckan.hoda.jp/dataset/shari_evacuation_space
+      url: https://ckan.hoda.jp/dataset/0adbba05-ecd6-443d-b553-7abff28c342b/resource/dc09c2aa-8f9c-40e7-a0a5-554870728eb7/download/015458__a04_.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '016080'
+      title: "災害避難所"
+      page_url: https://ckan.hoda.jp/dataset/02
+      url: https://ckan.hoda.jp/dataset/85a98e73-393d-4133-8d9e-db159ddf9b58/resource/c3ce0585-cf7b-413a-9bc5-e25b6e0032b1/download/016080_evacuation.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '022063'
+      title: "指定緊急避難場所一覧"
+      page_url: https://opendata.pref.aomori.lg.jp/dataset/1476.html
+      url: https://opendata.pref.aomori.lg.jp/fs/2/7/5/8/2/_/022063_evacuation_space.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '022080'
+      title: "【むつ市】指定緊急避難所一覧"
+      page_url: https://opendata.pref.aomori.lg.jp/dataset/2151.html
+      url: https://opendata.pref.aomori.lg.jp/dataset/2151/resource/25713/%E3%82%80%E3%81%A4%E5%B8%82_%E6%8C%87%E5%AE%9A%E7%B7%8A%E6%80%A5%E9%81%BF%E9%9B%A3%E6%89%80%E4%B8%80%E8%A6%A7_%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80%E3%83%BB%E9%81%BF%E9%9B%A3%E6%89%80%E3%83%BB%E5%BA%83%E5%9F%9F%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '032018'
+      title: "盛岡市_指定避難所・指定緊急避難場所一覧_2024-05-22"
+      page_url: https://iwate.dataeye.jp/datasets/138
+      url: https://iwate.dataeye.jp/resource_download/784
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '032026'
+      title: "宮古市_指定緊急避難場所一覧_2023-11-01"
+      page_url: https://iwate.dataeye.jp/datasets/406
+      url: https://iwate.dataeye.jp/resource_download/382
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '032140'
+      title: "八幡平市＿避難所一覧"
+      page_url: https://iwate.dataeye.jp/datasets/646
+      url: https://iwate.dataeye.jp/resource_download/1011
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '032158'
+      title: "奥州市_指定緊急避難場所一覧_2026-05-01"
+      page_url: https://iwate.dataeye.jp/datasets/463
+      url: https://www.city.oshu.iwate.jp/material/files/group/3/032158_evacuation_space.csv
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '032166'
+      title: "滝沢市_避難場所一覧_20260202"
+      page_url: https://iwate.dataeye.jp/datasets/642
+      url: https://iwate.dataeye.jp/resource_download/1024
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '033227'
+      title: "矢巾町_指定緊急避難場所"
+      page_url: https://iwate.dataeye.jp/datasets/649
+      url: https://iwate.dataeye.jp/resource_download/1017
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '034410'
+      title: "住田町_指定緊急避難場所_2026-02-02"
+      page_url: https://iwate.dataeye.jp/datasets/645
+      url: https://iwate.dataeye.jp/resource_download/1015
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '034614'
+      title: "大槌町_指定緊急避難場所一覧_2026-02-02"
+      page_url: https://iwate.dataeye.jp/datasets/644
+      url: https://iwate.dataeye.jp/resource_download/1016
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '035076'
+      title: "洋野町_指定緊急避難場所一覧_2026-02-02"
+      page_url: https://iwate.dataeye.jp/datasets/643
+      url: https://iwate.dataeye.jp/resource_download/1014
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042030'
+      title: "【塩竈市】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/188
+      url: https://miyagi.dataeye.jp/resource_download/199
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042056'
+      title: "【気仙沼市】避難所及び避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/199
+      url: https://miyagi.dataeye.jp/resource_download/210
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042064'
+      title: "【白石市】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/164
+      url: https://miyagi.dataeye.jp/resource_download/1190
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042072'
+      title: "【名取市】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/187
+      url: https://miyagi.dataeye.jp/resource_download/1202
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042099'
+      title: "【多賀城市】避難場所及び避難所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/175
+      url: https://miyagi.dataeye.jp/resource_download/188
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042137'
+      title: "【栗原市】指定緊急避難所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/793
+      url: https://miyagi.dataeye.jp/resource_download/1397
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042153'
+      title: "【大崎市】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/155
+      url: https://miyagi.dataeye.jp/resource_download/1224
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '042161'
+      title: "【富谷市】指定緊急避難場所一覧（R08.04.01）"
+      page_url: https://miyagi.dataeye.jp/datasets/140
+      url: https://miyagi.dataeye.jp/resource_download/161
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043010'
+      title: "【蔵王町】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/210
+      url: https://miyagi.dataeye.jp/resource_download/221
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043028'
+      title: "避難場所及び避難所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/208
+      url: https://miyagi.dataeye.jp/resource_download/219
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043214'
+      title: "【大河原町】避難場所及び避難所一覧（R4.9.26）"
+      page_url: https://miyagi.dataeye.jp/datasets/158
+      url: https://miyagi.dataeye.jp/resource_download/175
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043222'
+      title: "【村田町】指定緊急避難場所一覧（R5.10.1）"
+      page_url: https://miyagi.dataeye.jp/datasets/120
+      url: https://miyagi.dataeye.jp/resource_download/140
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043231'
+      title: "【柴田町】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/891
+      url: https://miyagi.dataeye.jp/resource_download/1481
+      format: XLSX
+      license: "CC BY 4.0"
+    - lg_code: '043249'
+      title: "【川崎町】避難所及び避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/215
+      url: https://miyagi.dataeye.jp/resource_download/225
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043419'
+      title: "【丸森町】指定緊急避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/236
+      url: https://miyagi.dataeye.jp/resource_download/241
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043613'
+      title: "【亘理町】避難場所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/185
+      url: https://miyagi.dataeye.jp/resource_download/197
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '043621'
+      title: "指定緊急避難場所"
+      page_url: https://miyagi.dataeye.jp/datasets/228
+      url: https://miyagi.dataeye.jp/resource_download/237
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '044016'
+      title: "【松島町】指定避難所一覧（R04.09.30）"
+      page_url: https://miyagi.dataeye.jp/datasets/201
+      url: https://miyagi.dataeye.jp/resource_download/212
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '044067'
+      title: "【利府町】避難場所・避難所一覧（R04.09.22）"
+      page_url: https://miyagi.dataeye.jp/datasets/151
+      url: https://miyagi.dataeye.jp/resource_download/169
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '044229'
+      title: "【大郷町】避難場所及び避難所"
+      page_url: https://miyagi.dataeye.jp/datasets/154
+      url: https://miyagi.dataeye.jp/resource_download/174
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '044245'
+      title: "【大衡村】指定緊急避難場所一覧（R4.9.16）"
+      page_url: https://miyagi.dataeye.jp/datasets/116
+      url: https://miyagi.dataeye.jp/resource_download/136
+      format: CSV
+      license: "CC BY 4.0"
+    - lg_code: '044440'
+      title: "【色麻町】避難場所及び避難所一覧"
+      page_url: https://miyagi.dataeye.jp/datasets/214
+      url: https://miyagi.dataeye.jp/resource_download/224
+      format: CSV
+      license: "CC BY 4.0"
 - id: population
   dataset: municipal_population
   ods_no: 4
