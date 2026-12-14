@@ -54,6 +54,7 @@
     設置場所_詳細: 設置位置
     詳細: 設置位置
     地物型_設備_設置位置: 設置位置
+    installationPosition: 設置位置
     latitude: 緯度
     longitude: 経度
     世界_10進_Y: 緯度
@@ -775,6 +776,271 @@
       format: CSV
       license: "PDL-1.0"
       modified: "2026-06-04"
+
+    - lg_code: "302082"
+      title: "和歌山県紀の川市_ＡＥＤ設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/302082_aed
+      url: https://data.bodik.jp/dataset/8674ff98-7a98-48a1-8b47-d1a3730628de/resource/499bdedb-fd25-45bf-99db-6e7cec05c419/download/302082_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "303046"
+      title: "AED設置個所一覧"
+      page_url: https://data.bodik.jp/dataset/303046_aed
+      url: https://data.bodik.jp/dataset/ea731e09-4a44-4113-8157-efc0ca6cbb9b/resource/bb788c0c-b190-4afa-874d-98d32561f1db/download/303046_aed.xlsx
+      format: XLSX
+      license: cc-by-40-intl
+    - lg_code: "313891"
+      title: "南部町AED設置箇所一覧"
+      page_url: https://odp-pref-tottori.tori-info.co.jp/dataset/1868.html
+      url: https://odp-pref-tottori.tori-info.co.jp/fs/5/7/4/8/5/9/_/313891_aed.csv
+      format: CSV
+      license: 表示（CC BY）
+    - lg_code: "322041"
+      title: "【益田市】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/199
+      url: https://shimane-opendata.jp/resource_download/34768
+      format: XLSX
+      license: pdl
+    - lg_code: "322059"
+      title: "【大田市】ＡＥＤ設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/252
+      url: https://shimane-opendata.jp/resource_download/34899
+      format: XLSX
+      license: cc-by
+    - lg_code: "322091"
+      title: "【雲南市】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/277
+      url: https://shimane-opendata.jp/resource_download/37618
+      format: CSV
+      license: cc-by
+    - lg_code: "323438"
+      title: "【奥出雲町】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/258
+      url: https://shimane-opendata.jp/resource_download/34905
+      format: XLSX
+      license: cc-by
+    - lg_code: "324485"
+      title: "【美郷町】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/205
+      url: https://shimane-opendata.jp/resource_download/34774
+      format: XLSX
+      license: cc-by
+    - lg_code: "324493"
+      title: "【邑南町】AED 設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/255
+      url: https://shimane-opendata.jp/resource_download/34902
+      format: XLSX
+      license: pdl
+    - lg_code: "325015"
+      title: "【津和野町】AED設置個所一覧"
+      page_url: https://shimane-opendata.jp/datasets/274
+      url: https://shimane-opendata.jp/resource_download/35001
+      format: XLSX
+      license: cc-by
+    - lg_code: "325058"
+      title: "【吉賀町】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/374
+      url: https://shimane-opendata.jp/resource_download/35464
+      format: XLSX
+      license: pdl
+    - lg_code: "325261"
+      title: "【西ノ島町】AED設置場所一覧"
+      page_url: https://shimane-opendata.jp/datasets/212
+      url: https://shimane-opendata.jp/resource_download/34813
+      format: XLSX
+      license: cc-by
+    - lg_code: "325287"
+      title: "【隠岐の島町】AED設置箇所一覧"
+      page_url: https://shimane-opendata.jp/datasets/257
+      url: https://shimane-opendata.jp/resource_download/34904
+      format: XLSX
+      license: cc-by
+    - lg_code: "342106"
+      title: "庄原市_ＡＥＤ設置箇所一覧"
+      page_url: https://hiroshima-opendata.dataeye.jp/datasets/5547
+      url: https://hiroshima-opendata.dataeye.jp/resource_download/25254
+      format: CSV
+      license: pdl
+    - lg_code: "342149"
+      title: "安芸高田市AED設置個所一覧"
+      page_url: https://hiroshima-opendata.dataeye.jp/datasets/1233
+      url: https://hiroshima-opendata.dataeye.jp/resource_download/9816
+      format: CSV
+      license: pdl
+    - lg_code: "362034"
+      title: "小松島市AED設置箇所一覧"
+      page_url: https://opendata.pref.tokushima.lg.jp/dataset/4893.html
+      url: https://opendata.pref.tokushima.lg.jp/fs/4/5/2/2/9/_/362034_aed.csv
+      format: CSV
+      license: 表示（CC BY）
+    - lg_code: "362077"
+      title: "美馬市ＡＥＤ設置箇所一覧"
+      page_url: https://opendata.pref.tokushima.lg.jp/dataset/4988.html
+      url: https://opendata.pref.tokushima.lg.jp/fs/4/9/1/0/3/_/08_AED______.xlsx
+      format: XLSX
+      license: 表示（CC BY）
+    - lg_code: "372048"
+      title: "【善通寺市】AED設置個所一覧"
+      page_url: https://opendata.pref.kagawa.lg.jp/dataset/589.html
+      url: https://opendata.pref.kagawa.lg.jp/fs/2/1/8/8/6/_/372048_aed.csv
+      format: CSV
+      license: 表示（CC BY）
+    - lg_code: "383864"
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/383864_383864000002
+      url: https://data.bodik.jp/dataset/ab620fc1-6cb2-4305-8c93-bda8670a32a2/resource/b24f474a-f056-4606-adee-415b395606ac/download/383864_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "384020"
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/384020_aed
+      url: https://data.bodik.jp/dataset/1cc72829-eb02-47ef-b691-f5a4c41401f4/resource/bca84277-1f6e-4101-aa5c-5faeb0c64229/download/384020_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "401005"
+      title: "北九州市　ＡＥＤ設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/401005_aed_ktq
+      url: https://data.bodik.jp/dataset/913310f3-3adb-4f08-9f79-b04d370e4f33/resource/ea49a5c3-c2fd-46ac-8e4a-084f2449ca70/download/401005_aed_20180801.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "402044"
+      title: "直方市AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/402044_aed
+      url: https://data.bodik.jp/dataset/f392a710-3fa3-4b76-bfe5-1d480b3dfe86/resource/c342254e-0814-4878-965d-4584984d85c5/download/aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "402168"
+      title: "AED設置箇所一覧（小郡市）（共通フォーマット）"
+      page_url: https://data.bodik.jp/dataset/402168_aed
+      url: https://data.bodik.jp/dataset/dae93bbb-7dfa-4bc9-b0c2-944950003a84/resource/79f54118-dc01-46b4-b5e2-2e605906ab55/download/402168_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "422037"
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/422037_aed
+      url: https://data.bodik.jp/ja/dataset/08cbc19a-e59b-4399-947c-c6a14bf79875/resource/56a86d3b-1fbb-4aac-9065-e697c20e80b7/download/422037_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "423076"
+      title: "AED設置箇所一覧（長与町）"
+      page_url: https://data.bodik.jp/dataset/423076_aed
+      url: https://data.bodik.jp/ja/dataset/510e5289-afab-4f15-afc9-158aaea712cc/resource/d537f143-cad9-497e-b678-98fc951eddb4/download/423076_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "423238"
+      title: "AED設置箇所一覧（波佐見町）"
+      page_url: https://data.bodik.jp/dataset/423238_01
+      url: https://data.bodik.jp/dataset/1960137b-de49-4985-a409-e0ea6f542078/resource/c09eb08f-dcb3-4826-a75d-90825c9bb562/download/hasami_aed.csv
+      format: .CSV
+      license: cc-by-40-intl
+    - lg_code: "432024"
+      title: "AED設置箇所一覧（八代市）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/432024_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/2d525207-4267-46ec-9df0-3d5180a47e8a/resource/103b061d-8818-4b1e-9538-5b32ee3cbfa0/download/aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "432067"
+      title: "16_AED設置個所(熊本県玉名市)"
+      page_url: https://data.bodik.jp/dataset/432067_16
+      url: https://data.bodik.jp/dataset/888b1298-a586-427d-b359-9e878edc97b6/resource/4c1d9278-03f7-41de-b26c-90f9f0022600/download/16_aed3.xlsx
+      format: XLSX
+      license: cc-by-40-intl
+    - lg_code: "433489"
+      title: "AED設置箇所一覧（美里町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/433489_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/49332400-5e37-4437-86e1-159090f40223/resource/78e66159-d52e-46be-8284-7bd3d4b8b51d/download/5_23_02_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "433691"
+      title: "AED設置箇所一覧（和水町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/433691_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/9af83dfd-7a5f-4175-9cfd-c3dbf9b607ac/resource/82340fb9-7fdb-4943-81a8-1742ddb246dd/download/02_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "434043"
+      title: "AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/434043_010
+      url: https://data.bodik.jp/dataset/68dc24c7-275f-4ba7-9cb2-fec20b0e479e/resource/c356b6ac-cfd4-44c8-8ede-060923a0f925/download/aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "434281"
+      title: "AED設置箇所一覧（高森町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/434281_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/d7a814fd-ad2e-4ab4-a404-8aac7b2a1ade/resource/e5afb592-8735-4815-8194-0fd5ccfb7d80/download/9_51_02_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "434337"
+      title: "AED設置箇所一覧（南阿蘇村）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/434337_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/13162c2e-da9f-4fc2-a229-90bdd2e166f5/resource/a8fab255-98ae-42b5-b012-04d28cba6d93/download/12_aed_434337_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "434434"
+      title: "益城町AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/434434_aed
+      url: https://data.bodik.jp/dataset/61d2830b-a8e1-42e4-886d-e8b04c15484a/resource/198803cc-d9b1-4d22-9e64-2bc38e59763e/download/434434_aed.xlsx
+      format: XLSX
+      license: cc-by-40-intl
+    - lg_code: "434477"
+      title: "AED設置箇所一覧（山都町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/434477_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/b751caa6-703b-4d7b-99df-f8b5c1e703f5/resource/ed4fe5e8-7cff-4036-b05f-24f63bc116ae/download/12_aed_434477_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "434841"
+      title: "AED設置箇所一覧（津奈木町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/434841_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/8a72a719-250a-4ab0-a596-49cf31070009/resource/3b1028bb-3f77-4b7d-ab10-e5507889ef93/download/02_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "435317"
+      title: "AED設置箇所一覧（苓北町）"
+      page_url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/435317_aed
+      url: https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/0b931cb0-e043-4a8e-b666-72a2c9e5303f/resource/849ddb28-d6e1-4da9-849b-7cc70bd1eed2/download/12_aed_435317_aed.xlsx
+      format: XLSX
+      license: cc-by
+    - lg_code: "452068"
+      title: "AED設置施設一覧"
+      page_url: https://data.bodik.jp/dataset/452068_kenkou_2201_001_aed
+      url: https://data.bodik.jp/dataset/b6de567b-8038-4a0c-a9c0-6281f58e51f8/resource/e1e110d4-adee-4dc8-8f61-38d6b0b35c19/download/452068_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "462187"
+      title: "AED設置個所一覧"
+      page_url: https://data.bodik.jp/dataset/462187_aed
+      url: https://data.bodik.jp/dataset/d60331e5-7ec3-40f2-87cb-0bad6de0cfbf/resource/903c5fb7-8d20-4954-861c-c0089181845b/download/462187_aed.xlsx
+      format: XLSX
+      license: cc-by-40-intl
+    - lg_code: "464929"
+      title: "肝付町AED設置個所一覧"
+      page_url: https://data.bodik.jp/dataset/464929_aed01
+      url: https://data.bodik.jp/dataset/96978176-8954-4c49-8ea9-f11f05fe6356/resource/c386aa7b-1f19-4f66-afc8-ad641b820ecb/download/464929aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "473022"
+      title: "大宜味村AED設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/473022_aed
+      url: https://data.bodik.jp/dataset/5c17ded2-2095-4cf1-b69c-375d5a8855e4/resource/91548495-e3b0-4eb8-8f98-262b70499c3d/download/473022_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "473278"
+      title: "AED設置場所"
+      page_url: https://data.bodik.jp/dataset/473278_aed
+      url: https://www.vill.kitanakagusuku.lg.jp/material/files/group/1/kitanakagusuku_aed.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "473286"
+      title: "ＡＥＤ設置箇所一覧"
+      page_url: https://data.bodik.jp/dataset/473286_aed
+      url: https://data.bodik.jp/dataset/e60cf507-7315-494b-85d5-b48abd79f3bf/resource/feb0ecf8-514e-4476-b7f7-aa274a8559cc/download/473286_aed_20260903.csv
+      format: CSV
+      license: cc-by-40-intl
+    - lg_code: "473294"
+      title: "西原町AED設置施設台帳"
+      page_url: https://data.bodik.jp/dataset/473294_2
+      url: https://data.bodik.jp/dataset/e7a99151-cae4-4ec3-a026-0eb7f4599ebf/resource/882f9209-a2c9-4bf6-942f-ab82ab126c3c/download/473294_aed.csv
+      format: CSV
+      license: cc-by-40-intl
 
 - id: evacuation_space
   dataset: municipal_evacuation_space
