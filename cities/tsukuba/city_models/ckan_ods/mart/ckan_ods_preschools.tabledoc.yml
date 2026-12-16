@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: つくば市 子育て施設一覧（標準形式）（CKAN のアーカイブ）
+description: |-
+  CKAN（つくば市オープンデータカタログ）から取った表のアーカイブです。最新は ods の同じ名前の表を見てください。
+
+  つくば市の子育て施設を、デジタル庁「自治体標準オープンデータセット」の子育て施設一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
+
+  - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
+  - 種別は定義書の選択肢に読み替えています
+topics:
+  - 自治体標準オープンデータセット
+  - 子育て
+  - 保育所
+  - 幼稚園
+  - 認定こども園
+  - つくば市
+sources: [o019_001, l012_001, sirituyoutien, o014_001]
+columns:
+  - name: 全国地方公共団体コード
+  - name: ID
+  - name: 地方公共団体名
+  - name: 名称
+  - name: 名称_カナ
+  - name: 名称_英字
+  - name: 種別
+  - name: 所在地_全国地方公共団体コード
+  - name: 町字ID
+  - name: 所在地_連結表記
+  - name: 所在地_都道府県
+  - name: 所在地_市区町村
+  - name: 所在地_町字
+  - name: 所在地_番地以下
+  - name: 建物名等(方書)
+  - name: 緯度
+  - name: 経度
+  - name: 高度の種別
+  - name: 高度の値
+  - name: アクセス方法
+  - name: 駐車場情報
+  - name: 電話番号
+  - name: 内線番号
+  - name: FAX番号
+  - name: 連絡先メールアドレス
+  - name: 連絡先FormURL
+  - name: 連絡先備考（その他、SNSなど）
+  - name: 郵便番号
+  - name: 法人番号
+  - name: 団体名
+  - name: 認可等年月日
+  - name: 収容定員
+  - name: 受入年齢
+  - name: 利用可能曜日
+  - name: 開始時間
+  - name: 終了時間
+  - name: 利用可能日時特記事項
+  - name: 一時預かりの有無
+  - name: 子供預かり料金種別
+  - name: 子供預かり料金
+  - name: 子供預かり料金備考
+  - name: 子供預かり開所時間
+  - name: 子供預かり閉所時間
+  - name: 病児保育の有無
+  - name: 授乳室
+  - name: おむつ替えコーナー
+  - name: 飲食可否
+  - name: ベビーカー貸出
+  - name: ベビーカー利用
+  - name: URL
+  - name: 画像
+  - name: 画像_ライセンス
+  - name: 備考

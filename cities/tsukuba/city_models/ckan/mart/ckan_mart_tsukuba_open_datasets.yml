@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: ckan_mart_tsukuba_open_datasets
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: local_government_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: dataset_id
+        data_type: VARCHAR
+      - name: prefecture
+        data_type: VARCHAR
+      - name: city
+        data_type: VARCHAR
+      - name: title
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: description
+        data_type: VARCHAR
+      - name: file_format
+        data_type: VARCHAR
+      - name: category
+        data_type: VARCHAR
+      - name: update_frequency
+        data_type: VARCHAR
+      - name: dataset_url
+        data_type: VARCHAR
+      - name: api_available
+        data_type: VARCHAR
+      - name: license
+        data_type: VARCHAR
+      - name: published_date
+        data_type: DATE
+      - name: last_modified_date
+        data_type: DATE
+      - name: notes
+        data_type: VARCHAR

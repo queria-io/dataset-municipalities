@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: mart_tsukuba_emergency_shelters
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: shelter_id
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: name
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: name_kana
+        data_type: VARCHAR
+      - name: name_en
+        data_type: VARCHAR
+      - name: city
+        data_type: VARCHAR
+      - name: town
+        data_type: VARCHAR
+      - name: city_block
+        data_type: VARCHAR
+      - name: building_name
+        data_type: VARCHAR
+      - name: latitude
+        data_type: DOUBLE
+      - name: longitude
+        data_type: DOUBLE
+      - name: elevation
+        data_type: DOUBLE
+      - name: phone_number
+        data_type: VARCHAR
+      - name: phone_extension
+        data_type: VARCHAR
+      - name: email
+        data_type: VARCHAR
+      - name: form_url
+        data_type: VARCHAR
+      - name: contact_note
+        data_type: VARCHAR
+      - name: postal_code
+        data_type: VARCHAR
+      - name: local_government_name
+        data_type: VARCHAR
+      - name: is_flood_shelter
+        data_type: BOOLEAN
+      - name: is_landslide_shelter
+        data_type: BOOLEAN
+      - name: is_storm_surge_shelter
+        data_type: BOOLEAN
+      - name: is_earthquake_shelter
+        data_type: BOOLEAN
+      - name: is_tsunami_shelter
+        data_type: BOOLEAN
+      - name: is_large_fire_shelter
+        data_type: BOOLEAN
+      - name: is_inland_flooding_shelter
+        data_type: BOOLEAN
+      - name: is_volcanic_shelter
+        data_type: BOOLEAN
+      - name: duplicated_with_shelter
+        data_type: VARCHAR
+      - name: capacity
+        data_type: BIGINT
+      - name: target_areas
+        data_type: VARCHAR
+      - name: source_url
+        data_type: VARCHAR
+      - name: image_url
+        data_type: VARCHAR
+      - name: image_license
+        data_type: VARCHAR
+      - name: note
+        data_type: VARCHAR
+      - name: local_government_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: full_address
+        data_type: VARCHAR
+      - name: prefecture
+        data_type: VARCHAR

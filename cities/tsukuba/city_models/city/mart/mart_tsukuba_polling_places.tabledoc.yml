@@ -1,0 +1,63 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 投票所
+  en: Tsukuba City polling places
+description:
+  ja: |-
+    つくば市が公開する投票所の一覧です。1 行が 1 投票区の投票所で、投票区名・投票所の名称と所在地・対象となる地区を持ちます。
+
+    - 期日前投票所は含みません
+    - 元のデータに緯度経度はありません。緯度経度は、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the polling places published by Tsukuba City. Each row is the polling place of one voting district, with the voting district name, the name and address of the polling place, and the areas it covers.
+
+    - Early voting places are not included
+    - The original data has no latitude or longitude. They are obtained from the address with the Queria geocoder
+topics:
+  - 選挙
+  - 投票所
+  - つくば市
+sources:
+  - id: "1002455"
+    url: https://www.city.tsukuba.lg.jp/shisei/senkyo/1002455.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: voting_district_number
+    title: 投票区番号
+    description: テーブル内で一意。百の位が地区（1=筑波、2=大穂、3=豊里、4=谷田部、5=桜、6=茎崎）
+  - name: name
+    title: 名称
+    description: 投票所の名称
+  - name: full_address
+    title: 所在地
+    description: 元データは市内の番地だけなので、「茨城県つくば市」を前に付けている
+  - name: prefecture
+    title: 都道府県
+  - name: city
+    title: 市区町村
+  - name: polling_place_type
+    title: 投票所区分
+    description: 投票所 で固定。期日前投票所は元データに無い
+  - name: voting_district
+    title: 投票区名
+  - name: target_areas
+    title: 対象地区
+    description: その投票所で投票する地区。元データのセル内の改行を残している
+  - name: region
+    title: 地区
+    description: 元データのシート名（筑波地区・大穂地区など）
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: open_data_files
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: page_url
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: file_url
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: link_text
+        data_type: VARCHAR
+      - name: file_format
+        data_type: VARCHAR
+      - name: source_sha256
+        data_type: VARCHAR
+      - name: error
+        data_type: VARCHAR

@@ -1,0 +1,85 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 介護保険事業所
+  en: Tsukuba City long-term care insurance providers
+description:
+  ja: |-
+    つくば市の介護保険事業所の一覧です。1 行が事業所とサービスの組で、事業所名・サービス種類・所在地・介護保険事業所番号などを持ちます。
+
+    - 同じ事業所が複数のサービスを持つと、複数行に現れます
+    - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the long-term care insurance providers in Tsukuba City. Each row is one pair of a provider and a service, with the provider name, service type, address, and long-term care insurance provider number.
+
+    - A provider that offers several services appears in several rows
+    - The city's list has no latitude or longitude, so they are obtained from the address with the Queria geocoder
+topics:
+  - 介護
+  - 介護保険
+  - 事業所
+  - 福祉
+  - つくば市
+sources:
+  - id: "1001267"
+    url: https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: facility_id
+    title: ID
+    description: 元データの No.。テーブル内で一意
+  - name: name
+    title: 事業所名
+  - name: service_code
+    title: サービスコード
+    dimension: categorical
+  - name: service_type
+    title: サービス種類
+    dimension: categorical
+  - name: full_address
+    title: 所在地
+  - name: prefecture
+    title: 都道府県
+  - name: city
+    title: 市区町村
+  - name: postal_code
+    title: 郵便番号
+    entity: postal_code
+  - name: phone_number
+    title: 電話番号
+  - name: fax_number
+    title: FAX番号
+  - name: corporate_name
+    title: 法人名
+  - name: business_number
+    title: 介護保険事業所番号
+    description: 10桁。元データで先頭の 0 が落ちている番号は 0 を補っている
+  - name: capacity
+    title: 定員
+  - name: has_preventive_care
+    title: 介護予防
+    description: 元データで 〇 の行が true
+  - name: has_comprehensive_service
+    title: 総合事業
+    description: 元データで 〇 の行が true
+  - name: service_area
+    title: 圏域
+  - name: designated_date
+    title: 指定年月日
+  - name: deemed_category
+    title: みなし区分
+    dimension: categorical
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ckan_mart_tsukuba_population_by_small_area
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: local_government_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: area_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: local_government_name
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: reference_date
+        data_type: DATE
+        constraints:
+          - type: not_null
+      - name: area_name
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: sex
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: age_group
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: population
+        data_type: BIGINT
+        constraints:
+          - type: not_null

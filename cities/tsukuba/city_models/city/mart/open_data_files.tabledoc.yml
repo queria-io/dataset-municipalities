@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: オープンデータのファイル
+  en: Open data files
+description:
+  ja: |-
+    市の HP のオープンデータ一覧から辿った掲載ページに置かれているファイルです。1 行が掲載ページとファイルの組です。PDF や画像も含みます。
+
+    - 取得したファイルの中身は、source_sha256 で source_files を引くと、保管したファイルの場所が分かります
+    - 取得できなかったファイルは source_sha256 が空で、理由を error に持ちます
+  en: |-
+    Files placed on the pages linked from the city website's open data list. Each row is a pair of a page and a file, including PDFs and images.
+
+    - Look up source_files by source_sha256 to find the stored copy of the file
+    - Files that could not be retrieved have an empty source_sha256 and the reason in error
+columns:
+  - name: page_url
+    title: 掲載ページの URL
+  - name: file_url
+    title: ファイルの URL
+  - name: link_text
+    title: リンクの文字
+    description: "ページのリンクの文字（例「表題 (Excelファイル: 19.2KB)」）"
+  - name: file_format
+    title: 形式
+    description: ファイルの URL の拡張子（小文字）
+  - name: source_sha256
+    title: ファイルの SHA-256
+    description: source_files の sha256
+  - name: error
+    title: 取得の失敗
+    description: 取得できなかったときの理由

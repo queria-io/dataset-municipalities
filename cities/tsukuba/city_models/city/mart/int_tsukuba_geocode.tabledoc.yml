@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 施設の所在地ごとの geocoder の結果。緯度経度は市の一覧の値ではなく、所在地から求めた加工の結果。
+hidden: true

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: mart_tsukuba_polling_places
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: local_government_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: voting_district_number
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: name
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: full_address
+        data_type: VARCHAR
+      - name: prefecture
+        data_type: VARCHAR
+      - name: city
+        data_type: VARCHAR
+      - name: polling_place_type
+        data_type: VARCHAR
+      - name: voting_district
+        data_type: VARCHAR
+      - name: target_areas
+        data_type: VARCHAR
+      - name: region
+        data_type: VARCHAR
+      - name: latitude
+        data_type: DOUBLE
+      - name: longitude
+        data_type: DOUBLE
+      - name: geocoding_level
+        data_type: VARCHAR
+      - name: source_sha256
+        data_type: VARCHAR

@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    市の HP から取得したファイルの一覧です。1 行が 1 つのファイルで、過去に取得したファイルの行も残します（行は、そのファイルを初めて取得したときの内容です）。
+
+    - ほかのテーブルの source_sha256 は、このテーブルの sha256 に当たります
+    - 市の HP は、更新のたびにファイルを差し替えて前のファイルを消します。取得したファイルは `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>` から取得できます
+  en: |-
+    A list of the files retrieved from the city website. Each row is one file, and rows for previously retrieved files are kept (a row holds the values from the first time that file was retrieved).
+
+    - source_sha256 in the other tables corresponds to sha256 in this table
+    - The city website replaces a file with the new one at each update and deletes the previous file. The retrieved files can be downloaded from `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>`
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title: URL
+    description: 取得した URL
+  - name: page_url
+    title: 掲載ページの URL
+    description: ファイルが掲載されていたページの URL
+  - name: sha256
+    title: SHA-256
+    description: ファイルの SHA-256
+    asset: true
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得日時
+    description: 取得した日時（UTC）
+  - name: etag
+    title: ETag
+    description: 取得したときの応答の ETag ヘッダー
+  - name: last_modified
+    title: Last-Modified
+    description: 取得したときの応答の Last-Modified ヘッダー

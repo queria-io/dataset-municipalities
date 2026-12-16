@@ -1,0 +1,28 @@
+# つくば市だけのテーブル（city_models の city・ckan・ckan_ods と ods.parkings）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  city スキーマに、市の HP から取った人口（地区・性別・年齢階級別）と施設の一覧（英語の列名）、オープンデータの一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）を持ちます。ckan・ckan_ods スキーマは、つくば市オープンデータカタログ（CKAN）から取ったテーブルのアーカイブです。ods スキーマには、上の項目のほかに駅前広場駐車場の一覧（parkings）も持ちます。出典はつくば市公式ウェブサイトのオープンデータとつくば市オープンデータカタログ（つくば市、CC BY 4.0）です。
+description_en: >-
+  The city schema has the population by district, sex and age group and the lists of facilities taken from the city website (with English column names), every page of the open data list (open_data_pages), every file on those pages (open_data_files), and the files retrieved (source_files). The ckan and ckan_ods schemas are an archive of the tables taken from the Tsukuba City open data catalog (CKAN). Besides the items above, the ods schema also has the list of station plaza parking lots (parkings). The source is the open data on the Tsukuba City official website and the Tsukuba City open data catalog (Tsukuba City, CC BY 4.0).
+# 定義書の列名のまま持つテーブル。ods.* のほかに足す（dbt_project.yml の standard_tables）
+standard_tables: ["ckan_ods.*"]
+image: cover.png
+topics: [人口, 避難場所, 公衆無線LAN, 消防水利, 投票所, 介護, 子育て, 学校, 駐輪場]
+synonyms: [つくば市, 地区別人口, 避難場所, Wi-Fi, 消火栓, 防火水槽, 投票所]
+sources:
+  - id: city
+    title: つくば市オープンデータ
+    url: https://www.city.tsukuba.lg.jp/opendata/10060.html
+  - id: ckan
+    title: つくば市オープンデータカタログ
+    url: https://t1070170.dupf.jp/ckan
+temporal_coverage: {start: "2003-04-01", end: null}
+schemas:
+  - name: city
+    title: 市の HP のオープンデータ
+    description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）
+  - name: ckan
+    title: CKAN のアーカイブ
+    description: つくば市オープンデータカタログ（CKAN）から取ったテーブルです。CKAN は年 1 回ほどしか更新されないので、最新は市の HP から取った city と ods を見てください
+  - name: ckan_ods
+    title: CKAN のアーカイブ（定義書の列名）
+    description: ckan のテーブルを、定義書どおりの列名・並びで並べたテーブルです

@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: オープンデータ一覧のページ
+  en: Open data list pages
+description:
+  ja: |-
+    市の HP のオープンデータ一覧（https://www.city.tsukuba.lg.jp/opendata/10060.html）の表を、1 行 1 データで並べたものです。取得のたびに掲載ページを開き、開けたかを http_status に持ちます。
+
+    - http_status が 200 以外の行は、一覧のリンクがすでに無いページを指しています
+    - ページに置かれたファイルは open_data_files にあります
+  en: |-
+    The table on the city website's open data list (https://www.city.tsukuba.lg.jp/opendata/10060.html), one row per dataset. Each build opens the linked page and records whether it opened in http_status.
+
+    - Rows whose http_status is not 200 point to a page that no longer exists
+    - The files on each page are in open_data_files
+primary_key: [row_no]
+columns:
+  - name: row_no
+    title: 行番号
+    description: 一覧の表の上からの行番号。一覧が変わると変わる
+  - name: category
+    title: カテゴリ
+  - name: title
+    title: 表題
+  - name: license
+    title: ライセンス
+  - name: release_date
+    title: リリース日
+    description: 一覧に書かれたリリース日（例 2026年6月16日）
+  - name: page_url
+    title: 掲載ページの URL
+  - name: http_status
+    title: HTTP ステータス
+    description: 取得したときに掲載ページが返した HTTP ステータス。0 は接続できなかったもの
