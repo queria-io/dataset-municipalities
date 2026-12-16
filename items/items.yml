@@ -6963,6 +6963,8 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード}
+  sources:
+    - {"lg_code": "082201", "title": "認可保育所等一覧", "page_url": "https://www.city.tsukuba.lg.jp/kosodate/kosodate/hoikujo/1005842.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/65/R809hoikusho.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
 - id: open_data_list
   dataset: municipal_open_data_list
   ods_no: 6
@@ -6995,6 +6997,8 @@
   row_name: 介護サービス事業所名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項}
+  sources:
+    - {"lg_code": "082201", "title": "介護保険事業所一覧", "page_url": "https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/48/jigyousyoitirann20260901.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
 - id: hospital
   dataset: municipal_hospital
   ods_no: 10
@@ -7046,6 +7050,8 @@
   row_name: 種別
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード}
+  sources:
+    - {"lg_code": "082201", "title": "消火栓", "page_url": "https://www.city.tsukuba.lg.jp/1005656/1017656.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/165/shoukasen.csv", "format": "CSV", "license": "CC-BY-4.0"}
 - id: food_business
   dataset: municipal_food_business
   ods_no: 15
@@ -7101,6 +7107,8 @@
     区: 教育機関_学校所在地_市区町村, 教育機関_学校所在地（町字）: 教育機関_学校所在地_町字, 町名以降: 教育機関_学校所在地_町字, 教育機関_学校所在地（番地以下）: 教育機関_学校所在地_番地以下, 教育機関_郵便番号: 郵便番号,
     教育機関_緯度: 緯度, 教育機関_経度: 経度, 教育機関_連絡先名称: 連絡先名称, 教育機関_連絡先電話番号: 連絡先電話番号, 電話番号: 連絡先電話番号, 教育機関_属性情報設定年月日: 属性情報設定年月日, 教育機関_属性情報廃止年月日: 属性情報廃止年月日,
     教育機関_旧学校調査番号: 旧学校調査番号, 教育機関_移行後の学校コード: 移行後の学校コード}
+  exclude:
+    - {lg_code: '082201', reason: CC BY-ND（改変禁止）, title: つくば市立小学校、中学校、義務教育学校、幼稚園一覧, page_url: 'https://www.city.tsukuba.lg.jp/1005656/1012715.html'}
 - id: bicycle_parking
   dataset: municipal_bicycle_parking
   ods_no: 26
