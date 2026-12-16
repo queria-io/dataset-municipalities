@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: ckan_mart_tsukuba_public_wireless_lans
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: local_government_code
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: facility_id
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: name
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: name_kana
+        data_type: VARCHAR
+      - name: name_en
+        data_type: VARCHAR
+      - name: full_address
+        data_type: VARCHAR
+      - name: prefecture
+        data_type: VARCHAR
+      - name: city
+        data_type: VARCHAR
+      - name: building_name
+        data_type: VARCHAR
+      - name: installer
+        data_type: VARCHAR
+      - name: phone_number
+        data_type: VARCHAR
+      - name: phone_extension
+        data_type: VARCHAR
+      - name: ssid
+        data_type: VARCHAR
+      - name: coverage_area
+        data_type: VARCHAR
+      - name: website_url
+        data_type: VARCHAR
+      - name: notes
+        data_type: VARCHAR

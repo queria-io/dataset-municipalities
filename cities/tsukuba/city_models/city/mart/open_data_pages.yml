@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: open_data_pages
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: row_no
+        data_type: INTEGER
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: category
+        data_type: VARCHAR
+      - name: title
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: license
+        data_type: VARCHAR
+      - name: release_date
+        data_type: VARCHAR
+      - name: page_url
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: http_status
+        data_type: INTEGER

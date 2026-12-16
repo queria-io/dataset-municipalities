@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 市立学校
+  en: Tsukuba City municipal schools
+description:
+  ja: |-
+    つくば市が公開する市立小学校・中学校・義務教育学校・幼稚園の一覧です。1 行が 1 校で、学校種・所在地・電話番号・通学区域を持ちます。
+
+    - 元のデータに緯度経度と学校コードはありません。緯度経度は、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the municipal elementary schools, junior high schools, compulsory education schools, and kindergartens published by Tsukuba City. Each row is one school, with the school type, address, phone number, and school district.
+
+    - The original data has no latitude, longitude, or school code. The latitude and longitude are obtained from the address with the Queria geocoder
+topics:
+  - 学校
+  - 小学校
+  - 中学校
+  - 義務教育学校
+  - 通学区域
+  - つくば市
+sources:
+  - id: "1012715"
+    url: https://www.city.tsukuba.lg.jp/1005656/1012715.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: school_type
+    title: 学校種
+    description: 定義書の学校種コード（A1=幼稚園、B1=小学校、C1=中学校、C2=義務教育学校）
+    dimension: categorical
+  - name: school_type_name
+    title: 学校種（名称）
+    description: 元データのシート名
+    dimension: categorical
+  - name: name
+    title: 学校名
+  - name: full_address
+    title: 所在地
+    description: 元データは「つくば市」から書かれているので、「茨城県」を前に付けている
+  - name: city
+    title: 市区町村
+  - name: town
+    title: 町字
+    description: 所在地の市のあとから最初の算用数字の手前まで
+  - name: street_number
+    title: 番地以下
+  - name: phone_number
+    title: 電話番号
+  - name: school_district
+    title: 通学区域
+    description: 幼稚園は通園区域
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

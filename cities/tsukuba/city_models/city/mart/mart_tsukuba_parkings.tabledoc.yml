@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 駅前広場駐車場
+  en: Tsukuba City station plaza parking lots
+description:
+  ja: |-
+    つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧です。1 行が 1 駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持ちます。
+
+    - 元のデータに緯度経度はありません。緯度経度は、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the station plaza parking lots (municipal parking lots for pick-up and drop-off) published by Tsukuba City. Each row is one parking lot, with the nearest TX station, address, hours of use, types of vehicles that can park, fees, and capacity.
+
+    - The original data has no latitude or longitude. They are obtained from the address with the Queria geocoder
+topics:
+  - 駐車場
+  - つくばエクスプレス
+  - つくば市
+sources:
+  - id: "1001469"
+    url: https://www.city.tsukuba.lg.jp/kurashi/kotsu/1017010/1001469.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: facility_id
+    title: ID
+    description: 元データの No.
+  - name: name
+    title: 名称
+    description: 元データの見出しは「駐輪場名称」
+  - name: nearest_station
+    title: 最寄りの TX 駅
+  - name: full_address
+    title: 所在地
+    description: 「茨城県」を前に付けている
+  - name: prefecture
+    title: 都道府県
+  - name: city
+    title: 市区町村
+  - name: parking_category
+    title: 駐車区分
+  - name: available_notes
+    title: 利用時間
+  - name: vehicles
+    title: 駐車可能な車両
+  - name: fee_details
+    title: 料金
+  - name: capacity
+    title: 供用台数
+    description: 車種を分けない合計
+  - name: notes
+    title: 備考
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

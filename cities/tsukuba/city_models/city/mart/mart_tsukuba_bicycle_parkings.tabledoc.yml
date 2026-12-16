@@ -1,0 +1,102 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 自転車等駐車場
+  en: Tsukuba City bicycle parking lots
+description:
+  ja: |-
+    つくば市の自転車等駐車場（市営の駐輪場）の一覧です。1 行が 1 駐輪場で、最寄りの TX 駅・所在地・利用時間・料金と台数を持ちます。
+
+    - 工区に分かれた駐輪場は 1 行にまとめ、工区を sections に持ちます
+    - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the bicycle parking lots (municipal bicycle parking) of Tsukuba City. Each row is one parking lot, with the nearest Tsukuba Express (TX) station, address, hours of use, fees, and capacity.
+
+    - A parking lot divided into sections is combined into one row, and the sections are in sections
+    - The city's list has no latitude or longitude, so they are obtained from the address with the Queria geocoder
+topics:
+  - 駐輪場
+  - 自転車
+  - つくばエクスプレス
+  - つくば市
+sources:
+  - id: "1001481"
+    url: https://www.city.tsukuba.lg.jp/kurashi/kotsu/jitensha/1001481.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: facility_id
+    title: ID
+    description: 元データの No.。工区をまとめたあとはテーブル内で一意
+  - name: name
+    title: 名称
+  - name: sections
+    title: 区画・工区
+    description: 「;」区切り
+  - name: nearest_station
+    title: 最寄りの TX 駅
+  - name: full_address
+    title: 所在地
+    description: 工区で所在地が違うものは「;」区切り。足りない「茨城県」「つくば市」を前に付けている
+  - name: prefecture
+    title: 都道府県
+  - name: city
+    title: 市区町村
+  - name: parking_category
+    title: 駐車区分
+    description: 一時 / 定期 / 一時・定期
+    dimension: categorical
+  - name: hours_weekday
+    title: 利用時間（平日）
+  - name: hours_holiday
+    title: 利用時間（土日祝日・12/29〜12/31・1/2〜1/3）
+  - name: hours_new_year
+    title: 利用時間（元旦）
+  - name: vehicles_regular
+    title: 駐車可能な車両（定期）
+  - name: vehicles_temporary
+    title: 駐車可能な車両（一時）
+  - name: fee_regular_bicycle
+    title: 料金（定期・自転車）
+  - name: fee_regular_moped
+    title: 料金（定期・原付）
+  - name: fee_regular_motorcycle
+    title: 料金（定期・自動二輪車）
+  - name: fee_temporary_bicycle
+    title: 料金（一時・自転車）
+  - name: fee_temporary_moped
+    title: 料金（一時・原付）
+  - name: fee_temporary_motorcycle
+    title: 料金（一時・自動二輪車）
+  - name: capacity_regular_bicycle
+    title: 台数（定期・自転車）
+  - name: capacity_regular_moped
+    title: 台数（定期・原付）
+  - name: capacity_regular_motorcycle
+    title: 台数（定期・自動二輪車）
+  - name: capacity_temporary_bicycle
+    title: 台数（一時・自転車）
+  - name: capacity_temporary_moped
+    title: 台数（一時・原付）
+  - name: capacity_temporary_motorcycle
+    title: 台数（一時・自動二輪車）
+  - name: capacity
+    title: 台数（合計）
+    description: 定期・一時、自転車・原付・自動二輪車の台数の合計
+  - name: fee_type
+    title: 料金種別
+    description: 料金のどれかに金額があれば 有料、金額が無く 無料 とだけあれば 無料
+    dimension: categorical
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

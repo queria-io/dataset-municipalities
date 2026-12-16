@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: source_files
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: source_url
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+      - name: page_url
+        data_type: VARCHAR
+      - name: sha256
+        data_type: VARCHAR
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+      - name: bytes
+        data_type: BIGINT
+      - name: media_type
+        data_type: VARCHAR
+      - name: retrieved_at
+        data_type: VARCHAR
+      - name: etag
+        data_type: VARCHAR
+      - name: last_modified
+        data_type: VARCHAR

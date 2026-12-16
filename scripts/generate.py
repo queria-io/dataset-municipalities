@@ -340,7 +340,8 @@ def city(m: dict, all_items: list[dict]) -> None:
     item_names = [item["name"] for item in standard_items]
     item_names_en = [item["name_en"] for item in standard_items]
     base = ROOT / registry.directory(m) / name
-    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*"],
+    own = yaml.safe_load((base / "city.yml").read_text()) if (base / "city.yml").exists() else {}
+    project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*", *own.get("standard_tables", [])],
             scoped_items=[item["id"] for item in scoped_items])
     prefecture = registry.is_prefecture(m["lg_code"])
     place = m["name"] if prefecture else m["prefecture"] + m["name"]
@@ -408,7 +409,7 @@ def city(m: dict, all_items: list[dict]) -> None:
         # The municipality's own description goes first; lists are added to, other keys set
         data = yaml.safe_load(own.read_text())
         for key, value in data.items():
-            if key == "description_en":
+            if key in ("description_en", "standard_tables"):
                 continue
             if key == "description":
                 doc[key] = lang(value.strip() + "\n\n" + doc[key]["ja"],

@@ -1,0 +1,54 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 消防水利
+  en: Tsukuba City firefighting water sources
+description:
+  ja: |-
+    つくば市の消防水利（防火水槽と消火栓）の一覧です。1 行が 1 水利で、種別・緯度経度・管轄署所を持ちます。
+
+    - 種別は facility_type で区別します
+    - 住所はありません
+  en: |-
+    A list of the firefighting water sources (fire cisterns and fire hydrants) of Tsukuba City. Each row is one water source, with its type, latitude and longitude, and the fire station in charge.
+
+    - The type is given in facility_type
+    - There is no address
+topics:
+  - 消防水利
+  - 消火栓
+  - 防火水槽
+  - 防災
+  - つくば市
+sources:
+  - id: "1017656"
+    url: https://www.city.tsukuba.lg.jp/1005656/1017656.html
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: facility_id
+    title: ID
+    description: 元データの支援系水利番号（「茎栓001」など）。防火水槽に同じ番号の行が1組ある
+  - name: facility_type
+    title: 種別
+    description: 消火栓 / 防火水槽
+    dimension: categorical
+  - name: latitude
+    title: 緯度
+    description: 日本の範囲に入らない値は NULL にしている
+  - name: longitude
+    title: 経度
+    description: 日本の範囲に入らない値は NULL にしている
+  - name: diameter
+    title: 口径
+    description: 消火栓の管径（ミリメートル）。防火水槽は NULL
+  - name: capacity
+    title: 容量
+    description: 防火水槽の容量。単位は元データに書かれていない。消火栓は NULL
+  - name: fire_station
+    title: 管轄署所
+  - name: ownership
+    title: 公私別区分
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります

@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市人口統計
+  en: Tsukuba City population statistics
+description:
+  ja: |-
+    つくば市が公開する人口統計を、全期間分まとめたテーブルです。基準日ごとに、地区・性別・年齢階級別の人口を収録しています。市全体から地区までの人口の推移を比較できます。
+  en: |-
+    The population statistics published by Tsukuba City, combined for all periods. For each reference date, it has the population by district, sex, and age group. You can compare how the population changed from the whole city down to each district.
+topics:
+  - 人口
+  - つくば市
+  - 統計
+sources: [city]
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: area_code
+    title: 地域を識別するコード
+  - name: local_government_name
+    title: 地方公共団体の名称
+  - name: reference_date
+    title: データの調査年月日
+  - name: area_name
+    title: 地域の名称
+  - name: sex
+    title: 性別
+    description: male/female
+    dimension: categorical
+  - name: age_group
+    title: 年齢層
+    description: 0-4, 5-9, ..., 85+
+    dimension: categorical
+  - name: population
+    title: 該当性別・年齢層の人口
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_files の sha256 に当たります
