@@ -47,3 +47,20 @@ def test_snapshot_rows_validate_total_and_keep_source_area_code():
         town_population.snapshot_rows(entry, snapshot, data.replace("13,7", "14,7").encode())
     with pytest.raises(ValueError, match="date differs"):
         town_population.snapshot_rows(entry, snapshot, data.replace("08.11.30", "08.10.31").encode())
+
+
+def test_snapshot_rows_read_unnamed_total_and_skip_repeated_header():
+    entry = {
+        "lg_code": "292095",
+        "fields": {"area_name": "町名", "population": "合計", "households": "世帯数"},
+        "total_row": "",
+        "skip_rows": "住民基本台帳人口",
+    }
+    snapshot = town_population.Snapshot(
+        date(2026, 12, 1), catalog.Source("町別人口", "", "file.csv", "CSV", "", "", "CC-BY-4.0")
+    )
+    data = "町名,世帯数,合計\n高山町,3 ,5 \n鹿畑町,2 ,4 \n住民基本台帳人口,世帯数,合計\n,,\n,5 ,9 \n"
+    rows = town_population.snapshot_rows(entry, snapshot, data.encode())
+    assert [row[2:6] for row in rows[1:]] == [["高山町", "", "5", "3"], ["鹿畑町", "", "4", "2"]]
+    with pytest.raises(ValueError, match="published total"):
+        town_population.snapshot_rows(entry, snapshot, data.replace(",5 ,9 ", ",5 ,8 ").encode())
