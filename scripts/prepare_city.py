@@ -1,13 +1,14 @@
-"""Recheck a hosted municipality's catalog files without invoking Apply or persisting source data."""
+"""Recheck a hosted municipality's catalog files without invoking Apply. Optionally encrypt the verified build inputs."""
 
 import argparse
 import hashlib
 import json
 import logging
+import os
 import re
 import sys
 from contextlib import chdir, redirect_stdout
-from datetime import date
+from time import time
 from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -47,7 +48,7 @@ def previous_sources(dataset: str) -> tuple[str, set[str]]:
         return version, {row[0] for row in con.execute("SELECT item FROM previous.checks.source").fetchall()}
 
 
-def prepare(path: str) -> dict:
+def prepare(path: str, output: Path | None = None) -> dict:
     if not eligible(path):
         raise ValueError("not a hosted standard catalog target")
 
@@ -59,30 +60,21 @@ def prepare(path: str) -> dict:
     if build_city.registry.directory(municipality) != Path(path).parent.name:
         raise ValueError("registration mismatch")
     version, previous = previous_sources(dataset)
-    today = date.today()
+    if output:
+        from scripts import city_bundle
+        started = int(time())
+        apply = city_bundle.apply_head(dataset)
     digest = hashlib.sha256()
     count = 0
     with TemporaryDirectory() as scratch, chdir(scratch), duckdb.connect() as con:
-        build_city.BUILD.mkdir()
-        results = [
-            (item, *build_city.judge_item(municipality, item, today))
-            for item in build_city.load_items()
-            if build_city.registry.applies(item, municipality["lg_code"])
-        ]
+        results = build_city.collect(dataset, municipality)
         if build_city.source_state(results, previous) != "checked":
             raise ValueError("incomplete catalog check")
+        build_city.write_tables(municipality, results)
         for item, source, result in results:
             if not source:
                 continue
-            columns = [column["name"] for column in item["columns"]]
-            if "ods_no" in item:
-                columns.append("national_key")
             name = "ods_" + item["id"]
-            build_city.write_parquet(
-                name, columns + ["出典URL", "直した箇所"],
-                ([row[c] for c in columns] + [row.get("_source_url", source.url), row["_fixes"]]
-                 for row in result.rows),
-            )
             file = build_city.BUILD / f"{name}.parquet"
             rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(file)]).fetchone()[0]
             if not rows or rows != len(result.rows):
@@ -90,7 +82,13 @@ def prepare(path: str) -> dict:
             with file.open("rb") as stream:
                 digest.update(name.encode() + b"\0" + hashlib.file_digest(stream, "sha256").digest())
             count += rows
+        if output:
+            build_city.copy_notices(municipality["lg_code"], required=True)
+            if city_bundle.apply_head(dataset) != apply:
+                raise ValueError("apply moved")
         build_theme.public_source(dataset, version)
+        if output:
+            city_bundle.save(output, path, version, apply, started, count)
     return {"rows": count, "parent": version, "sha256": digest.hexdigest()}
 
 
@@ -102,7 +100,11 @@ def main() -> int:
     logging.disable(logging.CRITICAL)
     try:
         with open("/dev/null", "w") as sink, redirect_stdout(sink):
-            summary = prepare(args.path)
+            if os.environ.get("CITY_RECIPIENT"):
+                output = Path(os.environ["RUNNER_TEMP"]) / "city.age"
+                summary = prepare(args.path, output)
+            else:
+                summary = prepare(args.path)
     except Exception as error:
         print(f"Catalog preparation incomplete ({type(error).__name__})", file=sys.stderr)
         return 1

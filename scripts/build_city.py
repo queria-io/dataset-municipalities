@@ -386,7 +386,7 @@ def write_parquet(name: str, columns: list[str], rows: Iterable[list],
         )
 
 
-def copy_notices(lg_code: str) -> None:
+def copy_notices(lg_code: str, *, required: bool = False) -> None:
     """The municipality's rows of municipal_notices; no rows when it is not built yet."""
     con = duckdb.connect()
     try:
@@ -398,6 +398,8 @@ def copy_notices(lg_code: str) -> None:
             selection = "SELECT * FROM municipal_notices.main.notice WHERE lg_code = ?"
         con.execute(f"COPY ({selection}) TO '{BUILD}/notices_notice.parquet' (FORMAT parquet)", [lg_code])
     except duckdb.Error as e:
+        if required:
+            raise
         log.warning("municipal_notices not read (%s)", e)
         notices.write_parquet(BUILD / "notices_notice.parquet", notices.NOTICE_COLUMNS, [])
 
@@ -484,10 +486,7 @@ def report_sources(helper: Path, state: str | None) -> None:
         log.warning("Could not report source check (%s)", error)
 
 
-def main() -> None:
-    dataset = Path.cwd().name
-    m = municipality(dataset)
-    labels = load_labels()
+def collect(dataset: str, m: dict) -> list:
     today = date.today()
     BUILD.mkdir(exist_ok=True)
     results = []
@@ -502,12 +501,11 @@ def main() -> None:
     write_readability(m["lg_code"], urls, files)
     write_original_rows(m["lg_code"], urls, files)
 
-    log.info("%s: comparing source IDs with the previous build", dataset)
-    helper = ROOT / "shared/scripts/dataset_event.py"
-    observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
-    previous = audit_previous_ids(dataset, results, read_sources=observe)
-    if observe:
-        report_sources(helper, source_state(results, previous))
+    return results
+
+
+def write_tables(m: dict, results: list) -> None:
+    labels = load_labels()
     sources, issues, coverage = [], [], []
     for item, source, result in results:
         found = result.issues if result else []
@@ -537,9 +535,25 @@ def main() -> None:
     write_parquet("checks_coverage", ["lg_code", "item", "stage", "stale", "url", "modified", "rows"],
                   coverage)
 
+
+def main() -> None:
+    dataset = Path.cwd().name
+    m = municipality(dataset)
+    results = collect(dataset, m)
+    log.info("%s: comparing source IDs with the previous build", dataset)
+    helper = ROOT / "shared/scripts/dataset_event.py"
+    observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
+    previous = audit_previous_ids(dataset, results, read_sources=observe)
+    if observe:
+        report_sources(helper, source_state(results, previous))
+    write_tables(m, results)
     log.info("%s: copying municipal notices", dataset)
     copy_notices(m["lg_code"])
 
+    build_models()
+
+
+def build_models() -> None:
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
         raise SystemExit("dbt build failed")
