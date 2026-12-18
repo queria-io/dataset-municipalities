@@ -3,7 +3,7 @@ name: Apply
 # 市区町村ごとのデータセット (prefectures/<dataset>・cities/<dataset>) を作り、最後に open_data_coverage を作る。
 # 項目ごとのデータセット (themes/<dataset>) は themes.yml が毎週作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
-# 市区町村は数百あり matrix の上限 (256) を超えるので、50 ずつの組にして 1 つの job で順に作る。
+# 市区町村の数が matrix の上限 (256) を超えるので、10 件ずつの組にして 1 つの job で順に作る。
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - id: cities
         run: |
-          # 市区町村を 50 ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
+          # 市区町村を 10 件ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
           python3 scripts/groups.py >> "$GITHUB_OUTPUT"
 
   city:
