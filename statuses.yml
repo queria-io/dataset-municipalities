@@ -2,37 +2,37 @@
 # 状況は municipalities/status.py が、市区町村のデータセットの判定（違いのラベル）と
 # カタログの調査から導く。文言は自治体の担当者が読む言葉で書く。
 - code: unchecked
-  text: 未確認
-  text_en: Not checked yet
+  text: 未調査
+  text_en: Not checked
   description: Queria はこの自治体のこの項目をまだ確認していません
   description_en: Queria has not looked for this item in this municipality yet
 - code: not_found
-  text: 見つかっていません
+  text: 見つからない
   text_en: Not found
   description: Queria が確認したカタログと出典には、この項目のデータがありません
   description_en: The data for this item was not found in the catalogs and sources Queria looked at
 - code: listed
-  text: カタログに掲載
-  text_en: Listed in a catalog
+  text: 掲載あり（中身は未確認）
+  text_en: Listed (content not checked)
   description: カタログにこの項目の名前のデータセットがあります。内容はまだ定義書と比較していません
   description_en: A catalog lists a dataset with this item's name. Its content has not been compared with the specification yet
 - code: document
-  text: 文書で公開
-  text_en: Published as a document
+  text: PDF などで公開
+  text_en: Published as PDF or similar
   description: PDF などの文書で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
   description_en: Published as a document such as a PDF. A table file (CSV, Excel) or GIS data could be read as it is
 - code: different
-  text: 表で公開（項目が異なる）
-  text_en: Published as a table (different columns)
+  text: 表形式・必須項目が不足
+  text_en: Table, missing required columns
   description: 表のファイルで公開されていますが、定義書の必須の列がそろっていません
   description_en: Published as a table file, but the required columns of the specification are not all there
 - code: aligned
-  text: 表で公開（Queria で正規化済み）
-  text_en: Published as a table (normalized by Queria)
+  text: 表形式・書き方が標準と違う
+  text_en: Table, format differs from the standard
   description: 列名や日付の形式などが定義書と異なるため、Queria が定義書の形式に正規化しています
   description_en: Column names, date formats and the like differ from the specification, and Queria aligns them so the data can be used
 - code: conforming
-  text: 定義書どおり
-  text_en: As the specification says
+  text: 標準どおり
+  text_en: Follows the standard
   description: 定義書の形式で公開されており、そのまま利用できます
   description_en: Usable as it is, in the form of the specification
