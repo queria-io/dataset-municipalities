@@ -138,3 +138,45 @@ def test_configured_spreadsheet_can_select_data_sheet(monkeypatch):
     }
     _, result = build_city.judge_item({"lg_code": "252018"}, item, date(2026, 12, 15))
     assert [row["名称"] for row in result.rows] == ["市民会館"]
+
+
+def test_source_state_accounts_for_missing_files_and_unknown_history():
+    result = build_city.judge.Result([], [], [{"名称": "AED"}])
+    found = (AED, object(), result)
+    missing = ({"id": "other"}, None, None)
+    assert build_city.source_state([found, missing], {"aed"}) == "checked"
+    assert build_city.source_state([found, missing], {"aed", "other"}) == "partial"
+    assert build_city.source_state([found], None) == "partial"
+    assert build_city.source_state([missing], set()) is None
+    assert build_city.source_state([missing], {"other"}) == "partial"
+    assert build_city.source_state([(AED, object(), None)], {"aed"}) == "partial"
+    assert build_city.source_state([(AED, object(), replace(result, rows=[]))], {"aed"}) == "partial"
+
+
+def test_skips_are_not_checks_and_unreachable_is_partial():
+    result = build_city.judge.Result([], [], [{"名称": "AED"}])
+    found = (AED, object(), result)
+    for label in ("document_only", "license_restricted", "not_vector", "license_unknown", "unreachable"):
+        issue = build_city.judge.Issue(label)
+        unread = ({"id": "other"}, object(), replace(result, issues=[issue], rows=[]))
+        assert build_city.source_state([found, unread], {"aed"}) == "partial"
+        assert build_city.source_state([unread], set()) == ("partial" if label == "unreachable" else None)
+
+
+def test_report_is_optional_and_uses_the_dataset_directory(monkeypatch, tmp_path):
+    monkeypatch.setattr(build_city, "ROOT", tmp_path)
+    city = tmp_path / "cities/example"
+    city.mkdir(parents=True)
+    monkeypatch.chdir(city)
+    helper = tmp_path / "dataset_event.py"
+    calls = []
+
+    def run(command, *, check, timeout):
+        calls.append(command)
+        assert check and timeout == 6
+        raise build_city.subprocess.TimeoutExpired(command, timeout)
+
+    monkeypatch.setattr(build_city.subprocess, "run", run)
+    build_city.report_sources(helper, None)
+    build_city.report_sources(helper, "partial")
+    assert calls == [["python3", str(helper), "partial", "cities/example"]]
