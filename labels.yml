@@ -10,7 +10,7 @@
 #   document  PDF などの文書で公開されている
 #   different 定義書の必須の列がそろわない
 #   aligned   Queria が定義書の形にそろえた
-#   unread    Queria が中身を読んでいない（取得できない、利用条件）。状況は未取得にし、目印に出す
+#   unread    Queria が中身を読んでいない（取得できない、利用条件）。状況は中身は未確認にし、目印に出す
 #   flag      状況を変えず、目印に出す（値の欠け、更新、全国キーの作り方）
 #   none      状況を変えず、目印にも出さない
 - code: rows_before_header

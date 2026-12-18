@@ -19,7 +19,7 @@ columns:
   - name: axis
     title: 軸
     description:
-      ja: readability（公開と機械判読）か standard（標準との比較）
+      ja: readability（見つけたか・表として読めるか）か standard（標準の列がそろっているか）
       en: readability (how it is published and whether a machine can read it) or standard (fit to the standard)
   - name: text
     title: 文言

@@ -44,7 +44,7 @@ columns:
       ja: statuses の axis が readability の status のどれか
       en: One of status in statuses whose axis is readability
   - name: conformance
-    title: 標準との比較
+    title: 標準の列がそろっているか
     description:
       ja: statuses の axis が standard の status のどれか。表のファイルが無い組は空
       en: One of status in statuses whose axis is standard. Empty for a pair without a table file
