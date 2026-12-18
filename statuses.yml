@@ -1,43 +1,67 @@
-# 自治体 × 項目の状況。上から順に、公開されたものが定義書に近づく。
+# 自治体 × 項目の状況。2 つの軸で持つ。
+# - readability: どう公開されているか、機械で読めるか。すべての組に 1 つ付く
+# - standard: 表のファイルが、その項目の標準（自治体標準オープンデータセットの定義書など）にどこまで合っているか。
+#   readability が malformed か table の組にだけ付く
+# 各軸の中は、上から順に公開されたものが使いやすくなる。
 # 状況は municipalities/status.py が、市区町村のデータセットの判定（違いのラベル）と
-# カタログの調査から導く。文言は自治体の担当者が読む言葉で書く。
+# カタログの調査から導く。文言は自治体の担当者が読む言葉で、短い名詞で書く。
 - code: unchecked
+  axis: readability
   text: 未調査
   text_en: Not checked
   description: Queria はこの自治体のこの項目をまだ確認していません
   description_en: Queria has not looked for this item in this municipality yet
 - code: not_found
+  axis: readability
   text: 未発見
   text_en: Not found
   description: Queria が確認したカタログと出典には、この項目のデータがありません
   description_en: The data for this item was not found in the catalogs and sources Queria looked at
 - code: listed
+  axis: readability
   text: 未取得
   text_en: Not retrieved
-  description: カタログにこの項目の名前のデータセットがありますが、Queria はまだファイルを取得して標準と比較していません
-  description_en: A catalog lists a dataset with this item's name. Its content has not been compared with the specification yet
+  description: カタログにこの項目の名前のデータセットがありますが、Queria はまだファイルを取得していません
+  description_en: A catalog lists a dataset with this item's name, but Queria has not retrieved the file yet
 - code: document
+  axis: readability
   text: PDF・画像
   text_en: PDF or image
-  description: PDF や画像など、表として読めない形式で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
-  description_en: Published in a form that cannot be read as a table, such as a PDF or an image. A table file (CSV, Excel) or GIS data could be read as it is
+  description: PDF や画像など、機械で読めない形式で公開されています
+  description_en: Published in a form a machine cannot read, such as a PDF or an image
 - code: malformed
+  axis: readability
   text: 整形が必要
   text_en: Needs cleanup
   description: 表のファイルで公開されていますが、デジタル庁の機械判読性ルールの判定ツール（harunobu）でレベル 1 が 0 点です。1 枚のシートに複数の表がある、など機械で読めない形になっています
   description_en: Published as a table file, but the Digital Agency's machine readability checker (harunobu) scores level 1 as 0, for example because one sheet holds several tables
+- code: table
+  axis: readability
+  text: 機械判読可能
+  text_en: Machine-readable
+  description: CSV・Excel・GIS のデータなど、機械で読める形式で公開されています
+  description_en: Published in a form a machine can read, such as CSV, Excel or GIS data
+- code: no_standard
+  axis: standard
+  text: 標準なし
+  text_en: No standard
+  description: この項目には比べる標準がありません
+  description_en: This item has no standard to compare with
 - code: different
+  axis: standard
   text: 項目不足
   text_en: Missing columns
-  description: 機械で読める形式で公開されていますが、この項目の標準（自治体標準オープンデータセットの定義書など）にある必須項目がそろっていません
-  description_en: Published as a table file, but the required columns of the specification are not all there
+  description: この項目の標準（自治体標準オープンデータセットの定義書など）にある必須項目がそろっていません
+  description_en: The required columns of the item's standard (such as the specification of the standard open datasets) are not all there
 - code: aligned
+  axis: standard
   text: 書式違い
   text_en: Format differs
-  description: 列名や日付の形式などが定義書と異なるため、Queria が定義書の形式に正規化しています
-  description_en: Column names, date formats and the like differ from the specification, and Queria aligns them so the data can be used
+  description: 必須項目はそろっていますが、列名や日付の書き方などが標準と異なります
+  description_en: The required columns are there, but column names, date formats and the like differ from the standard
 - code: conforming
+  axis: standard
   text: 標準準拠
   text_en: Conforms to the standard
   description: この項目の標準（自治体標準オープンデータセットの定義書など）の形式で公開されており、そのまま利用できます
-  description_en: Usable as it is, in the form of the specification
+  description_en: Usable as it is, in the form of the item's standard

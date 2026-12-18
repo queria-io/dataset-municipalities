@@ -43,10 +43,10 @@ def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
     con.executemany("INSERT INTO label VALUES (?, ?, ?, ?, ?, ?)",
                     [[x["code"], x["text"], x.get("fix"), x["fixable"], x["requirement"], x["effect"]]
                      for x in labels])
-    con.execute("CREATE TABLE status_definition (status VARCHAR, position INTEGER, text VARCHAR, text_en VARCHAR,"
-                " description VARCHAR, description_en VARCHAR)")
-    con.executemany("INSERT INTO status_definition VALUES (?, ?, ?, ?, ?, ?)",
-                    [[d["code"], n, d["text"], d["text_en"], d["description"], d["description_en"]]
+    con.execute("CREATE TABLE status_definition (status VARCHAR, position INTEGER, axis VARCHAR, text VARCHAR,"
+                " text_en VARCHAR, description VARCHAR, description_en VARCHAR)")
+    con.executemany("INSERT INTO status_definition VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    [[d["code"], n, d["axis"], d["text"], d["text_en"], d["description"], d["description_en"]]
                      for n, d in enumerate(status.definitions(), 1)])
     # Every prefecture and municipality in Japan; dataset is set only for the ones built
     built = {m["lg_code"] for m in registry.targets()}
@@ -91,8 +91,9 @@ def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
         " WHERE r.level = 1 AND r.forced_zero"
     ).fetchall())
     entities = [n["lg_code"] for n in registry.names()]
-    con.execute("CREATE TABLE status (local_government_code VARCHAR, item VARCHAR, status VARCHAR, marks VARCHAR[])")
-    con.executemany("INSERT INTO status VALUES (?, ?, ?, ?)", status.rows(
+    con.execute("CREATE TABLE status (local_government_code VARCHAR, item VARCHAR, status VARCHAR,"
+                " conformance VARCHAR, marks VARCHAR[])")
+    con.executemany("INSERT INTO status VALUES (?, ?, ?, ?, ?)", status.rows(
         entities, items, effects, checks=checks, issues=issues, searched=searched, discovery=discovery,
         malformed=malformed,
     ))

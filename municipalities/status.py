@@ -12,8 +12,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-# Labels that put the file at a status, the first that applies wins
-FORM = (("document", "document"), ("different", "different"), ("aligned", "aligned"))
+# Labels that put the file at a conformance, the first that applies wins
+CONFORMANCE = (("different", "different"), ("aligned", "aligned"))
 # Labels shown as marks next to the status
 MARKS = {"unread", "flag"}
 
@@ -23,39 +23,41 @@ def definitions() -> list[dict]:
 
 
 def derive(labels: Iterable[str], effects: dict[str, str], *, found: bool, searched: bool,
-           measured: bool, listed: bool, has_definition: bool, malformed: bool = False) -> tuple[str, list[str]]:
-    """The status of one municipality and item, and the labels shown as marks.
+           measured: bool, listed: bool, has_definition: bool,
+           malformed: bool = False) -> tuple[str, str | None, list[str]]:
+    """The status, the conformance and the labels shown as marks, for one municipality and item.
+
+    The status answers how the data is published and whether a machine can read it. The conformance
+    answers how far a table follows the item's standard; it is None when there is no table to compare.
 
     found: the municipality's dataset judged a file for the item
     searched: the municipality's dataset looked for the item (in its catalog or the sources items.yml lists)
     measured: the catalog survey read every catalog of the municipality, and the survey covers the item
     listed: the catalog survey found a dataset title matching the item
-    has_definition: the item has a specification (an item without one is aligned to Queria's common columns)
+    has_definition: the item has a specification
     malformed: harunobu scored the file 0 at level 1, because it broke a fatal rule
     """
     labels = set(labels)
     kinds = {effects[label] for label in labels}
     marks = sorted(label for label in labels if effects[label] in MARKS)
-    if found and "unread" not in kinds:
-        status = next((status for effect, status in FORM if effect in kinds), None)
-        if malformed and status != "document":
-            status = "malformed"
-        if status is None:
-            status = "conforming" if has_definition else "aligned"
-    elif found or listed:
-        status = "listed"
-    elif searched or measured:
-        status = "not_found"
+    if not found or "unread" in kinds:
+        if found or listed:
+            return "listed", None, marks
+        return ("not_found" if searched or measured else "unchecked"), None, marks
+    if "document" in kinds:
+        return "document", None, marks
+    if has_definition:
+        conformance = next((c for effect, c in CONFORMANCE if effect in kinds), "conforming")
     else:
-        status = "unchecked"
-    return status, marks
+        conformance = "no_standard"
+    return ("malformed" if malformed else "table"), conformance, marks
 
 
 def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
          checks: dict[tuple[str, str], bool], issues: dict[tuple[str, str], set[str]],
          searched: set[tuple[str, str]], discovery: dict[str, set[int]],
-         malformed: frozenset[tuple[str, str]] = frozenset()) -> list[tuple[str, str, str, list[str]]]:
-    """(local_government_code, item, status, marks) for every entity and item.
+         malformed: frozenset[tuple[str, str]] = frozenset()) -> list[tuple[str, str, str, str | None, list[str]]]:
+    """(local_government_code, item, status, conformance, marks) for every entity and item.
 
     checks: (code, item) -> whether a file was found, for the pairs a municipality's dataset judged
     issues: (code, item) -> the labels of the file
@@ -70,7 +72,7 @@ def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
             key = (code, item["id"])
             # The survey matches titles to the 31 numbered items only
             surveyed = numbers is not None and "ods_no" in item
-            status, marks = derive(
+            status, conformance, marks = derive(
                 issues.get(key, set()), effects,
                 found=checks.get(key, False),
                 searched=key in searched,
@@ -79,5 +81,5 @@ def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
                 has_definition="ods_no" in item,
                 malformed=key in malformed,
             )
-            out.append((code, item["id"], status, marks))
+            out.append((code, item["id"], status, conformance, marks))
     return out

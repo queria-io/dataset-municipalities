@@ -28,7 +28,8 @@ status_items as (
     from {{ ref('items') }}
 ),
 status_municipalities as (
-    select local_government_code as lg_code, map_from_entries(list((item, status) order by item)) as items
+    select local_government_code as lg_code, map_from_entries(list((item, status) order by item)) as items,
+           map_from_entries(list((item, conformance) order by item) filter (where conformance is not null)) as conformance
     from {{ ref('coverages') }}
     where level = 'municipality'
     group by local_government_code
@@ -49,7 +50,7 @@ select cast(to_json(struct_pack(
     ),
     status := struct_pack(
         definitions := (
-            select list(struct_pack(status := s.status, text := s.text, description := s.description) order by s.position)
+            select list(struct_pack(status := s.status, axis := s.axis, text := s.text, description := s.description) order by s.position)
             from {{ ref('statuses') }} as s
         ),
         items := (select list(i order by "odsNo" nulls last, item) from status_items as i),

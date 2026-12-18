@@ -4,11 +4,11 @@ title:
   en: Statuses
 description:
   ja: |-
-    自治体 × 項目の状況の一覧です。1 行が 1 つの状況で、position の順に、公開されたものが定義書に近づきます。
+    自治体 × 項目の状況の一覧です。1 行が 1 つの状況です。状況は 2 つの軸に分かれます。readability はどう公開されているか、機械で読めるかで、すべての組に付きます。standard は表のファイルがその項目の標準にどこまで合っているかで、表のファイルの組にだけ付きます。軸の中では position の順に、公開されたものが使いやすくなります。
 
     状況は、市区町村のデータセットが公開されたファイルを定義書と照らした結果（違いのラベル）と、カタログの調査で見つかったデータセット名から決めます。Queria が直したあとの行では決めません。ラベルが状況をどう決めるかは labels の effect にあります。
   en: |-
-    The statuses of a municipality and an item. Each row is one status, and in the order of position the published data comes closer to the specification.
+    The statuses of a municipality and an item. Each row is one status. The statuses fall on two axes: readability is how the data is published and whether a machine can read it, given to every pair; standard is how far a table file follows the item's standard, given only to the pairs with a table file. Within an axis, in the order of position, the published data becomes easier to use.
 
     A status is decided from the result of comparing the published file with the specification in the municipality's dataset (the labels of differences) and from the dataset titles found in the catalog survey. It is not decided from the rows after Queria fixed them. How a label decides the status is in effect of labels.
 columns:
@@ -16,6 +16,11 @@ columns:
     title: 状況のコード
   - name: position
     title: 順番
+  - name: axis
+    title: 軸
+    description:
+      ja: readability（公開と機械判読）か standard（標準との比較）
+      en: readability (how it is published and whether a machine can read it) or standard (fit to the standard)
   - name: text
     title: 文言
   - name: text_en
