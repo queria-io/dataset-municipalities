@@ -36,7 +36,7 @@ jobs:
           export CITY_RECIPIENT="$(cat "$RUNNER_TEMP/rehearsal/recipient")"
           uv run --frozen python scripts/prepare_city.py cities/bibai >> "$GITHUB_STEP_SUMMARY"
       - name: Store ciphertext only
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         id: store
         with:
           name: verify-bibai-${{ github.run_attempt }}

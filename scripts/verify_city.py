@@ -96,6 +96,7 @@ def main() -> None:
         receive(directory, int(os.environ["ARTIFACT_ID"]), os.environ["ARTIFACT_DIGEST"])
     elif sys.argv[1] == "verify":
         summary = verify(directory, os.environ["GITHUB_SHA"], int(os.environ["GITHUB_RUN_ID"]))
+        print(json.dumps(summary))
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as output:
             print(json.dumps(summary), file=output)
     else:
