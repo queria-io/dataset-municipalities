@@ -23,7 +23,7 @@ def definitions() -> list[dict]:
 
 
 def derive(labels: Iterable[str], effects: dict[str, str], *, found: bool, searched: bool,
-           measured: bool, listed: bool, has_definition: bool) -> tuple[str, list[str]]:
+           measured: bool, listed: bool, has_definition: bool, malformed: bool = False) -> tuple[str, list[str]]:
     """The status of one municipality and item, and the labels shown as marks.
 
     found: the municipality's dataset judged a file for the item
@@ -31,12 +31,15 @@ def derive(labels: Iterable[str], effects: dict[str, str], *, found: bool, searc
     measured: the catalog survey read every catalog of the municipality, and the survey covers the item
     listed: the catalog survey found a dataset title matching the item
     has_definition: the item has a specification (an item without one is aligned to Queria's common columns)
+    malformed: harunobu scored the file 0 at level 1, because it broke a fatal rule
     """
     labels = set(labels)
     kinds = {effects[label] for label in labels}
     marks = sorted(label for label in labels if effects[label] in MARKS)
     if found and "unread" not in kinds:
         status = next((status for effect, status in FORM if effect in kinds), None)
+        if malformed and status != "document":
+            status = "malformed"
         if status is None:
             status = "conforming" if has_definition else "aligned"
     elif found or listed:
@@ -50,13 +53,15 @@ def derive(labels: Iterable[str], effects: dict[str, str], *, found: bool, searc
 
 def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
          checks: dict[tuple[str, str], bool], issues: dict[tuple[str, str], set[str]],
-         searched: set[tuple[str, str]], discovery: dict[str, set[int]]) -> list[tuple[str, str, str, list[str]]]:
+         searched: set[tuple[str, str]], discovery: dict[str, set[int]],
+         malformed: frozenset[tuple[str, str]] = frozenset()) -> list[tuple[str, str, str, list[str]]]:
     """(local_government_code, item, status, marks) for every entity and item.
 
     checks: (code, item) -> whether a file was found, for the pairs a municipality's dataset judged
     issues: (code, item) -> the labels of the file
     searched: the pairs a municipality's dataset looked for
     discovery: code -> the item numbers whose titles matched, for the municipalities the survey measured
+    malformed: the pairs whose file harunobu scored 0 at level 1
     """
     out = []
     for code in entities:
@@ -72,6 +77,7 @@ def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
                 measured=surveyed,
                 listed=surveyed and item["ods_no"] in numbers,
                 has_definition="ods_no" in item,
+                malformed=key in malformed,
             )
             out.append((code, item["id"], status, marks))
     return out

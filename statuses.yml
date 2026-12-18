@@ -21,6 +21,11 @@
   text_en: PDF or image
   description: PDF や画像など、表として読めない形式で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
   description_en: Published in a form that cannot be read as a table, such as a PDF or an image. A table file (CSV, Excel) or GIS data could be read as it is
+- code: malformed
+  text: 整形が必要
+  text_en: Needs cleanup
+  description: 表のファイルで公開されていますが、デジタル庁の機械判読性ルールの判定ツール（harunobu）でレベル 1 が 0 点です。1 枚のシートに複数の表がある、など機械で読めない形になっています
+  description_en: Published as a table file, but the Digital Agency's machine readability checker (harunobu) scores level 1 as 0, for example because one sheet holds several tables
 - code: different
   text: 項目不足
   text_en: Missing columns

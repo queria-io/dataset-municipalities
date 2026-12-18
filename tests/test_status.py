@@ -26,7 +26,8 @@ def test_every_label_has_an_effect():
 
 def test_definitions_are_in_order():
     codes = [d["code"] for d in status.definitions()]
-    assert codes == ["unchecked", "not_found", "listed", "document", "different", "aligned", "conforming"]
+    assert codes == ["unchecked", "not_found", "listed", "document", "malformed", "different", "aligned",
+                     "conforming"]
 
 
 def test_not_looked_at_is_unchecked():
@@ -97,3 +98,12 @@ def test_every_label_that_shows_has_a_fix():
             assert label.get("fix"), label["code"]
             # Only the column name is in the issues table, so only it can be filled in
             assert set(re.findall(r"\{(\w+)\}", label["fix"])) <= {"column"}, label["code"]
+
+
+def test_fatal_readability_is_malformed():
+    assert status.derive({"renamed_column"}, EFFECTS, **FOUND, malformed=True)[0] == "malformed"
+    assert status.derive(set(), EFFECTS, **FOUND, malformed=True)[0] == "malformed"
+
+
+def test_document_stays_document_when_malformed():
+    assert status.derive({"not_vector"}, EFFECTS, **FOUND, malformed=True)[0] == "document"
