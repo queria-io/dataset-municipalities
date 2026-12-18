@@ -29,6 +29,11 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
     return date(year, month, day)
 
 
+def row_date(text: str) -> date | None:
+    parts = re.findall(r"\d+", catalog.normalize(text))
+    return date(*map(int, parts)) if len(parts) == 3 else None
+
+
 def page_links(url: str) -> list[tuple[str, str]]:
     final, page = site.get(url, html_only=True, same_origin=True)
     if not page:
@@ -36,14 +41,18 @@ def page_links(url: str) -> list[tuple[str, str]]:
     return [(link, text) for link, text in site.anchors(final, page) if site.origin(link) == site.origin(url)]
 
 
+def listing_pages(entry: dict) -> list[str]:
+    """The page listing the files, or the two latest yearly pages linked from it."""
+    if "annual_link" not in entry:
+        return [entry["page_url"]]
+    years = {url: int(match["year"]) for url, title in page_links(entry["page_url"])
+             if (match := re.search(entry["annual_link"], catalog.normalize(title)))}
+    return sorted(years, key=years.get, reverse=True)[:2]
+
+
 def website_snapshots(entry: dict) -> list[Snapshot]:
-    annual_pages = {}
-    for url, title in page_links(entry["page_url"]):
-        if match := re.search(entry["annual_link"], catalog.normalize(title)):
-            annual_pages[url] = int(match["year"])
-    latest_pages = sorted(annual_pages, key=annual_pages.get, reverse=True)[:2]
     snapshots = []
-    for page in latest_pages:
+    for page in listing_pages(entry):
         for url, title in page_links(page):
             if day := reference_date(urlsplit(url).path, entry["date_pattern"], entry):
                 snapshots.append(Snapshot(day, catalog.Source(
@@ -93,7 +102,10 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     header = ["local_government_code", "reference_date", "area_name", "source_area_code",
               "population", "households", "source_license"]
     fields = entry["fields"]
-    field_names = [judge.normalize(value) for value in fields.values()]
+    if "total_row" not in entry and "population_parts" not in entry:
+        raise ValueError(f"Population entry {entry['lg_code']} has neither a total row nor population parts")
+    checked = [*entry.get("population_parts", []), *([entry["row_date"]] if "row_date" in entry else [])]
+    field_names = [judge.normalize(value) for value in [*fields.values(), *checked]]
     for i, row in enumerate(rows[:20]):
         columns = [judge.normalize(value) for value in row]
         if all(columns.count(name) == 1 for name in field_names):
@@ -107,18 +119,20 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             raise ValueError(f"Population CSV reference date differs from listing: {snapshot.source.url}")
 
     index = {key: columns.index(judge.normalize(name)) for key, name in fields.items()}
+    parts = [columns.index(judge.normalize(name)) for name in entry.get("population_parts", [])]
+    date_column = columns.index(judge.normalize(entry["row_date"])) if "row_date" in entry else None
     details = []
     codes = set()
     totals = []
     for row in rows[i + 1:]:
         if not any(cell.strip() for cell in row):
             continue
-        if len(row) <= max(index.values()):
+        if len(row) <= max([*index.values(), *parts, date_column or 0]):
             raise ValueError(f"Short population CSV row: {snapshot.source.url}")
         name = row[index["area_name"]].strip()
         key_name = judge.normalize(name)
         counts = [row[index[key]].strip().replace(",", "") for key in ("population", "households")]
-        if re.fullmatch(entry["total_row"], key_name) and all(counts):
+        if "total_row" in entry and re.fullmatch(entry["total_row"], key_name) and all(counts):
             totals.append(counts)
             continue
         if not name:
@@ -130,6 +144,12 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             continue
         if not all(re.fullmatch(r"[0-9]+", value) for value in counts):
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
+        part_counts = [row[column].strip().replace(",", "") for column in parts]
+        if parts and (not all(re.fullmatch(r"[0-9]+", value) for value in part_counts)
+                      or sum(map(int, part_counts)) != int(counts[0])):
+            raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
+        if date_column is not None and row_date(row[date_column]) != snapshot.reference_date:
+            raise ValueError(f"Population CSV row date differs from listing for {name}: {snapshot.source.url}")
         if any(unicodedata.category(character) == "Co" for character in name):
             replacement = entry.get("area_names", {}).get(area_code)
             if replacement is None:
@@ -141,8 +161,12 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         codes.add(key)
         details.append([entry["lg_code"], snapshot.reference_date.isoformat(), name, area_code,
                         *counts, snapshot.source.license])
+    if not details:
+        raise ValueError(f"Population CSV has no district rows: {snapshot.source.url}")
+    if "total_row" not in entry:
+        return [header, *details]
     sums = [sum(int(row[column]) for row in details) for column in (4, 5)]
-    if not details or len(totals) != 1 or [str(value) for value in sums] != totals[0]:
+    if len(totals) != 1 or [str(value) for value in sums] != totals[0]:
         raise ValueError(f"District counts do not reconcile to the published total: {snapshot.source.url}")
     return [header, *details]
 

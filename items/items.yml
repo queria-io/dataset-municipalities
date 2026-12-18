@@ -7189,12 +7189,13 @@
   topics: [住民基本台帳, 人口, 世帯数]
   licenses: [CC-BY-4.0, CC-BY-2.1-JP]
   source_note: >-
-    [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市と長崎市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータを使用します。
-    Queriaが列を統一し、合計行を除きました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。
+    [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
+    Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。
   source_note_en: >-
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
-    Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), and Ikoma and Nagasaki under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/).
-    Queria aligned the columns and removed totals. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release.
+    Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
+    Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
+    Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -7270,6 +7271,51 @@
       date_pattern: '(?P<year>\d{4})\.(?P<month>\d+)\.(?P<day>\d+)時点'
       fields: {area_name: 町名, source_area_code: 地域コード, population: 総人口, households: 世帯数}
       total_row: 全体
+    - lg_code: '092011'
+      title: 宇都宮市 町丁別人口
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou
+      portal: https://catalog.city.utsunomiya.tochigi.jp
+      organization: ''
+      keyword: 町丁別人口
+      license: CC BY（宇都宮市オープンデータポータル）
+      catalog_licenses: [cc-by]
+      date_pattern: '^町丁別人口\(令和(?P<year>\d+)年(?P<month>\d+)月末\)$'
+      reiwa: true
+      month_end: true
+      fields: {area_name: 町名, population: 合計［人］, households: 世帯数［世帯］}
+      population_parts: [男［人］, 女［人］]
+      row_date: 年月日
+    - lg_code: '122084'
+      title: 野田市 大字別人口・世帯数
+      page_url: https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html
+      license: CC-BY-4.0
+      date_pattern: '/(?P<year>\d{4})(?P<month>\d{2})\.csv$'
+      fields: {area_name: 大字, population: 人口（計）, households: 世帯数}
+      population_parts: [人口（男）, 人口（女）]
+    - lg_code: '272299'
+      title: 四條畷市 町丁字・男女別人口
+      page_url: https://data.bodik.jp/dataset/272299_10
+      portal: https://data.bodik.jp
+      organization: '272299'
+      keyword: 町丁字・男女別人口
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl, cc-by-4.0]
+      date_pattern: '町丁字・男女別人口\((?P<year>\d{4})年(?P<month>\d+)月(?P<day>\d+)日現在\)'
+      fields: {area_name: 地域名, source_area_code: 地域コード, population: 総人口_総数, households: 世帯数_総数}
+      population_parts: [男性_総数, 女性_総数]
+      row_date: 調査年月日
+    - lg_code: '462152'
+      title: 薩摩川内市 町別人口・世帯数
+      page_url: https://data.bodik.jp/dataset/cyobetsuzinkosetaisu
+      portal: https://data.bodik.jp
+      organization: '462152'
+      keyword: 町別人口・世帯数
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl, cc-by-4.0]
+      date_pattern: '^(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})_cyobetsuzinkosetaisu\.csv$'
+      fields: {area_name: 地域名, population: 総人口, households: 世帯数}
+      population_parts: [男性, 女性]
+      row_date: 調査年月日
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表

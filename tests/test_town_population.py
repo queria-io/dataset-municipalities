@@ -64,3 +64,25 @@ def test_snapshot_rows_read_unnamed_total_and_skip_repeated_header():
     assert [row[2:6] for row in rows[1:]] == [["高山町", "", "5", "3"], ["鹿畑町", "", "4", "2"]]
     with pytest.raises(ValueError, match="published total"):
         town_population.snapshot_rows(entry, snapshot, data.replace(",5 ,9 ", ",5 ,8 ").encode())
+
+
+def test_snapshot_rows_without_total_check_parts_and_row_dates():
+    entry = {
+        "lg_code": "462152",
+        "fields": {"area_name": "地域名", "population": "総人口", "households": "世帯数"},
+        "population_parts": ["男性", "女性"],
+        "row_date": "調査年月日",
+    }
+    snapshot = town_population.Snapshot(
+        date(2026, 11, 1), catalog.Source("町別人口・世帯数", "", "file.csv", "CSV", "", "", "CC-BY-4.0")
+    )
+    data = "調査年月日,地域名,総人口,男性,女性,世帯数\n2026/11/1,向田町,305,150,155,170\n2026/11/1,港町,\"1,200\",600,600,500\n"
+    rows = town_population.snapshot_rows(entry, snapshot, data.encode())
+    assert [row[2:6] for row in rows[1:]] == [["向田町", "", "305", "170"], ["港町", "", "1200", "500"]]
+    with pytest.raises(ValueError, match="sum of its parts"):
+        town_population.snapshot_rows(entry, snapshot, data.replace("305,150", "306,150").encode())
+    with pytest.raises(ValueError, match="row date differs"):
+        town_population.snapshot_rows(entry, snapshot, data.replace("2026/11/1,港町", "2026/10/1,港町").encode())
+    with pytest.raises(ValueError, match="neither a total row"):
+        unchecked = {key: value for key, value in entry.items() if key != "population_parts"}
+        town_population.snapshot_rows(unchecked, snapshot, data.encode())
