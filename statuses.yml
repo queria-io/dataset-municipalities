@@ -7,32 +7,32 @@
   description: Queria はこの自治体のこの項目をまだ確認していません
   description_en: Queria has not looked for this item in this municipality yet
 - code: not_found
-  text: 見つからない
+  text: 未発見
   text_en: Not found
   description: Queria が確認したカタログと出典には、この項目のデータがありません
   description_en: The data for this item was not found in the catalogs and sources Queria looked at
 - code: listed
-  text: 掲載あり（中身は未確認）
-  text_en: Listed (content not checked)
+  text: 掲載あり
+  text_en: Listed
   description: カタログにこの項目の名前のデータセットがあります。内容はまだ定義書と比較していません
   description_en: A catalog lists a dataset with this item's name. Its content has not been compared with the specification yet
 - code: document
-  text: PDF などで公開
-  text_en: Published as PDF or similar
-  description: PDF などの文書で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
-  description_en: Published as a document such as a PDF. A table file (CSV, Excel) or GIS data could be read as it is
+  text: 非構造化
+  text_en: Unstructured
+  description: PDF や画像など、表として読めない形式で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
+  description_en: Published in a form that cannot be read as a table, such as a PDF or an image. A table file (CSV, Excel) or GIS data could be read as it is
 - code: different
-  text: 表形式・必須項目が不足
-  text_en: Table, missing required columns
-  description: 表のファイルで公開されていますが、定義書の必須の列がそろっていません
+  text: 必須項目が不足
+  text_en: Missing required columns
+  description: 表のファイルで公開されていますが、自治体標準オープンデータセットの定義書にある必須項目がそろっていません
   description_en: Published as a table file, but the required columns of the specification are not all there
 - code: aligned
-  text: 表形式・書き方が標準と違う
-  text_en: Table, format differs from the standard
+  text: 列名・形式が標準と異なる
+  text_en: Column names or formats differ from the standard
   description: 列名や日付の形式などが定義書と異なるため、Queria が定義書の形式に正規化しています
   description_en: Column names, date formats and the like differ from the specification, and Queria aligns them so the data can be used
 - code: conforming
-  text: 標準どおり
-  text_en: Follows the standard
-  description: 定義書の形式で公開されており、そのまま利用できます
+  text: 標準準拠
+  text_en: Conforms to the standard
+  description: 自治体標準オープンデータセットの定義書の形式で公開されており、そのまま利用できます
   description_en: Usable as it is, in the form of the specification
