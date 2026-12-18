@@ -1,4 +1,4 @@
-"""The prefectures and cities the Apply workflow builds, in groups of 50, as GitHub Actions outputs.
+"""The prefectures and cities the Apply workflow builds, in groups of 10, as GitHub Actions outputs.
 
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
 listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities.registrations import read_registrations  # noqa: E402
 
-SIZE = 50
+SIZE = 10
 # These datasets are built by a dedicated schedule on a domestic machine.
 DOMESTIC_SCHEDULED = {"tokyo_nakano"}
 # These datasets are built by a workflow of their own (.github/workflows/pref-tokyo.yml).
