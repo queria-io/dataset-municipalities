@@ -6,7 +6,9 @@ workflow of their own are omitted from both outputs.
 """
 
 import csv
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -28,17 +30,38 @@ def local_cities() -> set[str]:
     return {n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv")) if n["lg_code"] in codes}
 
 
-def main() -> None:
-    local = local_cities()
+def directories() -> list[Path]:
     # Prefectures first, then municipalities
-    dirs = [
+    return [
         d for parent in ("prefectures", "cities") if (ROOT / parent).is_dir()
         for d in sorted((ROOT / parent).iterdir(), key=lambda d: d.name)
         if d.is_dir() and d.name not in DOMESTIC_SCHEDULED | OWN_WORKFLOW
     ]
-    hosted = [f"{d.parent.name}/{d.name}" for d in dirs if d.name not in local]
+
+
+def batches(hosted: list[str], size: int) -> list[dict]:
+    result = []
+    for start in range(0, len(hosted), size):
+        group = " ".join(hosted[start:start + size])
+        # The full list is too long for a job name. Bind each slot to its exact ordered list.
+        result.append({"key": hashlib.sha256(group.encode()).hexdigest()[:20], "group": group})
+    return result
+
+
+def hosted_directories() -> list[str]:
+    local = local_cities()
+    return [d.relative_to(ROOT).as_posix() for d in directories() if d.name not in local]
+
+
+def main() -> None:
+    local = local_cities()
+    dirs = directories()
+    hosted = hosted_directories()
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
     print(f"groups={json.dumps(groups)}")
+    resume = os.environ.get("RECORD_CITY_STEPS") == "true"
+    print("recorded=" + ("true" if resume else "false"))
+    print("batches=" + json.dumps(batches(hosted, 10 if resume else SIZE)))
     print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
     themes = sorted(
         f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
