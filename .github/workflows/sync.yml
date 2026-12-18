@@ -136,8 +136,19 @@ jobs:
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
       - name: Verify municipal sources
+        id: verify
         env:
+          CITY_RECIPIENT: ${{ vars.MUNICIPAL_AGE_RECIPIENT }}
           TARGET: ${{ matrix.path }}
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
           uv run --frozen python scripts/prepare_city.py "$TARGET" >> "$GITHUB_STEP_SUMMARY"
+          echo "dataset=${TARGET##*/}" >> "$GITHUB_OUTPUT"
+      - name: Store encrypted inputs
+        if: vars.MUNICIPAL_AGE_RECIPIENT != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-${{ steps.verify.outputs.dataset }}
+          path: ${{ runner.temp }}/city.age
+          if-no-files-found: error
+          retention-days: 1
