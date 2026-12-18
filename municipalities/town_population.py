@@ -116,16 +116,16 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         if len(row) <= max(index.values()):
             raise ValueError(f"Short population CSV row: {snapshot.source.url}")
         name = row[index["area_name"]].strip()
+        key_name = judge.normalize(name)
+        counts = [row[index[key]].strip().replace(",", "") for key in ("population", "households")]
+        if re.fullmatch(entry["total_row"], key_name) and all(counts):
+            totals.append(counts)
+            continue
         if not name:
-            if not any(row[index[key]].strip() for key in ("population", "households")):
+            if not any(counts):
                 continue
             raise ValueError(f"Population CSV row has no area name: {snapshot.source.url}")
         area_code = row[index["source_area_code"]].strip() if "source_area_code" in index else ""
-        key_name = judge.normalize(name)
-        counts = [row[index[key]].strip().replace(",", "") for key in ("population", "households")]
-        if re.fullmatch(entry["total_row"], key_name):
-            totals.append(counts)
-            continue
         if re.fullmatch(entry.get("skip_rows", r"(?!)"), key_name):
             continue
         if not all(re.fullmatch(r"[0-9]+", value) for value in counts):
