@@ -33,19 +33,19 @@
   effect: aligned
 - code: unreachable
   text: ファイルを取得できません（{present}）
-  fix: ファイルの URL を開けるか確かめ、開けなければカタログのリンクを今のファイルに差し替えてください
+  fix: ファイルの URL を開けるか確認し、開けない場合はカタログのリンクを今のファイルに差し替えてください
   fixable: false
   requirement: 項目の統一
   effect: unread
 - code: other_format
   text: 定義書の必須の列 {count} 列のうち {present} 列があります
-  fix: 列を定義書の様式にそろえてください。列の名前と順番は定義書の様式に合わせます
+  fix: 列の名前と順番を定義書の様式に合わせてください
   fixable: false
   requirement: 項目の統一
   effect: different
 - code: missing_column
   text: 定義書の必須の列「{column}」がありません
-  fix: 「{column}」の列を足してください
+  fix: 「{column}」の列を追加してください
   fixable: false
   requirement: 項目の統一
   effect: different
@@ -75,7 +75,7 @@
   effect: flag
 - code: missing_code
   text: 定義書の「{column}」の列がありません
-  fix: 「{column}」の列を足して、値を入れてください
+  fix: 「{column}」の列を追加し、値を入れてください
   fixable: true
   requirement: 共通コード
   effect: aligned
@@ -105,7 +105,7 @@
   effect: aligned
 - code: parcel_town_name_normalized
   text: 原典の「{column}」を自治体の公表表記に {count} 件そろえました
-  fix: 「{column}」を、自治体が公表している町字の表記にそろえてください
+  fix: 「{column}」を、自治体が公表している町字の表記に合わせてください
   fixable: true
   requirement: 項目の統一
   effect: aligned
@@ -143,20 +143,20 @@
   affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
-  fix: 内容を確かめて更新し、カタログの最終更新日を確かめた日にしてください
+  fix: 内容を確認して更新し、カタログの最終更新日を確認した日付にしてください
   fixable: false
   requirement: バージョン
   effect: flag
 - code: document_only
   text: '{original} で公開されています'
-  fix: CSV か Excel の表のファイルでも公開してください。定義書の様式で書くと、そのまま取り込めます
+  fix: CSV か Excel のファイルでも公開してください。定義書の様式で作成すると、システムに直接取り込めます
   fixable: false
   requirement: 項目の統一
   effect: document
 # 地番参考図（chiban）だけで使うラベル。定義書が無いので、GIS のデータか・利用条件・地番と町字の列があるかを見る
 - code: not_vector
-  text: '{original} で公開されています。GIS のデータ（Shapefile・GeoJSON）だと、筆の形と地番を取り込めます'
-  fix: 筆の形と地番を持つ GIS のデータ（Shapefile か GeoJSON）でも公開してください
+  text: '{original} で公開されています。GIS のデータ（Shapefile・GeoJSON）で公開すると、筆の形状と地番を取り込めます'
+  fix: 筆の形状と地番を含む GIS のデータ（Shapefile か GeoJSON）でも公開してください
   fixable: false
   requirement: 項目の統一
   effect: document
@@ -168,12 +168,12 @@
   effect: unread
 - code: no_crs
   text: ファイルに座標系の情報（.prj）がありません。Queria は {original} として読みました
-  fix: 座標系の情報のファイル（.prj）を添えてください
+  fix: 座標系の情報のファイル（.prj）も一緒に公開してください
   fixable: true
   requirement: 共通コード
   effect: aligned
 - code: chiban_format
-  text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角にそろえました
+  text: 地番が全角の数字・ハイフンや空白を含んでいます（{count} 件）。Queria は半角に統一しました
   fix: 地番を半角の数字とハイフンで書いてください
   fixable: true
   requirement: 項目の統一
@@ -203,7 +203,7 @@
   requirement: 項目の統一
   effect: flag
 - code: license_unknown
-  text: カタログの利用条件（{original}）からは取り込んでよいか分からないため、Queria では取り込んでいません
+  text: カタログの利用条件（{original}）からは取り込んでよいか判定できないため、Queria では取り込んでいません
   fix: カタログの利用条件に、公共データ利用規約（第1.0版）や CC BY 4.0 などを書いてください
   fixable: false
   requirement: 利用条件
