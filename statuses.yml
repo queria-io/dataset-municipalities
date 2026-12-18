@@ -17,22 +17,22 @@
   description: カタログにこの項目の名前のデータセットがあります。内容はまだ定義書と比較していません
   description_en: A catalog lists a dataset with this item's name. Its content has not been compared with the specification yet
 - code: document
-  text: 非構造化
-  text_en: Unstructured
+  text: 機械で読めない
+  text_en: Not machine-readable
   description: PDF や画像など、表として読めない形式で公開されています。CSV・Excel のファイルや GIS のデータで公開すると、システムに直接取り込めます
   description_en: Published in a form that cannot be read as a table, such as a PDF or an image. A table file (CSV, Excel) or GIS data could be read as it is
 - code: different
   text: 必須項目が不足
   text_en: Missing required columns
-  description: 表のファイルで公開されていますが、自治体標準オープンデータセットの定義書にある必須項目がそろっていません
+  description: 機械で読める形式で公開されていますが、この項目の標準（自治体標準オープンデータセットの定義書など）にある必須項目がそろっていません
   description_en: Published as a table file, but the required columns of the specification are not all there
 - code: aligned
-  text: 列名・形式が標準と異なる
-  text_en: Column names or formats differ from the standard
+  text: 書式が標準と違う
+  text_en: Format differs from the standard
   description: 列名や日付の形式などが定義書と異なるため、Queria が定義書の形式に正規化しています
   description_en: Column names, date formats and the like differ from the specification, and Queria aligns them so the data can be used
 - code: conforming
   text: 標準準拠
   text_en: Conforms to the standard
-  description: 自治体標準オープンデータセットの定義書の形式で公開されており、そのまま利用できます
+  description: この項目の標準（自治体標準オープンデータセットの定義書など）の形式で公開されており、そのまま利用できます
   description_en: Usable as it is, in the form of the specification
