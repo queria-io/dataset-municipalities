@@ -13,6 +13,8 @@ description:
 
     出典：岸和田市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     岸和田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年度の地番図を Queria が加工しました。 市の町名コード表で町字を付け、座標を経緯度に変換しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Kishiwada City, Osaka Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
@@ -22,6 +24,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Kishiwada City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Queria processed Kishiwada City's fiscal year 2026 parcel map published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the city's code table and converted coordinates to longitude and latitude.
 topics:
