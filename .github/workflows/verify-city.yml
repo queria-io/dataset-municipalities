@@ -1,0 +1,54 @@
+name: Verify municipal inputs
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/verify-city.yml
+      - scripts/verify_city.py
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: queria-io/dataset-shared
+          path: shared
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - run: uv sync --frozen
+      - name: Prepare Bibai
+        run: uv run --frozen python scripts/prepare_city.py cities/bibai --output "$RUNNER_TEMP/city.zip" >> "$GITHUB_STEP_SUMMARY"
+      - name: Store verified inputs
+        uses: actions/upload-artifact@v7
+        id: store
+        with:
+          name: verify-bibai-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/city.zip
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove local copy and verify download
+        env:
+          ARTIFACT_ID: ${{ steps.store.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.store.outputs.artifact-digest }}
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --frozen python -m scripts.verify_city receive
+      - name: Build local tables without fetching sources
+        run: uv run --frozen python -m scripts.verify_city verify
+      - name: Remove intermediate files
+        if: always()
+        run: |
+          rm -f -- "${RUNNER_TEMP:?}/city.zip"
+          rm -rf -- "${RUNNER_TEMP:?}/rehearsal"

@@ -16,10 +16,11 @@ def api(path: str):
     return json.loads(output)
 
 
-def jobs(run_id: int) -> list[dict]:
+def jobs(run_id: int, get=None) -> list[dict]:
+    get = get or api
     result = []
     for page in range(1, 11):
-        response = api(f"actions/runs/{run_id}/attempts/1/jobs?per_page=100&page={page}")
+        response = get(f"actions/runs/{run_id}/attempts/1/jobs?per_page=100&page={page}")
         result.extend(response["jobs"])
         if len(result) == response["total_count"] and len({row["id"] for row in result}) == len(result):
             return result
