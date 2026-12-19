@@ -14,6 +14,7 @@ import hashlib
 import json
 import logging
 import os
+import subprocess
 import time
 import tempfile
 from collections.abc import Iterable
@@ -410,14 +411,14 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def audit_previous_ids(dataset: str, results: list) -> None:
+def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False) -> set[str] | None:
     """Compare source IDs against the last build before dbt replaces the ODS tables."""
     work, data_path = os.environ.get("FDL_WORKING"), os.environ.get("FDL_DATA_PATH")
     if not work or not data_path or not Path(work).is_file():
         return
     candidates = [(item, result) for item, _, result in results
                   if result is not None and result.rows and national_keys.id_fields(item)]
-    if not candidates:
+    if not candidates and not read_sources:
         return
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
@@ -429,7 +430,7 @@ def audit_previous_ids(dataset: str, results: list) -> None:
                 f"ATTACH '{metadata}' AS previous (DATA_PATH '{data_path}', "
                 "OVERRIDE_DATA_PATH true, META_TYPE 'sqlite', READ_ONLY)"
             )
-            available = published.columns(con, "ods", tables)
+            available = published.columns(con, "ods", tables) if candidates else {}
         except duckdb.Error as error:
             log.warning("%s: could not compare IDs to the previous build (%s)", dataset, error)
             return
@@ -444,6 +445,48 @@ def audit_previous_ids(dataset: str, results: list) -> None:
                         report["duplicate_id"], report["ambiguous_matches"])
             except duckdb.Error as error:
                 log.warning("%s %s: could not compare IDs to the previous build (%s)", dataset, item["id"], error)
+
+        if read_sources:
+            try:
+                return {row[0] for row in con.execute("SELECT item FROM previous.checks.source").fetchall()}
+            except duckdb.Error as error:
+                log.warning("%s: previous sources unknown (%s)", dataset, error)
+        return None
+
+
+def source_state(results: list, previous: set[str] | None) -> str | None:
+    """Cover files found or configured here, including any that disappeared since the last build."""
+    skipped = {"document_only", "not_vector", "license_unknown", "license_restricted"}
+    found = set()
+    attempted = set()
+    complete = True
+    for item, source, result in results:
+        if source is None:
+            continue  # An item in the search vocabulary need not have a file for this city.
+        found.add(item["id"])
+        labels = {issue.label for issue in result.issues} if result else set()
+        if labels & skipped:
+            complete = False
+            continue
+        attempted.add(item["id"])
+        if not result or not result.rows or labels & {"unreachable", "other_format", "missing_column",
+                                                    "parcel_invalid_shape_excluded", "parcel_dbf_undecodable"}:
+            complete = False
+    if not attempted:
+        return "partial" if not found and previous else None
+    if previous is None or not previous.issubset(attempted):
+        return "partial"
+    return "checked" if complete else "partial"
+
+
+def report_sources(helper: Path, state: str | None) -> None:
+    if state is None:
+        return
+    try:
+        path = Path.cwd().relative_to(ROOT).as_posix()
+        subprocess.run(["python3", str(helper), state, path], check=True, timeout=6)
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        log.warning("Could not report source check (%s)", error)
 
 
 def main() -> None:
@@ -465,7 +508,11 @@ def main() -> None:
     write_original_rows(m["lg_code"], urls, files)
 
     log.info("%s: comparing source IDs with the previous build", dataset)
-    audit_previous_ids(dataset, results)
+    helper = ROOT / "shared/scripts/dataset_event.py"
+    observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
+    previous = audit_previous_ids(dataset, results, read_sources=observe)
+    if observe:
+        report_sources(helper, source_state(results, previous))
     sources, issues, coverage = [], [], []
     for item, source, result in results:
         found = result.issues if result else []
