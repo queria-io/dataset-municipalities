@@ -3812,12 +3812,12 @@
       license: "cc-by-40-intl"
       modified: "2025-12-24"
     - lg_code: '442071'
-      title: "津久見市 地域・年齢別人口(2025.04.01)"
-      page_url: "https://data.bodik.jp/dataset/442071_population_2025"
-      url: "https://data.bodik.jp/dataset/db88c609-0c40-494b-a052-5296764b13b0/resource/31d29e85-bdb8-449f-a8e2-434a1bb272fc/download/442071_population.csv"
+      title: "津久見市 地域・年齢別人口(2026.04.01)"
+      page_url: "https://data.bodik.jp/dataset/442071_population_2026"
+      url: "https://data.bodik.jp/dataset/5d6c0ef0-781e-4744-aa41-cd8daa91941f/resource/09150ed1-cf3a-48b5-bfac-c1095d8f5ad4/download/442071_population.csv"
       format: "CSV"
       license: "cc-by-40-intl"
-      modified: "2026-02-10"
+      modified: "2026-06-09"
     - lg_code: '442101'
       title: "杵築市地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/442101_population"
@@ -3827,11 +3827,11 @@
       modified: "2026-05-13"
     - lg_code: '442119'
       title: "宇佐市　地域・年齢別人口"
-      page_url: "https://data.bodik.jp/dataset/442119_popukation"
-      url: "https://data.bodik.jp/dataset/2848d2d7-8f5f-4c44-9ea0-c212331bf525/resource/e9524909-c6c6-4a59-b28c-cb2ff688e899/download/442119_populatin.csv"
+      page_url: "https://data.bodik.jp/dataset/442119_population_20260401"
+      url: "https://data.bodik.jp/ja/dataset/90348d27-a1e1-4e0f-afa6-89b98191e285/resource/2ad096da-6a75-4636-96fc-e0b44f7668e7/download/442119_population.csv"
       format: "CSV"
       license: "cc-by-40-intl"
-      modified: "2025-12-25"
+      modified: "2026-08-03"
     - lg_code: '442127'
       title: "豊後大野市　地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/442127_population"
@@ -3862,12 +3862,12 @@
       license: "cc-by-40-intl"
       modified: "2026-02-09"
     - lg_code: '444618'
-      title: "九重町 地域・年齢別人口（R7.4.1）"
-      page_url: "https://data.bodik.jp/dataset/444618_population20250401"
-      url: "https://data.bodik.jp/ja/dataset/9dd35397-a5b9-4115-89f7-ef36f6b9de3b/resource/aecc1f60-b2c5-40f0-aa4e-3953249e112c/download/444618_population.csv"
+      title: "九重町 地域・年齢別人口（R8.4.1）"
+      page_url: "https://data.bodik.jp/dataset/444618_population20260401"
+      url: "https://data.bodik.jp/dataset/9a448550-35f3-47e7-8c64-3a00bf0885b4/resource/1cf761ac-081f-45ab-8926-5c12551d4f87/download/444618_population.csv"
       format: "CSV"
       license: "cc-by-40-intl"
-      modified: "2026-01-16"
+      modified: "2026-07-13"
     - lg_code: '444626'
       title: "玖珠町の地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/444626_chikinenreibetujinko"
@@ -3927,10 +3927,10 @@
     - lg_code: '472115'
       title: "地域・年齢別人口データ"
       page_url: "https://data.bodik.jp/dataset/472115_"
-      url: "https://data.bodik.jp/dataset/15c1b4fb-b971-4c23-a737-bdc287f1225c/resource/5466aab2-9fd5-4cd5-ba43-d65990e38c55/download/472115_population_20221130.csv"
+      url: "https://data.bodik.jp/ja/dataset/15c1b4fb-b971-4c23-a737-bdc287f1225c/resource/7c6bb920-e62f-4258-9469-ff32566a0804/download/upload"
       format: "CSV"
       license: "cc-by-40-intl"
-      modified: "2023-05-23"
+      modified: "2026-03-26"
     - lg_code: '472123'
       title: "地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/472123_population"
@@ -3997,10 +3997,10 @@
     - lg_code: '473294'
       title: "西原町地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/473294_1"
-      url: "https://data.bodik.jp/dataset/7a883bcf-230f-4d89-8d9d-b213a815f92b/resource/bb04d610-745b-498e-bf48-2a118413fbbd/download/473294_population_20231231.csv"
+      url: "https://data.bodik.jp/ja/dataset/7a883bcf-230f-4d89-8d9d-b213a815f92b/resource/0abf733c-35c9-47db-8fc4-10d997a3ab17/download/473294_population_20261130.csv"
       format: "CSV"
       license: "cc-by-40-intl"
-      modified: "2024-03-13"
+      modified: "2026-12-04"
     - lg_code: '473570'
       title: "地域・年齢別人口"
       page_url: "https://data.bodik.jp/dataset/473570_population"
