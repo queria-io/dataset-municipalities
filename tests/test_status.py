@@ -25,50 +25,60 @@ def test_every_label_has_an_effect():
 
 
 def test_definitions_are_in_order():
-    codes = [d["code"] for d in status.definitions()]
-    assert codes == ["unchecked", "not_found", "listed", "document", "different", "aligned", "conforming"]
+    codes = [(d["axis"], d["code"]) for d in status.definitions()]
+    assert codes == [
+        ("readability", "unchecked"), ("readability", "not_found"), ("readability", "listed"),
+        ("readability", "document"), ("readability", "malformed"), ("readability", "table"),
+        ("standard", "no_standard"), ("standard", "different"), ("standard", "aligned"),
+        ("standard", "conforming"),
+    ]
 
 
 def test_not_looked_at_is_unchecked():
-    assert status.derive([], EFFECTS, **MISSING) == ("unchecked", [])
+    assert status.derive([], EFFECTS, **MISSING) == ("unchecked", None, [])
 
 
 def test_looked_at_and_absent_is_not_found():
-    assert status.derive([], EFFECTS, **MISSING | {"searched": True}) == ("not_found", [])
-    assert status.derive([], EFFECTS, **MISSING | {"measured": True}) == ("not_found", [])
+    assert status.derive([], EFFECTS, **MISSING | {"searched": True}) == ("not_found", None, [])
+    assert status.derive([], EFFECTS, **MISSING | {"measured": True}) == ("not_found", None, [])
 
 
 def test_title_in_catalog_is_listed():
-    assert status.derive([], EFFECTS, **MISSING | {"measured": True, "listed": True}) == ("listed", [])
+    assert status.derive([], EFFECTS, **MISSING | {"measured": True, "listed": True}) == ("listed", None, [])
 
 
 def test_file_not_read_is_listed_with_the_reason():
-    assert status.derive(["unreachable"], EFFECTS, **FOUND) == ("listed", ["unreachable"])
+    assert status.derive(["unreachable"], EFFECTS, **FOUND) == ("listed", None, ["unreachable"])
 
 
-def test_document():
-    assert status.derive(["not_vector"], EFFECTS, **FOUND) == ("document", [])
+def test_document_has_no_conformance():
+    assert status.derive(["not_vector"], EFFECTS, **FOUND) == ("document", None, [])
+    assert status.derive(["not_vector"], EFFECTS, **FOUND, malformed=True) == ("document", None, [])
 
 
 def test_missing_required_column_is_different():
-    assert status.derive(["missing_column", "renamed_column"], EFFECTS, **FOUND) == ("different", [])
+    assert status.derive(["missing_column", "renamed_column"], EFFECTS, **FOUND) == ("table", "different", [])
 
 
 def test_differences_queria_aligns():
-    assert status.derive(["renamed_column"], EFFECTS, **FOUND) == ("aligned", [])
+    assert status.derive(["renamed_column"], EFFECTS, **FOUND) == ("table", "aligned", [])
 
 
 def test_no_difference_is_conforming():
-    assert status.derive([], EFFECTS, **FOUND) == ("conforming", [])
+    assert status.derive([], EFFECTS, **FOUND) == ("table", "conforming", [])
 
 
-def test_item_without_specification_is_at_most_aligned():
-    assert status.derive([], EFFECTS, **FOUND | {"has_definition": False}) == ("aligned", [])
+def test_item_without_specification_has_no_standard():
+    assert status.derive([], EFFECTS, **FOUND | {"has_definition": False}) == ("table", "no_standard", [])
+
+
+def test_malformed_keeps_its_conformance():
+    assert status.derive(["renamed_column"], EFFECTS, **FOUND, malformed=True) == ("malformed", "aligned", [])
 
 
 def test_marks_do_not_change_the_status():
     labels = ["empty_code", "stale", "national_key_derived"]
-    assert status.derive(labels, EFFECTS, **FOUND) == ("conforming", ["empty_code", "stale"])
+    assert status.derive(labels, EFFECTS, **FOUND) == ("table", "conforming", ["empty_code", "stale"])
 
 
 def test_rows_cover_every_entity_and_item():
@@ -81,12 +91,12 @@ def test_rows_cover_every_entity_and_item():
         discovery={"012025": {8}},
     )
     assert out == [
-        ("011002", "aed", "aligned", ["stale"]),
-        ("011002", "chiban", "not_found", []),
-        ("012025", "aed", "listed", []),
-        ("012025", "chiban", "unchecked", []),
-        ("013030", "aed", "unchecked", []),
-        ("013030", "chiban", "unchecked", []),
+        ("011002", "aed", "table", "aligned", ["stale"]),
+        ("011002", "chiban", "not_found", None, []),
+        ("012025", "aed", "listed", None, []),
+        ("012025", "chiban", "unchecked", None, []),
+        ("013030", "aed", "unchecked", None, []),
+        ("013030", "chiban", "unchecked", None, []),
     ]
 
 
@@ -97,3 +107,4 @@ def test_every_label_that_shows_has_a_fix():
             assert label.get("fix"), label["code"]
             # Only the column name is in the issues table, so only it can be filled in
             assert set(re.findall(r"\{(\w+)\}", label["fix"])) <= {"column"}, label["code"]
+

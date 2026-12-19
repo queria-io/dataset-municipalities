@@ -6,6 +6,7 @@ select
     m.level,
     i.item,
     s.status,
+    s.conformance,
     s.marks,
     coalesce(c.stage, 0) as stage,
     coalesce(c.stale, false) as stale,

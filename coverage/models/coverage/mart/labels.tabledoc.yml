@@ -28,5 +28,5 @@ columns:
   - name: effect
     title: 状況への効き方
     description:
-      ja: document は文書で公開、different は表で公開（項目が異なる）、aligned は表で公開（Queria で正規化済み）にします。unread は Queria が中身を読んでいないので、カタログに掲載にして目印に出します。flag は状況を変えずに目印に出し、none は目印にも出しません
+      ja: document は非構造化、different は必須項目不足、aligned は表記の相違にします。unread は Queria が中身を読んでいないので、取得前にして目印に出します。flag は状況を変えずに目印に出し、none は目印にも出しません
       en: document makes the status published as a document, different published as a table with different columns, and aligned published as a table usable once aligned. unread means Queria did not read the content, so the status is listed in a catalog and the label is shown as a mark. flag is shown as a mark without changing the status, and none is not shown
