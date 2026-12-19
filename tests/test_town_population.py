@@ -86,3 +86,35 @@ def test_snapshot_rows_without_total_check_parts_and_row_dates():
     with pytest.raises(ValueError, match="neither a total row"):
         unchecked = {key: value for key, value in entry.items() if key != "population_parts"}
         town_population.snapshot_rows(unchecked, snapshot, data.encode())
+
+
+def snapshot(day: date, fmt: str = "CSV") -> town_population.Snapshot:
+    return town_population.Snapshot(day, catalog.Source("人口", "", "file", fmt, "", "", "CC-BY-4.0"))
+
+
+def test_snapshot_rows_keep_latest_month_and_sum_columns():
+    entry = {
+        "lg_code": "252034",
+        "fields": {"area_name": "町名", "population": ["男", "女"], "households": "世帯数"},
+        "latest_period": True,
+        "row_date": ["西暦", "月"],
+    }
+    data = "西暦,月,町名,男,女,世帯数\n2026,9,宮前町,1,2,1\n2026,10,宮前町,3,4,2\n2026,10,神前町,\"1,000\",5,3\n".encode()
+    assert town_population.file_period(entry, data) == date(2026, 10, 1)
+    rows = town_population.snapshot_rows(entry, snapshot(date(2026, 10, 1)), data)
+    assert [row[2:6] for row in rows[1:]] == [["宮前町", "", "7", "2"], ["神前町", "", "1005", "3"]]
+
+
+def test_snapshot_rows_read_tables_side_by_side_and_dash_as_zero():
+    entry = {
+        "lg_code": "402028",
+        "header_rows": 1,
+        "groups": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]],
+        "fields": {"area_name": 0, "population": 2, "households": 1},
+        "population_parts": [3, 4],
+        "blank_zero": True,
+        "total_row": "合計",
+    }
+    data = "町丁名,世帯数,総数,男,女,町丁名,世帯数,総数,男,女\n柿園,2,5,2,3,浅牟田,-,-,-,-\n古町,1,3,1,2,合計,3,8,3,5\n"
+    rows = town_population.snapshot_rows(entry, snapshot(date(2026, 10, 1)), data.encode())
+    assert [row[2:6] for row in rows[1:]] == [["柿園", "", "5", "2"], ["浅牟田", "", "0", "0"], ["古町", "", "3", "1"]]
