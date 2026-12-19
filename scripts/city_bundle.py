@@ -1,4 +1,4 @@
-"""Encrypted, short-lived inputs to the standard municipal models."""
+"""Short-lived inputs to the standard municipal models."""
 
 import hashlib
 import json
@@ -11,7 +11,6 @@ from time import time
 from zipfile import ZipFile
 
 import duckdb
-import pyrage
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -64,16 +63,13 @@ def inventory(directory: Path, dataset: str, expected_rows: int) -> dict:
 
 
 def save(output: Path, path: str, parent: str, apply: str, started: int, count: int) -> None:
-    # The plaintext zip lives only inside prepare_city's private temporary directory.
     files = inventory(build_city.BUILD, Path(path).name, count)
     manifest = dict(path=path, parent=parent, apply=apply, started=started, rows=count,
                     sha=os.environ["GITHUB_SHA"], run=int(os.environ["GITHUB_RUN_ID"]), files=files)
-    with ZipFile("inputs.zip", "x") as archive:
+    with ZipFile(output, "x") as archive:
         archive.writestr("manifest.json", json.dumps(manifest))
         for name in files:
             archive.write(build_city.BUILD / name, name)
-    key = pyrage.x25519.Recipient.from_str(os.environ["CITY_RECIPIENT"])
-    pyrage.encrypt_file("inputs.zip", str(output), [key])
 
 
 def validate(directory: Path, path: str, sha: str, run: int) -> dict:
@@ -91,11 +87,9 @@ def validate(directory: Path, path: str, sha: str, run: int) -> dict:
     return info
 
 
-def restore(directory: Path, identity: str, path: str, sha: str, run: int) -> dict:
-    key = pyrage.x25519.Identity.from_str(identity)
-    pyrage.decrypt_file(str(directory / "city.age"), str(directory / "inputs.zip"), [key])
+def restore(directory: Path, path: str, sha: str, run: int) -> dict:
     names = ["manifest.json", *filenames(Path(path).name)]
-    with ZipFile(directory / "inputs.zip") as archive:
+    with ZipFile(directory / "city.zip") as archive:
         if archive.namelist() != names:
             raise ValueError("unexpected archive entries")
         for name in names:

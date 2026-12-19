@@ -40,7 +40,7 @@ def artifact(path: str, run: int, sha: str) -> dict:
     job = matches[0]
     steps = [s["name"] for s in job["steps"] if s["conclusion"] == "success"]
     if ((job["run_id"], job["run_attempt"], job["head_sha"], job["conclusion"]) != (run, 1, sha, "success")
-            or "Verify municipal sources" not in steps or "Store encrypted inputs" not in steps):
+            or "Verify municipal sources" not in steps or "Store verified inputs" not in steps):
         raise ValueError("preparation incomplete")
     name = "prepared-" + Path(path).name
     response = api(f"actions/runs/{run}/artifacts?name={name}")
@@ -60,13 +60,13 @@ def download(entry: dict, directory: Path) -> None:
     if entry["digest"] != "sha256:" + city_bundle.sha256(archive):
         raise ValueError("artifact digest mismatch")
     with ZipFile(archive) as outer:
-        if outer.namelist() != ["city.age"]:
+        if outer.namelist() != ["city.zip"]:
             raise ValueError("unexpected artifact contents")
-        with outer.open("city.age") as source, (directory / "city.age").open("xb") as target:
+        with outer.open("city.zip") as source, (directory / "city.zip").open("xb") as target:
             shutil.copyfileobj(source, target)
 
 
-def reuse(path: str, run: int, key: Path, publish: bool = False) -> None:
+def reuse(path: str, run: int, publish: bool = False) -> None:
     if os.environ.get("GITHUB_ACTIONS") or os.environ.get("FDL_PUSH_VERSION") or os.environ.get("FDL_REMOTE"):
         raise ValueError("use a local checkout with the default remote")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
@@ -76,8 +76,7 @@ def reuse(path: str, run: int, key: Path, publish: bool = False) -> None:
     with TemporaryDirectory() as scratch:
         directory = Path(scratch).resolve()
         download(entry, directory)
-        identity, = [line.strip() for line in key.read_text().splitlines() if line.startswith("AGE-SECRET-KEY-")]
-        info = city_bundle.restore(directory, identity, path, sha, run)
+        info = city_bundle.restore(directory, path, sha, run)
         print(json.dumps({k: v for k, v in info.items() if k != "files"}), flush=True)
         if publish:
             target = ROOT / path
@@ -94,7 +93,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path")
     parser.add_argument("run", type=int)
-    parser.add_argument("--identity", type=Path, required=True)
     parser.add_argument("--publish", action="store_true", help="build and publish the validated snapshot")
     args = parser.parse_args()
-    reuse(args.path, args.run, args.identity, args.publish)
+    reuse(args.path, args.run, args.publish)

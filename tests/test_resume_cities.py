@@ -124,6 +124,6 @@ def test_recovery_jobs_cannot_publish():
     assert jobs["prepare"]["steps"][-2]["name"] == "Verify municipal sources"
     assert "GH_TOKEN" not in str(jobs["prepare"]["steps"][-2])
     upload = jobs["prepare"]["steps"][-1]
-    assert upload["with"]["path"] == "${{ runner.temp }}/city.age"
+    assert upload["with"]["path"] == "${{ runner.temp }}/city.zip"
     assert upload["with"]["retention-days"] == 1
     assert upload["with"]["if-no-files-found"] == "error"

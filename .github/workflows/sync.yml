@@ -138,17 +138,15 @@ jobs:
       - name: Verify municipal sources
         id: verify
         env:
-          CITY_RECIPIENT: ${{ vars.MUNICIPAL_AGE_RECIPIENT }}
           TARGET: ${{ matrix.path }}
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
-          uv run --frozen python scripts/prepare_city.py "$TARGET" >> "$GITHUB_STEP_SUMMARY"
+          uv run --frozen python scripts/prepare_city.py "$TARGET" --output "$RUNNER_TEMP/city.zip" >> "$GITHUB_STEP_SUMMARY"
           echo "dataset=${TARGET##*/}" >> "$GITHUB_OUTPUT"
-      - name: Store encrypted inputs
-        if: vars.MUNICIPAL_AGE_RECIPIENT != ''
+      - name: Store verified inputs
         uses: actions/upload-artifact@v7
         with:
           name: prepared-${{ steps.verify.outputs.dataset }}
-          path: ${{ runner.temp }}/city.age
+          path: ${{ runner.temp }}/city.zip
           if-no-files-found: error
           retention-days: 1

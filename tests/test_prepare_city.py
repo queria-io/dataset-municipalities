@@ -76,11 +76,10 @@ def test_partial_or_missing_sources(city, monkeypatch):
 
 
 def test_failure_does_not_log_source_details(monkeypatch, capsys):
-    def fail(path):
+    def fail(path, output):
         print("sensitive")
         raise ValueError("sensitive")
 
-    monkeypatch.delenv("CITY_RECIPIENT", raising=False)
     monkeypatch.setattr(sys, "argv", ["prepare_city.py", "cities/abashiri"])
     monkeypatch.setattr(prepare_city, "prepare", fail)
     monkeypatch.setattr(prepare_city.logging, "disable", lambda level: None)
@@ -90,14 +89,11 @@ def test_failure_does_not_log_source_details(monkeypatch, capsys):
 
 
 @pytest.fixture
-def encrypted(city, tmp_path, monkeypatch):
+def saved(city, tmp_path, monkeypatch):
     from scripts import city_bundle as bundle
-    import pyrage
 
-    key = pyrage.x25519.Identity.generate()
     monkeypatch.setenv("GITHUB_SHA", "abc")
     monkeypatch.setenv("GITHUB_RUN_ID", "23")
-    monkeypatch.setenv("CITY_RECIPIENT", str(key.to_public()))
     monkeypatch.setattr(bundle, "apply_head", lambda _: "apply1")
     monkeypatch.setattr(build_theme, "public_source", lambda dataset, version: ("version", "", ""))
 
@@ -106,17 +102,15 @@ def encrypted(city, tmp_path, monkeypatch):
         build_city.write_parquet("notices_notice", ["lg_code"], [[code]])
 
     monkeypatch.setattr(build_city, "copy_notices", notices)
-    prepare_city.prepare("cities/abashiri", tmp_path / "city.age")
-    assert sorted(p.name for p in tmp_path.iterdir()) == ["city.age"]
-    assert b"example.org" not in (tmp_path / "city.age").read_bytes()
-    return str(key)
+    prepare_city.prepare("cities/abashiri", tmp_path / "city.zip")
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["city.zip"]
 
 
-def test_build_saved_inputs_without_fetch(encrypted, tmp_path, monkeypatch):
+def test_build_saved_inputs_without_fetch(saved, tmp_path, monkeypatch):
     from scripts import city_bundle as bundle
     import json
 
-    info = bundle.restore(tmp_path, encrypted, "cities/abashiri", "abc", 23)
+    info = bundle.restore(tmp_path, "cities/abashiri", "abc", 23)
     assert info["rows"] == 1 and len(info["files"]) == 9
     assert info["files"]["notices_notice.parquet"]["rows"] == 1
     assert info["files"]["checks_source.parquet"]["rows"] == 1
@@ -140,11 +134,11 @@ def test_build_saved_inputs_without_fetch(encrypted, tmp_path, monkeypatch):
     assert not Path("build").is_symlink()
 
 
-def test_reject_stale_or_incomplete(encrypted, tmp_path, monkeypatch):
+def test_reject_stale_or_incomplete(saved, tmp_path, monkeypatch):
     from scripts import city_bundle as bundle
 
     args = (tmp_path, "cities/abashiri", "abc", 23)
-    info = bundle.restore(tmp_path, encrypted, *args[1:])
+    info = bundle.restore(*args)
     for wrong in [("cities/bibai", "abc", 23), ("cities/abashiri", "def", 23), ("cities/abashiri", "abc", 24)]:
         with pytest.raises(ValueError, match="revision"):
             bundle.validate(tmp_path, *wrong)
@@ -164,11 +158,11 @@ def test_reject_stale_or_incomplete(encrypted, tmp_path, monkeypatch):
         bundle.validate(*args)
 
 
-def test_corrupt_ciphertext(encrypted, tmp_path):
+def test_corrupt_archive(saved, tmp_path):
     from scripts import city_bundle as bundle
-    import pyrage
+    from zipfile import BadZipFile
 
-    file = tmp_path / "city.age"
+    file = tmp_path / "city.zip"
     file.write_bytes(file.read_bytes()[:-1])
-    with pytest.raises((OSError, pyrage.DecryptError), match="decrypt"):
-        bundle.restore(tmp_path, encrypted, "cities/abashiri", "abc", 23)
+    with pytest.raises(BadZipFile):
+        bundle.restore(tmp_path, "cities/abashiri", "abc", 23)

@@ -19,7 +19,6 @@ dependencies = [
     "py7zr>=1.1.4",
     "python-calamine>=0.10.0",
     "harunobu",
-    "pyrage>=1.2,<2",
 ]
 
 [dependency-groups]

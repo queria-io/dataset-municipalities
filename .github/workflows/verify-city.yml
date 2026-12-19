@@ -29,18 +29,14 @@ jobs:
         with:
           enable-cache: false
       - run: uv sync --frozen
-      - name: Generate a one-time recipient
-        run: uv run --frozen python -m scripts.verify_city keypair
-      - name: Prepare and encrypt Bibai
-        run: |
-          export CITY_RECIPIENT="$(cat "$RUNNER_TEMP/rehearsal/recipient")"
-          uv run --frozen python scripts/prepare_city.py cities/bibai >> "$GITHUB_STEP_SUMMARY"
-      - name: Store ciphertext only
+      - name: Prepare Bibai
+        run: uv run --frozen python scripts/prepare_city.py cities/bibai --output "$RUNNER_TEMP/city.zip" >> "$GITHUB_STEP_SUMMARY"
+      - name: Store verified inputs
         uses: actions/upload-artifact@v7
         id: store
         with:
           name: verify-bibai-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/city.age
+          path: ${{ runner.temp }}/city.zip
           retention-days: 1
           if-no-files-found: error
       - name: Remove local copy and verify download
@@ -49,10 +45,10 @@ jobs:
           ARTIFACT_DIGEST: ${{ steps.store.outputs.artifact-digest }}
           GH_TOKEN: ${{ github.token }}
         run: uv run --frozen python -m scripts.verify_city receive
-      - name: Decrypt and build local tables without fetching sources
+      - name: Build local tables without fetching sources
         run: uv run --frozen python -m scripts.verify_city verify
-      - name: Remove key and intermediate files
+      - name: Remove intermediate files
         if: always()
         run: |
-          rm -f -- "${RUNNER_TEMP:?}/city.age"
+          rm -f -- "${RUNNER_TEMP:?}/city.zip"
           rm -rf -- "${RUNNER_TEMP:?}/rehearsal"

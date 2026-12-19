@@ -1,4 +1,4 @@
-"""Recheck a hosted municipality's catalog files without invoking Apply. Optionally encrypt the verified build inputs."""
+"""Recheck a hosted municipality's catalog files without invoking Apply. Optionally save the verified build inputs."""
 
 import argparse
 import hashlib
@@ -95,16 +95,13 @@ def prepare(path: str, output: Path | None = None) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path")
+    parser.add_argument("--output", type=Path, help="save the verified build inputs to this zip")
     args = parser.parse_args()
     # Public Actions logs should contain neither source URLs nor row data.
     logging.disable(logging.CRITICAL)
     try:
         with open("/dev/null", "w") as sink, redirect_stdout(sink):
-            if os.environ.get("CITY_RECIPIENT"):
-                output = Path(os.environ["RUNNER_TEMP"]) / "city.age"
-                summary = prepare(args.path, output)
-            else:
-                summary = prepare(args.path)
+            summary = prepare(args.path, args.output)
     except Exception as error:
         print(f"Catalog preparation incomplete ({type(error).__name__})", file=sys.stderr)
         return 1

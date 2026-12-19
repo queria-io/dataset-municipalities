@@ -11,7 +11,6 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import duckdb
-import pyrage
 
 from scripts import build_city, build_theme, city_bundle, reuse_city
 
@@ -19,22 +18,15 @@ TARGET = "cities/bibai"
 DATASET = Path(TARGET).name
 
 
-def keypair(directory: Path) -> None:
-    directory.mkdir(mode=0o700)
-    identity = pyrage.x25519.Identity.generate()
-    with open(directory / "identity", "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as key:
-        key.write(str(identity))
-    (directory / "recipient").write_text(str(identity.to_public()))
-
-
 def receive(directory: Path, artifact_id: int, digest: str) -> None:
     # Do not let the consumer see the local output of the producer.
-    original = directory.parent / "city.age"
+    directory.mkdir(mode=0o700)
+    original = directory.parent / "city.zip"
     expected = city_bundle.sha256(original)
     original.unlink()
     reuse_city.download({"id": artifact_id, "digest": "sha256:" + digest.removeprefix("sha256:")}, directory)
-    if city_bundle.sha256(directory / "city.age") != expected:
-        raise ValueError("downloaded ciphertext differs")
+    if city_bundle.sha256(directory / "city.zip") != expected:
+        raise ValueError("downloaded artifact differs")
 
 
 def clone(work: Path) -> Path:
@@ -68,14 +60,11 @@ def verify(directory: Path, sha: str, run: int) -> dict:
     if any(os.getenv(name) for name in ("ACTIONS_ID_TOKEN_REQUEST_URL", "GH_TOKEN", "GITHUB_TOKEN",
                                        "FDL_REMOTE", "FDL_TOKEN", "QUERIA_TOKEN", "QUERIA_API_KEY")):
         raise ValueError("verification requires an unprivileged process")
-    identity = directory / "identity"
-    key = identity.read_text()
-    identity.unlink()
     with TemporaryDirectory() as scratch, ExitStack() as stack:
         local = Path(scratch).resolve()
         for name in ("main", "collect", "find", "judge_item", "copy_notices"):
             stack.enter_context(patch.object(build_city, name, side_effect=RuntimeError("source fetch forbidden")))
-        info = city_bundle.restore(directory, key, TARGET, sha, run)
+        info = city_bundle.restore(directory, TARGET, sha, run)
         work = local / "work.sqlite"
         data = clone(work)
         stack.enter_context(patch.dict(os.environ, FDL_WORKING=str(work), FDL_DATA_PATH=str(data) + "/",
@@ -90,9 +79,7 @@ def verify(directory: Path, sha: str, run: int) -> dict:
 def main() -> None:
     logging.disable(logging.CRITICAL)
     directory = Path(os.environ["RUNNER_TEMP"]).resolve() / "rehearsal"
-    if sys.argv[1] == "keypair":
-        keypair(directory)
-    elif sys.argv[1] == "receive":
+    if sys.argv[1] == "receive":
         receive(directory, int(os.environ["ARTIFACT_ID"]), os.environ["ARTIFACT_DIGEST"])
     elif sys.argv[1] == "verify":
         summary = verify(directory, os.environ["GITHUB_SHA"], int(os.environ["GITHUB_RUN_ID"]))

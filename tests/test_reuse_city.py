@@ -16,7 +16,7 @@ def origin(monkeypatch):
                   status="completed", conclusion="failure")
     job = dict(id=1, name="Prepare " + PATH, run_id=21, run_attempt=1, head_sha="abc", conclusion="success",
                steps=[dict(name=name, conclusion="success")
-                      for name in ["Verify municipal sources", "Store encrypted inputs"]])
+                      for name in ["Verify municipal sources", "Store verified inputs"]])
     entry = dict(id=2, name="prepared-bibai", expired=False, workflow_run={"id": 21})
     responses = {
         "git/ref/heads/main": {"object": {"sha": "abc"}},
@@ -44,28 +44,26 @@ def test_reject_untrusted_origin(origin, index, values):
 def test_check_digest_before_reading(origin, monkeypatch, tmp_path):
     def download(*args, stdout, **kwargs):
         with ZipFile(stdout, "w") as f:
-            f.writestr("city.age", b"wrong")
+            f.writestr("city.zip", b"wrong")
 
     monkeypatch.setattr(reuse.subprocess, "run", download)
     with pytest.raises(ValueError, match="digest"):
         reuse.download({"id": 11, "digest": "sha256:wrong"}, tmp_path)
-    assert not (tmp_path / "city.age").exists()
+    assert not (tmp_path / "city.zip").exists()
 
 
 def test_only_publish_explicitly(origin, monkeypatch, tmp_path):
     for name in ("GITHUB_ACTIONS", "FDL_REMOTE", "FDL_PUSH_VERSION"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr(reuse, "ROOT", tmp_path)
-    key = tmp_path / "identity"
-    key.write_text("# test\nAGE-SECRET-KEY-TEST")
     monkeypatch.setattr(reuse.subprocess, "check_output", lambda cmd, **kw: "abc" if "rev-parse" in cmd else b"")
     monkeypatch.setattr(reuse, "download", lambda *args: None)
     monkeypatch.setattr(reuse.city_bundle, "restore", lambda *args: {"rows": 1})
     calls = []
     monkeypatch.setattr(reuse.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw)))
-    reuse.reuse(PATH, 21, key)
+    reuse.reuse(PATH, 21)
     assert not calls
-    reuse.reuse(PATH, 21, key, publish=True)
+    reuse.reuse(PATH, 21, publish=True)
     (cmd, kwargs), = calls
     assert kwargs["cwd"] == tmp_path / PATH and kwargs["check"]
     assert cmd[:3] == [str(tmp_path / "shared/scripts/build-fdl.sh"), "python", str(tmp_path / "scripts/city_bundle.py")]
