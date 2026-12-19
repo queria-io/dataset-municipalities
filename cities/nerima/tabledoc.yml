@@ -84,3 +84,7 @@ schemas:
   title: 防災設備
 - name: meta
   title: 取り込み記録
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

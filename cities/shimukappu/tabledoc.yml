@@ -42,3 +42,8 @@ contributors:
   title: 占冠村
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

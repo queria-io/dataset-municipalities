@@ -32,3 +32,8 @@ contributors:
   title: 鹿児島県
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

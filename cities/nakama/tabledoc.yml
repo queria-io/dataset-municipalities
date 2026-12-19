@@ -48,3 +48,8 @@ contributors:
   roles:
   - rightsHolder
 image: cover.png
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

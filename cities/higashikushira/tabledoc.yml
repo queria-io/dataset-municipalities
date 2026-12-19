@@ -42,3 +42,8 @@ contributors:
   title: 東串良町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true
