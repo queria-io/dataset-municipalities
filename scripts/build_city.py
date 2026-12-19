@@ -321,8 +321,9 @@ def stage(source: catalog.Source | None, issues: list[judge.Issue], labels: dict
 
 
 def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:
-    """checks.readability (a file and a level) and checks.readability_rule (a file and a rule)."""
-    levels, rules = [], []
+    """checks.readability (a file and a level), checks.readability_rule (a file and a rule) and
+    checks.readability_violation (a place in a file where a rule is broken)."""
+    levels, rules, violations = [], [], []
     for item, file in files.items():
         score = readability.score(file.data, file.format)
         if score is None:
@@ -331,10 +332,14 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
                     text(x.not_run), text(x.forced_zero).lower()] for x in score.levels]
         rules += [[lg_code, item, urls[item], r.rule_id, text(r.level), text(r.run).lower(),
                    text(r.passed).lower(), r.severity, text(r.violations)] for r in score.rules]
+        violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range, v.description]
+                       for v in score.violations]
     write_parquet("checks_readability", ["lg_code", "item", "url", "level", "score", "passed", "total",
                                          "not_run", "forced_zero"], levels)
     write_parquet("checks_readability_rule", ["lg_code", "item", "url", "rule_id", "level", "run", "passed",
                                               "severity", "violations"], rules)
+    write_parquet("checks_readability_violation", ["lg_code", "item", "url", "rule_id", "sheet", "cell_range",
+                                                   "description"], violations)
 
 
 def write_original_rows(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:

@@ -9,6 +9,10 @@ harunobu scores a file with several sheets or tables by counting each table's re
 broken rule takes points off once for each table. The score is kept as harunobu gives it, while the
 counts of rules beside it are counted once for each rule of the file.
 
+The places where a rule is broken, on the tables where it did not pass, are kept for the first
+VIOLATIONS_KEPT of each rule of the file, so that a reader can find them in the file. The count beside
+the rule is of all of them.
+
 A rule harunobu could not run (confidence 0) is left out of the level's score, so a file that breaks
 many rules may score higher than one that breaks few. The number of rules not run is kept beside
 each score so that a reader can tell.
@@ -27,6 +31,8 @@ SUFFIXES = {"CSV": ".csv", "XLSX": ".xlsx"}
 # A larger file is not scored, so one file cannot hold up the build of a municipality
 MAX_BYTES = 30 * 1024 * 1024
 LEVELS = (1, 2, 3)
+# The places kept for each rule of a file. The rule's count of violations is of all of them
+VIOLATIONS_KEPT = 20
 
 
 @dataclass(frozen=True)
@@ -50,9 +56,18 @@ class Rule:
 
 
 @dataclass(frozen=True)
+class Violation:
+    rule_id: str
+    sheet: str | None  # None in a CSV file, which has no sheets
+    cell_range: str  # A1 notation, such as D22 or A1:A5
+    description: str  # harunobu's own words, in Japanese
+
+
+@dataclass(frozen=True)
 class Score:
     levels: list[Level]
     rules: list[Rule]
+    violations: list[Violation]
 
 
 def score(data: bytes, format: str) -> Score | None:
@@ -82,6 +97,13 @@ def score(data: bytes, format: str) -> Score | None:
                                (3, table.mr_result.level3))
         for rule_id, result in results.items()
     )
+    violations = kept_violations(
+        (rule_id, None if format == "CSV" else v.sheet, v.cell_range, v.description)
+        for sheet in analysis.sheets for table in sheet.tables
+        for results in (table.mr_result.level1, table.mr_result.level2, table.mr_result.level3)
+        for rule_id, result in results.items() if result.confidence > 0 and not result.passed
+        for v in result.violations
+    )
     levels = []
     for n in LEVELS:
         s = scoring.get(n)
@@ -90,7 +112,17 @@ def score(data: bytes, format: str) -> Score | None:
             n, s.score if s else None, sum(r.run and r.passed for r in of_level),
             sum(r.run for r in of_level), sum(not r.run for r in of_level), bool(s and s.forced_zero),
         ))
-    return Score(levels, rules)
+    return Score(levels, rules, violations)
+
+
+def kept_violations(places) -> list[Violation]:
+    """The first VIOLATIONS_KEPT places of each rule, in the order harunobu gives them."""
+    kept: dict[str, list[Violation]] = {}
+    for rule_id, sheet, cell_range, description in places:
+        of_rule = kept.setdefault(rule_id, [])
+        if len(of_rule) < VIOLATIONS_KEPT:
+            of_rule.append(Violation(rule_id, sheet, cell_range, description))
+    return [v for rule_id in sorted(kept) for v in kept[rule_id]]
 
 
 def merge(results) -> list[Rule]:
