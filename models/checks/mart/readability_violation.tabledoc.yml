@@ -4,9 +4,9 @@ title:
   en: Places that break the machine readability rules
 description:
   ja: |-
-    判定したファイルの中で、デジタル庁の「行政データにおける機械可読性に関するルール」のルールを満たさない箇所を、判定ツール harunobu が示したとおりに残したものです。1 行が 1 つの箇所です。1 つのファイルの 1 つのルールにつき、harunobu が示した順に最初の 20 か所までを残します。箇所の総数は readability_rule の violations にあります。
+    判定したファイルの中で、デジタル庁の「行政データにおける機械可読性に関するルール」のルールを満たさない箇所を、判定ツール harunobu が示したとおりに残したものです。1 行が 1 つの箇所です。残すのは、ルールを満たさなかった表の箇所だけで、1 つのファイルの 1 つのルールにつき、harunobu が示した順に最初の 20 か所までです。readability_rule の violations は、ルールを満たした表で harunobu が注意として示した箇所も数えるので、この表の行数とは一致しません。
   en: |-
-    The places in each judged file that break one of the Digital Agency's machine readability rules for administrative data, as harunobu reports them. Each row is one place. For each rule of a file, the first 20 places in harunobu's order are kept. The number of all of them is in violations of readability_rule.
+    The places in each judged file that break one of the Digital Agency's machine readability rules for administrative data, as harunobu reports them. Each row is one place. Only the places on the tables where the rule was not met are kept, the first 20 for each rule of a file in harunobu's order. The violations of readability_rule also count the places harunobu notes on tables where the rule was met, so they do not match the rows here.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
