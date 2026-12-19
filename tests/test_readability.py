@@ -56,3 +56,20 @@ def test_the_counts_of_rules_do_not_grow_with_the_sheets():
     for a, b in zip(one.levels, two.levels):
         assert (a.passed, a.total, a.not_run) == (b.passed, b.total, b.not_run)
         assert b.total == sum(r.run for r in two.rules if r.level == b.level)
+
+
+def test_the_places_that_break_a_rule_are_kept_with_their_cell():
+    data = "名称,郵便番号\nA小学校,830-0046 \nB公民館,830-0047\n".encode()
+    score = readability.score(data, "CSV")
+    trailing = [v for v in score.violations if v.rule_id == "L1-06"]
+    assert [(v.sheet, v.cell_range) for v in trailing] == [(None, "B2")]
+    assert "830-0046" in trailing[0].description
+    failed = {r.rule_id for r in score.rules if r.run and not r.passed}
+    assert {v.rule_id for v in score.violations} <= failed
+
+
+def test_only_the_first_places_of_a_rule_are_kept():
+    places = [("L1-06", None, f"A{n}", "") for n in range(1, 30)] + [("L1-07", None, "B2", "")]
+    kept = readability.kept_violations(places)
+    assert [v.cell_range for v in kept if v.rule_id == "L1-06"] == [f"A{n}" for n in range(1, 21)]
+    assert [v.cell_range for v in kept if v.rule_id == "L1-07"] == ["B2"]

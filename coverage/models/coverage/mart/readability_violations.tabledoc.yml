@@ -1,0 +1,37 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 機械判読性のルールを満たさない箇所
+  en: Places that break the machine readability rules
+description:
+  ja: |-
+    都道府県・市区町村のデータセットで判定したファイルの中で、デジタル庁の「行政データにおける機械可読性に関するルール」のルールを満たさない箇所を、判定ツール harunobu が示したとおりに残したものです。1 行が 1 つの箇所です。残すのは、ルールを満たさなかった表の箇所だけで、1 つのファイルの 1 つのルールにつき、harunobu が示した順に最初の 20 か所までです。readability_rules の violations は、ルールを満たした表で harunobu が注意として示した箇所も数えるので、この表の行数とは一致しません。
+  en: |-
+    The places in each judged file that break one of the Digital Agency's machine readability rules for administrative data, as harunobu reports them. Each row is one place. Only the places on the tables where the rule was not met are kept, the first 20 for each rule of a file in harunobu's order. The violations of readability_rules also count the places harunobu notes on tables where the rule was met, so they do not match the rows here.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: url
+    title: 採点したファイルの URL
+  - name: rule_id
+    title: ルールの番号
+    description:
+      ja: L1-01 などの、ルールの一覧の ID
+      en: The rule's ID in the list of rules, such as L1-01
+  - name: sheet
+    title: シートの名前
+    description:
+      ja: Excel のファイルのシート。CSV では空です
+      en: The sheet of an Excel file. Empty for a CSV file
+  - name: cell_range
+    title: セルの位置
+    description:
+      ja: D22 や A1:A5 のような A1 形式。行は見出しの行も含めて、ファイルの 1 行目から数えます
+      en: In A1 notation, such as D22 or A1:A5. Rows are counted from the first row of the file, including the header
+  - name: description
+    title: 説明
+    description:
+      ja: harunobu が示した説明の文。値の例を含みます
+      en: harunobu's description in Japanese, with the value it found

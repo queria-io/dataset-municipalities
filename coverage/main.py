@@ -128,6 +128,8 @@ FILE_CHECKS = {
     "readability_rule": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, rule_id VARCHAR,"
                          " level INTEGER, run BOOLEAN, passed BOOLEAN, severity VARCHAR, violations INTEGER",
                          "readability_rules"),
+    "readability_violation": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, rule_id VARCHAR,"
+                              " sheet VARCHAR, cell_range VARCHAR, description VARCHAR", "readability_violations"),
     "original_rows": ("local_government_code VARCHAR, item VARCHAR, url VARCHAR, row_number INTEGER,"
                       " cells VARCHAR[]", "original_rows"),
 }

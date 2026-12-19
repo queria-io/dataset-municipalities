@@ -149,6 +149,7 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 | `checks.coverage` | 項目ごとの段階 |
 | `checks.readability` | ファイルの機械判読性の 1 つのレベルの点 |
 | `checks.readability_rule` | ファイルが機械判読性の 1 つのルールを満たすか |
+| `checks.readability_violation` | ファイルの中で機械判読性のルールを満たさない箇所（1 つのルールにつき最初の 20 か所） |
 | `checks.original_rows` | 判定した表のファイルの先頭 50 行（読んだままの形） |
 
 open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項目の状況）、`statuses`（状況の一覧と文言）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
