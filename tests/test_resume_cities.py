@@ -121,5 +121,9 @@ def test_recovery_jobs_cannot_publish():
         assert "secrets" not in str(definition) and "build-fdl" not in str(definition)
     assert jobs["prepare"]["permissions"] == {"contents": "read"}
     assert jobs["prepare"]["strategy"]["max-parallel"] == 1
-    assert jobs["prepare"]["steps"][-1]["name"] == "Verify municipal sources"
-    assert "GH_TOKEN" not in str(jobs["prepare"]["steps"][-1])
+    assert jobs["prepare"]["steps"][-2]["name"] == "Verify municipal sources"
+    assert "GH_TOKEN" not in str(jobs["prepare"]["steps"][-2])
+    upload = jobs["prepare"]["steps"][-1]
+    assert upload["with"]["path"] == "${{ runner.temp }}/city.zip"
+    assert upload["with"]["retention-days"] == 1
+    assert upload["with"]["if-no-files-found"] == "error"
