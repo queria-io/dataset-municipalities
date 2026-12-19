@@ -108,6 +108,12 @@
       url: https://ckan.hoda.jp/dataset/d6c49be4-31c0-420f-a471-5a19a1723854/resource/f0060ebe-8a59-45a3-9c17-d0244734ca82/download/012301_aed.csv.csv
       format: CSV
       license: "cc-by"
+    - lg_code: '012319'
+      title: "AED設置一覧【恵庭市】"
+      page_url: https://www.harp.lg.jp/opendata/dataset/1819.html
+      url: https://www.harp.lg.jp/opendata/dataset/1819/resource/9809/012319_aed.csv
+      format: CSV
+      license: "表示（CC BY）"
     - lg_code: '014621'
       title: "【南富良野町】ＡＥＤ設置箇所一覧"
       page_url: https://ckan.hoda.jp/dataset/aed1-001
@@ -126,6 +132,12 @@
       url: https://ckan.hoda.jp/dataset/f90e442f-f1fd-4ffd-b43c-f91deb3c0f27/resource/b1d75ba1-9f71-4681-872d-c881af71a795/download/015458__a08_aed.csv
       format: CSV
       license: "cc-by"
+    - lg_code: '016918'
+      title: "AED設置箇所一覧【北海道別海町】"
+      page_url: https://www.harp.lg.jp/opendata/dataset/1325.html
+      url: https://www.harp.lg.jp/opendata/dataset/1325/resource/2326/016918_aed.csv
+      format: CSV
+      license: "表示（CC BY）"
     - lg_code: '022063'
       title: "AED設置箇所一覧"
       page_url: https://opendata.pref.aomori.lg.jp/dataset/1471.html
