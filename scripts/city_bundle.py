@@ -38,7 +38,8 @@ def items(dataset: str) -> list[dict]:
 
 def filenames(dataset: str) -> list[str]:
     tables = ["checks_source", "checks_issue", "checks_coverage", "checks_readability",
-              "checks_readability_rule", "checks_original_rows", "notices_notice"]
+              "checks_readability_rule", "checks_readability_violation", "checks_original_rows",
+              "notices_notice"]
     tables.extend("ods_" + item["id"] for item in items(dataset))
     return sorted(name + ".parquet" for name in tables)
 

@@ -117,7 +117,7 @@ def test_build_saved_inputs_without_fetch(encrypted, tmp_path, monkeypatch):
     import json
 
     info = bundle.restore(tmp_path, encrypted, "cities/abashiri", "abc", 23)
-    assert info["rows"] == 1 and len(info["files"]) == 8
+    assert info["rows"] == 1 and len(info["files"]) == 9
     assert info["files"]["notices_notice.parquet"]["rows"] == 1
     assert info["files"]["checks_source.parquet"]["rows"] == 1
     target = tmp_path / "cities/abashiri"
