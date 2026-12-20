@@ -77,7 +77,11 @@ def collect(endpoint: str, page_size: int) -> list[dict]:
             raise ValueError("catalogue returned an incomplete or repeated page")
         seen.update(ids)
         rows.extend(
-            {key: row[key] for key in ("name", "title", "groups", "organization") if key in row}
+            {
+                **{key: row[key] for key in ("id", "name", "title", "url", "groups", "organization") if key in row},
+                "modified": str(row.get("metadata_modified") or row.get("updated") or "")[:10],
+                "formats": sorted({str(r.get("format") or "").upper() for r in row.get("resources") or []} - {""}),
+            }
             for row in batch
         )
         if len(rows) == total:
@@ -91,7 +95,22 @@ def normalized(name: str) -> str:
     return re.sub(r'[\s「」｢｣（）()]', '', re.sub(r'^(北海道|東京都|(?:京都|大阪)府|.{2,3}県)', '', name))
 
 
+def page_url(row: dict, endpoint: str, kind: str) -> str:
+    """The page of the dataset in the catalogue, where a person reads it."""
+    if kind == "shirasagi":
+        return row.get("url") or ""
+    if kind == "dataeye":
+        return f"{endpoint.split('/ckan_api/')[0]}/datasets/{row.get('id')}"
+    return f"{endpoint.split('/api/')[0]}/dataset/{row.get('name')}"
+
+
 def title_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dict[str, str]):
+    for row, code, title in rows_by_code(rows, kind, codes, names):
+        yield code, title
+
+
+def rows_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dict[str, str]):
+    """Each catalogue row with the municipality code its publisher maps to."""
     for row in rows:
         if kind == "shirasagi":
             title = row.get("name") or ""
@@ -113,7 +132,7 @@ def title_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dic
             else:
                 code = names.get(normalized(organization.get("title") or ""))
         if code and title:
-            yield code, title
+            yield row, code, title
 
 
 def classify(title: str, items: list[dict]) -> set[int]:
@@ -124,7 +143,11 @@ def classify(title: str, items: list[dict]) -> set[int]:
     }
 
 
-def refresh(directory: list[dict], registry: list[dict], items: list[dict]) -> dict[str, tuple[list[int], str]]:
+def refresh(
+    directory: list[dict], registry: list[dict], items: list[dict],
+) -> tuple[dict[str, tuple[list[int], str]], dict[str, list[tuple]]]:
+    """The item numbers measured for each municipality whose catalogues could all be read,
+    and the datasets of those catalogues (title, page URL, formats, modified, host) by municipality."""
     # Avoid treating shared catalogues that cannot be mapped to an organization
     # as an observed absence. Only known public front ends participate.
     sites = {
@@ -140,11 +163,15 @@ def refresh(directory: list[dict], registry: list[dict], items: list[dict]) -> d
              if name_counts[normalized(row["name"])] == 1}
     titles = defaultdict(set)
     observed_hosts = defaultdict(set)
+    datasets = defaultdict(list)
 
     def read(portal):
         host, endpoint, kind, page_size = portal
         try:
-            rows = list(title_by_code(collect(endpoint, page_size), kind, codes, names))
+            rows = [
+                (code, title, page_url(row, endpoint, kind), row.get("formats", []), row.get("modified", ""))
+                for row, code, title in rows_by_code(collect(endpoint, page_size), kind, codes, names)
+            ]
             if not rows:
                 raise ValueError("no local government codes could be matched")
             return host, rows
@@ -154,13 +181,15 @@ def refresh(directory: list[dict], registry: list[dict], items: list[dict]) -> d
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         for host, rows in pool.map(read, [portal for portal in PORTALS if portal[0] in hosts]):
-            for code, title in rows:
+            for code, title, url, formats, modified in rows:
                 if host in sites.get(code, ()):
                     observed_hosts[code].add(host)
                     titles[code].update(classify(title, items))
+                    datasets[code].append((title, url, formats, modified, host))
 
     measured_at = datetime.now(UTC).date().isoformat()
-    return {
-        code: (sorted(titles[code]), measured_at)
-        for code, row_hosts in sites.items() if row_hosts <= observed_hosts[code]
-    }
+    measured = [code for code, row_hosts in sites.items() if row_hosts <= observed_hosts[code]]
+    return (
+        {code: (sorted(titles[code]), measured_at) for code in measured},
+        {code: datasets[code] for code in measured},
+    )

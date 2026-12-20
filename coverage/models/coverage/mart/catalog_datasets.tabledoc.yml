@@ -1,0 +1,22 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: カタログに載っているデータセット
+  en: Datasets listed in catalogues
+description:
+  ja: 共同カタログ（複数の自治体のデータを載せるカタログ）に載っているデータセットの一覧です。1 行が 1 つのデータセットです。掲載先のカタログをすべて読めた市区町村だけを載せます。行がない市区町村は、カタログを読めていないか、共同カタログに載っていません。
+  en: The datasets listed in shared catalogues that hold the data of several local governments. Each row is one dataset. Only the municipalities whose catalogues could all be read are included. A municipality with no rows was not read or is not in a shared catalogue.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: title
+    title: データセット名
+  - name: page_url
+    title: カタログのデータセットのページ
+  - name: formats
+    title: ファイル形式
+    description: データセットに付いているファイルの形式（CSV、PDF など）の一覧です。
+  - name: modified
+    title: カタログ上の更新日
+  - name: host
+    title: カタログのホスト名
