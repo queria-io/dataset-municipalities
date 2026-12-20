@@ -67,6 +67,20 @@ def test_discovery_refuses_incomplete_catalogue_page(monkeypatch):
         discovery.collect("https://example.org/ckan", 1)
 
 
+def test_discovery_keeps_formats_and_page_of_each_dataset(monkeypatch):
+    reply = {"result": {"count": 1, "results": [{
+        "id": "1", "name": "aed", "title": "AED", "metadata_modified": "2026-04-01T00:00:00",
+        "resources": [{"format": "csv"}, {"format": "PDF"}, {"format": "CSV"}, {"format": ""}],
+    }]}}
+    monkeypatch.setattr(discovery.site, "get_bytes", lambda *args, **kwargs: json.dumps(reply).encode())
+    [row] = discovery.collect("https://data.bodik.jp/api/3/action/package_search", 1)
+    assert (row["formats"], row["modified"]) == (["CSV", "PDF"], "2026-04-01")
+    assert discovery.page_url(row, "https://yamaguchi-opendata.jp/ckan/api/3/action/package_search", "ckan") == (
+        "https://yamaguchi-opendata.jp/ckan/dataset/aed")
+    assert discovery.page_url(row, "https://iwate.dataeye.jp/ckan_api/package_search", "dataeye") == (
+        "https://iwate.dataeye.jp/datasets/1")
+
+
 def test_discovery_refresh_requires_attribution_and_preserves_measured_empty(monkeypatch):
     registry_rows = [
         {"lg_code": "012131", "name": "苫小牧市"},
@@ -80,14 +94,18 @@ def test_discovery_refresh_requires_attribution_and_preserves_measured_empty(mon
     ]
     items = [{"no": 8, "keywords": ["AED"], "excludes": []}]
     monkeypatch.setattr(discovery, "collect", lambda *args: [
-        {"title": "AED", "organization": {"name": "012131"}},
-        {"title": "未分類", "organization": {"name": "012025"}},
+        {"title": "AED", "name": "aed", "organization": {"name": "012131"}},
+        {"title": "未分類", "name": "other", "organization": {"name": "012025"}},
         {"title": "AED", "organization": {"name": "012033"}},
         {"title": "AED", "organization": {"name": "unknown"}},
     ])
 
-    results = discovery.refresh(entries, registry_rows, items)
+    results, datasets = discovery.refresh(entries, registry_rows, items)
     assert {code: nums for code, (nums, _) in results.items()} == {"012131": [8], "012025": []}
+    assert {code: [row[:2] for row in rows] for code, rows in datasets.items()} == {
+        "012131": [("AED", "https://data.bodik.jp/dataset/aed")],
+        "012025": [("未分類", "https://data.bodik.jp/dataset/other")],
+    }
 
 
 
@@ -117,3 +135,26 @@ def test_measurement_uses_current_portal_after_migration():
     information_page = {"url": "https://example.org/about"}
     assert discovery.measurement_sites(previous, [information_page, new_catalog]) == [new_catalog]
     assert discovery.measurement_sites(previous, [*previous, information_page]) == previous
+
+
+def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeypatch):
+    previous = {
+        "catalog_item_discovery": [],
+        "catalog_datasets": [
+            ("012131", "旧AED", "https://data.bodik.jp/dataset/old", ["CSV"], "2025-01-01", "data.bodik.jp"),
+            ("012025", "避難所", "https://data.bodik.jp/dataset/shelter", ["PDF"], "2025-01-01", "data.bodik.jp"),
+        ],
+    }
+    monkeypatch.setattr(directory, "previous_rows", lambda con, table, columns: previous[table])
+    monkeypatch.setenv("SYNC_MODE", "refresh-discovery")
+    monkeypatch.setattr(discovery, "refresh", lambda *args: (
+        {"012131": ([8], "2026-12-20")},
+        {"012131": [("AED", "https://data.bodik.jp/dataset/aed", ["CSV"], "2026-12-01", "data.bodik.jp")]},
+    ))
+    with duckdb.connect() as con:
+        directory.copy_directory(con, tmp_path, registry.names())
+        rows = con.execute("""
+            SELECT local_government_code, title FROM catalog_datasets
+            WHERE local_government_code IN ('012131', '012025') ORDER BY 1
+        """).fetchall()
+    assert rows == [("012025", "避難所"), ("012131", "AED")]

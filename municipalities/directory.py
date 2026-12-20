@@ -53,28 +53,38 @@ def directory_rows(names: list[dict], baseline: list[dict], catalogs: list[dict]
         )
 
 
-def previous_discovery(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[list[int], str]]:
-    # Start from the version already checked out for this build so a transient
-    # catalogue outage or an unrelated rebuild cannot undo a prior measurement.
+def previous_rows(con: duckdb.DuckDBPyConnection, table: str, columns: str) -> list[tuple]:
+    """Rows of a table in the version already checked out for this build, so a transient
+    catalogue outage or an unrelated rebuild cannot undo a prior measurement."""
     if not (working := os.environ.get("FDL_WORKING")):
-        return {}
+        return []
     con.execute("ATTACH ? AS previous (TYPE DUCKLAKE, META_TYPE 'sqlite', READ_ONLY)", [working])
     try:
         exists = con.execute("""
             SELECT count(*) FROM duckdb_tables()
-            WHERE database_name = 'previous' AND schema_name = 'coverage'
-                AND table_name = 'catalog_item_discovery'
-        """).fetchone()[0]
+            WHERE database_name = 'previous' AND schema_name = 'coverage' AND table_name = ?
+        """, [table]).fetchone()[0]
         if not exists:
-            return {}
-        return {
-            code: (items, measured_at)
-            for code, items, measured_at in con.execute(
-                "SELECT local_government_code, item_numbers, measured_at FROM previous.coverage.catalog_item_discovery"
-            ).fetchall()
-        }
+            return []
+        return con.execute(f"SELECT {columns} FROM previous.coverage.{table}").fetchall()
     finally:
         con.execute("DETACH previous")
+
+
+def previous_discovery(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[list[int], str]]:
+    return {
+        code: (items, measured_at)
+        for code, items, measured_at in previous_rows(
+            con, "catalog_item_discovery", "local_government_code, item_numbers, measured_at")
+    }
+
+
+def previous_datasets(con: duckdb.DuckDBPyConnection) -> dict[str, list[tuple]]:
+    datasets = defaultdict(list)
+    for code, *row in previous_rows(
+            con, "catalog_datasets", "local_government_code, title, page_url, formats, modified, host"):
+        datasets[code].append(tuple(row))
+    return datasets
 
 
 def copy_directory(
@@ -124,17 +134,27 @@ def copy_directory(
     )""")
     combined = {codes[r["code5"]]: (r["items"], inventory["measuredAt"]) for r in rows}
     combined.update(previous_discovery(con))
+    datasets = previous_datasets(con)
     if os.environ.get("SYNC_MODE") == "refresh-discovery":
         sites_by_code = {row["code"]: row["sites"] for row in baseline["municipalities"]}
         candidates = [
             {"code": code, "sites": discovery.measurement_sites(sites_by_code.get(code, []), surveyed)}
             for code, _, _, surveyed, *_ in directory
         ]
-        combined.update(discovery.refresh(candidates, names, items))
+        refreshed, refreshed_datasets = discovery.refresh(candidates, names, items)
+        combined.update(refreshed)
+        datasets.update(refreshed_datasets)
     code_set = set(codes.values())
     measured = [(code, numbers, date) for code, (numbers, date) in combined.items() if code in code_set]
     if measured:
         con.executemany("INSERT INTO catalog_item_discovery VALUES (?, ?, ?)", measured)
+    con.execute("""CREATE TABLE catalog_datasets (
+        local_government_code VARCHAR, title VARCHAR, page_url VARCHAR, formats VARCHAR[], modified VARCHAR,
+        host VARCHAR
+    )""")
+    listed_datasets = [(code, *row) for code, rows in datasets.items() if code in code_set for row in rows]
+    if listed_datasets:
+        con.executemany("INSERT INTO catalog_datasets VALUES (?, ?, ?, ?, ?, ?)", listed_datasets)
 
     metadata = {key: baseline[key] for key in ("asOf", "sourcePageUrl", "sourceUrl", "survey")}
     metadata.update(
@@ -145,5 +165,6 @@ def copy_directory(
     con.execute("CREATE TABLE directory_metadata AS SELECT ?::JSON AS metadata", [
         json.dumps(metadata, ensure_ascii=False),
     ])
-    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", "directory_metadata"):
+    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", "catalog_datasets",
+                  "directory_metadata"):
         con.execute(f"COPY {table} TO '{build}/{table}.parquet' (FORMAT parquet)")
