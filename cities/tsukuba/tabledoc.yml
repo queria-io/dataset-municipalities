@@ -75,3 +75,7 @@ schemas:
 - name: ckan_ods
   title: CKAN のアーカイブ（定義書の列名）
   description: ckan のテーブルを、定義書どおりの列名・並びで並べたテーブルです
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true
