@@ -170,6 +170,7 @@ def test_own_catalogs_skip_measured_and_unreadable(monkeypatch):
         return [catalog.Package("1", "統計書", "2026-04-01", "https://own.example/dataset/toukei", "",
                                 [catalog.Resource("", "", "XLSX", ""), catalog.Resource("", "", "PDF", "")])]
     monkeypatch.setattr(catalog, "listing", listing)
+    monkeypatch.setattr(discovery, "PAUSE", 0)
     targets = [
         {"lg_code": "011002", "portal": "https://own.example", "portal_organization": ""},
         {"lg_code": "012025", "portal": "https://broken.example", "portal_organization": ""},
@@ -179,3 +180,17 @@ def test_own_catalogs_skip_measured_and_unreadable(monkeypatch):
     assert discovery.own_catalogs(targets, {"012131"}) == {
         "011002": [("統計書", "https://own.example/dataset/toukei", ["PDF", "XLSX"], "2026-04-01", "own.example")],
     }
+
+
+def test_own_catalogs_stop_a_host_after_its_first_failure(monkeypatch):
+    calls = []
+
+    def listing(portal, organization):
+        calls.append(organization)
+        raise OSError("403")
+    monkeypatch.setattr(catalog, "listing", listing)
+    monkeypatch.setattr(discovery, "PAUSE", 0)
+    targets = [{"lg_code": code, "portal": "https://data.bodik.jp", "portal_organization": code}
+               for code in ("011002", "012025", "012033")]
+    assert discovery.own_catalogs(targets, set()) == {}
+    assert calls == ["011002"]

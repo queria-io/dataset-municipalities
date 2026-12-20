@@ -456,6 +456,9 @@ def _site_all(portal: str) -> list[Package]:
         ]
 
     title, links = _page(top)
+    if not links:
+        # site.get answers nothing on a refusal or an error: not read, rather than no datasets
+        raise OSError(f"{top}: the open data page could not be read")
     first = list(dict.fromkeys(u for u in below(links) if u != top))[:100]
     pages = {u: _page(u) for u in first}
     second = list(dict.fromkeys(u for _, page_links in pages.values() for u in below(page_links)
