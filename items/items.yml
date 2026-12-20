@@ -7203,15 +7203,17 @@
   source_note: >-
     [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。
-    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市、CC BY 2.1 日本は小樽市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市と静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市、PDL 1.0は広島県オープンデータカタログの府中市・三原市です。
+    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市、CC BY 2.1 日本は小樽市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市と静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市、PDL 1.0は広島県オープンデータカタログの府中市・三原市です。
     複数の月が入ったファイルは最新の月の行だけを、表が左右に並んだファイルは並べ替えて読みました。
+    市原市と大分市は、同じ名前の行の人口と世帯数を足しました。
   source_note_en: >-
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
     Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release.
-    The following municipalities use data they published themselves. CC BY 4.0: Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta and Nichinan. CC BY 2.1 Japan: Otaru. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, and Fukuroi, Gotemba, Kikugawa and Izunokuni on Shizuoka's open data site. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog.
+    The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta and Nichinan. CC BY 2.1 Japan: Otaru. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, and Fukuroi, Gotemba, Kikugawa and Izunokuni on Shizuoka's open data site. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog.
     Where a file holds several months, only the rows of the latest month are kept, and files with tables placed side by side were read table by table.
+    Rows with the same name were added together for Ichihara and Oita.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -7692,6 +7694,41 @@
       header_rows: 1
       fields: {area_name: 2, source_area_code: 1, population: 15, households: 6}
       population_parts: [9, 12]
+    - lg_code: '122190'
+      title: 市原市 世帯数及び人口
+      page_url: https://www.city.ichihara.lg.jp/shisei/tokei/1007337/1007339.html
+      license: CC-BY-4.0
+      format: XLSX
+      date_pattern: /setai_(?P<year>\d{4})(?P<month>\d{2})\.xlsx$
+      body_date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在
+      reiwa: false
+      body_reiwa: true
+      header_rows: 2
+      groups:
+      - [0, 1, 2, 3, 4, 5]
+      - [7, 8, 9, 10, 11, 12]
+      - [14, 15, 16, 17, 18, 19]
+      fields: {area_name: 1, source_area_code: 0, population: 3, households: 2}
+      population_parts: [4, 5]
+      merge_names: true
+      squash_spaces: true
+      total_row: 今月
+      skip_rows: \d+.*|先月|差|大字名|.*地区_計
+    - lg_code: '442011'
+      title: 大分市 町丁目別5歳刻み人口・世帯数
+      page_url: https://data.bodik.jp/dataset/442011_jinko_notched
+      portal: https://data.bodik.jp
+      organization: '442011'
+      keyword: 町丁目別5歳刻み人口・世帯数
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl, cc-by-4.0]
+      date_pattern: (?P<month>\d+)月【\(CSV\)R(?P<year>\d+)町丁別
+      reiwa: true
+      month_end: true
+      row_date: 年月日
+      merge_names: true
+      fields: {area_name: 町名, population: 人口総数, households: 世帯数}
+      population_parts: [人口総数（男）, 人口総数（女）]
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
