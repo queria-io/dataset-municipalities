@@ -28,4 +28,4 @@ jobs:
           for d in cities/* themes/* coverage; do (cd "$d" && for m in models city_models; do [ ! -d "$m" ] || uv run python "$GITHUB_WORKSPACE/shared/scripts/check_models.py" "$m"; done); done
       - name: Descriptions
         run: |
-          for d in cities/* themes/* coverage; do (cd "$d" && uvx --from "tabledoc==0.10.0" tabledoc validate); done
+          for d in cities/* themes/* coverage; do (cd "$d" && uvx --from "tabledoc==0.24.0" tabledoc validate); done
