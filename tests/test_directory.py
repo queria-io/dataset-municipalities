@@ -2,7 +2,7 @@ import json
 import duckdb
 import pytest
 
-from municipalities import directory, discovery, registry
+from municipalities import catalog, directory, discovery, registry
 
 
 def test_directory_preserves_registration_and_prioritizes_catalog_survey():
@@ -151,10 +151,31 @@ def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeyp
         {"012131": ([8], "2026-12-20")},
         {"012131": [("AED", "https://data.bodik.jp/dataset/aed", ["CSV"], "2026-12-01", "data.bodik.jp")]},
     ))
+    monkeypatch.setattr(discovery, "own_catalogs", lambda targets, measured: {
+        "011002": [("統計書", "https://example.org/toukei", ["XLSX"], "", "example.org")],
+    })
     with duckdb.connect() as con:
         directory.copy_directory(con, tmp_path, registry.names())
         rows = con.execute("""
             SELECT local_government_code, title FROM catalog_datasets
-            WHERE local_government_code IN ('012131', '012025') ORDER BY 1
+            WHERE local_government_code IN ('012131', '012025', '011002') ORDER BY 1
         """).fetchall()
-    assert rows == [("012025", "避難所"), ("012131", "AED")]
+    assert rows == [("011002", "統計書"), ("012025", "避難所"), ("012131", "AED")]
+
+
+def test_own_catalogs_skip_measured_and_unreadable(monkeypatch):
+    def listing(portal, organization):
+        if portal == "https://broken.example":
+            raise OSError("refused")
+        return [catalog.Package("1", "統計書", "2026-04-01", "https://own.example/dataset/toukei", "",
+                                [catalog.Resource("", "", "XLSX", ""), catalog.Resource("", "", "PDF", "")])]
+    monkeypatch.setattr(catalog, "listing", listing)
+    targets = [
+        {"lg_code": "011002", "portal": "https://own.example", "portal_organization": ""},
+        {"lg_code": "012025", "portal": "https://broken.example", "portal_organization": ""},
+        {"lg_code": "012131", "portal": "https://data.bodik.jp", "portal_organization": "012131"},
+        {"lg_code": "012033", "portal": "", "portal_organization": ""},
+    ]
+    assert discovery.own_catalogs(targets, {"012131"}) == {
+        "011002": [("統計書", "https://own.example/dataset/toukei", ["PDF", "XLSX"], "2026-04-01", "own.example")],
+    }

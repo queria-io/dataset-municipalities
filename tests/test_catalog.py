@@ -139,3 +139,14 @@ def test_a_document_is_taken_when_there_is_no_table():
 def test_an_archive_is_not_taken_as_a_document():
     archive = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("zip", "z", "ZIP", "2026-02-01")])
     assert catalog.choose(ITEM, [archive]) is None
+
+
+def test_dataeye_list_reads_titles_and_formats_page_by_page(monkeypatch):
+    page = """<a href="https://x.example/datasets/12">
+      <dl class="p-dataset-item"><dt>【市】統計書</dt><dd>概要</dd>
+      <dd><span class="p-label u-bgc-xls">XLSX</span><span class="p-label u-bgc-pdf">PDF</span></dd></dl></a>"""
+    pages = iter([page.encode(), b"<html></html>"])
+    monkeypatch.setattr(catalog, "_fetch", lambda url: next(pages))
+    [package] = catalog.dataeye_list("https://x.example", "31")
+    assert (package.title, package.page_url) == ("【市】統計書", "https://x.example/datasets/12")
+    assert [r.format for r in package.resources] == ["XLSX", "PDF"]

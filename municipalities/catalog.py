@@ -151,6 +151,10 @@ def search(
 
 
 def _ckan(portal: str, organization: str, keyword: str, field: str = "title") -> list[Package]:
+    return _ckan_packages(portal, search(portal, organization, keyword, field=field))
+
+
+def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
     return [
         Package(
             id=p["id"],
@@ -170,7 +174,7 @@ def _ckan(portal: str, organization: str, keyword: str, field: str = "title") ->
             organization=(p.get("organization") or {}).get("name") or "",
             organization_name=(p.get("organization") or {}).get("title") or "",
         )
-        for p in search(portal, organization, keyword, field=field)
+        for p in rows
     ]
 
 
@@ -248,6 +252,16 @@ def shirasagi_search(portal: str, keyword: str) -> list[dict]:
 
 
 def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str = "") -> list[Package]:
+    return _shirasagi_packages([
+        p for p in shirasagi_search(portal, keyword)
+        if (
+            str((p.get("user") or {}).get("id") or "") == publisher_id if publisher_id
+            else not organization or p.get("author") == organization
+        )
+    ])
+
+
+def _shirasagi_packages(rows) -> list[Package]:
     return [
         Package(
             id=str(p["id"]),
@@ -269,11 +283,7 @@ def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str =
             organization=p.get("author") or "",
             organization_name=p.get("author") or "",
         )
-        for p in shirasagi_search(portal, keyword)
-        if (
-            str((p.get("user") or {}).get("id") or "") == publisher_id if publisher_id
-            else not organization or p.get("author") == organization
-        )
+        for p in rows
     ]
 
 
@@ -285,7 +295,8 @@ def arcgis_search(portal: str, keyword: str, organization: str = "") -> list[dic
     out: list[dict] = []
     while True:
         q = urllib.parse.urlencode(
-            {"q": keyword, "limit": 100, "startindex": len(out) + 1, **({"orgid": organization} if organization else {})}
+            {**({"q": keyword} if keyword else {}), "limit": 100, "startindex": len(out) + 1,
+             **({"orgid": organization} if organization else {})}
         )
         d = _get(f"{portal.rstrip('/')}/api/search/v1/collections/dataset/items?{q}")
         out += [f["properties"] for f in d["features"]]
@@ -397,6 +408,95 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
             word in normalize(f"{page_title} {text}") or (slug and _file_stem(url).endswith(f"_{slug}"))
         )
     }.values())
+
+
+# Every dataset a municipality lists, whatever it is about
+
+
+# Any file a person can download, PDF included: a website's open data page has no list of datasets
+ANY_FILE = re.compile(r"\.(csv|xlsx|xls|pdf|docx|doc|zip|json|geojson|xml|txt|kml|shp)(\?.*)?$", re.I)
+
+
+def dataeye_list(portal: str, organization: str) -> list[Package]:
+    """The datasets of the organization in a DataEye catalog, as its list pages show them."""
+    out: list[Package] = []
+    for page in range(1, 500):
+        q = urllib.parse.urlencode({"page": page, **({"organization_id": organization} if organization else {})})
+        text = _fetch(f"{portal}/datasets?{q}").decode("utf-8", errors="replace")
+        found = re.findall(
+            r'datasets/(\d+)">\s*<dl class="p-dataset-item">\s*<dt>(.*?)</dt>(.*?)</dl>', text, re.S)
+        if not found:
+            return out
+        out += [
+            Package(i, _text(t), "", f"{portal}/datasets/{i}", "",
+                    [Resource("", "", fmt.upper(), "") for fmt in re.findall(r'p-label[^"]*">([^<]+)<', rest)])
+            for i, t, rest in found
+        ]
+    return out
+
+
+@functools.cache
+def _shirasagi_all(portal: str) -> tuple[dict, ...]:
+    # One SHIRASAGI catalog holds many municipalities: read it once and keep each one's datasets
+    return tuple(shirasagi_search(portal, ""))
+
+
+def _site_all(portal: str) -> list[Package]:
+    """The open data pages of a municipality's website: each page below the open data page (or
+    named open data) with files is one dataset, and each file on the open data page itself is one."""
+    top = portal.removeprefix(SITE)
+    host = urllib.parse.urlparse(top).netloc
+    base = top.rsplit("/", 1)[0] + "/"
+
+    def below(links: list[tuple[str, str]]) -> list[str]:
+        return [
+            u for u, t in links
+            if urllib.parse.urlparse(u).netloc == host and not ANY_FILE.search(u)
+            and (u.startswith(base) or "オープンデータ" in normalize(t))
+        ]
+
+    title, links = _page(top)
+    first = list(dict.fromkeys(u for u in below(links) if u != top))[:100]
+    pages = {u: _page(u) for u in first}
+    second = list(dict.fromkeys(u for _, page_links in pages.values() for u in below(page_links)
+                                if u != top and u not in pages))[:200]
+    pages.update((u, _page(u)) for u in second)
+
+    def files(page_links: list[tuple[str, str]]) -> dict[str, str]:
+        return {u: t for u, t in page_links if ANY_FILE.search(u)}
+
+    on_top = [
+        Package(id=u, title=t[:200] or u.rsplit("/", 1)[-1], modified=_japanese_date(t), page_url=top, license="",
+                resources=[Resource("", u, ANY_FILE.search(u)[1].upper(), "")])
+        for u, t in files(links).items()
+    ]
+    return on_top + [
+        Package(id=u, title=page_title, modified="", page_url=u, license="",
+                resources=[Resource("", f, ANY_FILE.search(f)[1].upper(), "") for f in found])
+        for u, (page_title, page_links) in pages.items()
+        if (found := files(page_links))
+    ]
+
+
+def listing(portal: str, organization: str) -> list[Package]:
+    """Every dataset the municipality lists in its catalog (organizations separated by "|"),
+    or every file on its open data page when the catalog is its website."""
+    source_kind = kind(portal)
+    if source_kind == "site":
+        return _site_all(portal)
+    orgs = organization.split("|") if organization else [""]
+    if source_kind == "shirasagi":
+        rows = [p for p in _shirasagi_all(portal) if not organization or p.get("author") in orgs]
+        return _shirasagi_packages(rows)
+    found = {}
+    for org in orgs:
+        packages = {
+            "ckan": lambda: _ckan_packages(portal, search(portal, org, "*:*", plain=True)),
+            "dataeye": lambda: dataeye_list(portal, org),
+            "arcgis": lambda: _arcgis(portal, org, ""),
+        }[source_kind]()
+        found.update((p.id, p) for p in packages)
+    return list(found.values())
 
 
 # Choosing the package and the file

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from urllib.parse import urlencode
 
-from municipalities import site
+from municipalities import catalog, site
 
 log = logging.getLogger(__name__)
 
@@ -193,3 +193,23 @@ def refresh(
         {code: (sorted(titles[code]), measured_at) for code in measured},
         {code: datasets[code] for code in measured},
     )
+
+
+def own_catalogs(targets: list[dict], measured: set[str]) -> dict[str, list[tuple]]:
+    """The datasets of the municipalities' own catalogs and websites, for those not measured in a
+    shared catalogue. A municipality whose catalog could not be read is left out."""
+    def read(target):
+        try:
+            packages = catalog.listing(target["portal"], target["portal_organization"])
+        except Exception as error:  # noqa: BLE001 - one catalog failing leaves the others
+            log.warning("%s: catalog datasets not updated (%s)", target["lg_code"], error)
+            return target["lg_code"], None
+        host = portal_host(target["portal"].removeprefix(catalog.SITE))
+        return target["lg_code"], [
+            (p.title, p.page_url, sorted({r.format for r in p.resources} - {""}), p.modified, host)
+            for p in packages
+        ]
+
+    todo = [t for t in targets if t["portal"] and t["lg_code"] not in measured]
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        return {code: rows for code, rows in pool.map(read, todo) if rows is not None}

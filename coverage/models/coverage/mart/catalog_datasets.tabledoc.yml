@@ -3,8 +3,8 @@ title:
   ja: カタログに載っているデータセット
   en: Datasets listed in catalogues
 description:
-  ja: 共同カタログ（複数の自治体のデータを載せるカタログ）に載っているデータセットの一覧です。1 行が 1 つのデータセットです。掲載先のカタログをすべて読めた市区町村だけを載せます。行がない市区町村は、カタログを読めていないか、共同カタログに載っていません。
-  en: The datasets listed in shared catalogues that hold the data of several local governments. Each row is one dataset. Only the municipalities whose catalogues could all be read are included. A municipality with no rows was not read or is not in a shared catalogue.
+  ja: 自治体がカタログに載せているデータセットの一覧です。自治体標準オープンデータセットかどうかを問わず、カタログに載っているものをすべて含みます。1 行が 1 つのデータセットです。カタログを持たずホームページにファイルを置いている自治体は、オープンデータのページから辿れる、ファイルのあるページを 1 つのデータセットとし、オープンデータのページに直接置かれたファイルは 1 つずつ数えます。行がない自治体は、カタログを読めていないか、カタログが見つかっていません。
+  en: The datasets local governments list in their catalogues, whether or not they are standard open datasets. Each row is one dataset. For a local government that publishes files on its website without a catalogue, each page with files reached from the open data page is one dataset, and each file on the open data page itself is one. A local government with no rows was not read or has no known catalogue.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
