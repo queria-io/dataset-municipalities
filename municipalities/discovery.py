@@ -3,12 +3,13 @@
 import json
 import logging
 import re
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from urllib.parse import urlencode
 
-from municipalities import site
+from municipalities import catalog, site
 
 log = logging.getLogger(__name__)
 
@@ -29,6 +30,8 @@ PORTALS = (
     ("iwate.dataeye.jp", "https://iwate.dataeye.jp/ckan_api/package_search", "dataeye", 100),
 )
 ALIASES = {"odcs.bodik.jp": "data.bodik.jp"}
+# Seconds between two municipalities read from one host (BODIK refuses an IP that reads too fast)
+PAUSE = 2.0
 
 
 def portal_host(url: str) -> str:
@@ -193,3 +196,40 @@ def refresh(
         {code: (sorted(titles[code]), measured_at) for code in measured},
         {code: datasets[code] for code in measured},
     )
+
+
+def own_catalogs(targets: list[dict], measured: set[str], budget: float = 1200.0) -> dict[str, list[tuple]]:
+    """The datasets of the municipalities' own catalogs and websites, for those not measured in a
+    shared catalogue. Each host is read by one worker, one municipality after another, with a pause
+    between them; a host that fails once is not read further, and reading stops after the budget
+    (seconds). A municipality whose catalog was not read is left out, keeping its previous rows."""
+    deadline = time.monotonic() + budget
+    by_host = defaultdict(list)
+    for target in targets:
+        if target["portal"] and target["lg_code"] not in measured:
+            by_host[portal_host(target["portal"].removeprefix(catalog.SITE))].append(target)
+
+    def read(host_targets):
+        host, todo = host_targets
+        out = {}
+        for target in todo:
+            if time.monotonic() > deadline:
+                log.warning("%s: catalog datasets not updated (out of time)", host)
+                break
+            try:
+                packages = catalog.listing(target["portal"], target["portal_organization"])
+            except Exception as error:  # noqa: BLE001 - one host failing leaves the others
+                log.warning("%s: catalog datasets not updated from %s (%s)", target["lg_code"], host, error)
+                break
+            out[target["lg_code"]] = [
+                (p.title, p.page_url, sorted({r.format for r in p.resources} - {""}), p.modified, host)
+                for p in packages
+            ]
+            time.sleep(PAUSE)
+        return out
+
+    found = {}
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        for rows in pool.map(read, by_host.items()):
+            found.update(rows)
+    return found

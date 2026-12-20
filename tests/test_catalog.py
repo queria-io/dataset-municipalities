@@ -139,3 +139,61 @@ def test_a_document_is_taken_when_there_is_no_table():
 def test_an_archive_is_not_taken_as_a_document():
     archive = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("zip", "z", "ZIP", "2026-02-01")])
     assert catalog.choose(ITEM, [archive]) is None
+
+
+def test_dataeye_list_reads_titles_and_formats_page_by_page(monkeypatch):
+    page = """<a href="https://x.example/datasets/12">
+      <dl class="p-dataset-item"><dt>【市】統計書</dt><dd>概要</dd>
+      <dd><span class="p-label u-bgc-xls">XLSX</span><span class="p-label u-bgc-pdf">PDF</span></dd></dl></a>"""
+    pages = iter([page.encode(), b"<html></html>"])
+    monkeypatch.setattr(catalog, "_fetch", lambda url: next(pages))
+    [package] = catalog.dataeye_list("https://x.example", "31")
+    assert (package.title, package.page_url) == ("【市】統計書", "https://x.example/datasets/12")
+    assert [r.format for r in package.resources] == ["XLSX", "PDF"]
+
+
+def test_listing_keeps_the_authors_of_the_municipality_in_shirasagi(monkeypatch):
+    rows = [
+        {"id": 1, "name": "統計書", "url": "https://s.example/dataset/1.html", "author": "甲市",
+         "resources": [{"url": "https://s.example/1.xlsx", "format": "XLSX"}]},
+        {"id": 2, "name": "予算書", "url": "https://s.example/dataset/2.html", "author": "乙町",
+         "resources": [{"url": "https://s.example/2.pdf", "format": "PDF"}]},
+        {"id": 3, "name": "人口", "url": "https://s.example/dataset/3.html", "author": "甲市 統計課",
+         "resources": []},
+    ]
+    monkeypatch.setattr(catalog, "SHIRASAGI_HOSTS", {"s.example"})
+    monkeypatch.setattr(catalog, "shirasagi_search", lambda portal, keyword: rows)
+    catalog._shirasagi_all.cache_clear()
+    titles = [p.title for p in catalog.listing("https://s.example", "甲市|甲市 統計課")]
+    catalog._shirasagi_all.cache_clear()
+    assert titles == ["統計書", "人口"]
+
+
+def test_site_listing_counts_pages_with_files_and_files_on_the_open_data_page(monkeypatch):
+    pages = {
+        "https://city.example/opendata/": ("オープンデータ", [
+            ("https://city.example/opendata/list.csv", "オープンデータ一覧 2026年4月1日"),
+            ("https://city.example/opendata/aed/", "AED"),
+            ("https://city.example/docs/1/", "小樽市オープンデータ【防災】"),
+            ("https://city.example/docs/2/", "市長の部屋"),
+        ]),
+        "https://city.example/opendata/aed/": ("AED", [("https://city.example/opendata/aed.xlsx", "AED")]),
+        "https://city.example/docs/1/": ("防災", [
+            ("https://city.example/docs/1/shelter.csv", "避難所"), ("https://city.example/docs/1/map.pdf", "地図"),
+        ]),
+        "https://city.example/docs/2/": ("市長", [("https://city.example/docs/2/a.pdf", "日程")]),
+    }
+    monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
+    found = {(p.title, p.page_url, tuple(r.format for r in p.resources))
+             for p in catalog.listing("site+https://city.example/opendata/", "")}
+    assert found == {
+        ("オープンデータ一覧 2026年4月1日", "https://city.example/opendata/", ("CSV",)),
+        ("AED", "https://city.example/opendata/aed/", ("XLSX",)),
+        ("防災", "https://city.example/docs/1/", ("CSV", "PDF")),
+    }
+
+
+def test_site_listing_refuses_an_unread_open_data_page(monkeypatch):
+    monkeypatch.setattr(catalog, "_page", lambda url: ("", []))
+    with pytest.raises(OSError):
+        catalog.listing("site+https://city.example/opendata/", "")

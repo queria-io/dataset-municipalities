@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import duckdb
 
-from municipalities import discovery
+from municipalities import discovery, registry
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "coverage" / "reference"
@@ -144,6 +144,7 @@ def copy_directory(
         refreshed, refreshed_datasets = discovery.refresh(candidates, names, items)
         combined.update(refreshed)
         datasets.update(refreshed_datasets)
+        datasets.update(discovery.own_catalogs(registry.targets(), set(refreshed_datasets)))
     code_set = set(codes.values())
     measured = [(code, numbers, date) for code, (numbers, date) in combined.items() if code in code_set]
     if measured:
