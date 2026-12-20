@@ -263,6 +263,10 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
                 raise ValueError(f"Unmapped private-use characters in area {area_code}: {snapshot.source.url}")
             name = replacement
         key = area_code or judge.normalize(name)
+        if entry.get("merge_names") and key in codes:
+            merged = next(d for d in details if (d[3] or judge.normalize(d[2])) == key)
+            merged[4], merged[5] = (str(int(a) + int(b)) for a, b in zip(merged[4:6], counts))
+            continue
         if key in codes or (area_code == "" and "source_area_code" in index):
             raise ValueError(f"Population CSV has a missing or repeated area key for {name}: {snapshot.source.url}")
         codes.add(key)
