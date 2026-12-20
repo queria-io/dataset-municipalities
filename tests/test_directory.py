@@ -135,3 +135,26 @@ def test_measurement_uses_current_portal_after_migration():
     information_page = {"url": "https://example.org/about"}
     assert discovery.measurement_sites(previous, [information_page, new_catalog]) == [new_catalog]
     assert discovery.measurement_sites(previous, [*previous, information_page]) == previous
+
+
+def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeypatch):
+    previous = {
+        "catalog_item_discovery": [],
+        "catalog_datasets": [
+            ("012131", "旧AED", "https://data.bodik.jp/dataset/old", ["CSV"], "2025-01-01", "data.bodik.jp"),
+            ("012025", "避難所", "https://data.bodik.jp/dataset/shelter", ["PDF"], "2025-01-01", "data.bodik.jp"),
+        ],
+    }
+    monkeypatch.setattr(directory, "previous_rows", lambda con, table, columns: previous[table])
+    monkeypatch.setenv("SYNC_MODE", "refresh-discovery")
+    monkeypatch.setattr(discovery, "refresh", lambda *args: (
+        {"012131": ([8], "2026-12-20")},
+        {"012131": [("AED", "https://data.bodik.jp/dataset/aed", ["CSV"], "2026-12-01", "data.bodik.jp")]},
+    ))
+    with duckdb.connect() as con:
+        directory.copy_directory(con, tmp_path, registry.names())
+        rows = con.execute("""
+            SELECT local_government_code, title FROM catalog_datasets
+            WHERE local_government_code IN ('012131', '012025') ORDER BY 1
+        """).fetchall()
+    assert rows == [("012025", "避難所"), ("012131", "AED")]
