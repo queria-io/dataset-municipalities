@@ -891,6 +891,12 @@
       url: https://opendata.pref.tokushima.lg.jp/fs/4/9/1/0/3/_/08_AED______.xlsx
       format: XLSX
       license: 表示（CC BY）
+    - lg_code: "372013"
+      title: "AED設置場所"
+      page_url: https://opendata.smartcity-takamatsu.jp/ckan/dataset/aed_location
+      url: https://opendata.takamatsu-fact.com/aed_location/data.csv
+      format: CSV
+      license: "cc-by"
     - lg_code: "372048"
       title: "【善通寺市】AED設置個所一覧"
       page_url: https://opendata.pref.kagawa.lg.jp/dataset/589.html
@@ -1064,7 +1070,16 @@
   prefer: [緊急避難場所, 避難場所]
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
+  aliases:
+    所在地_連結標記: 所在地_連結表記
+    住所: 所在地_連結表記
+    POI名称: 名称
+    避難所名称: 名称
+    市区町村コード: 全国地方公共団体コード
   sources:
+    - {"lg_code": "223417", "title": "避難所", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-1072.html", "url": "https://opendata.pref.shizuoka.jp/fs/2/6/4/4/2/_/___28.csv", "format": "CSV", "license": "表示（CC BY）", "modified": "2024-03-15"}
+    - {"lg_code": "273619", "title": "指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/273619_evacuation_space", "url": "https://data.bodik.jp/dataset/6bb8d924-abe4-4120-9505-a8fa6b0cb37f/resource/50f39c21-7ed2-4578-8e06-0aef818d5e13/download/273619_evacuation_space.csv", "format": "CSV", "license": "cc-by-40-intl", "modified": "2024-03-22"}
+    - {"lg_code": "282090", "title": "豊岡市指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/282090_hinanjo", "url": "https://data.bodik.jp/ja/dataset/4e6d9d6a-227d-4acb-940d-ba42418792d6/resource/f879b993-d6b5-45d5-83e4-2e11e53c5513/download/hinanjo.csv", "format": "CSV", "license": "cc-by-40-intl", "modified": "2024-01-22"}
     - {"lg_code": "432130", "title": "宇城市_指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/432130_evacuation_space_all", "url": "https://data.bodik.jp/dataset/f3682eed-a0e8-4484-812f-f5ada01d06ff/resource/bcfdeac2-c4b3-4a5d-9d8f-2b43fc01c825/download/432130_evacuation_space.csv", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-01-28"}
     - {"lg_code": "432164", "title": "指定緊急避難場所一覧（合志市）", "page_url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/432164_evacuationplace", "url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/5cd4f19d-a0c8-48d5-9179-f7e9b65e820b/resource/ad2be951-d096-400b-a4bb-a56d3a8f3bf0/download/01__432164_evacuation_space.csv", "format": "CSV", "license": "CC-BY", "modified": "2024-03-01", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
     - {"lg_code": "433675", "title": "指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/433675_nankankinkyuhinan", "url": "https://data.bodik.jp/ja/dataset/8c6a2e09-f18e-4fbe-951c-ab4722f7e994/resource/8a99efcd-f99f-4535-9e74-a42a26567052/download/02.csv", "format": "CSV", "license": "CC-BY-4.0", "modified": "2024-02-01"}
