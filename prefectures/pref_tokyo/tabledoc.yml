@@ -120,3 +120,7 @@ schemas:
   title: 都の統計
 - name: industry
   title: 産業活動指数
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

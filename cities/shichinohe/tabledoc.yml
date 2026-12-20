@@ -37,3 +37,8 @@ contributors:
   title: 七戸町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

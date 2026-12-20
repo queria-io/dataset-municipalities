@@ -48,3 +48,8 @@ sources:
 - id: residential_register
   title: 中野区 住居表示台帳図
   url: https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

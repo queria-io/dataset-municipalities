@@ -42,3 +42,8 @@ contributors:
   title: 金山町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true

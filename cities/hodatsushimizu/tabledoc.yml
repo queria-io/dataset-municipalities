@@ -33,3 +33,8 @@ contributors:
   title: 宝達志水町
   roles:
   - rightsHolder
+schemas:
+- name: checks
+  hidden: true
+- name: notices
+  hidden: true
