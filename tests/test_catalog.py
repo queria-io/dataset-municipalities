@@ -35,6 +35,23 @@ def test_download_retries_incomplete_http_body(monkeypatch, body):
     assert waits == [30]
 
 
+@pytest.mark.parametrize("name", ["避難場所", "%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80"])
+def test_arcgis_service_download_encodes_the_path_once(monkeypatch, name):
+    base = "https://catalog.example.jp/arcgis/rest/services/"
+    encoded = base + "%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80/FeatureServer"
+    responses = iter(({"layers": [{"id": 4}]}, {"features": [{"id": 1}]}))
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return json.dumps(next(responses)).encode()
+
+    monkeypatch.setattr(read, "_fetch", fetch)
+    assert json.loads(read.download(f"{base}{name}/FeatureServer", "GEOJSON"))["features"] == [{"id": 1}]
+    assert calls[0] == encoded + "?f=json"
+    assert calls[1].startswith(encoded + "/4/query?")
+
+
 def test_kind_follows_the_portal():
     assert catalog.kind("https://data.bodik.jp") == "ckan"
     assert catalog.kind("https://miyagi.dataeye.jp") == "dataeye"

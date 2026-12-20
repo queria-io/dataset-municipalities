@@ -22,6 +22,9 @@ class Table:
 
 def _feature_service(url: str) -> bytes:
     """Every feature of the service's first layer, page by page, as one GeoJSON."""
+    parts = urllib.parse.urlsplit(url)
+    path = urllib.parse.quote(parts.path, safe="/%:@!$&'()*+,;=")
+    url = parts._replace(path=path).geturl()
     layer = json.loads(_fetch(f"{url}?f=json"))["layers"][0]["id"]
     features: list[dict] = []
     while True:
