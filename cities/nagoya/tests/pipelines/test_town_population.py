@@ -5,7 +5,10 @@ import pytest
 from pipelines.town_population import (
     INDEX_URL,
     _excel_links,
+    WARD_CODES,
+    _is_block,
     _number,
+    _parse,
     _parse_flat,
     _parse_sheet,
     _year_pages,
@@ -68,20 +71,27 @@ _BODY = [
     [None, None, None, "８番", 6, 12, 5, 7],
     [None, "千石", None, None, 20, 40, 19, 21],
     [None, None, "千石一丁目", None, 20, 40, 19, 21],
+    [None, None, "鍋屋上野町", None, 10, 20, 9, 11],
+    [None, None, None, "字東脇", 8, 15, 7, 8],
+    [None, None, None, "下記以外", 2, 5, 2, 3],
     ["※注記の行", None, None, None, None, None, None, None],
 ]
 
 
-def test_parse_sheet_keeps_ward_district_and_town_rows_and_skips_blocks_and_notes():
+def test_parse_sheet_keeps_ward_district_town_and_sub_rows_and_skips_blocks_and_notes():
     rows = _parse_sheet(_HEADER + _BODY, "千種区", 2026, URL, 1)
 
     assert [(r["area_level"], r["school_district"], r["street_address"]) for r in rows] == [
         ("0", "", ""),
         ("1", "千種", ""),
         ("2", "千種", "青柳町"),
+        ("3", "千種", "青柳町７丁目"),
         ("2", "千種", "今池二丁目"),
         ("1", "千石", ""),
         ("2", "千石", "千石一丁目"),
+        ("2", "千石", "鍋屋上野町"),
+        ("3", "千石", "鍋屋上野町字東脇"),
+        ("3", "千石", "鍋屋上野町下記以外"),
     ]
     assert rows[2] == {
         "year": "2026",
@@ -118,6 +128,7 @@ def test_parse_sheet_reads_the_layout_with_names_in_a_single_indented_column():
         ("0", "", "", "60"),
         ("1", "千種", "", "60"),
         ("2", "千種", "青柳町", "60"),
+        ("3", "千種", "青柳町７丁目", "60"),
     ]
 
 
@@ -150,11 +161,12 @@ def test_parse_flat_builds_ward_and_district_rows_from_the_total_sheet():
         ("0", "", "", "804"),
         ("1", "千種", "", "784"),
         ("2", "千種", "青柳町", "408"),
+        ("3", "千種", "青柳町７丁目", "408"),
         ("2", "千種", "今池二丁目", "376"),
         ("1", "千石", "", "20"),
         ("2", "千石", "千石一丁目", "20"),
     ]
-    assert [r["row_order"] for r in rows] == [1, 2, 3, 4, 5, 6]
+    assert [r["row_order"] for r in rows] == [1, 2, 3, 4, 5, 6, 7]
 
 
 def test_parse_flat_rejects_a_school_district_total_with_different_values():
@@ -168,3 +180,94 @@ def test_parse_flat_rejects_a_school_district_total_with_different_values():
     ]
     with pytest.raises(ValueError):
         _parse_flat(town_rows, total_rows, 2006, URL)
+
+
+def test_is_block_only_for_numbered_blocks():
+    assert _is_block("８番") and _is_block("１０番") and _is_block("27番")
+    assert not _is_block("７丁目") and not _is_block("字東脇") and not _is_block("下記以外")
+    assert not _is_block("中村公園内")
+
+
+def test_parse_sheet_reads_the_layout_with_six_name_columns_of_2007_and_2008():
+    header = [
+        ["", "", "", "", "", "", "学区別、町丁目別世帯数及び人口", "", "", "", ""],
+        ["", "", "", "", "", "", "", "（千種区）", "", "", ""],
+        ["町・丁目名", "", "", "", "", "", "世 帯 数", "人\u3000\u3000口", "", "", "前年同月"],
+        ["", "", "", "", "", "", "", "総  数", "男", "女", "人  口"],
+        [""] * 11,
+    ]
+    body = [
+        ["千種区\u3000\u3000", "", "", "", "", "", 30, 60, 28, 32, 59],
+        ["", "千種\u3000\u3000", "", "", "", "", 30, 60, 28, 32, 59],
+        ["", "", "青柳町", "", "", "", 4, 8, 4, 4, 8],
+        ["", "", "", "", "７丁目", "", 4, 8, 4, 4, 8],
+        ["", "", "今池二丁目", "", "", "", 26, 52, 24, 28, 51],
+        ["", "", "", "", "８番", "", 13, 19, 8, 11, 17],
+        ["", "", "", "", "下記以外", "", 13, 33, 16, 17, 34],
+    ]
+    rows = _parse_sheet(header + body, "千種区", 2007, URL, 1)
+    assert [(r["area_level"], r["street_address"], r["population_total"]) for r in rows] == [
+        ("0", "", "60"),
+        ("1", "", "60"),
+        ("2", "青柳町", "8"),
+        ("3", "青柳町７丁目", "8"),
+        ("2", "今池二丁目", "52"),
+        ("3", "今池二丁目下記以外", "33"),
+    ]
+
+
+def _write_workbook(path, sheets):
+    import openpyxl
+
+    book = openpyxl.Workbook()
+    book.remove(book.active)
+    for name, rows in sheets:
+        sheet = book.create_sheet(name)
+        for row in rows:
+            sheet.append(row)
+    book.save(path)
+
+
+def _ward_sheet(ward):
+    return _HEADER + [
+        [ward, None, None, None, 10, 20, 9, 11],
+        [None, "学区", None, None, 10, 20, 9, 11],
+        [None, None, "町", None, 10, 20, 9, 11],
+        [None, None, None, "１番", 10, 20, 9, 11],
+    ]
+
+
+def test_parse_strips_spaces_from_ward_sheet_names_and_needs_all_16_wards(tmp_path):
+    # 年によって「東　区」（全角空白）と「東区」が混在する
+    names = [ward.replace("区", "　区") if len(ward) == 2 else ward for ward in WARD_CODES]
+    path = tmp_path / "2010.xlsx"
+    _write_workbook(path, [(name, _ward_sheet(name.replace("\u3000", ""))) for name in names])
+    rows = _parse(path, 2010, URL)
+    assert len(rows) == 16 * 3
+    assert {r["city_and_county"]: r["city_code"] for r in rows} == WARD_CODES
+
+    short = tmp_path / "2011.xlsx"
+    _write_workbook(short, [(name, _ward_sheet(name)) for name in list(WARD_CODES)[:15]])
+    with pytest.raises(ValueError):
+        _parse(short, 2011, URL)
+
+    unknown = tmp_path / "2012.xlsx"
+    _write_workbook(unknown, [("集計", _ward_sheet("千種区"))])
+    with pytest.raises(ValueError):
+        _parse(unknown, 2012, URL)
+
+
+def test_parse_dispatches_the_two_sheet_layout_of_2006(tmp_path):
+    town_rows = [["学区別町丁目別", "", "", "", "", "", "平成１８年１月１日現在", "", ""], ["区", "学区", "町・丁目", "世帯数", "総数", "男", "女", "前年", "増減"]]
+    total_rows = [["", "", "", "", "", "", "平成１８年１月１日現在", "", ""], ["区", "統計学区", "統計学区名称", "世帯数", "総数", "男", "女", "前年", "増減"]]
+    for number, ward in enumerate(WARD_CODES):
+        town_rows.append([ward + "\u3000\u3000", "学区\u3000\u3000", "町\u3000\u3000", 10, 20, 9, 11, 20, 0])
+        total_rows.append([ward.removesuffix("区"), "", "", 10, 20, 9, 11, 20, 0])
+        total_rows.append(["", 2100 + number, "学区\u3000\u3000", 10, 20, 9, 11, 20, 0])
+    path = tmp_path / "2006.xlsx"
+    _write_workbook(path, [("町丁目別", town_rows), ("学区計", total_rows)])
+
+    rows = _parse(path, 2006, URL)
+    assert len(rows) == 16 * 3
+    assert {r["area_level"] for r in rows} == {"0", "1", "2"}
+    assert [r["row_order"] for r in rows] == list(range(1, 16 * 3 + 1))

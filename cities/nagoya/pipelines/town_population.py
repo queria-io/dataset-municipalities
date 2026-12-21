@@ -69,8 +69,15 @@ _EXCEL_LINK_RE = re.compile(
 
 _ERA_START = {"令和": 2018, "平成": 1988}
 
-# 行の階層。区の合計行は最も左の列、学区は2列目、町丁目は3列目、番は4列目に名前がある
-LEVEL_WARD, LEVEL_DISTRICT, LEVEL_TOWN, LEVEL_BLOCK = 0, 1, 2, 3
+# 行の階層。区の合計行は最も左の列、学区は2列目、町丁目は3列目、その下（丁目・字・下記以外・番）は4列目以降に名前がある
+LEVEL_WARD, LEVEL_DISTRICT, LEVEL_TOWN, LEVEL_SUB = 0, 1, 2, 3
+
+# 町丁目の下の行のうち、番（街区）の行。「１番」「２７番」など。これは取り込まず、丁目・字・下記以外の行は取り込む
+_BLOCK_RE = re.compile(r"[0-9０-９]+番")
+
+
+def _is_block(name: str) -> bool:
+    return _BLOCK_RE.fullmatch(name) is not None
 
 _KEYS = [
     "year",
@@ -178,7 +185,7 @@ def _row_level(names: list, ward: str) -> tuple[int, str] | None:
             return None
         indent = len(raw) - len(raw.lstrip(" "))
         if indent >= 8:
-            return LEVEL_BLOCK, name
+            return LEVEL_SUB, name
         if indent not in _INDENT_LEVELS:
             raise ValueError(f"{ward}: 想定外の字下げ（{indent}）の行です: {raw!r}")
         return _INDENT_LEVELS[indent], name
@@ -189,7 +196,7 @@ def _row_level(names: list, ward: str) -> tuple[int, str] | None:
     if len(filled) != 1:
         raise ValueError(f"{ward}: 名前が複数の列にあります: {cleaned}")
     # 3列目より右は番（街区）の行。2007・2008年は番の名前が5列目にある
-    return min(filled[0], LEVEL_BLOCK), cleaned[filled[0]]
+    return min(filled[0], LEVEL_SUB), cleaned[filled[0]]
 
 
 def _record(year, order, ward, level, district, name, values, url) -> dict:
@@ -200,7 +207,7 @@ def _record(year, order, ward, level, district, name, values, url) -> dict:
         "city_and_county": ward,
         "area_level": str(level),
         "school_district": district,
-        "street_address": name if level == LEVEL_TOWN else "",
+        "street_address": name if level >= LEVEL_TOWN else "",
         "household_total": _number(values[0]),
         "population_total": _number(values[1]),
         "population_male": _number(values[2]),
@@ -210,11 +217,14 @@ def _record(year, order, ward, level, district, name, values, url) -> dict:
 
 
 def _parse_sheet(rows: list[list], ward: str, year: int, url: str, start_order: int) -> list[dict]:
-    """1区のシートを標準キーの行に変換する。区・学区・町丁目の行だけを残す。"""
+    """1区のシートを標準キーの行に変換する。区・学区・町丁目・町丁目の下の丁目・字の行を残し、番の行は落とす。
+
+    丁目・字の行の町丁は、親の町丁目の名前に子の名前をつなげる（南ケ丘 + １丁目 -> 南ケ丘１丁目）。
+    """
     first, household, total, male, female = _layout(rows)
 
     records = []
-    district = ""
+    district = town = ""
     seen_ward = False
     for row in rows[first:]:
         row = list(row) + [None] * (female + 1 - len(row))
@@ -222,7 +232,7 @@ def _parse_sheet(rows: list[list], ward: str, year: int, url: str, start_order: 
         if found is None:
             continue
         level, name = found
-        if level == LEVEL_BLOCK:
+        if level == LEVEL_SUB and _is_block(name):
             continue
         values = [row[household], row[total], row[male], row[female]]
         if level == LEVEL_WARD and _compact(name) != ward and not any(_clean(v) for v in values):
@@ -233,13 +243,19 @@ def _parse_sheet(rows: list[list], ward: str, year: int, url: str, start_order: 
             if seen_ward:
                 raise ValueError(f"{ward}: 区の合計行が2行あります")
             seen_ward = True
-            district = ""
+            district = town = ""
         elif not seen_ward:
             raise ValueError(f"{ward}: 区の合計行より前に {name!r} の行があります")
         elif level == LEVEL_DISTRICT:
-            district = name
+            district, town = name, ""
         elif not district:
             raise ValueError(f"{ward}: 学区の行より前に町丁目 {name!r} の行があります")
+        elif level == LEVEL_TOWN:
+            town = name
+        elif not town:
+            raise ValueError(f"{ward}: 町丁目の行より前に {name!r} の行があります")
+        else:
+            name = town + name
         records.append(_record(year, start_order + len(records), ward, level, district, name, values, url))
     if not seen_ward:
         raise ValueError(f"{ward}: 区の合計行がありません")
@@ -267,30 +283,38 @@ def _parse_flat(town_rows: list[list], total_rows: list[list], year: int, url: s
             district_totals[key] = row[3:7]
 
     records: list[dict] = []
-    ward = district = ""
+    ward = district = town = ""
     order = 0
     for row in town_rows[2:]:
         row = list(row) + [None] * (7 - len(row))
         if _clean(row[0]):
-            ward, district = _compact(row[0]), ""
+            ward, district, town = _compact(row[0]), "", ""
             if ward not in WARD_CODES:
                 raise ValueError(f"{year}: 区として読めません: {row[0]!r}")
             order += 1
             records.append(_record(year, order, ward, LEVEL_WARD, "", ward, ward_totals[ward], url))
         if _clean(row[1]):
-            district = _clean(row[1])
+            district, town = _clean(row[1]), ""
             order += 1
             records.append(
                 _record(year, order, ward, LEVEL_DISTRICT, district, district, district_totals[ward, district], url)
             )
         raw = "" if row[2] is None else str(row[2])
         name = _clean(raw)
-        if not name or raw.startswith(" "):
-            continue  # 空行と、丁目・番の行（行頭が空白）
+        if not name:
+            continue
         if not district:
             raise ValueError(f"{year}: {ward} の学区の行より前に町丁目 {name!r} の行があります")
+        if raw.startswith(" "):  # 町丁目の下の行（行頭が空白）
+            if _is_block(name):
+                continue
+            if not town:
+                raise ValueError(f"{year}: {ward} の町丁目の行より前に {name!r} の行があります")
+            level, name = LEVEL_SUB, town + name
+        else:
+            level, town = LEVEL_TOWN, name
         order += 1
-        records.append(_record(year, order, ward, LEVEL_TOWN, district, name, row[3:7], url))
+        records.append(_record(year, order, ward, level, district, name, row[3:7], url))
     unused = set(district_totals) - {(r["city_and_county"], r["school_district"]) for r in records}
     if unused:
         raise ValueError(f"{year}: 町丁目のない学区があります: {sorted(unused)}")
