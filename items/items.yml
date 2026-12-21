@@ -6954,8 +6954,15 @@
     市区町村コード: 全国地方公共団体コード
     都道府県コード又は市区町村コード: 全国地方公共団体コード
     住所: 所在地_連結表記
+    住所_表記: 所在地_連結表記
     施設名称: 名称
     施設名: 名称
+    ページタイトル: 名称
+    施設_緯度: 緯度
+    施設_経度: 経度
+    施設_\n緯度: 緯度
+    施設_\n経度: 経度
+    施設_電話番号: 電話番号
     利用可能日時特記事項: 利用可能時間特記事項
   sources:
     - {"lg_code": "054348", "title": "公共施設一覧", "page_url": "https://www.town.misato.akita.jp/archive/p20260217165415", "url": "https://www.town.misato.akita.jp/uploads/public/archive_0000002887_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%BE%8E%E9%83%B7%E7%94%BA%E3%80%80%E5%85%AC%E5%85%B1%E6%96%BD%E8%A8%AD%E4%B8%80%E8%A6%A7%EF%BC%8820260109%E7%8F%BE%E5%9C%A8%EF%BC%89.csv", "format": "CSV", "license": "JP-PDL-1.0"}
@@ -6976,6 +6983,22 @@
     - {"lg_code": "043231", "title": "【柴田町】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/20", "url": "https://miyagi.dataeye.jp/resource_download/32921", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "052094", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/052094_p_6131_6131", "url": "https://data.bodik.jp/dataset/555b6ca1-9774-4540-a1f8-2597227d51da/resource/f9751187-083a-4cb1-88fb-a72b0de099cb/download/od61312025032500300.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "062081", "title": "オープンデータ 村山市", "page_url": "https://www.city.murayama.lg.jp/shisei/tokei/tokei/opendata.html", "url": "https://www.city.murayama.lg.jp/shisei/tokei/tokei/opendata.files/062081_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "082040", "title": "古河市オープンデータ／古河市公式ホームページ", "page_url": "https://www.city.ibaraki-koga.lg.jp/soshiki/ITsenryaku/jyohoseisaku/14028.html", "url": "https://www.city.ibaraki-koga.lg.jp/material/files/group/89/082040_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "092096", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/092096_p_7020_7020", "url": "https://data.bodik.jp/dataset/d691a02a-2abf-4721-a723-0ea2f479be1b/resource/946531c1-e4c9-446a-8dab-6dda8fa3a4ed/download/od70202025061927200.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "102016", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/102016_shisankeiei01", "url": "https://data.bodik.jp/dataset/e71e330b-740b-4c60-8f99-06f5f561654f/resource/8c1114f5-ab1c-4bd5-a40a-83a6d7982ce2/download/koukyoushisetu.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "102041", "title": "伊勢崎市オープンデータサイト／伊勢崎市", "page_url": "https://www.city.isesaki.lg.jp/gyoseijoho/isesakishinogaiyo/opendata/15034.html", "url": "https://www.city.isesaki.lg.jp/material/files/group/16/102041_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "111007", "title": "【さいたま市】公共施設の位置情報（緯度経度）一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/1191", "url": "https://opendata.pref.saitama.lg.jp/resource_download/4721", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112011", "title": "【川越市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/700", "url": "https://opendata.pref.saitama.lg.jp/resource_download/8623", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112062", "title": "【行田市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2668", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7552", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112143", "title": "【春日部市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2225", "url": "https://opendata.pref.saitama.lg.jp/resource_download/6634", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112178", "title": "【鴻巣市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/1071", "url": "https://opendata.pref.saitama.lg.jp/resource_download/4565", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112224", "title": "【越谷市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/552", "url": "https://opendata.pref.saitama.lg.jp/resource_download/2757", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112275", "title": "【朝霞市】公共施設情報", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/163", "url": "https://opendata.pref.saitama.lg.jp/resource_download/893", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112291", "title": "【和光市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/116", "url": "https://opendata.pref.saitama.lg.jp/resource_download/5178", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112399", "title": "【坂戸市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2529", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7305", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112453", "title": "【ふじみ野市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/344", "url": "https://www.city.fujimino.saitama.jp/material/files/group/5/112453_public_facility.csv", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "113654", "title": "【小鹿野町】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/3012", "url": "https://opendata.pref.saitama.lg.jp/resource_download/8093", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "122033", "title": "【市川市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3280", "url": "https://opendata.pref.chiba.lg.jp/resource_download/53957", "format": "CSV", "license": "CC-BY-4.0"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
