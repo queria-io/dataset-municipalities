@@ -6950,11 +6950,32 @@
   excludes: []
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
-  aliases: {市区町村コード: 全国地方公共団体コード, 利用可能日時特記事項: 利用可能時間特記事項}
+  aliases:
+    市区町村コード: 全国地方公共団体コード
+    都道府県コード又は市区町村コード: 全国地方公共団体コード
+    住所: 所在地_連結表記
+    施設名称: 名称
+    施設名: 名称
+    利用可能日時特記事項: 利用可能時間特記事項
   sources:
     - {"lg_code": "054348", "title": "公共施設一覧", "page_url": "https://www.town.misato.akita.jp/archive/p20260217165415", "url": "https://www.town.misato.akita.jp/uploads/public/archive_0000002887_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%BE%8E%E9%83%B7%E7%94%BA%E3%80%80%E5%85%AC%E5%85%B1%E6%96%BD%E8%A8%AD%E4%B8%80%E8%A6%A7%EF%BC%8820260109%E7%8F%BE%E5%9C%A8%EF%BC%89.csv", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "232149", "title": "公共施設一覧", "page_url": "https://opendata-east-mikawa.jp/node/2738", "url": "https://opendata-east-mikawa.jp/node/2738/download", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "272108", "title": "公共施設一覧", "page_url": "https://www.city.hirakata.osaka.jp/0000023332.html", "url": "https://www.city.hirakata.osaka.jp/cmsfiles/contents/0000023/23332/shisetsu.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "012297", "title": "オープンデータの取り組み - 富良野市", "page_url": "https://www.city.furano.hokkaido.jp/life/docs/2018100400017.html", "url": "https://www.city.furano.hokkaido.jp/fs/6/6/7/3/4/_/______.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "012301", "title": "公共施設一覧", "page_url": "https://ckan.hoda.jp/dataset/noboribetsupublic_facility", "url": "https://ckan.hoda.jp/dataset/04229c68-607a-4f26-9b27-e011586ceafc/resource/e198f22a-7fab-42a0-8192-2feea49f0a58/download/012301_public_facility.csv.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "015458", "title": "斜里町_公共施設一覧", "page_url": "https://ckan.hoda.jp/dataset/publicfacility", "url": "https://ckan.hoda.jp/dataset/90fa9516-fe31-4256-9c62-df63a29520bb/resource/dcaa41b8-6cc0-457d-a3df-3ddbb1f11fe8/download/015458__a02_.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "022063", "title": "公共施設一覧", "page_url": "https://opendata.pref.aomori.lg.jp/dataset/1478.html", "url": "https://opendata.pref.aomori.lg.jp/fs/2/7/5/7/2/_/022063_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "041009", "title": "【仙台市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/515", "url": "https://www.city.sendai.jp/joho-kikaku/shise/security/kokai/documents/041009_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042021", "title": "【石巻市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/38", "url": "https://miyagi.dataeye.jp/resource_download/32503", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042030", "title": "【塩竈市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/471", "url": "https://miyagi.dataeye.jp/resource_download/865", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042056", "title": "【気仙沼市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/33", "url": "https://miyagi.dataeye.jp/resource_download/915", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042064", "title": "【白石市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/66", "url": "https://miyagi.dataeye.jp/resource_download/1191", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042099", "title": "【多賀城市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/45", "url": "https://miyagi.dataeye.jp/resource_download/1261", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042129", "title": "【登米市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/31", "url": "https://miyagi.dataeye.jp/resource_download/32604", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "042145", "title": "【東松島市】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/441", "url": "https://miyagi.dataeye.jp/resource_download/737", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "043231", "title": "【柴田町】公共施設一覧", "page_url": "https://miyagi.dataeye.jp/datasets/20", "url": "https://miyagi.dataeye.jp/resource_download/32921", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "052094", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/052094_p_6131_6131", "url": "https://data.bodik.jp/dataset/555b6ca1-9774-4540-a1f8-2597227d51da/resource/f9751187-083a-4cb1-88fb-a72b0de099cb/download/od61312025032500300.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "062081", "title": "オープンデータ 村山市", "page_url": "https://www.city.murayama.lg.jp/shisei/tokei/tokei/opendata.html", "url": "https://www.city.murayama.lg.jp/shisei/tokei/tokei/opendata.files/062081_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
