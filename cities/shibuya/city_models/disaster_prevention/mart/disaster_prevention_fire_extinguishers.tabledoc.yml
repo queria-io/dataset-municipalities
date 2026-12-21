@@ -1,0 +1,58 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 消火器の設置場所一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「消火器の設置場所一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: row_number
+  title: 'No'
+- name: address_local_government_code
+  title: 所在地_全国地方公共団体コード
+- name: full_address
+  title: 所在地_連結表記
+- name: prefecture
+  title: 所在地_都道府県
+- name: city
+  title: 所在地_市区町村
+- name: street_address
+  title: 所在地_町字
+- name: city_block
+  title: 所在地_番地以下
+- name: building_name
+  title: 建物名等_方書_
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: installation_category
+  title: 所在地_設置区分
+- name: police_station
+  title: 所在地_管轄警察署
+- name: neighborhood_association
+  title: 所在地_町会
+- name: location_symbol
+  title: 所在地_記号
+- name: type_powder
+  title: 種別_粉末
+- name: type_neutral
+  title: 種別_中性
+- name: type_pressurized
+  title: 種別_加圧
+- name: type_stored_pressure
+  title: 種別_蓄圧
+- name: manufactured_year
+  title: 製造年
+- name: installed_year
+  title: 設置年
+- name: notes
+  title: 備考
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

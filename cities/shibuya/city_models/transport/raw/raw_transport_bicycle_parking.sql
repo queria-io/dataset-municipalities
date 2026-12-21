@@ -1,0 +1,45 @@
+{# 自転車・自動二輪車等駐車場一覧の生データ。pipelines/arcgis.py が SHIBUYA OPEN DATA のレイヤーから書いた行。列名は区のフィールド名 #}
+
+select *
+from read_json(
+    'data/arcgis/transport/bicycle_parking.ndjson',
+    format='newline_delimited',
+    columns={
+        '全国地方公共団体コード': 'VARCHAR',
+        'No': 'BIGINT',
+        '名称': 'VARCHAR',
+        '名称_カナ': 'VARCHAR',
+        '名称_英字': 'VARCHAR',
+        '種別': 'VARCHAR',
+        '所在地_連結表記': 'VARCHAR',
+        '所在地_都道府県': 'VARCHAR',
+        '所在地_市区町村': 'VARCHAR',
+        '所在地_町字': 'VARCHAR',
+        '所在地_番地以下': 'VARCHAR',
+        '建物名等_方書_': 'VARCHAR',
+        '緯度': 'DOUBLE',
+        '経度': 'DOUBLE',
+        '標高': 'VARCHAR',
+        '収容台数_自転車_一時利用': 'BIGINT',
+        '収容台数_自転車_定期': 'BIGINT',
+        '収容台数_自動二輪_一時利用': 'BIGINT',
+        '収容台数_自動二輪_定期': 'BIGINT',
+        '収容台数_原付_一時利用': 'BIGINT',
+        '収容台数_原付_定期': 'BIGINT',
+        '利用料金_自転車': 'VARCHAR',
+        '利用料金_自動二輪': 'VARCHAR',
+        '利用料金_原付': 'VARCHAR',
+        '運営会社': 'VARCHAR',
+        '電話番号': 'VARCHAR',
+        '終日営業有無': 'VARCHAR',
+        '営業開始時間': 'VARCHAR',
+        '営業終了時間': 'VARCHAR',
+        'URL': 'VARCHAR',
+        '画像URL': 'VARCHAR',
+        '画像_ライセンス': 'VARCHAR',
+        '備考': 'VARCHAR',
+        'ObjectId': 'BIGINT',
+        '_geometry': 'VARCHAR',
+        '_arcgis_item': 'VARCHAR'
+    }
+)

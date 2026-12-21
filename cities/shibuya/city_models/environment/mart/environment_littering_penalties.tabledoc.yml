@@ -1,0 +1,32 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: ポイ捨て過料処分の実績
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ポイ捨て過料処分の実績」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: year
+  title: 年
+- name: month
+  title: 月
+- name: day
+  title: 日
+- name: day_of_week
+  title: 曜日
+- name: area_name
+  title: エリア
+- name: age_group
+  title: 年代
+- name: nationality
+  title: 国籍
+- name: time_slot
+  title: 時間帯
+- name: garbage_type
+  title: ごみ種類
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

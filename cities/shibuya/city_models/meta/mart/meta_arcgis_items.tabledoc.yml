@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: SHIBUYA OPEN DATA のアイテム
+description: |-
+  渋谷区の ArcGIS の組織が公開しているアイテム（レイヤー・ファイル・フォーム）の一覧と、取り込んだ先のテーブルです。1 行が 1 アイテムで、取得のたびに作り直します。
+
+  - schema_name と table_name が空の行は取り込んでいないアイテムです。skip_reason に理由があります。理由も無い行は、取得の設定にまだ無い新しいアイテムです
+  - view_of がある行は、別のアイテムと同じ中身のビューなので、そのアイテムの行だけを取り込んでいます
+sources:
+  - arcgis
+primary_key: [item_id]
+columns:
+  - name: item_id
+    title: アイテム ID
+  - name: title
+    title: タイトル
+  - name: item_type
+    title: 種類
+    description: ArcGIS のアイテムの種類（Feature Service・PDF など）
+  - name: schema_name
+    title: スキーマ
+  - name: table_name
+    title: テーブル
+  - name: view_of
+    title: 同じ中身のアイテム
+  - name: skip_reason
+    title: 取り込まない理由
+  - name: service_url
+    title: サービスの URL
+  - name: item_url
+    title: アイテムのページ
+  - name: modified_at
+    title: 更新日時
+  - name: retrieved_at
+    title: 取得日時

@@ -1,0 +1,27 @@
+-- 消火器の設置場所一覧。列を英語の名前に付け替える。日付は UTC の時刻、形は WGS84
+select
+    "No" as row_number,
+    "所在地_全国地方公共団体コード" as address_local_government_code,
+    "所在地_連結表記" as full_address,
+    "所在地_都道府県" as prefecture,
+    "所在地_市区町村" as city,
+    "所在地_町字" as street_address,
+    "所在地_番地以下" as city_block,
+    "建物名等_方書_" as building_name,
+    "緯度" as latitude,
+    "経度" as longitude,
+    "所在地_設置区分" as installation_category,
+    "所在地_管轄警察署" as police_station,
+    "所在地_町会" as neighborhood_association,
+    "所在地_記号" as location_symbol,
+    "種別_粉末" as type_powder,
+    "種別_中性" as type_neutral,
+    "種別_加圧" as type_pressurized,
+    "種別_蓄圧" as type_stored_pressure,
+    "製造年" as manufactured_year,
+    "設置年" as installed_year,
+    "備考" as notes,
+    "ObjectId" as object_id,
+    st_geomfromgeojson("_geometry") as geometry,
+    _arcgis_item as arcgis_item_id
+from {{ ref('raw_disaster_prevention_fire_extinguishers') }}

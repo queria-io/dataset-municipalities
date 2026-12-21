@@ -1,0 +1,36 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 国民健康保険 特定健康診査の回答集計
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「国民健康保険 特定健康診査の回答集計」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: fiscal_year
+  title: 年度
+- name: aggregation_unit
+  title: 集計単位
+- name: category
+  title: 分類
+- name: question
+  title: 設問
+- name: item
+  title: 項目
+- name: respondents_total
+  title: 回答者数_総計
+- name: applicable_rate_total_percent
+  title: 該当率____総計
+- name: respondents_male
+  title: 回答者数_男性
+- name: applicable_rate_male_percent
+  title: 該当率____男性
+- name: respondents_female
+  title: 回答者数_女性
+- name: applicable_rate_female_percent
+  title: 該当率____女性
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

@@ -1,0 +1,48 @@
+{# 文化財一覧の生データ。pipelines/arcgis.py が SHIBUYA OPEN DATA のレイヤーから書いた行。列名は区のフィールド名 #}
+
+select *
+from read_json(
+    'data/arcgis/facilities/cultural_properties.ndjson',
+    format='newline_delimited',
+    columns={
+        '全国地方公共団体コード': 'VARCHAR',
+        'No': 'BIGINT',
+        '名称': 'VARCHAR',
+        '名称_カナ': 'VARCHAR',
+        '名称_通称': 'VARCHAR',
+        '名称_英字': 'VARCHAR',
+        '文化財分類': 'VARCHAR',
+        '種類': 'VARCHAR',
+        '場所名称': 'VARCHAR',
+        '所在地_全国地方公共団体コード': 'VARCHAR',
+        '所在地_連結表記': 'VARCHAR',
+        '所在地_都道府県': 'VARCHAR',
+        '所在地_市区町村': 'VARCHAR',
+        '所在地_町字': 'VARCHAR',
+        '所在地_番地以下': 'VARCHAR',
+        '建物名等_方書_': 'VARCHAR',
+        '緯度': 'DOUBLE',
+        '経度': 'DOUBLE',
+        '電話番号': 'VARCHAR',
+        '員数_数_': 'BIGINT',
+        '員数_単位_': 'VARCHAR',
+        '法人番号': 'VARCHAR',
+        '所有者等': 'VARCHAR',
+        '文化財指定日': 'VARCHAR',
+        '利用可能曜日': 'VARCHAR',
+        '開始時間': 'VARCHAR',
+        '終了時間': 'VARCHAR',
+        '利用可能日時特記事項': 'VARCHAR',
+        '画像URL': 'VARCHAR',
+        '画像_ライセンス': 'VARCHAR',
+        '概要': 'VARCHAR',
+        '概要_英語': 'VARCHAR',
+        '説明': 'VARCHAR',
+        '説明_英語': 'VARCHAR',
+        'URL': 'VARCHAR',
+        '備考': 'VARCHAR',
+        'ObjectId': 'BIGINT',
+        '_geometry': 'VARCHAR',
+        '_arcgis_item': 'VARCHAR'
+    }
+)

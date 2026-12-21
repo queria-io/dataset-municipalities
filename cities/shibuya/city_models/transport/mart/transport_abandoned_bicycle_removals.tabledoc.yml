@@ -1,0 +1,26 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 放置自転車の撤去活動実績
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「放置自転車の撤去活動実績」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: fiscal_year
+  title: 年度
+- name: data_month
+  title: データ月
+- name: storage_site_name
+  title: 集積所名
+- name: vehicle_type
+  title: 車両区分
+- name: value_type
+  title: 値区分
+- name: value
+  title: 値
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

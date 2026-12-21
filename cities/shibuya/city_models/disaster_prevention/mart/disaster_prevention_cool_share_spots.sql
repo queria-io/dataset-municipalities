@@ -1,0 +1,26 @@
+-- クールシェアスポット
+select
+    local_government_code,
+    source_id,
+    facility_name,
+    facility_name_kana,
+    full_address,
+    prefecture,
+    city,
+    street_address,
+    city_block,
+    building_name,
+    latitude,
+    longitude,
+    open_from,
+    open_until,
+    open_period_notes,
+    available_hours,
+    usage_place,
+    url_facility_1,
+    url_facility_2,
+    department,
+    object_id,
+    geometry,
+    arcgis_item_id
+from {{ ref('stg_disaster_prevention_cool_share_spots') }}

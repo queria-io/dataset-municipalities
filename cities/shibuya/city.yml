@@ -1,0 +1,40 @@
+# 渋谷区だけのテーブル（city_models、SHIBUYA OPEN DATA の全レイヤー）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  ods のほかのスキーマには、渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している全レイヤーを、分野ごとに持ちます（人口・人流・保健医療・福祉・子育て・防災・環境・安全・交通・施設・財政・区民意識調査）。列名は英語にそろえ、列の title に区が付けた列名を残します。どのアイテムをどのテーブルに入れたかは meta.arcgis_items にあります。出典は SHIBUYA OPEN DATA（CC BY 4.0）です。
+description_en: >-
+  Besides ods, the other schemas have every layer that Shibuya Ward publishes on SHIBUYA OPEN DATA (ArcGIS), by field (population, people flow, health, welfare, childcare, disaster prevention, environment, public safety, transport, facilities, finance and the residents' survey). Column names are in English, and each column's title keeps the name the ward gave it. meta.arcgis_items shows which item went to which table. The source is SHIBUYA OPEN DATA (CC BY 4.0).
+topics: [人口, 人流, 保健医療, 福祉, 子育て, 防災, 環境, 交通, 区民意識調査, GIS]
+synonyms: [渋谷区, しぶや, SHIBUYA OPEN DATA, 渋谷区オープンデータ]
+sources:
+  - id: arcgis
+    title: SHIBUYA OPEN DATA
+    url: https://city-shibuya-data.opendata.arcgis.com/
+schemas:
+  - name: population
+    title: 人口と世帯
+  - name: people_flow
+    title: 人流と施設の利用者
+  - name: health
+    title: 保健と医療
+  - name: welfare
+    title: 介護と福祉
+  - name: childcare
+    title: 子育て
+  - name: disaster_prevention
+    title: 防災
+  - name: environment
+    title: 環境とごみ
+  - name: public_safety
+    title: 安全と治安
+  - name: transport
+    title: 交通
+  - name: facilities
+    title: 施設
+  - name: finance
+    title: 財政
+  - name: resident_survey
+    title: 区民意識調査
+  - name: catalog
+    title: オープンデータの一覧
+  - name: meta
+    title: 取り込み記録

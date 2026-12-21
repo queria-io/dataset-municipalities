@@ -2,8 +2,9 @@
 name: "shibuya"
 version: "1.0.0"
 profile: "shibuya"
-model-paths: ["models"]
-macro-paths: ["../../shared/macros"]
+model-paths: ["models", "city_models"]
+macro-paths: ["../../shared/macros", "macros"]
+test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 vars:
   public_names: true
@@ -23,6 +24,76 @@ models:
       stg:
         +materialized: ephemeral
     notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    catalog:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    childcare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    disaster_prevention:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    environment:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    facilities:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    finance:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    health:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    meta:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    people_flow:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    population:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    public_safety:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    resident_survey:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    transport:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    welfare:
       raw:
         +materialized: ephemeral
       stg:

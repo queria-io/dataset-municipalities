@@ -1,0 +1,25 @@
+-- クーリングシェルター
+select
+    local_government_code,
+    source_id,
+    facility_name,
+    name_kana,
+    full_address,
+    prefecture,
+    city,
+    street_address,
+    city_block,
+    building_name,
+    latitude,
+    longitude,
+    available_hours,
+    usage_place,
+    capacity,
+    capacity_notes,
+    url_facility_1,
+    url_facility_2,
+    department,
+    object_id,
+    geometry,
+    arcgis_item_id
+from {{ ref('stg_disaster_prevention_cooling_shelters') }}

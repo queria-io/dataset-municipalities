@@ -1,0 +1,22 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 渋谷周辺バス停
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「渋谷周辺バス停」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: bus_stop_name
+  title: P11_001
+- name: business_operator
+  title: P11_003_1
+- name: route_name
+  title: P11_004_1
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

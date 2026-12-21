@@ -1,0 +1,22 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: ネウボラアンケート
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ネウボラアンケート」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: question
+  title: 設問
+- name: answer
+  title: 回答
+- name: age_group
+  title: 年齢層
+- name: selection_rate_percent
+  title: 選択率___
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

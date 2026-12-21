@@ -1,0 +1,82 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 避難所・避難場所・一時集合場所一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「避難所・避難場所・一時集合場所一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: row_number
+  title: 'No'
+- name: name
+  title: 名称
+- name: name_kana
+  title: 名称_カナ
+- name: name_en
+  title: 名称_英字
+- name: address_local_government_code
+  title: 所在地_全国地方公共団体コード
+- name: full_address
+  title: 所在地_連結表記
+- name: prefecture
+  title: 所在地_都道府県
+- name: city
+  title: 所在地_市区町村
+- name: street_address
+  title: 所在地_町字
+- name: city_block
+  title: 所在地_番地以下
+- name: building_name
+  title: 建物名等_方書_
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 電話番号
+- name: city_local_government_code
+  title: 市区町村コード
+- name: hazard_flood
+  title: 災害種別_洪水
+- name: hazard_landslide
+  title: 災害種別_崖崩れ_土石流及び地滑り
+- name: hazard_storm_surge
+  title: 災害種別_高潮
+- name: hazard_earthquake
+  title: 災害種別_地震
+- name: hazard_tsunami
+  title: 災害種別_津波
+- name: hazard_large_fire
+  title: 災害種別_大規模な火事
+- name: hazard_inland_flood
+  title: 災害種別_内水氾濫
+- name: hazard_volcano
+  title: 災害種別_火山現象
+- name: area_square_meters
+  title: 面積
+- name: site_type
+  title: 場所種別
+- name: also_designated_shelter
+  title: 指定避難所との重複
+- name: target_chome
+  title: 対象となる町丁目
+- name: target_neighborhood_associations
+  title: 対象となる町会_自治会
+- name: image_url
+  title: 画像URL
+- name: image_license
+  title: 画像_ライセンス
+- name: url
+  title: URL
+- name: notes
+  title: 備考
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

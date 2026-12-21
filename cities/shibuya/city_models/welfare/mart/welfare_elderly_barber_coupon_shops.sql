@@ -1,0 +1,27 @@
+-- 高齢者理容・美容利用券サービスの対象店舗
+select
+    local_government_code,
+    row_number,
+    name,
+    name_kana,
+    name_en,
+    address_local_government_code,
+    full_address,
+    prefecture,
+    city,
+    street_address,
+    city_block,
+    building_name,
+    latitude,
+    longitude,
+    phone_number,
+    phone_number_original,
+    category,
+    number,
+    wheelchair_accessible,
+    home_visit,
+    notes,
+    object_id,
+    geometry,
+    arcgis_item_id
+from {{ ref('stg_welfare_elderly_barber_coupon_shops') }}

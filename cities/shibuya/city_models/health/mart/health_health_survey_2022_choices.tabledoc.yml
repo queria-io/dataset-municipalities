@@ -1,0 +1,20 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: question
+  title: 設問
+- name: answer
+  title: 回答
+- name: answer_number
+  title: 回答番号
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

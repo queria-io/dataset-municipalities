@@ -1,0 +1,27 @@
+-- 消火器の設置場所一覧
+select
+    row_number,
+    address_local_government_code,
+    full_address,
+    prefecture,
+    city,
+    street_address,
+    city_block,
+    building_name,
+    latitude,
+    longitude,
+    installation_category,
+    police_station,
+    neighborhood_association,
+    location_symbol,
+    type_powder,
+    type_neutral,
+    type_pressurized,
+    type_stored_pressure,
+    manufactured_year,
+    installed_year,
+    notes,
+    object_id,
+    geometry,
+    arcgis_item_id
+from {{ ref('stg_disaster_prevention_fire_extinguishers') }}

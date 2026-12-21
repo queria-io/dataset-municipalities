@@ -1,0 +1,18 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 在宅医療相談窓口相談件数
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「在宅医療相談窓口相談件数」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: year
+  title: 年
+- name: consultations_total
+  title: 総相談件数
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
