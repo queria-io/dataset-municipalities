@@ -56,6 +56,7 @@ from pipelines.labour_index import download_labour_index
 from pipelines.labour_turnover import download_labour_turnover
 from pipelines.resident_population import download_resident_population
 from pipelines.tertiary_activity_index import download_tertiary_activity_index
+from pipelines.town_population import download_town_population
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("pipelines")
@@ -85,6 +86,10 @@ def main() -> None:
     # 6. 都の統計データ（catalog のメタデータから最新月を解決）
     logger.info("stats (住民基本台帳による世帯と人口)")
     download_resident_population("data/resident_population")
+
+    # 6b. 都の統計データ（町丁別の世帯数と人口。年報の一覧から各年の第5表を解決する）
+    logger.info("stats (町丁別の世帯数と人口)")
+    download_town_population("data/town_population")
 
     # 7. 都の統計データ（外国人人口の時系列。1ファイルに全年が入る）
     logger.info("stats (外国人人口)")

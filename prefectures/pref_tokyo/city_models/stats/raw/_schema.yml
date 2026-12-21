@@ -3,6 +3,8 @@ version: 2
 models:
   - name: raw_resident_population
   - name: raw_resident_population_source
+  - name: raw_town_population
+  - name: raw_town_population_source
   - name: raw_foreign_population
   - name: raw_foreign_population_source
   - name: raw_labour_earnings

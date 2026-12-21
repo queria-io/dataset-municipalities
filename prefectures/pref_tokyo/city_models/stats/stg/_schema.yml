@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_resident_population
+  - name: stg_town_population
   - name: stg_foreign_population
   - name: stg_labour_earnings
   - name: stg_labour_hours
