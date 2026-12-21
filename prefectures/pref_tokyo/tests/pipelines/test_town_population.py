@@ -65,3 +65,19 @@ def test_year_pages_and_table5_link_in_year_page():
         _table5_csv_url("https://www.toukei.metro.tokyo.lg.jp/juukiy/1995/TOB5P400.htm", year_html)
         == "https://www.toukei.metro.tokyo.lg.jp/juukiy/1995/TOB5O7A0v.csv"
     )
+
+
+def test_table5_link_to_list_page_takes_first_csv(monkeypatch):
+    # 2001年分以降は第5表のセルの後ろが一覧ページで、その先頭の CSV が全都の表
+    import pipelines.town_population as m
+
+    list_html = (
+        '<a href="/juukiy/2021/jy21qv0500.csv">CSV</a>'
+        '<a href="/juukiy/2021/jy21qa0501.xls">千代田区</a>'
+    )
+    monkeypatch.setattr(m, "_get", lambda url: list_html.encode("utf-8"))
+    year_html = '<tr><td>第5表</td><td><a href="/juukiy/2021/jy21q10501.htm">一覧へ</a></td></tr>'
+    assert (
+        m._table5_csv_url("https://www.toukei.metro.tokyo.lg.jp/juukiy/2021/jy21000001.htm", year_html)
+        == "https://www.toukei.metro.tokyo.lg.jp/juukiy/2021/jy21qv0500.csv"
+    )
