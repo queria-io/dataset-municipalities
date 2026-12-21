@@ -6964,6 +6964,12 @@
     施設_\n経度: 経度
     施設_電話番号: 電話番号
     利用可能日時特記事項: 利用可能時間特記事項
+    所在地_連結表記（方書含む）: 所在地_連結表記
+    所在地_連結表示: 所在地_連結表記
+    名称_通称: 名称
+    施設の名称等: 名称
+    所在等: 所在地_連結表記
+    公園名: 名称
   sources:
     - {"lg_code": "054348", "title": "公共施設一覧", "page_url": "https://www.town.misato.akita.jp/archive/p20260217165415", "url": "https://www.town.misato.akita.jp/uploads/public/archive_0000002887_00/%E7%A7%8B%E7%94%B0%E7%9C%8C%E7%BE%8E%E9%83%B7%E7%94%BA%E3%80%80%E5%85%AC%E5%85%B1%E6%96%BD%E8%A8%AD%E4%B8%80%E8%A6%A7%EF%BC%8820260109%E7%8F%BE%E5%9C%A8%EF%BC%89.csv", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "232149", "title": "公共施設一覧", "page_url": "https://opendata-east-mikawa.jp/node/2738", "url": "https://opendata-east-mikawa.jp/node/2738/download", "format": "CSV", "license": "CC-BY-4.0"}
@@ -6999,6 +7005,32 @@
     - {"lg_code": "112453", "title": "【ふじみ野市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/344", "url": "https://www.city.fujimino.saitama.jp/material/files/group/5/112453_public_facility.csv", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "113654", "title": "【小鹿野町】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/3012", "url": "https://opendata.pref.saitama.lg.jp/resource_download/8093", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "122033", "title": "【市川市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3280", "url": "https://opendata.pref.chiba.lg.jp/resource_download/53957", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "122122", "title": "【佐倉市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3026", "url": "https://opendata.pref.chiba.lg.jp/resource_download/53325", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "122157", "title": "【旭市】市役所・支所・その他公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3272", "url": "https://opendata.pref.chiba.lg.jp/resource_download/53942", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "122220", "title": "【我孫子市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3650", "url": "https://opendata.pref.chiba.lg.jp/resource_download/55841", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "122271", "title": "浦安市公共施設一覧（推奨データセット／オープンデータ）", "page_url": "https://data.bodik.jp/dataset/122271_sisetuitiran", "url": "https://data.bodik.jp/dataset/9a8dd90d-b6eb-474e-8a1b-9213c81b4c96/resource/b1cf632f-2505-4779-8a41-8d769125bb01/download/urayasu_koukyousisetuitiran_20251030.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "122297", "title": "【袖ケ浦市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/4288", "url": "https://opendata.pref.chiba.lg.jp/resource_download/59828", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "122327", "title": "【白井市】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3875", "url": "https://opendata.pref.chiba.lg.jp/resource_download/56569", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "123293", "title": "【栄町】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/4012", "url": "https://opendata.pref.chiba.lg.jp/resource_download/56755", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "123471", "title": "【多古町】公共施設一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/4056", "url": "https://opendata.pref.chiba.lg.jp/resource_download/56801", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131024", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131024d0000000027", "url": "https://www.city.chuo.lg.jp/documents/984/koukyoushisetu.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131041", "title": "新宿区の公共施設情報", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000064", "url": "https://data.odp.jig.jp/viewcsv/jp/tokyo/shinjuku/772.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131075", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131075d0000000131", "url": "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131121", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d0000000002", "url": "https://www.city.setagaya.lg.jp/documents/22308/01_131121_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131164", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131164d0000000010", "url": "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131181", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131181d0000000005", "url": "https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131199", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131199d0000000001", "url": "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132012", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132012d0000000090", "url": "https://www.city.hachioji.tokyo.jp/contents/open/002/p005882_d/fil/132012_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132039", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132039d0000000001", "url": "https://www.opendata.metro.tokyo.lg.jp/musashino/132039_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132055", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132055d0000000028", "url": "https://www.opendata.metro.tokyo.lg.jp/ome/ods/132055_public_facility.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "132080", "title": "01.公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132080d3100001963", "url": "https://www.city.chofu.lg.jp/documents/13850/132080_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132101", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132101d0000000021", "url": "https://www.opendata.metro.tokyo.lg.jp/koganei/01_koukyoushisetsu.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132110", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132110d0000000002", "url": "https://www.opendata.metro.tokyo.lg.jp/kodaira/132110_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132136", "title": "東村山市公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132136d3100000006", "url": "https://www.opendata.metro.tokyo.lg.jp/higashimurayama/20240619_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132144", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132144d3100000006", "url": "https://www.opendata.metro.tokyo.lg.jp/kokubunji/132144_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132152", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132152d0000000006", "url": "https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132187", "title": "オープンデータ一覧（人口関係を除く）｜東京都福生市公式ホームページ", "page_url": "https://www.city.fussa.tokyo.jp/municipal/outline/opendata/1019098.html", "url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/098/20260801_01.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132195", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132195d0000000002", "url": "https://www.opendata.metro.tokyo.jp/suisyoudataset/132195_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
