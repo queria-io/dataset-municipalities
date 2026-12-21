@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: town_population
+    access: public
+    columns:
+      - name: year
+      - name: as_of_date
+      - name: row_order
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: city_and_county
+      - name: row_type
+        data_tests:
+          - not_null
+      - name: school_district
+      - name: street_address
+      - name: household_total
+      - name: population_total
+      - name: population_male
+      - name: population_female
+      - name: source_url

@@ -1,0 +1,21 @@
+# 名古屋市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: stats スキーマに、学区別、町丁目別の世帯数と公簿人口（2006 年から各年 1 月 1 日）を持ちます。出典は名古屋市「統計なごや web 版」（CC BY 4.0）です。
+topics:
+- 人口
+- 世帯
+- 公簿人口
+- 学区
+- 町丁目
+sources:
+- id: town-population
+  title: 学区別、町丁目(字)別、世帯数、公簿人口(区別)（名古屋市）
+  url: https://www.city.nagoya.jp/shisei/toukei/1003703/1003706/1003721/index.html
+- id: opendata
+  title: 名古屋市オープンデータカタログサイト
+  url: https://odcs.bodik.jp/231002/
+update_frequency: yearly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the registered population by school district and town, as of January 1 of each year since 2006. The source is "Statistics Nagoya" of Nagoya City (CC BY 4.0).

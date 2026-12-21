@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 学区別、町丁目別の世帯数と人口（公簿人口）
+  en: Households and population by school district and town (resident register)
+description:
+  ja: |-
+    名古屋市の「学区別、町丁目(字)別、世帯数、公簿人口(区別)」です。公簿人口による町丁目ごとの世帯数と男女別人口で、2006 年から各年 1 月 1 日の値です。1 行が原典の区・学区・町丁目の 1 行で、行ごとに出典の Excel の URL を持ちます。
+
+    - 区の合計の行（`row_type = '区'`）と学区の合計の行（`row_type = '学区'`）を含みます。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。どの区分でも、1 つの区の中の合計の行と町丁目の行の和は一致します
+    - 原典の番（街区）の行は含みません。丁目の下の番ごとの値は原典の Excel にあります
+    - 学区は町丁目の中で分かれることがあり、同じ区の同じ名前の町丁目が別の学区に出ます。2011 年は緑区で、町名変更などに伴い 0 で表章された行と数値が入った行が同じ学区に並びます。1 行を `year` と `row_order` で特定してください
+    - 町丁目の名前は原典のままで、町丁目のコードは原典にありません。字の名前も町丁目の行に入ります
+  en: |-
+    The "Households and Population by School District and Town (Resident Register Population)" published by Nagoya City. It has the number of households and the population by sex of each town from the resident register, with values as of January 1 of each year since 2006. Each row is one district, school district, or town row of the source table, with the URL of the source Excel file.
+
+    - Includes the total row of each ward (`row_type = '区'`) and of each school district (`row_type = '学区'`). To look at towns only, filter with `row_type = '町丁目'`. In every ward, the sum of the school district rows and the sum of the town rows equal the ward total row
+    - Rows for blocks (ban) are not included. The values of each block under a chome are in the source Excel file
+    - A town can be split across school districts, so the same town name of a ward appears in more than one district. In 2011 in Midori Ward, rows reported as 0 because of town name changes and rows with values are side by side in the same school district. Identify a row with `year` and `row_order`
+    - Town names are as in the source, and the source has no town codes. Names of aza are also in the town rows
+topics:
+  - 愛知県
+  - 名古屋市
+  - 人口
+  - 世帯
+  - 公簿人口
+  - 学区
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: 対象年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年1月1日）
+  - name: row_order
+    title: 行番号
+    description: その年の原典での行の順番（1 から）。区の合計の行の次に、学区の合計の行とその学区の町丁目の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（千種区 23101 から天白区 23116）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 学区（学区の合計）/ 町丁目
+  - name: school_district
+    title: 学区
+    description: 行が属する学区の名前。区の合計の行は NULL
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（原典のまま）。区・学区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。公簿人口
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その年の1月1日現在の Excel の URL
