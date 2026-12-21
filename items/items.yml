@@ -6953,16 +6953,24 @@
   aliases:
     市区町村コード: 全国地方公共団体コード
     都道府県コード又は市区町村コード: 全国地方公共団体コード
+    所在地: 所在地_連結表記
     住所: 所在地_連結表記
     住所_表記: 所在地_連結表記
+    住所_連結標記: 所在地_連結表記
+    住所_連結表記: 所在地_連結表記
     施設名称: 名称
     施設名: 名称
+    施  設  名: 名称
+    施 設 名: 名称
+    名前: 名称
     ページタイトル: 名称
     施設_緯度: 緯度
     施設_経度: 経度
     施設_\n緯度: 緯度
     施設_\n経度: 経度
+    電話: 電話番号
     施設_電話番号: 電話番号
+    建物名等（方書）: 建物名等(方書)
     利用可能日時特記事項: 利用可能時間特記事項
     所在地_連結表記（方書含む）: 所在地_連結表記
     所在地_連結表示: 所在地_連結表記
@@ -7031,6 +7039,54 @@
     - {"lg_code": "132152", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132152d0000000006", "url": "https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132187", "title": "オープンデータ一覧（人口関係を除く）｜東京都福生市公式ホームページ", "page_url": "https://www.city.fussa.tokyo.jp/municipal/outline/opendata/1019098.html", "url": "https://www.city.fussa.tokyo.jp/_res/projects/default_project/_page_/001/019/098/20260801_01.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132195", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132195d0000000002", "url": "https://www.opendata.metro.tokyo.jp/suisyoudataset/132195_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132209", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132209d0000000001", "url": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/132209_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132225", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132225d0000000001", "url": "https://www.opendata.metro.tokyo.lg.jp/higashikurume/132225_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132250", "title": "標準化フォーマットデータ", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132250d0000000047", "url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/446/012_hyojun.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "132276", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132276d0000000002", "url": "https://www.opendata.metro.tokyo.lg.jp/hamura/132276_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132284", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132284d0000000002", "url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15465/132284_public_facility2022-2.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132292", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000003", "url": "https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_public_facility.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "133086", "title": "オープンデータ／奥多摩町", "page_url": "https://www.town.okutama.tokyo.jp/gyosei/8/johokanri/denshigyoseisurvice/2397.html", "url": "https://www.town.okutama.tokyo.jp/material/files/group/4/133086_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "133621", "title": "公共施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t133621d0000000001", "url": "https://www.opendata.metro.tokyo.lg.jp/toshimamura/133621_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "141305", "title": "川崎市 : 公共施設のオープンデータについて", "page_url": "https://www.city.kawasaki.jp/170/page/0000116229.html", "url": "https://www.city.kawasaki.jp/170/cmsfiles/contents/0000116/116229/141305_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "142034", "title": "オープンデータライブラリ＿その他 | 平塚市", "page_url": "https://www.city.hiratsuka.kanagawa.jp/keikaku/page81_00024.html", "url": "https://www.city.hiratsuka.kanagawa.jp/common/200204626.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "142042", "title": "公共施設(神奈川県鎌倉市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-kanagawa-kamakura-450-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/kanagawa/kamakura/450.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "142069", "title": "小田原市 | 小田原市オープンデータサイト", "page_url": "https://www.city.odawara.kanagawa.jp/field/municipality/itpolicy/p25549.html", "url": "https://www.city.odawara.kanagawa.jp/global-image/units/376053/1-20191106093153.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "142085", "title": "逗子市オープンデータ・ポータル｜逗子市公式サイト", "page_url": "https://www.city.zushi.kanagawa.jp/shisei/johokokai/1006645/1006646.html", "url": "https://www.city.zushi.kanagawa.jp/_res/projects/default_project/_page_/001/006/646/1-20220624200902.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "142123", "title": "赤ちゃんの駅「ベビリア」一覧", "page_url": "https://data.bodik.jp/dataset/142123_p_3063_3063", "url": "https://data.bodik.jp/dataset/b859256c-a9a0-4186-9731-bb71ab7f7679/resource/6b316db9-0f76-46d8-9136-170b2f9147a4/download/sisetuitiran_koukyousisetsu.xls", "format": "XLS", "license": "cc-by-40-intl"}
+    - {"lg_code": "142158", "title": "わが街えびなMapに掲載されている地点情報データ（オープンデータ）｜海老名市公式ウェブサイト", "page_url": "https://www.city.ebina.kanagawa.jp/shisei/denshi/opendata/1008755/1004083.html", "url": "https://www.city.ebina.kanagawa.jp/_res/projects/default_project/_page_/001/004/083/koukyou_R1.6.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "143014", "title": "オープンデータ／葉山町", "page_url": "https://www.town.hayama.lg.jp/chousei/5822.html", "url": "https://www.town.hayama.lg.jp/material/files/group/2/kokyoshisetsu.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "143413", "title": "大磯町オープンデータ／大磯町ホームページ", "page_url": "https://www.town.oiso.kanagawa.jp/soshiki/seisaku/seisaku/tantou/dx/11460.html", "url": "https://www.town.oiso.kanagawa.jp/material/files/group/7/143413_public_facility_open_2025121093051.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "143618", "title": "公共施設等一覧／神奈川県中井町役場", "page_url": "https://www.town.nakai.kanagawa.jp/choseijoho/nakaimachinoshokai/tokei_opendata/1710.html", "url": "https://www.town.nakai.kanagawa.jp/material/files/group/5/sisetsulist.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "143626", "title": "大井町オープンデータを公開します - 神奈川県大井町ホームページ", "page_url": "https://www.town.oi.kanagawa.jp/soshiki/17/open-data.html", "url": "https://www.town.oi.kanagawa.jp/uploaded/attachment/6590.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "143839", "title": "公共施設", "page_url": "https://data.bodik.jp/dataset/shinsetu", "url": "https://data.bodik.jp/dataset/e68d8c85-a3ec-4f0c-abc4-e29976ab7b18/resource/42ea0c6d-d25b-45a6-9359-73870d2c0e67/download/2.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
+    - {"lg_code": "152188", "title": "公共施設一覧／五泉市公式ホームページ", "page_url": "https://www.city.gosen.lg.jp/organization/3/opendata/6411.html", "url": "https://www.city.gosen.lg.jp/material/files/group/1/152188_public_facility20261013.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "162019", "title": "インフォマップとやま＿施設情報マップ＿公共施設", "page_url": "https://opdt.city.toyama.lg.jp/dataset/infomap-toyama", "url": "https://opdt.city.toyama.lg.jp/dataset/f58f20a1-1dab-4e22-bc06-4068830fbcf4/resource/1e9d2021-425c-4e12-9839-b15cf140480e/download/shiyakushogyosecenter.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "162027", "title": "公共施設情報／高岡市公式ホームページ", "page_url": "https://www.city.takaoka.toyama.jp/gyosei/gyoseijoho/takaokashinogaiyo/3/1/6056.html", "url": "https://www.city.takaoka.toyama.jp/material/files/group/4/20260401_sisetu.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "162043", "title": "公共施設（魚津市オープンデータ）｜魚津市", "page_url": "https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=13747&cdkb=ctg&cd=4701&topkb=C", "url": "https://www.city.uozu.toyama.jp/attach/EDIT/037/037169.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "162094", "title": "小矢部市オープンデータ｜小矢部市公式ホームページ", "page_url": "https://www.city.oyabe.toyama.jp/shiseijyouhou/1001969/1003260.html", "url": "https://www.city.oyabe.toyama.jp/_res/projects/default_project/_page_/001/003/260/oyabe_publicfacilities_20220327.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "162116", "title": "公共施設一覧", "page_url": "https://opendata.city.imizu.toyama.jp/dataset/public_facility", "url": "https://opendata.city.imizu.toyama.jp/dataset/4e1ae4bc-084a-4f67-bd97-1cadce32194c/resource/b88ef5c2-eb7e-42f1-b8f2-0e9885588f55/download/r8.4.1.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "172031", "title": "オープンデータに係る取組み／小松市ホームページ", "page_url": "https://www.city.komatsu.lg.jp/shiseijoho/tokeijoho/8551.html", "url": "https://www.city.komatsu.lg.jp/material/files/group/3/172031_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "172057", "title": "オープンデータへの取組 - 珠洲市ホームページ", "page_url": "https://www.city.suzu.lg.jp/soshiki/1/1059.html", "url": "https://www.city.suzu.lg.jp/uploaded/attachment/1099.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "172090", "title": "かほく市 公共施設一覧", "page_url": "https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-public-facility", "url": "https://catalog-data.city.kanazawa.ishikawa.jp/dataset/147fd3e5-96a5-44c3-a6a8-9d15923e694c/resource/b4ac7681-e8ca-416b-8f73-6bb7b013a5fe/download/172090_public-facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "172120", "title": "オープンデータ化の推進 - 野々市市ホームページ", "page_url": "https://www.city.nonoichi.lg.jp/soshiki/10/155.html", "url": "https://www.city.nonoichi.lg.jp/uploaded/attachment/40274.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173614", "title": "津幡町 公共施設一覧", "page_url": "https://catalog-data.city.kanazawa.ishikawa.jp/dataset/173614-public-facility", "url": "https://catalog-data.city.kanazawa.ishikawa.jp/dataset/762a8c75-9680-4631-9c16-9973f6d61d72/resource/65713405-eb48-492c-bf59-dd3f7c282862/download/173614_public-facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173860", "title": "宝達志水町オープンデータ／宝達志水町", "page_url": "https://www.hodatsushimizu.jp/gyosei/gyosei/12/2423.html", "url": "https://www.hodatsushimizu.jp/material/files/group/4/173860_public_facility.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "174076", "title": "中能登町オープンデータ／中能登町", "page_url": "https://www.town.nakanoto.ishikawa.jp/administrative_information/5366.html", "url": "https://www.town.nakanoto.ishikawa.jp/material/files/group/1/174076_public_facility_UTF-8.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "182010", "title": "公共施設(福井県福井市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-fukui-297-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/fukui/297.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182028", "title": "公共施設(福井県敦賀市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-tsuruga-277-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/tsuruga/277.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182044", "title": "公共施設(福井県小浜市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-obama-316-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/obama/316.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182052", "title": "公共施設(福井県大野市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-ono-331-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/ono/331.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182061", "title": "公共施設(福井県勝山市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-katsuyama-313-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/katsuyama/313.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182079", "title": "公共施設(福井県鯖江市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-sabae-107-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/sabae/107.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182087", "title": "公共施設(福井県あわら市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-awara-322-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/awara/322.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182095", "title": "公共施設(福井県越前市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-echizen-319-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/echizen/319.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "182109", "title": "公共施設(福井県坂井市)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-sakai-310-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/sakai/310.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "183229", "title": "公共施設(福井県永平寺町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-yoshida-eiheiji-305-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/yoshida/eiheiji/305.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "183822", "title": "公共施設(福井県池田町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-imadate-ikeda-328-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/imadate/ikeda/328.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "184047", "title": "公共施設(福井県南越前町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-nanjo-minamiechizen-264-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/nanjo/minamiechizen/264.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "184233", "title": "公共施設(福井県越前町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-nyu-echizen-275-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/nyu/echizen/275.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "184420", "title": "公共施設(福井県美浜町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-mikata-mihama-268-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/mikata/mihama/268.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
+    - {"lg_code": "184811", "title": "公共施設(福井県高浜町)", "page_url": "https://ckan.odp.jig.jp/dataset/jp-fukui-oi-takahama-294-odp", "url": "https://data.odp.jig.jp/viewcsv/jp/fukui/oi/takahama/294.csv", "format": "CSV", "license": "CC-BY-2.1-JP"}
 - id: cultural_property
   dataset: municipal_cultural_property
   ods_no: 2
