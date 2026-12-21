@@ -1,0 +1,68 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 薬局一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「薬局一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: city_and_county
+  title: 地方公共団体名
+- name: row_number
+  title: 'No'
+- name: business_type
+  title: 業態
+- name: facility_name
+  title: 施設名称
+- name: postal_code
+  title: 施設郵便番号
+- name: full_address
+  title: 施設所在地_連結表記
+- name: prefecture
+  title: 施設所在地_都道府県
+- name: city
+  title: 施設所在地_市区町村
+- name: full_address_2
+  title: 施設所在地
+- name: building_name
+  title: 施設方書
+- name: street_address
+  title: 施設町
+- name: city_block
+  title: 施設番地
+- name: city_block_branch
+  title: 施設枝番
+- name: city_block_sub_branch
+  title: 施設小枝
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 施設電話番号
+- name: founder_name
+  title: 開設者名称
+- name: business_status
+  title: 業態状態
+- name: permit_start_date
+  title: 許可開始日
+- name: permit_number
+  title: 許可番号
+- name: first_permit_date
+  title: 初回許可日
+- name: business_closed_on
+  title: 業態廃止日
+- name: business_suspended_on
+  title: 業態休止日
+- name: manager_name
+  title: 管理者氏名
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

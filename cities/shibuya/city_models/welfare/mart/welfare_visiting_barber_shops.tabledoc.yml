@@ -1,0 +1,42 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 渋谷区内の出張・車いす対応の理美容室
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「渋谷区内の出張・車いす対応の理美容室」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: category
+  title: 分類
+- name: number
+  title: 番号
+- name: wheelchair_accessible
+  title: 車ｲｽ
+- name: home_visit
+  title: 出張
+- name: shop_name
+  title: 店名
+- name: district
+  title: 地区
+- name: chome_name
+  title: 町丁目
+- name: address_for_map
+  title: 住所_マップ
+- name: full_address
+  title: 住所
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 電話
+- name: phone_number_original
+  title: 電話_Original_
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

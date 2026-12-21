@@ -1,0 +1,26 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: Location Analyzer による通行人口（属性別）
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「Location Analyzer による通行人口（属性別）」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: name
+  title: 名称
+- name: type
+  title: 種別
+- name: year
+  title: 年
+- name: month
+  title: 月
+- name: attribute
+  title: 属性
+- name: people_total
+  title: 人数_の合計
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

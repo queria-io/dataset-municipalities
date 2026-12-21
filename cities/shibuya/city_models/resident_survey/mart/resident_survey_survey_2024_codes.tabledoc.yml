@@ -1,0 +1,92 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 令和6年度 区民意識調査 コード表
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「令和6年度 区民意識調査 コード表」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: question_number
+  title: 質問番号
+- name: item_name
+  title: アイテム名
+- name: question_text
+  title: 質問文
+- name: table_question_text
+  title: 表組時のアイテムの質問文
+- name: choice_number
+  title: 選択肢番号
+- name: aggregation_method
+  title: 集計方法
+- name: choice_1
+  title: 選択肢1
+- name: choice_2
+  title: 選択肢2
+- name: choice_3
+  title: 選択肢3
+- name: choice_4
+  title: 選択肢4
+- name: choice_5
+  title: 選択肢5
+- name: choice_6
+  title: 選択肢6
+- name: choice_7
+  title: 選択肢7
+- name: choice_8
+  title: 選択肢8
+- name: choice_9
+  title: 選択肢9
+- name: choice_10
+  title: 選択肢10
+- name: choice_11
+  title: 選択肢11
+- name: choice_12
+  title: 選択肢12
+- name: choice_13
+  title: 選択肢13
+- name: choice_14
+  title: 選択肢14
+- name: choice_15
+  title: 選択肢15
+- name: choice_16
+  title: 選択肢16
+- name: choice_17
+  title: 選択肢17
+- name: choice_18
+  title: 選択肢18
+- name: choice_19
+  title: 選択肢19
+- name: choice_20
+  title: 選択肢20
+- name: choice_21
+  title: 選択肢21
+- name: choice_22
+  title: 選択肢22
+- name: choice_23
+  title: 選択肢23
+- name: choice_24
+  title: 選択肢24
+- name: choice_25
+  title: 選択肢25
+- name: choice_26
+  title: 選択肢26
+- name: choice_27
+  title: 選択肢27
+- name: choice_28
+  title: 選択肢28
+- name: choice_29
+  title: 選択肢29
+- name: choice_30
+  title: 選択肢30
+- name: choice_31
+  title: 選択肢31
+- name: choice_32
+  title: 選択肢32
+- name: choice_33
+  title: 選択肢33
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

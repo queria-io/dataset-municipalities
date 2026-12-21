@@ -1,0 +1,34 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: ごみの分別方法一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ごみの分別方法一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: row_number
+  title: 'No'
+- name: item_initial
+  title: 品目_頭文字
+- name: item
+  title: 品目
+- name: sorting_category
+  title: 分別区分
+- name: notes_for_disposal
+  title: 注意点
+- name: fee_type
+  title: 料金種別
+- name: fee
+  title: 料金
+- name: fee_notes
+  title: 料金備考
+- name: notes
+  title: 備考
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

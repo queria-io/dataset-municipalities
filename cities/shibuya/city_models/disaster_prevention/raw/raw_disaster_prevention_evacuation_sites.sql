@@ -1,0 +1,45 @@
+{# 避難所・避難場所・一時集合場所一覧の生データ。pipelines/arcgis.py が SHIBUYA OPEN DATA のレイヤーから書いた行。列名は区のフィールド名 #}
+
+select *
+from read_json(
+    'data/arcgis/disaster_prevention/evacuation_sites.ndjson',
+    format='newline_delimited',
+    columns={
+        '全国地方公共団体コード': 'VARCHAR',
+        'No': 'BIGINT',
+        '名称': 'VARCHAR',
+        '名称_カナ': 'VARCHAR',
+        '名称_英字': 'VARCHAR',
+        '所在地_全国地方公共団体コード': 'VARCHAR',
+        '所在地_連結表記': 'VARCHAR',
+        '所在地_都道府県': 'VARCHAR',
+        '所在地_市区町村': 'VARCHAR',
+        '所在地_町字': 'VARCHAR',
+        '所在地_番地以下': 'VARCHAR',
+        '建物名等_方書_': 'VARCHAR',
+        '緯度': 'DOUBLE',
+        '経度': 'DOUBLE',
+        '電話番号': 'VARCHAR',
+        '市区町村コード': 'VARCHAR',
+        '災害種別_洪水': 'VARCHAR',
+        '災害種別_崖崩れ_土石流及び地滑り': 'VARCHAR',
+        '災害種別_高潮': 'VARCHAR',
+        '災害種別_地震': 'VARCHAR',
+        '災害種別_津波': 'VARCHAR',
+        '災害種別_大規模な火事': 'VARCHAR',
+        '災害種別_内水氾濫': 'VARCHAR',
+        '災害種別_火山現象': 'VARCHAR',
+        '面積': 'BIGINT',
+        '場所種別': 'VARCHAR',
+        '指定避難所との重複': 'VARCHAR',
+        '対象となる町丁目': 'VARCHAR',
+        '対象となる町会_自治会': 'VARCHAR',
+        '画像URL': 'VARCHAR',
+        '画像_ライセンス': 'VARCHAR',
+        'URL': 'VARCHAR',
+        '備考': 'VARCHAR',
+        'ObjectId': 'BIGINT',
+        '_geometry': 'VARCHAR',
+        '_arcgis_item': 'VARCHAR'
+    }
+)

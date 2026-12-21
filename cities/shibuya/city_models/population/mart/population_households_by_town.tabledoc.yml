@@ -1,0 +1,30 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 渋谷区の世帯数（町丁目・四半期ごと）
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「渋谷区の世帯数（町丁目・四半期ごと）」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: data_month
+  title: データ年月
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: prefecture
+  title: 都道府県
+- name: city
+  title: 市区町村
+- name: chome_name
+  title: 町丁目
+- name: chome_code
+  title: 町丁目コード
+- name: households_total
+  title: 世帯数_合計
+- name: households_japanese
+  title: 世帯数_日本
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

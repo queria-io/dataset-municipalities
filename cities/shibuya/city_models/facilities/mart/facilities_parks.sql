@@ -1,0 +1,28 @@
+-- 公園一覧
+select
+    local_government_code,
+    row_number,
+    name,
+    name_kana,
+    name_en,
+    address_local_government_code,
+    full_address,
+    prefecture,
+    city,
+    street_address,
+    city_block,
+    building_name,
+    latitude,
+    longitude,
+    area_square_meters,
+    has_toilet,
+    has_accessible_toilet,
+    has_water_play,
+    url,
+    image_url,
+    image_license,
+    notes,
+    object_id,
+    geometry,
+    arcgis_item_id
+from {{ ref('stg_facilities_parks') }}

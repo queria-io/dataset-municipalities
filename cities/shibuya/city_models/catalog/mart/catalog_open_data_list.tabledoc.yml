@@ -1,0 +1,46 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: オープンデータ一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「オープンデータ一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: file_id
+  title: ファイル_ID
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: dataset_title
+  title: データセット_タイトル
+- name: dataset_summary
+  title: データセット_概要
+- name: dataset_keywords
+  title: データセット_キーワード
+- name: dataset_shibuya_category
+  title: データセット_分類_渋谷カテゴリ
+- name: dataset_standard_category
+  title: データセット_分類_自治体標準ODS
+- name: dataset_updated_on
+  title: データセット_最終更新日
+- name: dataset_period
+  title: データセット_対象期間
+- name: dataset_updated_at
+  title: データセット_最終更新日時
+- name: dataset_update_frequency
+  title: データセット_更新頻度
+- name: dataset_url
+  title: データセット_URL
+- name: file_download_url
+  title: ファイル_ダウンロードURL
+- name: file_format
+  title: ファイル_形式
+- name: file_license
+  title: ファイル_ライセンス
+- name: file_has_api
+  title: ファイル_API対応有無
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

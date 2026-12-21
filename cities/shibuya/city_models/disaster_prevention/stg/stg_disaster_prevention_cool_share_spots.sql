@@ -1,0 +1,26 @@
+-- クールシェアスポット。列を英語の名前に付け替える。日付は UTC の時刻、形は WGS84
+select
+    "全国地方公共団体コード" as local_government_code,
+    "ID" as source_id,
+    "施設名称" as facility_name,
+    "施設名称_カナ" as facility_name_kana,
+    "所在地_連結表記" as full_address,
+    "所在地_都道府県" as prefecture,
+    "所在地_市区町村" as city,
+    "所在地_町字" as street_address,
+    "所在地_番地以下" as city_block,
+    "建物名等_方書_" as building_name,
+    "緯度" as latitude,
+    "経度" as longitude,
+    "開設開始日" as open_from,
+    "開設終了日" as open_until,
+    "開設期間_備考" as open_period_notes,
+    "利用可能時間" as available_hours,
+    "利用場所" as usage_place,
+    "URL_施設1" as url_facility_1,
+    "URL_施設2" as url_facility_2,
+    "所管" as department,
+    "ObjectId" as object_id,
+    st_geomfromgeojson("_geometry") as geometry,
+    _arcgis_item as arcgis_item_id
+from {{ ref('raw_disaster_prevention_cool_share_spots') }}

@@ -1,0 +1,49 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 主な施設利用概況（人数カウンター、月ごとの公開分）
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「主な施設利用概況（人数カウンター、月ごとの公開分）」です。列の title は区が付けた列名です。複数のレイヤーを縦に積んでいて、arcgis_item_id で元のレイヤーを分けます。
+sources:
+- arcgis
+primary_key:
+- arcgis_item_id
+- object_id
+columns:
+- name: recorded_at
+  title: 日時
+- name: date
+  title: 日付
+- name: time
+  title: 時刻
+- name: time_2
+  title: 時刻2
+- name: facility_name
+  title: 施設名称
+- name: entries
+  title: 入館数
+- name: exits
+  title: 退館数
+- name: occupancy
+  title: 滞留数
+- name: average_occupancy
+  title: 平均滞留人数
+- name: average_stay_minutes
+  title: 平均滞留時間
+- name: max_occupancy
+  title: 最大滞留人数
+- name: max_occupancy_time
+  title: 最大滞留時刻
+- name: facility_code
+  title: 施設コード
+- name: object_id
+  title: ObjectId
+- name: entries_2
+  title: 入館
+- name: exits_2
+  title: 退館
+- name: occupancy_2
+  title: 滞留
+- name: object_id_2
+  title: ObjectId2
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

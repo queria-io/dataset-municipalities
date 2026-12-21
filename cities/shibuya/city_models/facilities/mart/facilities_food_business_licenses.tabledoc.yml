@@ -1,0 +1,92 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 食品等営業許可・届出一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「食品等営業許可・届出一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: city_and_county
+  title: 地方公共団体名
+- name: row_number
+  title: 'No'
+- name: permit_number
+  title: 許可番号
+- name: business_status
+  title: 営業ステータス
+- name: facility_name
+  title: 施設名称
+- name: facility_name_kana
+  title: 施設名称_カナ
+- name: facility_name_en
+  title: 施設名称_英字
+- name: facility_name_has_gaiji
+  title: 施設名称_外字包含フラグ
+- name: full_address
+  title: 施設所在地_連結表記
+- name: address_local_government_code
+  title: 施設所在地_全国地方公共団体コード
+- name: prefecture
+  title: 施設所在地_都道府県
+- name: city
+  title: 施設所在地_市区町村
+- name: street_address
+  title: 施設所在地_町字
+- name: city_block
+  title: 施設所在地_番地
+- name: building_name
+  title: 施設所在地_方書
+- name: postal_code
+  title: 施設郵便番号
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 施設電話番号
+- name: business_kind
+  title: 営業の種類もしくは営業の形態
+- name: business_type
+  title: 業態
+- name: permit_conditions
+  title: 許可条件
+- name: operator_legal_form
+  title: 運営者法人格
+- name: legal_entity_name
+  title: 法人名
+- name: legal_entity_name_has_gaiji
+  title: 法人名_外字包含フラグ
+- name: legal_entity_number
+  title: 法人番号
+- name: legal_entity_address
+  title: 法人住所_連結表記
+- name: legal_entity_building_name
+  title: 法人住所_方書
+- name: legal_entity_phone_number
+  title: 法人電話番号
+- name: legal_entity_address_has_gaiji
+  title: 法人住所_外字包含フラグ
+- name: application_type
+  title: 申請区分
+- name: permit_or_notification
+  title: 許可あるいは届出
+- name: first_permit_date
+  title: 初回許可日
+- name: permit_decided_on
+  title: 許可決定日
+- name: permit_started_on
+  title: 許可開始日もしくは届出受理日
+- name: permit_expires_on
+  title: 許可満了日
+- name: closed_on
+  title: 廃業日
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

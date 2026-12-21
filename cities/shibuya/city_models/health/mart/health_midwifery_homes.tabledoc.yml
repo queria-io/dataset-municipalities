@@ -1,0 +1,72 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 助産所一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「助産所一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: city_and_county
+  title: 地方公共団体名
+- name: row_number
+  title: 'No'
+- name: facility_category
+  title: 施設分類
+- name: facility_status
+  title: 施設状態
+- name: facility_name
+  title: 施設名称
+- name: postal_code
+  title: 施設郵便番号
+- name: full_address
+  title: 施設所在地_連結表記
+- name: prefecture
+  title: 施設所在地_都道府県
+- name: city
+  title: 施設所在地_市区町村
+- name: full_address_2
+  title: 施設所在地
+- name: building_name
+  title: 施設方書
+- name: street_address
+  title: 施設町
+- name: city_block
+  title: 施設番地
+- name: city_block_branch
+  title: 施設枝番
+- name: city_block_sub_branch
+  title: 施設小枝
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 施設電話番号
+- name: founder_name
+  title: 開設者名称
+- name: opening_permit_date
+  title: 開設許可日
+- name: opening_permit_number
+  title: 開設許可番号
+- name: opening_notification_date
+  title: 開設届出日
+- name: opening_notification_number
+  title: 開設届出番号
+- name: opened_on
+  title: 施設開設日
+- name: suspended_on
+  title: 施設休止日
+- name: closed_on
+  title: 施設廃止日
+- name: total_beds
+  title: 病床総数
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

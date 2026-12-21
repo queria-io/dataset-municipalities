@@ -1,0 +1,24 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: ダイオキシン類濃度
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ダイオキシン類濃度」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: measurement_category
+  title: 測定カテゴリ分類
+- name: unit
+  title: 単位
+- name: measurement_point
+  title: 測定地点
+- name: fiscal_year
+  title: 年度
+- name: measured_value
+  title: 測定値
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

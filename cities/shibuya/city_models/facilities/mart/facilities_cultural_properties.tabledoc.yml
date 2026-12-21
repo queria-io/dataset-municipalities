@@ -1,0 +1,88 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 文化財一覧
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「文化財一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title: 全国地方公共団体コード
+- name: row_number
+  title: 'No'
+- name: name
+  title: 名称
+- name: name_kana
+  title: 名称_カナ
+- name: alternate_name
+  title: 名称_通称
+- name: name_en
+  title: 名称_英字
+- name: cultural_property_category
+  title: 文化財分類
+- name: kind
+  title: 種類
+- name: place_name
+  title: 場所名称
+- name: address_local_government_code
+  title: 所在地_全国地方公共団体コード
+- name: full_address
+  title: 所在地_連結表記
+- name: prefecture
+  title: 所在地_都道府県
+- name: city
+  title: 所在地_市区町村
+- name: street_address
+  title: 所在地_町字
+- name: city_block
+  title: 所在地_番地以下
+- name: building_name
+  title: 建物名等_方書_
+- name: latitude
+  title: 緯度
+- name: longitude
+  title: 経度
+- name: phone_number
+  title: 電話番号
+- name: quantity
+  title: 員数_数_
+- name: quantity_unit
+  title: 員数_単位_
+- name: legal_entity_number
+  title: 法人番号
+- name: owner
+  title: 所有者等
+- name: designated_on
+  title: 文化財指定日
+- name: available_days
+  title: 利用可能曜日
+- name: start_time
+  title: 開始時間
+- name: end_time
+  title: 終了時間
+- name: availability_notes
+  title: 利用可能日時特記事項
+- name: image_url
+  title: 画像URL
+- name: image_license
+  title: 画像_ライセンス
+- name: summary
+  title: 概要
+- name: summary_en
+  title: 概要_英語
+- name: description_text
+  title: 説明
+- name: description_text_en
+  title: 説明_英語
+- name: url
+  title: URL
+- name: notes
+  title: 備考
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title: 形
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ

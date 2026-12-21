@@ -1,0 +1,26 @@
+# pipelines/arcgis.py の models() が書いたファイル
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 駐輪場の入出庫台数記録（NCD運営の駐輪場）
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「駐輪場の入出庫台数記録（NCD運営の駐輪場）」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: data_month
+  title: データ年月
+- name: parking_name
+  title: 駐車場名称
+- name: vehicle_type
+  title: 車両区分
+- name: value_type
+  title: 値区分
+- name: value
+  title: 値
+- name: operator
+  title: 運営会社
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title: ArcGIS のアイテム ID
+  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
