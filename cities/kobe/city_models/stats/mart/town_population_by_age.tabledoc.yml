@@ -4,7 +4,7 @@ title:
   en: Population by town and age group (resident register)
 description:
   ja: |-
-    神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」の年齢階級別人口です。2001 年から各年 12 月末の値で、最新の年に 12 月末が無いときは最新の月末（2026 年 11 月 30 日現在）の値です。1 行が `town_population` の行 1 つと年齢階級 1 つで、`as_of_date` と `row_order` で対応します。行ごとに出典の Excel の URL を持ちます。
+    神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」の年齢階級別人口です。2001 年から各年 12 月末の値と、最新の年の最新の月末の値です。1 行が `town_population` の行 1 つと年齢階級 1 つで、`as_of_date` と `row_order` で対応します。行ごとに出典の Excel の URL を持ちます。
 
     - 年齢階級（`age_group`）は、2011 年までが「0～4歳」から「75～79歳」の 5 歳階級 16 階級と「80歳以上」、2012 年からが「0歳」から「99歳」の 1 歳階級と「100歳以上」で、全年齢の合計の行（`age_group = '総数'`）が付きます。1 歳階級の年は 5 歳に丸めません。階級の行を合計するときは、総数の行と二重にならないよう `age_group <> '総数'` で絞ってください
     - 階級の和は、同じ行の総数と一致します（人口・男・女。`tests/stats_town_population_by_age_sum.sql`）。総数の行は `town_population` の同じ行の人口と一致します。2009 年 12 月末から、町丁目の行の和は区の行と、区の行の和は市の行と、本区と支所・出張所の行の和は区の行と、階級ごとに一致します（`tests/stats_town_population_by_age_total.sql`）。全時点で一致していて、例外はありません
@@ -13,7 +13,7 @@ description:
     - 65 歳以上の内数の列（「再掲65歳～」「再_65歳以上」）と、区別のシートの「（再掲）0～14歳・15～64歳・65歳以上」は階級ではないので、取り込みません
     - 1994〜2000 年の資料は年齢のない人口で、スキャン画像の PDF であり、取り込んでいません。行の区分と町丁目の名前、区の合計の行の有無は `town_population` と同じです
   en: |-
-    The population by age group in "Population based on the Basic Resident Register (by town and age)" of Kobe City. Values are as of the end of December of each year from 2001, and as of the latest month end (November 30, 2026) when the latest year has no end of December. Each row is one row of `town_population` and one age group, matched by `as_of_date` and `row_order`, with the URL of the source Excel.
+    The population by age group in "Population based on the Basic Resident Register (by town and age)" of Kobe City. Values are as of the end of December of each year from 2001 and as of the latest month end of the latest year. Each row is one row of `town_population` and one age group, matched by `as_of_date` and `row_order`, with the URL of the source Excel.
 
     - The age groups (`age_group`) are the 16 five-year groups from 0～4歳 to 75～79歳 and 80歳以上 up to 2011, and the one-year groups from 0歳 to 99歳 and 100歳以上 from 2012, with a row of the total of all ages (`age_group = '総数'`). One-year groups are not rounded to five years. To sum the groups, filter with `age_group <> '総数'` so that the total row does not overlap
     - The groups sum to the total row of the same row (population, male and female. `tests/stats_town_population_by_age_sum.sql`). The total row equals the population of the same row of `town_population`. From the end of December 2009, the sum of the town rows equals the ward row, the sum of the ward rows equals the city row, and the sum of the main ward and branch office rows equals the ward row, for each group (`tests/stats_town_population_by_age_total.sql`). They match at every date, with no exception

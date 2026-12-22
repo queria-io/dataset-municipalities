@@ -1,6 +1,6 @@
 # 神戸市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
 description: |-
-  stats スキーマに、町丁目別の世帯数と人口（住民基本台帳）を 2001 年から各年 12 月末（最新年は 12 月末が無いとき最新の月末）の 26 時点で持ちます。2008 年までは町丁目の行、2009 年からは市・区・本区・支所・出張所の合計の行も持ちます。年齢階級別の人口は、2011 年まで 5 歳階級、2012 年から 1 歳階級です。出典は神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」で、神戸市ウェブサイト利用規約（商用利用可、CC BY 4.0 と互換）に従い、Queria が加工して作成しました。
+  stats スキーマに、町丁目別の世帯数と人口（住民基本台帳）を 2001 年から、各年 12 月末と、最新年の最新の月末の時点で持ちます。2008 年までは町丁目の行、2009 年からは市・区・本区・支所・出張所の合計の行も持ちます。年齢階級別の人口は、2011 年まで 5 歳階級、2012 年から 1 歳階級です。出典は神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」で、神戸市ウェブサイト利用規約（商用利用可、CC BY 4.0 と互換）に従い、Queria が加工して作成しました。
 topics:
 - 人口
 - 世帯
@@ -19,4 +19,4 @@ schemas:
 - name: stats
   title: 世帯と人口
 description_en: >-
-  The stats schema has the number of households and the population by town and chome (resident register) at 26 dates: the end of December of each year from 2001, and the latest month end when the latest year has no end of December. Up to 2008 it has town rows, and from 2009 it also has the total rows of the city, wards, main wards, and branch offices. The population by age group is in 5-year groups up to 2011 and in 1-year groups from 2012. The source is "Population based on the Basic Resident Register (by town and age)" of Kobe City, used under the Kobe City website terms of use (commercial use allowed, compatible with CC BY 4.0) and processed by Queria.
+  The stats schema has the number of households and the population by town and chome (resident register) at the end of December of each year from 2001 and at the latest month end of the latest year. Up to 2008 it has town rows, and from 2009 it also has the total rows of the city, wards, main wards, and branch offices. The population by age group is in 5-year groups up to 2011 and in 1-year groups from 2012. The source is "Population based on the Basic Resident Register (by town and age)" of Kobe City, used under the Kobe City website terms of use (commercial use allowed, compatible with CC BY 4.0) and processed by Queria.
