@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 公称町別の世帯数と人口（日本人の住民基本台帳）
+  en: Households and population by official town (resident register, Japanese nationals)
+description:
+  ja: |-
+    福岡市の日本人の住民基本台帳による、公称町（町丁字）ごとの世帯数と男女別人口です。外国人は含みません。1996〜2000 年の各年 9 月末、2001 年 4 月から 2023 年 12 月の毎月末、2024 年以降の各年 9 月末の値で、1 行が集計時点ごとの区の合計または公称町の 1 行です。行ごとに出典のファイルの URL を持ちます。
+
+    - 区の合計の行（`row_type = '区'`）と公称町の行（`row_type = '町丁'`）を含みます。町丁には「箱崎１丁目」のように丁目までが名前に入り、町丁の下にさらに分かれた行はありません。町丁だけを見るときは `row_type = '町丁'` で絞ってください。区の合計の行は、2001 年 4 月から 2023 年 12 月の月末の時点にだけあります。その時点では、区ごとに町丁の行の和が区の合計の行と一致します。例外は次の 7 組（時点・区）で、原典の値が合いません（`tests/stats_town_population_total.sql`）。2005-02-28 南区、2005-05-31 西区、2007-04-30 東区と中央区、2008-12-31 博多区、2016-08-31 東区と中央区
+    - 1996〜2000 年と 2024 年以降の 9 月末の値は、年齢別の人口のファイルから取り込みます。このファイルは人口の少ない町丁を 1 行にまとめるため、「三苫７・８丁目」「中洲３・４丁目」のように「・」でつないだ名前の行があります。2001 年 4 月から 2023 年 12 月の月末の値は町丁ごとに分かれているので、2023 年 12 月と 2024 年 9 月の間で行の単位が変わります。区の合計の行はありません
+    - 原典の「-」（該当なし）は NULL です。男女別人口と世帯数は、原典の Excel の値のままです
+    - 原典の 2002 年 7 月のシートでは、東区の「美和台新町」が 2 行あります（1 行は世帯数 3・人口 6）。本来の名前は原典から分からないので、2 行とも残します。1 行を `as_of_date` と `row_order` で特定してください
+    - 原典の 2006 年のファイルは、中央区の 5 月の見出しが 2005 年 5 月になっています。月の並びから 2006 年 5 月として取り込みます
+    - 1999・2000 年の 9 月末は、東区のシートの終わりに、前の表と同じ町を別の値で載せた行があります。前の表の値は年ごとに動き、終わりの表の値は 2 年で同じなので、前の表の行だけを取り込みます
+  en: |-
+    The number of households and the population by sex of each official town (chome and aza) of Fukuoka City, from the resident register of Japanese nationals. Foreign residents are not included. Values are as of the end of September in 1996–2000, the end of every month from April 2001 to December 2023, and the end of September from 2024. Each row is a ward total or one official town at one point in time, with the URL of the source file.
+
+    - Includes ward total rows (`row_type = '区'`) and official town rows (`row_type = '町丁'`). A town name includes the chome, as in 箱崎１丁目, and there are no rows below a town. To look at towns only, filter with `row_type = '町丁'`. The ward total rows exist only for the month ends from April 2001 to December 2023. At those points, the town rows of a ward sum to the ward total row. The exceptions are the 7 pairs of point and ward below, where the source values do not match (`tests/stats_town_population_total.sql`): 2005-02-28 Minami, 2005-05-31 Nishi, 2007-04-30 Higashi and Chuo, 2008-12-31 Hakata, 2016-08-31 Higashi and Chuo
+    - The values of the end of September in 1996–2000 and from 2024 come from the files of the population by age. These files put towns with few residents in one row, so some names are joined with 「・」, such as 三苫７・８丁目 and 中洲３・４丁目. The values of the month ends from April 2001 to December 2023 are by town, so the unit of the rows changes between December 2023 and September 2024. There are no ward total rows
+    - 「-」 (not applicable) in the source is NULL. The population by sex and the number of households are as in the source Excel
+    - In the source sheet of July 2002, 美和台新町 in Higashi Ward has two rows (one has 3 households and a population of 6). The source does not say the real name, so both rows are kept. Identify a row with `as_of_date` and `row_order`
+    - In the source file of 2006, the heading of May of Chuo Ward says May 2005. It is read as May 2006 from the order of the months
+    - For the end of September in 1999 and 2000, the sheet of Higashi Ward has rows at its end that list the same towns as an earlier table with different values. The values of the earlier table move year by year, and the values of the later table are the same in the two years, so only the rows of the earlier table are read
+topics:
+  - 福岡県
+  - 福岡市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 公称町
+  - 時系列
+sources:
+  - population-monthly
+  - population-age-csv
+  - population-age-xls
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点。月末（2001 年 4 月から 2023 年 12 月）または 9 月末
+  - name: row_order
+    title: 行番号
+    description: その集計時点での原典の行の順番（1 から）。月末の値は区ごとに、区の合計の行の次にその区の町丁の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、城南区 40135、早良区 40136、西区 40137）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁（公称町）
+  - name: street_address
+    title: 町丁
+    description: 公称町の名前（原典のまま。区の名前は含まない）。区の合計の行は NULL。人口の少ない町丁をまとめた行は「・」でつなぐ
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。日本人の住民基本台帳
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだファイル（Excel または CSV）の URL
