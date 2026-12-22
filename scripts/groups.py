@@ -3,12 +3,20 @@
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
 listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
 workflow of their own are omitted from both outputs.
+
+With DIRECTORIES set (a manual run), only those directories are built. With CHANGED_BASE set
+(a push to main), only the prefectures and cities whose files changed since that commit are
+built: a change under prefectures/<name>/ or cities/<name>/, or a changed row of catalogs.csv
+or names.csv for that municipality. A change to the shared code alone rebuilds no city; the
+monthly run or a manual run rebuilds them all. `coverage` says whether to rebuild
+open_data_coverage afterwards.
 """
 
 import csv
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -53,16 +61,52 @@ def hosted_directories() -> list[str]:
     return [d.relative_to(ROOT).as_posix() for d in directories() if d.name not in local]
 
 
+def changed_files(base: str) -> list[str]:
+    out = subprocess.run(["git", "diff", "--name-only", base, "HEAD"], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout
+    return out.splitlines()
+
+
+def changed_codes(base: str, path: str) -> set[str]:
+    """lg_code of the rows added or removed in a CSV whose first column is lg_code."""
+    out = subprocess.run(["git", "diff", "--unified=0", base, "HEAD", "--", path], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout
+    return {line[1:].split(",", 1)[0] for line in out.splitlines()
+            if line[:1] in "+-" and not line.startswith(("+++", "---"))}
+
+
+def changed_directories(base: str) -> tuple[set[str], bool]:
+    files = changed_files(base)
+    dirs = {"/".join(f.split("/")[:2]) for f in files if f.startswith(("prefectures/", "cities/"))}
+    codes = changed_codes(base, "catalogs.csv") | changed_codes(base, "names.csv")
+    names = {n["lg_code"]: n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv"))}
+    dirs |= {f"cities/{names[c]}" for c in codes if c in names}
+    return dirs, any(f.startswith("coverage/") for f in files)
+
+
+def selected() -> tuple[set[str] | None, bool]:
+    """The directories to build, or None for all of them, and whether to rebuild coverage."""
+    if os.environ.get("DIRECTORIES", "").strip():
+        return set(os.environ["DIRECTORIES"].split()), True
+    base = os.environ.get("CHANGED_BASE", "").strip("0")
+    if base:
+        dirs, coverage = changed_directories(os.environ["CHANGED_BASE"])
+        return dirs, coverage or bool(dirs)
+    return None, True
+
+
 def main() -> None:
     local = local_cities()
-    dirs = directories()
-    hosted = hosted_directories()
+    only, coverage = selected()
+    dirs = [d for d in directories() if only is None or d.relative_to(ROOT).as_posix() in only]
+    hosted = [d.relative_to(ROOT).as_posix() for d in dirs if d.name not in local]
     groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
     print(f"groups={json.dumps(groups)}")
     resume = os.environ.get("RECORD_CITY_STEPS") == "true"
     print("recorded=" + ("true" if resume else "false"))
     print("batches=" + json.dumps(batches(hosted, 10 if resume else SIZE)))
     print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
+    print("coverage=" + ("true" if coverage else "false"))
     themes = sorted(
         f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
         if d.is_dir() and d.name not in DOMESTIC_THEMES

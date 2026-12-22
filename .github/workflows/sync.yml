@@ -4,6 +4,8 @@ name: Apply
 # 項目ごとのデータセット (themes/<dataset>) は themes.yml が毎週作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
 # 市区町村の数が matrix の上限 (256) を超えるので、10 件ずつの組にして 1 つの job で順に作る。
+# 全部を作るのは毎月の実行と、directories を空にした手動の実行だけ。main への push では、
+# ファイルが変わった都道府県・市区町村だけを作る（scripts/groups.py）。
 
 on:
   push:
@@ -12,9 +14,18 @@ on:
     # 毎月 2 日 06:00 JST
     - cron: "0 21 1 * *"
   workflow_dispatch:
+    inputs:
+      directories:
+        description: 作るディレクトリ（空白区切り、例 cities/tsukuba）。空なら全部
+        required: false
+        type: string
+        default: ""
 
+# 全部を作る実行どうしは重ねない。push の実行は変わった市区町村だけなので、全部を作る実行の
+# 後ろで待たせず、push ごとに別の group にする（取り消されて変更が公開されないままになるのを防ぐ）。
+# カタログへの書き込みは、共通の Apply の job が queria-catalog-write で直列にする
 concurrency:
-  group: sync
+  group: ${{ (github.event_name == 'push' || inputs.directories != '') && format('sync-{0}', github.run_id) || 'sync' }}
   cancel-in-progress: false
 
 jobs:
@@ -24,11 +35,17 @@ jobs:
       batches: ${{ steps.cities.outputs.batches }}
       recorded: ${{ steps.cities.outputs.recorded }}
       local: ${{ steps.cities.outputs.local }}
+      coverage: ${{ steps.cities.outputs.coverage }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          # push の前のコミットと比べて、変わった市区町村を選ぶ
+          fetch-depth: 0
       - id: cities
+        env:
+          CHANGED_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+          DIRECTORIES: ${{ inputs.directories }}
         run: |
           # 市区町村を 10 件ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
           python3 scripts/groups.py >> "$GITHUB_OUTPUT"
@@ -36,6 +53,7 @@ jobs:
   city:
     name: city-${{ matrix.key }}
     needs: plan
+    if: ${{ needs.plan.outputs.batches != '[]' }}
     # 入札・プロポーザル・補助金は notices.yml が作った municipal_notices から自分の行を写す
     # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
     permissions:
@@ -67,16 +85,16 @@ jobs:
       LOCAL_RUN_ISSUE_TOKEN: ${{ secrets.LOCAL_RUN_ISSUE_TOKEN }}
 
   coverage:
-    needs: city
+    needs: [plan, city]
     # 作れなかった市区町村があっても、作れた市区町村の分で集める
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.plan.outputs.coverage == 'true' }}
     permissions:
       contents: read
       id-token: write
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       directory: coverage
-      mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'refresh-discovery' || '' }}
+      mode: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.directories == '')) && 'refresh-discovery' || '' }}
       timeout_minutes: 45
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
