@@ -144,7 +144,8 @@ def copy_directory(
         refreshed, refreshed_datasets = discovery.refresh(candidates, names, items)
         combined.update(refreshed)
         datasets.update(refreshed_datasets)
-        datasets.update(discovery.own_catalogs(registry.targets(), set(refreshed_datasets)))
+        targets = discovery.reading_order(registry.targets(), datasets.keys())
+        datasets.update(discovery.own_catalogs(targets, set(refreshed_datasets)))
     code_set = set(codes.values())
     measured = [(code, numbers, date) for code, (numbers, date) in combined.items() if code in code_set]
     if measured:
