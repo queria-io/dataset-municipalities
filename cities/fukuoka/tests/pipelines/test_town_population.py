@@ -72,12 +72,13 @@ def test_split_region_takes_the_ward_prefix_with_or_without_the_underscore():
 
 
 def test_band_label_matches_the_age_groups():
-    assert _band_label("0～4") == "0-4歳"
-    assert _band_label("95～99") == "95-99歳"
+    assert _band_label("0～4") == "0～4歳"
+    assert _band_label("95～99") == "95～99歳"
     assert _band_label("100歳以上") == "100歳以上"
-    assert [_band_label(label.replace("歳", "").replace("-", "～")) for label, _, high in AGE_GROUPS if high] == [
+    assert [_band_label(label.removesuffix("歳")) for label, _, high in AGE_GROUPS if high] == [
         label for label, _, high in AGE_GROUPS if high
     ]
+    assert AGE_GROUPS[0][0] == "0～4歳" and AGE_GROUPS[-1][0] == "100歳以上"
 
 
 _MONTH_HEADER = [
@@ -178,6 +179,20 @@ def test_parse_ward_sheet_fixes_a_typo_in_the_year_of_a_heading_but_not_in_the_m
         _parse_ward_sheet(wrong_month, "東区", 2023)
 
 
+def test_parse_ward_sheet_stops_when_many_headings_have_another_year():
+    rows = _ward_sheet(True)
+    rows.append(["東\u3000区"] + [100] * 48)
+    other = [list(r) for r in rows]
+    for k in range(3):
+        other[1][1 + 4 * k] = other[1][1 + 4 * k].replace("令和5年", "令和4年")
+    with pytest.raises(ValueError, match="3 列の見出しの年"):
+        _parse_ward_sheet(other, "東区", 2023)
+    two = [list(r) for r in rows]
+    for k in range(2):
+        two[1][1 + 4 * k] = two[1][1 + 4 * k].replace("令和5年", "令和4年")
+    assert len(_parse_ward_sheet(two, "東区", 2023)) == 12
+
+
 def test_parse_ward_sheet_rejects_a_second_ward_row():
     rows = _ward_sheet(True)
     rows.append(["東\u3000区"] + [100] * 48)
@@ -188,7 +203,7 @@ def test_parse_ward_sheet_rejects_a_second_ward_row():
 
 def _csv_text(rows):
     columns = ["全国地方公共団体コード", "地域コード", "地方公共団体名", "調査年月日", "地域名", "総人口", "男性", "女性"]
-    columns += [f"{label}の{sex}" for label, _, _ in AGE_GROUPS for sex in ("男性", "女性")]
+    columns += [f"{label.replace('～', '-')}の{sex}" for label, _, _ in AGE_GROUPS for sex in ("男性", "女性")]
     columns += ["85歳以上の男性", "85歳以上の女性", "世帯数", "備考"]
     lines = [",".join(f'"{c}"' for c in columns)]
     for name, household, male, female, ages in rows:
@@ -212,7 +227,7 @@ def test_parse_csv_makes_one_row_per_age_group_and_a_total_row(tmp_path):
     assert rows[0]["age_group"] == "総数"
     assert (rows[0]["age_from"], rows[0]["age_to"]) == ("", "")
     assert rows[0]["population_total"] == str(male + female)
-    assert rows[1]["age_group"] == "0-4歳"
+    assert rows[1]["age_group"] == "0～4歳"
     assert (rows[1]["age_from"], rows[1]["age_to"]) == ("0", "4")
     assert rows[1]["population_male"] == ages[0]
     assert rows[1]["population_total"] == str(int(ages[0]) + int(ages[1]))
@@ -255,7 +270,7 @@ def _transposed_sheet(towns, ward_rows=None):
         population = ["人口総数", *[x for _, h in chunk for x in (30, 14, 16)]]
         rows += [header, total, household, population]
         for label, _, _ in AGE_GROUPS:
-            text = label.replace("-", "～").replace("歳", "") if "以上" not in label else label
+            text = label.removesuffix("歳") if "以上" not in label else label
             rows.append([text, *[x for _ in chunk for x in (30 // len(AGE_GROUPS) or 1, 1, 1)]])
         rows += [["（再掲）"], ["0～14"], ["15～64"], ["65歳以上"], [""]]
     return rows
@@ -279,6 +294,13 @@ def test_parse_transposed_reads_blocks_and_skips_a_town_listed_again_at_the_end(
     assert [r["age_group"] for r in first] == ["総数"] + [label for label, _, _ in AGE_GROUPS]
     assert first[0]["population_total"] == "30"
     assert first[1]["population_total"] == "1"
+
+
+def test_parse_transposed_skips_repeated_towns_only_in_higashi_ward():
+    sheets = [(ward[:-1], _transposed_sheet([("あ町", 1), ("い町", 2)])) for ward in WARD_CODES]
+    sheets[1] = ("博多", sheets[1][1] + _transposed_sheet([("あ町", 9)])[1:])
+    with pytest.raises(ValueError, match="2か所にあります"):
+        _parse_transposed_sheets(sheets, 1996, URL)
 
 
 def test_parse_transposed_rejects_a_missing_ward_and_a_changed_age_row():

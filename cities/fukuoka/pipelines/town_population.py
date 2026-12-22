@@ -52,6 +52,9 @@ LICENSE_ID = "cc-by"
 # 毎回取得し直す直近の年数
 REFRESH_YEARS = 2
 
+# 月の見出しの年がファイルの年と違っていても読み替える列の数の上限
+MAX_YEAR_TYPOS = 2
+
 # 同一ホストへの連続リクエストの間隔（秒）
 REQUEST_INTERVAL = 0.5
 
@@ -102,29 +105,29 @@ _AGE_KEYS = [
     "source_url",
 ]
 
-# 5歳階級。CSV の見出し「<階級>の男性」「<階級>の女性」の階級と、年齢の下限・上限（上限なしは None）。
+# 5歳階級（0～4歳 の形。波ダッシュは全角）と、年齢の下限・上限（上限なしは None）。CSV の見出しは「0-4歳の男性」のように半角のハイフン。
 # 2024年以降の CSV の「85歳以上」は100歳以上を含まないので使わず、85〜89・90〜94・95〜99・100歳以上の4階級で持つ
 AGE_GROUPS = [
-    ("0-4歳", 0, 4),
-    ("5-9歳", 5, 9),
-    ("10-14歳", 10, 14),
-    ("15-19歳", 15, 19),
-    ("20-24歳", 20, 24),
-    ("25-29歳", 25, 29),
-    ("30-34歳", 30, 34),
-    ("35-39歳", 35, 39),
-    ("40-44歳", 40, 44),
-    ("45-49歳", 45, 49),
-    ("50-54歳", 50, 54),
-    ("55-59歳", 55, 59),
-    ("60-64歳", 60, 64),
-    ("65-69歳", 65, 69),
-    ("70-74歳", 70, 74),
-    ("75-79歳", 75, 79),
-    ("80-84歳", 80, 84),
-    ("85-89歳", 85, 89),
-    ("90-94歳", 90, 94),
-    ("95-99歳", 95, 99),
+    ("0～4歳", 0, 4),
+    ("5～9歳", 5, 9),
+    ("10～14歳", 10, 14),
+    ("15～19歳", 15, 19),
+    ("20～24歳", 20, 24),
+    ("25～29歳", 25, 29),
+    ("30～34歳", 30, 34),
+    ("35～39歳", 35, 39),
+    ("40～44歳", 40, 44),
+    ("45～49歳", 45, 49),
+    ("50～54歳", 50, 54),
+    ("55～59歳", 55, 59),
+    ("60～64歳", 60, 64),
+    ("65～69歳", 65, 69),
+    ("70～74歳", 70, 74),
+    ("75～79歳", 75, 79),
+    ("80～84歳", 80, 84),
+    ("85～89歳", 85, 89),
+    ("90～94歳", 90, 94),
+    ("95～99歳", 95, 99),
     ("100歳以上", 100, None),
 ]
 
@@ -137,7 +140,8 @@ _AGE_OUTPUT_FILENAME = "town_population_by_age.ndjson"
 
 
 def _context() -> ssl.SSLContext | None:
-    """福岡市のサイト（www.city.fukuoka.lg.jp）は中間証明書を送らない。certifi があれば、その CA で検証する。"""
+    """福岡市のサイト（www.city.fukuoka.lg.jp）の証明書は、ルートの GlobalSign Root R46 が既定のストアに無い環境で検証に失敗する。
+    certifi があれば、その CA で検証する。"""
     try:
         import certifi
     except ImportError:
@@ -347,10 +351,15 @@ def _parse_ward_sheet(rows: list[list], ward: str, year: int) -> dict[date, list
     for j in columns:
         label = next((rows[i][j] for i in range(header - 1, -1, -1) if j < len(rows[i]) and _clean(rows[i][j])), None)
         dates.append(_label_date(label))
-    # 月は左から1〜12月。見出しの月（と月末の日）が違えば止める。年の誤記は直す（2006年の中央区の5月の見出しは2005年になっている）
+    # 月は左から1〜12月。見出しの月（と月末の日）が違えば止める。
+    # 見出しの年の誤記は読み替える（2006年の中央区の5月の見出しは2005年になっている）が、MAX_YEAR_TYPOS 列までにする。
+    # 多くの列の年がファイルの年と違うのは、別の年のファイルを取り違えたとき
     expected = [_month_end(year, month) for month in range(1, 13)]
     if [(d.month, d.day) for d in dates] != [(d.month, d.day) for d in expected]:
         raise ValueError(f"{year} {ward}: 月の見出しが1〜12月末ではありません: {dates}")
+    typos = [d for d in dates if d.year != year]
+    if len(typos) > MAX_YEAR_TYPOS:
+        raise ValueError(f"{year} {ward}: {len(typos)} 列の見出しの年がファイルの年と違います: {dates}")
     dates = expected
 
     out: dict[date, list] = {d: [] for d in dates}
@@ -484,8 +493,9 @@ def _parse_csv(path: Path, url: str) -> tuple[date, list[tuple], list[dict]]:
             _age_record(as_of, ward, town, TOTAL_LABEL, "", "", _number(row["総人口"]), _number(row["男性"]), _number(row["女性"]), url)
         )
         for label, low, high in AGE_GROUPS:
-            male = _age_cell(row[f"{label}の男性"])
-            female = _age_cell(row[f"{label}の女性"])
+            header = label.replace("～", "-")
+            male = _age_cell(row[f"{header}の男性"])
+            female = _age_cell(row[f"{header}の女性"])
             both = str(int(male) + int(female)) if male and female else ""
             ages.append(
                 _age_record(as_of, ward, town, label, str(low), "" if high is None else str(high), both, male, female, url)
@@ -494,8 +504,8 @@ def _parse_csv(path: Path, url: str) -> tuple[date, list[tuple], list[dict]]:
 
 
 def _band_label(value) -> str:
-    """年齢の階級の見出し（「0～4」「100歳以上」）を AGE_GROUPS の名前（0-4歳、100歳以上）にそろえる。"""
-    text = unicodedata.normalize("NFKC", _clean(value)).replace("~", "-")
+    """年齢の階級の見出し（「0～4」「100歳以上」）を AGE_GROUPS の名前（0～4歳、100歳以上）にそろえる。"""
+    text = unicodedata.normalize("NFKC", _clean(value)).replace("~", "～")
     return text if text.endswith("以上") else text + "歳"
 
 
@@ -509,15 +519,16 @@ def _parse_transposed_sheets(sheets: list, year: int, url: str) -> tuple[date, l
 
     シートの縦に、同じ形の表（見出しの行から「世帯数」「人口総数」と21階級の行まで）が繰り返され、
     「（再掲）」の0〜14・15〜64・65歳以上の行は読まない。世帯数の男女の列は「-」。
-    1999・2000年の東区は、シートの終わりの数表（1999年は「大字弘」から、2000年は「和白東３丁目」から）が、前の表と同じ町を
-    もう一度、違う値で載せている（和白東・大字上和白・高美台の7町と、1999年は大字弘）。終わりの表の値は両年で同じで、前の表の値は
-    年ごとに動く（和白東３丁目の人口は 1998年990・1999年959・2000年955 に対し、終わりの表は両年とも 976）ので、前の表の行を残し、
+    1999〜2001年の東区は、シートの終わりの数表（1999年は「大字弘」から、2000・2001年は「和白東３丁目」から）が、前の表と同じ町を
+    もう一度載せている（和白東・大字上和白・高美台の6町と、1999年は大字弘）。終わりの表の値は3年とも同じで、1999・2000年の前の表の値は
+    年ごとに動く（和白東３丁目の人口は 1998年990・1999年959・2000年955 に対し、終わりの表は976。2001年は前の表も976）ので、前の表の行を残し、
     同じ区で2度目に出た町の行は読まない。
     """
     as_of = date(year, 9, 30)
     towns = []
     ages = []
     seen = set()
+    skipped = []
     wards = []
     for sheet_name, rows in sheets:
         ward = _clean(sheet_name)
@@ -545,7 +556,11 @@ def _parse_transposed_sheets(sheets: list, year: int, url: str) -> tuple[date, l
                 if not town:
                     continue
                 if (ward, town) in seen:
-                    continue  # 前の表と同じ町を載せる、終わりの表の行
+                    # 前の表と同じ町を載せる、東区のシートの終わりの表の行。東区以外の重複は想定外なので止める
+                    if ward != "東区":
+                        raise ValueError(f"{year}: {ward}{town} が2か所にあります")
+                    skipped.append(town)
+                    continue
                 seen.add((ward, town))
                 household = block[2][j]
                 total, male, female = block[3][j : j + 3]
@@ -563,6 +578,8 @@ def _parse_transposed_sheets(sheets: list, year: int, url: str) -> tuple[date, l
                     )
     if wards != list(WARD_CODES):
         raise ValueError(f"{year}: 7区がそろいません: {wards}")
+    if skipped:
+        logger.info(f"  {year}: 東区の終わりの表の {len(skipped)} 行は前の表と同じ町なので読まない: {skipped}")
     return as_of, towns, ages
 
 
