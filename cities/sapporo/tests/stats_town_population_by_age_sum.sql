@@ -7,10 +7,10 @@ with by_row as (
     select
         as_of_date,
         row_order,
-        max(population) filter (where age_group = '総数') as total,
-        sum(population) filter (where age_group <> '総数') as age_sum,
+        max(population_total) filter (where age_group = '総数') as total,
+        sum(population_total) filter (where age_group <> '総数') as age_sum,
         count(*) filter (where age_group <> '総数') as age_groups,
-        count(*) filter (where age_group <> '総数' and population is null) as age_nulls
+        count(*) filter (where age_group <> '総数' and population_total is null) as age_nulls
     from {{ ref('town_population_by_age') }}
     group by as_of_date, row_order
 )

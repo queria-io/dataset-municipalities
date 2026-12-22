@@ -10,7 +10,7 @@ description:
     - 町の小計は条丁目の行の和です（「大通東」は「大通東2丁目」から「大通東12丁目」まで、「南東」は「南1条東2丁目」などの和）。町丁目の行と足し合わせると重複します
     - 区の小計は北区と南区にだけあり、2012 年 7 月 1 日現在までです。北区は篠路出張所を除く北区と篠路出張所、南区は定山渓出張所を除く南区と定山渓出張所の 2 行で、範囲を `street_address` に持ちます
     - 2012 年 8 月 1 日現在から、外国人住民を含みます（原典の説明）
-    - 町丁目の名前は全角数字・括弧・空白を除いた形にそろえてあり、町丁目のコードは原典にありません。1 行を `as_of_date` と `row_order` で特定してください
+    - 町丁目の名前は全角の数字・括弧を半角にし、空白を除いた形にそろえてあり、町丁目のコードは原典にありません。1 行を `as_of_date` と `row_order` で特定してください
   en: |-
     The "Households and Population by Town and Chome (Resident Register Population)" published by Sapporo City. It has the number of households and the population by sex of each town and chome from the resident register, for every date published since October 1, 1998 (every three months, on January, April, July, and October 1, since July 1, 2003). Each row is one city, ward, or town row of the source table, with the URL of the source CSV file.
 
@@ -51,7 +51,7 @@ columns:
     description: 市（市の合計）/ 区（区の合計）/ 区小計 / 町小計（条丁目の和）/ 町丁目
   - name: street_address
     title: 町丁目
-    description: 町丁目と町の小計の名前（全角数字・括弧・空白を除いた形）。区の小計の行は出張所の範囲（「篠路出張所を除く北区計」など）。市・区の合計の行は NULL
+    description: 町丁目と町の小計の名前（全角の数字・括弧を半角にし、空白を除いた形）。区の小計の行は出張所の範囲（「篠路出張所を除く北区計」など）。市・区の合計の行は NULL
   - name: household_total
     title: 世帯数
   - name: population_total

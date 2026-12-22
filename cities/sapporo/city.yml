@@ -1,5 +1,5 @@
 # 札幌市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
-description: stats スキーマに、町名・条丁目別の世帯数と人口（1998 年 10 月から 3 か月ごと）と、町名・条丁目別の年齢（5 歳階級）別人口（1998 年から毎年 10 月 1 日現在）を持ちます。出典は DATA-SMART CITY SAPPORO（札幌市、CC BY 4.0）です。
+description: stats スキーマに、町名・条丁目別の世帯数と人口（1998 年 10 月から 2003 年 4 月までは 4 月と 10 月、2003 年 7 月から 3 か月ごと）と、町名・条丁目別の年齢（5 歳階級）別人口（1998 年から毎年 10 月 1 日現在）を持ちます。出典は DATA-SMART CITY SAPPORO（札幌市、CC BY 4.0）です。
 topics:
 - 人口
 - 世帯
@@ -18,4 +18,4 @@ schemas:
 - name: stats
   title: 世帯と人口
 description_en: >-
-  The stats schema has the number of households and the population by town and chome (every three months since October 1998) and the population by 5-year age group, town and chome (as of October 1 of each year since 1998). The source is DATA-SMART CITY SAPPORO of Sapporo City (CC BY 4.0).
+  The stats schema has the number of households and the population by town and chome (April and October from October 1998 to April 2003, and every three months since July 2003) and the population by 5-year age group, town and chome (as of October 1 of each year since 1998). The source is DATA-SMART CITY SAPPORO of Sapporo City (CC BY 4.0).

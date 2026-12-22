@@ -47,30 +47,30 @@ unpivoted as (
     unpivot include nulls (population for age_key in (population_total, age_0_4, age_5_9, age_10_14, age_15_19, age_20_24, age_25_29, age_30_34, age_35_39, age_40_44, age_45_49, age_50_54, age_55_59, age_60_64, age_65_69, age_70_74, age_75_79, age_80_84, age_85_89, age_90_94, age_95_99, age_100_plus))
 ),
 
-age_groups(age_key, age_group, age_order) as (
+age_groups(age_key, age_group, age_from, age_to) as (
     values
-    ('population_total', '総数', 0),
-    ('age_0_4', '0～4歳', 1),
-    ('age_5_9', '5～9歳', 2),
-    ('age_10_14', '10～14歳', 3),
-    ('age_15_19', '15～19歳', 4),
-    ('age_20_24', '20～24歳', 5),
-    ('age_25_29', '25～29歳', 6),
-    ('age_30_34', '30～34歳', 7),
-    ('age_35_39', '35～39歳', 8),
-    ('age_40_44', '40～44歳', 9),
-    ('age_45_49', '45～49歳', 10),
-    ('age_50_54', '50～54歳', 11),
-    ('age_55_59', '55～59歳', 12),
-    ('age_60_64', '60～64歳', 13),
-    ('age_65_69', '65～69歳', 14),
-    ('age_70_74', '70～74歳', 15),
-    ('age_75_79', '75～79歳', 16),
-    ('age_80_84', '80～84歳', 17),
-    ('age_85_89', '85～89歳', 18),
-    ('age_90_94', '90～94歳', 19),
-    ('age_95_99', '95～99歳', 20),
-    ('age_100_plus', '100歳以上', 21)
+    ('population_total', '総数', null::integer, null::integer),
+    ('age_0_4', '0～4歳', 0, 4),
+    ('age_5_9', '5～9歳', 5, 9),
+    ('age_10_14', '10～14歳', 10, 14),
+    ('age_15_19', '15～19歳', 15, 19),
+    ('age_20_24', '20～24歳', 20, 24),
+    ('age_25_29', '25～29歳', 25, 29),
+    ('age_30_34', '30～34歳', 30, 34),
+    ('age_35_39', '35～39歳', 35, 39),
+    ('age_40_44', '40～44歳', 40, 44),
+    ('age_45_49', '45～49歳', 45, 49),
+    ('age_50_54', '50～54歳', 50, 54),
+    ('age_55_59', '55～59歳', 55, 59),
+    ('age_60_64', '60～64歳', 60, 64),
+    ('age_65_69', '65～69歳', 65, 69),
+    ('age_70_74', '70～74歳', 70, 74),
+    ('age_75_79', '75～79歳', 75, 79),
+    ('age_80_84', '80～84歳', 80, 84),
+    ('age_85_89', '85～89歳', 85, 89),
+    ('age_90_94', '90～94歳', 90, 94),
+    ('age_95_99', '95～99歳', 95, 99),
+    ('age_100_plus', '100歳以上', 100, null::integer)
 )
 
 select
@@ -81,7 +81,9 @@ select
     l.row_type,
     l.street_address,
     a.age_group,
-    l.population,
+    a.age_from,
+    a.age_to,
+    l.population as population_total,
     l.source_url
 from unpivoted as l
 inner join age_groups as a on a.age_key = l.age_key

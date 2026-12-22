@@ -7,11 +7,11 @@ with by_group as (
         as_of_date,
         city_code,
         age_group,
-        max(population) filter (where row_type = '区') as ward,
-        max(population) filter (where row_type = '市') as city,
+        max(population_total) filter (where row_type = '区') as ward,
+        max(population_total) filter (where row_type = '市') as city,
         count(*) filter (where row_type = '区') as ward_rows,
-        sum(population) filter (where row_type = '町丁目') as towns,
-        count(*) filter (where row_type = '町丁目' and population is null) as town_nulls
+        sum(population_total) filter (where row_type = '町丁目') as towns,
+        count(*) filter (where row_type = '町丁目' and population_total is null) as town_nulls
     from {{ ref('town_population_by_age') }}
     where row_type in ('区', '市', '町丁目')
     group by as_of_date, city_code, age_group

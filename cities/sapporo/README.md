@@ -35,7 +35,7 @@
 出典は札幌市「[町名、条丁目別年齢（5歳階級）別人口（住民基本台帳人口）](https://ckan.pf-sapporo.jp/dataset/juuki_9)」で、利用条件は[クリエイティブ・コモンズ 表示 4.0 国際](https://creativecommons.org/licenses/by/4.0/deed.ja)です。
 
 - 1998 年から最新年まで、毎年 10 月 1 日現在の値です。`as_of_date` と `year` は `town_population` と同じです
-- 1 行が原典の市・区・町丁目の 1 行と年齢階級で、`age_group` に総数と 5 歳階級（0～4 歳から 95～99 歳、100 歳以上）の 22 行が付きます。原典の年少人口・生産年齢人口・老年人口は 5 歳階級の和なので取り込みません。男女別の人口は原典にありません
+- 1 行が原典の市・区・町丁目の 1 行と年齢階級で、`age_group` に総数と 5 歳階級（「0～4歳」から「95～99歳」、「100歳以上」。全角の波ダッシュ）の 22 行が付きます。`age_from` と `age_to` は年齢の下限と上限（整数）で、「100歳以上」は `age_to` が NULL、総数は両方 NULL です。人口の列は `population_total` です。原典の年少人口・生産年齢人口・老年人口は 5 歳階級の和なので取り込みません。男女別の人口は原典にありません
 - `row_type` は 市・区・町丁目で、`city_code` と `street_address` は `town_population` と同じです。町小計の行は原典にありません
 - 原典が「x」とする 5 歳階級は、秘匿として NULL にします。「x」の行は 5 歳階級がすべて「x」で、総数だけがあります。「-」は該当者がいないので 0 です。区の 5 歳階級の値には秘匿の行の人数が入るので、町丁目の和より大きくなることがあります
 - 5 歳階級の和が総数と一致すること（`tests/stats_town_population_by_age_sum.sql`）、町丁目の和が区の行と、区の行の和が市の行と一致すること（`tests/stats_town_population_by_age_total.sql`）、各年・各区がそろうこと（`tests/stats_town_population_by_age_coverage.sql`）、行が一意であること（`tests/stats_town_population_by_age_unique.sql`）を検査します。町丁目の総数は、同じ時点の `town_population` の人口と全時点・全行で一致します（`tests/stats_town_population_by_age_match.sql`）。例外はありません

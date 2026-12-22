@@ -8,7 +8,9 @@ select
     row_type,
     street_address,
     age_group,
-    population,
+    age_from,
+    age_to,
+    population_total,
     source_url
 from {{ ref('stg_town_population_by_age') }}
-order by as_of_date, row_order, case when age_group = '総数' then 0 else try_cast(regexp_extract(age_group, '^[0-9]+') as integer) + 1 end
+order by as_of_date, row_order, age_from nulls first

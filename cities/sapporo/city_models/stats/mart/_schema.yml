@@ -37,5 +37,7 @@ models:
       - name: age_group
         data_tests:
           - not_null
-      - name: population
+      - name: age_from
+      - name: age_to
+      - name: population_total
       - name: source_url
