@@ -161,8 +161,40 @@ def copy_rules(con: duckdb.DuckDBPyConnection) -> None:
     con.execute(f"COPY readability_rule_definition TO '{BUILD}/readability_rule_definition.parquet' (FORMAT parquet)")
 
 
+ATTEMPTS = 3
+
+
+def copy_city(con: duckdb.DuckDBPyConnection, dataset: str) -> str | None:
+    """Copy a municipality's checks tables into an in-memory database and detach the published one.
+    Returns the local database's name, or None when the city is not read. A city pushed while it is
+    read changes its metadata file and DuckDB stops on the new ETag: that city is read again."""
+    local = f"{dataset}__local"
+    for attempt in range(1, ATTEMPTS + 1):
+        if not attach(con, dataset):
+            return None
+        try:
+            con.execute(f"ATTACH ':memory:' AS {local}")
+            con.execute(f"CREATE SCHEMA {local}.checks")
+            for (table,) in con.execute(
+                "SELECT table_name FROM duckdb_tables() WHERE database_name = ? AND schema_name = 'checks'"
+                " AND table_name IN (SELECT unnest(?))",
+                [dataset, ["coverage", "issue", "source", *FILE_CHECKS]],
+            ).fetchall():
+                con.execute(f"CREATE TABLE {local}.checks.{table} AS SELECT * FROM {dataset}.checks.{table}")
+            return local
+        except duckdb.HTTPException as e:
+            con.execute(f"DETACH DATABASE IF EXISTS {local}")
+            if attempt == ATTEMPTS or "ETag" not in str(e):
+                raise
+            log.warning("%s: changed while read, reading again (%d/%d)", dataset, attempt, ATTEMPTS)
+        finally:
+            con.execute(f"DETACH {dataset}")
+    return None
+
+
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
-    cities = [m["dataset"] for m in registry.targets() if attach(con, m["dataset"])]
+    # Each city is copied and detached at once: a city pushed during the long read rereads only itself
+    cities = [local for m in registry.targets() if (local := copy_city(con, m["dataset"]))]
     tables = ("coverage", "issue", "source")
     columns = published.columns(con, "checks", tables)
     for table in tables:

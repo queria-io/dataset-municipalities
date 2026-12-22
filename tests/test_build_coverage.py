@@ -27,6 +27,9 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
 
     with duckdb.connect() as con:
         copy_cities(con)
+        # Each city is copied and its published catalog detached at once
+        attached = {name for (name,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}
+        assert not attached & {"legacy", "current"}
         for table in tables:
             result = con.execute(
                 "SELECT * FROM read_parquet(?) ORDER BY local_government_code",
