@@ -346,7 +346,7 @@ def test_record_has_the_standard_keys_and_text_numbers():
         "year": "2023",
         "as_of_date": "2023-09-30",
         "row_order": 0,
-        "city_code": "40137",
+        "city_code": "40135",
         "city_and_county": "西区",
         "row_type": "町丁",
         "street_address": "大字今津",

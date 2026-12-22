@@ -36,7 +36,7 @@ from dated
 where dated_ward_rows > 0
     and (as_of_date, city_code) not in (
         (date '2005-02-28', '40134'),
-        (date '2005-05-31', '40137'),
+        (date '2005-05-31', '40135'),
         (date '2007-04-30', '40131'),
         (date '2007-04-30', '40133'),
         (date '2008-12-31', '40132'),
