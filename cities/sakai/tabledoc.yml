@@ -64,6 +64,10 @@ sources:
   url: https://www.city.sakai.lg.jp/shisei/gyosei/open_data/index.files/riyoukiyaku210121.pdf
 update_frequency: monthly
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: stats
   title: 世帯と人口
 - name: checks

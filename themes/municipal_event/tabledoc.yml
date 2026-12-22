@@ -23,3 +23,8 @@ topics:
 language: ja
 licenses:
 - CC-BY-4.0
+schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments

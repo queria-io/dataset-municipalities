@@ -66,6 +66,10 @@ temporal_coverage:
   start: '2003-04-01'
   end: null
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: city
   title: 市の HP のオープンデータ
   description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）
