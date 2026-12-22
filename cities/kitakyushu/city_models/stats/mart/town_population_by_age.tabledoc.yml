@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口（住民基本台帳）
+  en: Population by town and age group (resident register)
+description:
+  ja: |-
+    北九州市の「各月町・世帯・男女・年齢別」の年齢（5 歳階級）別人口です。住民基本台帳による町丁字ごとの人口で、1989 年 9 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の区の合計または町丁の、1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。時点と `year` は `town_population` と同じです。年ごとに 1 時点に絞るときは `as_of_date` で選んでください
+
+    - 区の合計の行（`row_type = '区'`）と町丁の行（`row_type = '町丁'`）を含みます。原典の 1989 年 9 月末と 1990 年 9 月末のファイルには区の合計の行が無く、この 2 時点は町丁の行だけです
+    - `age_group` は、`総数`（`age_from` と `age_to` が NULL）、`0～4歳`（原典の「5歳未満」）から `80～84歳` の 5 歳階級（`age_from` と `age_to` は階級の下限と上限）、`85歳以上`（`age_to` が NULL）、`年齢不詳`（`age_from` と `age_to` が NULL）の 20 行です。階級は全時点で同じです。男女別の年齢別人口は原典にありません。`総数` の人口は `town_population` の人口と一致します
+    - 個人情報保護のため、世帯数が少ない町丁（原典の説明では、2004 年 9 月末以前は 2 以下、以降は 3 以下）と、それとの関連で選ばれた町丁は、年齢階級（`0～4歳` から `85歳以上`）が原典で X になり、NULL です。`総数` は NULL になりません。`年齢不詳` は、秘匿された町丁でも数値のことがあります（1989 年 9 月末の 2 町丁（徳吉南四丁目、大字大蔵）は、秘匿されていないのに NULL です）。秘匿された町丁の人口は近隣の町丁に合算されず、区の合計の行の年齢には含まれます。区の合計の行の年齢の和は、秘匿されていない町丁の年齢の和に、秘匿された町丁の総数を足したものと一致します（1991 年 9 月末の八幡西区を除く）。秘匿された町丁は、1989 年 9 月末の 16 から 2007 年 3 月末の 47 の間です
+    - 秘匿されていない町丁の、年齢の和（`年齢不詳` を含む）は総数と一致します。例外は原典の 1989〜1991 年 9 月末の 15 町丁と、1991 年 9 月末の八幡西区の区の合計の行で、差は -100 から 30 です（`tests/stats_town_population_by_age_sum.sql` に時点・町丁・差を列挙）
+    - 町丁の名前は `town_population` と同じにそろえています。区の合計の行の `street_address` は NULL です
+    - 人口の基準は、2012 年 7 月の住民基本台帳法の改正まで、外国人を含まない住民基本台帳の登録人口です。2013 年 3 月末から外国人住民を含みます
+  en: |-
+    The age (five-year group) part of the "Households, Population by Sex and Age by Town" published by Kitakyushu City. It has the population of each town from the resident register, from September 1989 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is one age group of the total of one ward or of one town at one point in time, with the URL of the source file. The points and `year` are the same as `town_population`. To keep one point per year, choose with `as_of_date`
+
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁'`). The source files of September 1989 and September 1990 have no ward total row, so these two points have town rows only
+    - `age_group` has 20 rows: `総数` (`age_from` and `age_to` are NULL), the five-year groups from `0～4歳` (「5歳未満」 in the source) to `80～84歳` (`age_from` and `age_to` are the lower and upper limits), `85歳以上` (`age_to` is NULL), and `年齢不詳` (`age_from` and `age_to` are NULL). The groups are the same at all points. The source has no age data by sex. The population of `総数` equals the population of `town_population`
+    - For privacy, a town with few households (2 or fewer until September 2004 and 3 or fewer after that, as the source explains), and the towns chosen in relation to it, have X in the age groups (`0～4歳` to `85歳以上`) in the source, which are NULL. `総数` is never NULL. `年齢不詳` can be a number even in a suppressed town (two towns of September 1989 (徳吉南四丁目 and 大字大蔵) are NULL although they are not suppressed). The population of a suppressed town is not added to a neighboring town, and is included in the ages of the ward total row. The sum of the ages of the ward total row equals the sum of the ages of the towns that are not suppressed plus the `総数` of the suppressed towns (except Yahatanishi-ku in September 1991). The suppressed towns number from 16 in September 1989 to 47 in March 2007
+    - For a town that is not suppressed, the sum of the ages (including `年齢不詳`) equals `総数`. The exceptions are 15 towns of September 1989 to 1991 in the source and the ward total row of Yahatanishi-ku in September 1991, with differences from -100 to 30 (listed with the point, town and difference in `tests/stats_town_population_by_age_sum.sql`)
+    - Town names are the same as in `town_population`. The `street_address` of a ward total row is NULL
+    - The population excludes foreign nationals (the registered population of the resident register) until the amendment of the Basic Resident Register Act in July 2012. It includes foreign residents from the end of March 2013
+topics:
+  - 福岡県
+  - 北九州市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の区の合計の行または町丁の順番（1 から）。同じ行の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 80～84歳 の 5 歳階級（全角の「～」）/ 85歳以上 / 年齢不詳
+  - name: age_from
+    title: 年齢（下限）
+    description: 年齢階級の下限（歳）。総数と年齢不詳は NULL
+  - name: age_to
+    title: 年齢（上限）
+    description: 年齢階級の上限（歳）。85歳以上、総数、年齢不詳は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された町丁の年齢階級（0～4歳 から 85歳以上）は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL（区ごとのファイル）

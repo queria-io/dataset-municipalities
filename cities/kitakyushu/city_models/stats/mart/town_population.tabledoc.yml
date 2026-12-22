@@ -1,0 +1,74 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    北九州市の「各月町・世帯・男女・年齢別」です。住民基本台帳による町丁字ごとの世帯数と男女別人口で、1989 年 9 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の区の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 時点は、1999 年までが 9 月末、2000 年からが 3 月末、これに最新の時点（3 月末または 9 月末）が加わります。原典は毎年 3 月末と 9 月末（1999 年までは 9 月末だけ）に公開され、`as_of_date` は原典の日付です
+    - `year` は `as_of_date` の年です。1989〜1998 年の時点は前年 9 月末で、翌年の 1 月 1 日に最も近い時点なので、`year` は 1 月 1 日に最も近い時点の年と 1 年ずれます（1999 年の `year` はありません）。2000 年からの `year` は、その年の 3 月末です。最新の時点が 9 月末のときは、その年の `year` に 3 月末と 9 月末の 2 時点があります。年ごとに 1 時点に絞るときは `as_of_date` で選んでください
+    - 区の合計の行（`row_type = '区'`）と町丁の行（`row_type = '町丁'`）を含みます。町丁だけを見るときは `row_type = '町丁'` で絞ってください。時点・区ごとに、町丁の行の和（人口・男・女）は区の合計の行と一致し、世帯数も 1991 年 9 月末から一致します
+    - 原典の 1989 年 9 月末と 1990 年 9 月末のファイルには区の合計の行がありません。この 2 時点の区の合計の行は、「各月年齢・区・男女別」の総数・男・女（町丁の和と一致）で補い、世帯数は NULL、`source_url` は「各月年齢・区・男女別」のファイルです
+    - 丁目は町丁の名前に含まれます（旧門司一丁目）。親の町の行はありません。名前は、空白を除き、数字を半角にそろえています。「ケ」など、ほかの表記は原典のままです。同じ名前が別の区にある町丁があります（大字畑など）ので、区（`city_code`）と合わせて使ってください。町丁のコードは含みません
+    - 世帯数と人口は秘匿されません。年齢別の秘匿は `town_population_by_age` を見てください
+    - 人口の基準は、2012 年 7 月の住民基本台帳法の改正まで、外国人を含まない住民基本台帳の登録人口です。2012 年 3 月末までの時点は外国人を含みません。2013 年 3 月末から外国人住民を含みます
+  en: |-
+    The "Households, Population by Sex and Age by Town" published by Kitakyushu City. It has the number of households and the population by sex of each town (cho and chome) from the resident register, from September 1989 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total row of one ward or one town at one point in time, with the URL of the source file.
+
+    - The points are the end of September until 1999 and the end of March from 2000, plus the latest point (the end of March or September). The source is published at the end of March and September every year (only September until 1999), and `as_of_date` is the date of the source
+    - `year` is the year of `as_of_date`. A point of 1989-1998 is the end of September of the previous year, the nearest to January 1 of the next year, so its `year` is one year earlier than the year of the January 1 it is nearest to (there is no `year` 1999). From 2000, `year` is the year of the end of March. When the latest point is the end of September, that `year` has two points, the end of March and the end of September. To keep one point per year, choose with `as_of_date`
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁'`). To look at towns only, filter with `row_type = '町丁'`. For every point and ward, the sum of the town rows (population, male and female) equals the ward total row, and so do the households from September 1991
+    - The source files of September 1989 and September 1990 have no ward total row. The ward total rows of these two points are filled with the total, male and female of "Population by Age, Ward and Sex" (equal to the sum of the towns), the households are NULL, and `source_url` is the file of "Population by Age, Ward and Sex"
+    - The chome is part of the town name (旧門司一丁目). There are no parent rows. Spaces are removed and digits are half-width in names. Other spellings, such as 「ケ」, are as in the source. Some names exist in two wards (大字畑 and others), so use them with the ward (`city_code`). Town codes are not included
+    - The households and the population are not suppressed. For the suppression of the ages, see `town_population_by_age`
+    - The population excludes foreign nationals (the registered population of the resident register) until the amendment of the Basic Resident Register Act in July 2012. The points until the end of March 2012 exclude foreign nationals, and those from the end of March 2013 include foreign residents
+topics:
+  - 福岡県
+  - 北九州市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - age-ward
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。1989 年 9 月末と 1990 年 9 月末の区の合計の行は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL（区ごとのファイル）。1989 年 9 月末と 1990 年 9 月末の区の合計の行は「各月年齢・区・男女別」のファイル
