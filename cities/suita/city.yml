@@ -1,0 +1,24 @@
+# 吹田市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口（2013 年 1 月末から）、町丁別・年齢（5 歳階級）別人口（2012 年 3 月末から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は吹田市の「毎月末町丁別人口・世帯数」と「町丁別・年齢別人口（5歳刻み）、世帯数」で、クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 毎月末町丁別人口・世帯数（吹田市）
+  url: https://www.city.suita.osaka.jp/shisei/1019075/1019077/1005432.html
+- id: town-population-by-age
+  title: 町丁別・年齢別人口（5歳刻み）、世帯数（吹田市）
+  url: https://www.city.suita.osaka.jp/shisei/1019075/1019077/1005453.html
+- id: license
+  title: クリエイティブ・コモンズ 表示 4.0 国際 ライセンス
+  url: https://creativecommons.org/licenses/by/4.0/deed.ja
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex by town (since January 2013), and the population by town and five-year age group (since March 2012), at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town at the End of Each Month" and "Population by Town and Age (five-year groups) and Households" of Suita City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
