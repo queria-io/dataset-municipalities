@@ -5,15 +5,15 @@
 org: UtdeFTavkHfI94t2
 tables:
   population:
-    population_by_town_quarterly: {title: 渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）, items: [3860ac613dfb4fddaa8f81c8828d4274]}
-    population_quarterly: {title: 渋谷区の人口（四半期ごと）, items: [56a99dc2aa64413d92610e00d8ba98ba]}
-    population_by_town: {title: 渋谷区の人口（町丁目別）, items: [5a7c5de295124a1da2a0d978549e962c]}
-    population_by_age_group: {title: 渋谷区の人口（年齢生産区分別）, items: [5753932a2a18441dbbc7008cf7ac100d]}
-    population_by_10_year_age: {title: 渋谷区の人口（10歳階級別）, items: [cffce26ea1ef4d119813d3bc3b2ceed2]}
+    by_town_quarterly: {title: 渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）, items: [3860ac613dfb4fddaa8f81c8828d4274]}
+    quarterly: {title: 渋谷区の人口（四半期ごと）, items: [56a99dc2aa64413d92610e00d8ba98ba]}
+    by_town: {title: 渋谷区の人口（町丁目別）, items: [5a7c5de295124a1da2a0d978549e962c]}
+    by_age_group: {title: 渋谷区の人口（年齢生産区分別）, items: [5753932a2a18441dbbc7008cf7ac100d]}
+    by_10_year_age: {title: 渋谷区の人口（10歳階級別）, items: [cffce26ea1ef4d119813d3bc3b2ceed2]}
     households_by_town_quarterly: {title: 渋谷区の世帯数（町丁目・住民種別・四半期ごと）, items: [1ec45d0cdd304b239d34d730bf6ce3bb]}
     households_by_town: {title: 渋谷区の世帯数（町丁目・四半期ごと）, items: [a3eb76b760c74002a7eeaa4ed1d1976f]}
-    population_distribution_map: {title: 人口分布（町丁目の地図）, items: [1bc683d469e54af1a77c7c52e866a16a], same: [d03b0f46b9d144218e838f5f74673025, 13ff7b513923489c90401288acbbccfc]}
-    population_by_age_map: {title: 年齢別人口（町丁目の地図）, items: [91807329a9f149588cc30c96f4d4d4a6], same: [52700af0b2304f75903eff9ff48e86cc, be55e88e90784be4bd68e528df107716]}
+    distribution_map: {title: 人口分布（町丁目の地図）, items: [1bc683d469e54af1a77c7c52e866a16a], same: [d03b0f46b9d144218e838f5f74673025, 13ff7b513923489c90401288acbbccfc]}
+    by_age_map: {title: 年齢別人口（町丁目の地図）, items: [91807329a9f149588cc30c96f4d4d4a6], same: [52700af0b2304f75903eff9ff48e86cc, be55e88e90784be4bd68e528df107716]}
     working_age_population_map: {title: 国勢調査 生産年齢人口（町丁目の地図）, items: [12f13570eb724e1899d2591b5cbb6667]}
     daytime_population_census_2015: {title: 平成27年国勢調査 昼間人口・夜間人口（町丁目の地図）, items: [eb339c0eca5142b58e57623b3813cdef], same: [baae281282d64e1da94ada0cefea93c1]}
   people_flow:
@@ -37,7 +37,7 @@ tables:
     medical_institution_counts: {title: 医療機関等の数, items: [4fe540c4fd7841b2bcae364eecf1c7e4]}
     cancer_screening_rates: {title: がん検診受診率, items: [6990c7e93c304ed9a254e0164f34e7fe]}
     home_care_consultations: {title: 在宅医療相談窓口相談件数, items: [f3fb2d69d49043ae933e92240daadf33]}
-    health_survey_2022:
+    survey_2022:
       title: 令和4年度 渋谷区健康づくり区民意識調査 集計表
       items: [e31923c52f77402ca75fadfac9c40be5]
       columns:
@@ -47,7 +47,7 @@ tables:
         問6_身長_体重_身長_5cm刻み_切り捨て__: q6_height_cm
         問6_身長_体重_体重_5kg刻み_切り捨て__: q6_weight_kg
         問25__お酒の量_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_: q25_amount
-    health_survey_2022_choices: {title: 令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧, items: [c56d1dc3211548499e352eca01611019]}
+    survey_2022_choices: {title: 令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧, items: [c56d1dc3211548499e352eca01611019]}
     nhi_insured_persons: {title: 国民健康保険 被保険者数, items: [e1e259651bdd4c519a99ba941e1aab82]}
     nhi_medical_costs_by_disease: {title: 国民健康保険 疾病別医療費, items: [baaef1addba441f998dee3c562bfec35]}
     nhi_deaths_by_cause: {title: 国民健康保険 主な死因別にみた死亡数, items: [8c8449c4ae59407798b1441572b08a0d]}
@@ -73,8 +73,8 @@ tables:
     childbirth_grants: {title: ハッピーマザー出産助成金支給件数・支給額, items: [7c8252fe651e48a7a29c22aebf80ca58]}
   childcare:
     nursery_facilities: {title: 保育施設一覧, items: [bb99d37082724b8a8caf16879fa0c980]}
-    childcare_facilities: {title: 子育て関連施設一覧＆ひろば, items: [452e85ac40a545478c8d1cec54a171b3]}
-    childcare_facility_users: {title: 子育て関連施設の利用状況, items: [b58e72bd300d4cd28f114eb41872e326]}
+    facilities: {title: 子育て関連施設一覧＆ひろば, items: [452e85ac40a545478c8d1cec54a171b3]}
+    facility_users: {title: 子育て関連施設の利用状況, items: [b58e72bd300d4cd28f114eb41872e326]}
     waitlisted_children: {title: 待機児童数, items: [12e4c0d2941f4f409c84384cacc23101]}
     neuvola_usage: {title: ネウボラ利用状況, items: [f5669378e9114eeaad30e6c35b1b80fe]}
     neuvola_survey: {title: ネウボラアンケート, items: [c2dc7270564a49a5a461957c3bebe637]}
@@ -116,7 +116,7 @@ tables:
     abandoned_bicycle_storage_parking: {title: 放置自転車集積場と駐輪場の対応表, items: [b07ab4dd1c7f4269b9829fa719a6d9ac]}
     car_parking: {title: 公共の自動車駐車場一覧, items: [a7fc7817d7044654b98130fab8deea41]}
   facilities:
-    facilities_and_offices: {title: 渋谷区の施設・事業所, items: [7b6a2843c05a44038c8970652270ac42]}
+    offices_and_facilities: {title: 渋谷区の施設・事業所, items: [7b6a2843c05a44038c8970652270ac42]}
     facility_activities: {title: 渋谷区の公共施設利用可能種目, items: [372dcb0e75814484952d5158fbc7f83a]}
     parks: {title: 公園一覧, items: [992a844b724d43f3a5fd39b30bce5d5c]}
     public_toilets: {title: 公衆トイレ一覧, items: [648215e717374187a1c6d9ce3a7d7a10]}
