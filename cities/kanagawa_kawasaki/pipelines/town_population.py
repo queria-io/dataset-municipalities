@@ -8,7 +8,7 @@
 - 「町丁別年齢別人口」: 同じ時点ごとのページに、町丁ごとの年齢（各歳・5歳階級）別・男女別の人口がある（1998年12月から）。
   年によって、管区（区役所・支所・出張所）ごとの Excel、区ごとの Excel、全区を1ファイルにまとめた Excel に分かれる。
 
-型変換は dbt 側で行う。公開済みの時点にも訂正が入りうるため、直近 REFRESH_YEARS 年分は毎回取得し直し、
+取り込む時点は、各年の1月1日に最も近い時点と最新の時点だけ（_select_points）。型変換は dbt 側で行う。公開済みの時点にも訂正が入りうるため、直近 REFRESH_YEARS 年分は毎回取得し直し、
 それより古い時点は取得済みのファイルを使う。
 
 データソース: 川崎市 統計情報 人口・世帯数
@@ -221,13 +221,11 @@ def _number(value) -> str:
     return text
 
 
-_FULLWIDTH_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
-
-
 def _town_name(value) -> str:
-    """町丁の名前。空白を除き、数字は全角、「ヶ」は「ケ」にそろえる。
-    原典は年によって「木月1丁目」と「木月１丁目」、1996〜1997年だけ「梶ヶ谷」と「梶ケ谷」のように書き分けるため、同じ町丁を同じ名前にする。"""
-    return _compact(value).translate(_FULLWIDTH_DIGITS).replace("ヶ", "ケ")
+    """町丁の名前。空白を除き、NFKC で数字を半角にそろえる。
+    原典は年によって「木月1丁目」と「木月１丁目」のように全角と半角を書き分けるため、同じ町丁を同じ名前にする。
+    「ヶ」と「ケ」の違いなど、ほかの表記は原典のまま残す。"""
+    return unicodedata.normalize("NFKC", _compact(value))
 
 
 def _blank(value) -> bool:
@@ -475,12 +473,26 @@ def _band(label) -> tuple[int, int | None] | None:
     return (low, high) if high == low + 4 else None
 
 
+_CODE_RE = re.compile(r"^\d+(?:[・･]\d+)*$")
+
+
+def _head_code(cell) -> int | None:
+    """ブロックの先頭の行のコード。数値のほか、2005年3月末から2008年3月末の中原区の木月住吉町は「30025・30085」（2つのコードを中黒でつないだ文字列）。
+    つないだコードは、最初のコードを使う。"""
+    if isinstance(cell, bool):
+        return None
+    if isinstance(cell, (int, float)):
+        return int(cell)
+    if isinstance(cell, str) and _CODE_RE.match(cell.strip()):
+        return int(re.split(r"[・･]", cell.strip())[0])
+    return None
+
+
 def _is_head(row: list) -> bool:
     """町丁（区・管区）ごとのブロックの先頭の行。[コード, 名前, '', ''...]。各歳の行は2列目が数値なので当たらない。"""
     cells = list(row) + [None] * (4 - len(row))
     return (
-        isinstance(cells[0], (int, float))
-        and not isinstance(cells[0], bool)
+        _head_code(cells[0]) is not None
         and isinstance(cells[1], str)
         and cells[1].strip() != ""
         and _blank(cells[2])
@@ -522,9 +534,12 @@ def _age_blocks(rows: list[list]):
     while index < len(rows):
         row = rows[index]
         if not _is_head(row):
+            # 先頭の行が読めないまま見出しの行（「年齢」）に当たったら、ブロックを読み落とすので止める
+            if _compact(row[0] if row else None) == "年齢":
+                raise ValueError(f"ブロックの先頭の行が読めません: {rows[index - 1][:4] if index else None}")
             index += 1
             continue
-        code, name = int(row[0]), _town_name(row[1])
+        code, name = _head_code(row[0]), _town_name(row[1])
         where = f"{name}({code})"
         groups, total, unknown = {}, None, None
         index += 1
@@ -580,7 +595,9 @@ def _modern_age_blocks(sheet: list[list]) -> list[dict]:
             raise ValueError(f"区として読めません: {ward!r}")
         key = (kind, ward, row[col["町丁コード"]])
         name = ward if kind == 1 else _town_name(row[col["町丁名"]])
-        block = blocks.setdefault(key, {"ward": ward, "level": "ward" if kind == 1 else "town", "name": name, "ages": {}})
+        block = blocks.setdefault(
+            key, {"ward": ward, "level": "ward" if kind == 1 else "town", "name": name, "code": row[col["町丁コード"]], "ages": {}}
+        )
         age = int(row[col["年齢"]])
         if age in block["ages"]:
             raise ValueError(f"{name}: {age}歳が2行あります")
@@ -640,11 +657,26 @@ def _age_records(as_of: date, blocks: dict[tuple, dict], urls: dict[tuple, str])
     return records
 
 
+def _add_blocks(first: dict, second: dict) -> dict:
+    """同じ名前の2つのブロックを足す。秘匿（None）が1つでもある値は None。"""
+    unknown = [value for value in (first["unknown"], second["unknown"]) if value is not None]
+    return {
+        **first,
+        "groups": {band: tuple(_sum(pair) for pair in zip(first["groups"][band], second["groups"][band])) for band in first["groups"]},
+        "unknown": tuple(_sum(pair) for pair in zip(*unknown)) if unknown else None,
+        "total": tuple(_sum(pair) for pair in zip(first["total"], second["total"])),
+    }
+
+
 def _parse_age_point(files) -> tuple[dict[tuple, dict], dict[tuple, str]]:
-    """時点の Excel から、区・町丁のブロックを (区, 級, 名前, 通し番号) -> ブロック に集める。同じ区・町丁が複数のファイルにあれば、先に読んだほうを使う。"""
+    """時点の Excel から、区・町丁のブロックを (区, 級, 名前, 通し番号) -> ブロック に集める。
+    同じコードのブロックが複数のファイルにあれば、先に読んだほうを使う。
+    名前が同じでコードが違うブロックは、同じ町丁の2つのコードなので足して1つにする
+    （2004年12月末までの中原区の木月住吉町（30025・30085）と木月伊勢町（30023・30082））。"""
     blocks: dict[tuple, dict] = {}
     urls: dict[tuple, str] = {}
     seen: set = set()
+    keys: dict[tuple, tuple] = {}
     for url, path in files:
         sheets = list(_sheets(path))
         modern = _modern_table(sheets, "3_")
@@ -655,11 +687,17 @@ def _parse_age_point(files) -> tuple[dict[tuple, dict], dict[tuple, str]]:
             for _, rows in sheets:
                 found += _legacy_blocks(rows)
         for block in found:
-            ident = (block["ward"], block["level"], block["name"])
+            # 区の合計は、区のコード（1〜7）と管区のコード（30・70）で同じ値が出るので、最初の1つだけを使う
+            ident = (block["ward"], block["level"], block["code"] if block["level"] == "town" else None)
             if ident in seen:
                 continue
             seen.add(ident)
-            key = (block["ward"], block["level"], block["name"], len(blocks))
+            name_key = (block["ward"], block["level"], block["name"])
+            if name_key in keys:
+                blocks[keys[name_key]] = _add_blocks(blocks[keys[name_key]], block)
+                continue
+            key = (*name_key, len(blocks))
+            keys[name_key] = key
             blocks[key] = block
             urls[key] = url
     wards = {block["ward"] for block in blocks.values() if block["level"] == "ward"}
@@ -726,6 +764,19 @@ _AGE_FILE_RE = re.compile(r"(?:all|cho|kawa|sai|naka|taka|miya|tama|asa)\.xlsx?$
 
 def _age_urls(urls: list[str]) -> list[str]:
     return [url for url in urls if _AGE_FILE_RE.search(url.split("?")[0]) or "tyobetsu" in url]
+
+
+def _select_points(pages: dict[date, str]) -> dict[date, str]:
+    """各年の1月1日に最も近い時点（183日以内。同じ近さなら早いほう）と、最新の時点だけにする。
+    推計では1月1日に最も近い時点しか使わず、全時点の取得は CI の時間とディスクを使いすぎるため。"""
+    selected = {}
+    for year in range(min(pages).year, max(pages).year + 2):
+        january = date(year, 1, 1)
+        nearest = min(pages, key=lambda as_of: (abs((as_of - january).days), as_of))
+        if abs((nearest - january).days) <= 183:
+            selected[nearest] = pages[nearest]
+    selected[max(pages)] = pages[max(pages)]
+    return dict(sorted(selected.items()))
 
 
 def population_points() -> dict[date, str]:
@@ -796,6 +847,7 @@ def download_town_population(dest_dir: str) -> None:
     population_pages, age_pages = population_points(), age_points()
     if not population_pages or not age_pages:
         raise RuntimeError(f"時点のページが見つかりません: {POPULATION_INDEX} {AGE_INDEX}")
+    population_pages, age_pages = _select_points(population_pages), _select_points(age_pages)
     latest = max(population_pages)
     fetcher = _Fetcher(cache, date(latest.year - REFRESH_YEARS + 1, 1, 1))
     fetched_at = datetime.now(UTC).isoformat()

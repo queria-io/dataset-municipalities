@@ -18,6 +18,7 @@ from pipelines.town_population import (
     _number,
     _parse_ward_sheet,
     _point_pages,
+    _select_points,
     _town_name,
     parse_age,
     parse_population,
@@ -53,10 +54,36 @@ def test_number_accepts_floats_text_and_the_source_marks():
         _number(1.5)
 
 
-def test_town_name_unifies_width_spaces_and_the_small_ke():
-    assert _town_name("木月1丁目\u3000\u3000") == "木月１丁目"
-    assert _town_name("梶ヶ谷２丁目") == "梶ケ谷２丁目"
+def test_town_name_removes_spaces_and_makes_digits_half_width_but_keeps_other_spellings():
+    assert _town_name("木月1丁目\u3000\u3000") == "木月1丁目"
+    assert _town_name("木月１丁目") == "木月1丁目"
     assert _town_name("王禅寺　西") == "王禅寺西"
+    # 「ヶ」と「ケ」、「祇」と「祗」の違いは原典のまま
+    assert _town_name("梶ヶ谷２丁目") == "梶ヶ谷2丁目"
+    assert _town_name("梶ケ谷2丁目") == "梶ケ谷2丁目"
+
+
+def test_select_points_keeps_the_point_nearest_to_each_january_first_and_the_latest():
+    pages = {}
+    for year in (1996, 1997, 1998):
+        pages[date(year, 3, 31)] = f"m{year}"
+        pages[date(year, 9, 30)] = f"s{year}"
+    for year in (2005, 2006):
+        for month, day in ((3, 31), (6, 30), (9, 30), (12, 31)):
+            pages[date(year, month, day)] = f"{year}{month}"
+    pages[date(2007, 3, 31)] = "2007"
+    # 1996 は 1996-03-31（90日）、1997 は 1996-09-30（93日）より 1997-03-31（89日）、1998 は 1998-03-31、1999 は 1998-09-30（93日）、
+    # 2000〜2004 は 183 日以内の時点が無いので無し、2005 は 2005-03-31、2006 は 2005-12-31、2007 は 2006-12-31。最新の 2007-03-31 も残す
+    assert list(_select_points(pages)) == [
+        date(1996, 3, 31),
+        date(1997, 3, 31),
+        date(1998, 3, 31),
+        date(1998, 9, 30),
+        date(2005, 3, 31),
+        date(2005, 12, 31),
+        date(2006, 12, 31),
+        date(2007, 3, 31),
+    ]
 
 
 def test_band_takes_five_year_bands_only():
@@ -152,12 +179,12 @@ def _all_wards(code_column=False):
 
 
 def test_parse_ward_sheet_finds_columns_by_the_header_and_cleans_names():
-    towns = [("旭町１丁目", [10, 30, 14, 16]), ("旭町２丁目", [5, 12, 6, 6])]
+    towns = [("旭町1丁目", [10, 30, 14, 16]), ("旭町2丁目", [5, 12, 6, 6])]
     rows = _parse_ward_sheet(_ward_sheet("川崎区", towns, code_column=True), "川崎区")
     assert [(r["level"], r["name"], r["values"]) for r in rows] == [
         ("ward", "川崎区", ["15", "42", "20", "22"]),
-        ("town", "旭町１丁目", ["10", "30", "14", "16"]),
-        ("town", "旭町２丁目", ["5", "12", "6", "6"]),
+        ("town", "旭町1丁目", ["10", "30", "14", "16"]),
+        ("town", "旭町2丁目", ["5", "12", "6", "6"]),
     ]
 
 
@@ -209,7 +236,7 @@ def test_parse_population_reads_seven_ward_sheets(tmp_path):
         "population_female": "22",
         "source_url": URL,
     }
-    assert rows[1]["street_address"] == "川町１丁目"
+    assert rows[1]["street_address"] == "川町1丁目"
     assert [r["row_order"] for r in rows] == list(range(1, len(rows) + 1))
 
 
@@ -361,7 +388,7 @@ def test_parse_age_orders_a_ward_total_first_and_then_its_towns_by_ward(tmp_path
         order[r["row_order"]] = (r["city_code"], r["row_type"], r["street_address"])
     assert [order[i] for i in (1, 2, 3, 4)] == [
         ("14131", "区", ""),
-        ("14131", "町丁", "旭町１丁目"),
+        ("14131", "町丁", "旭町1丁目"),
         ("14131", "町丁", "港町"),
         ("14132", "区", ""),
     ]
@@ -406,6 +433,69 @@ def test_parse_age_fails_when_a_band_is_missing(tmp_path):
     path = _write(tmp_path / "all.xlsx", sheets)
     with pytest.raises(ValueError, match="45～49歳"):
         parse_age(date(2020, 3, 31), [(URL, path)])
+
+
+def test_parse_age_reads_a_block_whose_code_is_two_codes_joined_by_a_middle_dot(tmp_path):
+    """2005年3月末から2008年3月末の中原区の木月住吉町の先頭の行は、コードが「30025・30085」の文字列。"""
+    sheets = _age_sheets()
+    block = _age_block(30025, "木月住吉町", 40)
+    block[0][0] = "30025・30085"
+    sheets["町丁"] += block
+    path = _write(tmp_path / "all.xlsx", sheets)
+    rows = parse_age(date(2005, 3, 31), [(URL, path)])
+    town = [r for r in rows if r["street_address"] == "木月住吉町"]
+    assert len(town) == 22
+    assert (town[0]["city_and_county"], town[0]["age_group"], town[0]["population_total"]) == ("中原区", "0～4歳", "81")
+
+
+def test_parse_age_stops_when_a_block_head_cannot_be_read(tmp_path):
+    sheets = _age_sheets()
+    block = _age_block(30025, "木月住吉町", 40)
+    block[0][0] = "コード不明"
+    sheets["町丁"] += block
+    path = _write(tmp_path / "all.xlsx", sheets)
+    with pytest.raises(ValueError, match="先頭の行"):
+        parse_age(date(2005, 3, 31), [(URL, path)])
+
+
+def test_parse_age_adds_the_blocks_of_one_town_that_has_two_codes(tmp_path):
+    """2004年12月末までは、木月住吉町が30025と30085の2ブロックに分かれて出る。足して1つの町丁にする。"""
+    sheets = _age_sheets()
+    sheets["町丁"] += _age_block(30025, "木月住吉町", 1) + _age_block(30085, "木月住吉町", 100)
+    path = _write(tmp_path / "all.xlsx", sheets)
+    rows = parse_age(date(2004, 12, 31), [(URL, path)])
+    town = [r for r in rows if r["street_address"] == "木月住吉町"]
+    assert len(town) == 22
+    assert next(r for r in town if r["age_group"] == "0～4歳")["population_male"] == "101"
+    assert next(r for r in town if r["age_group"] == "総数")["population_male"] == str(sum(range(0)) + 23 * 101)
+
+
+def test_parse_age_does_not_add_a_block_that_two_files_both_have(tmp_path):
+    sheets = _age_sheets()
+    first = _write(tmp_path / "a.xlsx", sheets)
+    second = _write(tmp_path / "b.xlsx", sheets)
+    once = parse_age(date(2020, 3, 31), [(URL, first)])
+    twice = parse_age(date(2020, 3, 31), [(URL, first), ("https://example.test/b.xlsx", second)])
+    assert twice == once
+
+
+def test_parse_age_keeps_a_total_when_every_band_is_suppressed(tmp_path):
+    """2025年12月末の浮島町: 階級はすべて X で、総数だけに値がある。"""
+    sheets = _age_sheets()
+    block = _age_block(10003, "浮島町", 0)
+    for row in block:
+        if not (isinstance(row[8], str) and row[8] == "合計"):
+            for i, cell in enumerate(row):
+                if isinstance(cell, (int, float)) and i % 4 != 0:
+                    row[i] = "X"
+    block[-2] = [""] * 8 + ["合計", 1, 0, 1]
+    sheets["町丁"] += block
+    path = _write(tmp_path / "all.xlsx", sheets)
+    rows = parse_age(date(2025, 12, 31), [(URL, path)])
+    town = {r["age_group"]: r for r in rows if r["street_address"] == "浮島町"}
+    assert town["0～4歳"]["population_total"] == ""
+    assert town["100歳以上"]["population_total"] == ""
+    assert (town["総数"]["population_total"], town["総数"]["population_male"], town["総数"]["population_female"]) == ("1", "1", "0")
 
 
 def _modern_age_sheet():
