@@ -43,7 +43,7 @@ SOURCES: dict[str, dict[str, tuple[str, str]]] = {
         "fire_hydrant": (f"{HP}/1005656/1017656.html", ""),
         "polling_place": (f"{HP}/shisei/senkyo/1002455.html", ""),
         # 高齢者施設一覧が同じページにある
-        "care_service": (f"{HP}/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "^jigyousyoitirann"),
+        "care_service": (f"{HP}/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "^jigyousyoitiran"),
         "nursery": (f"{HP}/kosodate/kosodate/hoikujo/1005842.html", ""),
         "private_kindergarten": (f"{HP}/shisetsu/gakko/1005665.html", ""),
         "childcare_support": (f"{HP}/kosodate/kosodate/shien/1001133.html", ""),
