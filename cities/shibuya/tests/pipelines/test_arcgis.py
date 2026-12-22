@@ -29,3 +29,10 @@ def test_each_item_goes_to_one_table():
              for i in spec["items"] + spec.get("same", [])]
     assert len(items) == len(set(items)) == len(targets(conf))
     assert not set(items) & set(conf.get("skip", {}))
+
+
+def test_table_names_are_the_published_names():
+    # 公開時に表の名前の頭のスキーマ名は外れるので、arcgis.yml にはその後の名前を書く
+    conf = config()
+    assert not [f"{schema}.{table}" for schema, tables in conf["tables"].items()
+                for table in tables if table.startswith(f"{schema}_")]
