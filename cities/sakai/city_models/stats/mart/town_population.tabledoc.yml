@@ -8,7 +8,7 @@ description:
 
     - `row_type` は `区`（区の合計）、`町丁目`、`丁目` の 3 種類です。区の合計の行は `street_address` が NULL です
     - `町丁目` の行は、丁目に分けない町の行と、丁目に分けた町の合計の行です。丁目に分けた町の合計の行の直後に、その町の `丁目` の行（浅香山町1丁、北余部西1丁目）が続き、丁目の行の和が合計の行と一致します。町の合計の行の町名は、丁目の行の名前の番号を除いたものです。丁目の番号は付き、番は含みません。丁目の呼び方は町ごとに「丁」か「丁目」で、原典のままです
-    - 丁目に入らない人口を持つ町（日置荘北町・日置荘西町・深阪・船堂町・蔵前町）は、その人口を `日置荘北町(丁目なし)` のような名前の `丁目` の行で持ちます。町の合計の行は、この行と番号の付いた丁目の行の和です。どの時点にどの町があるかは時点によって違います
+    - 丁目に入らない人口を持つ町（日置荘北町など）は、その人口を `日置荘北町(丁目なし)` のような名前の `丁目` の行で持ちます。町の合計の行は、この行と番号の付いた丁目の行の和です。どの時点にどの町があるかは時点によって違います
     - 東上野芝町（1丁は堺区、2丁は北区）と築港新町3丁（西区）は、2011 年 12 月末までの時点（築港新町3丁は 2007 年 12 月末から）で、町の合計の行が原典に無く、町丁目の行 1 行ずつです（`東上野芝町1丁`）。この行は `row_type = '町丁目'` で、町丁目の行の和に入ります
     - 時点・区ごとに、`町丁目` の行の和（世帯数・人口・男・女）は区の合計の行と一致します。秘匿はありません。人口が 0 の町丁は原典に行が無く、このテーブルにもありません
     - 町丁の名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。2006 年 1 月末の美原区の町丁の名前は「美原町」で始まります（美原町阿弥）。2006 年 12 月末からは付きません（阿弥）
@@ -19,7 +19,7 @@ description:
 
     - `row_type` is `区` (ward total), `町丁目` or `丁目`. The ward total row has a NULL `street_address`
     - A `町丁目` row is a town that is not divided into chome, or the total row of a town divided into chome. The `丁目` rows of the town (浅香山町1丁, 北余部西1丁目) follow the total row, and their sum equals the total row. The name of the total row is the town name without the chome number. Chome numbers are kept and block numbers are not included. Whether a chome is written 「丁」 or 「丁目」 depends on the town, as in the source
-    - A town that has a population outside its chome (日置荘北町, 日置荘西町, 深阪, 船堂町, 蔵前町) has that population in a `丁目` row named like `日置荘北町(丁目なし)`. The total row of the town is the sum of this row and the numbered chome rows. Which towns have it depends on the point
+    - A town that has a population outside its chome (such as 日置荘北町) has that population in a `丁目` row named like `日置荘北町(丁目なし)`. The total row of the town is the sum of this row and the numbered chome rows. Which towns have it depends on the point
     - Higashi-Kamino-shiba-cho (1-chome in Sakai-ku, 2-chome in Kita-ku) and Chikko-shin-machi 3-chome (Nishi-ku) have no town total row in the source until the end of December 2011 (Chikko-shin-machi 3-chome from the end of December 2007), so each is one `町丁目` row (`東上野芝町1丁`). It has `row_type = '町丁目'` and counts in the sum of the `町丁目` rows
     - For every point and ward, the sum of the `町丁目` rows (households, population, male and female) equals the ward total row. There is no suppression. A town with no population has no row in the source and none in this table
     - Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. The town names of Mihara-ku at the end of January 2006 start with 「美原町」 (美原町阿弥), and do not from the end of December 2006 (阿弥)
