@@ -11,7 +11,7 @@ with by_date as (
 ),
 
 januaries as (
-    select unnest(generate_series(date '2005-01-01', date_trunc('year', (select max(as_of_date) from by_date)) + interval 1 year, interval 1 year))::date as january
+    select unnest(generate_series(date '2005-01-01', (select max(as_of_date) from by_date) + interval 183 day, interval 1 year))::date as january
 ),
 
 nearest as (
