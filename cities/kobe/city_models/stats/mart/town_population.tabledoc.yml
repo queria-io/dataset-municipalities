@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」の町丁目別の世帯数と男女別人口です。2001 年から各年 12 月末の値で、最新の年に 12 月末が無いときは最新の月末（2026 年 11 月 30 日現在）の値です。1 行が原典の行 1 つで、行ごとに出典の Excel の URL を持ちます。
+
+    - 行の区分（`row_type`）は 市（市の合計）、区（区の合計）、本区（区のうち支所・出張所を除く区域の合計）、支所・出張所（支所・出張所の区域の合計）、町丁目です。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。ほかの行と町丁目の行を足し合わせると重複します
+    - 区の合計の行は 2009 年 12 月末からで、2001〜2008 年は原典に無く、町丁目の行だけです。2009〜2011 年は須磨区の内数の北須磨支所の行があり、本区の行はありません。2012 年 12 月末から、北区・須磨区・西区は本区と支所・出張所の行があり、その和が区の合計です。北区の支所・出張所は北神出張所（2016 年まで）・北神支所（2017・2018 年）・北神区役所（2019 年から）、西区の支所・出張所は西神中央出張所（2021 年まで）と玉津支所（2022 年から）で、名前は原典のままです
+    - 2009 年 12 月末から全時点で、区ごとに町丁目の行の和が区の合計の行と、区の合計の行の和が市の行と一致します（世帯数・人口・男・女。`tests/stats_town_population_total.sql`）。例外はありません
+    - 2012 年 12 月末からの原典は、世帯数・人口が小さい町丁目を、上段または下段の町丁目に合算して秘匿しています。合算した町丁目は、名前の行が残り、世帯数・人口はすべて NULL です（各時点 268〜309 行）。合算先の値に人数が含まれるので、NULL の行を除いても和は区の合計と一致します。2011 年までに秘匿はありません
+    - 町丁目の名前は、全角の数字と括弧を半角にし、空白を除いた形です。町コードは持ちません。同じ名前の字が 2 つの町コードに分かれている 5 つ（須磨区の妙法寺字兀山・妙法寺字円満林、北区の山田町下谷上字二ツ樋・山田町下谷上字梅木谷・山田町原野字樋詰）は、全時点で同じ名前の行が 2 行あります（妙法寺字円満林は 2025 年 12 月末から 3 行）。1 行を `as_of_date` と `row_order` で特定してください
+    - 2004 年 12 月末のファイルは、東灘区のシートだけ日付が 12 月 28 日で、ほかの 9 シートは 12 月 31 日です。`as_of_date` は 12 月 31 日です
+    - 1994〜2000 年の資料はスキャン画像の PDF で、取り込んでいません
+  en: |-
+    The number of households and the population by sex of each town and chome in "Population based on the Basic Resident Register (by town and age)" of Kobe City. Values are as of the end of December of each year from 2001, and as of the latest month end (November 30, 2026) when the latest year has no end of December. Each row is one row of the source, with the URL of the source Excel.
+
+    - The row type (`row_type`) is 市 (total of the city), 区 (total of a ward), 本区 (total of the area of a ward without its branch offices), 支所・出張所 (total of the area of a branch office), or 町丁目 (town). To look at towns only, filter with `row_type = '町丁目'`. It double counts if the other rows are added to the town rows
+    - The ward total rows are from the end of December 2009. For 2001–2008 the source has no such rows and the table has town rows only. For 2009–2011 there is a row of the Kitasuma branch office as part of Suma Ward, and no row of the main ward. From the end of December 2012, Kita Ward, Suma Ward, and Nishi Ward have the rows of the main ward and the branch offices, and their sum is the ward total. The branch office of Kita Ward is 北神出張所 (until 2016), 北神支所 (2017 and 2018), and 北神区役所 (from 2019), and that of Nishi Ward is 西神中央出張所 (until 2021) and 玉津支所 (from 2022). The names are as in the source
+    - At every date from the end of December 2009, the sum of the town rows of each ward equals the ward total row, and the sum of the ward total rows equals the city row (households, population, male and female. `tests/stats_town_population_total.sql`). There is no exception
+    - The source from the end of December 2012 suppresses towns with few households or residents by adding them to the town above or below. The suppressed towns keep their name rows and have NULL for households and population (268 to 309 rows at each date). The values of the towns they are added to include their residents, so the sum still equals the ward total without the NULL rows. The source up to 2011 has no suppression
+    - Town names have half-width digits and brackets and no spaces. The table has no town codes. Five names (妙法寺字兀山 and 妙法寺字円満林 in Suma Ward, 山田町下谷上字二ツ樋, 山田町下谷上字梅木谷 and 山田町原野字樋詰 in Kita Ward) are aza that the source splits into two town codes, so each has two rows with the same name at every date (妙法寺字円満林 has three rows from the end of December 2025). Identify a row with `as_of_date` and `row_order`
+    - In the source file of the end of December 2004, only the sheet of Higashinada Ward is dated December 28, and the other 9 sheets are dated December 31. `as_of_date` is December 31
+    - The sources for 1994–2000 are PDFs of scanned images and are not imported
+topics:
+  - 兵庫県
+  - 神戸市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+  - terms-of-use
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の「○年○月○日現在」）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+  - name: row_order
+    title: 行番号
+    description: その集計時点での行の順番（1 から）。市・区・本区・支所・出張所の合計の行（原典の行政区別のシートの順）の次に、町丁目の行（区ごとのシートの順）が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（東灘区 28101、灘区 28102、兵庫区 28105、長田区 28106、須磨区 28107、垂水区 28108、北区 28109、中央区 28110、西区 28111）。市の合計の行は神戸市の 28100。本区・支所・出張所の行と町丁目の行は属する区のコード
+  - name: city_and_county
+    title: 市区名
+    description: 行が属する区の名前。市の合計の行は神戸市
+  - name: row_type
+    title: 行の区分
+    description: 市 / 区 / 本区 / 支所・出張所 / 町丁目
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（区の名前は含まない。全角の数字と括弧は半角、空白は除く）。市と区の合計の行は NULL、本区の行は「本区」、支所・出張所の行は名前
+  - name: household_total
+    title: 世帯数
+    description: 秘匿の町丁目は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。外国人住民を含む。秘匿の町丁目は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 秘匿の町丁目は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 秘匿の町丁目は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだ Excel の URL
