@@ -1,0 +1,81 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 公称町別・5歳階級別の人口（日本人の住民基本台帳）
+  en: Population by official town and five-year age group (resident register, Japanese nationals)
+description:
+  ja: |-
+    福岡市の日本人の住民基本台帳による、公称町（町丁字）ごとの 5 歳階級別・男女別の人口です。外国人は含みません。1996 年から各年 9 月末の値で、1 行が集計時点ごとの公称町と年齢階級の 1 行です。行ごとに出典のファイルの URL を持ちます。
+
+    - 年齢階級は 0～4歳 から 95～99歳 までの 5 歳刻み 20 階級と 100歳以上 の 21 階級に、町丁の全年齢の合計の行（`age_group = '総数'`）を足したものです。階級の和は、同じ町丁の総数の行と一致します（人口・男・女。`tests/stats_town_population_by_age_total.sql`）。階級の行を合計するときは、総数の行と二重にならないよう `age_group <> '総数'` で絞ってください
+    - `population_total` は男と女の和です。総数の行は原典の総人口です
+    - 2024 年以降の原典は「85歳以上」の列に 100 歳以上を含めていないので、85 歳以上は 85～89歳・90～94歳・95～99歳・100歳以上 の列から取り込みます。どの年も 85 歳以上を 4 階級に分けています
+    - 2024 年以降は、人口の少ない町丁（毎年 27〜28 行）の階級別の人口が原典で秘匿（x）されています。その町丁の階級の行は、人口・男・女が NULL で、総数の行だけに値があります
+    - 1996〜2023 年の原典は人口の少ない町丁を 1 行にまとめるため、「三苫７・８丁目」のように「・」でつないだ名前の行があります（毎年 13〜23 町丁）。2024 年以降の原典にこの行はなく、三苫７丁目と三苫８丁目のように町丁ごとの行です。月末の世帯数と人口の表（`town_population`）の町丁とは、1996〜2023 年のこの行の分だけ単位が違います
+    - 原典の 1996〜2003 年は Excel、2004 年以降は CSV です。2006〜2009 年の CSV は、同じ町丁の 9 月末の人口が月末の Excel と一致しない町丁が 30 あります（2006 年 6、2007 年 6、2008 年 12、2009 年 6。町丁の名前と値の対応が合わない行を含みます）。この表は CSV の値のままです
+    - 1999〜2001 年は、東区のシートの終わりに、前の表と同じ町を載せた行があります。1999・2000 年は前の表の値が年ごとに動き、終わりの表の値は変わらないので、前の表の行だけを取り込みます。2001 年は 2 つの表の値が同じです
+    - 原典の 2020 年 9 月の CSV にある南区「高木３丁目」は、値がすべて空です
+  en: |-
+    The population by sex and five-year age group of each official town (chome and aza) of Fukuoka City, from the resident register of Japanese nationals. Foreign residents are not included. Values are as of the end of September from 1996, and each row is one official town and one age group at one point in time, with the URL of the source file.
+
+    - The age groups are the 20 groups of five years from 0～4歳 to 95～99歳, 100歳以上, and a row of the total of all ages of a town (`age_group = '総数'`). The groups sum to the total row of the same town (population, male and female. `tests/stats_town_population_by_age_total.sql`). To sum the groups, filter with `age_group <> '総数'` so that the total row does not overlap
+    - `population_total` is the sum of male and female. The total row has the total population of the source
+    - The source from 2024 does not include those aged 100 or more in its 「85歳以上」 column, so the age 85 and over is taken from the columns 85～89歳, 90～94歳, 95～99歳 and 100歳以上. In every year the age 85 and over is divided into 4 groups
+    - From 2024, the population by age group of towns with few residents (27 to 28 rows each year) is suppressed (x) in the source. The group rows of those towns have NULL for the population, male and female, and only the total row has values
+    - The source for 1996–2023 puts towns with few residents in one row, so some names are joined with 「・」, such as 三苫７・８丁目 (13 to 23 towns each year). The source from 2024 has no such rows and lists the towns separately, such as 三苫７丁目 and 三苫８丁目. For 1996–2023, the unit of those rows differs from the towns of the table of households and population at month ends (`town_population`)
+    - The source is Excel for 1996–2003 and CSV from 2004. In the CSV of 2006–2009, 30 towns have a population at the end of September that does not match the month-end Excel for the same town (6 in 2006, 6 in 2007, 12 in 2008 and 6 in 2009, including rows whose names and values do not correspond). This table has the values of the CSV as they are
+    - For 1999–2001, the sheet of Higashi Ward has rows at its end that list the same towns as an earlier table. In 1999 and 2000 the values of the earlier table move year by year while the values of the later table do not change, so only the rows of the earlier table are read. In 2001 the two tables have the same values
+    - 高木３丁目 of Minami Ward in the source CSV of September 2020 has all values empty
+topics:
+  - 福岡県
+  - 福岡市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 公称町
+  - 時系列
+sources:
+  - population-age-csv
+  - population-age-xls
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年 9 月末）
+  - name: row_order
+    title: 行番号
+    description: その集計時点での町丁の順番（1 から）。同じ町丁の階級の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、西区 40135、城南区 40136、早良区 40137）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 町丁（公称町）。この表に区の合計の行はない
+  - name: street_address
+    title: 町丁
+    description: 公称町の名前（原典のまま。区の名前は含まない）。人口の少ない町丁をまとめた行は「・」でつなぐ
+  - name: age_group
+    title: 年齢階級
+    description: 0～4歳 から 95～99歳 の 5 歳階級、100歳以上、総数（全年齢の合計）
+  - name: age_from
+    title: 年齢（下限）
+    description: 階級の下限の年齢。総数の行は NULL
+  - name: age_to
+    title: 年齢（上限）
+    description: 階級の上限の年齢。100歳以上と総数の行は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿の町丁の階級は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 秘匿の町丁の階級は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 秘匿の町丁の階級は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだファイル（Excel または CSV）の URL
