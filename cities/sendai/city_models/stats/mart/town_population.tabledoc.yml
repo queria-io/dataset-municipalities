@@ -4,23 +4,23 @@ title:
   en: Households and population by town (resident register)
 description:
   ja: |-
-    仙台市「町名別年齢（各歳）別住民基本台帳人口」の町丁目別の世帯数と男女別人口です。1990 年から、各年の 1 月 1 日に最も近い時点（183 日以内）と、最新の時点です。1 行が原典の行 1 つで、行ごとに出典の Excel の URL を持ちます。
+    仙台市「町名別年齢（各歳）別住民基本台帳人口」の町丁目別の世帯数と男女別人口です。1989 年 10 月 1 日から、各年の 1 月 1 日に最も近い時点（183 日以内）と、最新の時点です。`year` は `as_of_date` の年です。最新の時点は、1 月 1 日の時点と同じ `year` になることがあり、年ごとに 1 時点に絞るときは `as_of_date` で選んでください。1 行が原典の行 1 つで、行ごとに出典の Excel の URL を持ちます。
 
     - 行の区分（`row_type`）は 市（市の合計）、区（区の合計）、町丁目（町・丁目と、小字を持つ大字の合計）、字（大字の小字）です。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。ほかの行と町丁目の行を足し合わせると重複します
     - 2010 年 4 月 1 日からの原典は、小字を持つ大字を「○○（大字計）」の行と、小字の行（「○○字△△」）で載せます。大字計の行は、`row_type = '町丁目'` で名前は「（大字計）」を除いた形、小字の行は `row_type = '字'` で名前は原典のままです。字の行は、直前の町丁目の行の内訳で、字の行の和は直前の町丁目の行と一致します（`tests/stats_town_population_sub_total.sql`）。同じ区に同じ名前の町丁目の行が別にあるときだけ、大字計の行の名前に「(大字計)」を残します
     - 区ごとに、町丁目の行の和が区の合計の行と、区の合計の行の和が市の行と一致します（世帯数・人口・男・女。`tests/stats_town_population_total.sql`）。例外は 2009 年 4 月 1 日の宮城野区の世帯数だけで、原典の区の合計が町丁目の和より 1 多い値です
     - 秘匿は、世帯数・人口が小さい町丁目で、年によって形が違います。2009 年 4 月 1 日までは、秘匿した町丁目の人口（総数・男・女）が NULL で、世帯数は載せます。人数は別の町丁目に合算されていて、NULL を除いた和が区の合計と一致します。2010 年 4 月 1 日からは、秘匿した町丁目も世帯数と人口を載せ、秘匿するのは年齢別人口だけです。合算はありません
     - 町丁目の名前は、全角の数字を半角にし、空白を除いた形で、「ヶ」と「ケ」の表記は原典のままです。町コードは持ちません
-    - 時点は 1989 年 10 月 1 日から 1999 年 10 月 1 日が毎年 10 月 1 日、2001 年 4 月 1 日から 2015 年 4 月 1 日が毎年 4 月 1 日、2016 年 1 月 1 日から毎年 1 月 1 日です。原典は 1989 年から毎年 10 月 1 日、2001 年から 4 月 1 日、2016 年から 1 月 1 日の時点を公開しますが、1 年に 1 時点だけを取り込みます
+    - 時点は 1989 年 10 月 1 日から 1999 年 10 月 1 日が毎年 10 月 1 日（1989 年 10 月 1 日は 1990 年 1 月 1 日に最も近い時点。2000 年 10 月 1 日はどの年の 1 月 1 日にも最も近くないので、2000 年の時点はありません）、2001 年 4 月 1 日から 2015 年 4 月 1 日が毎年 4 月 1 日、2016 年 1 月 1 日から毎年 1 月 1 日です。原典は 1989 年から毎年 10 月 1 日、2001 年から 4 月 1 日、2016 年から 1 月 1 日の時点を公開しますが、1 年に 1 時点だけを取り込みます
   en: |-
-    The number of households and the population by sex of each town in "Resident register population by town and single year of age" of Sendai City. The table has, for each year from 1990, the date nearest to January 1 (within 183 days) and the latest date. Each row is one row of the source, with the URL of the source Excel.
+    The number of households and the population by sex of each town in "Resident register population by town and single year of age" of Sendai City. The table has, from October 1, 1989, the date nearest to January 1 of each year (within 183 days) and the latest date. `year` is the year of `as_of_date`. The latest date can have the same `year` as a January 1 date, so to keep one date per year, choose by `as_of_date`. Each row is one row of the source, with the URL of the source Excel.
 
     - The row type (`row_type`) is 市 (total of the city), 区 (total of a ward), 町丁目 (a town, or the total of an oaza that has koaza), or 字 (a koaza of an oaza). To look at towns only, filter with `row_type = '町丁目'`. It double counts if the other rows are added to the town rows
     - From April 1, 2010 the source lists an oaza that has koaza as a row "○○ (oaza total)" and rows of its koaza ("○○字△△"). The oaza total row has `row_type = '町丁目'` and the name without "(大字計)", and the koaza rows have `row_type = '字'` and the names as in the source. The 字 rows are the breakdown of the town row just before them, and their sum equals that row (`tests/stats_town_population_sub_total.sql`). The name of an oaza total row keeps "(大字計)" only when the same ward has another town row with the same name
     - For each ward, the sum of the town rows equals the ward total row, and the sum of the ward total rows equals the city row (households, population, male and female. `tests/stats_town_population_total.sql`). The only exception is the households of Miyagino Ward on April 1, 2009, where the ward total in the source is 1 more than the sum of the towns
     - Suppression applies to towns with few households or residents, and its form changes by year. Up to April 1, 2009, the population (total, male and female) of a suppressed town is NULL and the households are given. Its residents are added to another town, so the sum without the NULL rows equals the ward total. From April 1, 2010 the source gives the households and population of a suppressed town too, and only the population by age is suppressed. There is no adding to another town
     - Town names have half-width digits and no spaces, and keep the spelling of ヶ and ケ as in the source. The table has no town codes
-    - The dates are October 1 each year from October 1, 1989 to October 1, 1999, April 1 each year from April 1, 2001 to April 1, 2015, and January 1 each year from January 1, 2016. The source publishes October 1 of each year from 1989, April 1 from 2001, and January 1 from 2016, but the table takes one date per year
+    - The dates are October 1 each year from October 1, 1989 to October 1, 1999 (October 1, 1989 is the nearest to January 1, 1990, and there is no date of 2000 because October 1, 2000 is not the nearest to January 1 of any year), April 1 each year from April 1, 2001 to April 1, 2015, and January 1 each year from January 1, 2016. The source publishes October 1 of each year from 1989, April 1 from 2001, and January 1 from 2016, but the table takes one date per year
 topics:
   - 宮城県
   - 仙台市
@@ -35,7 +35,7 @@ sources:
 columns:
   - name: year
     title: 年
-    description: 集計時点の年（西暦）
+    description: as_of_date の年（西暦）。時点は 1 月 1 日に最も近い日付を選ぶので、1999 年以前と 2001〜2015 年は 1 月 1 日以外の日付（例 1989-10-01 の year は 1989）。最新の時点は 1 月 1 日の時点と同じ year になることがある
   - name: as_of_date
     title: 現在日
     description: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点

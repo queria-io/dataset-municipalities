@@ -352,3 +352,49 @@ def test_download_writes_ndjson_for_the_selected_dates(tmp_path, monkeypatch):
     assert {t["year"] for t in towns} == {"2025", "2026"} and len(towns) == len(ages) == 32
     assert towns[0]["row_type"] == ROW_CITY and "age_total" not in towns[0]
     assert ages[0]["age_group"] == ["総数", "0歳", "1歳"] and ages[0]["as_of_date"] == "2025-04-01"
+
+
+# ---- _match（男・女シートの名前の対応） ----
+
+
+def _arranged(names):
+    return [({"name": n}, ROW_TOWN, n) for n in names]
+
+
+def _other(names):
+    rows = {}
+    seen = {}
+    for n in names:
+        key = town_population._key(n)
+        rows[(key, seen.get(key, 0))] = {"name": n}
+        seen[key] = seen.get(key, 0) + 1
+    return rows
+
+
+def test_match_pairs_rows_by_name_and_occurrence():
+    arranged = _arranged(["赤坂", "青葉", "赤坂"])
+    other = _other(["青葉", "赤坂", "赤坂"])
+    other[("赤坂", 0)]["v"], other[("赤坂", 1)]["v"] = 1, 2
+    got = town_population._match(arranged, other, "f")
+    assert [r["name"] for r in got] == ["赤坂", "青葉", "赤坂"]
+    assert [r.get("v") for r in got] == [1, None, 2]
+
+
+def test_match_pairs_a_single_misspelled_name_with_the_total_sheet_name(caplog):
+    arranged = _arranged(["西田中", "青葉町", "赤坂"])
+    got = town_population._match(arranged, _other(["青葉町", "西中田", "赤坂"]), "f")
+    # 総数シートの順（西田中の位置）に、名前の違う「西中田」の行が来る
+    assert [r["name"] for r in got] == ["西中田", "青葉町", "赤坂"]
+    assert "西田中" in caplog.text and "西中田" in caplog.text
+
+
+def test_match_pairs_two_misspelled_names_in_order_of_appearance():
+    arranged = _arranged(["甲", "乙", "丙"])
+    got = town_population._match(arranged, _other(["丙", "乙2", "甲2"]), "f")
+    # 名前の違う行が 2 行あるときも止まらず、出てくる順（甲→乙2、乙→甲2）に対応させる。呼び出し側が男女の和で確かめる
+    assert [r["name"] for r in got] == ["乙2", "甲2", "丙"]
+
+
+def test_match_stops_when_the_row_counts_differ():
+    with pytest.raises(ValueError, match="町丁目の行の数"):
+        town_population._match(_arranged(["甲", "乙"]), _other(["甲"]), "f")
