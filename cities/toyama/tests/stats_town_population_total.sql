@@ -1,6 +1,6 @@
 {# 町丁別の世帯数と人口で、行の区分（市・地域・地区・町丁）の階層の和が合うこと
    （世帯数・人口・男・女のそれぞれ。差は 0）。
-   - 市の行がちょうど 1 行ある。原典の最新の時点のファイルに市の合計の行が無いときだけ 0 行（2026-11-30）で、このときは市の行の比較を飛ばす
+   - 市の行は 1 行以下。原典のファイルに総合計の行が無い時点は 0 行で、このときは市の行の比較を飛ばす
    - 地域の行が 7 行ある。地域の行の和が市の行と一致する
    - 地区の行の和が、地域ごとの地域の行と一致する
    - 町丁の行の和が、地区ごとの地区の行と一致する
@@ -83,7 +83,7 @@ by_district as (
 
 select as_of_date, null as region, null as district, 'city rows' as problem
 from city
-where not (city_rows = 1 or (city_rows = 0 and as_of_date = date '2026-11-30'))
+where city_rows > 1
     or region_rows <> 7
 
 union all

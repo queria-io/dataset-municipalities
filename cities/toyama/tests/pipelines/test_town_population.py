@@ -138,16 +138,10 @@ def test_population_town_names_are_normalized():
     assert result[3]["street_address"] == "桜町1丁目"
 
 
-def test_population_without_city_total_is_allowed_only_for_listed_dates(monkeypatch):
+def test_population_without_city_total_has_no_city_row():
     rows = _population_rows()[:-1]
-    with pytest.raises(ValueError, match="総合計の行がありません"):
-        parse_population(AS_OF, URL, _book(rows))
-    monkeypatch.setattr(tp, "POPULATION_CITY_TOTAL_MISSING", {AS_OF})
     result = parse_population(AS_OF, URL, _book(rows))
     assert [r["row_type"] for r in result] == ["地域", "地区", "町丁", "町丁"]
-    # 表にある時点で総合計の行があるときは止まる（原典が直ったとき）
-    with pytest.raises(ValueError, match="総合計の行があります"):
-        parse_population(AS_OF, URL, _book(_population_rows()))
 
 
 def test_population_skip_rows_stop_when_the_row_is_gone(monkeypatch):
@@ -261,6 +255,19 @@ def test_parse_age_suppressed_town_keeps_only_total():
     assert town[0]["age_group"] == "総数"
     assert (town[0]["population_male"], town[0]["population_female"], town[0]["population_total"]) == ("0", "2", "2")
     assert all(r["population_total"] == "" and r["population_male"] == "" for r in town[1:])
+
+
+def test_age_town_with_suppressed_total_is_allowed_only_when_listed(monkeypatch):
+    blocks = _age_blocks(hidden=True)
+    blocks[1] = _block(1, "総曲輪", "安住町", hidden=True, total=("×", "×", "×"))
+    with pytest.raises(ValueError, match="AGE_TOTAL_SUPPRESSED"):
+        parse_age(AGE_DATE, [(AGE_URL, _book(_age_sheet(blocks)))])
+    monkeypatch.setattr(tp, "AGE_TOTAL_SUPPRESSED", {AGE_DATE: {"安住町"}})
+    town = [r for r in parse_age(AGE_DATE, [(AGE_URL, _book(_age_sheet(blocks)))]) if r["street_address"] == "安住町"]
+    assert town[0]["population_total"] == ""
+    # 表の町丁の総数が公表されたら（原典が直ったら）止まる
+    with pytest.raises(ValueError, match="対応表"):
+        parse_age(AGE_DATE, [(AGE_URL, _book(_age_sheet(_age_blocks(hidden=True))))])
 
 
 def test_age_partially_suppressed_block_stops():

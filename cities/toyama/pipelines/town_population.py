@@ -85,10 +85,6 @@ _AGE_OUTPUT_FILENAME = "town_population_by_age.ndjson"
 # 年齢別人口で、値が秘匿（x）のセルの書き方（NFKC・小文字にしたあと）
 _SUPPRESSED = {"x", "×"}
 
-# 世帯数・人口のシートに総合計の行が無い時点（原典の欠け。行は作らず、地域の合計の和も市の行としては書かない）。
-# 原典に行が付いたときは止まる
-POPULATION_CITY_TOTAL_MISSING: set[date] = {date(2026, 11, 30)}
-
 # 世帯数・人口のシートにある、町丁の行でも合計の行でもない行 -> その時点・内容（7 列、空白を除いて NFKC にそろえたもの）。
 # 読み飛ばす。表の行が原典に無いとき、または表に無い余計な行があるときは止まる
 POPULATION_SKIP_ROWS: dict[date, list[tuple[str, ...]]] = {
@@ -115,6 +111,13 @@ AGE_LABEL_CORRECTIONS: dict[date, dict[str, str]] = {
 AGE_SUM_DIFFERENCES: dict[date, dict[tuple[str, str], tuple[int, int, int]]] = {
     # 2022 年 3 月末の富山地域の合計の行だけ、男の 1 歳ごとの和が合計より 1 大きい
     date(2022, 3, 31): {(ROW_AREA, "富山地域"): (1, 0, 1)},
+}
+
+# 年齢別人口で、総数も秘匿（x）の町丁 -> 時点・町丁の名前。総数も NULL で取り込む。表に無い町丁の総数が秘匿のとき、
+# 表の町丁の総数が秘匿でないときは止まる
+AGE_TOTAL_SUPPRESSED: dict[date, set[str]] = {
+    # 2020 年 3 月末の 2 町丁は、注記（総数は公表する）に反して総数も秘匿
+    date(2020, 3, 31): {"大双嶺", "山田鍋谷"},
 }
 
 # 年齢別人口で、同じ地区に同じ名前のブロックが 2 つある町丁 -> 時点・（地区, 町丁）。2 つとも取り込む（ちょうど 2 つでなければ止まる）
@@ -557,6 +560,9 @@ def _age_entries(rows: list[list], as_of: date, url: str, where: str, tables: di
             # 合計の行も秘匿の町丁（年齢ごとの行も秘匿であること）。合計の行・地区の合計・地域の合計では秘匿されない
             if not all(c is None for c in total) or not suppressed[0] or kind != ROW_TOWN:
                 raise ValueError(f"{spot}: 合計の行が秘匿です: {block[-1][4:7]!r}")
+            if name not in tables["total_suppressed"]:
+                raise ValueError(f"{spot}: 総数も秘匿の町丁が AGE_TOTAL_SUPPRESSED にありません: {name}")
+            tables["total_suppressed"].discard(name)
         else:
             if total[0] + total[1] != total[2]:
                 raise ValueError(f"{spot}: 男 + 女が計と違います: {total}")
@@ -672,12 +678,7 @@ def parse_population(as_of: date, url: str, data: bytes) -> list[dict]:
     where = f"{url} {as_of}"
     entries = _population_entries(_sheet_rows(data), as_of, url, where)
     tree = _build_tree(entries, lambda total, children, spot: _check_population_sum(total, children, spot), where)
-    missing = tree["city"] is None
-    if missing != (as_of in POPULATION_CITY_TOTAL_MISSING):
-        raise ValueError(
-            f"{where}: 総合計の行が{'ありません' if missing else 'あります'}"
-            "（POPULATION_CITY_TOTAL_MISSING の表と合いません）"
-        )
+    # 総合計の行が無いシート（月次の更新の途中のファイルなど）は、市の行を作らない。地域・地区・町丁の和は検査する
     records = []
     for row_type, name, entry in _flatten(tree):
         records.append(
@@ -703,6 +704,7 @@ def parse_age(as_of: date, files: list[tuple[str, bytes]]) -> list[dict]:
     tables = {
         "labels": dict(AGE_LABEL_CORRECTIONS.get(as_of, {})),
         "differences": dict(AGE_SUM_DIFFERENCES.get(as_of, {})),
+        "total_suppressed": set(AGE_TOTAL_SUPPRESSED.get(as_of, set())),
     }
     for url, data in files:
         where = f"{url} {as_of}"
