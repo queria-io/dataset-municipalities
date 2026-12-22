@@ -1,0 +1,78 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別・年齢別の人口（住民基本台帳）
+  en: Population by town, chome and age (resident register)
+description:
+  ja: |-
+    広島市の「年齢別人口（町丁目別）」です。住民基本台帳による町丁目ごとの 1 歳ごとの男女別人口で、2003 年 3 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の町丁目の、1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 町丁目の行（`row_type = '町丁目'`）だけを持ちます。原典に区の合計の行はありません。区の合計は、同じ時点の `town_population` の区の合計の行（`row_type = '区'`）と比べられます
+    - 年齢は 1 歳ごとで、`age_group` は `0歳` から `99歳` と、上限の無い階級です。上限の無い階級は 2022 年 12 月末までが `100歳以上`、2023 年 12 月末からが `105歳以上` で、`age_to` が NULL です。原典に総数と年齢不詳の行はありません。男女計の人口は `population_total`、男は `population_male`、女は `population_female` です
+    - 同じ時点が `town_population` にある時点（2005 年 12 月末から）では、年齢ごとの人口の和が、町丁目ごとに `town_population` の人口と一致し、区ごとに区の合計と一致します。男の人口と女の人口でも同じです
+    - 名前は、空白を除き、数字を半角にそろえています。原典の CSV で「曙」が外字（私用領域の文字）で書かれている東区の曙一〜五丁目は、「曙」にしています。2020 年 12 月末は、CSV の西区の町丁目の名前が 1 行ずれているため、同じ時点の Excel の値です
+    - 2018 年 12 月末から、人口が少ない町丁目は原典で秘匿され（x）、年齢ごとの人口が NULL になります。秘匿された町丁目の人口は、近隣の町丁目に合算されています。合算先の町丁目の値は、秘匿された町丁目の分を含みます。NULL の町丁目は 2018 年 12 月末が 23、2025 年 12 月末が 14 です
+    - 2005 年 4 月に佐伯郡湯来町が佐伯区に編入されました。2003 年 3 月末、2003 年 12 月末、2004 年 12 月末の佐伯区は湯来町を含みません
+    - 2012 年 7 月の住民基本台帳法の改正まで、人口は外国人を含まない住民基本台帳の登録人口です。2012 年 12 月末から外国人住民を含みます
+  en: |-
+    The "Population by Age and Town" published by Hiroshima City. It has the population by sex and single year of age of each town and chome from the resident register, from March 2003 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is one age of one town and chome at one point in time, with the URL of the source file.
+
+    - Has the town rows (`row_type = '町丁目'`) only. The source has no ward total row. The ward total can be compared with the ward total row (`row_type = '区'`) of `town_population` at the same point
+    - The age is a single year, and `age_group` is `0歳` to `99歳` and the open-ended group. The open-ended group is `100歳以上` until the end of December 2022 and `105歳以上` from the end of December 2023, and its `age_to` is NULL. The source has no total row and no unknown-age row. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female
+    - At the points that `town_population` also has (from the end of December 2005), the sum over the ages equals the population of `town_population` for each town, and equals the ward total for each ward. The same holds for male and female
+    - Spaces are removed and digits are half-width in names. Akebono 1-5 chome of Higashi-ku, which the source CSV writes with a private-use character for 「曙」, are written with 「曙」. At the end of December 2020, the values are those of the Excel file, because the town names of Nishi-ku in the CSV are shifted by one row
+    - Since December 2018, a town with very few people is suppressed in the source (x) and its populations are NULL. The population of a suppressed town is added to a neighboring town, and the values of that neighboring town include the suppressed town. The towns with NULL are 23 at the end of December 2018 and 14 at the end of December 2025
+    - Yuki-cho of Saeki-gun was merged into Saeki-ku in April 2005. Saeki-ku at the end of March 2003, December 2003 and December 2004 does not include Yuki-cho
+    - The population excludes foreign nationals (the registered population of the resident register) until the amendment of the Basic Resident Register Act in July 2012. It includes foreign residents from the end of December 2012
+topics:
+  - 広島県
+  - 広島市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末。2003 年は 3 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁目の順番（1 から）。同じ町丁目の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 町丁目
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（丁目を含む。江波二本松一丁目）
+  - name: age_group
+    title: 年齢
+    description: 0歳 から 99歳 と、上限の無い階級（100歳以上、2023 年 12 月末から 105歳以上）
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。上限の無い階級は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿（x）は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿（x）は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿（x）は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
