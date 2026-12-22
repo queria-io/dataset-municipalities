@@ -1,4 +1,5 @@
 import json
+import threading
 import duckdb
 import pytest
 
@@ -194,3 +195,24 @@ def test_own_catalogs_stop_a_host_after_its_first_failure(monkeypatch):
                for code in ("011002", "012025", "012033")]
     assert discovery.own_catalogs(targets, set()) == {}
     assert calls == ["011002"]
+
+
+def test_own_catalogs_start_every_host_at_once(monkeypatch):
+    release = threading.Event()
+
+    def listing(portal, organization):
+        if organization == "last":
+            release.set()
+        else:
+            assert release.wait(10)
+        return []
+    monkeypatch.setattr(catalog, "listing", listing)
+    monkeypatch.setattr(discovery, "PAUSE", 0)
+    # Every host holds its reader until the last host is read: a pool smaller than the hosts
+    # would never reach the last host, and the readers would give up
+    targets = [
+        {"lg_code": f"{i:06d}", "portal": f"https://host{i}.example",
+         "portal_organization": "last" if i == 40 else ""}
+        for i in range(1, 41)
+    ]
+    assert len(discovery.own_catalogs(targets, set())) == 40
