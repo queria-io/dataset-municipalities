@@ -1,0 +1,22 @@
+# 尼崎市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、2013 年 3 月末から、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は尼崎市の「尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）」で、クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）（尼崎市）
+  url: https://www.city.amagasaki.hyogo.jp/op_data/1000916/1001324/1001341/index.html
+- id: license
+  title: クリエイティブ・コモンズ 表示 4.0 国際 ライセンス（CC BY 4.0）
+  url: https://creativecommons.org/licenses/by/4.0/deed.ja
+update_frequency: yearly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex of each town (cho and chome) from the resident register, and the population by town and five-year age group, from the end of March 2013, at the point nearest to January 1 of each year and at the latest point. The source is "Population of Amagasaki City (Households and Population by Town and Age, End of March data)" of Amagasaki City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

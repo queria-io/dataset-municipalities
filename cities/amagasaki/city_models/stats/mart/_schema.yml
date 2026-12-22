@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: town_population
+    access: public
+    columns:
+      - name: year
+      - name: as_of_date
+        data_tests:
+          - not_null
+      - name: row_order
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: city_and_county
+      - name: row_type
+        data_tests:
+          - not_null
+      - name: street_address
+      - name: household_total
+      - name: population_total
+      - name: population_male
+      - name: population_female
+      - name: source_url
+  - name: town_population_by_age
+    access: public
+    columns:
+      - name: year
+      - name: as_of_date
+        data_tests:
+          - not_null
+      - name: row_order
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: city_and_county
+      - name: row_type
+        data_tests:
+          - not_null
+      - name: street_address
+      - name: age_group
+        data_tests:
+          - not_null
+      - name: age_from
+      - name: age_to
+      - name: population_total
+      - name: source_url

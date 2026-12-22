@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口（住民基本台帳）
+  en: Population by town and age group (resident register)
+description:
+  ja: |-
+    尼崎市の「尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）」の年齢（5 歳階級）別人口です。住民基本台帳による町丁ごとの人口で、2013 年 3 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の全市の合計・地区の合計・町丁のいずれかの、1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。時点と `year`、行の区分、町丁の名前の付け方は `town_population` と同じです
+
+    - 全市の合計の行（`row_type = '市'`）、地区の合計の行（`row_type = '地区'`）、町丁の行（`row_type = '町丁'`）を含みます。町丁だけを見るときは `row_type = '町丁'` で絞ってください
+    - `age_group` は、`総数`（`age_from` と `age_to` が NULL）、`0～4歳` から `70～74歳` の 5 歳階級（`age_from` と `age_to` は階級の下限と上限）、`75歳以上`（`age_to` が NULL）の 17 行です。階級は全時点で同じです。原典に年齢不詳の列と、男女別の年齢別人口はありません。`総数` の人口は `town_population` の人口と一致します
+    - 世帯数がきわめて少ない町丁は、原典で秘匿され（すべての列が x）、`総数` も年齢階級も NULL です。秘匿した数字は、原典の説明では最寄りの町丁の行に合算されているため、時点ごと・年齢階級ごとに、町丁の行の和は地区の合計の行と、地区の合計の行の和は全市の合計の行と一致します。原典が 0 を「-」と書く時点（2025 年 3 月末）では、秘匿の x と 0 が同じ行に混ざる町丁があり、x だけを NULL、「-」は 0 にしています。この町丁は `総数` も NULL で、年齢階級の一部だけが NULL です
+    - 秘匿されていない行の、年齢階級の和は `総数` と一致します
+    - 人口は外国人住民を含みます（原典の説明）。2013 年 3 月末から取り込むため、全時点で含みます
+  en: |-
+    The age (five-year group) part of "Population of Amagasaki City (Households and Population by Town and Age, End of March data)" published by Amagasaki City. It has the population of each town from the resident register, from the end of March 2013 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is one age group of the total of the city, the total of one district, or one town at one point in time, with the URL of the source file. The points, `year`, the row types, and the way town names are made are the same as `town_population`
+
+    - Includes the total row of the city (`row_type = '市'`), the total row of each district (`row_type = '地区'`), and the town rows (`row_type = '町丁'`). To look at towns only, filter with `row_type = '町丁'`
+    - `age_group` has 17 rows: `総数` (`age_from` and `age_to` are NULL), the five-year groups from `0～4歳` to `70～74歳` (`age_from` and `age_to` are the lower and upper limits), and `75歳以上` (`age_to` is NULL). The groups are the same at all points. The source has no column for unknown age and no age data by sex. The population of `総数` equals the population of `town_population`
+    - A town with very few households is suppressed in the source (every column is x), and both `総数` and the age groups are NULL. The source says the suppressed numbers are added to the nearest town row, so for every point and age group the sum of the town rows equals the total row of the district, and the sum of the district total rows equals the city total row. At the point where the source writes 0 as "-" (the end of March 2025), a few towns have both x and 0 in a row; only x is NULL and "-" is 0. For these towns `総数` is NULL and only some of the age groups are NULL
+    - For a row that is not suppressed, the sum of the age groups equals `総数`
+    - The population includes foreign residents (the source says so). All points are from the end of March 2013, so all include them
+topics:
+  - 兵庫県
+  - 尼崎市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点（`as_of_date`）の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の日付。毎年 3 月 31 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の全市の合計・地区の合計・町丁の行の順番（1 から）。同じ行の年齢の行は同じ番号で、`town_population` の `row_order` と同じ
+  - name: city_code
+    title: 市区町村コード
+    description: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+  - name: city_and_county
+    title: 市区町村名
+    description: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。東本町1丁目）。`town_population` と同じ名前。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 70～74歳 の 5 歳階級（全角の「～」）/ 75歳以上
+  - name: age_from
+    title: 年齢（下限）
+    description: 年齢階級の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢（上限）
+    description: 年齢階級の上限（歳）。75歳以上、総数は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された町丁は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL（時点ごとの Excel）
