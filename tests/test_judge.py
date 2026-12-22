@@ -14,6 +14,7 @@ ITEM = {"row_name": "名称", "identifiers": ["全国地方公共団体コード
 LABELS = {
     "rows_before_header": {"requirement": "レコードの単位"},
     "total_row": {"requirement": "レコードの単位"},
+    "example_row": {"requirement": "レコードの単位"},
     "renamed_column": {"requirement": "項目の統一"},
     "empty_code": {"requirement": "共通コード"},
     "latlng_swapped": {"requirement": "共通コード"},
@@ -64,6 +65,17 @@ def test_fixes_are_labeled_and_the_stage_stays_on_the_published_file():
     assert row["収容人数"] == "1200"
     assert row["_fixes"] == ["empty_code", "latlng_swapped", "number_format"]
     assert judge.stage(True, result.issues, LABELS | {"number_format": {"requirement": "項目の統一"}}) == 1
+
+
+def test_drops_sample_rows_left_in_a_file():
+    rows = [
+        ["全国地方公共団体コード", "名称", "所在地_連結表記", "緯度", "経度"],
+        ["252018", "○○公民館", "北海道札幌市厚別区2○-○ ○○ビル1階", "35.0", "135.9"],
+        ["252018", "○○家住宅", "滋賀県大津市1", "35.0", "135.9"],
+    ]
+    result = run(rows)
+    assert labels(result) == ["example_row"]
+    assert [r["名称"] for r in result.rows] == ["○○家住宅"]
 
 
 def test_only_code_issues_make_stage_2():
