@@ -25,6 +25,12 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: example_row
+  text: 記入例の行が含まれています（{count} 行）
+  fix: 記入例の行を消す
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fix: 同じ内容の行を 1 行にまとめる

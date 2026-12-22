@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from datetime import date
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
+# The masks of the sample rows the definitions come with (○○公民館)
+MASK = re.compile(r"[○〇]{2}")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
@@ -139,7 +141,12 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
     if totals:
         issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
-    kept = [r for r in records if r not in totals]
+    # Both the name and the address: a real name alone may be masked (○○家住宅)
+    examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
+                and MASK.search(r.get("所在地_連結表記", ""))]
+    if examples:
+        issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
+    kept = [r for r in records if r not in totals and r not in examples]
     unique = list({tuple(r.items()): r for r in kept}.values())
     if len(unique) < len(kept):
         issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
