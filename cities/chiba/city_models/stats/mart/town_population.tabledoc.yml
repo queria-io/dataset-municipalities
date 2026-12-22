@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    千葉市の「町丁別人口及び世帯数」です。住民基本台帳による町丁ごとの世帯数と男女別人口で、1993 年 3 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の区の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 区の合計の行（`row_type = '区'`）と町丁の行（`row_type = '町丁'`）を含みます。町丁だけを見るときは `row_type = '町丁'` で絞ってください。区の合計の行は `street_address` が NULL です
+    - 時点・区ごとに、町丁の行の和（世帯数・人口・男・女）は区の合計の行と一致します。秘匿はありません。原典の町丁の一部で空欄の値は NULL です（1995 年 3 月末の美浜区の若葉3丁目。人口 0）
+    - 丁目は町丁の名前に含まれます（稲荷町1丁目）。名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。町を丁目に分けない町は丁目が付きません
+    - 花見川区の「花見川」は、2012 年 12 月末から 2016 年 12 月末までは「花見川1」〜「花見川9」、2017 年 12 月末は 1 行の「花見川」（9 地区の合計）、2018 年 12 月末からは「花見川(1)」〜「花見川(9)」と書かれます。年齢別人口の表は、どの時点も「花見川1」〜「花見川9」です
+    - 2012 年 12 月末の若葉区の若松台3丁目は、原典が同じ行を 2 行持っています（1,897 人と 1,907 人）。区の合計と合う 1 行目だけを取り込みます
+    - 2017 年 12 月末（シートの形式が変わった時点）から、男は日本人の男と外国人の男の和、女は日本人の女と外国人の女の和です。2012 年 7 月の住民基本台帳法の改正までは、外国人を含まない住民基本台帳の登録人口です
+    - 町丁のコードは含みません
+  en: |-
+    The "Population and Households by Town" published by Chiba City. It has the number of households and the population by sex of each town from the resident register, from March 1993 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total row of one ward or one town at one point in time, with the URL of the source file.
+
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁'`). To look at towns only, filter with `row_type = '町丁'`. The ward total row has a NULL `street_address`
+    - For every point and ward, the sum of the town rows (households, population, male and female) equals the ward total row. There is no suppression. A blank value in the source is NULL (Wakaba 3-chome of Mihama-ku at the end of March 1995, with a population of 0)
+    - The chome is part of the town name (稲荷町1丁目). Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. A town that is not divided into chome has no chome
+    - 「花見川」 of Hanamigawa-ku is written as 「花見川1」 to 「花見川9」 from the end of December 2012 to the end of December 2016, as one row 「花見川」 (the total of the 9 districts) at the end of December 2017, and as 「花見川(1)」 to 「花見川(9)」 from the end of December 2018. The table of the population by age uses 「花見川1」 to 「花見川9」 at every point
+    - Wakamatsudai 3-chome of Wakaba-ku at the end of December 2012 is in the source twice (1,897 and 1,907 people). Only the first row, which matches the ward total, is included
+    - From the end of December 2017 (when the sheet format changed), male is the sum of Japanese males and foreign males, and female is the sum of Japanese females and foreign females. Until the amendment of the Basic Resident Register Act in July 2012, the population excludes foreign nationals (the registered population of the resident register)
+    - Town codes are not included
+topics:
+  - 千葉県
+  - 千葉市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - town-population-past
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末。2010 年までは各年 3 月末、2011 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中央区 12101 から美浜区 12106）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。稲荷町1丁目）。区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。原典の空欄は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。原典の空欄は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。原典の空欄は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。原典の空欄は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口（住民基本台帳）
+  en: Population by town and age (resident register)
+description:
+  ja: |-
+    千葉市の「町丁別年齢別人口」です。住民基本台帳による町丁ごとの 1 歳ごとの男女別人口で、1993 年 3 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の区の合計または町丁の、総数または 1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 区の合計の行（`row_type = '区'`）と町丁の行（`row_type = '町丁'`）を含みます。区の合計の行は `street_address` が NULL です
+    - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` です。総数の行は `age_from` と `age_to` が NULL、`100歳以上` は `age_from` 100・`age_to` NULL、1 歳ごとの行は `age_from` と `age_to` が同じ値です。階級は全時点で同じです。原典に年齢不詳の列はありません。男女計は `population_total`、男は `population_male`、女は `population_female` です
+    - 人口 0 の町丁は行がありません。男または女が 3 人以下の町丁と、その町丁と合わせて秘匿される町丁は、原典で年齢ごとの人口が空欄になり、総数の行だけに値があります（1 歳ごとの行は NULL）。秘匿された町丁は時点ごとに 3〜12 町丁です。区の合計の行は秘匿された町丁を含むので、年齢ごとの値は町丁の和より大きくなります。総数は、区の合計の行と町丁の和が一致します
+    - 同じ時点が `town_population` にある時点では、町丁の総数が `town_population` の人口と一致します。人口 0 の町丁を除きます
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。原典で名前の「丁目」が「丁」で切れている緑区のおゆみ野中央 1〜9 丁目とあすみが丘東 1〜5 丁目は、「丁目」にしています。町丁別人口の表の「花見川(1)」〜「花見川(9)」は、この表では「花見川1」〜「花見川9」です
+    - 稲毛区の弥生町と六方町（1993 年 3 月末と 1994 年 3 月末）、若葉区の若松台3丁目（2012 年 12 月末）は、原典が同じ町丁を 2 行持っています。区の合計と合う 1 行目だけを取り込みます
+    - 1994 年 3 月末の美浜区の中瀬1丁目と中瀬2丁目は、人口の表（1丁目 1 人・2丁目 0 人）と年齢別の表（1丁目 0 人・2丁目 1 人）で人口のある町丁が違います。区の合計は両表で一致します
+    - 2012 年 7 月の住民基本台帳法の改正まで、人口は外国人を含まない住民基本台帳の登録人口です
+  en: |-
+    The "Population by Age and Town" published by Chiba City. It has the population by sex and single year of age of each town from the resident register, from March 1993 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total or one age of one ward total or one town at one point in time, with the URL of the source file.
+
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁'`). The ward total row has a NULL `street_address`
+    - `age_group` is `総数`, `0歳` to `99歳`, and `100歳以上`. The 総数 row has NULL `age_from` and `age_to`, `100歳以上` has `age_from` 100 and NULL `age_to`, and a single-year row has the same `age_from` and `age_to`. The groups are the same at every point. The source has no unknown-age column. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female
+    - A town with no population has no rows. A town with 3 or fewer males or females, and the towns suppressed together with it, have blank populations by age in the source, so only the 総数 row has values (the single-year rows are NULL). The number of suppressed towns is 3 to 12 per point. The ward total row includes the suppressed towns, so each age of the ward total is larger than the sum of the towns. For 総数, the ward total row equals the sum of the towns
+    - At the points that `town_population` also has, the 総数 of each town equals the population of `town_population`, except for the towns with no population
+    - Spaces are removed and digits are half-width in town names. Okuyumino-chuo 1-9 and Asumigaoka-higashi 1-5 of Midori-ku, whose 「丁目」 is cut to 「丁」 in the source, are written with 「丁目」. 「花見川(1)」 to 「花見川(9)」 of the table of the population by town are 「花見川1」 to 「花見川9」 in this table
+    - Yayoicho and Roppo-cho of Inage-ku (March 1993 and March 1994) and Wakamatsudai 3-chome of Wakaba-ku (December 2012) are in the source twice. Only the first row, which matches the ward total, is included
+    - Nakase 1-chome and 2-chome of Mihama-ku at the end of March 1994 have the population in different towns in the table by town (1 person in 1-chome, 0 in 2-chome) and the table by age (0 in 1-chome, 1 person in 2-chome). The ward totals are the same in both tables
+    - The population excludes foreign nationals (the registered population of the resident register) until the amendment of the Basic Resident Register Act in July 2012
+topics:
+  - 千葉県
+  - 千葉市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age-past
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末。2012 年 3 月末までは各年 3 月末、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の区の合計または町丁の順番（1 から）。区の合計の行の次に、その区の町丁の行が原典の順に続く。同じ町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中央区 12101 から美浜区 12106）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。稲荷町1丁目）。区の合計の行は NULL
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 99歳 / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い階級（100歳以上）は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された町丁の 1 歳ごとの行は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿された町丁の 1 歳ごとの行は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿された町丁の 1 歳ごとの行は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

@@ -1,0 +1,28 @@
+# 千葉市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、住民基本台帳による町丁別の世帯数と人口（1993 年 3 月末から）、町丁別・1 歳ごとの年齢別人口（1993 年 3 月末から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は千葉市「年齢別・町丁別・小学校区別人口」「過去の町丁別人口及び世帯数」「過去の町丁別年齢別人口」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 年齢別・町丁別・小学校区別人口（千葉市）
+  url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/jinkou-jyuki.html
+- id: town-population-past
+  title: 過去の町丁別人口及び世帯数（千葉市）
+  url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/tyo-setai-jyuki_past.html
+- id: town-population-by-age-past
+  title: 過去の町丁別年齢別人口（千葉市）
+  url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/tyo-age-jyuki_past.html
+- id: terms-of-use
+  title: クリエイティブ・コモンズ表示 4.0 国際ライセンス
+  url: https://creativecommons.org/licenses/by/4.0/deed.ja
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by town from the resident register (since March 1993), and the population by town and single year of age (since March 1993), at the point nearest to January 1 of each year and at the latest point. The sources are "Population by Age, Town and Elementary School District", "Past Population and Households by Town" and "Past Population by Age and Town" of Chiba City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
