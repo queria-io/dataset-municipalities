@@ -142,7 +142,7 @@ POPULATION_NAME_CORRECTIONS: dict[date, dict[str, str]] = {
 }
 # 町丁字別人口・世帯数で、同じ町の 2 つの町丁字の値が入れ替わっている時点 -> 町丁字の名前の組。
 # 年齢別人口の同じ町丁字の年齢（前の時点から 1 歳ずつ上がる）と、前の時点までの世帯数の並びから判断し、入れ替えて取り込む。
-# 原典が直ったとき（対象が原典に無いとき）は止まる。
+# 名前が無いか別の町なら止まる。原典が直ったときは dbt の tests/stats_town_population_by_age_match.sql が落ちる。
 POPULATION_VALUE_SWAPS: dict[date, list[tuple[str, str]]] = {
     date(2026, 12, 1): [("榊野町堂ノ下", "榊野町鳥居前")],
 }
