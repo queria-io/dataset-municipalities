@@ -12,6 +12,7 @@ EFFECTS = {
     "empty_code": "flag",
     "stale": "flag",
     "national_key_derived": "none",
+    "private_home": "none",
 }
 FOUND = {"found": True, "searched": True, "measured": False, "listed": False, "has_definition": True}
 MISSING = {"found": False, "searched": False, "measured": False, "listed": False, "has_definition": True}

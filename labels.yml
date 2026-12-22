@@ -147,6 +147,12 @@
   requirement: 共通コード
   effect: none
   affects_stage: false
+- code: private_home
+  text: 個人の氏名を含む {count} 行は、氏名を「個人宅」に置き換えました
+  fixable: true
+  requirement: レコードの単位
+  effect: none
+  affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
   fix: 内容を確認して更新し、カタログの最終更新日を確認した日付にする
