@@ -158,6 +158,16 @@ def english(source: str, names: dict) -> str:
     raise KeyError(f"no English name for {source!r}: add it to arcgis_columns.yml")
 
 
+def column_type(ftypes: set[str]) -> dict:
+    """フィールドの型。積んだレイヤーで型が違う列は文字列で読み、日付が混じるときは stg で時刻にそろえる。"""
+    if len(ftypes) == 1:
+        (ftype,) = ftypes
+        return {"type": TYPES.get(ftype, "VARCHAR"), "date": ftype == "esriFieldTypeDate"}
+    if {TYPES.get(t) for t in ftypes} <= {"BIGINT", "DOUBLE"} and "esriFieldTypeDate" not in ftypes:
+        return {"type": "DOUBLE", "date": False}
+    return {"type": "VARCHAR", "date": "esriFieldTypeDate" in ftypes, "mixed": True}
+
+
 def table_columns(spec: dict, names: dict, by_id: dict) -> list[dict]:
     """テーブルの列（元のフィールド名・英語名・型）。重なる英語名には _2, _3 を付ける。"""
     overrides = spec.get("columns", {})
@@ -169,15 +179,15 @@ def table_columns(spec: dict, names: dict, by_id: dict) -> list[dict]:
             geometry = geometry or bool(info.get("geometryType"))
             for f in info["fields"]:
                 if f["name"] not in SYSTEM_FIELDS:
-                    fields.setdefault(f["name"], f["type"])
+                    fields.setdefault(f["name"], set()).add(f["type"])
     used: dict[str, int] = {}
 
     def unique(name: str) -> str:
         used[name] = used.get(name, 0) + 1
         return name if used[name] == 1 else f"{name}_{used[name]}"
     columns = [{"source": source, "name": unique(overrides.get(source) or english(source, names)),
-                "type": TYPES.get(ftype, "VARCHAR"), "date": ftype == "esriFieldTypeDate"}
-               for source, ftype in fields.items()]
+                **column_type(ftypes)}
+               for source, ftypes in fields.items()]
     return columns + ([{"source": "_geometry", "name": "geometry", "type": "VARCHAR", "date": False}] if geometry else [])
 
 
@@ -205,6 +215,10 @@ def stg_value(c: dict) -> str:
     ref = '"' + c["source"].replace('"', '""') + '"'
     if c["name"] == "geometry":
         return f"st_geomfromgeojson({ref})"
+    if c["date"] and c.get("mixed"):
+        # 日付型のレイヤーはエポックミリ秒、文字列のレイヤーは「2023/05/01 14:00」の形で返る
+        return (f"coalesce(make_timestamp(try_cast({ref} as bigint) * 1000), "
+                f"try_strptime({ref}, ['%Y/%m/%d %H:%M', '%Y/%m/%d %H:%M:%S', '%Y/%m/%d']))")
     if c["date"]:
         return f"make_timestamp({ref} * 1000)"
     return ref
