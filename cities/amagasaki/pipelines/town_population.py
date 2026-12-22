@@ -475,14 +475,25 @@ def parse_workbook(path: Path, as_of: date, where: str, used: set | None = None)
     return {"city": blocks["中央"]["city"], "districts": districts}
 
 
-def split_names(books: list[dict]) -> set[str]:
-    """どれかの時点で、複数の地区のシートに出る町丁の名前（町の一部が別の地区にある町丁）。"""
+# 町の一部が別の地区にある町丁（複数の地区のシートに出る名前）。どの時点でも「（立花地区）」のように地区の名前を付ける。
+# 名前が後から変わらないよう、表で決める。表に無い名前が複数の地区に出たら止まる（表に足すと、その町丁は全時点の名前が変わる）。
+SPLIT_TOWNS = frozenset({
+    "下坂部4丁目", "南塚口町5丁目", "南塚口町6丁目", "大物町1丁目", "東大物町1丁目",
+    "武庫之荘本町3丁目", "水堂町4丁目", "西立花町2丁目", "西立花町3丁目",
+})
+
+
+def split_names(books: list[dict], known: frozenset[str] = SPLIT_TOWNS) -> set[str]:
+    """地区の名前を付ける町丁の名前。known に無い名前が、どれかの時点で複数の地区のシートに出たら止める。"""
     seen: dict[str, set[str]] = {}
     for book in books:
         for area, _, towns in book["districts"]:
             for town in towns:
                 seen.setdefault(town["name"], set()).add(area)
-    return {name for name, areas in seen.items() if len(areas) > 1}
+    found = {name for name, areas in seen.items() if len(areas) > 1}
+    if found - known:
+        raise RuntimeError(f"複数の地区に出る町丁が SPLIT_TOWNS にありません: {sorted(found - known)}")
+    return set(known)
 
 
 # ---- 行の組み立て ----

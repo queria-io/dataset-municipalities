@@ -390,7 +390,7 @@ def test_parse_workbook_reads_the_six_districts(tmp_path):
     book = parse_workbook(_workbook(tmp_path / "a.xlsx"), AS_OF, "x")
     assert book["city"]["population_total"] == sum(_sum(rows)[1] for rows in TOWNS.values())
     assert [area for area, _, _ in book["districts"]] == ["中央", "小田", "大庄", "立花", "武庫", "園田"]
-    assert split_names([book]) == {"水堂町4丁目"}
+    assert split_names([book], frozenset({"水堂町4丁目"})) == {"水堂町4丁目"}
 
 
 def test_parse_workbook_stops_on_an_unknown_or_missing_sheet(tmp_path):
@@ -407,7 +407,7 @@ def test_parse_workbook_accepts_the_cover_and_the_back_cover_and_a_padded_sheet_
 
 def test_build_records_names_the_towns_that_are_in_several_districts(tmp_path):
     book = parse_workbook(_workbook(tmp_path / "a.xlsx"), AS_OF, "x")
-    population, age = build_records(AS_OF, book, "https://example/a.xlsx", split_names([book]))
+    population, age = build_records(AS_OF, book, "https://example/a.xlsx", split_names([book], frozenset({"水堂町4丁目"})))
     assert [r["row_type"] for r in population[:3]] == ["市", "地区", "町丁"]
     assert population[0]["street_address"] == "" and population[1]["street_address"] == "中央地区"
     names = [r["street_address"] for r in population if r["row_type"] == "町丁"]
@@ -429,14 +429,16 @@ def test_build_records_names_the_towns_that_are_in_several_districts(tmp_path):
     assert all(r["population_total"] == "" for r in age if r["street_address"] == "東初島町")
 
 
-def test_split_names_looks_across_all_the_points(tmp_path):
+def test_split_names_keeps_the_table_and_stops_on_a_new_split_town(tmp_path):
     one = parse_workbook(_workbook(tmp_path / "a.xlsx"), AS_OF, "x")
     only_one_part = parse_workbook(_workbook(tmp_path / "b.xlsx", towns={"武庫": [_row("常吉\u3000１丁目", *_values(10))]}), AS_OF, "x")
-    assert split_names([only_one_part]) == set()
-    assert split_names([one, only_one_part]) == {"水堂町4丁目"}
-    # 別の時点で 1 つの地区にしか無くても、同じ名前の付け方になる
-    _, age = build_records(AS_OF, only_one_part, "u", split_names([one, only_one_part]))
+    known = frozenset({"水堂町4丁目"})
+    # 1 つの地区にしか無い時点でも、表の名前には地区の名前を付ける（名前が時点で変わらない）
+    assert split_names([only_one_part], known) == {"水堂町4丁目"}
+    _, age = build_records(AS_OF, only_one_part, "u", split_names([only_one_part], known))
     assert "水堂町4丁目（立花地区）" in {r["street_address"] for r in age}
+    with pytest.raises(RuntimeError, match="SPLIT_TOWNS"):
+        split_names([one], frozenset())
 
 
 def test_build_all_stops_when_a_fix_of_the_source_has_no_target_left(tmp_path, monkeypatch):
