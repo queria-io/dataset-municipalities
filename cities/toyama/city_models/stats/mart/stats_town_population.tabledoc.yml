@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    富山市の「町丁別人口・世帯集計表」です。通称町丁ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の、全市・地域・地区の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、取り込む時点のうち令和 7 年 12 月末のファイルの見出しにだけ「日＋外」とあり、ほかのファイルには記載がなく、未確認です。
+
+    - `row_type` は `市`（全市の合計）、`地域`、`地区`、`町丁` の 4 種類です。全市の行は `street_address` が NULL です。原典に総合計の行がない時点は、市の行がありません
+    - 行の順は、全市の行、地域の行、その地域の地区の行、その地区の町丁の行です。町丁の和が地区の行と、地区の行の和が地域の行と、地域の行の和が全市の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
+    - 地域は富山・大沢野・大山・八尾・婦中・山田・細入の 7 つです。地区の行の `street_address` が地区の名前、地域の行が地域の名前で、その配下の行は次の同じ区分の行の前まで続きます。同じ名前の町丁が別の地区にあることがあり、別の行です
+    - 原典は人口が 0 の町丁の行も持つことがあり、このテーブルにもあります。秘匿はありません。町丁の行数は時点で変わります
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。原典の誤りや余計な行は、時点と対象を限って扱っています（README に対象と件数があります）
+  en: |-
+    The "Households and Population by Town" published by Toyama City. It has the number of households and the population by sex of each town (common name), at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is a total row of the city, a region or a district, or one town, at one point in time, with the URL of the source file. Whether foreign nationals are included is unconfirmed: only the headings of one source file (December 2025) say 「日＋外」, and the other files do not state it.
+
+    - `row_type` is `市` (city total), `地域` (region), `地区` (district) or `町丁` (town). The city total row has a NULL `street_address`. A point whose source file has no grand total row has no city row
+    - The rows are in the order: the city total row, a region row, the district rows of the region, and the town rows of each district. The sum of the towns equals the district row, the sum of the districts equals the region row, and the sum of the regions equals the city row. Adding rows of different types counts the same people more than once, so choose one type
+    - The 7 regions are 富山, 大沢野, 大山, 八尾, 婦中, 山田 and 細入. The `street_address` of a district row is the district name and that of a region row is the region name, and the rows below continue until the next row of the same type. A town with the same name can be in different districts, and they are different rows
+    - The source can have rows of towns with no population, and so does this table. There is no suppression. The number of town rows changes by point
+    - Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. Errors and extra rows in the source are handled for the listed points and targets only (the README has the targets and counts)
+topics:
+  - 富山県
+  - 富山市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（その年の 1 月末と 12 月末など）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、地域の行、その地域の地区の行、その地区の町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 富山市の全国地方公共団体コードの上5桁（16201）
+  - name: city_and_county
+    title: 市区町村
+    description: 富山市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地域 / 地区 / 町丁
+  - name: street_address
+    title: 町丁
+    description: 地域・地区・町丁の名前。全市の行は NULL。町丁は通称町名で、空白を除き数字を半角にそろえた名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
