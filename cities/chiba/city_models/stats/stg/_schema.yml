@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: stg_town_population
+  - name: stg_town_population_by_age
