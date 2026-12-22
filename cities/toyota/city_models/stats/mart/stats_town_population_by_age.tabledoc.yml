@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁字別・年齢別の人口
+  en: Population by town, subarea and age
+description:
+  ja: |-
+    豊田市の「町丁字別年齢別人口（各歳）」です。町丁字ごとの 1 歳ごとの男女別人口（満年齢）で、2013 年 6 月から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の町丁字の、総数または 1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。原典のページに、集計の元（住民基本台帳）と、外国人を含むかの記載はなく、どちらも未確認です。
+
+    - 原典に全市・地区・町の合計の行は無いので、合計の行はありません。全市と地区の合計は、`town_population` の `row_type` が `市`・`地区` の行と同じです。時点ごとの町丁字の総数の和が全市の行と、時点・地区ごとの和が地区の行と一致します
+    - 行は、町丁字別の世帯数と人口（`town_population`）の、丁目・字・町名のみの行と、それらを持たない町の行です。`row_type`、`street_address` と行の順は、同じ時点の `town_population` と同じで、各行の総数・男・女も一致します。人口が 0 の町丁字も行があります
+    - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` です。総数の行は `age_from` と `age_to` が NULL、`100歳以上` は `age_from` 100・`age_to` NULL、1 歳ごとの行は `age_from` と `age_to` が同じ値です。階級は全時点で同じです。`100歳以上` は、原典の 100〜119 歳と 120 歳以上の列の和です。原典に年齢不詳の列はありません。男女計は `population_total`、男は `population_male`、女は `population_female` です。1 歳ごとの和が総数と一致します。原典に秘匿はありません
+    - 町丁字の名前は、空白を除き、数字を半角にそろえています。外字の名前の一部と、2026 年 12 月 1 日の時点の 1 つの名前の違いは直してあります（README に対象と件数があります）
+  en: |-
+    The "Population by Age and Town (by single year)" published by Toyota City. It has the population by sex and single year of age (age at the reference date) of each town and subarea, from June 2013 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total or one age of one town or subarea at one point in time, with the URL of the source file. The source page does not state the basis (the resident register) or whether foreign nationals are included, and neither is confirmed.
+
+    - The source has no total rows of the city, districts or towns, so there are none. The city and district totals are the rows of `town_population` whose `row_type` is `市` and `地区`. For every point, the sum of the 総数 of the towns and subareas equals the city row, and for every point and district it equals the district row
+    - The rows are the chome, aza and town-name-only rows of `town_population`, and the town rows that have none of them. `row_type`, `street_address` and the order are the same as in `town_population` at the same point, and the total, male and female of each row are equal. The towns and subareas with no population also have rows
+    - `age_group` is `総数`, `0歳` to `99歳`, and `100歳以上`. The 総数 row has NULL `age_from` and `age_to`, `100歳以上` has `age_from` 100 and NULL `age_to`, and a single-year row has the same `age_from` and `age_to`. The groups are the same at every point. `100歳以上` is the sum of the columns of 100 to 119 years and 120 years and over of the source. The source has no unknown-age column. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female. The single-year values add up to the 総数. There is no suppression in the source
+    - Spaces are removed and digits are half-width in names. Some names with private-use characters, and one differing name at December 1, 2026, have been corrected (the README has the targets and counts)
+topics:
+  - 愛知県
+  - 豊田市
+  - 人口
+  - 年齢別人口
+  - 町丁字
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。2013 年は 6 月 1 日、以降は 1 月 1 日（最新の時点が 1 月 1 日でない年は、その時点も）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の各月 1 日現在。2013 年は 6 月 1 日、以降は各年の 1 月 1 日と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁字の順番（1 から）。town_population の丁目・字・町名のみの行と、それらを持たない町の行の順。同じ町丁字の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 豊田市の全国地方公共団体コードの上5桁（23211）
+  - name: city_and_county
+    title: 市区町村
+    description: 豊田市
+  - name: row_type
+    title: 行の区分
+    description: 町（丁目・字を持たない町）/ 丁目 / 字 / 町名のみ。town_population と同じ
+  - name: street_address
+    title: 町丁字
+    description: 町丁字の名前（丁目は番号を含む。逢妻町1丁目）。町名のみの行は「大成町(町名のみ)」
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 99歳 / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い階級（100歳以上）は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
