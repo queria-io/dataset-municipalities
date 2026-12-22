@@ -27,6 +27,9 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
 
     with duckdb.connect() as con:
         copy_cities(con)
+        # Each city is copied and its published catalog detached at once
+        attached = {name for (name,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}
+        assert not attached & {"legacy", "current"}
         for table in tables:
             result = con.execute(
                 "SELECT * FROM read_parquet(?) ORDER BY local_government_code",
@@ -99,3 +102,29 @@ def test_reuse_published_checks_stops_when_tables_are_missing():
         con.execute("ATTACH ':memory:' AS prior_checks")
         with pytest.raises(ValueError, match="does not contain the published checks tables"):
             export(con)
+
+
+def test_a_city_changed_while_read_is_read_again(tmp_path, monkeypatch):
+    script = Path(__file__).resolve().parents[1] / "coverage" / "main.py"
+    copy_city = runpy.run_path(str(script))["copy_city"]
+    monkeypatch.setitem(copy_city.__globals__, "CITY_CATALOG", str(tmp_path / "{dataset}.duckdb"))
+    with duckdb.connect(tmp_path / "city.duckdb") as city:
+        city.execute("CREATE SCHEMA checks")
+        for table in ("coverage", "issue", "source"):
+            city.execute(f"CREATE TABLE checks.{table} AS SELECT '112011' AS local_government_code")
+
+    class Changing:
+        """A connection whose first copy meets a city pushed meanwhile."""
+        def __init__(self, con):
+            self.con, self.failed = con, False
+
+        def execute(self, sql, *args):
+            if sql.startswith("CREATE TABLE") and not self.failed:
+                self.failed = True
+                raise duckdb.HTTPException('ETag on reading file "city/metadata.db" was initially "a"')
+            return self.con.execute(sql, *args)
+
+    with duckdb.connect() as con:
+        assert copy_city(Changing(con), "city") == "city__local"
+        assert con.execute("SELECT count(*) FROM city__local.checks.coverage").fetchone() == (1,)
+        assert "city" not in {n for (n,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}
