@@ -418,7 +418,8 @@ def city(m: dict, all_items: list[dict]) -> None:
                 doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
             else:
                 doc[key] = value
-    schemas = {schema["name"]: schema for schema in doc.get("schemas", [])}
+    schemas = {"ods": {"name": "ods", "title": lang("自治体標準オープンデータセット", "Standard Open Dataset for Local Governments")}}
+    schemas.update({schema["name"]: schema for schema in doc.get("schemas", [])})
     for name_to_hide in ("checks", "notices"):
         schemas.setdefault(name_to_hide, {"name": name_to_hide})["hidden"] = True
     doc["schemas"] = list(schemas.values())

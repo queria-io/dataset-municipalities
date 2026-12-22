@@ -62,6 +62,10 @@ sources:
   title: SHIBUYA OPEN DATA
   url: https://city-shibuya-data.opendata.arcgis.com/
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: population
   title: 人口と世帯
 - name: people_flow

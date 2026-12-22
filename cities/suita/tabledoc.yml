@@ -62,6 +62,10 @@ sources:
   url: https://creativecommons.org/licenses/by/4.0/deed.ja
 update_frequency: monthly
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: stats
   title: 世帯と人口
 - name: checks
