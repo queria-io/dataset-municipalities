@@ -1,0 +1,78 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口（住民基本台帳）
+  en: Population by town and age (resident register)
+description:
+  ja: |-
+    堺市の「町丁別年齢別人口」です。住民基本台帳による町丁ごとの 1 歳ごとの男女別人口で、2006 年 1 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の町丁・丁目の、総数または 1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。原典のページは「住民基本台帳（外国人住民を含む）による」と説明しています。2012 年 7 月の住民基本台帳法の改正より前の時点が外国人を含むかどうかは、原典に記載がなく未確認です。
+
+    - 原典に区の合計の行は無いので、区の合計の行はありません。区の合計は、`town_population` の `row_type = '区'` の行と同じです。時点・区ごとの町丁・丁目の総数の和が、その行と一致します
+    - 行は、町丁別の世帯数・人口（`town_population`）の、丁目に分けない町の行（`町丁目`）と丁目の行（`丁目`）です。丁目に分けた町の合計の行は、原典に無いので作りません。`row_type` と `street_address` は、同じ時点の `town_population` と同じです。丁目に入らない人口は `日置荘北町(丁目なし)` のような名前の行です
+    - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` です。総数の行は `age_from` と `age_to` が NULL、`100歳以上` は `age_from` 100・`age_to` NULL、1 歳ごとの行は `age_from` と `age_to` が同じ値です。階級は全時点で同じです。原典に年齢不詳の列はありません。男女計は `population_total`、男は `population_male`、女は `population_female` です。1 歳ごとの和が総数と一致します。原典に秘匿はありません
+    - 人口が 0 の町丁は原典に行が無く、このテーブルにもありません
+    - 原典は、数値を別の町丁に含めた町丁（注記「○○の数値は△△へ含めています」）の年齢別の値を空欄にします。その町丁は、このテーブルに行がありません。含め先の町丁の年齢別人口と総数は、その町丁の分だけ `town_population` の人口より大きくなります。区ごとの総数の和は、区の合計と一致します
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。2006 年 1 月末の美原区の丁目は、原典の年齢別人口だけ「美原町北余部西1丁」「美原町さつき野西1」のように書かれているので、`town_population` の名前（美原町北余部西1丁目、美原町さつき野西1丁目）にしています
+    - 2006 年 1 月末の堺区の南半町東1丁と南三国ヶ丘町6丁は、原典の列の見出し（総数・男・女）が空欄ですが、値は隣の町丁と同じ並びにあるので、そのまま取り込みます。男と女の和は総数と一致します
+  en: |-
+    The "Population by Age and Town" published by Sakai City. It has the population by sex and single year of age of each town from the resident register, from January 2006 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total or one age of one town or chome at one point in time, with the URL of the source file. The source page says the data are based on the resident register including foreign residents. Whether the points before the amendment of the Basic Resident Register Act in July 2012 include foreign nationals is not stated in the source and not confirmed.
+
+    - The source has no ward total, so there are no ward total rows. The ward total is the `row_type = '区'` row of `town_population`. For every point and ward, the sum of the 総数 of the towns and chome equals that row
+    - The rows are the towns that are not divided into chome (`町丁目`) and the chome (`丁目`) of `town_population`. The total row of a town divided into chome is not in the source and is not made. `row_type` and `street_address` are the same as in `town_population` at the same point. The population outside the chome is the row named like `日置荘北町(丁目なし)`
+    - `age_group` is `総数`, `0歳` to `99歳`, and `100歳以上`. The 総数 row has NULL `age_from` and `age_to`, `100歳以上` has `age_from` 100 and NULL `age_to`, and a single-year row has the same `age_from` and `age_to`. The groups are the same at every point. The source has no unknown-age column. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female. The single-year values add up to the 総数. There is no suppression in the source
+    - A town with no population has no row in the source and none in this table
+    - For a town whose numbers are included in another town (the note "○○の数値は△△へ含めています"), the source leaves the values by age blank. That town has no rows in this table. The values of the town it is included in, by age and 総数, are larger than the population of `town_population` by that town. The sum of the 総数 of each ward equals the ward total
+    - Spaces are removed and digits are half-width in names. The chome of Mihara-ku at the end of January 2006 are written like 「美原町北余部西1丁」 and 「美原町さつき野西1」 only in the source table by age, and are 「美原町北余部西1丁目」 and 「美原町さつき野西1丁目」, the names of `town_population`, in this table
+    - 南半町東1丁 and 南三国ヶ丘町6丁 of Sakai-ku at the end of January 2006 have blank column headers (総数, male, female) in the source, but the values are in the same positions as the neighboring towns, so they are included as they are. Male plus female equals the 総数
+topics:
+  - 大阪府
+  - 堺市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。2006 年は 1 月末と 12 月末の 2 時点あるので、年ごとに 1 時点に絞るときは as_of_date で選ぶ。2007 年からは年の時点が 1 つで、12 月末（最新の時点が 12 月より前の年は、その時点）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末。2006 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁・丁目の順番（1 から）。原典の区ごと・並びの順。同じ町丁・丁目の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（堺区 27141 から美原区 27147）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 町丁目（丁目に分けない町）/ 丁目（丁目に分けた町の丁目と、丁目に入らない行）。town_population と同じ
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目の行は番号を含む。浅香山町1丁）。丁目に入らない行は「日置荘北町(丁目なし)」
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 99歳 / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い階級（100歳以上）は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
