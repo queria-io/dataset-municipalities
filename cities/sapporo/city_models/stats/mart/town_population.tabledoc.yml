@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町名・条丁目別の世帯数と人口（住民基本台帳人口）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    札幌市の「町名・条丁目別世帯数及び男女別人口（住民基本台帳人口）」です。住民基本台帳による町名・条丁目ごとの世帯数と男女別人口で、1998 年 10 月 1 日現在から公開されているすべての時点（2003 年 7 月 1 日現在から 3 か月ごとの 1・4・7・10 月の 1 日現在）の値です。1 行が原典の市・区・町丁目などの 1 行で、行ごとに出典の CSV の URL を持ちます。
+
+    - 市の合計の行（`row_type = '市'`）、区の合計の行（`row_type = '区'`）、町の小計の行（`row_type = '町小計'`）、区の小計の行（`row_type = '区小計'`）を含みます。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。どの時点でも、1 つの区の中で町丁目の行の和は区の合計の行と一致し、区の合計の行の和は市の合計の行と一致します
+    - 町の小計は条丁目の行の和です（「大通東」は「大通東2丁目」から「大通東12丁目」まで、「南東」は「南1条東2丁目」などの和）。町丁目の行と足し合わせると重複します
+    - 区の小計は北区と南区にだけあり、2012 年 7 月 1 日現在までです。北区は篠路出張所を除く北区と篠路出張所、南区は定山渓出張所を除く南区と定山渓出張所の 2 行で、範囲を `street_address` に持ちます
+    - 2012 年 8 月 1 日現在から、外国人住民を含みます（原典の説明）
+    - 町丁目の名前は全角の数字・括弧を半角にし、空白を除いた形にそろえてあり、町丁目のコードは原典にありません。1 行を `as_of_date` と `row_order` で特定してください
+  en: |-
+    The "Households and Population by Town and Chome (Resident Register Population)" published by Sapporo City. It has the number of households and the population by sex of each town and chome from the resident register, for every date published since October 1, 1998 (every three months, on January, April, July, and October 1, since July 1, 2003). Each row is one city, ward, or town row of the source table, with the URL of the source CSV file.
+
+    - Includes the total row of the city (`row_type = '市'`), of each ward (`row_type = '区'`), the subtotal rows of towns (`row_type = '町小計'`), and the subtotal rows of wards (`row_type = '区小計'`). To look at towns only, filter with `row_type = '町丁目'`. At every date, the sum of the town rows of a ward equals the ward total row, and the sum of the ward total rows equals the city total row
+    - A town subtotal is the sum of the chome rows of the town ("大通東" is the sum of "大通東2丁目" to "大通東12丁目", and "南東" is the sum of "南1条東2丁目" and others). It double counts if added to the town rows
+    - Ward subtotals exist only for Kita Ward and Minami Ward, up to July 1, 2012. They are two rows each: Kita Ward without the Shinoro branch office and the Shinoro branch office, Minami Ward without the Jozankei branch office and the Jozankei branch office. The range is in `street_address`
+    - Foreign residents are included since August 1, 2012 (the source's note)
+    - Town names are normalized to half-width digits and brackets without spaces, and the source has no town codes. Identify a row with `as_of_date` and `row_order`
+topics:
+  - 北海道
+  - 札幌市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁目
+  - 条丁目
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（毎年 1・4・7・10 月の 1 日。2003 年 7 月より前は 4 月と 10 月、1998 年は 10 月だけ）
+  - name: row_order
+    title: 行番号
+    description: その時点の原典での行の順番（1 から）。区ごとに町丁目と町の小計の行が並び、区の合計の行がその区の最後、市の合計の行が全体の最後にある
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前。市の合計の行は札幌市
+  - name: row_type
+    title: 行の区分
+    description: 市（市の合計）/ 区（区の合計）/ 区小計 / 町小計（条丁目の和）/ 町丁目
+  - name: street_address
+    title: 町丁目
+    description: 町丁目と町の小計の名前（全角の数字・括弧を半角にし、空白を除いた形）。区の小計の行は出張所の範囲（「篠路出張所を除く北区計」など）。市・区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。住民基本台帳人口
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その時点の CSV の URL

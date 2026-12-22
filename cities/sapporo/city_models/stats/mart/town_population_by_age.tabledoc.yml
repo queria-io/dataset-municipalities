@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町名・条丁目別の年齢（5歳階級）別人口（住民基本台帳人口）
+  en: Population by age group and town (resident register)
+description:
+  ja: |-
+    札幌市の「町名、条丁目別年齢（5歳階級）別人口（住民基本台帳人口）」です。住民基本台帳による町名・条丁目ごとの人口を、総数と 5 歳階級（0～4 歳から 95～99 歳、100 歳以上）で持ち、1998 年から毎年 10 月 1 日現在の値です。1 行が原典の市・区・町丁目の 1 行と年齢階級で、行ごとに出典の CSV の URL を持ちます。男女別の人口は原典にありません。
+
+    - 年齢階級は `age_group`（下限と上限は `age_from`・`age_to`）の縦持ちで、`総数` と 21 の 5 歳階級の 22 行が 1 つの原典の行に付きます。原典にある年少人口（0～14 歳）・生産年齢人口（15～64 歳）・老年人口（65 歳以上）は 5 歳階級の和なので含みません
+    - 市の合計の行（`row_type = '市'`）と区の合計の行（`row_type = '区'`）を含みます。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。どの時点でも、1 つの区の中で町丁目の行の和は区の合計の行と一致します（総数。5 歳階級は下の秘匿の行を除いて）
+    - 原典は人口の少ない町丁目の 5 歳階級を「x」と表記します（秘匿）。その行の 5 歳階級の人口は NULL で、総数だけがあります。該当者がいない階級は 0 です。区の 5 歳階級の値には秘匿の行の人数が入るので、町丁目の和より大きくなることがあります
+    - 同じ時点の町丁目の総数は、町名・条丁目別の世帯数と人口（town_population）の人口と一致します。年齢階級別の表には町の小計の行がありません
+    - 町丁目の名前は全角の数字・括弧を半角にし、空白を除いた形にそろえてあり、町丁目のコードは原典にありません。1 行を `as_of_date`、`row_order`、`age_group` で特定してください
+  en: |-
+    The "Population by Age Group (5-year classes), Town and Chome (Resident Register Population)" published by Sapporo City. It has the population of each town and chome from the resident register, as the total and by 5-year age group (from 0-4 years to 95-99 years, and 100 years and over), as of October 1 of each year since 1998. Each row is one city, ward, or town row of the source table and one age group, with the URL of the source CSV file. The source has no population by sex.
+
+    - The age groups are in `age_group` (with the bounds in `age_from` and `age_to`) in long form: 22 rows, the total (`総数`) and the 21 five-year groups, belong to one row of the source. The young population (0-14), the working-age population (15-64), and the elderly population (65 and over) in the source are sums of the 5-year groups, so they are not included
+    - Includes the total row of the city (`row_type = '市'`) and of each ward (`row_type = '区'`). To look at towns only, filter with `row_type = '町丁目'`. At every date, the sum of the town rows of a ward equals the ward total row (for the total; for the 5-year groups, except for the suppressed rows below)
+    - The source writes "x" (suppressed) for the 5-year groups of towns with a small population. The 5-year groups of such a row are NULL and only the total is given. A group with no people is 0. The value of a ward includes the people of suppressed rows, so it can be larger than the sum of the towns
+    - The total of a town at the same date equals the population in the households and population by town table (town_population). The age table has no town subtotal rows
+    - Town names are normalized to half-width digits and brackets without spaces, and the source has no town codes. Identify a row with `as_of_date`, `row_order`, and `age_group`
+topics:
+  - 北海道
+  - 札幌市
+  - 人口
+  - 年齢
+  - 年齢階級
+  - 住民基本台帳
+  - 町丁目
+  - 条丁目
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年 10 月 1 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の原典での行の順番（1 から）。先頭が市の合計の行で、区の合計の行の次にその区の町丁目の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前。市の合計の行は札幌市
+  - name: row_type
+    title: 行の区分
+    description: 市（市の合計）/ 区（区の合計）/ 町丁目
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（全角の数字・括弧を半角にし、空白を除いた形）。市・区の合計の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数・0～4歳・5～9歳・…・95～99歳・100歳以上（全角の波ダッシュ）
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢階級の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢階級の上限（歳）。100歳以上と総数は NULL
+  - name: population_total
+    title: 人口
+    description: 年齢階級の人口（人）。住民基本台帳人口。原典が秘匿（x）とする 5 歳階級は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その時点の CSV の URL
