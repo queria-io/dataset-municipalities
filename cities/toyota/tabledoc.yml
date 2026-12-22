@@ -5,6 +5,8 @@ title:
   en: Open data of Toyota City
 description:
   ja: |-
+    stats スキーマに、町丁字別の世帯数と男女別人口（2013 年 6 月から）、町丁字別・1 歳ごとの年齢別人口（2013 年 6 月から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は豊田市の「町丁字別人口・世帯数」と「町丁字別年齢別人口（各歳）」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+
     愛知県豊田市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
     checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
@@ -17,6 +19,8 @@ description:
 
     豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
   en: |-
+    The stats schema has the number of households and the population by sex by town (since June 2013), and the population by town and single year of age (since June 2013), at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town" and "Population by Age and Town (by single year)" in the "Population: Detailed Data" pages of Toyota City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+
     A dataset of the Standard Open Dataset for Local Governments published by Toyota City, Aichi Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
     The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
@@ -33,6 +37,10 @@ topics:
 - オープンデータ
 - 愛知県
 - 豊田市
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁字
 language: ja
 licenses:
 - CC-BY-4.0
@@ -42,7 +50,17 @@ contributors:
   roles:
   - rightsHolder
 image: cover.png
+sources:
+- id: town-population
+  title: 豊田市の人口　詳細データ（豊田市）
+  url: https://www.city.toyota.aichi.jp/shisei/tokei/1073355/1004630/index.html
+- id: terms-of-use
+  title: 豊田市オープンデータカタログページ利用規約
+  url: https://www.city.toyota.aichi.jp/shisei/tokei/1018965/1019046.html
+update_frequency: monthly
 schemas:
+- name: stats
+  title: 世帯と人口
 - name: checks
   hidden: true
 - name: notices
