@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    富山市の「町丁別・年齢別人口」です。通称町丁ごとの 1 歳ごとの男女別人口で、各年度末（3 月末）と最新の時点の値です。1 行が 1 時点の、全市・地域・地区・町丁のいずれかの、総数または 1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。集計の元と、外国人を含むかは、原典のファイルに記載がなく、未確認です。
+
+    - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。ただし、2005 年 3 月末の地域の行の `street_address` は「旧富山市」のような旧市町村の名前です。全市・地域・地区の行は、原典にある合計の行です。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0歳` から `100歳`、`101歳以上` です。総数の行は `age_from` と `age_to` が NULL、`101歳以上` は `age_from` 101・`age_to` NULL、1 歳ごとの行は `age_from` と `age_to` が同じ値です。階級は全時点で同じです。原典に年齢不詳の列はありません。男女計は `population_total`、男は `population_male`、女は `population_female` です。1 歳ごとの和が総数と一致します
+    - 原典は、世帯数が 6 世帯以下の町丁と、それと関連する町丁の年齢別人口を公表していません。この町丁の行は、`総数` 以外の人口が NULL で、`総数` だけに値があります（原典が総数も公表しない町丁は、`総数` も NULL です）。全市・地域・地区の行の年齢ごとの値には、公表されない町丁の人口も入っています
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。原典の誤りや重複は、時点と対象を限って扱っています（README に対象と件数があります）
+  en: |-
+    The "Population by Town and Age" published by Toyama City. It has the population by sex and single year of age of each town (common name), at each fiscal year end (March 31) and at the latest point. Each row is the total or one age of the city, a region, a district or a town at one point in time, with the URL of the source file. Whether the source includes foreign nationals, and the basis of the counts, are not stated in the source files and are unconfirmed.
+
+    - `row_type`, `street_address` and the order follow the same rules as in `town_population`. The region rows of March 2005 have the names of the former municipalities, such as 「旧富山市」, in `street_address`. The city, region and district rows are the total blocks of the source. Adding rows of different types counts the same people more than once, so choose one type. Exclude the rows whose `age_group` is `総数` when you look at the population by age
+    - `age_group` is `総数`, `0歳` to `100歳`, and `101歳以上`. The 総数 row has NULL `age_from` and `age_to`, `101歳以上` has `age_from` 101 and NULL `age_to`, and a single-year row has the same `age_from` and `age_to`. The groups are the same at every point. The source has no unknown-age column. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female. The single-year values add up to the 総数
+    - The source does not publish the age distribution of towns with 6 or fewer households and of the towns related to them. The rows of such a town have NULL population except for `総数` (a town whose 総数 is also not published has a NULL 総数). The age values of the city, region and district rows include the population of the unpublished towns
+    - Spaces are removed and digits are half-width in names. Errors and duplicates in the source are handled for the listed points and targets only (the README has the targets and counts)
+topics:
+  - 富山県
+  - 富山市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の年度末（3 月末）現在と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行（全市・地域・地区・町丁）の順番（1 から）。同じ行の総数と年齢ごとの行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 富山市の全国地方公共団体コードの上5桁（16201）
+  - name: city_and_county
+    title: 市区町村
+    description: 富山市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地域 / 地区 / 町丁。town_population と同じ
+  - name: street_address
+    title: 町丁
+    description: 地域・地区・町丁の名前。全市の行は NULL
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 100歳 / 101歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い階級（101歳以上）は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。原典が公表しない町丁の年齢ごとの行は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
