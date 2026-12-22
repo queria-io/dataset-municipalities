@@ -1,0 +1,24 @@
+# さいたま市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、住民基本台帳による町丁別の世帯数と人口（2013 年から各年 1 月 1 日、ほかに最新の月初）と、町丁別・各歳別の人口（各年 1 月 1 日）を持ちます。出典は埼玉県オープンデータポータルサイトの「【さいたま市】町名別人口表（時系列結果）」と「【さいたま市】町丁字別年齢別人口・世帯数」で、公共データ利用規約（第1.0版）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+licenses:
+- JP-PDL-1.0
+sources:
+- id: town-population
+  title: 【さいたま市】町名別人口表（時系列結果）（埼玉県オープンデータポータルサイト）
+  url: https://opendata.pref.saitama.lg.jp/datasets/978
+- id: town-population-by-age
+  title: 【さいたま市】町丁字別年齢別人口・世帯数（埼玉県オープンデータポータルサイト）
+  url: https://opendata.pref.saitama.lg.jp/datasets/3314
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by town from the resident register (January 1 of each year from 2013, and the latest month start), and the population by town and single year of age (January 1 of each year). The sources are "Population by Town (time series)" and "Population by Town and Age and Households" of Saitama City on the Saitama Prefecture Open Data Portal, used under the Public Data License 1.0 and processed by Queria.

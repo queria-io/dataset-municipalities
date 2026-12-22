@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    さいたま市の「町名別人口表（時系列結果）」です。住民基本台帳による町丁ごとの世帯数と男女別人口で、各月 1 日現在の値のうち、2013 年から各年の 1 月 1 日と、最新の月初の時点です。1 行が 1 時点の 1 町丁の行で、行ごとに出典の CSV の URL を持ちます。
+
+    - 時点は、各年の 1 月 1 日に最も近い時点（前後 183 日以内。同じ近さなら早いほう）と最新の時点です。原典の時系列は 2012 年 8 月 1 日からで、2012 年は 1 月 1 日から 183 日を超えるので時点がありません。それより前（住民基本台帳法の改正前、区の数が 10 区でない時点を含む）は取り込みません
+    - 区の合計の行は原典に無く、`row_type` は `町丁` だけです。区ごとの人口は `city_code` で町丁の行の和を取ってください
+    - 丁目は町丁の 1 行です（西大宮1丁目）。親の町丁の行は原典に無く、子の行の和を合わせる必要はありません。町丁の名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。町丁のコードは含みません
+    - 2024 年 7 月から、原典は人口と世帯数が 0 の町丁を載せません。2024 年 1 月 1 日から 2025 年 1 月 1 日で町丁の行が減るのはこのためです。町丁の人口が 0 になって載らなくなる時点や、人口が出て載る時点があります
+    - 人口は住民基本台帳（日本人と外国人住民）です。この表の町丁は繰り入れをしていません。`town_population_by_age` は一部の町丁を近隣の町丁に繰り入れているので、町丁ごとの人口は一致しない町丁があります（区ごとの和は一致します）
+  en: |-
+    The "Population by Town (time series)" published by Saitama City. It has the number of households and the population by sex of each town from the resident register, at January 1 of each year from 2013 and at the latest month start among the monthly values. Each row is one town at one point in time, with the URL of the source CSV file.
+
+    - The points are the point nearest to January 1 of each year (within 183 days; the earlier one if equally near) and the latest point. The source time series starts on August 1, 2012, which is more than 183 days from January 1, 2012, so 2012 has no point. Earlier points (before the revision of the Basic Resident Registers Act, and points when the city did not have 10 wards) are not included
+    - The source has no total row of a ward, and `row_type` is always `町丁`. Sum the town rows by `city_code` to get the population of a ward
+    - A chome is one town row (西大宮1丁目). The source has no parent row, so there is no sum of children to match. Spaces are removed and digits are half-width in town names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. Town codes are not included
+    - Since July 2024, the source does not list towns with no population and no households. This is why the town rows decrease from January 1, 2024 to January 1, 2025. A town may stop being listed when its population becomes 0, and may be listed when it gets residents
+    - The population is the resident register (Japanese and foreign residents). This table does not add any town to another. `town_population_by_age` adds some towns to a neighboring town, so the population of some towns does not match (the sum of each ward matches)
+topics:
+  - 埼玉県
+  - さいたま市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日と、ほかに最新の月初）
+  - name: row_order
+    title: 行番号
+    description: その時点の原典での行の順番（1 から）
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（西区 11101 から岩槻区 11110）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 町丁（すべての行）
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。西大宮1丁目）
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その時点の値を載せている CSV の URL
