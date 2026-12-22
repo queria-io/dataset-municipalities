@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    尼崎市の「尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）」の世帯数と人口です。住民基本台帳による町丁ごとの世帯数と男女別人口で、2013 年 3 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の全市の合計・地区の合計・町丁のいずれかの 1 行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 時点は、原典が毎年公開する 3 月末です。`as_of_date` は原典の日付、`year` は `as_of_date` の年です
+    - 全市の合計の行（`row_type = '市'`）、地区の合計の行（`row_type = '地区'`）、町丁の行（`row_type = '町丁'`）を含みます。町丁だけを見るときは `row_type = '町丁'` で絞ってください。地区は、原典が町丁を束ねる中央・小田・大庄・立花・武庫・園田の 6 つで、行政区ではありません。地区の合計の行は、その地区の町丁の行の前に並びます
+    - 時点ごとに、町丁の行の和（世帯数・人口・男・女）は地区の合計の行と一致し、地区の合計の行の和は全市の合計の行と一致します。町の一部が別の地区にある町丁も、地区ごとの行の和で一致します
+    - 丁目は町丁の名前に含まれます（東本町1丁目）。親の町の行はありません。名前は、空白を除き、数字を半角にそろえています。原典の名前の末尾にある注記の番号（「(1)」）は除いています。町丁のコードは含みません
+    - 町の一部が別の地区にある町丁は、地区ごとの行に分かれ、原典では同じ名前が複数の地区に出ます。これらは、名前を区別するために「（立花地区）」のように地区の名前を付けています（どの時点でも同じ付け方です）。地区の合計の行の `street_address` は「中央地区」のように地区の名前、全市の合計の行は NULL です
+    - 世帯数がきわめて少ない町丁は、原典で秘匿され（すべての列が x）、列は NULL です。秘匿した数字は、原典の説明では最寄りの町丁の行に合算されているため、上の和は一致します。原典が 0 を「-」と書く時点（2025 年 3 月末）では、秘匿の x と 0 が同じ行に混ざる町丁があり、x だけを NULL、「-」は 0 にしています。秘匿されない地区・全市の合計の行は NULL になりません
+    - 人口は外国人住民を含みます（原典の説明。2012 年 7 月の住民基本台帳法の改正による）。2013 年 3 月末から取り込むため、全時点で含みます
+  en: |-
+    The number of households and the population in "Population of Amagasaki City (Households and Population by Town and Age, End of March data)" published by Amagasaki City. It has the number of households and the population by sex of each town (cho and chome) from the resident register, from the end of March 2013 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total row of the city, the total row of one district, or one town at one point in time, with the URL of the source file.
+
+    - The points are the end of March, which the source publishes every year. `as_of_date` is the date of the source, and `year` is the year of `as_of_date`
+    - Includes the total row of the city (`row_type = '市'`), the total row of each district (`row_type = '地区'`), and the town rows (`row_type = '町丁'`). To look at towns only, filter with `row_type = '町丁'`. The six districts (中央, 小田, 大庄, 立花, 武庫, 園田) are the groups of towns used by the source, not administrative wards. The total row of a district comes before the town rows of the district
+    - For every point, the sum of the town rows (households, population, male and female) equals the total row of the district, and the sum of the district total rows equals the city total row. This holds also for a town part of which is in another district, because the rows of each district add up
+    - The chome is part of the town name (東本町1丁目). There are no parent rows. Spaces are removed and digits are half-width in names, and the note number at the end of a name in the source ("(1)") is removed. Town codes are not included
+    - A town part of which is in another district has one row in each district, and the source has the same name in several districts. These names get the district, as in "（立花地区）", to tell them apart (done in the same way at every point). The `street_address` of a district total row is the name of the district, as in "中央地区", and that of the city total row is NULL
+    - A town with very few households is suppressed in the source (every column is x), and its columns are NULL. The source says the suppressed numbers are added to the nearest town row, so the sums above hold. At the point where the source writes 0 as "-" (the end of March 2025), a few towns have both x and 0 in a row; only x is NULL and "-" is 0. The district and city total rows are never suppressed
+    - The population includes foreign residents (the source says so, after the amendment of the Basic Resident Register Act in July 2012). All points are from the end of March 2013, so all include them
+topics:
+  - 兵庫県
+  - 尼崎市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点（`as_of_date`）の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の日付。毎年 3 月 31 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の合計の行の次に、地区の合計の行とその地区の町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+  - name: city_and_county
+    title: 市区町村名
+    description: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。東本町1丁目）。複数の地区に出る町丁は「（立花地区）」のように地区の名前を付ける。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。秘匿された町丁は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された町丁は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿された町丁は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿された町丁は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL（時点ごとの Excel）
