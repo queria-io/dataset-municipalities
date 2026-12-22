@@ -34,6 +34,8 @@ PORTALS = (
 ALIASES = {"odcs.bodik.jp": "data.bodik.jp"}
 # Seconds between two municipalities read from one host (BODIK refuses an IP that reads too fast)
 PAUSE = 2.0
+# One worker per host: hosts are different servers, so they are read side by side
+HOST_WORKERS = 256
 
 
 def portal_host(url: str) -> str:
@@ -208,9 +210,11 @@ def reading_order(targets: list[dict], known: Container[str]) -> list[dict]:
 
 def own_catalogs(targets: list[dict], measured: set[str], budget: float = 1200.0) -> dict[str, list[tuple]]:
     """The datasets of the municipalities' own catalogs and websites, for those not measured in a
-    shared catalogue, in the order of the targets. Each host is read by one worker, one municipality
-    after another, with a pause between them; a host that fails once is not read further, and
-    reading stops after the budget (seconds). A municipality whose catalog was not read is left out, keeping its previous rows."""
+    shared catalogue. Each host is read by its own worker, one municipality after another in the
+    order of the targets, with a pause between them, so every host starts at once and no host gets
+    more than one request at a time. The hosts with the most municipalities start first. A host that
+    fails once is not read further, and reading stops after the budget (seconds). A municipality
+    whose catalog was not read is left out, keeping its previous rows."""
     deadline = time.monotonic() + budget
     by_host = defaultdict(list)
     for target in targets:
@@ -220,6 +224,7 @@ def own_catalogs(targets: list[dict], measured: set[str], budget: float = 1200.0
     def read(host_targets):
         host, todo = host_targets
         out = {}
+        started = time.monotonic()
         for target in todo:
             if time.monotonic() > deadline:
                 log.warning("%s: catalog datasets not updated (out of time)", host)
@@ -234,10 +239,12 @@ def own_catalogs(targets: list[dict], measured: set[str], budget: float = 1200.0
                 for p in packages
             ]
             time.sleep(PAUSE)
+        log.info("%s: %d of %d municipalities read in %.0f s", host, len(out), len(todo), time.monotonic() - started)
         return out
 
     found = {}
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        for rows in pool.map(read, by_host.items()):
+    hosts = sorted(by_host.items(), key=lambda item: -len(item[1]))
+    with ThreadPoolExecutor(max_workers=max(1, min(len(hosts), HOST_WORKERS))) as pool:
+        for rows in pool.map(read, hosts):
             found.update(rows)
     return found
