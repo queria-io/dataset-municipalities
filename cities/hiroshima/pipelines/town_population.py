@@ -424,12 +424,42 @@ def _population_records(as_of: date, towns: dict[str, list[dict]], wards: dict[s
     return records
 
 
+# 原典の CSV で区名が誤っている町丁目 -> (原典の区、正しい区)。時点ごとに町丁目の名前を限って直す。
+# 2012 年 12 月末の町丁目別 CSV は、佐伯区の 10 町丁目の区名が安芸区になっている（同じ時点の区の合計・Excel・年齢別と、前後の年は佐伯区）。
+# 対応表の町丁目が原典の「原典の区」に無ければ止まる（原典が直ったら気づけるように）
+WARD_CORRECTIONS = {
+    date(2012, 12, 31): {
+        "五月が丘二丁目": ("安芸区", "佐伯区"),
+        "五月が丘三丁目": ("安芸区", "佐伯区"),
+        "五月が丘四丁目": ("安芸区", "佐伯区"),
+        "五月が丘五丁目": ("安芸区", "佐伯区"),
+        "美鈴が丘東一丁目": ("安芸区", "佐伯区"),
+        "美鈴が丘東二丁目": ("安芸区", "佐伯区"),
+        "五日市町大字上河内": ("安芸区", "佐伯区"),
+        "五日市町大字下河内": ("安芸区", "佐伯区"),
+        "五日市町大字上小深川": ("安芸区", "佐伯区"),
+        "五日市町大字下小深川": ("安芸区", "佐伯区"),
+    }
+}
+
+
+def _correct_wards(towns: dict[str, list[dict]], as_of: date, where: str) -> None:
+    """WARD_CORRECTIONS の町丁目を、原典の区から正しい区へ移す（移した先では原典の順で末尾に並べる）。"""
+    for name, (wrong, right) in WARD_CORRECTIONS.get(as_of, {}).items():
+        found = [t for t in towns[wrong] if t["name"] == name]
+        if len(found) != 1:
+            raise ValueError(f"{where}: 区名の対応表の町丁目が {wrong} にありません: {name}（原典が直った可能性があります）")
+        towns[wrong].remove(found[0])
+        towns[right].append(found[0])
+
+
 def parse_population(as_of: date, files: dict[str, tuple[str, Path]]) -> list[dict]:
     """1 時点の行。files は {"town": (URL, パス)} と、CSV の年は {"ward": (URL, パス)} も。"""
     town_url, town_path = files["town"]
     where = town_url
     if town_path.suffix == ".csv":
         towns = _parse_population_csv(town_path.read_bytes(), as_of, where)
+        _correct_wards(towns, as_of, where)
         ward_url, ward_path = files["ward"]
         wards = _parse_ward_csv(ward_path.read_bytes(), as_of, ward_url)
         urls = {"town": town_url, "ward": ward_url}

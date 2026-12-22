@@ -476,3 +476,36 @@ def test_download_writes_the_ndjson_and_the_source_list(monkeypatch, tmp_path):
     assert {s["status"] for s in source} == {"downloaded"}
     # 2 度目は最新の年なので取得し直す。キャッシュに置いたファイルは files/ にある
     assert sorted(p.name for p in (out / "files").iterdir()) == ["z_age.csv", "z_pop.csv", "z_ward.csv"]
+
+
+def _wrong_ward_rows(ward_of=lambda name: "安芸区") -> list[str]:
+    rows = [f"2012,12,{ward},{ward}の町,,1,1,0,1,1,0,0,1,1" for ward in WARDS]
+    rows += [f"2012,12,{ward_of(name)},{name},,1,1,0,1,1,0,0,1,1" for name in tp.WARD_CORRECTIONS[date(2012, 12, 31)]]
+    return rows
+
+
+def test_correct_wards_moves_the_listed_towns_of_2012_to_saeki_ku():
+    data = _csv("x", POP_HEADER_NEW, _wrong_ward_rows())
+    towns = _parse_population_csv(data, date(2012, 12, 31), "x")
+    assert len(towns["安芸区"]) == 11 and len(towns["佐伯区"]) == 1
+    tp._correct_wards(towns, date(2012, 12, 31), "x")
+    assert [t["name"] for t in towns["安芸区"]] == ["安芸区の町"]
+    assert len(towns["佐伯区"]) == 11 and towns["佐伯区"][1]["name"] == "五月が丘二丁目"
+
+
+def test_correct_wards_does_not_touch_other_points():
+    towns = {ward: [] for ward in WARD_CODES}
+    tp._correct_wards(towns, date(2013, 12, 31), "x")
+    assert all(not v for v in towns.values())
+
+
+def test_correct_wards_stops_when_a_listed_town_is_not_in_the_source_ward():
+    # すでに佐伯区になっている（原典が直った）
+    data = _csv("x", POP_HEADER_NEW, _wrong_ward_rows(lambda name: "佐伯区"))
+    towns = _parse_population_csv(data, date(2012, 12, 31), "x")
+    with pytest.raises(ValueError, match="原典が直った"):
+        tp._correct_wards(towns, date(2012, 12, 31), "x")
+    # 原典に無い
+    towns = _parse_population_csv(_csv("x", POP_HEADER_NEW, _wrong_ward_rows()[:-1]), date(2012, 12, 31), "x")
+    with pytest.raises(ValueError, match="原典が直った"):
+        tp._correct_wards(towns, date(2012, 12, 31), "x")
