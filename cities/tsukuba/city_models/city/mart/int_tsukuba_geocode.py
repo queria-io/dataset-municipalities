@@ -6,4 +6,16 @@ from pipelines import geocode
 def model(dbt, session):
     dbt.config(materialized="table")
     addresses = [a for (a,) in dbt.ref("int_tsukuba_address").project("address").order("address").fetchall()]
-    return geocode.geocode(addresses)
+    return session.sql(
+        """
+        SELECT unnest(?::STRUCT(
+            address VARCHAR,
+            latitude DOUBLE,
+            longitude DOUBLE,
+            local_government_code VARCHAR,
+            match_level VARCHAR,
+            coordinates_level VARCHAR
+        )[], recursive := true)
+        """,
+        params=[geocode.geocode(addresses)],
+    )
