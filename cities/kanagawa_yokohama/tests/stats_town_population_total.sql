@@ -3,12 +3,15 @@
    - どの行も、人口が男と女の和であること。原典が秘匿する行は、世帯数・人口・男・女がすべて NULL で、一部だけ NULL の行は無い
    - 町丁目の行の和が、区の合計の行より多すぎず少なすぎないこと。原典の注記のとおり、区の合計と町丁の合計は一致しない
      （町丁名が現存するものだけを載せる。秘匿の町丁目は合算されず、区の合計にだけ入る）。差（区の合計 − 町丁目の和）は、
-     世帯数・人口・男・女のどれも -20 以上で、区の合計の 1% 以下であること（全時点で、最小は人口 -19、最大は区の合計の 0.46%）。 #}
+     世帯数・人口・男・女のどれも -20 以上で、上限は次のとおりであること。
+     - 秘匿の町丁目の行が無い区は 120 以下（全時点で、2003 年までは -19〜41、2004 年からは -1〜108）
+     - 秘匿の町丁目の行がある区は、区の合計の 1% 以下（最大は区の合計の 0.46%） #}
 
 with by_ward as (
     select
         as_of_date,
         city_code,
+        count(*) filter (where row_type = '町丁目' and population_total is null) as suppressed_towns,
         sum(household_total) filter (where row_type = '区') as ward_household,
         sum(household_total) filter (where row_type = '町丁目') as town_household,
         sum(population_total) filter (where row_type = '区') as ward_population,
@@ -25,10 +28,10 @@ with by_ward as (
 wards as (
     select 'ward ' || city_code as problem, as_of_date, city_code
     from by_ward
-    where ward_household - town_household not between -20 and ward_household * 0.01
-        or ward_population - town_population not between -20 and ward_population * 0.01
-        or ward_male - town_male not between -20 and ward_male * 0.01
-        or ward_female - town_female not between -20 and ward_female * 0.01
+    where ward_household - town_household not between -20 and case when suppressed_towns = 0 then 120 else ward_household * 0.01 end
+        or ward_population - town_population not between -20 and case when suppressed_towns = 0 then 120 else ward_population * 0.01 end
+        or ward_male - town_male not between -20 and case when suppressed_towns = 0 then 120 else ward_male * 0.01 end
+        or ward_female - town_female not between -20 and case when suppressed_towns = 0 then 120 else ward_female * 0.01 end
 ),
 
 city as (

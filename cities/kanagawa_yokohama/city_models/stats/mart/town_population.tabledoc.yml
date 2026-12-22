@@ -4,7 +4,7 @@ title:
   en: Households and population by town (resident register)
 description:
   ja: |-
-    横浜市「町丁別人口（住民基本台帳による）」の町丁ごとの世帯数と男女別人口です。1998 年から各年 12 月末の値で、最新の年に 12 月末が無いときは最新の月末（2026 年 11 月 30 日現在）の値です。1 行が原典の市・区・町丁・町丁の下の行の 1 行で、行ごとに出典の Excel の URL を持ちます。
+    横浜市「町丁別人口（住民基本台帳による）」の町丁ごとの世帯数と男女別人口です。1998 年から各年 12 月末と最新の月末の値です。1 行が原典の市・区・町丁・町丁の下の行の 1 行で、行ごとに出典の Excel の URL を持ちます。
 
     - `row_type` は 市（市の合計）・区（区の合計）・町丁目・丁目です。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。市・区・丁目の行と町丁目の行を足し合わせると重複します
     - 丁目の行は、町丁目の行の下にある行です。`street_address` は親の町丁目の名前に丁目をつなげた値で（栄町通1丁目）、全角の数字は半角にしています。原典に「根岸町未表示」の名前の行（2010 年からは親の名前から始まる名前、2009 年までは「未表示」）があり、丁目の行に載せられない人口で、親の名前をつなげて丁目の行にしています。丁目の行を足すと町丁目の行と二重になるので、合計するときは `row_type` で絞ってください
@@ -14,7 +14,7 @@ description:
     - `city_code` は区の全国地方公共団体コード（上 5 桁）で、鶴見区 14101 から都筑区 14118 です。市の合計の行は横浜市の 14100 です。1994 年の区の再編（港北・緑を 4 区に、戸塚を 3 区に）の後の資料なので、全時点が 18 区です
     - 町丁目のコードは原典にあり、この表には持ちません。町丁目の名前は原典のままです
   en: |-
-    The number of households and the population by sex of each town in "Population by town (based on the Basic Resident Register)" of Yokohama City. Values are as of the end of December of each year from 1998, and as of the latest month end (November 30, 2026) when the latest year has no end of December. Each row is one row of the source: the city, a ward, a town, or a row under a town, with the URL of the source Excel.
+    The number of households and the population by sex of each town in "Population by town (based on the Basic Resident Register)" of Yokohama City. Values are as of the end of December of each year from 1998 and the latest month end. Each row is one row of the source: the city, a ward, a town, or a row under a town, with the URL of the source Excel.
 
     - `row_type` is 市 (city total), 区 (ward total), 町丁目 (town) or 丁目 (row under a town). To look at towns only, filter with `row_type = '町丁目'`. The city, ward and chome rows overlap with the town rows
     - A chome row is a row under a town. `street_address` is the name of the parent town followed by the chome (栄町通1丁目), with full-width digits turned into half-width. The source has rows named like 根岸町未表示 ("not displayed"; just 未表示 up to 2009), the residents who cannot be assigned to a chome row. They are chome rows with the parent name added. Chome rows overlap with their town rows, so filter with `row_type` when you sum

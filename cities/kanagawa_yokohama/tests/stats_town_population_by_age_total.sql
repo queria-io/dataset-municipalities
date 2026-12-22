@@ -1,7 +1,7 @@
 {# 年齢階級別人口で、各区の町丁目の行の和が区の合計の行と、年齢階級（と総数）ごとに合うこと（男・女のそれぞれ）。
    原典の注記のとおり、区の合計と町丁の合計は一致しない（秘匿の町丁目は合算されず、区の合計にだけ入る）。
-   差（区の合計 − 町丁目の和）は、-20 以上で、その区の総数の 1% 以下であること
-   （全時点で、最小は男 -12・女 -7、最大は区の総数の 0.45%）。 #}
+   差（区の合計 − 町丁目の和）は、年齢階級（総数以外）の行では -20 以上 20 以下であること（全時点で -1〜19）。
+   総数の行では -20 以上で、その区の総数の 1% 以下であること（全時点で、最小は男 -12・女 -7、最大は区の総数の 0.45%）。 #}
 
 with by_group as (
     select
@@ -29,5 +29,5 @@ with_total as (
 select as_of_date, city_code, age_group, ward_male, town_male, ward_female, town_female
 from with_total
 where ward_rows <> 1
-    or ward_male - town_male not between -20 and total_male * 0.01
-    or ward_female - town_female not between -20 and total_female * 0.01
+    or ward_male - town_male not between -20 and case when age_group = '総数' then total_male * 0.01 else 20 end
+    or ward_female - town_female not between -20 and case when age_group = '総数' then total_female * 0.01 else 20 end

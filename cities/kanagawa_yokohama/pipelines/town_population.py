@@ -110,7 +110,7 @@ _AGE_FILENAME = "town_population_by_age.ndjson"
 # 年齢階級の見出し。「0歳」「120歳以上」
 _AGE_RE = re.compile(r"^(\d+)歳(以上)?$")
 
-# ファイル名の年月（YYMM）。1998 年から 2026 年までなので、90 以上は 19YY、それ未満は 20YY
+# ファイル名の年月（YYMM）。1998 年からなので、90 以上は 19YY、それ未満は 20YY
 _STAMP_RE = re.compile(r"(?P<name>[a-z]+)(?P<yy>\d{2})(?P<mm>\d{2})\.(?P<ext>xlsx|csv)$")
 
 
