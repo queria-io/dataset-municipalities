@@ -69,6 +69,8 @@ jobs:
     with:
       directory: ${{ matrix.group }}
       timeout_minutes: 180
+      # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
+      changed_directories: true
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       # つくば市（cities/tsukuba）の住所を Queria の geocoder で座標にする
@@ -94,6 +96,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       directory: coverage
+      changed_directories: true
       mode: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.directories == '')) && 'refresh-discovery' || '' }}
       timeout_minutes: 45
     secrets:
