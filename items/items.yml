@@ -8244,7 +8244,7 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項}
   sources:
-    - {"lg_code": "082201", "title": "介護保険事業所一覧", "page_url": "https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/48/jigyousyoitirann20260901.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "082201", "title": "介護保険事業所一覧", "page_url": "https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/48/jigyousyoitiran20261101.xlsx", "format": "XLSX", "license": "CC-BY-4.0", "aliases": {"事業所名": "介護サービス事業所名称", "サービス種類": "実施サービス", "所在地": "所在地_連結表記", "法人名": "法人の名称", "介護保険事業所番号": "事業所番号"}}
 - id: hospital
   dataset: municipal_hospital
   ods_no: 10

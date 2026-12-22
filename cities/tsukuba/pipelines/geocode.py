@@ -13,7 +13,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request
 
-import pyarrow as pa
 from shared.fetch import request
 
 logger = logging.getLogger("pipelines")
@@ -24,17 +23,6 @@ BATCH = 25
 # 無料のキーは 1 分に 300 回まで。送り出しの間隔でこれを守り、応答待ちは並行させる
 INTERVAL = 60 / 280
 WORKERS = 8
-SCHEMA = pa.schema(
-    [
-        ("address", pa.string()),
-        ("latitude", pa.float64()),
-        ("longitude", pa.float64()),
-        ("local_government_code", pa.string()),
-        ("match_level", pa.string()),
-        ("coordinates_level", pa.string()),
-    ]
-)
-
 
 def batch(addresses: list[str], key: str) -> list[dict]:
     body = json.dumps({"addresses": addresses}).encode()
@@ -60,7 +48,7 @@ def batch(addresses: list[str], key: str) -> list[dict]:
     return rows
 
 
-def geocode(addresses: list[str]) -> pa.Table:
+def geocode(addresses: list[str]) -> list[dict]:
     key = os.environ.get("QUERIA_API_KEY")
     if not key:
         raise RuntimeError("QUERIA_API_KEY が無い（geocoder の API キー）")
@@ -76,4 +64,4 @@ def geocode(addresses: list[str]) -> pa.Table:
         len(rows),
         sum(r["latitude"] is not None for r in rows),
     )
-    return pa.Table.from_pylist(rows, schema=SCHEMA)
+    return rows
