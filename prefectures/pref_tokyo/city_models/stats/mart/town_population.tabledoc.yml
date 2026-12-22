@@ -1,0 +1,62 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town from the resident register
+description:
+  ja: |-
+    東京都の住民基本台帳による町丁別の世帯数と男女別人口です。1 行が原典の 1 行で、1995 年から各年 1 月 1 日の値です。
+
+    - 区市町村の総数の行を含みます。町丁だけを見るときは `row_type = '町丁'` で絞ってください
+    - 町丁の名前は区市町村からの報告のままで、町丁のコードはありません。丁目の数字の書き方（漢数字・算用数字）は区市町村と年で違います。年をまたいで比べるときは名前を正規化してください
+    - 同じ区市町村の同じ名前の町丁が 2 行ある年があります（住居表示の実施済みと未実施など）。1 行を `year` と `row_order` で特定してください
+    - 2012 年までは日本人の人口、2013 年からは日本人と外国人の合計です
+  en: |-
+    The number of households and the population by sex of each town in Tokyo from the resident register. Each row is one row of the source table, with values as of January 1 of each year since 1995.
+
+    - Includes a total row for each municipality. To look at towns only, filter with `row_type = '町丁'`
+    - Town names are as reported by each municipality, and there are no town codes. The way chome numbers are written (Japanese or Arabic numerals) differs by municipality and year. Normalize the names to compare across years
+    - In some years a municipality has two rows with the same town name (for example, areas with and without the residential address system). Identify a row with `year` and `row_order`
+    - The population is Japanese nationals only until 2012 and includes foreign residents from 2013
+topics:
+  - 東京都
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - jy-index
+columns:
+  - name: year
+    title: 年
+    description: 対象年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年1月1日）
+  - name: row_order
+    title: 行番号
+    description: その年の原典の CSV での行の順番（1 から）
+  - name: city_code
+    title: 市区町村コード
+    description: 全国地方公共団体コードの上5桁。島部の集計行は 13350。原典の地域コードは年によって行とずれているので、区市町村の名前から付け直している
+  - name: city_and_county
+    title: 区市町村
+    description: 行が属する区市町村。合併前の年は秋川市・五日市町・田無市・保谷市を含む
+  - name: row_type
+    title: 行の区分
+    description: 区市町村（区市町村の総数）/ 地域区分（島部の総数）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（原典のまま）。総数の行は NULL
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。原典が「-」の町丁は NULL
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その年の第5表の CSV の URL

@@ -21,6 +21,27 @@ models:
       - name: household_japanese_only
       - name: household_foreign_only
       - name: household_mixed
+  - name: town_population
+    access: public
+    data_tests:
+      - unique_key:
+          arguments:
+            columns: [year, row_order]
+    columns:
+      - name: year
+      - name: as_of_date
+      - name: row_order
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: city_and_county
+      - name: row_type
+      - name: street_address
+      - name: household_total
+      - name: population_total
+      - name: population_male
+      - name: population_female
+      - name: source_url
   - name: foreign_population
     access: public
     columns:
