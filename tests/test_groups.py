@@ -41,3 +41,50 @@ def test_apply_limits_timeouts_to_small_batches_and_keeps_all_targets():
         if d.is_dir() and d.as_posix() not in local | {"cities/tokyo_nakano", "prefectures/pref_tokyo"}
     ]
     assert [d for group in groups for d in group] == expected
+
+
+def _plan(env: dict) -> dict:
+    import os
+
+    out = subprocess.run([sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True,
+                         env={**os.environ, **env}).stdout
+    return dict(line.split("=", 1) for line in out.splitlines())
+
+
+def test_a_manual_run_with_directories_builds_only_those():
+    out = _plan({"DIRECTORIES": "cities/abashiri cities/abiko"})
+    assert [d for g in json.loads(out["groups"]) for d in g.split()] == ["cities/abashiri"]
+    assert out["local"] == "cities/abiko"
+    assert out["coverage"] == "true"
+
+
+def test_a_push_builds_only_the_cities_whose_files_changed(monkeypatch):
+    sys.path.insert(0, "scripts")
+    import groups
+
+    files = ["cities/abashiri/models/x.sql", "municipalities/catalog.py", "coverage/models/y.sql"]
+    monkeypatch.setattr(groups, "changed_files", lambda base: files)
+    monkeypatch.setattr(groups, "changed_codes", lambda base, path: {"112071"} if path == "catalogs.csv" else set())
+    dirs, coverage = groups.changed_directories("abc")
+    assert dirs == {"cities/abashiri", "cities/chichibu"}
+    assert coverage
+
+
+def test_a_push_of_shared_code_alone_builds_no_city(monkeypatch):
+    sys.path.insert(0, "scripts")
+    import groups
+
+    monkeypatch.setattr(groups, "changed_files", lambda base: ["municipalities/catalog.py"])
+    monkeypatch.setattr(groups, "changed_codes", lambda base, path: set())
+    monkeypatch.setenv("CHANGED_BASE", "abc")
+    monkeypatch.delenv("DIRECTORIES", raising=False)
+    assert groups.selected() == (set(), False)
+
+
+def test_a_push_from_a_new_branch_builds_everything(monkeypatch):
+    sys.path.insert(0, "scripts")
+    import groups
+
+    monkeypatch.setenv("CHANGED_BASE", "0" * 40)
+    monkeypatch.delenv("DIRECTORIES", raising=False)
+    assert groups.selected() == (None, True)
