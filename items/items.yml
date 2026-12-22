@@ -4016,6 +4016,14 @@
       license: "cc-by-40-intl"
       modified: "2026-10-26"
 
+    - lg_code: '131075'
+      title: "墨田区 地域・年齢別人口"
+      page_url: "https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/stdataset/population.html"
+      url: "https://www.city.sumida.lg.jp/kuseijoho/sumida_info/opendata/stdataset/population.files/131075_population_20250331.csv"
+      format: "CSV"
+      license: "cc-by-21-jp"
+      modified: "2025-03-31"
+
 - id: chiban
   dataset: municipal_chiban
   table: parcel_numbers
