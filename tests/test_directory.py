@@ -194,3 +194,11 @@ def test_own_catalogs_stop_a_host_after_its_first_failure(monkeypatch):
                for code in ("011002", "012025", "012033")]
     assert discovery.own_catalogs(targets, set()) == {}
     assert calls == ["011002"]
+
+
+def test_municipalities_without_rows_are_read_first():
+    targets = [{"lg_code": str(code)} for code in range(20)]
+    known = {str(code) for code in range(10)}
+    order = [target["lg_code"] for target in discovery.reading_order(targets, known)]
+    assert set(order[:10]) == {str(code) for code in range(10, 20)}
+    assert set(order[10:]) == known
