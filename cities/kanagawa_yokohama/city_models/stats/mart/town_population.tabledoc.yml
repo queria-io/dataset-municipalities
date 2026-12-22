@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    横浜市「町丁別人口（住民基本台帳による）」の町丁ごとの世帯数と男女別人口です。1998 年から各年 12 月末と最新の月末の値です。1 行が原典の市・区・町丁・町丁の下の行の 1 行で、行ごとに出典の Excel の URL を持ちます。
+
+    - `row_type` は 市（市の合計）・区（区の合計）・町丁目・丁目です。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。市・区・丁目の行と町丁目の行を足し合わせると重複します
+    - 丁目の行は、町丁目の行の下にある行です。`street_address` は親の町丁目の名前に丁目をつなげた値で（栄町通1丁目）、全角の数字は半角にしています。原典に「根岸町未表示」の名前の行（2010 年からは親の名前から始まる名前、2009 年までは「未表示」）があり、丁目の行に載せられない人口で、親の名前をつなげて丁目の行にしています。丁目の行を足すと町丁目の行と二重になるので、合計するときは `row_type` で絞ってください
+    - 丁目の行の和は、親の町丁目の行と一致します（`tests/stats_town_population_sub_total.sql`）。親か丁目の行が秘匿の町丁目を除く 2,952 件のうち、例外は翁町（1998 年・1999 年 12 月末。親が丁目の行の和より 1 世帯・1 人多い）の 2 件です
+    - 区の合計の行と町丁目の行の和は一致しません。原典の注記のとおり、町丁名は現存するものだけを載せ、秘匿の町丁目は区の合計にだけ入ります。差（区の合計 − 町丁目の和）は、世帯数が -1〜261、人口が -19〜757 で、区の合計の 0.5% 未満です。区の合計の行の和は市の行と全時点で一致します（`tests/stats_town_population_total.sql`）
+    - 原典が秘匿する町丁目・丁目の行（2004 年 12 月末から、各時点 51〜70 行）は、世帯数・人口・男・女がすべて NULL です
+    - `city_code` は区の全国地方公共団体コード（上 5 桁）で、鶴見区 14101 から都筑区 14118 です。市の合計の行は横浜市の 14100 です。1994 年の区の再編（港北・緑を 4 区に、戸塚を 3 区に）の後の資料なので、全時点が 18 区です
+    - 町丁目のコードは原典にあり、この表には持ちません。町丁目の名前は原典のままです
+  en: |-
+    The number of households and the population by sex of each town in "Population by town (based on the Basic Resident Register)" of Yokohama City. Values are as of the end of December of each year from 1998 and the latest month end. Each row is one row of the source: the city, a ward, a town, or a row under a town, with the URL of the source Excel.
+
+    - `row_type` is 市 (city total), 区 (ward total), 町丁目 (town) or 丁目 (row under a town). To look at towns only, filter with `row_type = '町丁目'`. The city, ward and chome rows overlap with the town rows
+    - A chome row is a row under a town. `street_address` is the name of the parent town followed by the chome (栄町通1丁目), with full-width digits turned into half-width. The source has rows named like 根岸町未表示 ("not displayed"; just 未表示 up to 2009), the residents who cannot be assigned to a chome row. They are chome rows with the parent name added. Chome rows overlap with their town rows, so filter with `row_type` when you sum
+    - The chome rows of a town sum to the town row (`tests/stats_town_population_sub_total.sql`). Of the 2,952 towns whose town row and chome rows all have values, the only exceptions are 翁町 at the end of December 1998 and 1999 (the town row is 1 household and 1 person more than the sum)
+    - The ward total row and the sum of the town rows do not match. As the source notes, it lists only towns that exist, and towns that it suppresses are included only in the ward total. The difference (ward total − sum of towns) is -1 to 261 households and -19 to 757 people, below 0.5% of the ward total. The ward totals sum to the city row at every date (`tests/stats_town_population_total.sql`)
+    - The towns and chome rows that the source suppresses (51 to 70 rows at each date from the end of December 2004) have NULL for households, population, male and female
+    - `city_code` is the first five digits of the national local government code of the ward, from 14101 (鶴見区) to 14118 (都筑区). The city total row has 14100. All dates have 18 wards, because the sources are after the reorganization of the wards in 1994
+    - The source has town codes, which this table does not have. Town names are as in the source
+topics:
+  - 神奈川県
+  - 横浜市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各月末日）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+  - name: row_order
+    title: 行番号
+    description: その集計時点での原典の行の順番（1 から）。市の行、18 区の合計の行、区ごとの町丁目の行と続き、町丁目の直後にその下の丁目の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（鶴見区 14101 から都筑区 14118）。市の合計の行は横浜市の 14100
+  - name: city_and_county
+    title: 市区名
+    description: 行が属する区の名前。市の合計の行は横浜市
+  - name: row_type
+    title: 行の区分
+    description: 市 / 区 / 町丁目 / 丁目（町丁目の下の丁目と未表示の行）
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（区の名前は含まない）。丁目の行は親の町丁目の名前に丁目をつなげた値（栄町通1丁目、根岸町未表示）。市と区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。秘匿の町丁目は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿の町丁目は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿の町丁目は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿の町丁目は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだ Excel の URL

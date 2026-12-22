@@ -1,0 +1,81 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の年齢別人口（住民基本台帳）
+  en: Population by town, age and sex (resident register)
+description:
+  ja: |-
+    横浜市「町丁別の年齢別人口（住民基本台帳による）」の男女別・各歳別の人口です。1998 年から各年 3 月末と最新の 9 月末の値で、2013 年は 3 月末の港北区の CSV が公開されていないため 9 月末の値です。1 行が原典の区・町丁・町丁の下の行の 1 行と年齢階級 1 つで、行ごとに出典の CSV の URL を持ちます。
+
+    - 年齢階級（`age_group`）は、全年齢の合計（`age_group = '総数'`）と、2019 年 3 月末までは「0歳」から「99歳」と「100歳以上」、2020 年 3 月末からは「0歳」から「119歳」と「120歳以上」です。階級の行を合計するときは、総数の行と二重にならないよう `age_group <> '総数'` で絞ってください
+    - 原典に男と女の人口だけがあるので、`population_total` は男と女の和です（どちらかが秘匿のときは NULL）
+    - `row_type` は 区（区の合計）・町丁目・丁目です。市の合計の行は原典にありません。丁目の行は町丁目の下の行で、`street_address` は親の町丁目の名前に丁目をつなげた値です（栄町通1丁目）。原典の注記のとおり、字にあたる丁を載せない町丁目があり、丁目の行の和が親より少ないことがあります。親を超えることはありません（`tests/stats_town_population_by_age_sub_total.sql`）
+    - 階級の和は、同じ行の総数と男・女のそれぞれで一致します（`tests/stats_town_population_by_age_sum.sql`）
+    - 区の合計の行と町丁目の行の和は一致しません。町丁目の和より区の合計が多い差（秘匿の町丁目は区の合計にだけ入る）と、少ない差（-12 人まで）があり、差は区の総数の 0.5% 未満です。各歳の行では、差が -1〜19 人に収まります（`tests/stats_town_population_by_age_total.sql`）
+    - 原典が秘匿する行は、時期によって形が違います。1998〜2004 年 3 月末は、総数があって各歳がすべて NULL の行（111〜131 行）、2005〜2008 年 3 月末は、その行（38〜41 行）と、総数も各歳も NULL の行（62〜71 行）、2009 年 3 月末からは、総数も各歳も NULL の行（62〜102 行）です。一部の階級だけが NULL の行はありません
+    - 総数の行は、同じ月の「町丁別人口」の人口と、両方に値がある行（51,792 行）で全件一致します。「町丁別人口」が秘匿する行を年齢別が載せている（68 行）、年齢別が秘匿する行を「町丁別人口」が載せている（539 行）ことがあります。取り込む時点が異なるので、`town_population` との一致の検査（`tests/stats_town_population_by_age_match.sql`）は、時点が重なったときに働きます
+    - 区の行の並びは、区のコード順（鶴見区 14101 から都筑区 14118）です。`row_order` は `town_population` の `row_order` と対応しません
+  en: |-
+    The population by sex and single year of age of each town in "Population by town and age (based on the Basic Resident Register)" of Yokohama City. Values are as of the end of March of each year from 1998 and the latest end of September, and as of the end of September for 2013, because the CSV of Kohoku Ward for the end of March 2013 is not published. Each row is one row of the source (a ward, a town, or a row under a town) and one age group, with the URL of the source CSV.
+
+    - The age groups (`age_group`) are the total of all ages (`age_group = '総数'`) and, up to the end of March 2019, 0歳 to 99歳 and 100歳以上, and from the end of March 2020, 0歳 to 119歳 and 120歳以上. To sum the groups, filter with `age_group <> '総数'` so that the total row does not overlap
+    - The source has only male and female populations, so `population_total` is the sum of male and female (NULL when either is suppressed)
+    - `row_type` is 区 (ward total), 町丁目 (town) or 丁目 (row under a town). The source has no city total row. `street_address` of a chome row is the parent town name followed by the chome (栄町通1丁目). As the source notes, some towns do not list every chome, so the chome rows can sum to less than the town row. They never exceed it (`tests/stats_town_population_by_age_sub_total.sql`)
+    - The age groups sum to the total of the same row, for male and female each (`tests/stats_town_population_by_age_sum.sql`)
+    - The ward total row and the sum of the town rows do not match. The ward total is larger by the suppressed towns, which are included only in the ward total, and is smaller by up to 12 people in some cases. The difference is below 0.5% of the ward total (`tests/stats_town_population_by_age_total.sql`)
+    - The rows that the source suppresses differ by period. From the end of March 1998 to 2004, rows have a total and NULL for every age (111 to 131 rows). In 2005 to 2008, there are such rows (38 to 41) and rows with NULL for the total and every age (62 to 71). From the end of March 2009, rows have NULL for the total and every age (62 to 102). No row has NULL for only some of the groups
+    - The total row matches the population of "Population by town" of the same month in all 51,792 rows where both have values. Some rows are suppressed in the population table but shown here (68 rows), and some are suppressed here but shown there (539 rows). The dates of the two tables do not overlap, so the check against `town_population` (`tests/stats_town_population_by_age_match.sql`) applies when dates coincide
+    - The rows of the wards are in the order of the ward codes (14101 to 14118). `row_order` does not correspond to `row_order` of `town_population`
+topics:
+  - 神奈川県
+  - 横浜市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population-by-age
+  - license
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各月末日）。各年 3 月 31 日（2013 年は 9 月 30 日）と、最新の 9 月 30 日
+  - name: row_order
+    title: 行番号
+    description: その集計時点での行の順番（1 から）。区の合計の行、その区の町丁目の行と続き、区のコード順に並ぶ。同じ行の階級の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（鶴見区 14101 から都筑区 14118）
+  - name: city_and_county
+    title: 市区名
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区 / 町丁目 / 丁目（町丁目の下の丁目と未表示の行）
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（区の名前は含まない）。丁目の行は親の町丁目の名前に丁目をつなげた値（栄町通1丁目）。区の合計の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数（全年齢の合計）、0歳 から 99歳 の各歳と 100歳以上（2019 年まで）、0歳 から 119歳 の各歳と 120歳以上（2020 年から）
+  - name: age_from
+    title: 年齢（下限）
+    description: 階級の下限の年齢。総数の行は NULL
+  - name: age_to
+    title: 年齢（上限）
+    description: 階級の上限の年齢。各歳は下限と同じ。100歳以上・120歳以上と総数の行は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿のときは NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿のときは NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿のときは NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだ CSV の URL
