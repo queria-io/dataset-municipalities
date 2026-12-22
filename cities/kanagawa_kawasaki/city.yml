@@ -1,0 +1,21 @@
+# 川崎市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: stats スキーマに、住民基本台帳による町丁別の世帯数と人口（1996 年 3 月末から）、町丁別・年齢階級別の人口（1998 年 12 月末から）を持ちます。出典は川崎市「町丁別世帯数・人口」「町丁別年齢別人口」（CC BY 4.0）です。
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 町丁別世帯数・人口（川崎市）
+  url: https://www.city.kawasaki.jp/shisei/category/51-4-3-5-0-0-0-0-0-0.html
+- id: town-population-by-age
+  title: 町丁別年齢別人口（川崎市）
+  url: https://www.city.kawasaki.jp/shisei/category/51-4-3-6-0-0-0-0-0-0.html
+update_frequency: quarterly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by town from the resident register (since March 1996), and the population by town and age group (since December 1998). The source is "Population and Households by Town" and "Population by Town and Age" of Kawasaki City (CC BY 4.0).

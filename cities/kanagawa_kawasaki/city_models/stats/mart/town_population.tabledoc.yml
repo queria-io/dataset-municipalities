@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    川崎市の「町丁別世帯数・人口」です。住民基本台帳による町丁ごとの世帯数と男女別人口で、1996 年 3 月末から四半期ごとの値です。1 行が 1 時点の区の合計または町丁の 1 行で、行ごとに出典の Excel の URL を持ちます。
+
+    - 時点は 1996〜2004 年が 3 月末と 9 月末、2005 年から 3・6・9・12 月末です。1996〜2004 年の Excel は「4 月 1 日現在」「10 月 1 日現在」と題されていますが、使っている数値は前月末（3 月末・9 月末）のため、`as_of_date` は 3 月 31 日と 9 月 30 日です
+    - 区の合計の行（`row_type = '区'`）と町丁の行（`row_type = '町丁'`）を含みます。原典にある区役所・支所・出張所ごとの合計の行は含みません。町丁だけを見るときは `row_type = '町丁'` で絞ってください。時点・区ごとに、町丁の行の和（世帯数・人口・男・女）は区の合計の行と一致します
+    - 町丁の丁目は名前に含まれます（旭町１丁目）。町丁の名前は、数字を全角、「ヶ」を「ケ」にそろえています。町丁のコードは含みません
+    - 人口が少ない町丁は、原典で「X」（秘匿）または「－」（なし）と書かれ、値が NULL になります。秘匿された町丁の人口は近隣の町丁に合算されているので、町丁の和は区の合計と一致します
+    - 人口の基準は、2012 年 6 月末までが住民基本台帳人口と外国人登録人口の合計、以降が住民基本台帳（日本人と外国人住民）です。2022 年 12 月末までは、転出の届出があった日に住民票から除いた人口で、2023 年 3 月末からは転出予定日に除いた人口です
+  en: |-
+    The "Population and Households by Town" published by Kawasaki City. It has the number of households and the population by sex of each town from the resident register, quarterly since March 1996. Each row is the total row of one ward or one town at one point in time, with the URL of the source Excel file.
+
+    - The points are March and September ends in 1996-2004, and March, June, September and December ends since 2005. The Excel files of 1996-2004 are titled "as of April 1" and "as of October 1", but the numbers they use are those of the previous month end (March and September), so `as_of_date` is March 31 and September 30
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁'`). The total rows of each ward office, branch office and sub-office in the source are not included. To look at towns only, filter with `row_type = '町丁'`. For every point and ward, the sum of the town rows (households, population, male and female) equals the ward total row
+    - The chome is part of the town name (旭町１丁目). Town names have full-width digits and 「ケ」 in place of 「ヶ」. Town codes are not included
+    - A town with very few people is written as "X" (suppressed) or "－" (none) in the source, and its values are NULL. The population of a suppressed town is added to a neighboring town, so the sum of the towns equals the ward total
+    - The population is the sum of the resident register and the alien registration until June 2012, and the resident register (Japanese and foreign residents) after that. Until the end of December 2022, a person who moved out is removed on the day the notification was filed. From the end of March 2023, a person is removed on the expected move-out date
+topics:
+  - 神奈川県
+  - 川崎市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: 対象年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（3・6・9・12 月末。1996〜2004 年は 3 月末と 9 月末）
+  - name: row_order
+    title: 行番号
+    description: その時点の原典での行の順番（1 から）。区の合計の行の次に、その区の町丁の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（川崎区 14131 から麻生区 14137）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。旭町１丁目）。区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿（X）・なし（－）は NULL
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その時点の値を載せている Excel の URL
