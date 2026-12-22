@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・各歳別の人口（住民基本台帳）
+  en: Population by town and single year of age (resident register)
+description:
+  ja: |-
+    さいたま市の「町丁字別年齢別人口」です。住民基本台帳による町丁ごとの各歳別・男女別の人口で、各年 1 月 1 日現在の値のうち、埼玉県オープンデータポータルサイトに載っている年です。1 行が 1 時点の 1 町丁の 1 つの年齢の行で、行ごとに出典の CSV の URL を持ちます。
+
+    - 年齢は `0歳` から `99歳` の各歳、`100歳以上`、`年齢不詳` で、どの町丁にも 102 行がそろいます。`age_group` が `0歳` の形の行は `age_from` と `age_to` が同じ年齢で、`100歳以上` は `age_to` が NULL、`年齢不詳` は `age_from` と `age_to` が NULL です。原典に総数の行は無いので、総数は年齢の行の和（`age_group` ごとの合計）で求めてください
+    - 区の合計の行は原典に無く、`row_type` は `町丁` だけです。町丁の丁目は町丁の 1 行です（西大宮1丁目）。町丁の名前は `town_population` と同じ規則（空白を除き、数字は半角）にそろえています
+    - 原典は、一部の町丁を近隣の町丁に繰り入れています。繰り入れた町丁はこの表に行が無く、繰り入れ先の町丁の人口にその分が含まれます。そのため、町丁の年齢の和が `town_population` の同じ時点・同じ町丁の人口より大きい町丁があり、`town_population` にあってこの表に行が無い町丁があります。区ごとの和は `town_population` の町丁の和と一致します
+    - 人口は `town_population` と同じ基準です
+  en: |-
+    The "Population by Town and Age" published by Saitama City. It has the population by single year of age and sex of each town from the resident register, at January 1 of the years published on the Saitama Prefecture Open Data Portal. Each row is one age of one town at one point in time, with the URL of the source CSV file.
+
+    - The ages are each year from `0歳` to `99歳`, `100歳以上` (100 and over) and `年齢不詳` (age unknown), and every town has 102 rows. A row whose `age_group` is like `0歳` has the same `age_from` and `age_to`, `100歳以上` has NULL `age_to`, and `年齢不詳` has NULL `age_from` and `age_to`. The source has no total row, so sum the age rows to get the total (the sum of each `age_group`)
+    - The source has no total row of a ward, and `row_type` is always `町丁`. A chome is one town row (西大宮1丁目). Town names follow the same rules as `town_population` (spaces are removed and digits are half-width)
+    - The source adds some towns to a neighboring town. The added towns have no rows in this table, and their population is included in the town they were added to. So some towns have an age sum larger than the population of the same town and the same point in `town_population`, and some towns of `town_population` have no rows in this table. The sum of each ward matches the sum of the towns of `town_population`
+    - The population has the same basis as `town_population`
+topics:
+  - 埼玉県
+  - さいたま市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁の原典での順番（1 から）。同じ町丁の年齢の行は同じ値
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（西区 11101 から岩槻区 11110）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 町丁（すべての行）
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目を含む。西大宮1丁目）
+  - name: age_group
+    title: 年齢
+    description: 0歳 から 99歳 の各歳 / 100歳以上 / 年齢不詳
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢（歳）。年齢不詳は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 各歳は年齢（歳）。100歳以上・年齢不詳は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+  - name: population_female
+    title: 人口（女）
+  - name: source_url
+    title: 出典 URL
+    description: その時点の値を載せている CSV の URL
