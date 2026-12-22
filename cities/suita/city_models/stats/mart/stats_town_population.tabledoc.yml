@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    吹田市の「毎月末町丁別人口・世帯数」です。町丁ごとの世帯数と男女別人口で、2013 年 1 月末から最新の時点まで、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の総計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。原典のページに、集計の元（住民基本台帳）と、外国人を含むかの記載はなく、どちらも未確認です。
+
+    - `row_type` は `市`（総計）と `町丁` の 2 種類です。総計の行は `street_address` が NULL で、各時点の先頭です。町丁の行は、丁目の番号を名前に含む行（`寿町1丁目`）と町の名前だけの行（`中の島町`）が同じ階層にあり、区と町の合計の行はありません
+    - 総計の行と町丁の行を足すと二重になります。町丁の行どうし、または総計の行だけを使ってください。時点ごとに町丁の行の世帯数・人口（総数・男・女）の和は総計の行と一致します
+    - 原典は人口が 0 の町丁の行も持ち、このテーブルにもあります。世帯数が 1〜6 の町丁は原典が秘匿し、その町丁の値（世帯数・総数・男・女）は 0 で、人数は隣の町丁の値に含めてあります。この表の秘匿された町丁の 0 は人口 0 ではありません。秘匿する町丁と足し上げる町丁は時点で違い、README に時点ごとの対応があります
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。ほかの表記は原典のままです。町丁のコードは含みません
+    - 2013 年 1 月末のシートは、日付のセルが月の初日（1 月 1 日）です。同じファイルの 3 月末・9 月末のシートの総計が年齢別人口の同じ月末の総計と一致するので、シート名のとおり 1 月末の値として `as_of_date` を 2013-01-31 にしています（README に対象があります）
+  en: |-
+    The "Households and Population by Town at the End of Each Month" published by Suita City. It has the number of households and the population by sex of each town, from January 2013 to the latest point (the month-end nearest to January 1 of each year, and the latest point). Each row is the city total or one town at one point in time, with the URL of the source file. The source page does not state the basis (the resident register) or whether foreign nationals are included, and neither is confirmed.
+
+    - `row_type` is `市` (city total) or `町丁` (town). The city total row has a NULL `street_address` and is the first row of each point. The town rows have rows with a chome number in the name (`寿町1丁目`) and rows with only a town name (`中の島町`) at the same level, and there are no ward or town total rows
+    - Adding the city total row and the town rows counts twice. Use the town rows only, or the city total row only. For every point, the sum of the households and the population (total, male, female) of the town rows equals the city total row
+    - The source has the rows of towns with no population, and so does this table. The source suppresses towns with 1 to 6 households: their values (households, total, male, female) are 0 and the people are included in the values of a neighboring town. A 0 of a suppressed town in this table is not a population of 0. The suppressed and the receiving towns differ by point, and the README has the pairs for each point
+    - Spaces are removed and digits are half-width in names. Other spellings are as in the source. Town codes are not included
+    - The January 2013 sheet has the first day of the month (January 1) in its date cell. The totals of the March and September sheets of the same file equal the totals of the age table at the same month-end, so the table takes the sheet name as the month-end value and sets `as_of_date` to 2013-01-31 (the README has the target)
+topics:
+  - 大阪府
+  - 吹田市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - license
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。2013 年は 1 月末と 12 月末、以降は 12 月末（最新の時点が 12 月末でない年は、その時点も）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。2013 年は 1 月 31 日と 12 月 31 日、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から。総計の行が 1）。町丁は原典の並びの順
+  - name: city_code
+    title: 市区町村コード
+    description: 吹田市の全国地方公共団体コードの上5桁（27205）
+  - name: city_and_county
+    title: 市区町村
+    description: 吹田市
+  - name: row_type
+    title: 行の区分
+    description: 市（総計）/ 町丁。総計の行と町丁の行を足すと二重になる
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前（丁目は番号を含む。寿町1丁目）。総計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数（世帯）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿された町丁は 0
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿された町丁は 0
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
