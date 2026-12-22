@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別の世帯数と人口（住民基本台帳）
+  en: Households and population by town (resident register)
+description:
+  ja: |-
+    仙台市「町名別年齢（各歳）別住民基本台帳人口」の町丁目別の世帯数と男女別人口です。1990 年から、各年の 1 月 1 日に最も近い時点（183 日以内）と、最新の時点です。1 行が原典の行 1 つで、行ごとに出典の Excel の URL を持ちます。
+
+    - 行の区分（`row_type`）は 市（市の合計）、区（区の合計）、町丁目（町・丁目と、小字を持つ大字の合計）、字（大字の小字）です。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。ほかの行と町丁目の行を足し合わせると重複します
+    - 2010 年 4 月 1 日からの原典は、小字を持つ大字を「○○（大字計）」の行と、小字の行（「○○字△△」）で載せます。大字計の行は、`row_type = '町丁目'` で名前は「（大字計）」を除いた形、小字の行は `row_type = '字'` で名前は原典のままです。字の行は、直前の町丁目の行の内訳で、字の行の和は直前の町丁目の行と一致します（`tests/stats_town_population_sub_total.sql`）。同じ区に同じ名前の町丁目の行が別にあるときだけ、大字計の行の名前に「(大字計)」を残します
+    - 区ごとに、町丁目の行の和が区の合計の行と、区の合計の行の和が市の行と一致します（世帯数・人口・男・女。`tests/stats_town_population_total.sql`）。例外は 2009 年 4 月 1 日の宮城野区の世帯数だけで、原典の区の合計が町丁目の和より 1 多い値です
+    - 秘匿は、世帯数・人口が小さい町丁目で、年によって形が違います。2009 年 4 月 1 日までは、秘匿した町丁目の人口（総数・男・女）が NULL で、世帯数は載せます。人数は別の町丁目に合算されていて、NULL を除いた和が区の合計と一致します。2010 年 4 月 1 日からは、秘匿した町丁目も世帯数と人口を載せ、秘匿するのは年齢別人口だけです。合算はありません
+    - 町丁目の名前は、全角の数字を半角にし、空白を除いた形で、「ヶ」と「ケ」の表記は原典のままです。町コードは持ちません
+    - 時点は 1989 年 10 月 1 日から 1999 年 10 月 1 日が毎年 10 月 1 日、2001 年 4 月 1 日から 2015 年 4 月 1 日が毎年 4 月 1 日、2016 年 1 月 1 日から毎年 1 月 1 日です。原典は 1989 年から毎年 10 月 1 日、2001 年から 4 月 1 日、2016 年から 1 月 1 日の時点を公開しますが、1 年に 1 時点だけを取り込みます
+  en: |-
+    The number of households and the population by sex of each town in "Resident register population by town and single year of age" of Sendai City. The table has, for each year from 1990, the date nearest to January 1 (within 183 days) and the latest date. Each row is one row of the source, with the URL of the source Excel.
+
+    - The row type (`row_type`) is 市 (total of the city), 区 (total of a ward), 町丁目 (a town, or the total of an oaza that has koaza), or 字 (a koaza of an oaza). To look at towns only, filter with `row_type = '町丁目'`. It double counts if the other rows are added to the town rows
+    - From April 1, 2010 the source lists an oaza that has koaza as a row "○○ (oaza total)" and rows of its koaza ("○○字△△"). The oaza total row has `row_type = '町丁目'` and the name without "(大字計)", and the koaza rows have `row_type = '字'` and the names as in the source. The 字 rows are the breakdown of the town row just before them, and their sum equals that row (`tests/stats_town_population_sub_total.sql`). The name of an oaza total row keeps "(大字計)" only when the same ward has another town row with the same name
+    - For each ward, the sum of the town rows equals the ward total row, and the sum of the ward total rows equals the city row (households, population, male and female. `tests/stats_town_population_total.sql`). The only exception is the households of Miyagino Ward on April 1, 2009, where the ward total in the source is 1 more than the sum of the towns
+    - Suppression applies to towns with few households or residents, and its form changes by year. Up to April 1, 2009, the population (total, male and female) of a suppressed town is NULL and the households are given. Its residents are added to another town, so the sum without the NULL rows equals the ward total. From April 1, 2010 the source gives the households and population of a suppressed town too, and only the population by age is suppressed. There is no adding to another town
+    - Town names have half-width digits and no spaces, and keep the spelling of ヶ and ケ as in the source. The table has no town codes
+    - The dates are October 1 each year from October 1, 1989 to October 1, 1999, April 1 each year from April 1, 2001 to April 1, 2015, and January 1 each year from January 1, 2016. The source publishes October 1 of each year from 1989, April 1 from 2001, and January 1 from 2016, but the table takes one date per year
+topics:
+  - 宮城県
+  - 仙台市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+  - copyright
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+  - name: row_order
+    title: 行番号
+    description: その集計時点での行の順番（1 から）。市の合計の行、区の合計の行、その区の町丁目と字の行（大字計の行の次にその小字の行）の順
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100。町丁目と字の行は属する区のコード
+  - name: city_and_county
+    title: 市区名
+    description: 行が属する区の名前。市の合計の行は仙台市
+  - name: row_type
+    title: 行の区分
+    description: 市 / 区 / 町丁目 / 字
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（区の名前は含まない。全角の数字は半角、空白は除く）。字の行は大字の名前に字を付けた原典の名前（例 岩切字余目南）。市と区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。外国人住民を含む。2009 年 4 月 1 日までは秘匿の町丁目が NULL
+  - name: population_male
+    title: 人口（男）
+    description: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+  - name: population_female
+    title: 人口（女）
+    description: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだ Excel の URL

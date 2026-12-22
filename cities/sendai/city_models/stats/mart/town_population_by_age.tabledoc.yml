@@ -1,0 +1,75 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別の年齢階級別人口（住民基本台帳）
+  en: Population by town and age group (resident register)
+description:
+  ja: |-
+    仙台市「町名別年齢（各歳）別住民基本台帳人口」の年齢階級別人口です。時点は `town_population` と同じで、1990 年から各年の 1 月 1 日に最も近い時点と最新の時点です。1 行が `town_population` の行 1 つと年齢階級 1 つで、`as_of_date` と `row_order` で対応します。行ごとに出典の Excel の URL を持ちます。
+
+    - 年齢階級（`age_group`）は、2007 年 10 月 1 日までが「0歳」から「19歳」の 1 歳階級と「20～24歳」から「95～99歳」の 5 歳階級と「100歳以上」、2008 年 4 月 1 日からが「0歳」から「99歳」の 1 歳階級と「100歳以上」で、全年齢の合計の行（`age_group = '総数'`）が付きます。原典の「再掲」の 5 歳階級の列は取り込みません。階級の行を合計するときは、総数の行と二重にならないよう `age_group <> '総数'` で絞ってください
+    - 階級の和は、同じ行の総数と一致します（人口・男・女。`tests/stats_town_population_by_age_sum.sql`）。総数の行は `town_population` の同じ行の人口・男・女と一致し、`town_population` のすべての行に総数の行があります（`tests/stats_town_population_by_age_match.sql`）
+    - 秘匿した町丁目の行は、階級のすべてが NULL です（一部だけ NULL の行はありません）。2009 年 4 月 1 日までは総数も NULL（一部の行で男女の一方が 0）で、秘匿した町丁目の人数は別の町丁目の階級に含まれます。2010 年 4 月 1 日からは総数に人口があり、人数はどの町丁目の階級にも含まれません
+    - 時点・区ごとに、町丁目の行の階級の和は区の行と一致します。2010 年 4 月 1 日からは、階級ごとの差（区の行 − 町丁目の行の和）が 0 以上で、差の全階級の和が、秘匿した町丁目の総数の和と一致します（人口・男・女。`tests/stats_town_population_by_age_total.sql`）。区の行の階級の和は市の行と階級ごとに一致します。例外はありません
+    - 男女別の人口は、すべての行にあります（秘匿した町丁目を除く）。行の区分と町丁目の名前は `town_population` と同じです
+  en: |-
+    The population by age group in "Resident register population by town and single year of age" of Sendai City. The dates are the same as `town_population`: for each year from 1990, the date nearest to January 1 and the latest date. Each row is one row of `town_population` and one age group, matched by `as_of_date` and `row_order`, with the URL of the source Excel.
+
+    - The age groups (`age_group`) are the 1-year groups from 0歳 to 19歳, the 5-year groups from 20～24歳 to 95～99歳 and 100歳以上 up to October 1, 2007, and the 1-year groups from 0歳 to 99歳 and 100歳以上 from April 1, 2008, with a row of the total of all ages (`age_group = '総数'`). The 5-year columns marked "再掲" in the source are not imported. To sum the groups, filter with `age_group <> '総数'` so that the total row does not overlap
+    - The groups sum to the total row of the same row (population, male and female. `tests/stats_town_population_by_age_sum.sql`). The total row equals the population, male and female of the same row of `town_population`, and every row of `town_population` has a total row (`tests/stats_town_population_by_age_match.sql`)
+    - The rows of suppressed towns have NULL for all groups (no row has only some groups NULL). Up to April 1, 2009 the total is NULL too (one of male and female is 0 in a few rows), and the residents of a suppressed town are included in the groups of another town. From April 1, 2010 the total has the population, and the residents are not included in the groups of any town
+    - For each date and ward, the sum of the groups of the town rows equals the ward row. From April 1, 2010, the difference for each group (ward row − sum of towns) is 0 or more, and the sum of the differences over all groups equals the sum of the totals of the suppressed towns (population, male and female. `tests/stats_town_population_by_age_total.sql`). The sum of the ward rows equals the city row for each group. There is no exception
+    - The population by sex is in every row (except suppressed towns). The row types and the town names are the same as in `town_population`
+topics:
+  - 宮城県
+  - 仙台市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+  - copyright
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+  - name: row_order
+    title: 行番号
+    description: その集計時点での行の順番（1 から）。`town_population` の `row_order` と同じ。同じ行の階級の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100
+  - name: city_and_county
+    title: 市区名
+    description: 行が属する区の名前。市の合計の行は仙台市
+  - name: row_type
+    title: 行の区分
+    description: 市 / 区 / 町丁目 / 字
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（区の名前は含まない）。字の行は大字の名前に字を付けた原典の名前。市と区の合計の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数（全年齢の合計）、2007 年 10 月 1 日まで 0歳 から 19歳 の 1 歳階級と 20～24歳 から 95～99歳 の 5 歳階級と 100歳以上、2008 年 4 月 1 日から 0歳 から 99歳 の 1 歳階級と 100歳以上
+  - name: age_from
+    title: 年齢（下限）
+    description: 階級の下限の年齢。総数の行は NULL
+  - name: age_to
+    title: 年齢（上限）
+    description: 階級の上限の年齢。1 歳階級は下限と同じ。100歳以上と総数の行は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。外国人住民を含む。秘匿の町丁目の階級は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 秘匿の町丁目の階級は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 秘匿の町丁目の階級は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を取り込んだ Excel の URL

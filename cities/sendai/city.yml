@@ -1,6 +1,25 @@
-description: >-
-  仙台市が CC BY 4.0 で公開する2026年1月1日時点の全市域の地番図
-  (https://miyagi.dataeye.jp/resources/33134)
-  の町字・地番・筆界を使い、Queria が列と座標形式を統一しました。
-description_en: >-
+description: |-
+  仙台市が CC BY 4.0 で公開する2026年1月1日時点の全市域の地番図 (https://miyagi.dataeye.jp/resources/33134) の町字・地番・筆界を使い、Queria が列と座標形式を統一しました。
+
+  stats スキーマには、町丁目別の世帯数と人口（住民基本台帳）を 1990 年から、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。年齢階級別の人口は、2007 年まで 20 歳以上が 5 歳階級、2008 年から 1 歳階級です。出典は仙台市「町名別年齢（各歳）別住民基本台帳人口」で、CC BY 4.0 の表示のもとで公開されているものを、Queria が加工して作成しました。
+description_en: |-
   Queria used the town, lot number, and parcel boundaries of the parcel map of the whole area of Sendai City as of January 1, 2026, which Sendai City publishes under CC BY 4.0 (https://miyagi.dataeye.jp/resources/33134), and standardized the columns and the coordinate format.
+
+  The stats schema has the number of households and the population by town (resident register) for each year from 1990, at the date nearest to January 1 and at the latest date. The population by age group is in 5-year groups from age 20 up to 2007 and in 1-year groups from 2008. The source is "Resident register population by town and single year of age" of Sendai City, published with the CC BY 4.0 notice and processed by Queria.
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢階級
+- 町丁目
+sources:
+- id: town-population
+  title: 町名別年齢（各歳）別住民基本台帳人口（仙台市）
+  url: https://www.city.sendai.jp/chosatoke/shise/toke/jinko/chomebetsu.html
+- id: copyright
+  title: 仙台市ホームページの著作権等について
+  url: https://www.city.sendai.jp/sesakukoho/chosakuken/index.html
+update_frequency: quarterly
+schemas:
+- name: stats
+  title: 世帯と人口
