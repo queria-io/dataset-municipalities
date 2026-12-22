@@ -4,23 +4,25 @@ title:
   en: Population by town and age group (resident register)
 description:
   ja: |-
-    川崎市の「町丁別年齢別人口」です。住民基本台帳による町丁ごとの年齢階級別・男女別の人口で、1998 年 12 月末から四半期ごとの値です。1 行が 1 時点の区の合計または町丁の、1 つの年齢階級の行で、行ごとに出典の Excel の URL を持ちます。
+    川崎市の「町丁別年齢別人口」です。住民基本台帳による町丁ごとの年齢階級別・男女別の人口で、1998 年 12 月末から 2025 年 12 月末の各年 12 月末と、最新の 2026 年 9 月末の 29 時点の値です。1 行が 1 時点の区の合計または町丁の、1 つの年齢階級の行で、行ごとに出典の Excel の URL を持ちます。
 
-    - 区の合計（`row_type = '区'`）と町丁（`row_type = '町丁'`）を含みます。区役所・支所・出張所ごとの合計は含みません。区の合計と町丁の和は、2005 年 3 月末から 2008 年 3 月末の中原区など、一致しない時点があります（下記）
-    - 年齢階級は 5 歳階級（`0～4歳` から `95～99歳`）、`100歳以上`（原典の 100〜104 歳以上の階級の合計）、`総数` です。`総数` は `age_from` と `age_to` が NULL です。`100歳以上` は `age_to` が NULL です。1999 年 3 月末から 2004 年 6 月末までは、原典の `年齢不詳` の行も含みます（`age_from` と `age_to` は NULL）。年齢階級と年齢不詳の和は総数と一致します。原典の数字の誤りで一致しない 17 件（1999〜2006 年の町丁 16 件と 2024 年 3 月末の中原区の合計 1 件）は、`tests/stats_town_population_by_age_total.sql` に時点・町丁・列を書いています
-    - 町丁の名前は人口の表（`town_population`）と同じ規則（丁目を含み、数字は全角）にそろえています。人口の表と年齢別で表記が違う町丁があります（人口の表の「木月祗園町」は年齢別で「木月祇園町」、人口の表の「子母口」は年齢別で「子母口・子母口富士見台」の時点があります）。町丁の名前で結合するときは、時点ごとに対応を確かめてください
+    - 区の合計（`row_type = '区'`）と町丁（`row_type = '町丁'`）を含みます。区役所・支所・出張所ごとの合計は含みません
+    - 年齢階級は 5 歳階級（`0～4歳` から `95～99歳`）、`100歳以上`（原典の 100〜104 歳以上の階級の合計）、`総数` です。`総数` は `age_from` と `age_to` が NULL です。`100歳以上` は `age_to` が NULL です。1999 年 12 月末から 2003 年 12 月末は、原典に `年齢不詳` の行がある町丁があり、その行も含みます（`age_from` と `age_to` は NULL）。年齢階級と年齢不詳の和は総数と一致します。原典の総数の数字の誤りで一致しないのは 2 件で、2003 年 12 月末の中原区上小田中2丁目（人口・男・女）と 2005 年 12 月末の中原区上小田中1丁目（男）です（`tests/stats_town_population_by_age_total.sql` に書いています）
+    - 時点・区ごとに、町丁の総数の和は区の合計の総数と一致します。一致しないのは 7 組・16 列（`tests/stats_town_population_by_age_ward_total.sql` に時点・区・列を書いています）です。2003 年 12 月末と 2005 年 12 月末の中原区は上の 2 件による差で、1998 年 12 月末の中原区（9 人）と高津区（16 人）、2000 年 12 月末の中原区（男女が各 1 人）、2002 年 12 月末の高津区（1 人）、2025 年 12 月末の川崎区（1 人）は、原因を原典で確かめられていません。残る 23 時点は 7 区すべてで一致します
+    - 中原区の木月住吉町と木月伊勢町は、原典で 2004 年 12 月末まで同じ名前の 2 ブロック（別のコード）に分かれていて、足して 1 つの町丁にしています
+    - 町丁の名前は人口の表（`town_population`）と同じ規則（丁目を含み、空白を除き、数字は半角）にそろえています。人口の表と年齢別で表記が違う町丁があります（人口の表の「木月祗園町」は年齢別で「木月祇園町」、人口の表の「子母口」は年齢別で「子母口・子母口富士見台」の時点があります）。町丁の名前で結合するときは、時点ごとに対応を確かめてください
     - 2025 年 12 月末から、人口が少ない町丁は階級の人口が秘匿（X）で NULL になります。2025 年 12 月末の浮島町は階級がすべて NULL で、総数だけに値があります
-    - 区の合計の行と町丁の行の和が一致しない時点と区の組が 29 件あります（1998 年 12 月末から 2008 年 3 月末の 28 件と、2025 年 12 月末の川崎区の 1 人の差）。2005 年 3 月末から 2008 年 3 月末の中原区は、人口の表にある小杉・上丸子などの町丁が年齢別の Excel に載っていないため、町丁の和が区の合計より約 4,000 人少なくなります
-    - 2011 年 9 月末と 12 月末を含む 1998 年 12 月末から 2026 年 9 月末までの全 112 時点があります。人口の基準は `town_population` と同じです
+    - 人口の基準は `town_population` と同じです
   en: |-
-    The "Population by Town and Age" published by Kawasaki City. It has the population by age group and sex of each town from the resident register, quarterly since December 1998. Each row is one age group of the total of one ward or of one town at one point in time, with the URL of the source Excel file.
+    The "Population by Town and Age" published by Kawasaki City. It has the population by age group and sex of each town from the resident register, at 29 points: the December end of each year from December 1998 to December 2025, and the latest point (September 2026). Each row is one age group of the total of one ward or of one town at one point in time, with the URL of the source Excel file.
 
-    - Includes the total of each ward (`row_type = '区'`) and the towns (`row_type = '町丁'`). The totals of each ward office, branch office and sub-office are not included. The ward total and the sum of the towns do not match at some points, such as Nakahara Ward from March 2005 to March 2008 (see below)
-    - The age groups are the 5-year groups (`0～4歳` to `95～99歳`), `100歳以上` (the sum of the groups from 100-104 in the source), and `総数` (total). `総数` has NULL `age_from` and `age_to`. `100歳以上` has NULL `age_to`. From March 1999 to June 2004, the row `年齢不詳` (age unknown) of the source is also included (NULL `age_from` and `age_to`). The sum of the age groups and the unknown age equals the total. The 17 cases that do not match because of errors in the numbers of the source (16 town cases in 1999-2006 and the Nakahara Ward total of March 2024) are listed with the point, town and column in `tests/stats_town_population_by_age_total.sql`
-    - Town names follow the same rules as the population table (`town_population`): the chome is included and digits are full-width. Some towns are spelled differently in the population table and this table (木月祗園町 of the population table is 木月祇園町 here, and 子母口 of the population table is 子母口・子母口富士見台 here at some points). Check the correspondence at each point when you join by town name
+    - Includes the total of each ward (`row_type = '区'`) and the towns (`row_type = '町丁'`). The totals of each ward office, branch office and sub-office are not included
+    - The age groups are the 5-year groups (`0～4歳` to `95～99歳`), `100歳以上` (the sum of the groups from 100-104 in the source), and `総数` (total). `総数` has NULL `age_from` and `age_to`. `100歳以上` has NULL `age_to`. From December 1999 to December 2003, some towns have the row `年齢不詳` (age unknown) in the source, and it is also included (NULL `age_from` and `age_to`). The sum of the age groups and the unknown age equals the total. Two rows do not match because of errors in the totals of the source: Nakahara Ward 上小田中2丁目 in December 2003 (total, male and female) and Nakahara Ward 上小田中1丁目 in December 2005 (male), listed in `tests/stats_town_population_by_age_total.sql`
+    - For each point and ward, the sum of the town totals equals the ward total. 7 pairs of point and ward (16 columns) do not match, and are listed in `tests/stats_town_population_by_age_ward_total.sql`. Nakahara Ward in December 2003 and December 2005 is the difference from the two rows above. Nakahara Ward (9 people) and Takatsu Ward (16 people) in December 1998, Nakahara Ward in December 2000 (1 person each for male and female), Takatsu Ward in December 2002 (1 person), and Kawasaki Ward in December 2025 (1 person) have causes that could not be confirmed in the source. The other 23 points match in all 7 wards
+    - 木月住吉町 and 木月伊勢町 of Nakahara Ward are split into two blocks with the same name (different codes) in the source until December 2004, and are added into one town
+    - Town names follow the same rules as the population table (`town_population`): the chome is included, spaces are removed and digits are half-width. Some towns are spelled differently in the population table and this table (木月祗園町 of the population table is 木月祇園町 here, and 子母口 of the population table is 子母口・子母口富士見台 here at some points). Check the correspondence at each point when you join by town name
     - From December 2025, the population of each age group of a town with very few people is suppressed (X) and NULL. In December 2025, every age group of 浮島町 is NULL and only the total has a value
-    - The ward total and the sum of the towns do not match for 29 pairs of point and ward (28 from December 1998 to March 2008, and a difference of 1 person in Kawasaki Ward in December 2025). In Nakahara Ward from March 2005 to March 2008, towns such as 小杉 and 上丸子 that are in the population table are not in the source Excel of the age table, so the sum of the towns is about 4,000 less than the ward total
-    - There are 112 points, from December 1998 to September 2026, including September and December 2011. The basis of the population is the same as `town_population`
+    - The basis of the population is the same as `town_population`
 topics:
   - 神奈川県
   - 川崎市
@@ -37,7 +39,7 @@ columns:
     description: 対象年（西暦）
   - name: as_of_date
     title: 現在日
-    description: 集計時点（3・6・9・12 月末）
+    description: 集計時点（各年の 12 月末、最新は 2026 年 9 月末）
   - name: row_order
     title: 行番号
     description: その時点の区の合計・町丁の順番（1 から）。同じ区の合計または町丁の年齢階級の行は同じ値。区の合計の次に、その区の町丁が続く
