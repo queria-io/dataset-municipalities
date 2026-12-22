@@ -22,6 +22,7 @@ def test_generated_municipal_schema_visibility(tmp_path, monkeypatch, directory,
 
     doc = yaml.safe_load((base / "tabledoc.yml").read_text())
     assert doc["schemas"] == [
+        {"name": "ods", "title": {"ja": "自治体標準オープンデータセット", "en": "Standard Open Dataset for Local Governments"}},
         {"name": "population", "title": "人口"},
         {"name": "checks", "title": "検証結果", "hidden": True},
         {"name": "notices", "hidden": True},

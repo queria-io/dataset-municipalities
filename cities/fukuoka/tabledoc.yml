@@ -61,6 +61,10 @@ sources:
   url: https://data.bodik.jp/dataset/401307_tourokujinkoukousyoutyou4
 update_frequency: yearly
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: stats
   title: 世帯と人口
 - name: checks

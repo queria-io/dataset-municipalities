@@ -22,3 +22,8 @@ language: ja
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP
+schemas:
+- name: ods
+  title:
+    ja: 町丁・地区別の人口と世帯数
+    en: Population and households by town or district

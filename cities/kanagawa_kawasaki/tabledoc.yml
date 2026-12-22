@@ -51,6 +51,10 @@ sources:
   url: https://www.city.kawasaki.jp/shisei/category/51-4-3-6-0-0-0-0-0-0.html
 update_frequency: quarterly
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: stats
   title: 世帯と人口
 - name: checks

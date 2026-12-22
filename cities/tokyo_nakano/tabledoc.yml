@@ -49,6 +49,10 @@ sources:
   title: 中野区 住居表示台帳図
   url: https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: checks
   hidden: true
 - name: notices

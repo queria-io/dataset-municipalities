@@ -71,6 +71,11 @@ def lang(ja, en) -> dict:
     return {"ja": ja, "en": en}
 
 
+def ods_schema(title: dict | None = None) -> dict:
+    """The ods schema's entry in tabledoc.yml; without a title Queria shows the bare name "ods"."""
+    return {"name": "ods", "title": title or lang("自治体標準オープンデータセット", "Standard Open Dataset for Local Governments")}
+
+
 def topics(item: dict) -> list[str]:
     return item.get("topics", ["自治体標準オープンデータセット"])
 
@@ -187,6 +192,7 @@ def theme(item: dict, table_doc: dict) -> None:
         "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
+        "schemas": [ods_schema(lang(item["name"], item["name_en"]) if "basis" in item else None)],
     }
     if "city_codes" in item:
         doc["description"] = lang(
@@ -418,7 +424,7 @@ def city(m: dict, all_items: list[dict]) -> None:
                 doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
             else:
                 doc[key] = value
-    schemas = {schema["name"]: schema for schema in doc.get("schemas", [])}
+    schemas = {"ods": ods_schema()} | {schema["name"]: schema for schema in doc.get("schemas", [])}
     for name_to_hide in ("checks", "notices"):
         schemas.setdefault(name_to_hide, {"name": name_to_hide})["hidden"] = True
     doc["schemas"] = list(schemas.values())

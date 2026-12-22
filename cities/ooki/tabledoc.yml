@@ -44,6 +44,10 @@ contributors:
   - rightsHolder
 image: cover.png
 schemas:
+- name: ods
+  title:
+    ja: 自治体標準オープンデータセット
+    en: Standard Open Dataset for Local Governments
 - name: checks
   hidden: true
 - name: notices
