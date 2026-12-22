@@ -1,0 +1,28 @@
+# 広島市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、住民基本台帳による町丁目別の世帯数と人口（2005 年 1 月末から）、町丁目別・1 歳ごとの年齢別人口（2003 年 3 月末から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は広島市「人口・世帯数（町丁目別）」「人口・世帯数（区役所・出張所別）」「年齢別人口（町丁目別）」で、広島市オープンデータ利用規約（CC BY）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁目
+sources:
+- id: town-population
+  title: 人口・世帯数（町丁目別）（広島市）
+  url: https://www.city.hiroshima.lg.jp/shisei/toukei/1027844/1027845/1027846/1038151/index.html
+- id: ward-population
+  title: 人口・世帯数（区役所・出張所別）（広島市）
+  url: https://www.city.hiroshima.lg.jp/shisei/toukei/1027844/1027845/1027846/1037045/index.html
+- id: town-population-by-age
+  title: 年齢別人口（町丁目別）（広島市）
+  url: https://www.city.hiroshima.lg.jp/shisei/toukei/1027844/1027845/1027846/1008698.html
+- id: terms-of-use
+  title: 広島市オープンデータ利用規約
+  url: https://www.city.hiroshima.lg.jp/shisei/gyosei/1021856/1006054/1027540/1018959.html
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by town and chome from the resident register (since January 2005), and the population by town, chome and single year of age (since March 2003), at the point nearest to January 1 of each year and at the latest point. The sources are "Population and Households by Town", "Population and Households by Ward Office and Branch Office" and "Population by Age and Town" of Hiroshima City, used under the Hiroshima City Open Data Terms of Use (CC BY) and processed by Queria.

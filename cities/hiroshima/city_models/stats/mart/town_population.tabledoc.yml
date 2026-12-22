@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別の世帯数と人口（住民基本台帳）
+  en: Households and population by town and chome (resident register)
+description:
+  ja: |-
+    広島市の「人口・世帯数（町丁目別）」です。住民基本台帳による町丁目ごとの世帯数と男女別人口で、2005 年 1 月末から最新の時点まで、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の区の合計または町丁目の 1 行で、行ごとに出典のファイルの URL を持ちます。
+
+    - 区の合計の行（`row_type = '区'`）と町丁目の行（`row_type = '町丁目'`）を含みます。町丁目だけを見るときは `row_type = '町丁目'` で絞ってください。区の合計は、2009 年までは Excel の区のシートにある合計の行、2010 年からは「人口・世帯数（区役所・出張所別）」の CSV の、区ごとの計の行です。区役所・出張所ごとの合計の行は含みません
+    - 時点・区ごとに、町丁目の行の和（世帯数・人口・男・女）は区の合計の行と一致します。2012 年 12 月末の原典の CSV は、佐伯区の 10 町丁目（五月が丘二〜五丁目、美鈴が丘東一・二丁目、五日市町大字上河内・下河内・上小深川・下小深川）の区名を安芸区と書いています。この 10 町丁目は佐伯区（`city_code` 34108）にしています
+    - 丁目は町丁目の名前に含まれます（江波二本松一丁目）。名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままで、町の名前の表記が年で変わるものがあります（2012 年に「沼田町伴」が「沼田町大字伴」になるなど）。町丁目のコードは含みません
+    - 2018 年 12 月末から、人口が少ない町丁目は原典で秘匿され（x）、値が NULL になります。秘匿された町丁目の人口は、近隣の町丁目に合算されています。合算先の町丁目の値は、秘匿された町丁目の分を含みます。そのため、町丁目の行の和は区の合計と一致します。NULL の町丁目は 2018 年 12 月末が 23、2025 年 12 月末が 14 です
+    - 2005 年 4 月に佐伯郡湯来町が佐伯区に編入されました。2005 年 1 月末の佐伯区は湯来町を含みません
+    - 人口の基準は、2012 年 7 月の住民基本台帳法の改正まで、外国人を含まない住民基本台帳の登録人口です。2012 年 12 月末から外国人住民を含みます
+  en: |-
+    The "Population and Households by Town" published by Hiroshima City. It has the number of households and the population by sex of each town and chome from the resident register, from January 2005 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total row of one ward or one town and chome at one point in time, with the URL of the source file.
+
+    - Includes the total row of each ward (`row_type = '区'`) and the town rows (`row_type = '町丁目'`). To look at towns only, filter with `row_type = '町丁目'`. The ward total is the total row of the ward sheet of the Excel file until 2009, and the total row of the ward in the CSV of "Population and Households by Ward Office and Branch Office" since 2010. The total rows of each ward office and branch office are not included
+    - For every point and ward, the sum of the town rows (households, population, male and female) equals the ward total row. The source CSV at the end of December 2012 writes the ward of 10 towns of Saeki-ku (Satsukigaoka 2-5 chome, Misuzugaoka-higashi 1-2 chome, and Itsukaichicho Oaza Kamikochi, Shimokochi, Kamikofukawa, Shimokofukawa) as Aki-ku. These 10 towns are in Saeki-ku (`city_code` 34108)
+    - The chome is part of the town name (江波二本松一丁目). Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source, and some town names are spelled differently by year (「沼田町伴」 became 「沼田町大字伴」 in 2012). Town codes are not included
+    - Since December 2018, a town with very few people is suppressed in the source (x) and its values are NULL. The population of a suppressed town is added to a neighboring town, and the values of that neighboring town include the suppressed town. So the sum of the town rows equals the ward total. The towns with NULL are 23 at the end of December 2018 and 14 at the end of December 2025
+    - Yuki-cho of Saeki-gun was merged into Saeki-ku in April 2005. Saeki-ku in January 2005 does not include Yuki-cho
+    - The population excludes foreign nationals (the registered population of the resident register) until the amendment of the Basic Resident Register Act in July 2012. It includes foreign residents from the end of December 2012
+topics:
+  - 広島県
+  - 広島市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁目
+  - 時系列
+sources:
+  - town-population
+  - ward-population
+columns:
+  - name: year
+    title: 年
+    description: 集計時点の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末。2005 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁目の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+  - name: city_and_county
+    title: 区
+    description: 行が属する区の名前
+  - name: row_type
+    title: 行の区分
+    description: 区（区の合計）/ 町丁目
+  - name: street_address
+    title: 町丁目
+    description: 町丁目の名前（丁目を含む。江波二本松一丁目）。区の合計の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。秘匿（x）は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿（x）は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿（x）は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿（x）は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL。区の合計の行は 2010 年から区役所・出張所別の CSV、町丁目の行はその時点の町丁目別のファイル
