@@ -2,9 +2,11 @@
 
 import json
 import logging
+import random
 import re
 import time
 from collections import Counter, defaultdict
+from collections.abc import Container
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from urllib.parse import urlencode
@@ -200,13 +202,19 @@ def refresh(
     )
 
 
+def reading_order(targets: list[dict], known: Container[str]) -> list[dict]:
+    """The municipalities without rows from an earlier build first, and each part in a random order,
+    so the ones the time limit of own_catalogs leaves out are not the same in every build."""
+    return sorted(random.sample(targets, len(targets)), key=lambda target: target["lg_code"] in known)
+
+
 def own_catalogs(targets: list[dict], measured: set[str], budget: float = 1200.0) -> dict[str, list[tuple]]:
     """The datasets of the municipalities' own catalogs and websites, for those not measured in a
-    shared catalogue. Each host is read by its own worker, one municipality after another, with a
-    pause between them, so every host starts at once and no host gets more than one request at a
-    time. The hosts with the most municipalities start first. A host that fails once is not read
-    further, and reading stops after the budget (seconds). A municipality whose catalog was not
-    read is left out, keeping its previous rows."""
+    shared catalogue. Each host is read by its own worker, one municipality after another in the
+    order of the targets, with a pause between them, so every host starts at once and no host gets
+    more than one request at a time. The hosts with the most municipalities start first. A host that
+    fails once is not read further, and reading stops after the budget (seconds). A municipality
+    whose catalog was not read is left out, keeping its previous rows."""
     deadline = time.monotonic() + budget
     by_host = defaultdict(list)
     for target in targets:

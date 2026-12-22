@@ -216,3 +216,11 @@ def test_own_catalogs_start_every_host_at_once(monkeypatch):
         for i in range(1, 41)
     ]
     assert len(discovery.own_catalogs(targets, set())) == 40
+
+
+def test_municipalities_without_rows_are_read_first():
+    targets = [{"lg_code": str(code)} for code in range(20)]
+    known = {str(code) for code in range(10)}
+    order = [target["lg_code"] for target in discovery.reading_order(targets, known)]
+    assert set(order[:10]) == {str(code) for code in range(10, 20)}
+    assert set(order[10:]) == known
