@@ -80,11 +80,20 @@ class Package:
 
 # A catalog that refuses a client sending many requests answers 403 or 429 for a while
 RETRY_WAITS = (30, 60, 120, 240)
+# Hosts that did not answer through every retry. Their other files are tried once, without waiting
+_silent_hosts: set[str] = set()
+
+
+def _reached(req: urllib.request.Request) -> str:
+    """The host the request ended at, after the redirects urllib followed."""
+    return site.host(next(reversed(getattr(req, "redirect_dict", None) or {}), req.full_url))
 
 
 def _fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for wait in RETRY_WAITS + (None,):
+        # A new request each time: urllib counts the redirects on the request, and takes the fifth
+        # try of a redirected URL for a redirect loop
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with site.open_url(req, timeout=60) as r:
                 return r.read()
@@ -92,9 +101,16 @@ def _fetch(url: str) -> bytes:
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
-        except (OSError, IncompleteRead):
-            # Connection reset, closed without a response or interrupted mid-response
+        except IncompleteRead:
+            # Interrupted mid-response
             if wait is None:
+                raise
+            time.sleep(wait)
+        except OSError:
+            # Connection reset, timed out or closed without a response
+            reached = _reached(req)
+            if wait is None or reached in _silent_hosts:
+                _silent_hosts.add(reached)
                 raise
             time.sleep(wait)
     raise AssertionError("unreachable")

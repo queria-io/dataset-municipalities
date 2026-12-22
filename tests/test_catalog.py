@@ -1,6 +1,8 @@
 import io
 import json
+import threading
 from http.client import HTTPResponse, IncompleteRead
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
@@ -33,6 +35,38 @@ def test_download_retries_incomplete_http_body(monkeypatch, body):
         with pytest.raises(IncompleteRead):
             read.download(url, "ZIP")
     assert waits == [30]
+
+
+def test_download_does_not_wait_again_for_a_silent_redirect_target(monkeypatch):
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.headers["Host"].startswith("127.0.0.1"):  # the catalog
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{self.server.server_port}{self.path}")
+                self.end_headers()
+            # the file's host closes the connection without a response
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    waits = []
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    monkeypatch.setattr(catalog, "_silent_hosts", set())
+    monkeypatch.setattr(catalog.time, "sleep", waits.append)
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        # The connection error itself, not urllib's redirect loop error on the fifth try
+        with pytest.raises(ConnectionError):
+            read.download(f"{base}/first.csv", "CSV")
+        assert waits == list(catalog.RETRY_WAITS)
+        with pytest.raises(ConnectionError):
+            read.download(f"{base}/second.csv", "CSV")
+        assert waits == list(catalog.RETRY_WAITS)
+        assert catalog._silent_hosts == {"localhost"}
+    finally:
+        server.shutdown()
 
 
 @pytest.mark.parametrize("name", ["避難場所", "%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80"])
