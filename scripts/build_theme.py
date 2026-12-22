@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import national_keys, published, registry  # noqa: E402
+from municipalities import national_keys, private_home, published, registry  # noqa: E402
 
 BUILD = Path("build")
 PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
@@ -218,6 +218,10 @@ def main() -> None:
             raise SystemExit(f"no city published the {item['id']} table")
         union = " UNION ALL BY NAME ".join(queries)
         log.info("%s: %d cities", item["id"], len(queries))
+    if item["id"] in private_home.ITEMS:
+        # A municipality's dataset may have been built before homes were left out
+        columns = [name for name, *_ in con.execute(f"DESCRIBE {union}").fetchall()]
+        union = private_home.hide_sql(item["id"], union, columns)
     parquet = literal(str(BUILD / f"{item['id']}.parquet"))
     con.execute(f"COPY ({union}) TO {parquet} (FORMAT parquet)")
     if "ods_no" in item:

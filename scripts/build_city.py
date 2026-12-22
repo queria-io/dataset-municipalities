@@ -35,6 +35,7 @@ from municipalities import (
     national_keys,
     notices,
     parcel,
+    private_home,
     published,
     read,
     readability,
@@ -333,7 +334,8 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
                     text(x.not_run), text(x.forced_zero).lower()] for x in score.levels]
         rules += [[lg_code, item, urls[item], r.rule_id, text(r.level), text(r.run).lower(),
                    text(r.passed).lower(), r.severity, text(r.violations)] for r in score.rules]
-        violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range, v.description]
+        violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range,
+                        private_home.hide_quoted(item, v.description)]
                        for v in score.violations]
     write_parquet("checks_readability", ["lg_code", "item", "url", "level", "score", "passed", "total",
                                          "not_run", "forced_zero"], levels)
@@ -345,8 +347,9 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
 
 def write_original_rows(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:
     """checks.original_rows: the first rows of each table file as they were read, before the header
-    was looked for or the columns were aligned, so that a reader can compare them with the aligned table."""
-    rows = [[lg_code, item, urls[item], text(n), cells]
+    was looked for or the columns were aligned, so that a reader can compare them with the aligned table.
+    A private home is left out."""
+    rows = [[lg_code, item, urls[item], text(n), private_home.hide_cells(item, cells)]
             for item, file in files.items() if file.format in ORIGINAL_FORMATS
             for n, cells in enumerate(file.rows[:ORIGINAL_ROWS], 1)]
     write_parquet("checks_original_rows", ["lg_code", "item", "url", "row_number", "cells"], rows,
@@ -528,7 +531,7 @@ def write_tables(m: dict, results: list) -> None:
             names.append("national_key")
         write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した箇所"],
                       ([r[n] for n in names] + [r.get("_source_url", source.url), r["_fixes"]]
-                       for r in (result.rows if result else [])))
+                       for r in (private_home.hide(item["id"], r) for r in (result.rows if result else []))))
         log.info(json.dumps({"item": item["id"], "file": source and source.resource_name,
                              "issues": [i.label for i in found],
                              "rows": len(result.rows) if result else 0}, ensure_ascii=False))

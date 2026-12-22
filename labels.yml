@@ -147,6 +147,12 @@
   requirement: 共通コード
   effect: none
   affects_stage: false
+- code: private_home
+  text: 個人宅を指す {count} 行は、名称・住所・座標・連絡先を空にしました
+  fixable: true
+  requirement: レコードの単位
+  effect: none
+  affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
   fix: 内容を確認して更新し、カタログの最終更新日を確認した日付にする

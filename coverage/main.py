@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import directory, published, registry, status  # noqa: E402
+from municipalities import directory, private_home, published, registry, status  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -134,6 +134,9 @@ FILE_CHECKS = {
                       " cells VARCHAR[]", "original_rows"),
 }
 
+# A municipality's dataset may have been built before homes were left out
+HIDE_HOMES = {"original_rows": private_home.hide_cells_sql, "readability_violation": private_home.hide_quoted_sql}
+
 
 def copy_file_checks(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str]]) -> None:
     """The tables about each judged file, from the tables given for each (a version built before a
@@ -142,7 +145,8 @@ def copy_file_checks(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str
         con.execute(f"CREATE OR REPLACE TABLE {table} ({schema})")
         for source in sources[table]:
             con.execute(f"INSERT INTO {table} BY NAME SELECT * FROM {source}")
-        con.execute(f"COPY {table} TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
+        rows = HIDE_HOMES.get(table, lambda query: query)(f"SELECT * FROM {table}")
+        con.execute(f"COPY ({rows}) TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
         log.info("checks.%s: %d tables", table, len(sources[table]))
 
 
