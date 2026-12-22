@@ -9,7 +9,7 @@ description:
     - `row_type` は `市`（市内全域）と `町丁` の 2 種類です。市内全域の行は `street_address` が NULL です。町丁の名前は `town_population` と同じにそろえています
     - `age_group` は `総数`、`0～4歳` から `85～89歳` の 5 歳階級、`90歳以上` の 20 種類です。総数の行は `age_from` と `age_to` が NULL、`90歳以上` は `age_from` 90・`age_to` NULL です。階級は全時点で同じです。年少人口・生産年齢人口・老年人口は取り込みません
     - 市内全域の行と町丁の行を足すと二重になります。町丁の行どうし、または市内全域の行だけを使ってください。年齢階級ごとに、町丁の行の和は市内全域の行と一致します
-    - 世帯数が 1〜6 の町丁を、原典は 2016 年 3 月末より前のファイルで年齢を伏せています。その町丁は、総数に数値があり、年齢階級の人口が NULL です。この総数は隣の町丁の総数に含まれているので、町丁の総数を全部足すと市内全域の行より大きくなります。年齢階級の人口が NULL でない町丁の総数を足すと、市内全域の行と一致します。2016 年 3 月末からのファイルは、秘匿する町丁の値を 0 にしています。該当する時点と町丁は README にあります
+    - 世帯数が 1〜6 の町丁を、原典は 2016 年 3 月末より前のファイルで年齢を伏せています。その町丁は、総数に数値があり、年齢階級の人口が NULL です。この総数は隣の町丁の総数に含まれているので、町丁の総数を全部足すと市内全域の行より大きくなります。年齢階級の人口が NULL でない町丁の総数を足すと、市内全域の行と一致します。2016 年 3 月末からのファイルは、秘匿する町丁の値を 0 にしています。該当する時点と町丁は README にあります。2016 年 3 月末より前のファイルでも、総数が 0 の町丁には、隣の町丁に足し上げられた町丁があります（対象は README の秘匿の対応表にあります）
     - 原典は人口が 0 の町丁の行も持ち、このテーブルにもあります。町丁の名前は、空白を除き、数字を半角にそろえています。町丁のコードは含みません
   en: |-
     The "Population by Town and Age (five-year groups) and Households" published by Suita City. It has the population of both sexes by five-year age group of each town, from March 2012 to the latest point (the point nearest to January 1 of each year, which is the end of March, and the latest point). Each row is the total or one age group of the whole city or one town at one point in time, with the URL of the source file. The source page does not state the basis (the resident register) or whether foreign nationals are included, and neither is confirmed. The sex split and the households are not imported.
@@ -17,7 +17,7 @@ description:
     - `row_type` is `市` (whole city) or `町丁` (town). The whole-city row has a NULL `street_address`. The town names are the same as in `town_population`
     - `age_group` is one of 20 values: `総数`, the five-year groups `0～4歳` to `85～89歳`, and `90歳以上`. The 総数 row has NULL `age_from` and `age_to`, and `90歳以上` has `age_from` 90 and NULL `age_to`. The groups are the same at every point. The young, working-age and elderly populations are not imported
     - Adding the whole-city row and the town rows counts twice. Use the town rows only, or the whole-city row only. For every age group, the sum of the town rows equals the whole-city row
-    - The files before March 2016 hide the ages of the towns with 1 to 6 households. Such a town has a number in the 総数 and NULL in the age groups. This 総数 is included in the 総数 of a neighboring town, so the sum of the 総数 of all towns is larger than the whole-city row. The sum of the 総数 of the towns whose age groups are not NULL equals the whole-city row. The files since March 2016 have 0 for the suppressed towns. The README has the points and the towns
+    - The files before March 2016 hide the ages of the towns with 1 to 6 households. Such a town has a number in the 総数 and NULL in the age groups. This 総数 is included in the 総数 of a neighboring town, so the sum of the 総数 of all towns is larger than the whole-city row. The sum of the 総数 of the towns whose age groups are not NULL equals the whole-city row. The files since March 2016 have 0 for the suppressed towns. The README has the points and the towns. In the files before March 2016, some towns with 0 in the 総数 are also added into a neighboring town (the README has the list of suppressed towns)
     - The source has the rows of towns with no population, and so does this table. Spaces are removed and digits are half-width in names. Town codes are not included
 topics:
   - 大阪府
