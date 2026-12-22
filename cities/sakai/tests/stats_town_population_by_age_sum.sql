@@ -1,0 +1,31 @@
+{# 町丁別の年齢別人口で、どの町丁の行も、1 歳ごとの人口の和が同じ行の総数と一致すること（人口・男・女のそれぞれ。差は 0）。
+   原典に秘匿は無く、どの階級にも値がある。一部の年齢だけが NULL の行があっても落ちる。 #}
+
+with by_row as (
+    select
+        as_of_date,
+        row_order,
+        max(population_total) filter (where age_group = '総数') as total,
+        max(population_male) filter (where age_group = '総数') as male,
+        max(population_female) filter (where age_group = '総数') as female,
+        sum(population_total) filter (where age_group <> '総数') as ages_total,
+        sum(population_male) filter (where age_group <> '総数') as ages_male,
+        sum(population_female) filter (where age_group <> '総数') as ages_female,
+        count(population_total) filter (where age_group <> '総数') as known_total,
+        count(population_male) filter (where age_group <> '総数') as known_male,
+        count(population_female) filter (where age_group <> '総数') as known_female
+    from {{ ref('town_population_by_age') }}
+    group by as_of_date, row_order
+)
+
+select *
+from by_row
+where total is null
+    or male is null
+    or female is null
+    or known_total <> 101
+    or known_male <> 101
+    or known_female <> 101
+    or ages_total <> total
+    or ages_male <> male
+    or ages_female <> female
