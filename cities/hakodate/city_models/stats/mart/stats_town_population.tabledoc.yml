@@ -8,7 +8,7 @@ description:
 
     - `row_type` は `市`（全市の合計）、`支所`（本庁を含む支所の管内の合計）、`町丁` の 3 種類です。全市の行は `street_address` が NULL です
     - 行の順は、全市の行、支所の行、その支所の町丁の行です。町丁の和が支所の行と、支所の行の和が全市の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
-    - 丁目がある町は丁目ごとの行で、町全体の合計の行はありません。丁目の無い町は町の 1 行です。丁目のある名前の町にも、丁目の付かない同じ町名の行があることがあり、別の行です
+    - 丁目がある町は丁目ごとの行で、町全体の合計の行はありません。丁目の無い町は町の 1 行です。「東山町」と「東山1丁目」のように、「〜町」の行と、町を除いた名前に丁目が付く行が両方ある場合があります。「〜町」の行は丁目の行の合計ではなく、別の区域です
     - 2004 年 12 月 1 日に合併した 4 町村（戸井町・恵山町・南茅部町・椴法華村）の区域は、合併より後の時点にあります。それより前の時点の市の合計にも含みません
     - 人口が 0 の町丁の行もあります。秘匿はありません
     - 町丁の名前は、空白を除き、数字を半角にそろえています
@@ -17,7 +17,7 @@ description:
 
     - `row_type` is `市` (city total), `支所` (total of the area of a branch office, including the main office `本庁`) or `町丁` (town or chome). The city total row has a NULL `street_address`
     - The rows are in the order: the city total row, a branch row, and the town rows of the branch. The sum of the towns equals the branch row, and the sum of the branches equals the city row. Adding rows of different types counts the same people more than once, so choose one type
-    - A town divided into chome has one row per chome and no total row of the town. A town without chome has one row. A town name with chome can also have a row without a chome number, which is a different row
+    - A town divided into chome has one row per chome and no total row of the town. A town without chome has one row. Some names have both a row ending in 町 and rows of chome of the name without 町, such as 東山町 and 東山1丁目. The 町 row is not the total of the chome rows but a different area
     - The areas of the 4 municipalities merged on December 1, 2004 are in the points after the merger. The city totals of earlier points do not include them
     - Some towns have no population. There is no suppression
     - Spaces are removed and digits are half-width in names
