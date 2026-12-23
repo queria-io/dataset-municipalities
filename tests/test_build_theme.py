@@ -65,7 +65,8 @@ def test_standard_theme_keys_legacy_and_updated_city_tables():
             verify_national_keys(con, "SELECT * FROM (VALUES (NULL), (''), ('x'), ('x')) AS t(national_key)", "aed")
 
 
-def test_copy_city_reads_a_city_again_when_it_changes_while_read(tmp_path, monkeypatch):
+@pytest.mark.parametrize("step", ["ATTACH", "COPY"])
+def test_copy_city_reads_a_city_again_when_it_changes_while_read(tmp_path, monkeypatch, step):
     with duckdb.connect(tmp_path / "city.duckdb") as city:
         city.execute("CREATE SCHEMA ods")
         city.execute("CREATE TABLE ods.aed AS SELECT '1' AS \"ID\"")
@@ -73,12 +74,12 @@ def test_copy_city_reads_a_city_again_when_it_changes_while_read(tmp_path, monke
     monkeypatch.setattr(build_theme, "CITY_CATALOG", str(tmp_path / "{dataset}.duckdb"))
 
     class Changing:
-        """A connection whose first copy meets a city pushed meanwhile."""
+        """A connection whose first attach or copy meets a city pushed meanwhile."""
         def __init__(self, con):
             self.con, self.failed = con, False
 
         def execute(self, sql, *args):
-            if sql.startswith("COPY") and not self.failed:
+            if sql.startswith(step) and "__published" in sql and not self.failed:
                 self.failed = True
                 raise duckdb.HTTPException('ETag on reading file "city/metadata.db" was initially "a"')
             return self.con.execute(sql, *args)
