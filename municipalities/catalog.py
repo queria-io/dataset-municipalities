@@ -170,6 +170,12 @@ def _ckan(portal: str, organization: str, keyword: str, field: str = "title") ->
     return _ckan_packages(portal, search(portal, organization, keyword, field=field))
 
 
+def _extension(name: str) -> str:
+    """The format a file's name says, for a catalog that leaves the format empty."""
+    m = ANY_FILE.search(name)
+    return m[1] if m else ""
+
+
 def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
     return [
         Package(
@@ -182,7 +188,7 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
                 Resource(
                     name=r.get("name") or "",
                     url=r["url"],
-                    format=(r.get("format") or "").upper(),
+                    format=(r.get("format") or _extension(r.get("name") or r["url"])).upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
                 )
                 for r in p["resources"]
@@ -385,12 +391,16 @@ def _file_stem(url: str) -> str:
 OWNER = re.compile(r"^(\d{6})_")
 
 
-def owned_by(lg_code: str, packages: list[Package]) -> list[Package]:
+def owned_by(lg_code: str, packages: list[Package], shared: bool = False) -> list[Package]:
     """The packages without the files named with another local government's code. A shared portal
-    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them."""
+    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them.
+
+    A shared catalog also lists a municipality's files under a neighbour's name now and then. There
+    only the codes of the same prefecture count: some municipalities leave the specification's
+    sample code (011002) in the names of their own files."""
     def ours(r: Resource) -> bool:
         owner = OWNER.match(_file_stem(r.url))
-        return not owner or owner[1] == lg_code
+        return not owner or owner[1] == lg_code or (shared and owner[1][:2] != lg_code[:2])
 
     kept = (replace(p, resources=[r for r in p.resources if ours(r)]) for p in packages)
     return [p for p in kept if p.resources]

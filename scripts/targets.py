@@ -10,6 +10,7 @@ prefecture's sections when their names do not say the prefecture (山梨県 ymns
 by the organization that published them. An organization is a municipality when its id is
 an lg_code (with or without the check digit), or when its name is the municipality's name
 (in the prefecture, with the prefecture in front, or a name no other municipality has).
+On a prefecture's catalog, only an id that is the code of a municipality of the prefecture counts.
 A prefecture's bureaus (東京都福祉局) are the prefecture; its organizations are kept
 separated by | (some catalogs have spaces in their names).
 
@@ -39,7 +40,9 @@ def matcher(prefecture: str | None):
     """A function from an organization's id and name to the lg_code it stands for, or None."""
     # Every municipality, named or not: 愛知県安城市 is 安城市 even before it has a dataset name
     names = registry.names()
-    codes = {n["lg_code"] for n in names}
+    # The ids of a prefecture's catalog may look like the codes of another prefecture's municipalities
+    # (岐阜県 40210 is 海津市, not 八女市 402109)
+    codes = {n["lg_code"] for n in names if not prefecture or n["prefecture"] == prefecture}
     in_pref = {n["name"]: n["lg_code"] for n in names if n["prefecture"] == prefecture}
     full = {n["prefecture"] + n["name"]: n["lg_code"] for n in names}
     once = Counter(n["name"] for n in names)

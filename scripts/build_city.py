@@ -366,6 +366,8 @@ def find(m: dict, item: dict) -> catalog.Source | None:
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
     if catalog.kind(m["portal"]) == "site":
         packages = catalog.owned_by(m["lg_code"], packages)
+    elif not registry.is_prefecture(m["lg_code"]):
+        packages = catalog.owned_by(m["lg_code"], packages, shared=True)
     if registry.is_prefecture(m["lg_code"]):
         # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
         theirs = {s.get("page_url") for s in item.get("sources", [])}

@@ -180,6 +180,15 @@ def test_files_named_with_another_municipalitys_code_are_left_out():
     assert [r.name for p in kept for r in p.resources] == ["own", "unnamed"]
 
 
+def test_a_shared_catalog_leaves_out_a_neighbours_file_but_not_the_sample_code():
+    package = catalog.Package("1", "AED", "2026-01-01", "p", "", [
+        catalog.Resource("neighbour", "https://example.jp/222097_aed.csv", "CSV", "2026-01-01"),
+        catalog.Resource("sample code", "https://example.jp/011002_aed.csv", "CSV", "2026-01-01"),
+    ])
+    kept = catalog.owned_by("223441", [package], shared=True)
+    assert [r.name for p in kept for r in p.resources] == ["sample code"]
+
+
 def test_a_document_is_taken_when_there_is_no_table():
     pdf = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("pdf", "d", "PDF", "2026-02-01")])
     assert catalog.choose(ITEM, [pdf]).format == "PDF"
