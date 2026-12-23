@@ -209,6 +209,18 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
+def filter_source_rows(rows: list[list[str]], rule: dict) -> list[list[str]]:
+    """Select one municipality from a shared file before assigning municipal keys."""
+    column, value = rule["column"], rule["value"]
+    if not column or not value or not rows or rows[0].count(column) != 1:
+        raise ValueError("Expected one municipality column in the shared file header")
+    index = rows[0].index(column)
+    selected = [row for row in rows[1:] if len(row) > index and row[index] == value]
+    if not selected:
+        raise ValueError("No matching municipality in the shared file")
+    return [rows[0], *selected]
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -304,19 +316,22 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         else:
             table = read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-        if "delimiter" in entry or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed):
+        if "row_filter" in entry or "delimiter" in entry or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
+    rows = filter_source_rows(table.rows, entry["row_filter"]) if "row_filter" in entry else table.rows
     if files is not None:
-        files[item["id"]] = ReadFile(source.format, data, table.rows)
+        files[item["id"]] = ReadFile(source.format, data, rows)
     # A configured source can refine its own columns without affecting other sources.
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    result = judge.judge(item, item["columns"], aliases, rows, m["lg_code"], source.modified, today)
+    if "row_filter" in entry and not result.rows:
+        raise ValueError("No standard rows after filtering the shared file")
     if "delimiter" in entry and not result.rows:
         raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
     if source.format == "HTML" and not result.rows:

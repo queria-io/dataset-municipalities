@@ -7073,6 +7073,18 @@
     - {lg_code: '332046', reason: 市の利用条件で無断の複製・転用及び編集を禁止, title: 玉野市 地番参考図, page_url: 'https://www.city.tamano.lg.jp/soshiki/4/58913.html'}
     - {lg_code: '302015', reason: 無断の複製・転用の禁止, title: 043_地番参考図_和歌山市, page_url: 'https://data.bodik.jp/dataset/302015_reference_parcel_map'}
 - id: public_facility
+  licenses:
+  - CC-BY-4.0
+  - CC-BY-2.1-JP
+  - attribution_required: true
+    commercial_use: true
+    id: JP-PDL-1.0
+    title: 公共データ利用規約（第1.0版）
+    url: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+  source_attributions:
+    https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html: このデータベースは以下のデータを改変して利用しています。役所情報、福島県、クリエイティブ・コモンズ・ライセンス 表示 2.1 日本（http://creativecommons.org/licenses/by/2.1/jp/）。[帰還支援アプリの配布資料](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html)は2017年2月6日更新で、現在の施設状況と異なる場合があります。
+  source_attributions_en:
+    https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html: Adapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.
   dataset: municipal_public_facility
   ods_no: 1
   name: 公共施設一覧
@@ -7143,6 +7155,8 @@
     nameKana: 名称_カナ
     fullAddress: 所在地_連結表記
   sources:
+    - {"lg_code": "075647", "title": "役所情報", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200136.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "飯舘村"}}
+    - {"lg_code": "075469", "title": "役所情報", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200136.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "双葉町"}}
     - {"lg_code": "084433", "title": "公共施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1763", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14489", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-05-18"}
     - {"lg_code": "083020", "title": "公共施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1829", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14907", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "公共施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=915", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2820", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
@@ -8015,6 +8029,15 @@
     - {"lg_code": "473812", "title": "文化財一覧", "page_url": "https://data.bodik.jp/dataset/473812_cultural_assets", "url": "https://data.bodik.jp/dataset/f35b3ced-8976-4cba-92f9-0192d847c2e5/resource/b9b40de2-8ad4-44d7-8d6a-c6ff126389e8/download/473812_cultural_property.csv", "format": "CSV", "license": "cc-by-40-intl"}
 
 - id: preschool
+  licenses:
+  - CC-BY-4.0
+  - CC-BY-2.1-JP
+  source_attributions:
+    https://sena-opendata.jp/dataset/detail/20: 売木村の出典は三遠南信地域連携ビジョン推進会議の[市町村立保育園（こども園を除く）](https://sena-opendata.jp/dataset/detail/20)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。
+    https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html: このデータベースは以下のデータを改変して利用しています。保育所・幼稚園等、福島県、クリエイティブ・コモンズ・ライセンス 表示 2.1 日本（http://creativecommons.org/licenses/by/2.1/jp/）。[帰還支援アプリの配布資料](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html)は2017年2月6日更新で、現在の施設状況と異なる場合があります。
+  source_attributions_en:
+    https://sena-opendata.jp/dataset/detail/20: Urugi Village data comes from [Municipal nursery schools (excluding certified childcare centers)](https://sena-opendata.jp/dataset/detail/20) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records.
+    https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html: Adapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.
   dataset: municipal_preschool
   ods_no: 5
   name: 子育て施設一覧
@@ -8025,6 +8048,9 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 都道府県コード又は市区町村コード: 全国地方公共団体コード, localgov_code: 全国地方公共団体コード, 団体コード: 全国地方公共団体コード, 自治体コード: 全国地方公共団体コード, 地方公共団体コード: 全国地方公共団体コード, 施設名: 名称, 施設名称: 名称, 保育所名: 名称, 園名: 名称, こども園名: 名称, 館名: 名称, name: 名称, 住所: 所在地_連結表記, 所在地: 所在地_連結表記, 施設住所: 所在地_連結表記, 施設所在地: 所在地_連結表記, address: 所在地_連結表記, 所在地＿連結標記: 所在地_連結表記, 所在地_連結標記: 所在地_連結表記, 所在地＿全国地方公共団体コード: 所在地_全国地方公共団体コード, 所在地＿都道府県: 所在地_都道府県, 所在地＿市町村: 所在地_市区町村, 所在地＿町字: 所在地_町字, 所在地＿番地以下: 所在地_番地以下, latitude: 緯度, longitude: 経度, 電話: 電話番号, 施設種別: 種別, 施設_名称: 名称, 保育施設名: 名称, 学童クラブ名: 名称, 施設_住所_表記: 所在地_連結表記, 施設_住所: 所在地_連結表記, 施設_緯度: 緯度, 施設_経度: 経度, 施設_電話番号: 電話番号, 施設_種別: 種別, 幼稚園名: 名称, 保育園名: 名称, 名称(必須): 名称, 名称（例）: 名称, 名称_カナ(必須): 名称_カナ, 市区町村名(必須): 所在地_市区町村, 住所(必須): 所在地_連結表記, 軽度: 経度, 電話番号(必須): 電話番号}
   sources:
+    - {"lg_code": "204129", "title": "市町村立保育園（令和4年4月1日時点）", "page_url": "https://sena-opendata.jp/dataset/detail/20", "url": "https://sena-opendata.jp/uploads/dataset/504.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "row_filter": {"column": "自治体名", "value": "売木村"}, "aliases": {"施設名": "名称", "所在地": "所在地_連結表記", "No": "ID"}}
+    - {"lg_code": "075647", "title": "保育所・幼稚園等", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200128.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "飯舘村"}}
+    - {"lg_code": "075469", "title": "保育所・幼稚園等", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200128.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "双葉町"}}
     - {"lg_code": "083020", "title": "子育て施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1839", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14895", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "子育て施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=918", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2899", "format": "XLSX", "license": "CC-BY-4.0", "modified": "2023-12-08"}
     - {"lg_code": "082112", "title": "子育て施設", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=10&odcode=406", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=1117", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-09-11"}
@@ -8537,6 +8563,13 @@
     - {"lg_code": "435112", "title": "介護サービス事業所一覧", "page_url": "https://www.vill.itsuki.lg.jp/kiji0031782/index.html", "url": "https://www.vill.itsuki.lg.jp/kiji0031782/3_1782_up_8u8e6nr6.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "082201", "title": "介護保険事業所一覧", "page_url": "https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/48/jigyousyoitiran20261101.xlsx", "format": "XLSX", "license": "CC-BY-4.0", "aliases": {"事業所名": "介護サービス事業所名称", "サービス種類": "実施サービス", "所在地": "所在地_連結表記", "法人名": "法人の名称", "介護保険事業所番号": "事業所番号"}}
 - id: hospital
+  licenses:
+  - CC-BY-4.0
+  - CC-BY-2.1-JP
+  source_attributions:
+    https://sena-opendata.jp/dataset/detail/11: 売木村の出典は三遠南信地域連携ビジョン推進会議の[病院](https://sena-opendata.jp/dataset/detail/11)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。
+  source_attributions_en:
+    https://sena-opendata.jp/dataset/detail/11: Urugi Village data comes from [Hospitals](https://sena-opendata.jp/dataset/detail/11) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records.
   dataset: municipal_hospital
   ods_no: 10
   name: 医療機関一覧
@@ -8547,6 +8580,7 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 団体名: 法人の名称, 利用可能曜日: 診療曜日, 開始時間: 診療開始時間, 終了時間: 診療終了時間, 利用可能日時特記事項: 診療日時特記事項}
   sources:
+    - {"lg_code": "204129", "title": "病院（令和4年4月1日時点）", "page_url": "https://sena-opendata.jp/dataset/detail/11", "url": "https://sena-opendata.jp/uploads/dataset/552.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "row_filter": {"column": "自治体名", "value": "売木村"}, "aliases": {"施設名称": "名称", "所在地": "所在地_連結表記", "No": "ID"}}
     - {"lg_code": "084433", "title": "医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1892", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15302", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-07-01"}
     - {"lg_code": "082368", "title": "医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=965", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2893", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-12-08"}
     - {"lg_code": "082112", "title": "常総市内医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=10&odcode=832", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2513", "format": "CSV", "license": "CC-BY-4.0", "modified": "2022-07-29"}
