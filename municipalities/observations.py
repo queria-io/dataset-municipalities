@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from municipalities import private_home
 
@@ -63,6 +64,24 @@ def track_download(download):
     return tracked
 
 
+def column_counts(issues):
+    # Keep the column category without recording source headings or values.
+    counts = Counter()
+    for issue in issues:
+        if issue.label not in ("empty_code", "missing_code"):
+            continue
+        if issue.column in ("緯度", "経度"):
+            key = "geo"
+        elif "団体コード" in issue.column:
+            key = "code"
+        else:
+            continue
+        counts[key] += 1
+        if issue.fixed:
+            counts["fixed_" + key] += 1
+    return counts
+
+
 class Check:
     def __init__(self, code, item):
         self.code = code
@@ -79,12 +98,20 @@ class Check:
             if key in entry:
                 self.configured[key] = 1
 
-    def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None):
+    def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None, breakdown=None):
         record = dict(configured=self.configured, check_id=self.id, lg_code=self.code, item=self.item,
                       at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                       elapsed_ms=int((time.monotonic() - self.started) * 1000),
                       stage=self.stage, state=state, error=error, url_sha256=digest(url or self.url),
                       rows=rows, issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
+        categories = dict(breakdown or {})
+        try:
+            if urlsplit(url or self.url).hostname == "hinanmap.gsi.go.jp":
+                categories["gsi"] = 1
+        except ValueError:
+            pass  # An invalid URL must not mask the original exception.
+        if categories:
+            record["breakdown"] = categories
         line = json.dumps(record, separators=(",", ":"), sort_keys=True)
         if os.getenv("GITHUB_ACTIONS") == "true":
             print(PREFIX + line, file=sys.stderr, flush=True)
@@ -115,7 +142,8 @@ class Check:
         else:
             state = "ready" if result.rows else "empty"
         self.emit(state, url=source.url, rows=len(result.rows), issues=labels, fixed=fixed,
-                  corrections=corrections, counts=counts, error=failure.original.replace(" ", "_") if failure else "")
+                  corrections=corrections, counts=counts, breakdown=column_counts(result.issues),
+                  error=failure.original.replace(" ", "_") if failure else "")
 
 
 @contextmanager

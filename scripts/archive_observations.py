@@ -20,13 +20,18 @@ COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
 def valid(row):
-    if not isinstance(row, dict) or set(row) != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
+    if not isinstance(row, dict) or set(row) - {"breakdown"} != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
         return False
     if not all(isinstance(row[k], str) and re.fullmatch(pattern, row[k]) for k, pattern in FIELDS.items()):
         return False
     try:
         datetime.fromisoformat(row["at"])
     except (TypeError, ValueError):
+        return False
+    categories = row.get("breakdown", {})
+    if (not isinstance(categories, dict)
+            or categories.keys() - {"gsi", "code", "geo", "fixed_code", "fixed_geo"}
+            or any(type(n) is not int or n < 0 for n in categories.values())):
         return False
     for key in COUNTS:
         if not isinstance(row[key], dict) or any(

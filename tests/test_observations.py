@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import pytest
 
 from municipalities import judge, observations, site
-from scripts import archive_observations as archive, build_city, index_observations as index
+from scripts import archive_observations as archive, build_city, index_observations as index, observation_report
 
 
 @pytest.fixture
@@ -132,6 +132,10 @@ def test_history_branch_preserves_earlier_attempts_without_touching_checkout(tmp
         return json.loads(git("--git-dir=history.git", "show", f"municipal-observations:cities/{code}.json"))
     assert city("012041") == [attempts[2][0], attempts[1][0]]
     assert city("012068") == [attempts[1][1]]
+    report = json.loads(git("--git-dir=history.git", "show", "municipal-observations:report.json"))
+    assert report["version"] == 1
+    assert [r["code"] for r in report["rows"]] == ["012041", "012068"]
+    assert all(not r["targets"] for r in report["rows"])
     assert git("--git-dir=history.git", "rev-list", "--count", "municipal-observations").strip() == b"2"
 
 
@@ -151,3 +155,52 @@ def test_cached_unavailable_page_is_never_evidence_of_absence(records, monkeypat
     assert requests == [url]
     assert [r["state"] for r in records()] == ["started", "incomplete"] * 2
     catalog._cached_page.cache_clear()
+
+
+def test_report_keeps_latest_terminal_result_per_item():
+    gone = archived(1, state="failed", stage="download", error="HTTP_404")
+    recovered = archived(2, at="2026-12-23T12:00:00+09:00")
+    other = archived(1, item="hospital", issues={"date_format": 2}, fixed={"date_format": 1})
+    first = observation_report.update({}, [gone, other])
+    assert observation_report.report(first)["rows"][0]["failed404"]
+    later = observation_report.update(first, [recovered])
+    for state in ("started", "unchecked", "not_found", "incomplete", "request_failed"):
+        assert observation_report.update(later, [archived(3, state=state, at="2026-12-25T00:00:00Z")]) == later
+    assert later == observation_report.update(later, [gone, recovered])
+    assert later == observation_report.update({}, [recovered, other, gone])
+    report = observation_report.report(later)
+    assert report["updatedAt"] == "2026-12-23T03:00:00.000000+00:00"
+    assert not report["rows"][0]["targets"] and not report["rows"][0]["failed404"]
+    assert report["rows"][1]["fixed"] == ["date"]
+    assert not observation_report.report(observation_report.update({}, [gone | {"stage": "discovery"}]))["rows"][0]["failed404"]
+
+
+def test_report_classifies_code_and_coordinates_at_collection(records):
+    url = "https://example.test/source"
+    issues = [judge.Issue("empty_code", column="所在地_全国地方公共団体コード", fixed=True),
+              judge.Issue("missing_code", column="緯度"),
+              judge.Issue("empty_code", column="経度"), judge.Issue("missing_column"),
+              judge.Issue("renamed_column", fixed=True)]
+    with observations.observe("012041", "aed") as check:
+        check.finish(SimpleNamespace(url=url), judge.Result(issues, [], []), searched=True)
+    row = records()[-1]
+    assert archive.valid(row) and not archive.valid(row | {"breakdown": {"private": 1}})
+    assert row["breakdown"] == {"code": 1, "fixed_code": 1, "geo": 2}
+    state = observation_report.update({}, [archived(1) | row, archived(1, lg_code="010006")])
+    result, = observation_report.report(state)["rows"]
+    assert result["code"] == "012041"
+    assert result["targets"] == ["code", "geo", "rename", "required"]
+    assert result["fixed"] == ["code", "rename"]
+    assert set(result) == {"code", "item", "at", "targets", "fixed", "failed404"}
+
+
+def test_gsi_replacement_excludes_item_even_if_prior_run_arrives_later(records):
+    with observations.observe("012041", "aed") as check:
+        check.finish(SimpleNamespace(url="https://hinanmap.gsi.go.jp/other"),
+                     judge.Result([], [], []), searched=True)
+    assert records()[-1]["breakdown"] == {"gsi": 1}
+    old = archived(1, issues={"renamed_column": 1})
+    canonical = "https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/csv/01204_2.csv"
+    for gsi in (archived(2, breakdown={"gsi": 1}), archived(2, url_sha256=observations.digest(canonical))):
+        state = observation_report.update(observation_report.update({}, [old]), [gsi])
+        assert not observation_report.report(observation_report.update(state, [old]))["rows"]

@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import observation_report  # noqa: E402
 from scripts.archive_observations import valid  # noqa: E402
 
 LIMIT = 200
@@ -45,6 +46,12 @@ def recent(rows):
     return result
 
 
+def blob_entry(path, value):
+    data = json.dumps(value, sort_keys=True, separators=(",", ":"))
+    blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], input=data, text=True).strip()
+    return f"100644 {blob}\t{path}\n"
+
+
 def stage_cities(lines):
     cities = defaultdict(list)
     for line in lines:
@@ -53,8 +60,13 @@ def stage_cities(lines):
         if row["state"] not in EXCLUDED:
             cities[row["lg_code"]].append(row)
 
-    existing = set(subprocess.check_output(["git", "ls-files", "cities/"], text=True).splitlines())
+    cursor = "report-index.json"
+    existing = set(subprocess.check_output(["git", "ls-files", "cities/", cursor], text=True).splitlines())
+    previous = json.loads(subprocess.check_output(["git", "show", f":{cursor}"])) if cursor in existing else {}
+    current = observation_report.update(previous, (r for group in cities.values() for r in group))
     updates = []
+    if current:
+        updates.extend([blob_entry(cursor, current), blob_entry("report.json", observation_report.report(current))])
     for code, rows in cities.items():
         path = f"cities/{code}.json"
         if path in existing:
@@ -64,9 +76,7 @@ def stage_cities(lines):
                 if row["lg_code"] != code:
                     raise ValueError("Mismatched city in archived observations")
             rows.extend(previous)
-        data = json.dumps(recent(rows), sort_keys=True, separators=(",", ":"))
-        blob = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], input=data, text=True).strip()
-        updates.append(f"100644 {blob}\t{path}\n")
+        updates.append(blob_entry(path, recent(rows)))
     if updates:
         subprocess.run(["git", "update-index", "--index-info"], input="".join(updates), text=True, check=True)
 
