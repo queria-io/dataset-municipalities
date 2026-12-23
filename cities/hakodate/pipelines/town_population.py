@@ -78,10 +78,6 @@ _OUTPUT_FILENAME = "town_population.ndjson"
 _AGE_OUTPUT_FILENAME = "town_population_by_age.ndjson"
 
 
-class SourceError(ValueError):
-    """原典の数値が合わない（内訳の和と合計、男女の和、年齢別の表との照合）。"""
-
-
 # ---- 取得 ----
 
 
@@ -343,14 +339,14 @@ def _entries(tree: tuple, where: str) -> list[tuple[str, str, list[int]]]:
     entries = [(ROW_CITY, "", city)]
     for branch, values, towns in branches:
         if not towns or total([v for _, v in towns]) != values:
-            raise SourceError(f"{where}: {branch} の町丁の和が支所の行と合いません")
+            raise ValueError(f"{where}: {branch} の町丁の和が支所の行と合いません")
         entries.append((ROW_BRANCH, branch, values))
         entries += [(ROW_TOWN, name, v) for name, v in towns]
     if total([values for _, values, _ in branches]) != city:
-        raise SourceError(f"{where}: 支所の和が全市の行と合いません")
+        raise ValueError(f"{where}: 支所の和が全市の行と合いません")
     names = [name for _, name, _ in entries]
     if len(set(names)) != len(names):
-        raise SourceError(f"{where}: 同じ名前の行が複数あります")
+        raise ValueError(f"{where}: 同じ名前の行が複数あります")
     return entries
 
 
@@ -370,7 +366,7 @@ def population_rows(tree: tuple, as_of: date, url: str, where: str) -> list[dict
     rows = []
     for order, (row_type, name, values) in enumerate(_entries(tree, where), 1):
         if values[2] + values[3] != values[1]:
-            raise SourceError(f"{where}: {name or CITY_NAME} の男女の和が人口と合いません")
+            raise ValueError(f"{where}: {name or CITY_NAME} の男女の和が人口と合いません")
         rows.append(
             _base_row(as_of, order, row_type, name)
             | dict(zip(_VALUE_KEYS, map(str, values)))
@@ -391,14 +387,14 @@ def age_rows(trees: dict[str, tuple], population: list[dict], as_of: date, url: 
             if sum(values[i] for i in _BAND_INDEXES) != values[0] or any(
                 values[i] != sum(values[j] for j in ages) for i, ages in _SUBTOTAL_INDEXES.items()
             ):
-                raise SourceError(f"{where} {sex}: {name or CITY_NAME} の年齢の和が合いません")
+                raise ValueError(f"{where} {sex}: {name or CITY_NAME} の年齢の和が合いません")
         tables[sex] = {(row_type, name): values for row_type, name, values in entries}
     keys = [(row["row_type"], row["street_address"]) for row in population]
     for sex, column in (("総数", "population_total"), ("男", "population_male"), ("女", "population_female")):
         if sex not in tables:
             continue
         if {k: v[0] for k, v in tables[sex].items()} != {k: int(r[column]) for k, r in zip(keys, population)}:
-            raise SourceError(f"{where} {sex}: 町別人口表と行か人数が合いません")
+            raise ValueError(f"{where} {sex}: 町別人口表と行か人数が合いません")
     rows = []
     for order, (row_type, name) in enumerate(keys, 1):
         for group, low, high, index in [(AGE_TOTAL, None, None, 0)] + [
@@ -408,7 +404,7 @@ def age_rows(trees: dict[str, tuple], population: list[dict], as_of: date, url: 
                 tables[sex][row_type, name][index] if sex in tables else None for sex in ("総数", "男", "女")
             ]
             if male is not None and male + female != total:
-                raise SourceError(f"{where}: {name or CITY_NAME} の {group} の男女の和が合いません")
+                raise ValueError(f"{where}: {name or CITY_NAME} の {group} の男女の和が合いません")
             rows.append(
                 _base_row(as_of, order, row_type, name)
                 | {
@@ -441,25 +437,6 @@ def parse_point(as_of: date, town_item: dict, town_book: dict, age_item: dict, a
         parse_town(town_book[town_sheet], as_of, f"{where} 町別人口表"), as_of, town_item["url"], f"{where} 町別人口表"
     )
     return population, age_rows(trees, population, as_of, age_item["url"], f"{where} 年齢別")
-
-
-def parse_points(points, parse) -> dict[date, tuple]:
-    """取り込む時点を読む。最新の時点の原典の数値が合わないときは、その時点を使わず、ひとつ前を最新の時点にする。
-    それも合わなければ止まる。最新でない時点の誤りは、そのまま止まる。"""
-    points = sorted(points)
-    for skipped in (0, 1):
-        available = points[: len(points) - skipped]
-        selected = _select_points(available)
-        latest = selected[-1]
-        try:
-            last = parse(latest)
-        except SourceError as error:
-            if skipped:
-                raise
-            logger.warning(f"  {latest}: 使わない（{error}）")
-            continue
-        return {as_of: parse(as_of) for as_of in selected[:-1]} | {latest: last}
-    raise AssertionError("unreachable")
 
 
 def _write(path: Path, rows: list[dict]) -> None:
@@ -495,7 +472,7 @@ def download_town_population(dest_dir: str) -> None:
         town, age = town_files[as_of], age_files[as_of]
         return parse_point(as_of, town, book(town), age, book(age))
 
-    parsed = parse_points(town_files, parse)
+    parsed = {as_of: parse(as_of) for as_of in _select_points(town_files)}
     fetched_at = datetime.now(UTC).isoformat()
     entries, population, by_age = [], [], []
     for as_of, (rows, ages) in sorted(parsed.items()):

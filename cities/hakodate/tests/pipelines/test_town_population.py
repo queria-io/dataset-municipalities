@@ -44,7 +44,7 @@ def test_parse_town_rejects_another_date():
 @pytest.mark.parametrize("subtotal,city", [((3, 8, 3, 4), (3, 7, 3, 4)), ((3, 7, 3, 4), (3, 8, 3, 4))])
 def test_population_rows_reject_wrong_sums(subtotal, city):
     tree = tp.parse_town(_town_rows(subtotal=subtotal, city=city), AS_OF, "x")
-    with pytest.raises(tp.SourceError):
+    with pytest.raises(ValueError, match="合いません"):
         tp.population_rows(tree, AS_OF, "u", "x")
 
 
@@ -89,7 +89,7 @@ def test_age_rows_match_the_town_table():
     assert (rows[0]["population_male"], rows[0]["population_female"]) == ("3", "4")
 
     population[2]["population_total"] = "8"
-    with pytest.raises(tp.SourceError, match="町別人口表"):
+    with pytest.raises(ValueError, match="町別人口表"):
         tp.age_rows({"総数": tree}, population, AS_OF, "a", "x")
 
 
@@ -114,22 +114,25 @@ def test_select_points():
     assert tp._select_points(points) == [date(2002, 1, 31), date(2002, 12, 31), date(2003, 12, 31), date(2004, 11, 30)]
 
 
-def test_parse_points_drops_only_one_wrong_latest_point():
-    points = [date(2023, 12, 31), date(2024, 10, 31), date(2024, 11, 30)]
+@pytest.mark.parametrize("wrong", [date(2023, 12, 31), date(2024, 11, 30)])
+def test_download_stops_on_a_wrong_point(wrong, tmp_path, monkeypatch):
+    """原典の数値が合わない時点があれば、最新の時点でも止まり、何も出力しない。"""
+    files = {d: {"url": f"u/{d}.xls", "page": "p", "year": d.year, "monthly": False} for d in (date(2023, 12, 31), date(2024, 11, 30))}
 
-    def parse(wrong):
-        def one(as_of):
-            if as_of in wrong:
-                raise tp.SourceError("x")
-            return as_of
+    def parse_point(as_of, *args):
+        if as_of == wrong:
+            raise ValueError("支所の和が全市の行と合いません")
+        return [], []
 
-        return one
-
-    assert list(tp.parse_points(points, parse(()))) == [date(2023, 12, 31), date(2024, 11, 30)]
-    assert list(tp.parse_points(points, parse({points[2]}))) == [date(2023, 12, 31), date(2024, 10, 31)]
-    for wrong in ({points[1], points[2]}, {points[0]}):
-        with pytest.raises(tp.SourceError):
-            tp.parse_points(points, parse(wrong))
+    monkeypatch.setattr(tp, "_get", lambda url: b"")
+    monkeypatch.setattr(tp, "check_license", lambda page, url: None)
+    monkeypatch.setattr(tp, "listing", lambda current, past: (files, files))
+    monkeypatch.setattr(tp, "_fetch_file", lambda url, path, cached: path.write_bytes(b"") or "downloaded")
+    monkeypatch.setattr(tp, "read_book", lambda data: {})
+    monkeypatch.setattr(tp, "parse_point", parse_point)
+    with pytest.raises(ValueError, match="合いません"):
+        tp.download_town_population(str(tmp_path))
+    assert not list(tmp_path.glob("*.ndjson"))
 
 
 def test_check_license():
