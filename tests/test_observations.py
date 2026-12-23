@@ -206,7 +206,8 @@ def test_gsi_replacement_excludes_item_even_if_prior_run_arrives_later(records):
         assert not observation_report.report(observation_report.update(state, [old]))["rows"]
 
 
-def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path):
+@pytest.mark.parametrize("same_source", [True, False])
+def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path, same_source):
     from contextlib import nullcontext
     base = "01a2a013-1d86-7b8e-acda-c2c2377d723b"
     work = tmp_path / "working.sqlite"
@@ -218,12 +219,15 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
     }))
     monkeypatch.setattr(build_city.duckdb, "connect", lambda: nullcontext(SimpleNamespace(execute=lambda *_: None)))
     monkeypatch.setattr(build_city.published, "columns", lambda *_: {})
-    previous = [{"ID": "private-old", "名称": "施設A", "所在地_連結表記": "町A"}]
+    source = SimpleNamespace(url="https://example.org/private-aed.csv")
+    before_url = source.url if same_source else "https://other.example.org/private-aed.csv"
+    previous = [{"ID": f"00{i}", "名称": f"施設{i}", "所在地_連結表記": "町A", "出典URL": before_url}
+                for i in (1, 2)]
     monkeypatch.setattr(build_city.id_history, "published_rows", lambda *_: previous)
     columns = ["ID", "名称", "所在地_連結表記"]
     item = {"id": "aed", "ods_no": 8, "row_name": "名称", "columns": [{"name": c} for c in columns]}
-    source = SimpleNamespace(url="https://example.org/aed.csv")
-    result = judge.Result([], columns, [previous[0] | {"ID": "private-new"}])
+    result = judge.Result([], columns, [{"ID": f"00{i}", "名称": f"施設{3 - i}", "所在地_連結表記": "町A"}
+                                        for i in (1, 2)])
     with observations.observe("012041", "aed") as check:
         check.finish(source, result, searched=True)
     build_city.audit_previous_ids("asahikawa", [(item, source, result)], checks={"aed": check})
@@ -231,14 +235,22 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
     assert "private" not in str(records())
     assert comparison["state"] == "id_comparison"
     assert comparison["idBase"] == base
+    assert comparison["idRenumbered"] == (2 if same_source else 0)
+    assert comparison["idUnresolved"] == (0 if same_source else 2)
     assert all(archive.valid(r) for r in records())
-    for extra in ({"idCompared": True}, {"idChanged": -1}, {"idChanged": 2}, {"idFormatOnly": 2}, {"idBase": "raw"}):
+    for extra in ({"idCompared": True}, {"idChanged": -1}, {"idChanged": 3}, {"idFormatOnly": 3},
+                  {"idRenumbered": True}, {"idUnresolved": -1}, {"idUnresolved": None},
+                  {"idRenumbered": 3}, {"idFormatOnly": 1}, {"idBase": "raw"}):
         assert not archive.valid(comparison | extra)
     merged = index.checked_cities(map(json.dumps, [archived(1) | r for r in (comparison, ready, start)]))
     matched, = merged["012041"]
-    assert matched["idCompared"] == matched["idChanged"] == 1
+    assert matched["idCompared"] == matched["idChanged"] == 2
     assert matched["idFormatOnly"] == 0
-    assert observation_report.report(observation_report.update({}, [matched]))["rows"][0]["idFormatOnly"] == 0
+    published, = observation_report.report(observation_report.update({}, [matched]))["rows"]
+    assert published["idRenumbered"] == comparison["idRenumbered"]
+    assert published["idUnresolved"] == comparison["idUnresolved"]
+    assert published["targets"] == (["idRenumbered"] if same_source else [])
+    assert published["idStreak"] == int(same_source)
     assert matched["idBase"] == base and matched["check_id"] == check.id
     unmatched = index.checked_cities(map(json.dumps, [archived(1) | comparison, archived(2)]))
     assert "idChanged" not in unmatched["012041"][0]
@@ -246,7 +258,8 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
 
 def test_id_changes_once_per_base_even_when_runs_complete_out_of_order():
     def check(n, base, changed):
-        return archived(n, idBase=f"00000000-0000-0000-0000-{base:012d}", idCompared=1, idChanged=changed)
+        return archived(n, idBase=f"00000000-0000-0000-0000-{base:012d}", idCompared=1, idChanged=changed,
+                        idRenumbered=changed, idUnresolved=0, idFormatOnly=0)
     def result(state):
         return observation_report.report(state)["rows"][0]
     first = check(1, 1, 1)
@@ -257,7 +270,7 @@ def test_id_changes_once_per_base_even_when_runs_complete_out_of_order():
     later = observation_report.update(state, [third, retried, second])
     assert result(state)["idStreak"] == 2
     assert result(later)["idStreak"] == 3
-    assert result(later)["targets"] == ["idChanged"] and not result(later)["fixed"]
+    assert result(later)["targets"] == ["idRenumbered"] and not result(later)["fixed"]
     assert later == observation_report.update({}, [third, retried, first, second])
     corrected = observation_report.update(later, [check(5, 3, 0)])
     assert result(corrected)["idStreak"] == 0 and not result(corrected)["targets"]
@@ -276,3 +289,41 @@ def test_missing_and_duplicate_source_ids_are_distinct_from_reassignment():
     result, = observation_report.report(observation_report.update({}, [row]))["rows"]
     assert result["targets"] == result["fixed"] == ["idDuplicate", "idMissing"]
     assert result["idChanged"] is None
+
+
+@pytest.mark.parametrize("formatted, unresolved", [(1, 0), (0, 1), (0, 0)])
+def test_format_source_or_scheme_differences_interrupt_renumbering_streak(formatted, unresolved):
+    def row(n):
+        return archived(n, idCompared=1, idChanged=1, idFormatOnly=0, idUnresolved=0, idRenumbered=1,
+                        idBase=f"00000000-0000-0000-0000-{n:012d}")
+    middle = row(2) | {"idRenumbered": 0, "idFormatOnly": formatted, "idUnresolved": unresolved}
+    state = observation_report.update({}, [row(1), middle])
+    result, = observation_report.report(state)["rows"]
+    assert not result["targets"] and result["idStreak"] == 0
+    assert result["idChanged"] == 1 and result["idRenumbered"] == 0
+    latest, = observation_report.report(observation_report.update(state, [row(3)]))["rows"]
+    assert latest["idStreak"] == 1
+
+
+def test_legacy_differences_do_not_count_as_renumbering():
+    legacy = archived(1, idCompared=1, idChanged=1, idFormatOnly=0,
+                      idBase="00000000-0000-0000-0000-000000000001")
+    row, = index.checked_cities([json.dumps(legacy)])["012041"]
+    state = observation_report.update({}, [row])
+    old, = observation_report.report(state)["rows"]
+    assert old["idRenumbered"] is old["idUnresolved"] is old["idStreak"] is None
+    assert old["idChanged"] == 1 and not old["targets"]
+
+    # The previous index used raw differences both for targets and for streaks.
+    value = state["012041/aed"]
+    value.pop("renumberings")
+    value.pop("idRenumbered")
+    value.pop("idUnresolved")
+    value.update(targets=["idChanged", "rename"], fixed=["rename"],
+                 comparisons={legacy["idBase"]: [value["order"], True]})
+    migrated, = observation_report.report(state)["rows"]
+    assert migrated["targets"] == ["rename"] and migrated["idStreak"] is None
+    next_row = archived(2, idCompared=1, idChanged=1, idFormatOnly=0, idRenumbered=1, idUnresolved=0,
+                        idBase="00000000-0000-0000-0000-000000000002")
+    latest, = observation_report.report(observation_report.update(state, [next_row]))["rows"]
+    assert latest["idStreak"] == 1 and latest["targets"] == ["idRenumbered"]

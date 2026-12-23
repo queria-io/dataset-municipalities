@@ -42,17 +42,18 @@ def update(previous, observations):
         excluded = breakdown.get("gsi") or row["url_sha256"] == gsi
         # Count distinct comparison bases, not retries. A late job can change the
         # history without replacing the latest result. No row or source ID is kept.
-        history = prior.get("comparisons", {})
+        # Legacy "comparisons" recorded any raw difference, including date corrections.
+        history = prior.get("renumberings", {})
         base = row.get("idBase")
         if base and not excluded and (base not in history or order > history[base][0]):
-            history = {**history, base: [order, bool(row.get("idChanged"))]}
+            history = {**history, base: [order, bool(row.get("idRenumbered"))]}
         if prior and order <= prior["order"]:
             if history:
-                state[key] = prior | {"comparisons": history}
+                state[key] = prior | {"renumberings": history}
             continue
         current = {"order": order}
         if history:
-            current["comparisons"] = history
+            current["renumberings"] = history
         if excluded:
             state[key] = current
             continue
@@ -61,19 +62,20 @@ def update(previous, observations):
         fixed = categories(row["fixed"], breakdown, "fixed_") & targets
         if row["state"] == "failed" and row["stage"] == "download" and row["error"] == "HTTP_404":
             targets.add("link")
-        if row.get("idChanged"):
-            targets.add("idChanged")
+        if row.get("idRenumbered"):
+            targets.add("idRenumbered")
         state[key] = current | dict(targets=sorted(targets), fixed=sorted(fixed),
                                     idCompared=row.get("idCompared"), idChanged=row.get("idChanged"),
-                                    idFormatOnly=row.get("idFormatOnly"), idBase=base)
+                                    idFormatOnly=row.get("idFormatOnly"), idBase=base,
+                                    idRenumbered=row.get("idRenumbered"), idUnresolved=row.get("idUnresolved"))
     return state
 
 
 def streak(value):
-    if not value.get("idCompared") or not value.get("idBase"):
+    if value.get("idRenumbered") is None or not value.get("idCompared") or not value.get("idBase"):
         return None
     count = 0
-    for _, changed in sorted(value["comparisons"].values(), reverse=True):
+    for _, changed in sorted(value["renumberings"].values(), reverse=True):
         if not changed:
             break
         count += 1
@@ -86,8 +88,10 @@ def report(state):
         if "targets" not in value:
             continue
         code, item = key.split("/")
-        rows.append(dict(code=code, item=item, at=value["order"][0], targets=value["targets"],
+        targets = [key for key in value["targets"] if key != "idChanged"]
+        rows.append(dict(code=code, item=item, at=value["order"][0], targets=targets,
                          fixed=value["fixed"], failed404="link" in value["targets"],
                          idCompared=value.get("idCompared"), idChanged=value.get("idChanged"),
-                         idFormatOnly=value.get("idFormatOnly"), idStreak=streak(value)))
+                         idFormatOnly=value.get("idFormatOnly"), idStreak=streak(value),
+                         idRenumbered=value.get("idRenumbered"), idUnresolved=value.get("idUnresolved")))
     return dict(version=1, updatedAt=max(v["order"][0] for v in state.values()), rows=rows)

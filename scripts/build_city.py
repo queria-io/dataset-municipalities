@@ -446,14 +446,14 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
     work, data_path = os.environ.get("FDL_WORKING"), os.environ.get("FDL_DATA_PATH")
     if not work or not data_path or not Path(work).is_file():
         return
-    candidates = [(item, result) for item, _, result in results
+    candidates = [(item, source, result) for item, source, result in results
                   if result is not None and result.rows and national_keys.id_fields(item)]
     if not candidates and not read_sources:
         return
     base = comparison_base(work) if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
-    tables = tuple(dict.fromkeys(table for item, _ in candidates for table in id_history.table_names(item)))
+    tables = tuple(dict.fromkeys(table for item, _, _ in candidates for table in id_history.table_names(item)))
     with duckdb.connect() as con:
         try:
             con.execute("LOAD ducklake; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
@@ -465,18 +465,22 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
         except duckdb.Error as error:
             log.warning("%s: could not compare IDs to the previous build (%s)", dataset, error)
             return
-        for item, result in candidates:
+        for item, source, result in candidates:
             try:
                 if not (previous := id_history.published_rows(con, "previous", item, available)):
                     continue
-                report = id_history.compare(item, (column["name"] for column in item["columns"]), previous, result.rows)
+                report = id_history.compare(item, (column["name"] for column in item["columns"]),
+                                            previous, result.rows, after_url=source.url if source else None)
                 if checks and (check := checks.get(item["id"])):
                     check.emit("id_comparison", id_compared=report["compared"],
-                               id_changed=report["reassigned"], id_format_only=report["format_only"], id_base=base)
-                level = logging.WARNING if report["reassigned"] else logging.INFO
-                log.log(level, "%s %s: source IDs compared=%d reassigned=%d missing=%d duplicate=%d ambiguous=%d",
-                        dataset, item["id"], report["compared"], report["reassigned"], report["missing_id"],
-                        report["duplicate_id"], report["ambiguous_matches"])
+                               id_changed=report["reassigned"], id_format_only=report["format_only"],
+                               id_renumbered=report["renumbered"], id_unresolved=report["unresolved"], id_base=base)
+                level = logging.WARNING if report["renumbered"] else logging.INFO
+                log.log(level, "%s %s: source IDs compared=%d changed=%d renumbered=%d format_only=%d "
+                        "unresolved=%d missing=%d duplicate=%d ambiguous=%d",
+                        dataset, item["id"], report["compared"], report["reassigned"], report["renumbered"],
+                        report["format_only"], report["unresolved"], report["missing_id"], report["duplicate_id"],
+                        report["ambiguous_matches"])
             except duckdb.Error as error:
                 log.warning("%s %s: could not compare IDs to the previous build (%s)", dataset, item["id"], error)
 

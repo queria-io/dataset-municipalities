@@ -16,7 +16,7 @@ FIELDS = {
     "state": "started|ready|id_comparison|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
     "stage": "discovery|download|parse|normalize",
 }
-ID_FIELDS = {"idCompared", "idChanged", "idFormatOnly", "idBase"}
+ID_FIELDS = {"idCompared", "idChanged", "idFormatOnly", "idRenumbered", "idUnresolved", "idBase"}
 COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
@@ -31,12 +31,17 @@ def valid(row):
         return False
     compared, changed, base = row.get("idCompared"), row.get("idChanged"), row.get("idBase")
     formatted = row.get("idFormatOnly")
-    if row["state"] == "id_comparison" or any(v is not None for v in (compared, changed, formatted, base)):
+    renumbered, unresolved = row.get("idRenumbered"), row.get("idUnresolved")
+    if row["state"] == "id_comparison" or any(row.get(key) is not None for key in ID_FIELDS):
         if (row["state"] not in ("id_comparison", "ready")
                 or type(compared) is not int or type(changed) is not int or not 0 <= changed <= compared):
             return False
         if formatted is not None and (type(formatted) is not int or not 0 <= formatted <= changed):
             return False
+        if renumbered is not None or unresolved is not None:
+            if (not all(type(n) is int and n >= 0 for n in (renumbered, unresolved, formatted))
+                    or renumbered + unresolved + formatted > changed):
+                return False
         if base is not None and not (isinstance(base, str) and re.fullmatch(
                 "[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base)):
             return False
