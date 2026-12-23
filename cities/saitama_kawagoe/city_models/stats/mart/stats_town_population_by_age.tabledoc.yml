@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    川越市の町字ごとの年齢別・男女別人口（住民基本台帳）です。各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の 1 町丁の、総数または 1 つの年齢の区分で、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、原典に記載がなく、未確認です。
+
+    - 年齢の区分は時点で違います。2024 年までは `0歳` から `99歳` の 1 歳ごとと `100歳以上`、2025 年からは `0-4歳` から `80-84歳` の 5 歳階級と `85歳以上` です。時点をまたいで比べるときは、`age_from` で階級にまとめます
+    - `row_type` は `町丁` だけです。市の値は町丁の行を足します。`age_group = '総数'` の行と年齢の区分の行を足すと二重になります
+    - 2025 年からの原典は性別不詳の人を含まないため、`town_population` の人口より少ないことがあります
+    - 町は市全体で 1 行です。ただし 2013-01-01 と 2014-01-01 は、大字下松原が 2 つ、大字的場が 3 つのまとまりに分かれているので、時点と町丁の名前で足します
+    - 人口が 0 の町丁は、行がないことがあります
+    - 町丁の名前の「ヶ」と「ケ」などの表記は原典のままで、`town_population` と違うことがあります
+  en: |-
+    The population by age and sex of each town of Kawagoe City (resident register), at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file. Whether foreign nationals are included is not stated in the source and is unconfirmed.
+
+    - The age groups differ by point. Up to 2024 they are single years `0歳` to `99歳` and `100歳以上`; from 2025 they are five-year groups `0-4歳` to `80-84歳` and `85歳以上`. To compare across points, group by `age_from`
+    - `row_type` is `町丁` only. Add the town rows to get the city value. Adding the `総数` row and the age rows counts twice
+    - The sources from 2025 do not include people of unknown sex, so the value can be smaller than the population of `town_population`
+    - A town is one block for the whole city, except that at 2013-01-01 and 2014-01-01 大字下松原 is in two blocks and 大字的場 in three, so add them by point and town name
+    - A town with no population can have no rows
+    - Spellings such as 「ヶ」 and 「ケ」 in town names are as in the source and can differ from `town_population`
+topics:
+  - 埼玉県
+  - 川越市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁のまとまりの順番（1 から）。同じまとまりの年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 川越市の全国地方公共団体コードの上5桁（11201）
+  - name: city_and_county
+    title: 市区町村
+    description: 川越市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前
+  - name: age_group
+    title: 年齢の区分
+    description: 総数 / 0歳〜99歳・100歳以上（2024 年まで）/ 0-4歳〜80-84歳・85歳以上（2025 年から）
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い区分は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
