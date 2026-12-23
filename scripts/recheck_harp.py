@@ -23,7 +23,7 @@ def recheck(rows, output):
             done = {key(json.loads(line)) for line in previous}
     for row in rows:
         page = row["page"]
-        if portal_license.harp_page(page) and key(row) not in done:
+        if portal_license.harp_source(page) and key(row) not in done:
             pending[page][key(row)] = None
 
     with output.open("a", encoding="utf-8") as stream:

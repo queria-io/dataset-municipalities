@@ -172,3 +172,21 @@ def test_harp_survey_resumes_without_caching_an_outage_as_missing(tmp_path, monk
     results = [json.loads(line) for line in out.read_text().splitlines()]
     assert [r["license"] for r in results] == ["", "CC-BY", ""]
     assert all(r["file_label"] == "CC-BY" for r in results)
+
+
+def test_harp_source_url_uses_the_final_dataset_and_exact_resource(monkeypatch):
+    root = "https://www.harp.lg.jp/opendata/dataset/"
+    source = root + "1691/resource/3842/source-url"
+    page = root + "600.html"
+    html = """<title>【足寄町】AED一覧 - 北海道オープンデータポータルサイト</title>
+      <div class="icons"><span class="license"><img alt="CC BY"></span>
+      <a class="download" href="600/resource/910/aed.xlsx">AED</a></div>"""
+    monkeypatch.setattr(site, "get", lambda *a, **kw: (page, html))
+    catalog._cached_page.cache_clear()
+    try:
+        assert catalog.harp_metadata(source) == ("足寄町", {root + "600/resource/910/aed.xlsx": "CC-BY"})
+        monkeypatch.setattr(site, "get", lambda *a, **kw: ("https://elsewhere.jp/600.html", html))
+        catalog._cached_page.cache_clear()
+        assert catalog.harp_metadata(source) == ("", {})
+    finally:
+        catalog._cached_page.cache_clear()

@@ -95,8 +95,16 @@ def harp_page(url):
     return bool(re.fullmatch(r"https://www\.harp\.lg\.jp/opendata/dataset/[0-9]+\.html", url))
 
 
+def harp_source(url):
+    return harp_page(url) or bool(re.fullmatch(
+        r"https://www\.harp\.lg\.jp/opendata/dataset/[0-9]+/resource/[0-9]+/source-url", url
+    ))
+
+
 def harp_publisher(title):
     match = re.search(r"【([^】]+)】\s*-\s*北海道オープンデータポータルサイト", title)
+    if not match:
+        match = re.match(r"^【([^】]+)】", title)
     if not match:
         match = re.match(r"^([^ ]+?[市町村])オープンデータ", title)
     return match[1] if match else ""

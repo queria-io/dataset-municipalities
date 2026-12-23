@@ -408,10 +408,12 @@ def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
     (a table often names the data in one cell and links it from another)."""
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
-    harp = portal_license.harp_page(url)
+    harp = portal_license.harp_source(url)
     end, page = site.get(url, html_only=True, same_origin=True) if harp else site.get(url)
-    if not page or (harp and end != url):
+    if not page or (harp and not portal_license.harp_page(end)):
         return "", [], {}
+    if harp:
+        url = end  # A resource's source-url can redirect to the original dataset.
     labels = portal_license.icon_labels(url, page) if harp else {}
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
@@ -424,7 +426,7 @@ def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
 
 def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
     """Publisher and file labels from the same Hokkaido page as the download links."""
-    if not portal_license.harp_page(url):
+    if not portal_license.harp_source(url):
         return "", {}
     title, _, labels = _cached_page(url)
     return portal_license.harp_publisher(title), labels
@@ -476,7 +478,7 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     def package(page, page_title, url, text):
         # Shared regional search results also link to neighbouring towns.
         publisher = token = ""
-        if portal_license.harp_page(page):
+        if portal_license.harp_source(page):
             publisher, labels = harp_metadata(page)
             if publisher == "北海道":  # Region-wide files are checked at row level.
                 publisher = ""
