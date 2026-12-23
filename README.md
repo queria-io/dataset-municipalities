@@ -346,3 +346,21 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 台東区、函館市、日進市、小松島市が公表した住民基本台帳の人口・世帯数を、各自治体の `ods.town_population` に収録します。全国版のデータセットは `municipal_town_population` で、同じテーブル名です。
 
 月次Applyは、各配布元がCSVで公表した基準日のうち最新の日付を選びます。更新日が同じファイルや、後から掲載し直された過去のファイルがあっても、集計の基準日で比較します。自治体ごとの基準日が異なる場合は、`reference_date` で揃えて比較できます。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。各版の履歴は同じテーブルに追記せず、最新値を更新します。
+
+## 市区町村の取得と前処理の履歴
+
+`scripts/build_city.py` は項目ごとの確認開始と結果を JSON Lines で記録します。手元では実行ディレクトリの `logs/municipal-observations.jsonl` に追記します。全団体を同じファイルに記録するには環境変数 `MUNICIPAL_OBSERVATIONS` に絶対パスを指定します。
+
+main の Apply では終了後に Archive municipal observations がその回のログから記録を抽出し、独立した `municipal-observations` ブランチの `runs/<実行ID>-<試行番号>.jsonl.gz` に保存します。ブランチにはソースコードを入れません。保存には Actions のログ読み取りとブランチへの書き込みが必要です。ログ取得や書き込みに失敗した場合は、元のログが残っている間に保存ワークフローを再実行してください。同じ試行の記録は上書きしません。専用ワークフローや国内で実行した分は自動保存の対象外です。
+
+- `lg_code` と `item` は団体と項目、`check_id` は1回の確認を表します。`started` に終了記録がなければ結果は不明です。再試行を含む通信の失敗は `request_failed` に記録し、項目の失敗回数には加えません。
+- `ready` は整形後に行がある状態です。公開完了は表しません。`empty` は0行、`failed` は取得や処理に失敗、`skipped` は文書形式や利用条件などによる対象外です。`unchecked` は検索先なし、`not_found` は検索で対象を確認できず、`incomplete` はページ取得の失敗などで検索が不完全な場合です。
+- `at` はUTC、`elapsed_ms` は開始からの経過時間です。`stage` は処理段階、`error` はHTTP応答や例外の種類です。元データや例外本文を履歴に含めず、`url_sha256` は配布先などのURL文字列をUTF-8で符号化したSHA-256です。`checks.source` や収録設定のURLと照合できます。
+- `issues` と `fixed` は判定数とそのうち補正した判定数です。`counts` は判定の count の合計で、単位は labels.yml の判定ごとに異なります。`corrections` は処理別の補正後の該当行数です。除外した行は含みません。処理の経過時間から手作業時間は算出できません。
+
+手元で対象の試行を集計する例です。
+
+```bash
+git fetch origin municipal-observations
+git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed") | [.lg_code,.item,.state,.rows,.error,.fixed] | @csv'
+```

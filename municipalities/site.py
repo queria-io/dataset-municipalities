@@ -20,6 +20,8 @@ from functools import cache
 
 import certifi
 
+from municipalities import observations
+
 USER_AGENT = "queria-build (+https://queria.io)"
 WAIT = 2.0
 # A link with a fragment counts; a link to a fragment of the same page does not
@@ -143,13 +145,15 @@ def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -
     h = _host(url)
     with h.lock:
         if not h.allows(url):
+            observations.request_failure(url, "robots_denied")
             return b""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with open_url(req, timeout=60, same_origin=same_origin) as r:
                 return r.read(limit)
-        except Exception:
+        except Exception as error:
+            observations.request_failure(url, error)
             return b""
         finally:
             h.last = time.monotonic()
@@ -161,6 +165,7 @@ def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origi
     h = _host(url)
     with h.lock:
         if not h.allows(url):
+            observations.request_failure(url, "robots_denied")
             return "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -169,7 +174,8 @@ def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origi
                 if html_only and "html" not in r.headers.get("content-type", ""):
                     return "", ""
                 return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
-        except Exception:
+        except Exception as error:
+            observations.request_failure(url, error)
             return "", ""
         finally:
             h.last = time.monotonic()

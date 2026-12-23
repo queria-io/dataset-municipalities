@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 
-from municipalities import site
+from municipalities import observations, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
@@ -98,15 +98,18 @@ def _fetch(url: str) -> bytes:
             with site.open_url(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            observations.request_failure(url, e)
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
-        except IncompleteRead:
+        except IncompleteRead as e:
+            observations.request_failure(url, e)
             # Interrupted mid-response
             if wait is None:
                 raise
             time.sleep(wait)
-        except OSError:
+        except OSError as e:
+            observations.request_failure(url, e)
             # Connection reset, timed out or closed without a response
             reached = _reached(req)
             if wait is None or reached in _silent_hosts:
@@ -358,8 +361,15 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
 FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
 
 
-@functools.cache
 def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
+    page = _cached_page(url)
+    if page == ("", []):
+        observations.page_unavailable()
+    return page
+
+
+@functools.cache
+def _cached_page(url: str) -> tuple[str, list[tuple[str, str]]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
     (a table often names the data in one cell and links it from another)."""
     # Read once per build (cached), following robots.txt and the wait between requests to the

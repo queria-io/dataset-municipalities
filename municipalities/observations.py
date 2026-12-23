@@ -1,0 +1,115 @@
+"""One terminal observation per checked item, plus individual failed requests.
+
+Never put source records, raw exception messages, credentials or URLs into the archive.
+The URL digest can be matched against checks.source and the registration files.
+"""
+import hashlib
+import json
+import os
+import sys
+import time
+import uuid
+from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
+from datetime import datetime, timezone
+from pathlib import Path
+
+from municipalities import private_home
+
+PREFIX = "municipal-observation-v1 "
+_current = ContextVar("municipal_check", default=None)
+
+
+def digest(url):
+    return hashlib.sha256(url.encode()).hexdigest() if url else ""
+
+
+def reason(error):
+    code = getattr(error, "code", None)
+    if isinstance(code, int):
+        return f"HTTP_{code}"
+    cause = getattr(error, "reason", None)
+    return type(cause if isinstance(cause, Exception) else error).__name__
+
+
+def request_failure(url, error):
+    if check := _current.get():
+        check.failures += 1
+        check.emit("request_failed", url=url, error=error if isinstance(error, str) else reason(error))
+
+
+def page_unavailable():
+    # Cached website misses must also make later items inconclusive.
+    if check := _current.get():
+        check.failures += 1
+
+
+def stage(name, url=""):
+    if check := _current.get():
+        check.stage = name
+        if url:
+            check.url = url
+
+
+class Check:
+    def __init__(self, code, item):
+        self.code = code
+        self.item = item
+        self.started = time.monotonic()
+        self.id = uuid.uuid4().hex
+        self.stage = "discovery"
+        self.url = ""
+        self.failures = 0
+
+    def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None):
+        record = dict(check_id=self.id, lg_code=self.code, item=self.item,
+                      at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                      elapsed_ms=int((time.monotonic() - self.started) * 1000),
+                      stage=self.stage, state=state, error=error, url_sha256=digest(url or self.url),
+                      rows=rows, issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
+        line = json.dumps(record, separators=(",", ":"), sort_keys=True)
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            print(PREFIX + line, file=sys.stderr, flush=True)
+        else:
+            path = Path(os.getenv("MUNICIPAL_OBSERVATIONS", "logs/municipal-observations.jsonl"))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as stream:
+                stream.write(line + "\n")
+
+    def finish(self, source, result, *, searched):
+        if not source:
+            state = "incomplete" if self.failures else "not_found" if searched else "unchecked"
+            self.emit(state)
+            return
+        labels = Counter(i.label for i in result.issues)
+        counts = Counter()
+        for issue in result.issues:
+            if issue.count:
+                counts[issue.label] += issue.count
+        fixed = Counter(i.label for i in result.issues if i.fixed)
+        corrections = Counter(label for row in result.rows
+                              for label in set(private_home.hide(self.item, row).get("_fixes", [])))
+        failure = next((i for i in result.issues if i.label == "unreachable"), None)
+        if failure:
+            state = "failed"
+        elif labels.keys() & {"document_only", "license_unknown", "license_restricted", "not_vector"}:
+            state = "skipped"
+        else:
+            state = "ready" if result.rows else "empty"
+        self.emit(state, url=source.url, rows=len(result.rows), issues=labels, fixed=fixed,
+                  corrections=corrections, counts=counts, error=failure.original.replace(" ", "_") if failure else "")
+
+
+@contextmanager
+def observe(code, item):
+    check = Check(code, item)
+    token = _current.set(check)
+    try:
+        check.emit("started")
+        yield check
+    except Exception as error:
+        check.emit("failed", error=reason(error))
+        raise
+    finally:
+        _current.reset(token)

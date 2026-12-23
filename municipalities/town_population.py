@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from urllib.parse import urlsplit
 
-from municipalities import catalog, judge, read, site
+from municipalities import catalog, judge, observations, read, site
 
 
 @dataclass(frozen=True)
@@ -284,12 +284,15 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
 
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
     selected = latest(entry, today)
+    observations.stage("download", selected.source.url)
     data = site.get_bytes(selected.source.url, same_origin=True)
+    observations.stage("parse")
     if entry.get("latest_period"):
         selected = replace(selected, reference_date=file_period(entry, data))
     if entry.get("date_from_body"):
         selected = replace(selected, reference_date=body_date(entry, data))
     rows = snapshot_rows(entry, selected, data)
+    observations.stage("normalize")
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")

@@ -34,6 +34,7 @@ from municipalities import (
     land_number_crosswalk,
     national_keys,
     notices,
+    observations,
     parcel,
     private_home,
     published,
@@ -222,7 +223,9 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         entries = [entry for entry in item["sources"] if entry["lg_code"] == m["lg_code"]]
         rows = []
         for entry in entries:
+            observations.stage("download", entry["url"])
             data = read.download(entry.get("download_url", entry["url"]), entry["format"])
+            observations.stage("normalize")
             result = land_number_crosswalk.records(entry, data, names)
             rows.extend(row | {"_source_url": entry["url"]} for row in result.rows)
         return listed_source(entries[0]), judge.Result([], names, rows)
@@ -232,6 +235,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     source = listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed else find(m, item)
     if source is None:
         return None, None
+    observations.stage("download", source.url)
     if item.get("kind") == "parcel_map":
         if (issue := parcel.license_issue(source.license)) is not None:
             return source, judge.Result([issue], names, [])
@@ -263,6 +267,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             data = read.download_shapefile(source.url, sidecars, entry["shapefile_checksums"],
                                            allow_without_prj=bool(crs))
             load_parcel_towns(layout, data)
+            observations.stage("normalize")
             result = parcel.judge(item, data, source.format, m["lg_code"], crs, layout)
             if not result.rows or any(not row["町字"] or not row["形状"] for row in result.rows):
                 raise ValueError(f"Missing parcel rows or town/shape values in the Shapefile at {source.url}")
@@ -270,9 +275,11 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         archive_member = entry.get("archive_member")
         try:
             data = read.download(source.url, source.format)
+            observations.stage("parse")
             if archive_member:
                 data = parcel.zip_member(data, archive_member)
             load_parcel_towns(layout, data)
+            observations.stage("normalize")
             result = parcel.judge(item, data, source.format, m["lg_code"], entry.get("crs", ""), layout)
             if archive_member and not result.rows:
                 raise ValueError(f"No parcel rows in {archive_member}: {source.url}")
@@ -294,6 +301,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
+        observations.stage("parse")
         sheet = listed.get(m["lg_code"], {}).get("sheet")
         table = read.read(data, source.format, sheet=sheet) if sheet else read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
@@ -304,6 +312,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                                     [c["name"] for c in item["columns"]], [])
     if files is not None:
         files[item["id"]] = ReadFile(source.format, data, table.rows)
+    observations.stage("normalize")
     # A configured source can refine its own columns without affecting other sources.
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
@@ -502,7 +511,10 @@ def collect(dataset: str, m: dict) -> list:
     for item in load_items():
         if registry.applies(item, m["lg_code"]):
             log.info("%s: checking source for %s", dataset, item["id"])
-            results.append((item, *judge_item(m, item, today, files)))
+            with observations.observe(m["lg_code"], item["id"]) as check:
+                source, result = judge_item(m, item, today, files)
+                check.finish(source, result, searched=bool(m.get("portal")))
+                results.append((item, source, result))
 
     log.info("%s: scoring machine readability", dataset)
     urls = {item["id"]: source.url for item, source, _ in results if source}
