@@ -42,7 +42,7 @@ dbt のモデルは、標準オープンデータの `town_population`（`ods` �
 - 原典は 2016 年以前が各年の 10 月 1 日現在だけです。2016 年 1 月 1 日に対応する時点は 2015 年 10 月 1 日です。2010 年 1 月 1 日から 183 日以内の時点はありません
 - 「町丁別」の年齢別のファイルには市と地区の行が無いので、町丁の行だけです
 - 原典は、人口が少ない町丁の値を「×」（秘匿）にしています。秘匿された町丁は、総数を含むすべての値が NULL です。秘匿された人口はこのテーブルのどの行にも入りません
-- 年齢別の総数が、同じ日付の町丁別の人口と合わない時点があり、原典のまま取り込みます。時点ごとの差は `raw_stats_town_population_source` にあります（`difference_towns`・`difference_total`・`difference_male`・`difference_female`）
+- 年齢別の総数が、同じ日付の町丁別の人口と合わない時点があり、原典のまま取り込みます。時点ごとの差は、ビルドの中間の `raw_stats_town_population_source` に記録し、テストで照合します（`difference_towns`・`difference_total`・`difference_male`・`difference_female`）
 
 ## 原典のファイルの癖と、直した点
 

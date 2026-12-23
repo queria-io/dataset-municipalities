@@ -10,7 +10,7 @@ description:
     - `age_group` は `総数`、`0～4歳` から `95～99歳`、`100歳以上` です。総数の行は 5 歳階級の和（Queria が計算）で、`age_from` と `age_to` が NULL です。年齢ごとに見るときは `age_group` が `総数` の行を除きます
     - 原典は、人口が少ない町丁の値を「×」で秘匿しています。この町丁の行は、総数を含むすべての人口が NULL です。このため町丁の行の和は、市の人口より小さくなります
     - 町丁の名前と行の順（`row_order`）は `town_population` と同じです。2018-01-01 は `town_population` に同じ時点が無く、並びは 2018-02-01 の町丁別のものです
-    - 年齢別の総数が、同じ日付の町丁別の人口と合わない時点があり、原典のまま取り込んでいます。時点ごとの差は `raw_stats_town_population_source` にあります
+    - 年齢別の総数が、同じ日付の町丁別の人口と合わない時点があり、原典のまま取り込んでいます。差は、同じ日付の town_population の町丁と結合して確かめられます
   en: |-
     "Population by Town and Age" published by Fukui City. It has the population by sex and 5-year age group of each town, at the point nearest to January 1 of each year and at the latest point. Up to 2016 the source only has October 1 of each year, so the point for January 1, 2016 is October 1, 2015. Each row is the total or one age group of a town at one point in time, with the URL of the source file. The age files of the source do not say whether foreign nationals are included; the town totals are compared with the population of `town_population`, which includes them.
 
@@ -18,7 +18,7 @@ description:
     - `age_group` is `総数` (total), `0～4歳` to `95～99歳`, and `100歳以上`. The total row is the sum of the age groups (computed by Queria) and has NULL `age_from` and `age_to`. Exclude the rows whose `age_group` is `総数` when you look at the population by age
     - The source suppresses the values of towns with a small population as 「×」. All the population values of such a town, including the total, are NULL. The sum of the town rows is therefore smaller than the population of the city
     - The names and the order (`row_order`) of towns are the same as in `town_population`. `town_population` has no January 1, 2018 point, and the order of that date is that of the town file of February 1, 2018
-    - At some points the totals by age differ from the population by town of the same date, and they are loaded as they are. The difference of each point is in `raw_stats_town_population_source`
+    - At some points the totals by age differ from the population by town of the same date, and they are loaded as they are. Join with town_population on the same date and town to see the difference
 topics:
   - 福井県
   - 福井市
