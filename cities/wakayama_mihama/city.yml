@@ -1,0 +1,12 @@
+description: |
+  美浜町オープンデータサイトの「指定緊急避難場所一覧」をQueriaが加工しました。地震・津波を対象とした一覧です。最新の指定は美浜町にご確認ください。
+  [出典と利用条件](https://www.town.wakayama-mihama.lg.jp/tyousei/09/2026032300015.html)
+description_en: |
+  Queria processed Mihama Town’s list of designated emergency evacuation sites for earthquakes and tsunamis. Check with Mihama Town for current designations.
+  [Source and terms of use](https://www.town.wakayama-mihama.lg.jp/tyousei/09/2026032300015.html)
+licenses:
+- id: JP-PDL-1.0
+  title: 公共データ利用規約（第1.0版）
+  url: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+  commercial_use: true
+  attribution_required: true
