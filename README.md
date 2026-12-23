@@ -90,6 +90,8 @@ open_data_coverage は、都道府県・市区町村と項目のすべての組�
 | 2 | 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う |
 | 3 | 定義書どおりで、共通コードも埋まっている |
 
+ファイル名が CSV でも実際にタブで区切られている場合は、`items/items.yml` の該当する `sources` の配布元に `delimiter: "\t"` を指定します。指定のない CSV はカンマで区切ります。
+
 ## 機械判読性の採点
 
 自治体のデータセットを作るときに、取得した CSV と Excel（.xlsx）のファイルを、デジタル庁の「行政データにおける機械可読性に関するルール」の判定ツール [harunobu](https://github.com/digital-go-jp/machine_readability_rule) で採点します（`municipalities/readability.py`）。harunobu のバージョンは `pyproject.toml` でコミットを指定して固定します。AI による補完は環境変数 `HARUNOBU_AI_DISABLED` で止めます。30 MB を超えるファイルと、harunobu が読めないファイルは採点しません。
@@ -348,5 +350,3 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 台東区、函館市、日進市、小松島市が公表した住民基本台帳の人口・世帯数を、各自治体の `ods.town_population` に収録します。全国版のデータセットは `municipal_town_population` で、同じテーブル名です。
 
 月次Applyは、各配布元がCSVで公表した基準日のうち最新の日付を選びます。更新日が同じファイルや、後から掲載し直された過去のファイルがあっても、集計の基準日で比較します。自治体ごとの基準日が異なる場合は、`reference_date` で揃えて比較できます。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。各版の履歴は同じテーブルに追記せず、最新値を更新します。
-
-ファイル名が CSV でも実際にタブで区切られている場合は、`items/items.yml` の該当する `sources` の配布元に `delimiter: "\t"` を指定します。指定のない CSV はカンマで区切ります。
