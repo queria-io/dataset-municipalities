@@ -541,7 +541,9 @@ def test_fetcher_retries_a_truncated_download(tmp_path, monkeypatch):
     assert path.read_bytes() == good
 
 
-def _run_download(tmp_path, monkeypatch, broken: set[date]) -> list[dict]:
+def _run_download(
+    tmp_path, monkeypatch, broken: set[date], error=ValueError, stage="population"
+) -> list[dict]:
     """3 時点の一覧で、broken の時点の読み取りが失敗するときの source.ndjson。"""
     points = [date(2024, 1, 1), date(2024, 4, 1), date(2024, 5, 1)]
     monkeypatch.setattr(tp, "month_pages", lambda: {p: f"page-{p}" for p in points})
@@ -552,13 +554,20 @@ def _run_download(tmp_path, monkeypatch, broken: set[date]) -> list[dict]:
     (tmp_path / "x").write_bytes(b"")
     monkeypatch.setattr(tp._Fetcher, "get", lambda self, item: (tmp_path / "x", "cached"))
 
+    def fail(at, as_of):
+        if at == stage and as_of in broken:
+            raise error("broken")
+
     def parse(as_of, url, data):
-        if as_of in broken:
-            raise ValueError("broken")
+        fail("population", as_of)
         return [{"as_of_date": as_of.isoformat()}]
 
+    def parse_ages(as_of, files, population):
+        fail("age", as_of)
+        return []
+
     monkeypatch.setattr(tp, "parse_population", parse)
-    monkeypatch.setattr(tp, "parse_age", lambda as_of, files, population: [])
+    monkeypatch.setattr(tp, "parse_age", parse_ages)
     tp.download_town_population(str(tmp_path))
     return [json.loads(line) for line in (tmp_path / "source.ndjson").read_text().splitlines()]
 
@@ -581,3 +590,12 @@ def test_download_stops_when_two_points_in_a_row_or_an_older_point_have_errors(
         _run_download(tmp_path, monkeypatch, {date(2024, 4, 1), date(2024, 5, 1)})
     with pytest.raises(ValueError, match="broken"):
         _run_download(tmp_path, monkeypatch, {date(2024, 1, 1)})
+
+
+# 表に無い外字は人口の表の読み取りで、値の入れ替わりがどちらの向きでも合わない誤りは年齢別人口の読み取りで分かる
+@pytest.mark.parametrize("stage", ["population", "age"])
+def test_download_does_not_fall_back_on_a_no_fallback_error(tmp_path, monkeypatch, stage):
+    with pytest.raises(tp.NoFallbackError, match="broken"):
+        _run_download(
+            tmp_path, monkeypatch, {date(2024, 5, 1)}, tp.NoFallbackError, stage
+        )
