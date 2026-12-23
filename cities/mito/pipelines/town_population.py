@@ -9,7 +9,7 @@
   表の総数・男・女が Excel の全市の行と同じことを確かめる。町丁の世帯数は NULL
 
 各年の 1 月 1 日に最も近い時点と最新の時点を取り込む。型変換は dbt 側で行う。
-最新の時点の Excel が検査に通らないときは、その時点を使わず、次に新しい時点を最新にする。2 つ続けば止まる。
+取り込む時点の Excel が 1 つでも検査に通らなければ止まる。
 """
 
 import io
@@ -367,25 +367,8 @@ def build(
 
 
 def read_points(files: dict[date, str], read) -> list[tuple[date, str, list[dict], list[dict]]]:
-    """取り込む時点の（時点, URL, 世帯数・人口の行, 年齢別の行）。read(時点, URL) が 1 時点の 2 つの行を返す。
-
-    最新の時点が検査に通らないときは、その時点を使わず、次に新しい時点を最新にする。2 つ続けば止まる。
-    最新ではない時点が通らないときは止まる。"""
-    files = dict(files)
-    skipped = 0
-    while True:
-        selected = select_points(files)
-        latest = selected[-1]
-        try:
-            newest = read(latest, files[latest])
-        except ValueError as error:
-            skipped += 1
-            if skipped > 1 or len(files) == 1:
-                raise
-            logger.warning(f"  {latest} は使いません: {error}")
-            del files[latest]
-            continue
-        return [(as_of, files[as_of], *(newest if as_of == latest else read(as_of, files[as_of]))) for as_of in selected]
+    """取り込む時点の（時点, URL, 世帯数・人口の行, 年齢別の行）。read(時点, URL) が 1 時点の 2 つの行を返す。"""
+    return [(as_of, files[as_of], *read(as_of, files[as_of])) for as_of in select_points(files)]
 
 
 class _Fetcher:

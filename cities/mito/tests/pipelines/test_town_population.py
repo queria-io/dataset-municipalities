@@ -140,19 +140,19 @@ def test_select_points():
     assert tp.select_points(points) == [date(2016, 4, 1), date(2017, 4, 1), date(2017, 7, 1)]
 
 
-def test_latest_point_that_fails_is_skipped():
+def test_point_that_fails_stops():
     files = {date(2025, 1, 1): "a", date(2026, 1, 1): "b", date(2026, 7, 1): "c", date(2026, 10, 1): "d"}
 
     def read(bad):
         def inner(as_of, url):
-            if url in bad:
+            if url == bad:
                 raise ValueError(url)
             return [url], [url]
 
         return inner
 
     assert [p[1] for p in tp.read_points(files, read(""))] == ["a", "b", "d"]
-    assert [p[1] for p in tp.read_points(files, read("d"))] == ["a", "b", "c"]
-    for bad in ("cd", "a"):
+    # 最新の時点（d）も、それより前の時点と同じく止まる
+    for bad in ("d", "a"):
         with pytest.raises(ValueError):
             tp.read_points(files, read(bad))
