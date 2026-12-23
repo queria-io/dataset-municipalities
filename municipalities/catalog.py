@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 
-from municipalities import observations, ownership, site
+from municipalities import observations, ownership, portal_license, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
@@ -297,6 +297,12 @@ def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str =
     ])
 
 
+def _shirasagi_terms(record):
+    # Older APIs use a Japanese label with a parenthesized CC abbreviation.
+    return tuple(term if term.startswith(("https://", "http://")) else portal_license.label(term) or term
+                 for term in _terms(record))
+
+
 def _shirasagi_packages(rows) -> list[Package]:
     return [
         Package(
@@ -306,11 +312,11 @@ def _shirasagi_packages(rows) -> list[Package]:
             page_url=p["url"],
             license="",
             license_origin="catalog",
-            license_terms=_terms(p),
+            license_terms=_shirasagi_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
-                    license_terms=_terms(r),
+                    license_terms=_shirasagi_terms(r),
                     url=r.get("url") or r.get("download_url"),
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("updated") or "")[:10],
@@ -358,6 +364,12 @@ def _arcgis_resource(p: dict) -> Resource | None:
     return None
 
 
+def _arcgis_terms(record):
+    # licenseInfo can be HTML. Only retain the normalized license from this field.
+    extra = tuple(t for k in ("licenseInfo", "licenseUrl") if (t := portal_license.arcgis_label(record.get(k))))
+    return _terms(record) + extra
+
+
 def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
     return [
         Package(
@@ -367,7 +379,7 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
             page_url=f"https://www.arcgis.com/home/item.html?id={p['id']}",
             license=p.get("license") or "",
             license_origin="catalog",
-            license_terms=_terms(p),
+            license_terms=_arcgis_terms(p),
             resources=[r] if (r := _arcgis_resource(p)) else [],
             organization=p.get("orgId") or "",
             organization_name=p.get("source") or "",
