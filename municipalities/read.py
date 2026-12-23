@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from municipalities import gsi_evacuation, site
 from municipalities.catalog import _fetch
+from municipalities import observations
 
 
 @dataclass(frozen=True)
@@ -143,6 +144,7 @@ def _geojson(data: bytes) -> list[list[str]]:
 
 
 def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> Table:
+    observations.stage("parse")
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
