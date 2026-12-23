@@ -8690,6 +8690,12 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 開始時間: 利用開始時間, 終了時間: 利用終了時間}
   sources:
+    - lg_code: '393444'
+      title: 公衆トイレ一覧
+      page_url: https://www.town.otoyo.kochi.jp/life/detail.php?hdnKey=1141
+      url: https://www.town.otoyo.kochi.jp/file/opendata/20220824.csv
+      format: CSV
+      license: CC-BY-4.0
     - {"lg_code": "084433", "title": "公衆トイレ一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=2070", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=16037", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-12-18"}
     - {"lg_code": "083020", "title": "公衆トイレ一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1833", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15958", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-10-05"}
     - {"lg_code": "082368", "title": "公衆トイレ一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=966", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2895", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-12-08"}
