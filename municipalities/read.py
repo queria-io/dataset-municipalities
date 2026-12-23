@@ -38,14 +38,8 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+@observations.track_download
 def download(url: str, format: str = "") -> bytes:
-    observations.stage("download", url)
-    data = _download(url, format)
-    observations.stage("parse")
-    return data
-
-
-def _download(url: str, format: str) -> bytes:
     if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
         return _feature_service(url)
     if prefix := gsi_evacuation.municipality_prefix(url):

@@ -3,6 +3,7 @@
 Never put source records, raw exception messages, credentials or URLs into the archive.
 The URL digest can be matched against checks.source and the registration files.
 """
+import functools
 import hashlib
 import json
 import os
@@ -50,6 +51,16 @@ def stage(name, url=""):
         check.stage = name
         if url:
             check.url = url
+
+
+def track_download(download):
+    @functools.wraps(download)
+    def tracked(url, format=""):
+        stage("download", url)
+        data = download(url, format)
+        stage("parse")
+        return data
+    return tracked
 
 
 class Check:
