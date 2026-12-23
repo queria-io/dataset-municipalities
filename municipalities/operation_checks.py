@@ -117,7 +117,8 @@ def check(item: dict, code: str, rows: list[dict], *, modified=None) -> dict[str
     publisher = next((key for key in PUBLISHERS if key in schema), None)
     hazards = [key for key in schema if key.startswith("災害種別_")] if item_id == "evacuation_space" else []
     contacts = [key for key in schema if key.startswith("データセット_連絡先")]
-    coordinates = "緯度" in schema and "経度" in schema
+    coordinates = next((pair for pair in (("緯度", "経度"), ("latitude", "longitude"))
+                        if all(key in schema for key in pair)), None)
     templates = name in schema or item_id == "population" and "総人口" in schema
     data = []
     if templates:
@@ -136,7 +137,7 @@ def check(item: dict, code: str, rows: list[dict], *, modified=None) -> dict[str
             # Missing hazard classifications warrant a check of the table's scope.
             counts["OP-06"] += int(not any(_text(row.get(c)) for c in hazards))
         if coordinates:
-            counts["OP-14"] += int(not _text(row.get("緯度")) and not _text(row.get("経度")))
+            counts["OP-14"] += int(not any(_text(row.get(key)) for key in coordinates))
         if population:
             data.append(row)
         elif item_id == "open_data_list":

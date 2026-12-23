@@ -88,3 +88,8 @@ def test_missing_evidence_is_not_a_clean_check():
     assert check(SITE, CODE, [{"所在地_全国地方公共団体コード": "212059"}]) == {}
     assert check(POP, CODE, [{"全国地方公共団体コード": None}]) == {}
     assert check(CATALOG, CODE, [{}]) == {}
+
+
+def test_english_coordinates_do_not_treat_zero_as_blank():
+    rows = [{"latitude": None, "longitude": ""}, {"latitude": 0, "longitude": 0}]
+    assert check({"id": "residential_address"}, CODE, rows) == {"OP-14": 1}
