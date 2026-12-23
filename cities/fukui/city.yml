@@ -1,0 +1,23 @@
+# 福井市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は福井市オープンデータパークの「町丁別 人口・世帯数」「全域・地区別 人口・世帯数」「町丁別 年齢別人口」で、クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by town and 5-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are "Population and Households by Town", "Population and Households of the City and by District" and "Population by Town and Age" of the Fukui City Open Data Park, used under the Creative Commons Attribution 2.1 Japan license (CC BY 2.1 JP) and processed by Queria.
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁
+licenses:
+- CC-BY-2.1-JP
+sources:
+- id: town-population
+  title: 福井市オープンデータパーク（人口・統計）
+  url: https://www.city.fukui.lg.jp/sisei/tokei/opendata/p018979.html
+- id: town-population-past
+  title: 福井市オープンデータパーク（過去の毎月人口データ）
+  url: https://www.city.fukui.lg.jp/sisei/tokei/opendata/opendatajinkou.html
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
