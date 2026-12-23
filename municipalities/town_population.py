@@ -86,6 +86,7 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
                 snapshots.append(Snapshot(day, catalog.Source(
                     package.title, resource.name, resource.url, resource.format, resource.modified,
                     package.page_url, resource.license or package.license,
+                    license_origin=package.license_origin, license_terms=resource.license_terms + package.license_terms,
                 )))
     return snapshots
 

@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from municipalities import license_observation  # noqa: E402
 from municipalities.operation_signals import CODES  # noqa: E402
 from municipalities.observations import PREFIX  # noqa: E402
 
@@ -22,7 +23,7 @@ COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
 def valid(row):
-    if not isinstance(row, dict) or set(row) - {"breakdown", "operations"} - ID_FIELDS != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
+    if not isinstance(row, dict) or set(row) - {"breakdown", "operations", "licensing"} - ID_FIELDS != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
         return False
     if not all(isinstance(row[k], str) and re.fullmatch(pattern, row[k]) for k, pattern in FIELDS.items()):
         return False
@@ -30,6 +31,16 @@ def valid(row):
         datetime.fromisoformat(row["at"])
     except (TypeError, ValueError):
         return False
+    if not all(type(row[k]) is int and row[k] >= 0 for k in ("elapsed_ms", "rows")):
+        return False
+    if "licensing" in row and (row["state"] not in ("ready", "failed", "empty", "skipped")
+                               or not license_observation.valid(row["licensing"])):
+        return False
+    if "list" in row.get("licensing", {}):
+        if row["item"] != "open_data_list" or row["state"] not in ("ready", "empty"):
+            return False
+        if row["state"] == "ready" and row["licensing"]["list"]["files"] > row["rows"]:
+            return False
     compared, changed, base = row.get("idCompared"), row.get("idChanged"), row.get("idBase")
     formatted = row.get("idFormatOnly")
     renumbered, unresolved = row.get("idRenumbered"), row.get("idUnresolved")
@@ -64,7 +75,7 @@ def valid(row):
             for label, n in row[key].items()
         ):
             return False
-    return all(type(row[k]) is int and row[k] >= 0 for k in ("elapsed_ms", "rows"))
+    return True
 
 
 def extract(path, run, attempt, sha):

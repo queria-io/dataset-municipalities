@@ -140,6 +140,26 @@ def decode(raw: bytes, charset: str | None) -> str:
     return raw.decode(alias or "utf-8", errors="replace")
 
 
+@cache
+def license_status(url: str) -> str:
+    """Only called for allowlisted license links. Never count a probe as a failed download."""
+    h = _host(url)
+    with h.lock:
+        if not h.allows(url):
+            return "unchecked"
+        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with open_url(req, timeout=5, same_origin=True) as response:
+                return "ok" if response.status == 200 else "unknown"
+        except urllib.error.HTTPError as error:
+            return str(error.code) if error.code in (404, 410) else "unknown"
+        except Exception:
+            return "unknown"
+        finally:
+            h.last = time.monotonic()
+
+
 def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -> bytes:
     """The body as bytes (a PDF); empty under the same conditions as get()."""
     h = _host(url)

@@ -332,8 +332,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    rows = ownership.select_rows(m["lg_code"], table.rows, judge.find_header(table.rows, item["columns"]),
-                                 aliases, require_match=mismatched_file)
+    header_at = judge.find_header(table.rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
+    rows = ownership.select_rows(m["lg_code"], table.rows, header_at, aliases, require_match=mismatched_file)
     if rows is not table.rows:
         log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(rows), len(table.rows))
         if not rows:
@@ -343,7 +343,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
-    result = judge.judge(item, item["columns"], aliases, rows, m["lg_code"], source.modified, today)
+    result = judge.judge(item, item["columns"], aliases, rows, m["lg_code"], source.modified, today,
+                         inspect_inventory=observations.record_file_list)
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)

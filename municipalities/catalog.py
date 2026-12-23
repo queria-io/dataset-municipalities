@@ -53,7 +53,9 @@ class Source:
     format: str
     modified: str  # ISO date of the resource (or its package)
     page_url: str
-    license: str  # the catalog's license id of the package
+    license: str
+    license_origin: str = "configured"
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,7 @@ class Resource:
     format: str
     modified: str
     license: str = ""
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,17 @@ class Package:
     # Who published it: the id find() filters by, and the name a municipality is matched by
     organization: str = ""
     organization_name: str = ""
+    license_origin: str = "site"
+    license_terms: tuple[str, ...] = ()
+
+
+def _terms(record):
+    # Preserve each field for the audit, including disagreements between title, ID and URL.
+    nested = record.get("license")
+    fields = [record.get(key) for key in ("license_id", "license_title", "license_name", "license", "license_url")]
+    if isinstance(nested, dict):
+        fields.extend(nested.get(key) for key in ("name", "title", "url", "id"))
+    return tuple(dict.fromkeys(value.strip() for value in fields if isinstance(value, str) and value.strip()))
 
 
 # A catalog that refuses a client sending many requests answers 403 or 429 for a while
@@ -181,9 +195,12 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
             modified=p["metadata_modified"][:10],
             page_url=f"{portal}/dataset/{p['name']}",
             license=p.get("license_id") or "",
+            license_origin="catalog",
+            license_terms=_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
+                    license_terms=_terms(r),
                     url=r["url"],
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
@@ -288,13 +305,16 @@ def _shirasagi_packages(rows) -> list[Package]:
             modified=(p.get("updated") or "")[:10],
             page_url=p["url"],
             license="",
+            license_origin="catalog",
+            license_terms=_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
+                    license_terms=_terms(r),
                     url=r.get("url") or r.get("download_url"),
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("updated") or "")[:10],
-                    license=(r.get("license") or {}).get("name", ""),
+                    license=(r["license"].get("name") or "") if isinstance(r.get("license"), dict) else "",
                 )
                 for r in p.get("resources") or []
                 if r.get("url") or r.get("download_url")
@@ -346,6 +366,8 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
             modified=_arcgis_date(p.get("modified")),
             page_url=f"https://www.arcgis.com/home/item.html?id={p['id']}",
             license=p.get("license") or "",
+            license_origin="catalog",
+            license_terms=_terms(p),
             resources=[r] if (r := _arcgis_resource(p)) else [],
             organization=p.get("orgId") or "",
             organization_name=p.get("source") or "",
@@ -612,6 +634,9 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
         resource = _resource(package, wanted)
         if resource:
+            terms = resource.license_terms + package.license_terms
+            # Keep the existing parcel admission check independent of audit metadata.
+            license_id = package.license if item.get("kind") == "parcel_map" else next(iter(terms), package.license)
             return Source(
                 package_title=package.title,
                 resource_name=resource.name,
@@ -619,6 +644,8 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
                 format=resource.format,
                 modified=resource.modified or package.modified,
                 page_url=package.page_url,
-                license=package.license,
+                license=license_id,
+                license_origin=package.license_origin,
+                license_terms=terms,
             )
     return None

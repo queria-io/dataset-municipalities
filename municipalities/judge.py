@@ -42,9 +42,11 @@ def _score(row: list[str], names: set[str]) -> int:
     return sum(normalize(c) in names for c in row)
 
 
-def find_header(rows: list[list[str]], columns: list[dict]) -> int:
+def find_header(rows: list[list[str]], columns: list[dict], aliases=None) -> int:
     """The row among the first 20 that holds the most of the definition's column names."""
     names = {normalize(c["name"]) for c in columns}
+    if aliases:
+        names.update(normalize(k) for k, v in aliases.items() if normalize(v) in names)
     scores = [_score(r, names) for r in rows[:20]]
     return max(range(len(scores)), key=lambda i: (scores[i], -i)) if scores else 0
 
@@ -105,9 +107,9 @@ def _swapped(lat: str, lng: str) -> bool:
 
 
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
-          publisher: str, modified: str, today: date) -> Result:
+          publisher: str, modified: str, today: date, *, inspect_inventory=None) -> Result:
     names = [c["name"] for c in columns]
-    header_at = find_header(rows, columns)
+    header_at = find_header(rows, columns, aliases if item.get("id") == "open_data_list" else None)
     header = rows[header_at] if rows else []
     found = map_columns(header, columns, aliases)
     stale = (
@@ -150,6 +152,14 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     unique = list({tuple(r.items()): r for r in kept}.values())
     if len(unique) < len(kept):
         issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
+
+    # A legacy inventory may have valid license information even if it cannot be
+    # published as the current standard. Inspect only deduplicated source rows.
+    if inspect_inventory and item.get("id") == "open_data_list" and unique:
+        keys = list(found)
+        if "データセット_URL" in found and normalize(header[found["データセット_URL"]]) == "URL":
+            keys.append("URL")
+        inspect_inventory(keys, unique)
 
     fixed = [dict(r, _fixes=[]) for r in unique]
 

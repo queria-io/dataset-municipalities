@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from municipalities import operation_signals, private_home
+from municipalities import license_observation, operation_signals, private_home
 
 PREFIX = "municipal-observation-v1 "
 _current = ContextVar("municipal_check", default=None)
@@ -69,6 +69,12 @@ def track_download(download):
     return tracked
 
 
+def record_file_list(columns, rows):
+    if check := _current.get():
+        from municipalities import site
+        check.file_list = license_observation.summarize(columns, rows, probe=site.license_status)
+
+
 def column_counts(issues):
     # Keep the column category without recording source headings or values.
     counts = Counter()
@@ -99,6 +105,7 @@ class Check:
         self.publisher_mismatch = False
         self.outcome = None
         self.configured = {}
+        self.file_list = None
 
     def configure(self, entry):
         for key in ("row_filter", "delimiter", "html_header", "sheet", "aliases"):
@@ -106,7 +113,7 @@ class Check:
                 self.configured[key] = 1
 
     def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None, breakdown=None,
-             operations=None, id_compared=None, id_changed=None, id_format_only=None, id_renumbered=None, id_unresolved=None, id_base=None):
+             licensing=None, operations=None, id_compared=None, id_changed=None, id_format_only=None, id_renumbered=None, id_unresolved=None, id_base=None):
         record = dict(configured=self.configured, check_id=self.id, lg_code=self.code, item=self.item,
                       at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                       elapsed_ms=int((time.monotonic() - self.started) * 1000),
@@ -117,6 +124,8 @@ class Check:
                       issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
         if state in ("failed", "request_failed") and operations is None:
             operations = operation_signals.check(self.item, state, {}, error=error, stage=self.stage)
+        if licensing:
+            record["licensing"] = licensing
         if operations:
             record["operations"] = operations
         categories = dict(breakdown or {})
@@ -172,7 +181,12 @@ class Check:
         # The presence of a privacy correction is sufficient. Do not publish affected row counts.
         for values in (labels, counts, fixed, corrections):
             values.pop(private_home.LABEL, None)
-        self.emit(state, url=source.url, rows=len(result.rows), issues=labels, fixed=fixed,
+        licensing = license_observation.inspect(source)
+        if self.file_list is not None:
+            licensing["list"] = self.file_list
+            # Normalized tables fill missing columns with blanks and can include dataset-only rows.
+            operations["OP-03"] = self.file_list["missing"]
+        self.emit(state, licensing=licensing, url=source.url, rows=len(result.rows), issues=labels, fixed=fixed,
                   corrections=corrections, counts=counts, breakdown=column_counts(result.issues),
                   operations=operations, error=error)
 

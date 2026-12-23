@@ -69,6 +69,11 @@ def update(previous, observations):
             current["publisherChecked"] = True
         if history:
             current["renumberings"] = history
+        if excluded or disappeared:
+            current["licensing"] = dict(origin="excluded", license="", terms=[], link="unchecked",
+                                        url_sha256=row["url_sha256"])
+        elif "licensing" in row:
+            current["licensing"] = row["licensing"] | {"url_sha256": row["url_sha256"]}
         if excluded:
             state[key] = current
             continue
@@ -111,4 +116,14 @@ def report(state):
                          idCompared=value.get("idCompared"), idChanged=value.get("idChanged"),
                          idFormatOnly=value.get("idFormatOnly"), idStreak=streak(value),
                          idRenumbered=value.get("idRenumbered"), idUnresolved=value.get("idUnresolved")))
+    return dict(version=1, updatedAt=max(v["order"][0] for v in state.values()), rows=rows)
+
+
+def license_report(state):
+    # Reuse the report cursor so that late jobs, removals and corrections have identical ordering.
+    rows = []
+    for key, value in sorted(state.items()):
+        if "licensing" in value:
+            code, item = key.split("/")
+            rows.append(dict(code=code, item=item, at=value["order"][0], **value["licensing"]))
     return dict(version=1, updatedAt=max(v["order"][0] for v in state.values()), rows=rows)

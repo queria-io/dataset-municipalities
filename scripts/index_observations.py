@@ -98,6 +98,7 @@ def stage_cities(lines):
     updates = []
     if current:
         updates.extend([blob_entry(cursor, current), blob_entry("report.json", observation_report.report(current))])
+        updates.append(blob_entry("license.json", observation_report.license_report(current)))
     for code, _ in observation_report.rejected():
         if f"cities/{code}.json" in existing:
             cities.setdefault(code, [])

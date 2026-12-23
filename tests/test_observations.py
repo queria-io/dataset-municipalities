@@ -117,7 +117,7 @@ def test_history_branch_preserves_earlier_attempts_without_touching_checkout(tmp
     git("remote", "add", "origin", str(tmp_path / "history.git"))
     attempts = {
         1: [archived(1, state="failed", error="HTTP_404"), archived(1, lg_code="012068")],
-        2: [archived(2)],
+        2: [archived(2, licensing=dict(origin="catalog", license="CC-BY", terms=["CC-BY"], link="unchecked"))],
     }
     payloads = {n: "".join(json.dumps(row) + "\n" for row in rows) for n, rows in attempts.items()}
     for number in (1, 1, 2):
@@ -135,6 +135,9 @@ def test_history_branch_preserves_earlier_attempts_without_touching_checkout(tmp
     assert city("012041") == [attempts[2][0], attempts[1][0]]
     assert city("012068") == [attempts[1][1]]
     report = json.loads(git("--git-dir=history.git", "show", "municipal-observations:report.json"))
+    licensing = json.loads(git("--git-dir=history.git", "show", "municipal-observations:license.json"))
+    row, = licensing["rows"]
+    assert row["license"] == "CC-BY" and row["code"] == "012041"
     assert report["version"] == 1
     assert [r["code"] for r in report["rows"]] == ["012041", "012068"]
     assert all(not r["targets"] for r in report["rows"])
