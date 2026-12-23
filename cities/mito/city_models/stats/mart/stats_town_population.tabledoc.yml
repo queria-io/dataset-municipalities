@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の人口と全市の世帯数
+  en: Population by town and households of the city
+description:
+  ja: |-
+    水戸市の住民基本台帳による町丁別の男女別人口と、全市の世帯数です。外国人を含みます。各年の 1 月 1 日に最も近い時点と最新の時点の値で、1 行が 1 時点の、全市の合計または町丁の 1 行です。行ごとに出典の Excel の URL を持ちます。
+
+    - `row_type` は `市`（全市の合計）と `町丁` です。全市の行は `street_address` が NULL です。町丁の行の人口の和は全市の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、町丁の和には `row_type = '町丁'` の行だけを使います
+    - `household_total` があるのは全市の行だけです。原典に町丁別の世帯数はありません。全市の世帯数は、掲載ページの時点ごとの表の値です
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。「町」と「丁目」を分けた行はなく、1 つの町丁が 1 行です
+    - 原典の秘匿はありません
+  en: |-
+    The population by sex of each town and the number of households of the whole city, from the resident register of Mito City. Foreign nationals are included. The points are the one nearest to January 1 of each year and the latest one. Each row is the city total or one town at one point in time, with the URL of the source Excel file.
+
+    - `row_type` is `市` (city total) or `町丁` (town). The city total row has a NULL `street_address`. The populations of the town rows add up to the city total row. Use only the rows with `row_type = '町丁'` to add up towns, so that people are not counted twice
+    - Only the city total row has `household_total`. The source has no households by town. The city households are the values of the table by point on the publication page
+    - Spaces are removed and digits are half-width in town names. There are no parent rows for a group of chome: each town or chome is one row
+    - The source suppresses no values
+topics:
+  - 茨城県
+  - 水戸市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（月の 1 日）。各年の 1 月 1 日に最も近い時点と、最新の時点
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行が 1、町丁は原典の順
+  - name: city_code
+    title: 市区町村コード
+    description: 水戸市の全国地方公共団体コードの上5桁（08201）
+  - name: city_and_county
+    title: 市区町村
+    description: 水戸市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 全市の世帯数。町丁の行は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の人口を載せている Excel の URL
