@@ -2,6 +2,7 @@ import duckdb
 import pytest
 
 from municipalities import registry
+from scripts import build_theme
 from scripts.build_theme import item_queries, verify_national_keys
 
 
@@ -62,3 +63,33 @@ def test_standard_theme_keys_legacy_and_updated_city_tables():
         assert any(original is None and fixes == ["national_key_missing_id"] for original, _, fixes in rows)
         with pytest.raises(ValueError, match="2 blank national keys, 1 duplicate national keys"):
             verify_national_keys(con, "SELECT * FROM (VALUES (NULL), (''), ('x'), ('x')) AS t(national_key)", "aed")
+
+
+@pytest.mark.parametrize("step", ["ATTACH", "COPY"])
+def test_copy_city_reads_a_city_again_when_it_changes_while_read(tmp_path, monkeypatch, step):
+    with duckdb.connect(tmp_path / "city.duckdb") as city:
+        city.execute("CREATE SCHEMA ods")
+        city.execute("CREATE TABLE ods.aed AS SELECT '1' AS \"ID\"")
+        city.execute("CREATE TABLE ods.other AS SELECT 1 AS x")
+    monkeypatch.setattr(build_theme, "CITY_CATALOG", str(tmp_path / "{dataset}.duckdb"))
+
+    class Changing:
+        """A connection whose first attach or copy meets a city pushed meanwhile."""
+        def __init__(self, con):
+            self.con, self.failed = con, False
+
+        def execute(self, sql, *args):
+            if sql.startswith(step) and "__published" in sql and not self.failed:
+                self.failed = True
+                raise duckdb.HTTPException('ETag on reading file "city/metadata.db" was initially "a"')
+            return self.con.execute(sql, *args)
+
+    with duckdb.connect() as con:
+        assert build_theme.copy_city(Changing(con), "city", ("aed",), tmp_path)
+        assert con.execute('SELECT "ID" FROM city.ods.aed').fetchall() == [("1",)]
+        databases = {name for (name,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}
+        assert "city__published" not in databases
+        tables = {name for (name,) in con.execute(
+            "SELECT table_name FROM duckdb_columns() WHERE database_name = 'city'").fetchall()}
+        assert tables == {"aed"}
+        assert not build_theme.copy_city(con, "missing", ("aed",), tmp_path)
