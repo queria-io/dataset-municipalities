@@ -311,8 +311,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                                     [c["name"] for c in item["columns"]], [])
     if files is not None:
         files[item["id"]] = ReadFile(source.format, data, table.rows)
-    observations.stage("normalize")
     # A configured source can refine its own columns without affecting other sources.
+    observations.stage("normalize")
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
@@ -511,6 +511,9 @@ def collect(dataset: str, m: dict) -> list:
         if registry.applies(item, m["lg_code"]):
             log.info("%s: checking source for %s", dataset, item["id"])
             with observations.observe(m["lg_code"], item["id"]) as check:
+                for entry in item.get("sources", []):
+                    if entry["lg_code"] == m["lg_code"]:
+                        check.configure(entry)
                 source, result = judge_item(m, item, today, files)
                 check.finish(source, result, searched=bool(m.get("portal")))
                 results.append((item, source, result))

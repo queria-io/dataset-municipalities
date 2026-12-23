@@ -16,7 +16,7 @@ FIELDS = {
     "state": "started|ready|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
     "stage": "discovery|download|parse|normalize",
 }
-COUNTS = ("issues", "fixed", "corrections", "counts")
+COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
 def valid(row):

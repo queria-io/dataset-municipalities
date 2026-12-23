@@ -356,6 +356,7 @@ main の Apply では終了後に Archive municipal observations がその回の
 - `lg_code` と `item` は団体と項目、`check_id` は1回の確認を表します。`started` に終了記録がなければ結果は不明です。再試行を含む通信の失敗は `request_failed` に記録し、項目の失敗回数には加えません。
 - `ready` は整形後に行がある状態です。公開完了は表しません。`empty` は0行、`failed` は取得や処理に失敗、`skipped` は文書形式や利用条件などによる対象外です。`unchecked` は検索先なし、`not_found` は検索で対象を確認できず、`incomplete` はページ取得の失敗などで検索が不完全な場合です。
 - `at` はUTC、`elapsed_ms` は開始からの経過時間です。`stage` は処理段階、`error` はHTTP応答や例外の種類です。元データや例外本文を履歴に含めず、`url_sha256` は配布先などのURL文字列をUTF-8で符号化したSHA-256です。`checks.source` や収録設定のURLと照合できます。
+- `configured` は配布先に指定した行の絞り込み、区切り文字、HTML見出し、シート、列名対応の有無です。実際の補正件数とは分けて記録します。
 - `issues` と `fixed` は判定数とそのうち補正した判定数です。`counts` は判定の count の合計で、単位は labels.yml の判定ごとに異なります。`corrections` は処理別の補正後の該当行数です。除外した行は含みません。処理の経過時間から手作業時間は算出できません。
 
 手元で対象の試行を集計する例です。

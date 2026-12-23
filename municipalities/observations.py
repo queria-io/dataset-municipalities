@@ -72,9 +72,15 @@ class Check:
         self.stage = "discovery"
         self.url = ""
         self.failures = 0
+        self.configured = {}
+
+    def configure(self, entry):
+        for key in ("row_filter", "delimiter", "html_header", "sheet", "aliases"):
+            if key in entry:
+                self.configured[key] = 1
 
     def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None):
-        record = dict(check_id=self.id, lg_code=self.code, item=self.item,
+        record = dict(configured=self.configured, check_id=self.id, lg_code=self.code, item=self.item,
                       at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                       elapsed_ms=int((time.monotonic() - self.started) * 1000),
                       stage=self.stage, state=state, error=error, url_sha256=digest(url or self.url),
