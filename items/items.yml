@@ -8393,6 +8393,23 @@
   excludes: []
   row_name: 品目
   identifiers: [全国地方公共団体コード]
+  licenses:
+    - CC-BY-4.0
+    - id: JP-PDL-1.0
+      title: 公共データ利用規約（第1.0版）
+      url: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+      commercial_use: true
+      attribution_required: true
+  sources:
+    - lg_code: "234478"
+      title: ごみ分別検索
+      page_url: https://www.town.taketoyo.lg.jp/kurashi/1001503/1001562/1003336.html
+      url: https://www.town.taketoyo.lg.jp/kurashi/1001503/1001562/1003336.html
+      format: HTML
+      license: JP-PDL-1.0
+      modified: "2024-06-21"
+      html_header: [ごみの名称, 分別区分, 収集に出す際の注意]
+      aliases: {ごみの名称: 品目, 収集に出す際の注意: 注意点}
   aliases: {ゴミの分別方法_全国地方公共団体コード: 全国地方公共団体コード, ごみの分別方法_全国地方公共団体コード: 全国地方公共団体コード, 市区町村コード: 全国地方公共団体コード, ゴミの分別方法_ID: ID, ごみの分別方法_ID: ID,
     ゴミの品目: 品目, ごみの品目: 品目, ゴミの分別方法_品目: 品目, ごみの分別方法_品目: 品目, ゴミの分別方法_分別区分: 分別区分, ごみの分別方法_分別区分: 分別区分, ゴミの分別方法_注意点: 注意点, ごみの分別方法_注意点: 注意点,
     ゴミの分別方法_料金種別: 料金種別, ごみの分別方法_料金種別: 料金種別, ゴミの分別方法_料金: 料金, ごみの分別方法_料金: 料金, ゴミの分別方法_料金備考: 料金備考, ごみの分別方法_料金備考: 料金備考, ゴミの分別方法_備考: 備考,

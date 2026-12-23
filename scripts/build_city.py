@@ -294,10 +294,15 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
-        sheet = listed.get(m["lg_code"], {}).get("sheet")
-        table = read.read(data, source.format, sheet=sheet) if sheet else read.read(data, source.format)
+        entry = listed.get(m["lg_code"], {})
+        if source.format == "HTML":
+            table = read.read(data, source.format, html_header=entry["html_header"])
+        elif sheet := entry.get("sheet"):
+            table = read.read(data, source.format, sheet=sheet)
+        else:
+            table = read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-        if gsi_source and m["lg_code"] in listed:
+        if (gsi_source or source.format == "HTML") and m["lg_code"] in listed:
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
@@ -310,6 +315,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
     result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    if source.format == "HTML" and not result.rows:
+        raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)

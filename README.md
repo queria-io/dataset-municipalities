@@ -45,6 +45,8 @@
 
 カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
 
+HTML の表を収録する場合は、`items/items.yml` の `sources` で配布ページを指定し、`format: HTML` と `html_header`（先頭行の全列名を掲載順に並べたリスト）を書きます。武豊町のごみ分別検索のように同じ見出しの表がいくつもある場合は、ページの掲載順につなぎます。結合セルを含む対象表、入れ子の表、対象行が 0 件の場合は処理を止めます。カタログに HTML とだけ書かれたページは自動で収録しません。
+
 市区町村を追加するときは、`uv run python scripts/targets.py`（都道府県は `--prefectures` を付ける）と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
 ## 状況

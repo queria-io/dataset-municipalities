@@ -10,7 +10,7 @@ import urllib.parse
 import zipfile
 from dataclasses import dataclass
 
-from municipalities import gsi_evacuation, site
+from municipalities import gsi_evacuation, html_table, site
 from municipalities.catalog import _fetch
 
 
@@ -38,6 +38,11 @@ def _feature_service(url: str) -> bytes:
 
 
 def download(url: str, format: str = "") -> bytes:
+    if format == "HTML":
+        data = site.get_bytes(url, same_origin=True)
+        if not data:
+            raise OSError(f"Unable to read HTML table: {url}")
+        return data
     if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
         return _feature_service(url)
     if prefix := gsi_evacuation.municipality_prefix(url):
@@ -142,7 +147,10 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
-def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> Table:
+def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
+         html_header: list[str] | None = None) -> Table:
+    if format == "HTML":
+        return Table(html_table.rows(site.decode(data, None), html_header or []), "")
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
