@@ -33,6 +33,7 @@ def test_denied_request_and_failed_check_both_survive(records, monkeypatch):
     assert start["state"] == "started"
     assert failed["check_id"] == final["check_id"]
     assert (failed["error"], final["state"], final["error"]) == ("robots_denied", "failed", "OSError")
+    assert failed["operations"] == {"OP-07": 1}
     assert failed["url_sha256"] == observations.digest(url)
     assert "hidden" not in str(records())
     assert all(archive.valid(r) for r in records())
@@ -50,6 +51,7 @@ def test_collect_keeps_http_failure_even_when_the_item_is_nonfatal(records, monk
     build_city.collect("asahikawa", {"lg_code": "012041", "portal": ""})
     _, request, result = records()
     assert request["error"] == result["error"] == "HTTP_404"
+    assert result["operations"] == {"OP-19": 1}
     assert result["stage"] == "download" and result["issues"] == {"unreachable": 1}
 
 
@@ -247,6 +249,7 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
     assert matched["idCompared"] == matched["idChanged"] == 2
     assert matched["idFormatOnly"] == 0
     published, = observation_report.report(observation_report.update({}, [matched]))["rows"]
+    assert published["operations"]["OP-18"] == matched["operations"]["OP-18"] == comparison["idRenumbered"]
     assert published["idRenumbered"] == comparison["idRenumbered"]
     assert published["idUnresolved"] == comparison["idUnresolved"]
     assert published["targets"] == (["idRenumbered"] if same_source else [])
@@ -327,3 +330,62 @@ def test_legacy_differences_do_not_count_as_renumbering():
                         idBase="00000000-0000-0000-0000-000000000002")
     latest, = observation_report.report(observation_report.update(state, [next_row]))["rows"]
     assert latest["idStreak"] == 1 and latest["targets"] == ["idRenumbered"]
+
+
+def test_previous_coverage_required_for_disappearance(records):
+    checks = {}
+    for item in ("aed", "school", "population", "evacuation_space", "library", "museum"):
+        with observations.observe("012041", item) as check:
+            if item == "population":
+                observations.page_unavailable()
+            if item == "school":
+                check.finish(SimpleNamespace(url="https://example.org"), judge.Result([], [], []), searched=True)
+            else:
+                check.finish(None, None, searched=item != "museum")
+            checks[item] = check
+    with build_city.duckdb.connect() as con:
+        con.execute("""
+            ATTACH ':memory:' AS previous;
+            CREATE SCHEMA previous.checks;
+            CREATE TABLE previous.checks.coverage(item VARCHAR, url VARCHAR, "rows" INTEGER);
+            INSERT INTO previous.checks.coverage VALUES
+                ('aed', 'https://example.org', 4), ('school', 'https://example.org', 2),
+                ('population', 'https://example.org', 4), ('library', '', 0),
+                ('museum', 'https://example.org', 5), ('evacuation_space', 'https://hinanmap.gsi.go.jp/file.csv', 8)
+        """)
+        build_city.check_disappeared(con, checks)
+    logs = [archived(1) | r for r in records()]
+    cities = index.checked_cities(map(json.dumps, reversed(logs)))
+    history = {r["item"]: r for r in index.recent(cities["012041"])}
+    assert history.keys() == {"population", "aed", "school"}
+    assert history["aed"]["operations"] == {"OP-08": 1}
+    assert history["school"]["operations"]["OP-22"] == 1
+    latest = observation_report.update({}, cities["012041"])
+    assert latest.keys() == {"012041/aed", "012041/school"}
+    assert latest["012041/aed"]["operations"] == {"OP-08": 1}
+    assert observation_report.update(latest, [archived(2, at="2027-01-01T00:00:00Z")])["012041/aed"]["operations"] == {}
+
+
+def test_record_public_counts_without_exposing_home_data(records):
+    rows = [{"名称": name, "緯度": "", "経度": ""} for name in ("見本宅", "見本宅前")]
+    result = judge.Result([judge.Issue("rows_before_header", count=3, fixed=True)], [], rows)
+    with observations.observe("012041", "aed") as check:
+        check.finish(SimpleNamespace(url="https://example.org"), result, searched=True, item={"id": "aed"})
+    ready = records()[-1]
+    assert "見本" not in str(ready) and "private_home" not in str(ready)
+    assert ready["operations"]["OP-04"] == 1
+    assert ready["operations"]["OP-09"] == 3
+    assert ready["operations"]["OP-14"] == 2
+    assert archive.valid(ready)
+    for invalid in ({"OP-24": 1}, {"OP-07": -1}, {"OP-14": True}, {"OP-04": 2}, {"OP-18": 1}, ["OP-03"]):
+        assert not archive.valid(ready | {"operations": invalid})
+
+
+def test_operational_labels_are_interpreted_only_where_applicable():
+    from municipalities.operation_signals import check
+    assert check("chiban", "skipped", {"license_unknown": 1})["OP-03"] == 1
+    assert check("chiban", "ready", {"no_crs": 1})["OP-15"] == 1
+    assert check("aed", "skipped", {"document_only": 1}) == {"OP-01": 1}
+    assert check("aed", "failed", {}, stage="download", error="TimeoutError") == {"OP-07": 1}
+    assert check("aed", "failed", {}, stage="discovery", error="HTTP_404") == {}
+    assert check("aed", "failed", {}, stage="parse", error="HTTP_410") == {}

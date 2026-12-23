@@ -8,12 +8,13 @@ from pathlib import Path
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from municipalities.operation_signals import CODES  # noqa: E402
 from municipalities.observations import PREFIX  # noqa: E402
 
 FIELDS = {
     "check_id": "[a-f0-9]{32}", "lg_code": "[0-9]{6}", "item": "[a-z_]{1,64}",
     "url_sha256": "(?:[a-f0-9]{64})?", "error": "[a-zA-Z0-9_]{0,64}",
-    "state": "started|ready|id_comparison|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
+    "state": "started|ready|id_comparison|operations_comparison|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
     "stage": "discovery|download|parse|normalize",
 }
 ID_FIELDS = {"idCompared", "idChanged", "idFormatOnly", "idRenumbered", "idUnresolved", "idBase"}
@@ -21,7 +22,7 @@ COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
 def valid(row):
-    if not isinstance(row, dict) or set(row) - {"breakdown"} - ID_FIELDS != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
+    if not isinstance(row, dict) or set(row) - {"breakdown", "operations"} - ID_FIELDS != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
         return False
     if not all(isinstance(row[k], str) and re.fullmatch(pattern, row[k]) for k, pattern in FIELDS.items()):
         return False
@@ -45,6 +46,13 @@ def valid(row):
         if base is not None and not (isinstance(base, str) and re.fullmatch(
                 "[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base)):
             return False
+    operations = row.get("operations", {})
+    if (not isinstance(operations, dict) or operations.keys() - CODES
+            or any(type(n) is not int or not 0 <= n <= 2**53 - 1 for n in operations.values())
+            or operations.get("OP-04", 0) > 1
+            or ("OP-18" in operations and operations["OP-18"] != renumbered)
+            or (row["state"] == "operations_comparison" and not operations)):
+        return False
     categories = row.get("breakdown", {})
     if (not isinstance(categories, dict)
             or categories.keys() - {"gsi", "code", "geo", "fixed_code", "fixed_geo"}

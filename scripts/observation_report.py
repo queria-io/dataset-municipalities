@@ -30,7 +30,8 @@ def update(previous, observations):
     state = {k: v for k, v in previous.items() if k[:6] in codes}
     for row in observations:
         code = row["lg_code"]
-        if code not in codes or row["state"] not in TERMINAL:
+        disappeared = row["state"] == "not_found" and row.get("operations", {}).get("OP-08")
+        if code not in codes or (row["state"] not in TERMINAL and not disappeared):
             continue
         key = code + "/" + row["item"]
         at = datetime.fromisoformat(row["at"]).astimezone(timezone.utc).isoformat(timespec="microseconds")
@@ -65,6 +66,7 @@ def update(previous, observations):
         if row.get("idRenumbered"):
             targets.add("idRenumbered")
         state[key] = current | dict(targets=sorted(targets), fixed=sorted(fixed),
+                                    operations=row.get("operations", {}),
                                     idCompared=row.get("idCompared"), idChanged=row.get("idChanged"),
                                     idFormatOnly=row.get("idFormatOnly"), idBase=base,
                                     idRenumbered=row.get("idRenumbered"), idUnresolved=row.get("idUnresolved"))
@@ -91,6 +93,7 @@ def report(state):
         targets = [key for key in value["targets"] if key != "idChanged"]
         rows.append(dict(code=code, item=item, at=value["order"][0], targets=targets,
                          fixed=value["fixed"], failed404="link" in value["targets"],
+                         operations=value.get("operations", {}),
                          idCompared=value.get("idCompared"), idChanged=value.get("idChanged"),
                          idFormatOnly=value.get("idFormatOnly"), idStreak=streak(value),
                          idRenumbered=value.get("idRenumbered"), idUnresolved=value.get("idUnresolved")))

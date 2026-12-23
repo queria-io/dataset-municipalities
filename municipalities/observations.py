@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from municipalities import private_home
+from municipalities import operation_signals, private_home
 
 PREFIX = "municipal-observation-v1 "
 _current = ContextVar("municipal_check", default=None)
@@ -91,6 +91,7 @@ class Check:
         self.stage = "discovery"
         self.url = ""
         self.failures = 0
+        self.outcome = None
         self.configured = {}
 
     def configure(self, entry):
@@ -99,7 +100,7 @@ class Check:
                 self.configured[key] = 1
 
     def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None, breakdown=None,
-             id_compared=None, id_changed=None, id_format_only=None, id_renumbered=None, id_unresolved=None, id_base=None):
+             operations=None, id_compared=None, id_changed=None, id_format_only=None, id_renumbered=None, id_unresolved=None, id_base=None):
         record = dict(configured=self.configured, check_id=self.id, lg_code=self.code, item=self.item,
                       at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                       elapsed_ms=int((time.monotonic() - self.started) * 1000),
@@ -108,6 +109,10 @@ class Check:
                       idFormatOnly=id_format_only, idRenumbered=id_renumbered,
                       idUnresolved=id_unresolved, idBase=id_base,
                       issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
+        if state in ("failed", "request_failed") and operations is None:
+            operations = operation_signals.check(self.item, state, {}, error=error, stage=self.stage)
+        if operations:
+            record["operations"] = operations
         categories = dict(breakdown or {})
         try:
             if urlsplit(url or self.url).hostname == "hinanmap.gsi.go.jp":
@@ -125,9 +130,10 @@ class Check:
             with path.open("a", encoding="utf-8") as stream:
                 stream.write(line + "\n")
 
-    def finish(self, source, result, *, searched):
+    def finish(self, source, result, *, searched, item=None):
         if not source:
             state = "incomplete" if self.failures else "not_found" if searched else "unchecked"
+            self.outcome = state
             self.emit(state)
             return
         labels = Counter(i.label for i in result.issues)
@@ -145,9 +151,20 @@ class Check:
             state = "skipped"
         else:
             state = "ready" if result.rows else "empty"
+        self.outcome = state
+        error = failure.original.replace(" ", "_") if failure else ""
+        operations = operation_signals.check(self.item, state, labels, counts=counts, corrections=corrections,
+                                             error=error, stage=self.stage)
+        if state == "ready" and item is not None:
+            from municipalities import operation_checks
+            operations = operation_signals.merge(operations, operation_checks.check(
+                item, self.code, result.rows, modified=getattr(source, "modified", None)))
+        # The presence of a privacy correction is sufficient. Do not publish affected row counts.
+        for values in (labels, counts, fixed, corrections):
+            values.pop(private_home.LABEL, None)
         self.emit(state, url=source.url, rows=len(result.rows), issues=labels, fixed=fixed,
                   corrections=corrections, counts=counts, breakdown=column_counts(result.issues),
-                  error=failure.original.replace(" ", "_") if failure else "")
+                  operations=operations, error=error)
 
 
 @contextmanager

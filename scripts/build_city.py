@@ -36,6 +36,8 @@ from municipalities import (
     national_keys,
     notices,
     observations,
+    operation_changes,
+    operation_signals,
     parcel,
     private_home,
     published,
@@ -440,15 +442,30 @@ def comparison_base(work: str) -> str | None:
     return None
 
 
+def check_disappeared(con, checks):
+    """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
+    if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
+        return
+    for item, url in con.execute('SELECT item, url FROM previous.checks.coverage WHERE "rows" > 0').fetchall():
+        check = checks.get(item)
+        if check is None or check.outcome not in ("empty", "not_found"):
+            continue
+        if (url or "").startswith("https://hinanmap.gsi.go.jp/"):
+            continue
+        operations = operation_signals.check(item, check.outcome, {}, previous=True)
+        check.emit("operations_comparison", operations=operations)
+
+
 def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False,
                        checks: dict[str, observations.Check] | None = None) -> set[str] | None:
-    """Compare source IDs against the last build before dbt replaces the ODS tables."""
+    """Compare IDs and operational signals before dbt replaces the ODS tables."""
     work, data_path = os.environ.get("FDL_WORKING"), os.environ.get("FDL_DATA_PATH")
     if not work or not data_path or not Path(work).is_file():
         return
     candidates = [(item, source, result) for item, source, result in results
-                  if result is not None and result.rows and national_keys.id_fields(item)]
-    if not candidates and not read_sources:
+                  if result is not None and result.rows
+                  and ("ods_no" in item or item["id"] == "town_population")]
+    if not candidates and not read_sources and not checks:
         return
     base = comparison_base(work) if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
@@ -469,10 +486,20 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
             try:
                 if not (previous := id_history.published_rows(con, "previous", item, available)):
                     continue
+                check = checks.get(item["id"]) if checks else None
+                if check:
+                    operations = operation_changes.check(item, previous, result.rows,
+                                                         after_url=source.url if source else None)
+                if not national_keys.id_fields(item):
+                    if check and operations:
+                        check.emit("operations_comparison", operations=operations)
+                    continue
                 report = id_history.compare(item, (column["name"] for column in item["columns"]),
                                             previous, result.rows, after_url=source.url if source else None)
-                if checks and (check := checks.get(item["id"])):
-                    check.emit("id_comparison", id_compared=report["compared"],
+                if check:
+                    if report["compared"]:
+                        operations["OP-18"] = report["renumbered"]
+                    check.emit("id_comparison", operations=operations, id_compared=report["compared"],
                                id_changed=report["reassigned"], id_format_only=report["format_only"],
                                id_renumbered=report["renumbered"], id_unresolved=report["unresolved"], id_base=base)
                 level = logging.WARNING if report["renumbered"] else logging.INFO
@@ -483,6 +510,12 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                         report["ambiguous_matches"])
             except duckdb.Error as error:
                 log.warning("%s %s: could not compare IDs to the previous build (%s)", dataset, item["id"], error)
+
+        if checks:
+            try:
+                check_disappeared(con, checks)
+            except duckdb.Error as error:
+                log.warning("%s: previous coverage unknown (%s)", dataset, error)
 
         if read_sources:
             try:
@@ -540,7 +573,7 @@ def collect(dataset: str, m: dict, *, checks: dict[str, observations.Check] | No
                     if entry["lg_code"] == m["lg_code"]:
                         check.configure(entry)
                 source, result = judge_item(m, item, today, files)
-                check.finish(source, result, searched=bool(m.get("portal")))
+                check.finish(source, result, searched=bool(m.get("portal")), item=item)
                 if checks is not None:
                     checks[item["id"]] = check
                 results.append((item, source, result))

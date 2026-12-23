@@ -8,11 +8,12 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from municipalities.operation_signals import merge  # noqa: E402
 from scripts import observation_report  # noqa: E402
 from scripts.archive_observations import ID_FIELDS, valid  # noqa: E402
 
 LIMIT = 200
-EXCLUDED = {"started", "unchecked", "not_found", "id_comparison"}
+EXCLUDED = {"started", "unchecked", "operations_comparison", "id_comparison"}
 METADATA = {"run_id", "attempt", "revision", "at", "elapsed_ms", "check_id"}
 
 
@@ -22,6 +23,12 @@ def validate(row):
             or any(type(row[k]) is not int or row[k] < 1 for k in ("run_id", "attempt"))
             or datetime.fromisoformat(row["at"]).tzinfo is None):
         raise ValueError("Invalid archived observation")
+
+
+def visible(row):
+    return row["state"] not in EXCLUDED and (
+        row["state"] != "not_found" or row.get("operations", {}).get("OP-08")
+    )
 
 
 def recent(rows):
@@ -34,7 +41,7 @@ def recent(rows):
     last = {}
     result = []
     for row in sorted(rows, key=order, reverse=True):
-        if row["state"] in EXCLUDED:
+        if not visible(row):
             continue
         content = {k: v for k, v in row.items() if k not in METADATA}
         if last.get(row["item"]) == content:
@@ -56,14 +63,17 @@ def checked_cities(lines):
     # Comparisons run after all downloads. Keep early terminal records even on interruption.
     cities = defaultdict(list)
     comparisons = {}
+    operations = {}
     def identity(row):
         return row["lg_code"], row["item"], row["check_id"]
 
     for line in lines:
         row = json.loads(line)
         validate(row)
-        if row["state"] == "id_comparison":
-            comparisons[identity(row)] = {key: row.get(key) for key in ID_FIELDS}
+        if row["state"] in ("id_comparison", "operations_comparison"):
+            if row["state"] == "id_comparison":
+                comparisons[identity(row)] = {key: row.get(key) for key in ID_FIELDS}
+            operations[identity(row)] = row.get("operations", {})
         elif row["state"] not in EXCLUDED:
             cities[row["lg_code"]].append(row)
 
@@ -73,7 +83,10 @@ def checked_cities(lines):
                 if comparison["idCompared"] > row["rows"]:
                     raise ValueError("More ID comparisons than current rows")
                 row.update(comparison)
-    return cities
+            if row["state"] in ("ready", "empty", "not_found") and (extra := operations.get(identity(row))):
+                row["operations"] = merge(row.get("operations", {}), extra)
+                validate(row)
+    return {code: rows for code, group in cities.items() if (rows := list(filter(visible, group)))}
 
 
 def stage_cities(lines):
