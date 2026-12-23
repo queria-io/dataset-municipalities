@@ -15,7 +15,7 @@ def label(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).strip()
     if text == "CC BY 2.1 JP(クリエイティブ・コモンズアトリビューション2.1)":
         return "CC-BY-2.1-JP"
-    if text == "いかなる権利も保有しない(CC 0)":
+    if text in ("いかなる権利も保有しない(CC 0)", "CC0(クリエイティブ・コモンズ)"):
         return "CC0-1.0"
     # SHIRASAGI's icon alt text and DataEye's bilingual table cells.
     pair = re.fullmatch(r"([^()]+)\(([^()]+)\)", text)

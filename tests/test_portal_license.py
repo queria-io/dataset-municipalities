@@ -11,6 +11,7 @@ from municipalities import catalog, portal_license
     ("CC BY 2.1 JP（クリエイティブ・コモンズアトリビューション2.1）", "CC-BY-2.1-JP"),
     ("CC BY（クリエイティブ・コモンズ表示）", "CC-BY"),
     ("いかなる権利も保有しない（CC 0）", "CC0-1.0"),
+    ("CC0（クリエイティブ・コモンズ）", "CC0-1.0"),
     ("表示-改変禁止（CC BY-ND）", "CC-BY-ND"),
     ("表示-非営利-改変禁止（CC BY-NC-ND）", "CC-BY-NC-ND"),
     ("表示（CC BY-NC）", ""),
