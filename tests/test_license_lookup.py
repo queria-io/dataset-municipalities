@@ -113,3 +113,62 @@ def test_index_reaches_a_named_policy_without_assuming_the_index_license_applies
         "市オープンデータ利用規約 当サイトのコンテンツはCC BY 4.0の下で提供されています。"
     )
     assert resolve(file_page, pages).status == "policy"
+
+
+def test_harp_reuses_discovery_and_rejects_related_towns(monkeypatch):
+    page = "https://www.harp.lg.jp/opendata/dataset/1283.html"
+    url = page.removesuffix(".html") + "/resource/2162/AED.csv"
+    calls = []
+
+    def read(link, **kwargs):
+        calls.append(link)
+        assert kwargs == dict(html_only=True, same_origin=True)
+        return link, f"""
+            <title>AED一覧【幌延町】 - 北海道オープンデータポータルサイト</title>
+            <div class="icons"><span class="license"><img alt="表示（CC BY）"></span>
+              <a class="download" href="{url}">AED</a></div>
+            <div class="icons"><span class="license"><img alt="CC BY-NC"></span>
+              <a class="download" href="{url}.xlsx">別資料</a></div>"""
+
+    monkeypatch.setattr(site, "get", read)
+    catalog._cached_page.cache_clear()
+    try:
+        packages = catalog._site("site+" + page, "AED")
+        assert not catalog.owned_by("014842", packages)
+        source = catalog.choose({}, catalog.owned_by("015202", packages))
+        assert source.url == url
+        assert audit.inspect(lookup.enrich(source))["terms"] == ["CC-BY"]
+        assert calls == [page]
+        shared = read(page, html_only=True, same_origin=True)[1].replace("幌延町", "北海道")
+        monkeypatch.setattr(site, "get", lambda *a, **kw: (page, shared))
+        catalog._cached_page.cache_clear()
+        assert catalog.owned_by("014842", catalog._site("site+" + page, "AED"))
+    finally:
+        catalog._cached_page.cache_clear()
+
+
+def test_harp_survey_resumes_without_caching_an_outage_as_missing(tmp_path, monkeypatch):
+    import json
+    from scripts import recheck_harp
+
+    root = "https://www.harp.lg.jp/opendata/dataset/"
+    rows = [dict(code=code, item="aed", page=root + n + ".html", file=root + n + "/resource/1/a.csv")
+            for n, code in [("1", "014842"), ("2", "015202"), ("2", "014842")]]
+    calls = []
+
+    def page(url):
+        calls.append(url)
+        if len(calls) == 2:
+            return "", [], {}
+        return "AED【幌延町】 - 北海道オープンデータポータルサイト", [("link", "")], {
+            r["file"]: "CC-BY" for r in rows if r["page"] == url
+        }
+
+    monkeypatch.setattr(catalog, "_cached_page", page)
+    out = tmp_path / "survey.jsonl"
+    assert recheck_harp.recheck(rows, out) == rows[1]["page"]
+    assert recheck_harp.recheck(rows, out) is None
+    assert calls == [r["page"] for r in rows]
+    results = [json.loads(line) for line in out.read_text().splitlines()]
+    assert [r["license"] for r in results] == ["", "CC-BY", ""]
+    assert all(r["file_label"] == "CC-BY" for r in results)

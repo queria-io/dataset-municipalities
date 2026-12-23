@@ -31,7 +31,7 @@ def label(text: str) -> str:
     return token if token != "other" else ""
 
 
-def _url(url):
+def resource_key(url):
     # Normalize Unicode paths without interpreting an encoded '/' as a separator.
     return quote(url, safe=":/%?&=+@!$'()*,;-._~")
 
@@ -39,11 +39,11 @@ def _url(url):
 class _Icons(HTMLParser):
     """In SHIRASAGI each file has its own icon and download controls."""
 
-    def __init__(self, page, file):
+    def __init__(self, page):
         super().__init__()
-        self.page, self.file = page, _url(file)
+        self.page = page
         self.depth = 0
-        self.matched = []
+        self.matched = {}
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
@@ -63,15 +63,43 @@ class _Icons(HTMLParser):
         if self.in_license and tag == "img":
             self.licenses.append(label(fields.get("alt")))
         if tag == "a" and "download" in classes:
-            self.downloads.append({_url(urljoin(self.page, fields[k])) for k in ("href", "data-url") if fields.get(k)})
+            self.downloads.append({
+                resource_key(urljoin(self.page, fields[k])) for k in ("href", "data-url") if fields.get(k)
+            })
 
     def handle_endtag(self, tag):
         if self.depth and tag == "span":
             self.in_license = False
         if self.depth and tag == "div":
             self.depth -= 1
-            if not self.depth and any(self.file in urls for urls in self.downloads):
-                self.matched.append(self.licenses[0] if len(self.licenses) == len(self.downloads) == 1 else "")
+            if not self.depth:
+                token = self.licenses[0] if len(self.licenses) == len(self.downloads) == 1 else ""
+                for urls in self.downloads:
+                    for url in urls:
+                        self.matched.setdefault(url, []).append(token)
+
+
+def icon_labels(page_url, html):
+    """Index a page once, retaining disagreements even across different icon blocks."""
+    icons = _Icons(page_url)
+    try:
+        icons.feed(html)
+        origin = urlsplit(page_url).netloc
+        return {url: _one(values) for url, values in icons.matched.items()
+                if urlsplit(url).netloc == origin and urlsplit(url).scheme == "https"}
+    except (ValueError, AssertionError):
+        return {}
+
+
+def harp_page(url):
+    return bool(re.fullmatch(r"https://www\.harp\.lg\.jp/opendata/dataset/[0-9]+\.html", url))
+
+
+def harp_publisher(title):
+    match = re.search(r"【([^】]+)】\s*-\s*北海道オープンデータポータルサイト", title)
+    if not match:
+        match = re.match(r"^([^ ]+?[市町村])オープンデータ", title)
+    return match[1] if match else ""
 
 
 class _Fields(HTMLParser):
@@ -134,7 +162,7 @@ def _arcgis(page_url, payload, file_url):
         expected = record.get("url")
     else:
         return ""
-    if not isinstance(expected, str) or _url(expected) != _url(file_url):
+    if not isinstance(expected, str) or resource_key(expected) != resource_key(file_url):
         return ""
     return _one([arcgis_label(record[k]) for k in ("license", "licenseInfo", "licenseUrl") if record.get(k)])
 
@@ -154,9 +182,7 @@ def detect(page_url: str, html: str, file_url: str) -> str:
             return ""
         if ((kind == "shirasagi" and re.fullmatch(r"/dataset/[A-Za-z0-9_-]+\.html", page.path))
                 or (page.hostname == "www.harp.lg.jp" and re.fullmatch(r"/opendata/dataset/[0-9]+\.html", page.path))):
-            icons = _Icons(page_url, file_url)
-            icons.feed(html)
-            return _one(icons.matched)
+            return icon_labels(page_url, html).get(resource_key(file_url), "")
         if kind == "dataeye" and (match := re.fullmatch(r"/resources/([0-9]+)", page.path)):
             if file.path != "/resource_download/" + match[1] or file.query or page.query:
                 return ""

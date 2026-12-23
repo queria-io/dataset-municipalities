@@ -396,28 +396,38 @@ FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
 
 
 def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
-    page = _cached_page(url)
+    page = _cached_page(url)[:2]
     if page == ("", []):
         observations.page_unavailable()
     return page
 
 
 @functools.cache
-def _cached_page(url: str) -> tuple[str, list[tuple[str, str]]]:
+def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
     (a table often names the data in one cell and links it from another)."""
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
-    page = site.get(url)[1]
-    if not page:
-        return "", []
+    harp = portal_license.harp_page(url)
+    end, page = site.get(url, html_only=True, same_origin=True) if harp else site.get(url)
+    if not page or (harp and end != url):
+        return "", [], {}
+    labels = portal_license.icon_labels(url, page) if harp else {}
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
         (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block))
         for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
         for h, _ in site.ANCHOR.findall(block)
     ]
-    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
+    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")], labels
+
+
+def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
+    """Publisher and file labels from the same Hokkaido page as the download links."""
+    if not portal_license.harp_page(url):
+        return "", {}
+    title, _, labels = _cached_page(url)
+    return portal_license.harp_publisher(title), labels
 
 
 def _file_stem(url: str) -> str:
@@ -462,11 +472,23 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     title, links = _page(top)
     first = [(top, title, links)] + [(u, *_page(u)) for u in follow(links, lambda u: u.startswith(base))]
     second = [(u, *_page(u)) for _, _, page_links in first for u in follow(page_links, lambda u: False)]
+
+    def package(page, page_title, url, text):
+        # Shared regional search results also link to neighbouring towns.
+        publisher = token = ""
+        if portal_license.harp_page(page):
+            publisher, labels = harp_metadata(page)
+            if publisher == "北海道":  # Region-wide files are checked at row level.
+                publisher = ""
+            token = labels.get(portal_license.resource_key(url), "")
+        modified = _japanese_date(text)
+        resource = Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(), modified,
+                            license_terms=(token,) if token else ())
+        return Package(id=url, title=f"{page_title} {text}", modified=modified, page_url=page, license="",
+                       resources=[resource], organization_name=publisher, license_origin="catalog" if token else "site")
+
     return list({
-        # The date written next to the link, when there is one
-        url: Package(id=url, title=f"{page_title} {text}", modified=_japanese_date(text), page_url=page, license="",
-                     resources=[Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(),
-                                         _japanese_date(text))])
+        url: package(page, page_title, url, text)
         for page, page_title, page_links in first + second
         for url, text in page_links
         if FILE.search(url) and (
