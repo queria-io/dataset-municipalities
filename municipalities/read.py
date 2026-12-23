@@ -153,4 +153,4 @@ def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> 
     if format in ("XLS", "XLSX"):
         return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
-    return Table([row for row in csv.reader(io.StringIO(text), quotechar=quotechar)], encoding)
+    return Table([row for row in csv.reader(io.StringIO(text, newline=""), quotechar=quotechar)], encoding)

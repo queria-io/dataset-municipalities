@@ -101,9 +101,13 @@ def _float(value: str) -> float | None:
         return None
 
 
-def _swapped(lat: str, lng: str) -> bool:
+def _in_japan_bounds(lat: str, lng: str) -> bool:
     a, b = _float(lat), _float(lng)
-    return a is not None and b is not None and 122 <= a <= 154 and 20 <= b <= 46
+    return a is not None and b is not None and 20 <= a <= 46 and 122 <= b <= 154
+
+
+def _swapped(lat: str, lng: str) -> bool:
+    return _in_japan_bounds(lng, lat)
 
 
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
@@ -223,7 +227,20 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     issues += stale
 
-    complete = not any(i.label == "missing_column" for i in issues)
+    missing = set(required) - found.keys()
+    complete = not missing
+    # Keep the address absent (and its missing_column issue) for reviewed
+    # polling-place layouts that publish the exact site as coordinates.
+    if item.get("id") == "polling_place" and item.get("polling_coordinates") and missing == {"連結表記"}:
+        fixed = [r for r in fixed if r["名称"].strip() and _in_japan_bounds(r.get("緯度", ""), r.get("経度", ""))]
+        complete = True
+    # Earlier inventory formats list datasets without file metadata. Preserve
+    # the source's missing-column checks; never copy dataset IDs or dates into file fields.
+    if item.get("id") == "open_data_list" and missing and missing <= {
+        "ファイル_ID", "ファイル_タイトル", "ファイル_最終更新日"
+    }:
+        fixed = [r for r in fixed if r.get("データセット_ID", "").strip() and r.get("データセット_タイトル", "").strip()]
+        complete = True
     return Result(issues, names, [{n: r.get(n, "") for n in names} | {"_fixes": r["_fixes"]}
                                    for r in fixed] if complete else [])
 
