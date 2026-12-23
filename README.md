@@ -362,5 +362,5 @@ main の Apply では終了後に Archive municipal observations がその回の
 
 ```bash
 git fetch origin municipal-observations
-git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed") | [.lg_code,.item,.state,.rows,.error,.fixed] | @csv'
+git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed") | [.lg_code,.item,.state,.rows,.error,(.fixed|tojson)] | @csv'
 ```
