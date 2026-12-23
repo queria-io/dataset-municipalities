@@ -13,7 +13,7 @@ export GIT_INDEX_FILE="$RUNNER_TEMP/observations.index"
 export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 for try in 1 2 3 4 5; do
-  parents=()
+  base=""
   remote=$(git ls-remote origin "$ref")
   if [[ -n "$remote" ]]; then
     git fetch --no-tags --depth=1 origin "$ref"
@@ -23,12 +23,18 @@ for try in 1 2 3 4 5; do
       exit 0
     fi
     git read-tree "$base"
-    parents=(-p "$base")
   else
     git read-tree --empty
   fi
   git update-index --add --cacheinfo "100644,$blob,$path"
-  commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "data: record Apply $RUN_ID attempt $ATTEMPT")
+  python3 "$(dirname "$0")/index_observations.py" "$1"
+  tree=$(git write-tree)
+  message="data: record Apply $RUN_ID attempt $ATTEMPT"
+  if [[ -n "$base" ]]; then
+    commit=$(git commit-tree "$tree" -p "$base" -m "$message")
+  else
+    commit=$(git commit-tree "$tree" -m "$message")
+  fi
   if git push origin "$commit:$ref"; then exit 0; fi
 done
 exit 1

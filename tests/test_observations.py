@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import pytest
 
 from municipalities import judge, observations, site
-from scripts import archive_observations as archive, build_city
+from scripts import archive_observations as archive, build_city, index_observations as index
 
 
 @pytest.fixture
@@ -83,6 +83,29 @@ def test_apply_archive_excludes_source_values_and_duplicate_step_logs(monkeypatc
     assert not archive.valid(result | {"unknown": "value"})
 
 
+def archived(attempt, **changes):
+    return dict(run_id=1, attempt=attempt, revision="a" * 40, check_id=f"{attempt:032x}",
+                at="2026-12-23T01:00:00.000+00:00", elapsed_ms=attempt, lg_code="012041",
+                item="aed", url_sha256="b" * 64, error="", state="ready", stage="normalize",
+                rows=1, configured={}, counts={}, corrections={}, fixed={}, issues={}) | changes
+
+
+def test_city_history_keeps_latest_repeat_and_changes_in_order():
+    rows = [archived(1), archived(2, item="school"), archived(3),
+            archived(4, state="request_failed", error="HTTP_404"), archived(4),
+            archived(5, configured={"sheet": 1}), archived(6, state="skipped"),
+            archived(7, state="started"), archived(8, state="not_found"), archived(9, state="unchecked")]
+    assert index.recent(rows[::-1]) == [rows[i] for i in [6, 5, 4, 3, 2, 1]]
+    capped = index.recent([archived(i, rows=i) for i in range(1, 222)])
+    assert len(capped) == 200 and capped[-1]["rows"] == 22
+
+
+def test_city_history_rejects_untrusted_fields():
+    for row in [archived(1, lg_code="../bad"), archived(1, raw="private")]:
+        with pytest.raises(ValueError):
+            index.stage_cities([json.dumps(row)])
+
+
 def test_history_branch_preserves_earlier_attempts_without_touching_checkout(tmp_path):
     script = Path(archive.__file__).with_name("store_observations.sh")
     def git(*args):
@@ -90,16 +113,26 @@ def test_history_branch_preserves_earlier_attempts_without_touching_checkout(tmp
     git("init", "--bare", "history.git")
     git("init", "-b", "test")
     git("remote", "add", "origin", str(tmp_path / "history.git"))
+    attempts = {
+        1: [archived(1, state="failed", error="HTTP_404"), archived(1, lg_code="012068")],
+        2: [archived(2)],
+    }
+    payloads = {n: "".join(json.dumps(row) + "\n" for row in rows) for n, rows in attempts.items()}
     for number in (1, 1, 2):
         path = tmp_path / "observations"
-        path.write_text(f"{number}\n")
+        path.write_text(payloads[number])
         subprocess.run(["bash", str(script), str(path)], check=True, cwd=tmp_path,
                        env=os.environ | dict(RUNNER_TEMP=str(tmp_path), RUN_ID="1", ATTEMPT=str(number)))
     assert git("branch", "--show-current").strip() == b"test"
     assert git("ls-files") == b""
     for number in (1, 2):
         data = git("--git-dir=history.git", "show", f"municipal-observations:runs/1-{number}.jsonl.gz")
-        assert gzip.decompress(data) == f"{number}\n".encode()
+        assert gzip.decompress(data) == payloads[number].encode()
+    def city(code):
+        return json.loads(git("--git-dir=history.git", "show", f"municipal-observations:cities/{code}.json"))
+    assert city("012041") == [attempts[2][0], attempts[1][0]]
+    assert city("012068") == [attempts[1][1]]
+    assert git("--git-dir=history.git", "rev-list", "--count", "municipal-observations").strip() == b"2"
 
 
 def test_cached_unavailable_page_is_never_evidence_of_absence(records, monkeypatch):
