@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    水戸市の住民基本台帳による町丁別・1 歳ごとの男女別人口です。外国人を含みます。各年の 1 月 1 日に最も近い時点と最新の時点の値で、1 行が 1 時点の、全市または 1 町丁の、総数か 1 つの年齢の行です。行ごとに出典の Excel の URL を持ちます。
+
+    - `row_type` は `市`（全市の合計）と `町丁` です。全市の行は `street_address` が NULL です。町丁の行の和は全市の行と一致します。区分をまたいで足すと同じ人口を重ねて数えます
+    - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` の 102 行で、全時点で同じです。`100歳以上` は原典の 100 歳以上の列の和です。年齢の行の和は総数と一致します。原典に年齢不詳の列はありません。年齢ごとの人口を足すときは `age_group <> '総数'` にします
+    - 総数の行の人口は、同じ時点の `town_population` の同じ行と一致します
+    - 町丁の名前は、空白を除き、数字を半角にそろえています
+    - 原典の秘匿はありません
+  en: |-
+    The population by sex, town and single year of age from the resident register of Mito City. Foreign nationals are included. The points are the one nearest to January 1 of each year and the latest one. Each row is the total or one age of the whole city or of one town at one point in time, with the URL of the source Excel file.
+
+    - `row_type` is `市` (city total) or `町丁` (town). The city rows have a NULL `street_address`. The town rows add up to the city rows. Adding rows of both types counts the same people twice
+    - `age_group` has 102 rows, `総数`, `0歳` to `99歳` and `100歳以上`, the same at every point. `100歳以上` is the sum of the source columns of 100 years and over. The ages add up to the 総数. The source has no unknown-age column. Use `age_group <> '総数'` when you add up the population by age
+    - The 総数 rows have the same population as the same rows of `town_population` at the same point
+    - Spaces are removed and digits are half-width in town names
+    - The source suppresses no values
+topics:
+  - 茨城県
+  - 水戸市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（月の 1 日）。各年の 1 月 1 日に最も近い時点と、最新の時点
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行が 1、町丁は原典の順。同じ町丁の総数と年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 水戸市の全国地方公共団体コードの上5桁（08201）
+  - name: city_and_county
+    title: 市区町村
+    description: 水戸市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 99歳 / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 100歳以上 は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の人口を載せている Excel の URL
