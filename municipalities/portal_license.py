@@ -152,7 +152,8 @@ def detect(page_url: str, html: str, file_url: str) -> str:
         page, file = urlsplit(page_url), urlsplit(file_url)
         if page.scheme != "https" or file.scheme != page.scheme or file.netloc != page.netloc:
             return ""
-        if kind == "shirasagi" and re.fullmatch(r"/dataset/[A-Za-z0-9_-]+\.html", page.path):
+        if ((kind == "shirasagi" and re.fullmatch(r"/dataset/[A-Za-z0-9_-]+\.html", page.path))
+                or (page.hostname == "www.harp.lg.jp" and re.fullmatch(r"/opendata/dataset/[0-9]+\.html", page.path))):
             icons = _Icons(page_url, file_url)
             icons.feed(html)
             return _one(icons.matched)

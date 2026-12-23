@@ -101,7 +101,7 @@ def valid(data):
     if not isinstance(data, dict) or data.keys() - {"list"} != {"origin", "license", "terms", "link"}:
         return False
     terms = data["terms"]
-    if (data["origin"] not in ("configured", "catalog", "site", "excluded")
+    if (data["origin"] not in ("configured", "catalog", "site", "page", "policy", "excluded")
             or data["link"] not in ("ok", "unknown", "unchecked", "404", "410")
             or not isinstance(terms, list) or len(terms) > 20
             or any(not isinstance(t, str) or not t or len(t) > 32 or normalize(t) != t for t in terms)

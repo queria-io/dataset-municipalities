@@ -33,6 +33,7 @@ from municipalities import (
     id_history,
     judge,
     land_number_crosswalk,
+    license_lookup,
     national_keys,
     notices,
     observations,
@@ -609,6 +610,9 @@ def collect(dataset: str, m: dict, *, checks: dict[str, observations.Check] | No
                     if entry["lg_code"] == m["lg_code"]:
                         check.configure(entry)
                 source, result = judge_item(m, item, today, files)
+                # Resolve metadata after all admission and publisher checks.
+                if not check.publisher_mismatch and item.get("kind") not in ("land_number_crosswalk", "town_population"):
+                    source = license_lookup.enrich(source)
                 check.finish(source, result, searched=bool(m.get("portal")), item=item)
                 if checks is not None:
                     checks[item["id"]] = check

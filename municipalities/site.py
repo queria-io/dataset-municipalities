@@ -160,12 +160,13 @@ def license_status(url: str) -> str:
             h.last = time.monotonic()
 
 
-def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -> bytes:
+def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False, optional: bool = False) -> bytes:
     """The body as bytes (a PDF); empty under the same conditions as get()."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
-            observations.request_failure(url, "robots_denied")
+            if not optional:
+                observations.request_failure(url, "robots_denied")
             return b""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -173,19 +174,21 @@ def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -
             with open_url(req, timeout=60, same_origin=same_origin) as r:
                 return r.read(limit)
         except Exception as error:
-            observations.request_failure(url, error)
+            if not optional:
+                observations.request_failure(url, error)
             return b""
         finally:
             h.last = time.monotonic()
 
 
-def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False) -> tuple[str, str]:
+def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False, optional: bool = False) -> tuple[str, str]:
     """The final URL and the text; empty when robots.txt disallows it, it is not opened,
     or html_only and it is not HTML."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
-            observations.request_failure(url, "robots_denied")
+            if not optional:
+                observations.request_failure(url, "robots_denied")
             return "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -195,7 +198,8 @@ def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origi
                     return "", ""
                 return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
         except Exception as error:
-            observations.request_failure(url, error)
+            if not optional:
+                observations.request_failure(url, error)
             return "", ""
         finally:
             h.last = time.monotonic()
