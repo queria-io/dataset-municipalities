@@ -5,6 +5,8 @@ title:
   en: Open data of Utsunomiya City
 description:
   ja: |-
+    stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口を、2012 年 3 月末から、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は宇都宮市オープンデータカタログの「町丁別人口」「町丁別人口（過去3月末現在）」「住民基本台帳人口」で、[CC BY](https://opendefinition.org/licenses/cc-by/) に従い、Queria が加工して作成しました。
+
     栃木県宇都宮市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
     checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
@@ -17,6 +19,8 @@ description:
 
     宇都宮市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地籍図データ（2026年1月1日時点）](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101)を Queria が加工したものです。 全7地区の筆界に町名コードで大字名を付け、本番・枝番・小枝番を地番にまとめました。 数字で地番を表せる筆を収録し、形状をJGD2011平面直角座標系第IX系から経緯度に変換しました。 輪郭と面積を保てる自己接触は補正し、補正した行にラベルを付けました。 市が固定資産税の賦課資料として作成した地番配置の参考図です。[宇都宮市の利用規約](https://data.city.utsunomiya.tochigi.jp/terms/)
   en: |-
+    The stats schema has the number of households and the population by sex of each town from the resident register, from the end of March 2012, at the point nearest to January 1 of each year and at the latest point. The sources are "Population by Town", "Population by Town (past end of March)" and "Resident Register Population" of the Utsunomiya City Open Data Catalog, used under [CC BY](https://opendefinition.org/licenses/cc-by/) and processed by Queria.
+
     A dataset of the Standard Open Dataset for Local Governments published by Utsunomiya City, Tochigi Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
     The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
@@ -33,6 +37,10 @@ topics:
 - オープンデータ
 - 栃木県
 - 宇都宮市
+- 人口
+- 世帯
+- 住民基本台帳
+- 町丁
 language: ja
 licenses:
 - CC-BY-4.0
@@ -42,11 +50,27 @@ contributors:
   roles:
   - rightsHolder
 image: cover.png
+sources:
+- id: town-population
+  title: 町丁別人口（宇都宮市オープンデータカタログ）
+  url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou
+- id: town-population-past
+  title: 町丁別人口（過去3月末現在）（宇都宮市オープンデータカタログ）
+  url: https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkoukako3gatsumatsugenzai
+- id: city-population
+  title: 住民基本台帳人口（宇都宮市オープンデータカタログ）
+  url: https://catalog.city.utsunomiya.tochigi.jp/dataset/juuminkihondaichoujinkou
+- id: terms-of-use
+  title: 宇都宮市オープンデータポータルサイト利用規約
+  url: https://data.city.utsunomiya.tochigi.jp/terms/
+update_frequency: monthly
 schemas:
 - name: ods
   title:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
+- name: stats
+  title: 世帯と人口
 - name: checks
   hidden: true
 - name: notices
