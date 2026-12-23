@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    柏市の住民基本台帳による町丁別の世帯数と男女別人口です。各年の 1 月 1 日に最も近い時点と最新の時点の値で、1 行が 1 時点の、全市の合計または町丁の 1 行です。行ごとに出典のファイルの URL を持ちます。
+
+    - 出典は 2 種類です。月末ごとの「大字町丁・男女別」の CSV から作る時点と、3 月末・9 月末の「大字町丁・年齢(5歳階級)・男女別」の CSV の総人口・男女・世帯数から作る時点があります。どちらかは `source_url` で分かります
+    - `row_type` は `市`（全市の合計）と `町丁` です。全市の行は `street_address` が NULL です。月末の CSV から作る時点（2021 年 12 月末から）には全市の行があり、町丁の行の和と一致します。年齢別の CSV から作る時点には全市の行がありません。区分をまたいで足すと同じ人口を重ねて数えるので、町丁の和には `row_type = '町丁'` の行だけを使います
+    - 年齢別の CSV は、世帯数が 1〜3 の大字・町丁を原則として秘匿し、すべての値を 0 にしています。この CSV から作る時点の該当する町丁は、世帯数と人口が 0 で、町丁の和は全市の人口より小さくなります。月末の CSV には秘匿の記載がありません
+    - 2020 年 3 月末の 43 町丁は、原典の世帯数が 0（人口はある）のため、`household_total` が NULL です
+    - 2021 年 12 月末の時点は、CSV の年月日の列が 2022-12-31 ですが、掲載ページの月（令和 3 年 12 月末）を `as_of_date` にしています
+    - 町丁の名前は、空白を除き、数字を半角にそろえています
+    - 外国人を含むかは、オープンデータのページと CSV に記載がありません。月末の CSV の元になる柏市の統計のページは、平成 24 年 8 月以降は外国人登録者を含むと記載しています
+  en: |-
+    The number of households and the population by sex of each town from the resident register of Kashiwa City, at the point nearest to January 1 of each year and at the latest point. Each row is the city total or one town at one point in time, with the URL of the source file.
+
+    - There are two sources. Some points come from the month-end CSV "by town and sex", and others from the total population, sex and households of the CSV "by town, five-year age group and sex" (end of March and September). `source_url` tells which
+    - `row_type` is `市` (city total) or `町丁` (town). The city total row has a NULL `street_address`. The points from the month-end CSV (from the end of December 2021) have a city total row, which equals the sum of the towns. The points from the age CSV have no city total row. Use only the rows with `row_type = '町丁'` to add up towns, so that people are not counted twice
+    - The age CSV suppresses, in principle, towns with 1 to 3 households by setting every value to 0. For the points from that CSV such towns have 0 households and 0 population, so the sum of the towns is smaller than the city population. The month-end CSV does not mention suppression
+    - For 43 towns at the end of March 2020, the source has 0 households with a positive population, and `household_total` is NULL
+    - The CSV of the end of December 2021 says 2022-12-31 in its date column. `as_of_date` is the month shown on the publication page (end of December 2021)
+    - Spaces are removed and digits are half-width in town names
+    - The open data pages and CSV files do not say whether foreign nationals are included. The city's statistics page that the month-end CSV is based on says that registered foreign nationals are included from August 2012
+topics:
+  - 千葉県
+  - 柏市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（月末）。各年の 1 月 1 日に最も近い時点と、最新の時点
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行がある時点は全市の行が 1、町丁は原典の順
+  - name: city_code
+    title: 市区町村コード
+    description: 柏市の全国地方公共団体コードの上5桁（12217）
+  - name: city_and_county
+    title: 市区町村
+    description: 柏市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 大字・町丁の名前。全市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。原典が欠けている町丁は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
