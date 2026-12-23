@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    函館市の「町別5歳階級別人口表」です。住民基本台帳による町丁（町または丁目）ごとの 5 歳階級別の人口で、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の、全市・支所・町丁のいずれかの、総数または 1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。外国人住民は、原典の記載では平成 24 年（2012 年）7 月末の値から含みます。それより前の値は含みません。
+
+    - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0～4歳` から `85～89歳`、`90歳以上` です。総数の行は `age_from` と `age_to` が NULL、`90歳以上` は `age_from` 90・`age_to` NULL です。原典の年少人口・生産年齢人口・老年人口の列は取り込みません。原典に年齢不詳の列はありません
+    - 男女別の値（`population_male`・`population_female`）は、原典に男女別の表がある 2023 年 1 月末以降の時点にあります。それより前の時点は NULL で、男女計（`population_total`）だけがあります
+    - どの時点も、総数の行は同じ時点の町丁別の世帯数と人口と一致します。秘匿はありません
+  en: |-
+    The population table by town and five-year age group published by Hakodate City. It has the population by age group of each town or chome, from the Basic Resident Register, at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is the total or one age group of the city, a branch area or a town, at one point in time, with the URL of the source file. According to the source, foreign residents are included from the values at the end of July 2012. Earlier values do not include them.
+
+    - `row_type`, `street_address` and the order of rows follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0～4歳` to `85～89歳`, and `90歳以上`. The total row has NULL `age_from` and `age_to`, and `90歳以上` has `age_from` 90 and NULL `age_to`. The young, working-age and elderly population columns of the source are not imported. The source has no unknown-age column
+    - The values by sex (`population_male`, `population_female`) exist at points from the end of January 2023, where the source has tables by sex. Earlier points have NULL and only the total of both sexes (`population_total`)
+    - At every point, the total rows equal the households and population by town of the same point. There is no suppression
+topics:
+  - 北海道
+  - 函館市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - town-population-past
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の市・支所・町丁の順番（1 から）。同じ市・支所・町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 函館市の全国地方公共団体コードの上5桁（01202）
+  - name: city_and_county
+    title: 市区町村
+    description: 函館市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 支所（本庁を含む支所の管内の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 支所・町丁の名前。全市の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 85～89歳（5 歳階級。「～」は全角） / 90歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 90歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。2023 年より前の時点は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。2023 年より前の時点は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

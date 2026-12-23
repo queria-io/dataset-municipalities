@@ -187,6 +187,12 @@ def _ckan(portal: str, organization: str, keyword: str, field: str = "title") ->
     return _ckan_packages(portal, search(portal, organization, keyword, field=field))
 
 
+def _extension(name: str) -> str:
+    """The format a file's name says, for a catalog that leaves the format empty."""
+    m = ANY_FILE.search(name)
+    return m[1] if m else ""
+
+
 def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
     return [
         Package(
@@ -202,7 +208,7 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
                     name=r.get("name") or "",
                     license_terms=_terms(r),
                     url=r["url"],
-                    format=(r.get("format") or "").upper(),
+                    format=(r.get("format") or _extension(r.get("name") or r["url"])).upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
                 )
                 for r in p["resources"]
@@ -449,7 +455,8 @@ def owned_by(lg_code: str, packages: list[Package], *, verify_rows: bool = False
             r for r in package.resources
             if ownership.matches_label(lg_code, r.name) and (
                 (ownership.matches_file(lg_code, r.url) and ownership.matches_file(lg_code, r.name))
-                or (verify_rows and r.format in READABLE)
+                or (verify_rows and r.format in READABLE and not ownership.names_neighbour(lg_code, r.url)
+                    and not ownership.names_neighbour(lg_code, r.name))
             )
         ]
         if resources:

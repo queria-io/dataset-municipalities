@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    柏市の「住民基本台帳人口（大字町丁・年齢(5歳階級)・男女別）」です。町丁ごとの 5 歳階級の男女別人口で、各年の 1 月 1 日に最も近い時点（3 月末）と最新の時点の値です。1 行が 1 時点の 1 町丁の、総数または 1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。
+
+    - `row_type` は `町丁` だけです。原典に全市の合計の行はありません
+    - `age_group` は `総数`、`0～4歳` から `80～84歳` の 5 歳階級、`85歳以上` の 19 行です。階級は全時点で同じです。総数は `age_from` と `age_to` が NULL、`85歳以上` は `age_to` が NULL です。年齢階級の和は総数と一致します。原典に年齢不詳の列はありません。年齢ごとの人口を足すときは `age_group <> '総数'` にします
+    - 原典は、世帯数が 1〜3 の大字・町丁を原則として秘匿し、すべての値を 0 にしています。該当する町丁の行は人口が 0 で、町丁の和は全市の人口より小さくなります
+    - 町丁の名前は、空白を除き、数字を半角にそろえています
+    - 外国人を含むかは、原典に記載がなく、未確認です
+  en: |-
+    The "Resident Register Population by Town, Five-Year Age Group and Sex" of Kashiwa City. It has the population by sex and five-year age group of each town, at the point nearest to January 1 of each year (end of March) and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file.
+
+    - `row_type` is only `町丁` (town). The source has no city total row
+    - `age_group` has 19 rows: `総数`, the five-year groups from `0～4歳` to `80～84歳`, and `85歳以上`. The groups are the same at every point. `総数` has NULL `age_from` and `age_to`, and `85歳以上` has NULL `age_to`. The age groups add up to the 総数. The source has no unknown-age column. Use `age_group <> '総数'` when you add up the population by age
+    - The source suppresses, in principle, towns with 1 to 3 households by setting every value to 0. The rows of such a town have 0 population, so the sum of the towns is smaller than the city population
+    - Spaces are removed and digits are half-width in town names
+    - Whether foreign nationals are included is not stated in the source and is unconfirmed
+topics:
+  - 千葉県
+  - 柏市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（3 月末または 9 月末）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁の順番（1 から）。同じ町丁の総数と年齢階級の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 柏市の全国地方公共団体コードの上5桁（12217）
+  - name: city_and_county
+    title: 市区町村
+    description: 柏市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 大字・町丁の名前
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 80～84歳 の 5 歳階級（全角の「～」）/ 85歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 85歳以上 は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

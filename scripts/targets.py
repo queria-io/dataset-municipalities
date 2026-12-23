@@ -10,6 +10,7 @@ prefecture's sections when their names do not say the prefecture (山梨県 ymns
 by the organization that published them. An organization is a municipality when its id is
 an lg_code (with or without the check digit), or when its name is the municipality's name
 (in the prefecture, with the prefecture in front, or a name no other municipality has).
+On a prefecture's catalog, only an id that is the code of a municipality of the prefecture counts.
 A prefecture's bureaus (東京都福祉局) are the prefecture; its organizations are kept
 separated by | (some catalogs have spaces in their names).
 

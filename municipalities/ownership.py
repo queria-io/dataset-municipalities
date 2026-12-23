@@ -47,11 +47,22 @@ def _codes(value: str) -> frozenset[str]:
     return frozenset(c for c in candidates if c in _index()[1])
 
 
-def matches_file(code: str, url: str) -> bool:
+def _file_code(url: str) -> str:
     # CKAN package slugs and the standard file names encode the issuing body.
     name = unquote(url.partition("?")[0].partition("#")[0].rsplit("/", 1)[-1])
     owner = re.match(r"^(?:c)?([0-9]{6})(?:[_-]|[a-zA-Z])", name)
-    return not owner or owner[1] not in _index()[1] or owner[1] == code
+    return owner[1] if owner and owner[1] in _index()[1] else ""
+
+
+def matches_file(code: str, url: str) -> bool:
+    return _file_code(url) in ("", code)
+
+
+def names_neighbour(code: str, url: str) -> bool:
+    """The file is named with the code of another municipality of the same prefecture. A code of
+    another prefecture may be the specification's sample (011002) left in the name."""
+    owner = _file_code(url)
+    return owner not in ("", code) and owner[:2] == code[:2] and not registry.is_prefecture(owner)
 
 
 def matches_label(code: str, label: str) -> bool:

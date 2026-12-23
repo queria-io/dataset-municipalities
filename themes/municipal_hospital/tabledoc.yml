@@ -10,12 +10,16 @@ description:
     どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
     出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+
+    売木村の出典は三遠南信地域連携ビジョン推進会議の[病院](https://sena-opendata.jp/dataset/detail/11)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。
   en: |-
     A dataset that combines the "Medical Institution List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
     Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
+
+    Urugi Village data comes from [Hospitals](https://sena-opendata.jp/dataset/detail/11) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
@@ -23,6 +27,7 @@ topics:
 language: ja
 licenses:
 - CC-BY-4.0
+- CC-BY-2.1-JP
 schemas:
 - name: ods
   title:

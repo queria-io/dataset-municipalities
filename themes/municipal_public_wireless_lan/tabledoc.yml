@@ -10,12 +10,16 @@ description:
     どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
     出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+
+    このデータベースは以下の著作物を改変して利用しています。[県内公共施設での公衆無線LANサービス提供状況](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html)、新潟県、[クリエイティブ・コモンズ・ライセンス 表示 4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。Queriaが阿賀町の行を抽出し、列名を統一しました。
   en: |-
     A dataset that combines the "Public Wireless LAN Access Point List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
     Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
+
+    Queria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
