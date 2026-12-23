@@ -38,6 +38,7 @@ from municipalities import (
     observations,
     operation_changes,
     operation_signals,
+    ownership,
     parcel,
     private_home,
     published,
@@ -238,6 +239,14 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     source = listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed else find(m, item)
     if source is None:
         return None, None
+    mismatched_file = not (ownership.matches_file(m["lg_code"], source.url)
+                           and ownership.matches_file(m["lg_code"], source.resource_name))
+    if (not ownership.matches_file(m["lg_code"], source.page_url)
+            or not ownership.matches_label(m["lg_code"], source.package_title)
+            or (mismatched_file and ("ods_no" not in item or source.format not in catalog.READABLE))):
+        log.warning("%s %s: skipped a source belonging to another publisher", m["lg_code"], item["id"])
+        observations.reject_publisher()
+        return None, None
     observations.stage("download", source.url)
     if item.get("kind") == "parcel_map":
         if (issue := parcel.license_issue(source.license)) is not None:
@@ -307,20 +316,32 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         sheet = listed.get(m["lg_code"], {}).get("sheet")
         table = read.read(data, source.format, sheet=sheet) if sheet else read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+        if mismatched_file:
+            observations.reject_publisher()
+            return None, None
         if gsi_source and m["lg_code"] in listed:
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
-    if files is not None:
-        files[item["id"]] = ReadFile(source.format, data, table.rows)
     # A configured source can refine its own columns without affecting other sources.
     observations.stage("normalize")
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    rows = ownership.select_rows(m["lg_code"], table.rows, judge.find_header(table.rows, item["columns"]),
+                                 aliases, require_match=mismatched_file)
+    if rows is not table.rows:
+        log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(rows), len(table.rows))
+        if not rows:
+            observations.reject_publisher()
+            return None, None
+    elif files is not None:
+        # A preview or readability report on the entire regional file would
+        # attribute other publishers' records to this municipality.
+        files[item["id"]] = ReadFile(source.format, data, rows)
+    result = judge.judge(item, item["columns"], aliases, rows, m["lg_code"], source.modified, today)
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
@@ -375,8 +396,15 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     # Several organizations: the catalog is searched once and the packages kept by publisher
     packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
-    if catalog.kind(m["portal"]) == "site":
-        packages = catalog.owned_by(m["lg_code"], packages)
+    offered = [p for p in packages if p.resources]
+    scoped = [p for p in offered if not orgs[0] or not p.organization or p.organization in orgs]
+    packages = catalog.owned_by(m["lg_code"], scoped)
+    if not packages and "ods_no" in item and catalog.kind(m["portal"]) != "site":
+        # Some publishers reuse a template file name. The rows must independently
+        # identify the issuer before accepting a file named with a different code.
+        packages = catalog.owned_by(m["lg_code"], scoped, verify_rows=True)
+    if offered and not packages:
+        observations.reject_publisher()
     if registry.is_prefecture(m["lg_code"]):
         # A prefecture's files split by municipality (items.yml sources) are in the municipalities' datasets
         theirs = {s.get("page_url") for s in item.get("sources", [])}

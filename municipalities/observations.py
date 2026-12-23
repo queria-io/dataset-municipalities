@@ -41,6 +41,11 @@ def request_failure(url, error):
         check.emit("request_failed", url=url, error=error if isinstance(error, str) else reason(error))
 
 
+def reject_publisher():
+    if check := _current.get():
+        check.publisher_mismatch = True
+
+
 def page_unavailable():
     # Cached website misses must also make later items inconclusive.
     if check := _current.get():
@@ -91,6 +96,7 @@ class Check:
         self.stage = "discovery"
         self.url = ""
         self.failures = 0
+        self.publisher_mismatch = False
         self.outcome = None
         self.configured = {}
 
@@ -131,6 +137,10 @@ class Check:
                 stream.write(line + "\n")
 
     def finish(self, source, result, *, searched, item=None):
+        if not source and self.publisher_mismatch:
+            self.outcome = "failed"
+            self.emit("failed", error="publisher_mismatch")
+            return
         if not source:
             state = "incomplete" if self.failures else "not_found" if searched else "unchecked"
             self.outcome = state

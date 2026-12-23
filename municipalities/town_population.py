@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from urllib.parse import urlsplit
 
-from municipalities import catalog, judge, observations, read, site
+from municipalities import catalog, judge, observations, ownership, read, site
 
 
 @dataclass(frozen=True)
@@ -77,7 +77,7 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
     packages = catalog.packages(entry["portal"], entry["organization"], item)
     snapshots = []
-    for package in packages:
+    for package in catalog.owned_by(entry["lg_code"], packages):
         for resource in package.resources:
             if resource.format not in entry.get("resource_formats", ["CSV"]) or site.origin(resource.url) != site.origin(entry["portal"]):
                 continue
@@ -201,6 +201,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     if "total_row" not in entry and "population_parts" not in entry and not isinstance(fields["population"], list):
         raise ValueError(f"Population entry {entry['lg_code']} has neither a total row nor population parts")
     head, columns = locate(entry, rows, snapshot.source.url)
+    if ownership.select_rows(entry["lg_code"], rows, head, {}) is not rows:
+        raise ValueError("Population file contains records for another municipality")
     if pattern := entry.get("body_date_pattern"):
         preamble = " ".join(cell for row in rows[:head] for cell in row)
         body_entry = entry | {"reiwa": entry.get("body_reiwa", entry.get("reiwa"))}

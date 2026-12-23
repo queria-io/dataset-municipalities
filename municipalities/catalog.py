@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 
-from municipalities import observations, site
+from municipalities import observations, ownership, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
@@ -391,19 +391,24 @@ def _file_stem(url: str) -> str:
     return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
 
 
-# A file whose name starts with a local government code: <code>_<item>.csv, as the standard datasets name it
-OWNER = re.compile(r"^(\d{6})_")
-
-
-def owned_by(lg_code: str, packages: list[Package]) -> list[Package]:
-    """The packages without the files named with another local government's code. A shared portal
-    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them."""
-    def ours(r: Resource) -> bool:
-        owner = OWNER.match(_file_stem(r.url))
-        return not owner or owner[1] == lg_code
-
-    kept = (replace(p, resources=[r for r in p.resources if ours(r)]) for p in packages)
-    return [p for p in kept if p.resources]
+def owned_by(lg_code: str, packages: list[Package], *, verify_rows: bool = False) -> list[Package]:
+    """Filter each resource before choosing the best version, even on shared portals."""
+    kept = []
+    for package in packages:
+        if not (ownership.matches_label(lg_code, package.organization_name)
+                and ownership.matches_label(lg_code, package.title)
+                and ownership.matches_file(lg_code, package.page_url)):
+            continue
+        resources = [
+            r for r in package.resources
+            if ownership.matches_label(lg_code, r.name) and (
+                (ownership.matches_file(lg_code, r.url) and ownership.matches_file(lg_code, r.name))
+                or (verify_rows and r.format in READABLE)
+            )
+        ]
+        if resources:
+            kept.append(replace(package, resources=resources))
+    return kept
 
 
 def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
