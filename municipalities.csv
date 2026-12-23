@@ -311,7 +311,7 @@ lg_code,portal,portal_organization
 122076,https://opendata.pref.chiba.lg.jp,9
 122084,https://opendata.pref.chiba.lg.jp,10
 122114,site+https://www.city.narita.chiba.jp/shisei/index0711.html,
-122157,https://ckan.odp.jig.jp,jp-aichi-owariasahi
+122157,https://opendata.pref.chiba.lg.jp,15
 122165,https://opendata.pref.chiba.lg.jp,16
 122173,https://opendata.pref.chiba.lg.jp,188
 122181,site+https://www.city.katsuura.lg.jp/page/1520.html,
@@ -469,7 +469,7 @@ lg_code,portal,portal_organization
 203238,site+https://www.town.miyota.nagano.jp/category/data/150542.html,
 203629,site+https://www.town.fujimi.lg.jp/site/toukei/list16-710.html,
 203637,site+https://www.vill.hara.lg.jp/docs/3972.html,
-204030,https://datacatalogportal.dlp-kumamoto.jp/ckan,takamori_town
+204030,site+https://www.town.nagano-takamori.lg.jp/chosei/open-data/,
 205214,site+http://www.town.sakaki.nagano.jp/www/contents/1610687120249/index.html,
 210005,https://gifu-opendata.pref.gifu.lg.jp,30060|30030|30190|30090|30300|30170
 212016,https://gifu-opendata.pref.gifu.lg.jp,40010
@@ -791,13 +791,13 @@ lg_code,portal,portal_organization
 394246,site+https://www.pref.kochi.lg.jp/opendata/,
 394289,site+https://www.town.kuroshio.lg.jp/pb/cont/machi-opendate/26597,
 400009,https://data.bodik.jp,400009
-401005,https://gifu-opendata.pref.gifu.lg.jp,40100
+401005,https://data.bodik.jp,401005
 401307,https://odm.bodik.jp,401307
 402028,https://data.bodik.jp,402028
 402036,https://data.bodik.jp,402036
 402052,https://data.bodik.jp,402052
 402079,https://data.bodik.jp,402079
-402109,https://gifu-opendata.pref.gifu.lg.jp,40210
+402109,https://data.bodik.jp,402109
 402117,https://data.bodik.jp,402117
 402125,https://data.bodik.jp,402125
 402133,https://data.bodik.jp,402133
@@ -805,7 +805,7 @@ lg_code,portal,portal_organization
 402176,https://data.bodik.jp,402176
 402184,https://data.bodik.jp,402184
 402192,https://data.bodik.jp,402192
-402206,https://gifu-opendata.pref.gifu.lg.jp,40220
+402206,https://data.bodik.jp,402206
 402214,https://data.bodik.jp,402214
 402231,https://data.bodik.jp,402231
 402249,https://data.bodik.jp,402249
@@ -813,7 +813,7 @@ lg_code,portal,portal_organization
 402265,https://data.bodik.jp,402265
 402281,https://data.bodik.jp,402281
 402290,https://data.bodik.jp,402290
-402303,https://gifu-opendata.pref.gifu.lg.jp,40230
+402303,https://data.bodik.jp,402303
 402311,https://data.bodik.jp,403059
 403423,https://data.bodik.jp,403423
 403458,https://data.bodik.jp,403458
