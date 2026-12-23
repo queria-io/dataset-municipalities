@@ -7155,6 +7155,7 @@
     nameKana: 名称_カナ
     fullAddress: 所在地_連結表記
   sources:
+    - {"lg_code": "143219", "title": "公園データ一覧", "page_url": "https://www.pref.kanagawa.jp/docs/b8k/cnt/f536260/index.html", "url": "https://www.pref.kanagawa.jp/documents/28336/140007_park_20260708.csv", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-07-08", "aliases": {"所在地": "所在地_連結表記"}, "row_filter": {"column": "地方公共団体名", "value": "寒川町"}}
     - {"lg_code": "075647", "title": "役所情報", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200136.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "飯舘村"}}
     - {"lg_code": "075469", "title": "役所情報", "page_url": "https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html", "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/200136.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "modified": "2017-02-06", "aliases": {"自治体名": "地方公共団体名", "タイトル": "名称", "ふりがな": "名称_カナ", "地図緯度": "緯度", "地図経度": "経度", "住所": "所在地_連結表記"}, "row_filter": {"column": "自治体名", "value": "双葉町"}}
     - {"lg_code": "084433", "title": "公共施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1763", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14489", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-05-18"}
