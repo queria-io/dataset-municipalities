@@ -484,6 +484,14 @@ def source_state(results: list, previous: set[str] | None) -> str | None:
     return "checked" if complete else "partial"
 
 
+def require_sources(dataset: str, results: list, previous: set[str] | None) -> None:
+    """Stop when no file is found for a city whose last build had some. A catalog that does not answer
+    looks the same as one without files, and building would replace the published rows with nothing."""
+    if previous and all(source is None for _, source, _ in results):
+        raise SystemExit(f"{dataset}: no file found, but the last build had {len(previous)}. "
+                         "The published version is kept")
+
+
 def report_sources(helper: Path, state: str | None) -> None:
     if state is None:
         return
@@ -551,9 +559,10 @@ def main() -> None:
     log.info("%s: comparing source IDs with the previous build", dataset)
     helper = ROOT / "shared/scripts/dataset_event.py"
     observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
-    previous = audit_previous_ids(dataset, results, read_sources=observe)
+    previous = audit_previous_ids(dataset, results, read_sources=True)
     if observe:
         report_sources(helper, source_state(results, previous))
+    require_sources(dataset, results, previous)
     write_tables(m, results)
     log.info("%s: copying municipal notices", dataset)
     copy_notices(m["lg_code"])
