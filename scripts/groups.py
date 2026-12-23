@@ -79,6 +79,11 @@ def changed_directories(base: str) -> tuple[set[str], bool]:
     files = changed_files(base)
     dirs = {"/".join(f.split("/")[:2]) for f in files if f.startswith(("prefectures/", "cities/"))}
     codes = changed_codes(base, "catalogs.csv") | changed_codes(base, "names.csv")
+    for path in files:
+        if path in ("municipalities.csv", "rejected_sources.csv") or (
+            path.startswith("registrations/") and path.endswith(".csv")
+        ):
+            codes.update(changed_codes(base, path))
     names = {n["lg_code"]: n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv"))}
     dirs |= {f"cities/{names[c]}" for c in codes if c in names}
     return dirs, any(f.startswith("coverage/") for f in files)

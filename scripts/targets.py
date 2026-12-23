@@ -15,7 +15,7 @@ separated by | (some catalogs have spaces in their names).
 
 With --prefectures, only the prefectures are added.
 
-What was found is kept in build/targets/<host>.json; delete it to search the catalog again.
+What was found is kept in build/targets/verified/<host>.json; delete it to search the catalog again.
 """
 
 import csv
@@ -24,42 +24,42 @@ import json
 import re
 import sys
 import urllib.parse
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import catalog, judge, registry  # noqa: E402
+from municipalities import catalog, judge, ownership, registry  # noqa: E402
 from municipalities.registrations import read_registrations  # noqa: E402
 
 
 def matcher(prefecture: str | None):
     """A function from an organization's id and name to the lg_code it stands for, or None."""
-    # Every municipality, named or not: 愛知県安城市 is 安城市 even before it has a dataset name
-    names = registry.names()
-    codes = {n["lg_code"] for n in names}
-    in_pref = {n["name"]: n["lg_code"] for n in names if n["prefecture"] == prefecture}
-    full = {n["prefecture"] + n["name"]: n["lg_code"] for n in names}
-    once = Counter(n["name"] for n in names)
-    unique = {n["name"]: n["lg_code"] for n in names if once[n["name"]] == 1}
+    prefectures = {n["lg_code"]: n["prefecture"] for n in registry.names()}
 
     def match(organization: str, name: str) -> str | None:
-        if organization in codes:
+        # A catalog's internal number can coincidentally be a valid code in another
+        # prefecture. Resolve the complete label first, including county names.
+        label = catalog.normalize(name).strip()
+        parts = label.split("/")
+        candidates = ownership.name_codes(label, prefecture or "")
+        if not candidates:
+            region = parts[-2] if len(parts) > 1 else prefecture or ""
+            short = re.split(r"[ （(]", parts[-1].strip())[0]
+            candidates = ownership.name_codes(short, region)
+        if len(candidates) == 1:
+            return next(iter(candidates))
+        if candidates or re.search(r"[市町村区]$", label):
+            return None
+        if re.fullmatch(r"[0-9]{5}", organization):
+            if not prefecture:
+                return None
+            organization = judge.check_digit(organization)
+        if organization in prefectures and (not prefecture or prefectures[organization] == prefecture):
             return organization
-        if re.fullmatch(r"\d{5}", organization) and judge.check_digit(organization) in codes:
-            return judge.check_digit(organization)
-        name = catalog.normalize(name).strip()
-        bare = re.sub(r"^.{1,4}郡", "", name.split("/")[-1])
-        if name in full or bare in in_pref:
-            return full.get(name) or in_pref[bare]
-        # A longer name such as 相生市 ArcGIS Online: the municipality's name inside it,
-        # with its prefecture, or one that no other municipality shares
-        inside = {code for n, code in full.items() if n in name} or {
-            code for n, code in unique.items() if n in name
-        }
-        return inside.pop() if len(inside) == 1 else None
+        return None
 
     return match
 
@@ -88,6 +88,10 @@ def search(portal: str, prefecture: str | None, city: str | None, items: list[di
             code = city or match(org, packages[0].organization_name)
             if not code:
                 continue
+            if not registry.is_prefecture(code):
+                packages = catalog.owned_by(code, packages)
+                if not packages:
+                    continue
             entry = found.setdefault(code, {"organization": "", "found": {}})
             if not city and org not in entry["organization"].split("|"):
                 entry["organization"] = "|".join(o for o in [*entry["organization"].split("|"), org] if o)
@@ -106,11 +110,11 @@ def cache_of(portal: str) -> Path:
     url = portal.removeprefix(catalog.SITE)
     # One file per catalog; a website's open data pages each get their own
     name = urllib.parse.urlparse(url).netloc + (f"-{hashlib.sha1(url.encode()).hexdigest()[:8]}" if url != portal else "")
-    return ROOT / "build/targets" / f"{name}.json"
+    return ROOT / "build/targets/verified" / f"{name}.json"
 
 
 def found(portal: str, prefecture: str | None, city: str | None, own: str, items: list[dict]) -> dict:
-    """What search() finds in the catalog, kept in build/targets/<host>.json."""
+    """What search() finds in the catalog, kept in build/targets/verified/<host>.json."""
     cache = cache_of(portal)
     cache.parent.mkdir(parents=True, exist_ok=True)
     if not cache.exists():
