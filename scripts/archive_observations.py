@@ -13,14 +13,15 @@ from municipalities.observations import PREFIX  # noqa: E402
 FIELDS = {
     "check_id": "[a-f0-9]{32}", "lg_code": "[0-9]{6}", "item": "[a-z_]{1,64}",
     "url_sha256": "(?:[a-f0-9]{64})?", "error": "[a-zA-Z0-9_]{0,64}",
-    "state": "started|ready|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
+    "state": "started|ready|id_comparison|failed|request_failed|empty|incomplete|skipped|not_found|unchecked",
     "stage": "discovery|download|parse|normalize",
 }
+ID_FIELDS = {"idCompared", "idChanged", "idFormatOnly", "idBase"}
 COUNTS = ("issues", "fixed", "corrections", "counts", "configured")
 
 
 def valid(row):
-    if not isinstance(row, dict) or set(row) - {"breakdown"} != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
+    if not isinstance(row, dict) or set(row) - {"breakdown"} - ID_FIELDS != {*FIELDS, *COUNTS, "at", "elapsed_ms", "rows"}:
         return False
     if not all(isinstance(row[k], str) and re.fullmatch(pattern, row[k]) for k, pattern in FIELDS.items()):
         return False
@@ -28,6 +29,17 @@ def valid(row):
         datetime.fromisoformat(row["at"])
     except (TypeError, ValueError):
         return False
+    compared, changed, base = row.get("idCompared"), row.get("idChanged"), row.get("idBase")
+    formatted = row.get("idFormatOnly")
+    if row["state"] == "id_comparison" or any(v is not None for v in (compared, changed, formatted, base)):
+        if (row["state"] not in ("id_comparison", "ready")
+                or type(compared) is not int or type(changed) is not int or not 0 <= changed <= compared):
+            return False
+        if formatted is not None and (type(formatted) is not int or not 0 <= formatted <= changed):
+            return False
+        if base is not None and not (isinstance(base, str) and re.fullmatch(
+                "[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base)):
+            return False
     categories = row.get("breakdown", {})
     if (not isinstance(categories, dict)
             or categories.keys() - {"gsi", "code", "geo", "fixed_code", "fixed_geo"}

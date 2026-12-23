@@ -38,6 +38,7 @@ def test_compare_reports_id_changes_and_reused_ids_without_guessing():
         {"before_id": ("002",), "after_id": ("001",)},
     ]
     assert result["reassigned"] == 2
+    assert result["format_only"] == 0
     assert result["duplicate_id"] == 1
     assert result["missing_id"] == 1
     assert result["ambiguous_matches"] == 1
@@ -56,5 +57,16 @@ def test_compare_uses_the_exact_source_id_with_whitespace_only_treated_as_empty(
 
     result = compare(item, ("ID", "名称", "所在地_連結表記"), before, after)
 
+    assert result["format_only"] == 1
     assert result["changes"] == [{"before_id": (" 001 ",), "after_id": ("001",)}]
     assert result["missing_id"] == 1
+
+
+def test_compare_omits_hidden_names_and_counts_only_format_differences():
+    item = next(item for item in registry.items() if item["id"] == "aed")
+    before = [{"名称": name, "所在地_連結表記": "大通1丁目", "ID": f" ００{i} "}
+              for i, name in enumerate(("個人宅", "個人宅前", "施設A"), 1)]
+    after = [row | {"ID": str(i)} for i, row in enumerate(before, 1)]
+    result = compare(item, tuple(before[0]), before, after)
+    assert result["before_without_identity"] == result["after_without_identity"] == 2
+    assert result["compared"] == result["reassigned"] == result["format_only"] == 1

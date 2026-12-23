@@ -98,12 +98,15 @@ class Check:
             if key in entry:
                 self.configured[key] = 1
 
-    def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None, breakdown=None):
+    def emit(self, state, *, url="", error="", rows=0, issues=None, fixed=None, corrections=None, counts=None, breakdown=None,
+             id_compared=None, id_changed=None, id_format_only=None, id_base=None):
         record = dict(configured=self.configured, check_id=self.id, lg_code=self.code, item=self.item,
                       at=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
                       elapsed_ms=int((time.monotonic() - self.started) * 1000),
                       stage=self.stage, state=state, error=error, url_sha256=digest(url or self.url),
-                      rows=rows, issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
+                      rows=rows, idCompared=id_compared, idChanged=id_changed,
+                      idFormatOnly=id_format_only, idBase=id_base,
+                      issues=issues or {}, fixed=fixed or {}, corrections=corrections or {}, counts=counts or {})
         categories = dict(breakdown or {})
         try:
             if urlsplit(url or self.url).hostname == "hinanmap.gsi.go.jp":

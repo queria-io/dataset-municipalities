@@ -9,6 +9,7 @@ LABELS = {
     "renamed_column": "rename", "date_format": "date", "missing_column": "required",
     "number_format": "number", "rows_before_header": "head", "duplicate_row": "dup",
     "total_row": "sum", "latlng_swapped": "geo",
+    "national_key_missing_id": "idMissing", "national_key_duplicate_id": "idDuplicate",
 }
 TERMINAL = {"ready", "empty", "failed", "skipped"}
 
@@ -34,21 +35,49 @@ def update(previous, observations):
         key = code + "/" + row["item"]
         at = datetime.fromisoformat(row["at"]).astimezone(timezone.utc).isoformat(timespec="microseconds")
         order = [at, row["run_id"], row["attempt"], row["check_id"]]
-        if key in state and order <= state[key]["order"]:
-            continue
+        prior = state.get(key, {})
         breakdown = row.get("breakdown", {})
         # The digest also identifies the canonical GSI files in older logs.
         gsi = digest(f"https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/csv/{code[:5]}_2.csv")
-        if breakdown.get("gsi") or row["url_sha256"] == gsi:
-            state[key] = {"order": order}
+        excluded = breakdown.get("gsi") or row["url_sha256"] == gsi
+        # Count distinct comparison bases, not retries. A late job can change the
+        # history without replacing the latest result. No row or source ID is kept.
+        history = prior.get("comparisons", {})
+        base = row.get("idBase")
+        if base and not excluded and (base not in history or order > history[base][0]):
+            history = {**history, base: [order, bool(row.get("idChanged"))]}
+        if prior and order <= prior["order"]:
+            if history:
+                state[key] = prior | {"comparisons": history}
+            continue
+        current = {"order": order}
+        if history:
+            current["comparisons"] = history
+        if excluded:
+            state[key] = current
             continue
 
         targets = categories(row["issues"], breakdown)
         fixed = categories(row["fixed"], breakdown, "fixed_") & targets
         if row["state"] == "failed" and row["stage"] == "download" and row["error"] == "HTTP_404":
             targets.add("link")
-        state[key] = {"order": order, "targets": sorted(targets), "fixed": sorted(fixed)}
+        if row.get("idChanged"):
+            targets.add("idChanged")
+        state[key] = current | dict(targets=sorted(targets), fixed=sorted(fixed),
+                                    idCompared=row.get("idCompared"), idChanged=row.get("idChanged"),
+                                    idFormatOnly=row.get("idFormatOnly"), idBase=base)
     return state
+
+
+def streak(value):
+    if not value.get("idCompared") or not value.get("idBase"):
+        return None
+    count = 0
+    for _, changed in sorted(value["comparisons"].values(), reverse=True):
+        if not changed:
+            break
+        count += 1
+    return count
 
 
 def report(state):
@@ -58,5 +87,7 @@ def report(state):
             continue
         code, item = key.split("/")
         rows.append(dict(code=code, item=item, at=value["order"][0], targets=value["targets"],
-                         fixed=value["fixed"], failed404="link" in value["targets"]))
+                         fixed=value["fixed"], failed404="link" in value["targets"],
+                         idCompared=value.get("idCompared"), idChanged=value.get("idChanged"),
+                         idFormatOnly=value.get("idFormatOnly"), idStreak=streak(value)))
     return dict(version=1, updatedAt=max(v["order"][0] for v in state.values()), rows=rows)

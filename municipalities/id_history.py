@@ -1,8 +1,9 @@
 """Compare published identifiers for municipal records that can be matched one-to-one."""
 
+import unicodedata
 from collections import Counter, defaultdict
 
-from municipalities import national_keys, registry
+from municipalities import national_keys, private_home, registry
 
 
 def value(row, field):
@@ -20,6 +21,9 @@ def index_rows(item, fields, rows):
         if all(identifier):
             identifiers[identifier] += 1
         identity = national_keys.row_identity(item, row)
+        if any(private_home.HOME in part for part in identity):
+            unidentified += 1
+            continue
         if len(identity) >= 2 and all(identity[:2]):
             key = ("identity", identity)
         else:
@@ -34,6 +38,10 @@ def index_rows(item, fields, rows):
     return identifiers, by_identity, unidentified
 
 
+def normalized_id(parts):
+    return tuple(unicodedata.normalize("NFKC", part).strip().lstrip("0") for part in parts)
+
+
 def compare(item, columns, before, after):
     ids = national_keys.id_fields(item)
     if not ids:
@@ -41,7 +49,7 @@ def compare(item, columns, before, after):
     fields = tuple(field for field in columns if field not in ids)
     before_ids, old, old_unidentified = index_rows(item, fields, before)
     after_ids, new, new_unidentified = index_rows(item, fields, after)
-    totals = dict.fromkeys(("matched", "unchanged", "missing_id", "duplicate_id", "ambiguous_matches"), 0)
+    totals = dict.fromkeys(("matched", "unchanged", "missing_id", "duplicate_id", "ambiguous_matches", "format_only"), 0)
     changes = []
     for key in sorted(old.keys() & new.keys()):
         if len(old[key]) != 1 or len(new[key]) != 1:
@@ -56,6 +64,8 @@ def compare(item, columns, before, after):
         elif previous == current:
             totals["unchanged"] += 1
         else:
+            if normalized_id(previous) == normalized_id(current):
+                totals["format_only"] += 1
             changes.append({"before_id": previous, "after_id": current})
     totals["compared"] = totals["unchanged"] + len(changes)
     return {

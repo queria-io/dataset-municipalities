@@ -367,9 +367,21 @@ main の Apply では終了後に Archive municipal observations がその回の
 - 列名（rename）、団体コード（code）、緯度・経度（geo）、必須列（required）、日付（date）、数値（number）、見出し前の行（head）、重複行（dup）、合計行（sum）、配布先（link）を区別します。配布先は最終結果がファイル取得時のHTTP 404だった場合に限ります。`breakdown` にはコードと緯度・経度に分けた不足・空欄の判定数と補正済みの判定数、国土地理院経由の印を記録します。
 - 都道府県と国土地理院の配布ファイルは除きます。`report-index.json` に除外した項目の確認時刻も残すため、古い実行の保存が遅れても以前の指摘は復活しません。
 
+### IDの継続性
+
+空欄（`idMissing`）と重複（`idDuplicate`）は、元のIDを使えず全国キーを補った団体・項目を数えます。複数の列を組み合わせた識別子も含みます。IDの定義がない項目はこの数に含めません。
+
+`id_comparison` は、通常の取り込みで直前のテーブルを読めたときの照合記録です。開始・終了の記録と同じ `check_id` を付けます。団体別の履歴と全国集計には、対応する `ready` の行に照合結果を付けて保存します。
+
+- `idCompared` は、名称・所在地などで前後を一対一に照合でき、両方のIDが空欄でも重複でもない行数です。`idChanged` はこのうちIDが異なった行数です。照合を実行できなかったときは両方とも `null`、照合を実行しても比較できる行がないときは両方とも0になります。IDの実値は保存しません。
+- 名称や所在地などの照合項目に「個人宅」を含む行は除きます。
+- `idFormatOnly` は変更候補のうち、IDの各列をUnicodeのNFKCで正規化し、前後の空白と先頭の0を除くと一致した行数です。
+- 変更候補が1件以上あれば、全国集計の `targets` に `idChanged` を付けます。同名の施設の入れ替わりや配布元の変更でも差が出るため、振り直しとは断定しません。
+- 団体別履歴の `idBase` は、比較元の取り込みバージョン（`refs/heads/apply`）です。全国集計の `idStreak` は、比較元を特定できた団体・項目別の照合で、直近から何回続けてIDの変更候補を検出したかを示します。同じ比較元からの再試行は最新の1回だけ数えます。直近の比較元が不明、または比較できる行がない場合は `null` です。取り込みの結果が公開されたかどうかや、同じ施設のIDが何回変わったかはこの数からは分かりません。
+
 手元で対象の試行を集計する例です。
 
 ```bash
 git fetch origin municipal-observations
-git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed") | [.lg_code,.item,.state,.rows,.error,(.fixed|tojson)] | @csv'
+git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed" and .state != "id_comparison") | [.lg_code,.item,.state,.rows,.error,(.fixed|tojson)] | @csv'
 ```

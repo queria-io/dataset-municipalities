@@ -14,6 +14,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import subprocess
 import time
 import tempfile
@@ -424,7 +425,23 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False) -> set[str] | None:
+def comparison_base(work: str) -> str | None:
+    """Read only the immutable apply base. Do not persist the working path or remote."""
+    try:
+        status = json.loads(subprocess.check_output(
+            ["fdl", "status", work, "--json"], timeout=15, stderr=subprocess.DEVNULL))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    if not isinstance(status, dict) or status.get("ref") != "refs/heads/apply":
+        return None
+    base = status.get("base")
+    if isinstance(base, str) and re.fullmatch("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base):
+        return base
+    return None
+
+
+def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False,
+                       checks: dict[str, observations.Check] | None = None) -> set[str] | None:
     """Compare source IDs against the last build before dbt replaces the ODS tables."""
     work, data_path = os.environ.get("FDL_WORKING"), os.environ.get("FDL_DATA_PATH")
     if not work or not data_path or not Path(work).is_file():
@@ -433,6 +450,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                   if result is not None and result.rows and national_keys.id_fields(item)]
     if not candidates and not read_sources:
         return
+    base = comparison_base(work) if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
     tables = tuple(dict.fromkeys(table for item, _ in candidates for table in id_history.table_names(item)))
@@ -452,6 +470,9 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                 if not (previous := id_history.published_rows(con, "previous", item, available)):
                     continue
                 report = id_history.compare(item, (column["name"] for column in item["columns"]), previous, result.rows)
+                if checks and (check := checks.get(item["id"])):
+                    check.emit("id_comparison", id_compared=report["compared"],
+                               id_changed=report["reassigned"], id_format_only=report["format_only"], id_base=base)
                 level = logging.WARNING if report["reassigned"] else logging.INFO
                 log.log(level, "%s %s: source IDs compared=%d reassigned=%d missing=%d duplicate=%d ambiguous=%d",
                         dataset, item["id"], report["compared"], report["reassigned"], report["missing_id"],
@@ -502,7 +523,7 @@ def report_sources(helper: Path, state: str | None) -> None:
         log.warning("Could not report source check (%s)", error)
 
 
-def collect(dataset: str, m: dict) -> list:
+def collect(dataset: str, m: dict, *, checks: dict[str, observations.Check] | None = None) -> list:
     today = date.today()
     BUILD.mkdir(exist_ok=True)
     results = []
@@ -516,6 +537,8 @@ def collect(dataset: str, m: dict) -> list:
                         check.configure(entry)
                 source, result = judge_item(m, item, today, files)
                 check.finish(source, result, searched=bool(m.get("portal")))
+                if checks is not None:
+                    checks[item["id"]] = check
                 results.append((item, source, result))
 
     log.info("%s: scoring machine readability", dataset)
@@ -561,11 +584,12 @@ def write_tables(m: dict, results: list) -> None:
 def main() -> None:
     dataset = Path.cwd().name
     m = municipality(dataset)
-    results = collect(dataset, m)
+    checks = {}
+    results = collect(dataset, m, checks=checks)
     log.info("%s: comparing source IDs with the previous build", dataset)
     helper = ROOT / "shared/scripts/dataset_event.py"
     observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
-    previous = audit_previous_ids(dataset, results, read_sources=observe)
+    previous = audit_previous_ids(dataset, results, read_sources=observe, checks=checks)
     if observe:
         report_sources(helper, source_state(results, previous))
     write_tables(m, results)

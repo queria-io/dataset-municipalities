@@ -9,10 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import observation_report  # noqa: E402
-from scripts.archive_observations import valid  # noqa: E402
+from scripts.archive_observations import ID_FIELDS, valid  # noqa: E402
 
 LIMIT = 200
-EXCLUDED = {"started", "unchecked", "not_found"}
+EXCLUDED = {"started", "unchecked", "not_found", "id_comparison"}
 METADATA = {"run_id", "attempt", "revision", "at", "elapsed_ms", "check_id"}
 
 
@@ -52,14 +52,32 @@ def blob_entry(path, value):
     return f"100644 {blob}\t{path}\n"
 
 
-def stage_cities(lines):
+def checked_cities(lines):
+    # Comparisons run after all downloads. Keep early terminal records even on interruption.
     cities = defaultdict(list)
+    comparisons = {}
+    def identity(row):
+        return row["lg_code"], row["item"], row["check_id"]
+
     for line in lines:
         row = json.loads(line)
         validate(row)
-        if row["state"] not in EXCLUDED:
+        if row["state"] == "id_comparison":
+            comparisons[identity(row)] = {key: row.get(key) for key in ID_FIELDS}
+        elif row["state"] not in EXCLUDED:
             cities[row["lg_code"]].append(row)
 
+    for group in cities.values():
+        for row in group:
+            if row["state"] == "ready" and (comparison := comparisons.get(identity(row))):
+                if comparison["idCompared"] > row["rows"]:
+                    raise ValueError("More ID comparisons than current rows")
+                row.update(comparison)
+    return cities
+
+
+def stage_cities(lines):
+    cities = checked_cities(lines)
     cursor = "report-index.json"
     existing = set(subprocess.check_output(["git", "ls-files", "cities/", cursor], text=True).splitlines())
     previous = json.loads(subprocess.check_output(["git", "show", f":{cursor}"])) if cursor in existing else {}
