@@ -39,6 +39,13 @@ def _feature_service(url: str) -> bytes:
 
 
 def download(url: str, format: str = "") -> bytes:
+    observations.stage("download", url)
+    data = _download(url, format)
+    observations.stage("parse")
+    return data
+
+
+def _download(url: str, format: str) -> bytes:
     if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
         return _feature_service(url)
     if prefix := gsi_evacuation.municipality_prefix(url):
@@ -144,7 +151,6 @@ def _geojson(data: bytes) -> list[list[str]]:
 
 
 def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> Table:
-    observations.stage("parse")
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
