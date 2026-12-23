@@ -8480,7 +8480,36 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード}
+  source_attributions:
+    https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html: >-
+      このデータベースは以下の著作物を改変して利用しています。[県内公共施設での公衆無線LANサービス提供状況](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html)、新潟県、[クリエイティブ・コモンズ・ライセンス 表示 4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。Queriaが阿賀町の行を抽出し、列名を統一しました。
+  source_attributions_en:
+    https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html: >-
+      Queria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names.
   sources:
+    - lg_code: '153851'
+      title: 県内公共施設での公衆無線LANサービス提供状況
+      page_url: https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html
+      url: https://www.pref.niigata.lg.jp/uploaded/attachment/379607.csv
+      format: CSV
+      license: CC-BY-4.0
+      row_filter: {column: '①市町村コード', value: '153851'}
+      aliases:
+        ①市町村コード: 全国地方公共団体コード
+        ②都道府県名及び市町村名: 地方公共団体名
+        ③施設の名称: 名称
+        ④施設の名称_カナ: 名称_カナ
+        ⑤施設の名称_英語: 名称_英語
+        ⑥住所: 所在地_連結表記
+        ⑦方書: 建物名等(方書)
+        ⑧緯度: 緯度
+        ⑨経度: 経度
+        ⑩設置者: 設置者
+        ⑪電話番号: 電話番号
+        ⑫ＳＳＩＤ: SSID
+        ⑬提供エリア: 提供エリア
+        ⑭ＵＲＬ: URL
+        ⑰備考: 備考
     - {"lg_code": "084433", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=581", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14502", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-06-25"}
     - {"lg_code": "084425", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=39&odcode=629", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=1729", "format": "CSV", "license": "CC-BY-4.0", "modified": "2021-03-05"}
     - {"lg_code": "083097", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=35&odcode=564", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=1629", "format": "CSV", "license": "CC-BY-4.0", "modified": "2020-10-08"}
