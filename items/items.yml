@@ -1109,6 +1109,8 @@
     避難所名称: 名称
     市区町村コード: 全国地方公共団体コード
   sources:
+    - {"lg_code": "083640", "title": "大子町避難場所一覧", "page_url": "https://www.town.daigo.ibaraki.jp/opendata.php?mode=detail&code=5", "url": "https://www.town.daigo.ibaraki.jp/opendata_download.php?code=11", "format": "CSV", "license": "CC-BY-4.0", "modified": "2021-10-15"}
+    - {"lg_code": "015130", "title": "指定緊急避難場所【中頓別町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1260.html", "url": "https://www.harp.lg.jp/opendata/dataset/1260/resource/2139/%E6%8C%87%E5%AE%9A%E7%B7%8A%E6%80%A5%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80_%E4%B8%AD%E9%A0%93%E5%88%A5%E7%94%BA_2019_05.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "352071", "title": "【下松市】指定緊急避難場所・避難所一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_evacuation_space", "url": "https://yamaguchi-opendata.jp/ckan/dataset/918f9512-9982-42d8-9ba2-cd289defe037/resource/1044488a-982f-4512-a89b-b576abcbfa2f/download/352071_evacuation_space.csv", "format": "CSV", "license": "cc-by", "modified": "2026-09-14"}
     - {"lg_code": "172111", "title": "指定緊急避難場所一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172111_evacuation_space", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/232f7b98-392a-43db-8bbf-15b6be647bb1/resource/1f510d3d-719c-4b71-883a-8e5a09ee67b8/download/172111_evacuation_space.csv", "format": "CSV", "license": "cc-by", "modified": "2026-06-12"}
     - {"lg_code": "174637", "title": "指定緊急避難場所一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/174637_evacuation_space", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/67c39962-6f37-4d09-9d83-e71e21593ce3/resource/cf473dfd-5590-4306-a7b5-23930f39c4cc/download/17463703_evacuation_space.csv", "format": "CSV", "license": "cc-by", "modified": "2025-09-26"}
@@ -7131,6 +7133,8 @@
     nameKana: 名称_カナ
     fullAddress: 所在地_連結表記
   sources:
+    - {"lg_code": "143642", "title": "公立学校", "page_url": "https://www.town.yamakita.kanagawa.jp/0000004977.html", "url": "https://www.town.yamakita.kanagawa.jp/cmsfiles/contents/0000004/4977/gakkou.csv", "format": "CSV", "license": "CC-BY-4.0", "delimiter": "\t"}
+    - {"lg_code": "143634", "title": "公立小・中学校等一覧", "page_url": "https://town.matsuda.kanagawa.jp/soshiki/1/opendata.html", "url": "https://town.matsuda.kanagawa.jp/uploaded/attachment/12448.XLSX", "format": "XLSX", "license": "CC-BY-4.0"}
     - {"lg_code": "352152", "title": "【周南市】公共施設一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/eg-public_facility", "url": "https://yamaguchi-opendata.jp/ckan/dataset/e45f8d3c-94cb-4bae-b11d-8c4ebbabaeda/resource/371cd960-7485-4669-a63a-907943b3077f/download/352152_public_facility.csv", "format": "CSV", "license": "cc-by", "modified": "2024-07-18"}
     - {"lg_code": "352101", "title": "【光市】公共施設一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352101_gyouseikeiei001", "url": "https://yamaguchi-opendata.jp/ckan/dataset/a188292f-7f4b-4e3b-95f5-d399e982e8b3/resource/43a801fd-dd2e-41ac-97c4-d68893b3b3d3/download/352101_public_facility.csv", "format": "CSV", "license": "cc-by", "modified": "2025-03-27"}
     - {"lg_code": "352071", "title": "【下松市】公共施設一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_public_facility", "url": "https://yamaguchi-opendata.jp/ckan/dataset/bf5f69df-3d74-431f-9b47-7be54c9d2282/resource/7c9b0686-d1d6-4be2-a273-c89e504ad17a/download/352071_public_facility.csv", "format": "CSV", "license": "cc-by", "modified": "2025-11-25"}
@@ -7607,6 +7611,7 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 都道府県コード又は市区町村コード: 全国地方公共団体コード, 団体コード: 全国地方公共団体コード, localgov_code: 全国地方公共団体コード, カナ名称: 名称_カナ, 住所: 所在地_連結表記, 所在地: 所在地_連結表記, 住所・所在地: 所在地_連結表記, address: 所在地_連結表記, 種別: 文化財分類, 種類: 文化財分類, 区分: 文化財分類, category: 文化財分類, 種別１: 文化財分類, 指　定　種　類: 文化財分類, 所　在　地: 所在地_連結表記, 名　　　　称: 名称, 文化財名: 名称, 文化財名称: 名称, 指定名称: 名称, 指定区分: 文化財分類, 場所_住所: 所在地_連結表記, 住所（所在地）: 所在地_連結表記, 住所(所在地): 所在地_連結表記, 所   在   地: 所在地_連結表記, 場所_緯度: 緯度, 場所_経度: 経度, 所在地・指定地・伝承地: 所在地_連結表記, 所在地・指定地: 所在地_連結表記, 指定: 文化財分類, 住所（都道府県）: 所在地_都道府県, 住所（市区町村）: 所在地_市区町村, 住所（町名番地）: 所在地_町字, 文化財分類1: 文化財分類, 文化財分類2: 種類, 住所_連結標記: 所在地_連結表記, 住所_都道府県: 所在地_都道府県, 住所_市区町村: 所在地_市区町村, 住所_町字: 所在地_町字, 住所_番地以下: 所在地_番地以下, 文化財分類（別シート参照）: 文化財分類, 保護法(条例)による種別: 文化財分類, 所在: 所在地_連結表記, 施設名: 名称, 名　　称: 名称, 所在地（保管地）: 所在地_連結表記, 文化財所在地(管理者): 所在地_連結表記, 文化財所在地（管理者）: 所在地_連結表記, 文化財所在地: 所在地_連結表記, 名称及び員数: 名称, 名称(必須）: 名称, 文化財分類(必須）: 文化財分類, 文化財種別１: 文化財分類, "#property<-- プロパティの名前またはURI": 名称, obj_name: 名称, name: 名称, fullNameInKana: 名称_カナ, classification: 文化財分類, latitude: 緯度, longitude: 経度, pref: 所在地_都道府県, city: 所在地_市区町村, 文化財の名称: 名称, 所　　在　　地: 所在地_連結表記, 種　　類: 文化財分類, 区　　分: 文化財分類}
   sources:
+    - {"lg_code": "082279", "title": "文化財", "page_url": "https://www.city.chikusei.lg.jp/opendata.php?mode=detail&code=36", "url": "https://www.city.chikusei.lg.jp/opendata_download.php?code=85", "format": "CSV", "license": "CC-BY-4.0", "modified": "2020-03-06"}
     - {"lg_code": "352152", "title": "【周南市】文化財一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/eg-mydataset", "url": "https://yamaguchi-opendata.jp/ckan/dataset/6fae79a9-4a53-4d0d-8007-dcba2e63a96c/resource/5a71bcf0-2eb7-4b39-9df8-efad16f18d93/download/352152_cultural_property.csv", "format": "CSV", "license": "cc-by", "modified": "2024-03-28"}
     - {"lg_code": "352071", "title": "【下松市】文化財一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_cultural_property", "url": "https://yamaguchi-opendata.jp/ckan/dataset/1f4361ef-fc62-4ec2-8a8f-1164b7c15dd1/resource/de1fc885-778b-469a-9924-00cad52b9551/download/352071_cultural_property.csv", "format": "CSV", "license": "cc-by", "modified": "2023-12-13"}
     - {"lg_code": "172111", "title": "文化財一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172111_cultural_property", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/3f004a87-b659-45d7-86e3-4dc0775ebe2f/resource/d92a07c8-cf54-4a00-89d0-ff04de43ab9f/download/172111_cultural_property.xlsx", "format": "XLSX", "license": "cc-by", "modified": "2026-05-01"}
@@ -8473,6 +8478,7 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項}
   sources:
+    - {"lg_code": "092088", "title": "介護事業者一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=15", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=496", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-03-03"}
     - {"lg_code": "352071", "title": "【下松市】介護サービス事業所一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_care_service", "url": "https://yamaguchi-opendata.jp/ckan/dataset/c4e32af7-3e8c-48b5-ba2d-ed20e58a6587/resource/343a99c6-61a4-4bf2-930e-a4594d9ab988/download/352071_care_service.csv", "format": "CSV", "license": "cc-by", "modified": "2026-10-27"}
     - {"lg_code": "172111", "title": "介護サービス事業所一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172111_care_service", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/fec47d11-69c3-4906-b786-5a2a45e04758/resource/c81759b4-124c-422e-813f-edded4bd7dea/download/172111_care_service.csv", "format": "CSV", "license": "cc-by", "modified": "2026-07-03"}
     - {"lg_code": "172073", "title": "介護サービス事業所一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172073_care_service", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/edcd8793-604d-4db1-8ed0-b71f839bfac0/resource/66eea95c-4f48-4f19-a074-2058e0d5d2dc/download/kaigo_data.csv", "format": "CSV", "license": "cc-by", "modified": "2025-09-26"}
@@ -8513,6 +8519,7 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 団体名: 法人の名称, 利用可能曜日: 診療曜日, 開始時間: 診療開始時間, 終了時間: 診療終了時間, 利用可能日時特記事項: 診療日時特記事項}
   sources:
+    - {"lg_code": "015130", "title": "無床診療所【中頓別町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1278.html", "url": "https://www.harp.lg.jp/opendata/dataset/1278/resource/2152/%E7%84%A1%E5%BA%8A%E8%A8%BA%E7%99%82%E6%89%80_%E4%B8%AD%E9%A0%93%E5%88%A5%E7%94%BA.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"診療所名称": "名称", "所　在　地": "所在地_連結表記"}}
     - {"lg_code": "392090", "title": "医療機関一覧", "page_url": "https://www.city.tosashimizu.kochi.jp/kurashi/opendata/list.html", "url": "https://www.city.tosashimizu.kochi.jp/fs/4/1/6/8/4/0/_/Medical_Institution.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "352152", "title": "【周南市】医療機関一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/shunan_hospital", "url": "https://yamaguchi-opendata.jp/ckan/dataset/ab1a79dc-27ac-4583-b63c-3a8931a91393/resource/5298dd5b-d343-4670-a5f9-520536919bbb/download/352152_hospital.csv", "format": "CSV", "license": "cc-by", "modified": "2025-04-01"}
     - {"lg_code": "352063", "title": "【防府市】医療機関一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352063_hospital", "url": "https://yamaguchi-opendata.jp/ckan/dataset/a7b8105f-d54e-46b0-9b31-19976347852d/resource/7011d082-06b3-4510-9b38-eeac4ea3d958/download/10_352063_hospital.csv", "format": "CSV", "license": "cc-by", "modified": "2026-05-25"}
@@ -8745,6 +8752,8 @@
     名称（カナ）: 名称_カナ, 公営駐輪場_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 名称_通称: 施設通称, 所在地: 所在地_連結表記, 位置: 所在地_連結表記, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書,
     電話番号: 連絡先電話番号, 公営駐輪場_緯度: 緯度, 公営駐輪場_経度: 経度, 公営駐輪場_屋内外: 屋内外, 公営駐輪場_最大駐輪台数: 最大駐輪台数, 収容台数_自転車: 最大駐輪台数, 台数（台）: 最大駐輪台数, 収容台数: 最大駐輪台数,
     台数: 最大駐輪台数, 利用可能曜日: サービス曜日, 開始時間: 開始時刻, 終了時間: 終了時刻, 利用可能時間特記事項: 日時備考, 利用可能日時特記事項: 日時備考, 料金(基本): 料金, 料金(詳細): 料金備考}
+  sources:
+    - {"lg_code": "092088", "title": "公共駐輪場一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=43", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=474", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-03"}
 - id: polling_place
   dataset: municipal_polling_place
   ods_no: 27

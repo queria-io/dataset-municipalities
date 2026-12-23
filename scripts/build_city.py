@@ -292,17 +292,19 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # Read by people, not judged against the columns
         return source, judge.Result([judge.Issue("document_only", original=source.format)], names, [])
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
+    entry = listed.get(m["lg_code"], {})
     try:
         data = read.download(source.url, source.format)
-        entry = listed.get(m["lg_code"], {})
         if source.format == "HTML":
             table = read.read(data, source.format, html_header=entry["html_header"])
+        elif "delimiter" in entry:
+            table = read.read(data, source.format, delimiter=entry["delimiter"])
         elif sheet := entry.get("sheet"):
             table = read.read(data, source.format, sheet=sheet)
         else:
             table = read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
-        if (gsi_source or source.format == "HTML") and m["lg_code"] in listed:
+        if "delimiter" in entry or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
@@ -315,6 +317,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
     result = judge.judge(item, item["columns"], aliases, table.rows, m["lg_code"], source.modified, today)
+    if "delimiter" in entry and not result.rows:
+        raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
     if source.format == "HTML" and not result.rows:
         raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
