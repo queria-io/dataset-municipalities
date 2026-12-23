@@ -78,7 +78,9 @@ def main(names: list[str]) -> None:
     for m in targets:
         shape = shapes.get(m["lg_code"][:5])
         if shape is not None:
-            draw(shape).save(ROOT / f"cities/{m['dataset']}/cover.png", optimize=True)
+            cover = ROOT / f"cities/{m['dataset']}/cover.png"
+            cover.parent.mkdir(exist_ok=True)
+            draw(shape).save(cover, optimize=True)
     print(f"{len(targets) - len(missing)} 件を描いた")
     if missing:
         print(f"形が無い: {', '.join(missing)}")

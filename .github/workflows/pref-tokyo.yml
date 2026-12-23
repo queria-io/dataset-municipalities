@@ -24,6 +24,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       directory: prefectures/pref_tokyo
+      # dbt の設定と説明を書く
+      prepare: uv run python scripts/generate.py
       # abr-geocoder の依存の better-sqlite3 が Node 24 でビルドできないので版を固定する
       node_version: "22"
       timeout_minutes: 150

@@ -42,13 +42,16 @@ jobs:
           persist-credentials: false
           # push の前のコミットと比べて、変わった市区町村を選ぶ
           fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - id: cities
         env:
           CHANGED_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
           DIRECTORIES: ${{ inputs.directories }}
         run: |
           # 市区町村を 10 件ずつの組に。GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村は local に分ける
-          python3 scripts/groups.py >> "$GITHUB_OUTPUT"
+          uv run --frozen python scripts/groups.py >> "$GITHUB_OUTPUT"
 
   city:
     name: city-${{ matrix.key }}
@@ -68,6 +71,8 @@ jobs:
     # 共通の Apply が city_steps 入力に対応した後で、時間切れからの再開を有効にする。
     with:
       directory: ${{ matrix.group }}
+      # 市区町村ごとの dbt の設定と説明を書く
+      prepare: uv run python scripts/generate.py
       timeout_minutes: 180
       # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
       changed_directories: true
@@ -82,7 +87,7 @@ jobs:
     if: ${{ needs.plan.outputs.local != '' }}
     uses: queria-io/dataset-shared/.github/workflows/local-run.yml@main
     with:
-      reason: "GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村。各ディレクトリで shared/scripts/build-fdl.sh を流す: ${{ needs.plan.outputs.local }}"
+      reason: "GitHub の実行環境を断るカタログ（portals.csv の runner=local）の市区町村。uv run python scripts/generate.py を実行してから、各ディレクトリで shared/scripts/build-fdl.sh を流す: ${{ needs.plan.outputs.local }}"
     secrets:
       LOCAL_RUN_ISSUE_TOKEN: ${{ secrets.LOCAL_RUN_ISSUE_TOKEN }}
 
@@ -121,10 +126,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - id: remaining
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/resume_cities.py >> "$GITHUB_OUTPUT"
+        run: uv run --frozen python scripts/resume_cities.py >> "$GITHUB_OUTPUT"
 
   prepare:
     needs: resume-plan
