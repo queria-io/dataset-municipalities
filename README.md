@@ -403,3 +403,9 @@ main の Apply では終了後に Archive municipal observations がその回の
 git fetch origin municipal-observations
 git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(.state != "started" and .state != "request_failed" and .state != "id_comparison" and .state != "operations_comparison") | [.lg_code,.item,.state,.rows,.error,(.fixed|tojson)] | @csv'
 ```
+
+### 収録先の訂正
+
+組織番号が全国地方公共団体コードと偶然一致する場合があります。カタログの組織名を都道府県・郡名も含めて照合し、自治体ごとのファイルと広域のファイルを区別します。自治体の選択に問題があるときは `publisher_mismatch` を記録し、自治体への改善項目から外します。
+
+`rejected_sources.csv` には過去に誤った収録先に結び付けた団体コード・項目・配布URLを記録します。同じURLを正しい団体が使う場合は影響しません。広域ファイルの `mixed_rows` は分離前の行数で、その状態のままの過去データを全国集計に戻さないために使います。再取得時は原表の行を照合します。市区町村の再構築後にテーマと収録状況を更新し、収録先と行数を確認します。

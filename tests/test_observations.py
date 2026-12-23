@@ -389,3 +389,18 @@ def test_operational_labels_are_interpreted_only_where_applicable():
     assert check("aed", "failed", {}, stage="download", error="TimeoutError") == {"OP-07": 1}
     assert check("aed", "failed", {}, stage="discovery", error="HTTP_404") == {}
     assert check("aed", "failed", {}, stage="parse", error="HTTP_410") == {}
+
+
+def test_wrong_publisher_is_removed_from_city_history_and_national_cursor():
+    (code, item), sources = next(iter(observation_report.rejected().items()))
+    url, count = next(iter(sources.items()))
+    bad = archived(1, lg_code=code, item=item, url_sha256=observation_report.digest(url), rows=count or 1)
+    fresh = archived(2, lg_code=code, item=item)
+    assert index.recent([bad, fresh]) == [fresh]
+    state = observation_report.update({}, [bad])
+    assert not observation_report.report(state)["rows"]
+    new = observation_report.update(state, [fresh])
+    assert observation_report.report(new)["rows"]
+    assert observation_report.update(new, []) == new
+    legacy = {k: {f: v for f, v in row.items() if f != "publisherChecked"} for k, row in new.items()}
+    assert not observation_report.report(observation_report.update(legacy, []))["rows"]

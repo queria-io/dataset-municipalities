@@ -39,6 +39,7 @@ from municipalities import (
     operation_changes,
     operation_signals,
     ownership,
+    rejected_sources,
     parcel,
     private_home,
     published,
@@ -241,7 +242,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         return None, None
     mismatched_file = not (ownership.matches_file(m["lg_code"], source.url)
                            and ownership.matches_file(m["lg_code"], source.resource_name))
-    if (not ownership.matches_file(m["lg_code"], source.page_url)
+    if (rejected_sources.misassigned(m["lg_code"], item["id"], source.url, 0)
+            or not ownership.matches_file(m["lg_code"], source.page_url)
             or not ownership.matches_label(m["lg_code"], source.package_title)
             or (mismatched_file and ("ods_no" not in item or source.format not in catalog.READABLE))):
         log.warning("%s %s: skipped a source belonging to another publisher", m["lg_code"], item["id"])
@@ -474,9 +476,11 @@ def check_disappeared(con, checks):
     """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
     if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
         return
-    for item, url in con.execute('SELECT item, url FROM previous.checks.coverage WHERE "rows" > 0').fetchall():
+    for item, url, count in con.execute('SELECT item, url, "rows" FROM previous.checks.coverage WHERE "rows" > 0').fetchall():
         check = checks.get(item)
         if check is None or check.outcome not in ("empty", "not_found"):
+            continue
+        if rejected_sources.misassigned(check.code, item, url, count):
             continue
         if (url or "").startswith("https://hinanmap.gsi.go.jp/"):
             continue
@@ -515,6 +519,9 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                 if not (previous := id_history.published_rows(con, "previous", item, available)):
                     continue
                 check = checks.get(item["id"]) if checks else None
+                if check and any(rejected_sources.misassigned(check.code, item["id"], url, len(previous))
+                                 for url in id_history.source_urls(previous)):
+                    continue
                 if check:
                     operations = operation_changes.check(item, previous, result.rows,
                                                          after_url=source.url if source else None)

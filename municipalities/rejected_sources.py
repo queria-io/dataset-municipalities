@@ -45,8 +45,8 @@ def exclude_checks(con, folder, files):
         return
     con.execute("CREATE OR REPLACE TEMP TABLE rejected_checks (local_government_code VARCHAR, item VARCHAR)")
     con.executemany("INSERT INTO rejected_checks VALUES (?, ?)", sorted(keys))
-    for name in ("checks_coverage", "checks_issue", "checks_source", *files):
-        path = folder / f"{name}.parquet"
+    for name in ("coverage", "issue", "source", *files):
+        path = folder / f"checks_{name}.parquet"
         dest = path.with_suffix(".clean.parquet")
         con.execute("COPY (SELECT * FROM read_parquet(?) ANTI JOIN rejected_checks "
                     "USING (local_government_code, item)) TO ? (FORMAT parquet)", [str(path), str(dest)])

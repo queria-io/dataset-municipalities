@@ -41,7 +41,7 @@ def recent(rows):
     last = {}
     result = []
     for row in sorted(rows, key=order, reverse=True):
-        if not visible(row):
+        if not visible(row) or observation_report.wrong_source(row):
             continue
         content = {k: v for k, v in row.items() if k not in METADATA}
         if last.get(row["item"]) == content:
@@ -98,6 +98,9 @@ def stage_cities(lines):
     updates = []
     if current:
         updates.extend([blob_entry(cursor, current), blob_entry("report.json", observation_report.report(current))])
+    for code, _ in observation_report.rejected():
+        if f"cities/{code}.json" in existing:
+            cities.setdefault(code, [])
     for code, rows in cities.items():
         path = f"cities/{code}.json"
         if path in existing:

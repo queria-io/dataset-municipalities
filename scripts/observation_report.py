@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from municipalities.observations import digest
+from municipalities.rejected_sources import rejected
 
 LABELS = {
     "renamed_column": "rename", "date_format": "date", "missing_column": "required",
@@ -24,10 +25,20 @@ def categories(labels, breakdown, prefix=""):
     return found | {key for key in ("code", "geo") if breakdown.get(prefix + key)}
 
 
+def wrong_source(row):
+    sources = rejected().get((row["lg_code"], row["item"]), {})
+    return any(row["url_sha256"] == digest(url) and (not count or row["rows"] == count)
+               for url, count in sources.items())
+
+
 def update(previous, observations):
     # Keep an ordering key even for excluded sources. An older workflow may finish later.
     codes = municipality_codes()
-    state = {k: v for k, v in previous.items() if k[:6] in codes}
+    # The old cursor has no URL. Invalidate only affected pairs once, then
+    # retain checks made with publisher validation, including their ordering.
+    state = {k: v if tuple(k.split("/")) not in rejected() or v.get("publisherChecked")
+             else {"order": v["order"], "publisherChecked": True}
+             for k, v in previous.items() if k[:6] in codes}
     for row in observations:
         code = row["lg_code"]
         disappeared = row["state"] == "not_found" and row.get("operations", {}).get("OP-08")
@@ -40,7 +51,8 @@ def update(previous, observations):
         breakdown = row.get("breakdown", {})
         # The digest also identifies the canonical GSI files in older logs.
         gsi = digest(f"https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/csv/{code[:5]}_2.csv")
-        excluded = breakdown.get("gsi") or row["url_sha256"] == gsi
+        excluded = breakdown.get("gsi") or row["url_sha256"] == gsi or wrong_source(row)
+        excluded = excluded or row.get("error") == "publisher_mismatch"
         # Count distinct comparison bases, not retries. A late job can change the
         # history without replacing the latest result. No row or source ID is kept.
         # Legacy "comparisons" recorded any raw difference, including date corrections.
@@ -53,6 +65,8 @@ def update(previous, observations):
                 state[key] = prior | {"renumberings": history}
             continue
         current = {"order": order}
+        if (code, row["item"]) in rejected():
+            current["publisherChecked"] = True
         if history:
             current["renumberings"] = history
         if excluded:
