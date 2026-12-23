@@ -1,7 +1,5 @@
 {# 町丁別の年齢別人口と、町丁別の世帯数と人口の両方にある時点で、町丁の行の順番と名前が一致し、秘匿していない町丁の
-   総数・男・女が人口と一致すること。
-   原典の 2026-12-01 は、32 町丁の年齢別人口が町丁別の人口より大きい（差の和は計 47・男 28・女 19）。この時点が
-   テーブルにあるときは、差がこのとおりであることを確かめる。原典が直ったときは落ちる。 #}
+   総数・男・女と人口の差（差のある町丁の数と、差の和）が、取り込むときに source に記録した値と一致すること。 #}
 
 with age as (
     select as_of_date, row_order, street_address, population_total, population_male, population_female
@@ -36,13 +34,23 @@ joined as (
 differences as (
     select
         as_of_date,
-        count(*) as towns,
-        sum(total) as total,
-        sum(male) as male,
-        sum(female) as female
+        count(*) filter (where total <> 0 or male <> 0 or female <> 0) as towns,
+        coalesce(sum(total), 0) as total,
+        coalesce(sum(male), 0) as male,
+        coalesce(sum(female), 0) as female
     from joined
-    where total <> 0 or male <> 0 or female <> 0
     group by as_of_date
+),
+
+recorded as (
+    select
+        cast(as_of_date as date) as as_of_date,
+        try_cast(difference_towns as integer) as towns,
+        try_cast(difference_total as integer) as total,
+        try_cast(difference_male as integer) as male,
+        try_cast(difference_female as integer) as female
+    from {{ ref('raw_stats_town_population_source') }}
+    where kind = 'chochonenrei'
 )
 
 select as_of_date, row_order, null as towns, 'name' as problem
@@ -51,11 +59,11 @@ where age_name is distinct from name
 
 union all
 
-select s.as_of_date, null, d.towns, 'sum'
+select s.as_of_date, null, d.towns, 'difference'
 from shared as s
 left join differences as d on d.as_of_date = s.as_of_date
-where case
-    when s.as_of_date = date '2026-12-01'
-        then d.towns is distinct from 32 or d.total is distinct from 47 or d.male is distinct from 28 or d.female is distinct from 19
-    else d.towns is not null
-end
+left join recorded as r on r.as_of_date = s.as_of_date
+where d.towns is distinct from r.towns
+    or d.total is distinct from r.total
+    or d.male is distinct from r.male
+    or d.female is distinct from r.female

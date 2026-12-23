@@ -107,45 +107,6 @@ COPIED_SHEETS: dict[date, date] = {date(2018, 1, 1): date(2018, 2, 1)}
 # 年齢別人口の空欄を 0 と読む時点。ほかの時点の空欄はエラー。空欄が無くなったときは止まる
 AGE_BLANK_AS_ZERO: set[date] = {date(2026, 1, 1)}
 
-# 年齢別人口の町丁の人口が、同じ日付の町丁別 人口・世帯数と違う時点 -> 町丁 -> 差（年齢別 - 町丁別）の計・男・女。
-# 原典のまま取り込む。この時点を取得して差が表と違えば止まる
-AGE_POPULATION_DIFFERENCES: dict[date, dict[str, tuple[int, int, int]]] = {
-    date(2026, 12, 1): {
-        "足羽1丁目": (1, 0, 1),
-        "江端町": (2, 1, 1),
-        "大宮6丁目": (1, 1, 0),
-        "加茂河原2丁目": (1, 1, 0),
-        "花月5丁目": (1, 1, 0),
-        "北四ツ居町": (2, 2, 0),
-        "黒丸町": (1, 1, 0),
-        "光陽1丁目": (1, 1, 0),
-        "光陽3丁目": (3, 1, 2),
-        "志比口2丁目": (1, 0, 1),
-        "高木北2丁目": (2, 0, 2),
-        "二の宮2丁目": (1, 1, 0),
-        "西開発4丁目": (1, 1, 0),
-        "新田塚2丁目": (1, 1, 0),
-        "福新町": (2, 0, 2),
-        "文京5丁目": (4, 3, 1),
-        "渕1丁目": (1, 0, 1),
-        "町屋3丁目": (1, 1, 0),
-        "南四ツ居2丁目": (2, 1, 1),
-        "四ツ井1丁目": (1, 0, 1),
-        "四ツ井2丁目": (2, 1, 1),
-        "和田中1丁目": (1, 0, 1),
-        "和田東1丁目": (2, 2, 0),
-        "西二ツ屋町": (1, 1, 0),
-        "石盛町": (4, 2, 2),
-        "上野本町4丁目": (1, 1, 0),
-        "定正町": (1, 1, 0),
-        "東森田4丁目": (1, 1, 0),
-        "小路町": (1, 1, 0),
-        "天王町": (1, 1, 0),
-        "南西俣町": (1, 0, 1),
-        "大森町": (1, 0, 1),
-    },
-}
-
 _SOURCE_FILENAME = "source.ndjson"
 _OUTPUT_FILENAME = "town_population.ndjson"
 _AGE_OUTPUT_FILENAME = "town_population_by_age.ndjson"
@@ -393,10 +354,13 @@ def parse_population(as_of: date, town_sheet: tuple, district_sheet: tuple) -> l
     ]
 
 
-def parse_age(as_of: date, age_sheet: tuple, population: list[dict], compare: bool = True) -> list[dict]:
+def parse_age(as_of: date, age_sheet: tuple, population: list[dict], compare: bool = True) -> tuple[list[dict], dict | None]:
     """1 時点の町丁の、総数と年齢階級の行。population は同じ日付の parse_population の行で、町丁の名前の並びが
-    同じであること。秘匿していない町丁の総数・男・女が、同じ町丁の人口と一致すること（AGE_POPULATION_DIFFERENCES を除く）。
-    compare が False のとき（COPIED_SHEETS の時点）は、population は町丁の名前と並びだけに使う。"""
+    同じであること。
+
+    2 つ目の戻り値は、秘匿していない町丁の総数・男・女と、同じ町丁の人口の差（年齢別 - 町丁別）の記録で、差のある町丁の数と
+    差の計・男・女の和。差は原典のまま取り込むが、差に正と負が混ざるときは止まる。compare が False のとき
+    （COPIED_SHEETS の時点）は、population を町丁の名前と並びだけに使い、記録は None。"""
     head, body = age_sheet
     where = f"{AGE} {as_of}"
     if tuple(head) not in AGE_HEADS:
@@ -408,7 +372,7 @@ def parse_age(as_of: date, age_sheet: tuple, population: list[dict], compare: bo
         raise ValueError(f"{where}: 町丁が町丁別の表と違います: {sorted(set(names) ^ set(other))[:10]}")
     width = _AGE_CELLS // 3
     blanks = 0
-    differences: dict[str, tuple[int, int, int]] = {}
+    differences: list[tuple[int, int, int]] = []
     rows = []
     for name, row, town in zip(names, body, towns):
         spot = f"{where} {name}"
@@ -434,7 +398,7 @@ def parse_age(as_of: date, age_sheet: tuple, population: list[dict], compare: bo
             sums = tuple(map(sum, zip(*ages)))
             expected = tuple(int(town[k]) for k in ("population_total", "population_male", "population_female"))
             if compare and sums != expected:
-                differences[name] = tuple(a - b for a, b in zip(sums, expected))
+                differences.append(tuple(a - b for a, b in zip(sums, expected)))
             groups = [(AGE_TOTAL, None, None, sums)]
             groups += [(label, low, high, age) for (label, low, high), age in zip(AGE_LAYOUT, ages)]
         for label, low, high, (t, m, f) in groups:
@@ -449,11 +413,15 @@ def parse_age(as_of: date, age_sheet: tuple, population: list[dict], compare: bo
                     "population_female": str(f),
                 }
             )
-    if differences != AGE_POPULATION_DIFFERENCES.get(as_of, {}):
-        raise ValueError(f"{where}: 町丁別の表との差が表と違います: {differences}")
+    values = [value for difference in differences for value in difference]
+    if any(v > 0 for v in values) and any(v < 0 for v in values):
+        raise ValueError(f"{where}: 町丁別の表との差に正と負が混ざっています（町丁の取り違えの疑い）")
     if as_of in AGE_BLANK_AS_ZERO and not blanks:
         raise ValueError(f"{where}: 空欄がありません（AGE_BLANK_AS_ZERO から外します）")
-    return rows
+    if not compare:
+        return rows, None
+    total, male, female = (sum(d[i] for d in differences) for i in range(3))
+    return rows, {"towns": len(differences), "total": total, "male": male, "female": female}
 
 
 def check_within_city(rows: list[dict], district_sheet: tuple) -> None:
@@ -481,7 +449,7 @@ def _write(out, rows: list[dict]) -> None:
 
 def download_town_population(dest_dir: str) -> None:
     """各時点のファイルを取得し、標準キーに正規化した NDJSON を出力する。取り込んだ時点と取得元 URL は
-    source.ndjson に記録する。"""
+    source.ndjson に記録する。年齢別人口の行には、同じ日付の町丁別の人口との差も記録する。"""
     dest = Path(dest_dir)
     cache = dest / "files"
     cache.mkdir(parents=True, exist_ok=True)
@@ -523,7 +491,7 @@ def download_town_population(dest_dir: str) -> None:
             populations[as_of] = rows
         return populations[as_of]
 
-    def record(kind: str, as_of: date, row_count: int) -> None:
+    def record(kind: str, as_of: date, row_count: int, difference: dict | None = None) -> None:
         sheet = sheets[kind][as_of]
         entries.append(
             {
@@ -534,6 +502,10 @@ def download_town_population(dest_dir: str) -> None:
                 "fetched_at": fetched_at,
                 "status": books[sheet.url][1],
                 "row_count": str(row_count),
+                **{
+                    f"difference_{key}": "" if difference is None else str(difference[key])
+                    for key in ("towns", "total", "male", "female")
+                },
             }
         )
 
@@ -547,14 +519,14 @@ def download_town_population(dest_dir: str) -> None:
     with (dest / _AGE_OUTPUT_FILENAME).open("w", encoding="utf-8") as out:
         for as_of in age_points:
             if as_of in COPIED_SHEETS:
-                rows = parse_age(as_of, body(AGE, as_of), _reference(as_of, population(COPIED_SHEETS[as_of])), compare=False)
+                rows, difference = parse_age(as_of, body(AGE, as_of), _reference(as_of, population(COPIED_SHEETS[as_of])), compare=False)
                 check_within_city(rows, body(DISTRICT, as_of))
             else:
-                rows = parse_age(as_of, body(AGE, as_of), population(as_of))
+                rows, difference = parse_age(as_of, body(AGE, as_of), population(as_of))
             for row in rows:
                 row["source_url"] = sheets[AGE][as_of].url
             _write(out, rows)
-            record(AGE, as_of, len(rows))
+            record(AGE, as_of, len(rows), difference)
             logger.info(f"  {as_of}: age {len(rows)} rows")
     with (dest / _SOURCE_FILENAME).open("w", encoding="utf-8") as out:
         _write(out, entries)

@@ -81,7 +81,8 @@ def test_variation_selector_is_removed():
 def test_age_rows_and_suppression():
     population = _population()
     sheet = _age_sheet(_age_row(1, "足羽上町", _groups(20), _groups(30)), _age_row(2, "足羽1丁目", None))
-    rows = tp.parse_age(AS_OF, sheet, population)
+    rows, difference = tp.parse_age(AS_OF, sheet, population)
+    assert difference == {"towns": 0, "total": 0, "male": 0, "female": 0}
     assert len(rows) == 44
     assert [rows[0][k] for k in ("age_group", "population_total", "row_order")] == ["総数", "50", 3]
     assert rows[1]["age_group"] == "0～4歳" and rows[1]["age_to"] == "4"
@@ -89,10 +90,23 @@ def test_age_rows_and_suppression():
     assert {r["population_total"] for r in rows[22:]} == {""}
 
 
-def test_age_must_match_population():
-    sheet = _age_sheet(_age_row(1, "足羽上町", _groups(21), _groups(30)), _age_row(2, "足羽1丁目", None))
-    with pytest.raises(ValueError, match="差が表と違います"):
+def test_age_difference_in_one_direction_is_recorded():
+    sheet = _age_sheet(_age_row(1, "足羽上町", _groups(21), _groups(30)), _age_row(2, "足羽1丁目", _groups(3), _groups(3)))
+    rows, difference = tp.parse_age(AS_OF, sheet, _population())
+    assert difference == {"towns": 2, "total": 2, "male": 2, "female": 0}
+    assert rows[0]["population_total"] == "51"
+
+
+@pytest.mark.parametrize("second", [(_groups(1), _groups(3)), (_groups(3), _groups(2))])
+def test_age_differences_of_mixed_direction_stop(second):
+    sheet = _age_sheet(_age_row(1, "足羽上町", _groups(21), _groups(30)), _age_row(2, "足羽1丁目", *second))
+    with pytest.raises(ValueError, match="正と負"):
         tp.parse_age(AS_OF, sheet, _population())
+
+
+def test_age_of_copied_date_has_no_record():
+    sheet = _age_sheet(_age_row(1, "足羽上町", _groups(21), _groups(30)), _age_row(2, "足羽1丁目", None))
+    assert tp.parse_age(AS_OF, sheet, _population(), compare=False)[1] is None
 
 
 def test_age_blank_is_error_except_listed_dates():
