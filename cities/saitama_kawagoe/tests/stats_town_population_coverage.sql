@@ -1,6 +1,6 @@
 {# 町丁別の世帯数と人口が、各年の 1 月 1 日に最も近い時点（2013 年から。183 日以内）と最新の時点にあり、
-   どの時点も町丁の行があること。市の行は 1 行、地区の行は 11 以上あること。市と地区の行が無いのは、
-   自治体標準の「地域・年齢別人口」から取り込む 2025 年より後の 1 月 1 日だけ。2016-01-01 と 2021-01-01 が入っていること。 #}
+   どの時点も町丁の行があること。2025 年からの 1 月 1 日（自治体標準の「地域・年齢別人口」が原典）は町丁の行だけで、
+   ほかの時点は市の行が 1 行、地区の行が 11 以上あること。2016-01-01 と 2021-01-01 が入っていること。 #}
 
 with by_date as (
     select
@@ -41,10 +41,11 @@ union all
 select as_of_date, 'row types'
 from by_date
 where towns < 200
-    or not (
-        (cities = 1 and districts >= 11)
-        or (cities = 0 and districts = 0 and as_of_date >= date '2025-01-01' and month(as_of_date) = 1 and day(as_of_date) = 1)
-    )
+    or not case
+        when as_of_date >= date '2025-01-01' and month(as_of_date) = 1 and day(as_of_date) = 1
+            then cities = 0 and districts = 0
+        else cities = 1 and districts >= 11
+    end
 
 union all
 

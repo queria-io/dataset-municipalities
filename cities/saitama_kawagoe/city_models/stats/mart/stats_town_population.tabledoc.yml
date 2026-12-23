@@ -4,22 +4,24 @@ title:
   en: Households and population by town
 description:
   ja: |-
-    川越市の町字ごとの世帯数と男女別人口（住民基本台帳）です。各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の、市の合計・地区の合計・町丁のいずれかで、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、原典に記載がなく、未確認です。
+    川越市の町字ごとの世帯数と男女別人口（住民基本台帳）です。各年の 1 月 1 日と最新の時点の値です。1 行が 1 時点の、市の合計・地区の合計・町丁のいずれかで、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、原典に記載がなく、未確認です。
 
     - `row_type` は `市`、`地区`、`町丁` の 3 種類です。町丁の行の和が市の行と、地区ごとの町丁の行の和が地区の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
     - 行の順は、市の行、地区の行、その地区の町丁の行です。ある町丁の地区は、直前の地区の行です
     - 同じ名前の町丁が複数の地区に分かれて載ることがあり、別の行です。町全体の値は、時点と町丁の名前で足します
-    - 2025-01-01 は、町丁の行だけです（市と地区の行はありません）。地区に分かれる町は、市全体で 1 行です。性別不詳の人は含みません
-    - 2026 年の原典には性別不詳を人口に含む時点があり、その行は男と女の和が人口より少なくなります
+    - 原典は 3 種類で、どの時点がどれかは `source_url` で分かります
+    - 「地域・年齢別人口」から作る時点は町丁の行だけで、市と地区の行はありません。地区に分かれる町は市全体で 1 行で、人口が 0 の町丁の行はありません。性別不詳の人は含みません
+    - 町字別 XLSX から作る時点は、性別不詳を人口に含むことがあり、その行は男と女の和が人口より少なくなります
     - 町丁の名前は、脚注の印と空白を除き、数字を半角にそろえています。「ヶ」と「ケ」などの表記は原典のままです
   en: |-
-    The number of households and the population by sex of each town of Kawagoe City (resident register), at the point nearest to January 1 of each year and at the latest point. Each row is the city total, a district total or one town at one point in time, with the URL of the source file. Whether foreign nationals are included is not stated in the source and is unconfirmed.
+    The number of households and the population by sex of each town of Kawagoe City (resident register), at January 1 of each year and at the latest point. Each row is the city total, a district total or one town at one point in time, with the URL of the source file. Whether foreign nationals are included is not stated in the source and is unconfirmed.
 
     - `row_type` is `市` (city), `地区` (district) or `町丁` (town). The sum of the town rows equals the city row, and the sum of the town rows of a district equals the district row. Adding rows of different types counts the same people more than once, so choose one type
     - The rows are in the order: the city row, a district row and the town rows of the district. The district of a town is the preceding district row
     - A town with the same name can be split into several districts, and they are different rows. Add them by point and town name to get the whole town
-    - 2025-01-01 has town rows only (no city or district rows). A town split into districts is one row. People of unknown sex are not included
-    - Some points of the 2026 sources include people of unknown sex in the population, so male plus female is smaller than the population in those rows
+    - There are three kinds of source, and `source_url` shows which one a point comes from
+    - Points made from the population by area and age (「地域・年齢別人口」) have town rows only, with no city or district rows. A town split into districts is one row, and towns with no population have no row. People of unknown sex are not included
+    - Points made from the monthly XLSX by town can include people of unknown sex in the population, so male plus female is smaller than the population in those rows
     - Footnote marks and spaces are removed from town names and digits are half-width. Spellings such as 「ヶ」 and 「ケ」 are as in the source
 topics:
   - 埼玉県
@@ -36,7 +38,7 @@ columns:
     description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
   - name: as_of_date
     title: 現在日
-    description: 集計時点（各年の 1 月 1 日と、最新の月の 1 日）
+    description: 集計時点（各年の 1 月 1 日と、最新の時点の 1 日）
   - name: row_order
     title: 行番号
     description: その時点の行の順番（1 から）

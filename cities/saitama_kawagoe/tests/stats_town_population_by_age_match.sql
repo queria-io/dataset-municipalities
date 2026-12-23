@@ -1,6 +1,6 @@
 {# 町丁別の年齢別人口の総数が、同じ時点の世帯数・人口の町丁の値と、町丁の名前ごとに一致すること
    （世帯数・人口の表で地区に分かれる町丁は足す。「ヶ」と「ケ」は同じ名前とする）。
-   - 男と女は一致する。人口は、2024 年まで一致し、2025 年からの年齢別は性別不詳を含まないので世帯数・人口の表以下
+   - 人口・男・女が一致する
    - 年齢別に無い町丁は、人口が 0 #}
 
 with population as (
@@ -32,6 +32,5 @@ where coalesce(p.as_of_date, a.as_of_date) in (select as_of_date from ages)
         or (a.name is null and p.total <> 0)
         or a.male <> p.male
         or a.female <> p.female
-        or a.total > p.total
-        or (a.as_of_date < date '2025-01-01' and a.total <> p.total)
+        or a.total <> p.total
     )

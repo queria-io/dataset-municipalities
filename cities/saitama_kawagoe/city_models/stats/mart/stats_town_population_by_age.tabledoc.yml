@@ -4,22 +4,22 @@ title:
   en: Population by town and age
 description:
   ja: |-
-    川越市の町字ごとの年齢別・男女別人口（住民基本台帳）です。各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の 1 町丁の、総数または 1 つの年齢の区分で、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、原典に記載がなく、未確認です。
+    川越市の町字ごとの年齢別・男女別人口（住民基本台帳）です。各年の 1 月 1 日の値です。1 行が 1 時点の 1 町丁の、総数または 1 つの年齢の区分で、行ごとに出典のファイルの URL を持ちます。外国人を含むかは、原典に記載がなく、未確認です。
 
-    - 年齢の区分は時点で違います。2024 年までは `0歳` から `99歳` の 1 歳ごとと `100歳以上`、2025 年からは `0-4歳` から `80-84歳` の 5 歳階級と `85歳以上` です。時点をまたいで比べるときは、`age_from` で階級にまとめます
+    - 年齢の区分は原典で違います（どの原典かは `source_url` で分かります）。町字別・年齢別人口から作る時点は `0歳` から `99歳` の 1 歳ごとと `100歳以上`、「地域・年齢別人口」から作る時点は `0-4歳` から `80-84歳` の 5 歳階級と `85歳以上` です。時点をまたいで比べるときは、`age_from` で階級にまとめます
     - `row_type` は `町丁` だけです。市の値は町丁の行を足します。`age_group = '総数'` の行と年齢の区分の行を足すと二重になります
-    - 2025 年からの原典は性別不詳の人を含まないため、`town_population` の人口より少ないことがあります
+    - 「地域・年齢別人口」から作る時点は、性別不詳の人を含みません
     - 町は市全体で 1 行です。ただし 2013-01-01 と 2014-01-01 は、大字下松原が 2 つ、大字的場が 3 つのまとまりに分かれているので、時点と町丁の名前で足します
-    - 人口が 0 の町丁は、行がないことがあります
+    - 人口が 0 の町丁は、行がないことがあります。「地域・年齢別人口」から作る時点には、人口が 0 の町丁の行はありません
     - 町丁の名前の「ヶ」と「ケ」などの表記は原典のままで、`town_population` と違うことがあります
   en: |-
-    The population by age and sex of each town of Kawagoe City (resident register), at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file. Whether foreign nationals are included is not stated in the source and is unconfirmed.
+    The population by age and sex of each town of Kawagoe City (resident register), at January 1 of each year. Each row is the total or one age group of one town at one point in time, with the URL of the source file. Whether foreign nationals are included is not stated in the source and is unconfirmed.
 
-    - The age groups differ by point. Up to 2024 they are single years `0歳` to `99歳` and `100歳以上`; from 2025 they are five-year groups `0-4歳` to `80-84歳` and `85歳以上`. To compare across points, group by `age_from`
+    - The age groups differ by source (`source_url` shows which one). Points made from the population by town and age have single years `0歳` to `99歳` and `100歳以上`; points made from the population by area and age (「地域・年齢別人口」) have five-year groups `0-4歳` to `80-84歳` and `85歳以上`. To compare across points, group by `age_from`
     - `row_type` is `町丁` only. Add the town rows to get the city value. Adding the `総数` row and the age rows counts twice
-    - The sources from 2025 do not include people of unknown sex, so the value can be smaller than the population of `town_population`
+    - Points made from the population by area and age do not include people of unknown sex
     - A town is one block for the whole city, except that at 2013-01-01 and 2014-01-01 大字下松原 is in two blocks and 大字的場 in three, so add them by point and town name
-    - A town with no population can have no rows
+    - A town with no population can have no rows. Points made from the population by area and age have no rows for towns with no population
     - Spellings such as 「ヶ」 and 「ケ」 in town names are as in the source and can differ from `town_population`
 topics:
   - 埼玉県
@@ -55,7 +55,7 @@ columns:
     description: 町丁の名前
   - name: age_group
     title: 年齢の区分
-    description: 総数 / 0歳〜99歳・100歳以上（2024 年まで）/ 0-4歳〜80-84歳・85歳以上（2025 年から）
+    description: 総数 / 0歳〜99歳・100歳以上（町字別・年齢別人口）/ 0-4歳〜80-84歳・85歳以上（地域・年齢別人口）
   - name: age_from
     title: 年齢の下限
     description: 年齢の下限（歳）。総数は NULL

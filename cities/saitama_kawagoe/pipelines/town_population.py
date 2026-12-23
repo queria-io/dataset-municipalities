@@ -10,8 +10,9 @@
 - 「地域・年齢別人口（令和N年1月1日現在）」（CSV。自治体標準オープンデータ）: 町ごとに 1 行で、世帯数と
   5 歳階級（85 歳以上まで）の男女別人口がある。地区と市の合計の行は無く、性別不詳の人は含まない。
 
-取り込む時点は、各年の 1 月 1 日に最も近い時点と最新の時点だけ（_select_points）。同じ時点が複数のファイルにあるときは、
-町字別の CSV、月ごとの XLSX、自治体標準の CSV の順に使う。型変換は dbt 側で行う。
+取り込む時点は、各年の 1 月 1 日と最新の時点だけ。公開した時点の値と行が後から変わらないように、1 月 1 日の時点の
+原典は年で決める: 2024 年までは町字別の CSV、2025 年からは自治体標準の CSV。月ごとの XLSX は、1 月以外の月の
+シートが最新の時点になるときにだけ使う（points）。型変換は dbt 側で行う。
 """
 
 import csv
@@ -45,6 +46,9 @@ STORAGE_HOST = re.compile(r"saitama-data[0-9]*\.s3\.ap-northeast-1\.amazonaws\.c
 YEARLY_DATASET = re.compile(r"【川越市】住民基本台帳人口(?:平成|令和)(?:元|\d+)年1月1日現在")
 MONTHLY_DATASET = "【川越市】人口統計"
 STANDARD_DATASET = "【川越市】地域・年齢別人口"
+
+# 1 月 1 日の時点を、町字別の CSV ではなく自治体標準の CSV から作る最初の年
+STANDARD_FROM = 2025
 
 CITY_CODE = "11201"
 CITY_NAME = "川越市"
@@ -311,9 +315,9 @@ def parse_standard(as_of: date, url: str, rows: list[list]) -> tuple[list[dict],
     return population, ages
 
 
-def cross_check(age_rows: list[dict], population_rows: list[dict], sexless_excluded: bool) -> None:
+def cross_check(age_rows: list[dict], population_rows: list[dict]) -> None:
     """同じ時点の年齢別人口の町ごとの総数が、世帯数・人口の表の町ごとの人口と一致すること（地区に分かれる町は足す）。
-    年齢別にない町は人口が 0。sexless_excluded は、年齢別が性別不詳の人を含まない（人口は世帯数の表以下）。"""
+    年齢別にない町は人口が 0。"""
 
     def by_town(rows: list[dict]) -> dict[str, list[int]]:
         found: dict[str, list[int]] = {}
@@ -326,16 +330,11 @@ def cross_check(age_rows: list[dict], population_rows: list[dict], sexless_exclu
         return found
 
     ages, towns = by_town(age_rows), by_town(population_rows)
-    differ = []
-    for name in sorted(set(ages) | set(towns)):
-        left, right = ages.get(name), towns.get(name)
-        if right is None:
-            differ.append(name)
-        elif left is None:
-            if right[0]:
-                differ.append(name)
-        elif left[1:] != right[1:] or left[0] > right[0] or (not sexless_excluded and left[0] != right[0]):
-            differ.append(name)
+    differ = sorted(
+        name
+        for name in set(ages) | set(towns)
+        if name not in towns or ages.get(name, [0, 0, 0]) != towns[name]
+    )
     if differ:
         raise ValueError(f"{age_rows[0]['as_of_date']}: 年齢別人口と世帯数・人口が町ごとに合いません: {differ[:10]}")
 
@@ -424,16 +423,21 @@ def sheet_date(title: str) -> date:
     return date(2018 + int(match.group(1)), int(match.group(2)), 1)
 
 
-def _select_points(points) -> list[date]:
-    """各年の1月1日に最も近い時点（183日以内。同じ近さなら早いほう）と、最新の時点だけにする。"""
-    points = sorted(points)
-    selected = {points[-1]}
-    for year in range(points[0].year, points[-1].year + 2):
-        january = date(year, 1, 1)
-        nearest = min(points, key=lambda as_of: (abs((as_of - january).days), as_of))
-        if abs((nearest - january).days) <= 183:
-            selected.add(nearest)
-    return sorted(selected)
+def points(yearly, standard, months=()) -> dict[date, str]:
+    """取り込む時点 -> 原典（yearly: 町字別の CSV、standard: 自治体標準の CSV、monthly: 月ごとの XLSX）。
+
+    1 月 1 日の時点は、2024 年までは yearly、2025 年からは standard だけから作る。monthly は、1 月以外の月のうち
+    最新のシートが、どの 1 月 1 日の時点よりも新しいときに、その 1 時点だけを使う。1 月のシートは使わないので、
+    XLSX の最新が 1 月のシートで、その年の standard がまだ無いときは、最新の時点は前の年の 1 月 1 日になる。"""
+    wrong = sorted(d for d in [*yearly, *standard] if (d.month, d.day) != (1, 1))
+    if wrong:
+        raise ValueError(f"1 月 1 日ではない時点のファイルがあります: {wrong}")
+    selected = {d: "yearly" for d in yearly if d.year < STANDARD_FROM}
+    selected |= {d: "standard" for d in standard if d.year >= STANDARD_FROM}
+    latest = max((d for d in months if d.month != 1), default=None)
+    if latest and latest > max(selected):
+        selected[latest] = "monthly"
+    return dict(sorted(selected.items()))
 
 
 # ---- 取得 ----
@@ -573,9 +577,8 @@ def download_town_population(dest_dir: str) -> None:
 
     monthly_url, workbook = fetch(files["monthly"])
     sheets = _sheets(workbook)
-    population_dates = _select_points(set(files["pop"]) | set(sheets) | set(files["standard"]))
-    age_dates = _select_points(set(files["age"]) | set(files["standard"]))
-
+    population_points = points(files["pop"], files["standard"], sheets)
+    age_points = points(files["age"], files["standard"])
     population: list[dict] = []
     ages: list[dict] = []
     entries: list[dict] = []
@@ -595,12 +598,12 @@ def download_town_population(dest_dir: str) -> None:
         )
 
     by_date: dict[date, list[dict]] = {}
-    for as_of in population_dates:
-        if as_of in files["pop"]:
+    for as_of, origin in population_points.items():
+        if origin == "yearly":
             number = files["pop"][as_of]
             url, data = fetch(number)
             rows = parse_district_table(as_of, url, _csv_rows(data))
-        elif as_of in sheets:
+        elif origin == "monthly":
             number = files["monthly"]
             rows = parse_district_table(as_of, monthly_url, sheets[as_of])
         else:
@@ -610,24 +613,23 @@ def download_town_population(dest_dir: str) -> None:
         by_date[as_of] = rows
         population += rows
         source("population", as_of, number, len(rows))
-        logger.info(f"  {as_of}: population {len(rows)} rows")
+        logger.info(f"  {as_of}: population {len(rows)} rows ({origin})")
 
-    for as_of in age_dates:
-        standard = as_of not in files["age"]
-        number = files["standard" if standard else "age"][as_of]
+    for as_of, origin in age_points.items():
+        number = files["standard" if origin == "standard" else "age"][as_of]
         url, data = fetch(number)
-        if standard:
+        if origin == "standard":
             _, rows = parse_standard(as_of, url, _csv_rows(data))
         else:
             rows = parse_single_ages(as_of, url, _csv_rows(data))
         if as_of in by_date:
-            cross_check(rows, by_date[as_of], sexless_excluded=standard)
+            cross_check(rows, by_date[as_of])
         ages += rows
         source("age", as_of, number, len(rows))
-        logger.info(f"  {as_of}: age {len(rows)} rows")
+        logger.info(f"  {as_of}: age {len(rows)} rows ({origin})")
 
     _write(dest / _OUTPUT_FILENAME, population)
     _write(dest / _AGE_OUTPUT_FILENAME, ages)
     _write(dest / _SOURCE_FILENAME, entries)
-    logger.info(f"  town_population: {len(population)} rows / {len(population_dates)} points")
-    logger.info(f"  town_population_by_age: {len(ages)} rows / {len(age_dates)} points")
+    logger.info(f"  town_population: {len(population)} rows / {len(population_points)} points")
+    logger.info(f"  town_population_by_age: {len(ages)} rows / {len(age_points)} points")

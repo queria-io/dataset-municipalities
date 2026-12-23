@@ -118,13 +118,11 @@ def test_standard_stops():
 
 def test_cross_check():
     population, ages = tp.parse_standard(date(2025, 1, 1), URL, _standard())
-    tp.cross_check(ages, population, sexless_excluded=False)
-    more = [dict(population[0], population_total="4")]
-    tp.cross_check(ages, more, sexless_excluded=True)
+    tp.cross_check(ages, population)
     with pytest.raises(ValueError, match="町ごとに合いません"):
-        tp.cross_check(ages, more, sexless_excluded=False)
+        tp.cross_check(ages, [dict(population[0], population_total="4")])
     with pytest.raises(ValueError, match="町ごとに合いません"):
-        tp.cross_check(ages, [], sexless_excluded=True)
+        tp.cross_check(ages, [])
 
 
 def test_license_and_terms():
@@ -166,12 +164,32 @@ def test_listing_prefers_corrected_and_utf8():
     assert found["standard"] == {date(2020, 1, 1): 7}
 
 
-def test_sheet_date_and_points():
+def _jan(*years):
+    return {date(y, 1, 1): y for y in years}
+
+
+def test_sheet_date():
     assert tp.sheet_date("R8.2") == date(2026, 2, 1)
     with pytest.raises(ValueError):
         tp.sheet_date("Sheet1")
-    points = [date(2025, 1, 1), date(2026, 1, 1), date(2026, 2, 1), date(2026, 3, 1)]
-    assert tp._select_points(points) == [date(2025, 1, 1), date(2026, 1, 1), date(2026, 3, 1)]
+
+
+def test_points_fix_the_source_of_january():
+    yearly, standard = _jan(2023, 2024, 2025), _jan(2023, 2024, 2025, 2026)
+    months = [date(2026, 1, 1), date(2026, 2, 1), date(2026, 3, 1)]
+    january = {
+        date(2023, 1, 1): "yearly",
+        date(2024, 1, 1): "yearly",
+        date(2025, 1, 1): "standard",
+        date(2026, 1, 1): "standard",
+    }
+    assert tp.points(yearly, standard, months) == {**january, date(2026, 3, 1): "monthly"}
+    # XLSX が翌年の 1 月のシートだけになっても、1 月 1 日の時点は変わらない
+    assert tp.points(yearly, standard, [date(2027, 1, 1)]) == january
+    # その年の自治体標準の CSV が出ると、古い XLSX の月は使わない
+    assert tp.points(yearly, standard | _jan(2027), months) == {**january, date(2027, 1, 1): "standard"}
+    with pytest.raises(ValueError, match="1 月 1 日ではない"):
+        tp.points(yearly, {date(2026, 4, 1): 1})
 
 
 def test_names():
