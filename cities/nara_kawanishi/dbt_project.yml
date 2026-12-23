@@ -1,0 +1,29 @@
+# scripts/generate.py が書いたファイル
+name: "nara_kawanishi"
+version: "1.0.0"
+profile: "nara_kawanishi"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  nara_kawanishi:
+    +database: nara_kawanishi
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

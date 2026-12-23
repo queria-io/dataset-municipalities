@@ -1,0 +1,29 @@
+# scripts/generate.py が書いたファイル
+name: "hokkaido_taiki"
+version: "1.0.0"
+profile: "hokkaido_taiki"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  hokkaido_taiki:
+    +database: hokkaido_taiki
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    checks:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
