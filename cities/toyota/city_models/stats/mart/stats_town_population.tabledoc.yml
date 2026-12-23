@@ -11,7 +11,7 @@ description:
     - `丁目` は名前が「N丁目」で終わる行、`字` はそれ以外の行です。丁目・字の名前は町の名前で始まります。丁目・字の行を持たない町は、町の行 1 行だけです
     - `町名のみ` は、町の名前だけで丁目にも字にも入らない人口の行で、`大成町(町名のみ)` のような名前です。町に丁目・字の行が別にあるときだけ作ります。町に町名だけの行 1 行だけがあるときは、町の行 1 行です
     - 原典は人口が 0 の町丁字の行も持ち、このテーブルにもあります。秘匿はありません
-    - 町丁字の名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。外字の名前の一部と、2026 年 12 月 1 日の時点で原典の値が入れ替わっている 2 行は直してあります（README に対象と件数があります）
+    - 町丁字の名前は、空白を除き、数字を半角にそろえています。「ヶ」と「ケ」など、ほかの表記は原典のままです。名前の外字と、榊野町の 2 つの町丁字の値が原典で入れ替わっている時点は直してあります（世帯数は照合できません）。最新の時点のファイルに直せない原典の誤りがあるときは、ひとつ前の時点が最新です（README に決まりがあります）
     - 町丁字のコード（町字コード）は含みません。新しい形のファイルは町の合計の行が原典に無く、丁目・字の行の和を町の行にしています
   en: |-
     The "Households and Population by Town and Subarea" published by Toyota City. It has the number of households and the population by sex of each town and subarea, from June 2013 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total row of the city, a district or a town, or one chome or aza, at one point in time, with the URL of the source file. The source page does not state the basis (the resident register) or whether foreign nationals are included, and neither is confirmed.
@@ -21,7 +21,7 @@ description:
     - A `丁目` row has a name that ends with 「N丁目」, and a `字` row is any other row. The names of chome and aza start with the town name. A town without chome or aza rows is only one town row
     - `町名のみ` is the population that is in the town but in no chome or aza, with a name like `大成町(町名のみ)`. It is made only when the town has other chome or aza rows. When a town has only one town-name-only row, it is one town row
     - The source has the rows of towns and subareas with no population, and so does this table. There is no suppression
-    - Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. Some names with private-use characters, and 2 rows whose values are swapped in the source at December 1, 2026, have been corrected (the README has the targets and counts)
+    - Spaces are removed and digits are half-width in names. Other spellings, such as 「ヶ」 and 「ケ」, are as in the source. Private-use characters in names, and the values of two Sakakino-cho subareas at points where the source has them swapped, have been corrected (the household counts of the swapped rows cannot be verified). If the files of the latest point have a source error that cannot be corrected, the previous point is used as the latest (the README has the rules)
     - Town and subarea codes (町字コード) are not included. The files of the newer form have no town total row in the source, and the sum of the chome and aza rows is the town row
 topics:
   - 愛知県

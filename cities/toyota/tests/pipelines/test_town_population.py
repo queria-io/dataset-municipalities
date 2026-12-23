@@ -1,6 +1,7 @@
 """豊田市「町丁字別人口・世帯数」「町丁字別年齢別人口（各歳）」の取得処理のテスト。"""
 
 import io
+import json
 from datetime import date
 
 import openpyxl
@@ -111,8 +112,10 @@ def test_town_name_removes_spaces_and_makes_digits_half_width_but_keeps_other_sp
     assert _town_name("逢妻町　１丁目") == "逢妻町1丁目"
     assert _town_name("三ツ久保町") == "三ツ久保町"
     assert _town_name("鴛鴨町ヶ崎") == "鴛鴨町ヶ崎"
+    assert _town_name("折平町\ue6cd口") == "折平町柵口"
+    assert _town_name("白川町東\ue6d5畝") == "白川町東畈畝"
     with pytest.raises(ValueError):
-        _town_name("折平町\ue6cd口")
+        _town_name("折平町\ue000口")
     with pytest.raises(ValueError):
         _town_name("a\x00b")
 
@@ -225,49 +228,6 @@ def test_parse_population_reads_a_dash_as_zero():
             row[5] = "-"
     rows = parse_population(AS_OF, URL, _book({"s": sheet}))
     assert rows[-1]["population_male"] == "0"
-
-
-def test_parse_population_applies_the_value_swap_table_only_to_the_listed_pair(
-    monkeypatch,
-):
-    data = _districts(
-        {
-            "挙母地区": [
-                ("010001", "挙母町1丁目", _values(10, 4, 4)),
-                ("010002", "挙母町2丁目", _values(5, 2, 2)),
-            ]
-        }
-    )
-    book = _book({"s": _new_sheet(data)})
-    monkeypatch.setitem(
-        tp.POPULATION_VALUE_SWAPS, AS_OF, [("挙母町1丁目", "挙母町2丁目")]
-    )
-    rows = parse_population(AS_OF, URL, book)
-    by = {r["street_address"]: r["population_total"] for r in rows}
-    assert (by["挙母町1丁目"], by["挙母町2丁目"]) == ("5", "10")
-    monkeypatch.setitem(
-        tp.POPULATION_VALUE_SWAPS, AS_OF, [("挙母町1丁目", "挙母町3丁目")]
-    )
-    with pytest.raises(ValueError, match="入れ替え"):
-        parse_population(AS_OF, URL, book)
-
-
-def test_parse_population_applies_the_name_table_and_stops_when_the_target_is_gone(
-    monkeypatch,
-):
-    data = _districts({"挙母地区": [("010001", "挙母町\ue6cd口1丁目", _values(10, 4, 4))]})
-    book = _book({"s": _new_sheet(data)})
-    with pytest.raises(ValueError, match="読めない文字"):
-        parse_population(AS_OF, URL, book)
-    monkeypatch.setitem(
-        tp.POPULATION_NAME_CORRECTIONS, AS_OF, {"挙母町\ue6cd口1丁目": "挙母町柵口1丁目"}
-    )
-    parse_population(AS_OF, URL, book)
-    monkeypatch.setitem(
-        tp.POPULATION_NAME_CORRECTIONS, AS_OF, {"挙母町\ue6cd口9丁目": "挙母町柵口9丁目"}
-    )
-    with pytest.raises(ValueError):
-        parse_population(AS_OF, URL, book)
 
 
 def _old_blocks() -> tuple[list[tuple], list[tuple]]:
@@ -454,8 +414,8 @@ def test_parse_age_stops_when_a_town_is_missing_or_not_in_the_population_table()
     other["稲武地区"] = 4
     bad = _age_files(other)
     files[-1] = bad[-1]
-    # 値だけが違うときは、町丁字の名前は同じなので読める（総数の一致は SQL の検査で見る）
-    parse_age(AS_OF, files, population)
+    with pytest.raises(ValueError, match="値が人口の表と一致しません"):
+        parse_age(AS_OF, files, population)
 
 
 def test_parse_age_stops_when_the_age_sum_differs_from_the_total():
@@ -497,9 +457,7 @@ def test_parse_age_reads_only_the_first_block_of_a_listed_duplicated_district(
         parse_age(AS_OF, _age_files(COUNTS), population)
 
 
-def test_parse_age_applies_the_name_correction_table_only_to_the_listed_names(
-    monkeypatch,
-):
+def test_parse_age_corrects_the_listed_name_only_in_the_listed_direction(monkeypatch):
     population = _population_records(COUNTS)
     files = _age_files(COUNTS)
     d = "挙母地区"
@@ -513,13 +471,50 @@ def test_parse_age_applies_the_name_correction_table_only_to_the_listed_names(
     with pytest.raises(ValueError, match="町丁字が違います"):
         parse_age(AS_OF, files, population)
     monkeypatch.setitem(
-        tp.AGE_NAME_CORRECTIONS, AS_OF, {(d, "挙町1丁目"): "挙母町1丁目"}
+        tp.AGE_NAME_CORRECTIONS, (d, "挙町1丁目"), "挙母町1丁目"
     )
     assert len(parse_age(AS_OF, files, population)) == 12 * 102
-    monkeypatch.setitem(
-        tp.AGE_NAME_CORRECTIONS, AS_OF, {(d, "ないまち"): "挙母町1丁目"}
-    )
-    with pytest.raises(ValueError):
+    # 原典が直っていれば何もしない
+    assert len(parse_age(AS_OF, _age_files(COUNTS), population)) == 12 * 102
+
+
+PAIR = ("挙母町1丁目", "挙母町2丁目")
+
+
+def _pair_point(population: list[tuple], ages: list[int]) -> tuple[list[dict], list]:
+    """挙母地区に 2 つの丁目がある時点。population は丁目ごとの (人口, 男, 女, 世帯数)、ages は丁目ごとの年齢別の人口。"""
+    towns = {
+        d: [(f"{k:02d}0001", f"{_town(d)}1丁目", _values(10, 5, 4))]
+        for k, d in enumerate(DISTRICTS, 1)
+    }
+    towns["挙母地区"] = [
+        (f"01000{k}", name, values)
+        for k, (name, values) in enumerate(zip(PAIR, population), 1)
+    ]
+    records = parse_population(AS_OF, URL, _book({"s": _new_sheet(towns)}))
+    files = []
+    for k, d in enumerate(DISTRICTS, 1):
+        leaves = (
+            list(zip(PAIR, ages)) if d == "挙母地区" else [(f"{_town(d)}1丁目", 10)]
+        )
+        total = sum(n for _, n in leaves)
+        entities = [("00", "全市", 100), (f"{k:02d}", d, total), (f"{k:02d}0", _town(d), total)]
+        entities += [(f"{k:02d}000{i}", name, n) for i, (name, n) in enumerate(leaves, 1)]
+        files.append((f"https://example.test/s105_{k}.xlsx", _age_file(d, entities)))
+    return records, files
+
+
+def test_parse_age_swaps_the_listed_pair_only_when_the_values_are_crossed(monkeypatch):
+    monkeypatch.setattr(tp, "POPULATION_VALUE_SWAPS", [("挙母地区", *PAIR)])
+    values = [(10, 5, 5, 4), (6, 3, 3, 2)]
+    for ages, expected in (([10, 6], ["10", "6"]), ([6, 10], ["6", "10"])):
+        population, files = _pair_point(values, ages)
+        parse_age(AS_OF, files, population)
+        rows = [r for r in population if r["street_address"] in PAIR]
+        assert [r["population_total"] for r in rows] == expected
+        assert [r["household_total"] for r in rows] == (["4", "2"] if ages == [10, 6] else ["2", "4"])
+    population, files = _pair_point(values, [8, 8])
+    with pytest.raises(tp.NoFallbackError, match="一致しません"):
         parse_age(AS_OF, files, population)
 
 
@@ -544,3 +539,45 @@ def test_fetcher_retries_a_truncated_download(tmp_path, monkeypatch):
     )
     assert (status, len(calls)) == ("downloaded", 3)
     assert path.read_bytes() == good
+
+
+def _run_download(tmp_path, monkeypatch, broken: set[date]) -> list[dict]:
+    """3 時点の一覧で、broken の時点の読み取りが失敗するときの source.ndjson。"""
+    points = [date(2024, 1, 1), date(2024, 4, 1), date(2024, 5, 1)]
+    monkeypatch.setattr(tp, "month_pages", lambda: {p: f"page-{p}" for p in points})
+    monkeypatch.setattr(tp, "_text", lambda url: "")
+    monkeypatch.setattr(tp, "_check_page", lambda url, html: None)
+    monkeypatch.setattr(tp, "_check_page_date", lambda url, html, as_of: None)
+    monkeypatch.setattr(tp, "_page_files", lambda url, html: (f"{url}/m", [f"{url}/a"]))
+    (tmp_path / "x").write_bytes(b"")
+    monkeypatch.setattr(tp._Fetcher, "get", lambda self, item: (tmp_path / "x", "cached"))
+
+    def parse(as_of, url, data):
+        if as_of in broken:
+            raise ValueError("broken")
+        return [{"as_of_date": as_of.isoformat()}]
+
+    monkeypatch.setattr(tp, "parse_population", parse)
+    monkeypatch.setattr(tp, "parse_age", lambda as_of, files, population: [])
+    tp.download_town_population(str(tmp_path))
+    return [json.loads(line) for line in (tmp_path / "source.ndjson").read_text().splitlines()]
+
+
+def test_download_uses_the_previous_point_when_the_latest_has_a_source_error(
+    tmp_path, monkeypatch
+):
+    entries = _run_download(tmp_path, monkeypatch, {date(2024, 5, 1)})
+    used = [e["as_of_date"] for e in entries if e["kind"] == "population" and e["status"] != "skipped"]
+    assert used == ["2024-01-01", "2024-04-01"]
+    assert {(e["as_of_date"], e["reason"]) for e in entries if e["status"] == "skipped"} == {
+        ("2024-05-01", "broken")
+    }
+
+
+def test_download_stops_when_two_points_in_a_row_or_an_older_point_have_errors(
+    tmp_path, monkeypatch
+):
+    with pytest.raises(RuntimeError, match="ひとつ前"):
+        _run_download(tmp_path, monkeypatch, {date(2024, 4, 1), date(2024, 5, 1)})
+    with pytest.raises(ValueError, match="broken"):
+        _run_download(tmp_path, monkeypatch, {date(2024, 1, 1)})
