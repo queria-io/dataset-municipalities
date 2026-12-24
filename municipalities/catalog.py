@@ -92,7 +92,10 @@ def _terms(record):
     return tuple(dict.fromkeys(value.strip() for value in fields if isinstance(value, str) and value.strip()))
 
 
-# A catalog that refuses a client sending many requests answers 403 or 429 for a while
+# Seconds after the previous request to a host
+PAUSE = 2.0
+_last: dict[str, float] = {}
+# A 403 is an answer, so it is not asked again. A catalog may refuse a client that sent many requests
 RETRY_WAITS = (30, 60, 120, 240)
 # Hosts that did not answer through every retry. Their other files are tried once, without waiting
 _silent_hosts: set[str] = set()
@@ -104,6 +107,16 @@ def _reached(req: urllib.request.Request) -> str:
 
 
 def _fetch(url: str) -> bytes:
+    host = site.host(url)
+    if (rest := _last.get(host, -PAUSE) + PAUSE - time.monotonic()) > 0:
+        time.sleep(rest)
+    try:
+        return _attempts(url)
+    finally:
+        _last[host] = time.monotonic()
+
+
+def _attempts(url: str) -> bytes:
     for wait in RETRY_WAITS + (None,):
         # A new request each time: urllib counts the redirects on the request, and takes the fifth
         # try of a redirected URL for a redirect loop
@@ -113,7 +126,7 @@ def _fetch(url: str) -> bytes:
                 return r.read()
         except urllib.error.HTTPError as e:
             observations.request_failure(url, e)
-            if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
+            if wait is None or e.code not in (429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
         except IncompleteRead as e:
@@ -158,33 +171,35 @@ def normalize(text: str) -> str:
 # CKAN
 
 
-def search(
-    portal: str, organization: str, keyword: str, start: int = 0, plain: bool = False, field: str = "title"
-) -> list[dict]:
-    rows = 1000
-    q = urllib.parse.urlencode(
-        {
-            # Some catalogs rewrite q into a query of their own and refuse a field in it (409);
-            # those are searched by the keyword alone. The titles are matched afterwards anyway
-            "q": keyword if plain else f'{field}:"{keyword}"' if field == "title" else f"{field}:*{keyword}*",
-            # A catalog of one municipality has no organization to filter by
-            **({"fq": f'organization:"{organization}"'} if organization else {}),
-            "rows": rows,
-            "start": start,
-        }
-    )
-    try:
+@functools.cache
+def _ckan(portal: str, organization: str) -> tuple[Package, ...]:
+    """Every package of the organizations (separated by "|"), or of the whole catalog without one. Listed once, and the
+    items are matched to the list: a search for each item's words would send dozens of requests."""
+    names = " OR ".join(f'"{name}"' for name in organization.split("|"))
+    rows: list[dict] = []
+    while True:
+        # Some catalogs refuse a q they did not expect (409), so none is sent
+        q = urllib.parse.urlencode({
+            **({"fq": f"organization:({names})"} if organization else {}),
+            "sort": "metadata_modified desc, name asc", "rows": 1000, "start": len(rows),
+        })
         result = _get(f"{portal}/api/3/action/package_search?{q}")["result"]
-    except urllib.error.HTTPError as e:
-        if e.code != 409 or plain:
-            raise
-        return search(portal, organization, keyword, start, plain=True, field=field)
-    rest = search(portal, organization, keyword, start + rows, plain, field) if result["count"] > start + rows else []
-    return result["results"] + rest
+        rows += result["results"]
+        if not result["results"] or len(rows) >= result["count"]:
+            return tuple(_ckan_packages(portal, rows))
 
 
-def _ckan(portal: str, organization: str, keyword: str, field: str = "title") -> list[Package]:
-    return _ckan_packages(portal, search(portal, organization, keyword, field=field))
+def refuses(portal: str, error: Exception) -> bool:
+    """Whether a file was refused (403) because its catalog now refuses this client altogether."""
+    if getattr(error, "code", None) != 403 or site.host(portal) != site.host(getattr(error, "url", "") or ""):
+        return False
+    try:
+        _fetch(f"{portal}/api/3/action/package_search?rows=0" if kind(portal) == "ckan" else portal.removeprefix(SITE))
+    except urllib.error.HTTPError as answer:
+        return answer.code == 403
+    except OSError:
+        pass
+    return False
 
 
 def _extension(name: str) -> str:
@@ -590,7 +605,7 @@ def listing(portal: str, organization: str) -> list[Package]:
     found = {}
     for org in orgs:
         packages = {
-            "ckan": lambda: _ckan_packages(portal, search(portal, org, "*:*", plain=True)),
+            "ckan": lambda: _ckan(portal, org),
             "dataeye": lambda: dataeye_list(portal, org),
             "arcgis": lambda: _arcgis(portal, org, ""),
         }[source_kind]()
@@ -643,7 +658,9 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
     source_kind = kind(portal)
     slug = _slug(item)
     by_kind = {
-        "ckan": lambda k: _ckan(portal, organization, k),
+        # Among packages of the same day, the one whose title says little else than the word comes first
+        "ckan": lambda k: sorted((p for p in _ckan(portal, organization) if normalize(k) in normalize(p.title)),
+                                 key=lambda p: len(p.title)),
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
         "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k, item.get("shirasagi_publisher_id", "")),
@@ -655,7 +672,7 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
     }
     # A file named as the standard datasets name it, whatever the title of its package
     found = [_named(item, p) for p in (
-        _ckan(portal, organization, slug, field="res_url") if slug and source_kind == "ckan" else []
+        _ckan(portal, organization) if slug and source_kind == "ckan" else []
     )]
     named = {p.id: p for p in found if p and p.id not in titled}
     return list((titled | named).values())

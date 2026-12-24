@@ -316,7 +316,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                 raise ValueError("No parcel rows in the configured file")
             return source, result
         except Exception as e:
-            if entry or layout.get("point_layer") or layout.get("town_chiban_separator"):
+            if (entry or layout.get("point_layer") or layout.get("town_chiban_separator")
+                    or catalog.refuses(m.get("portal", ""), e)):
                 # A broken configured source must not replace the published parcel table.
                 log.error("%s: %s not read (%s)", item["id"], source.url, e)
                 raise
@@ -338,6 +339,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         else:
             table = read.read(data, source.format)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+        if catalog.refuses(m.get("portal", ""), e):
+            raise  # Every other file would be refused too. The published version is kept
         if mismatched_file:
             observations.reject_publisher()
             return None, None
@@ -423,8 +426,9 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     if not m["portal"]:
         return None
     orgs = m["portal_organization"].split("|")
-    # Several organizations: the catalog is searched once and the packages kept by publisher
-    packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
+    # Several organizations: CKAN lists them together; the others are searched once and the packages kept by publisher
+    together = len(orgs) == 1 or catalog.kind(m["portal"]) == "ckan"
+    packages = (catalog.packages(m["portal"], m["portal_organization"], item) if together else
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
     offered = [p for p in packages if p.resources]
     scoped = [p for p in offered if not orgs[0] or not p.organization or p.organization in orgs]
