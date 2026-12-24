@@ -8,7 +8,7 @@ ods:Shape a sh:NodeShape ;
   sh:property [ sh:path <https://example.org/ods/evacuation_space#全国地方公共団体コード> ; sh:name "全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
     [ sh:path <https://example.org/ods/evacuation_space#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/evacuation_space#名称> ; sh:name "名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/evacuation_space#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/evacuation_space#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/evacuation_space#名称_英字> ; sh:name "名称_英字" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/evacuation_space#所在地_全国地方公共団体コード> ; sh:name "所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
     [ sh:path <https://example.org/ods/evacuation_space#町字ID> ; sh:name "町字ID" ; sh:maxCount 1 ] ,

@@ -53,3 +53,12 @@ def test_check_digit_agrees_with_the_judge():
     rows = [GOOD | {"全国地方公共団体コード": c} for c in codes + wrong]
     assert shacl.check(ITEM, COLUMNS, rows) == {("全国地方公共団体コード", "check_digit", False): len(wrong)}
     assert shacl.validate_rdf(ITEM, COLUMNS, rows) == {("全国地方公共団体コード", "check_digit"): len(wrong)}
+
+
+def test_kana_may_hold_brackets_and_digits_but_not_half_width_kana_or_kanji():
+    def kinds(value):
+        return shacl.check(ITEM, COLUMNS, [GOOD | {"名称_カナ": value}])
+
+    assert kinds("コミュニティーバス（ヒガシグチ1447ゴウシャ）") == {}
+    assert kinds("ﾐｶｹﾞﾉﾓﾘ") == {("名称_カナ", "format", True): 1}
+    assert kinds("区役所") == {("名称_カナ", "format", False): 1}

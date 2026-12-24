@@ -117,7 +117,7 @@
   effect: aligned
 - code: empty_value
   text: 定義書で必須の「{column}」に、値のない行が {count} 件あります
-  fix: 「{column}」の空いている欄に値を入れる
+  fix: 「{column}」の値が分かる行に値を入れる（埋めるのが難しい行は、空欄のまま残す）
   fixable: false
   requirement: 項目の統一
   affects_stage: false

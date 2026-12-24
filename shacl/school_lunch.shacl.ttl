@@ -14,7 +14,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/school_lunch#学校所在地_行政区名> ; sh:name "学校所在地_行政区名" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/school_lunch#学校所在地_全国地方公共団体コード> ; sh:name "学校所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
     [ sh:path <https://example.org/ods/school_lunch#学校名称> ; sh:name "学校名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/school_lunch#学校名称_カナ> ; sh:name "学校名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校名称_カナ> ; sh:name "学校名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/school_lunch#対象学年> ; sh:name "対象学年" ; sh:maxCount 1 ; sh:minCount 1 ] ,
     [ sh:path <https://example.org/ods/school_lunch#レコードID> ; sh:name "レコードID" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]+$" ] ,
     [ sh:path <https://example.org/ods/school_lunch#提供年月日> ; sh:name "提供年月日" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,

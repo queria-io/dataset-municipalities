@@ -10,7 +10,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/tourism#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/tourism#地方公共団体名> ; sh:name "地方公共団体名" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/tourism#名称> ; sh:name "名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/tourism#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/tourism#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/tourism#名称_英語> ; sh:name "名称_英語" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/tourism#POIコード> ; sh:name "POIコード" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/tourism#所在地_全国地方公共団体コード> ; sh:name "所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
