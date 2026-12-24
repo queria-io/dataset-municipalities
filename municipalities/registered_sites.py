@@ -104,6 +104,11 @@ def corrections(path: Path = ROOT / "corrections.csv") -> list[dict]:
     return rows
 
 
+def withdrawn(path: Path = ROOT / "corrections.csv") -> set[tuple[str, str]]:
+    """The lg_code and URL of the sites the corrections take out of the result."""
+    return {(row["lg_code"], row["url"]) for row in corrections(path) if row["action"] in {"exclude", "move"}}
+
+
 def _corrected(sites: list[dict], fixes: list[dict]) -> tuple[list[dict], dict]:
     """The sites after the corrections, each URL once and added ones last, and how many
     were removed, moved and added. A site moved to one already there counts as removed."""

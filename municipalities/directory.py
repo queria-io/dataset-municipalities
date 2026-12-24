@@ -4,38 +4,92 @@ import csv
 import json
 import os
 from collections import defaultdict
+from dataclasses import astuple, fields
 from datetime import date
 from pathlib import Path
 
 import duckdb
 
-from municipalities import discovery, registered_sites, registry
+from municipalities import discovery, registered_sites, registry, site_survey
 from municipalities.registered_sites import http_url
+from municipalities.site_survey import Site
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "coverage" / "reference"
+OFFICIAL_SITES = os.environ.get(
+    "OFFICIAL_SITES", "ducklake:https://data.queria.io/datasets/queria/official_sites/metadata.db"
+)
+# When catalogs.csv was written
+FIRST_SURVEY = "2026-12-08"
+SITE_COLUMNS = [f.name for f in fields(Site)]
 
 
-def directory_rows(names: list[dict], registered: dict[str, dict], catalogs: list[dict]):
-    catalogs_by_code = defaultdict(list)
-    for row in catalogs:
-        if http_url(row["url"]):
-            catalogs_by_code[row["lg_code"]].append(row)
+def first_survey() -> list[Site]:
+    """The sites of catalogs.csv, where the monthly survey starts from."""
+    with (ROOT / "catalogs.csv").open(encoding="utf-8", newline="") as source:
+        rows = [row for row in csv.DictReader(source) if http_url(row["url"])]
+    return [
+        Site(row["lg_code"], row["url"], row["title"], None, row["via"], "no_response", FIRST_SURVEY, None, FIRST_SURVEY)
+        if row["kind"] == "unreachable" else
+        Site(row["lg_code"], row["url"], row["title"], row["kind"], row["via"], "open",
+             FIRST_SURVEY, FIRST_SURVEY, FIRST_SURVEY)
+        for row in rows
+    ]
+
+
+def previous_sites(con: duckdb.DuckDBPyConnection) -> list[Site]:
+    """The sites of the published version, or of catalogs.csv before the first monthly survey,
+    without those corrections.csv takes out."""
+    names = ["local_government_code", *SITE_COLUMNS[1:]]
+    columns = ", ".join(f"{name}::VARCHAR" if name.endswith("_on") else name for name in names)
+    published = [Site(*row) for row in previous_rows(con, "publication_sites", columns)]
+    withdrawn = registered_sites.withdrawn()
+    return [row for row in published or first_survey() if (row.lg_code, row.url) not in withdrawn]
+
+
+def official_sites(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
+    con.execute(f"ATTACH '{OFFICIAL_SITES}' AS official_sites (READ_ONLY)")
+    try:
+        return dict(con.execute("""
+            SELECT local_government_code, website_url FROM official_sites.websites.official_sites
+            WHERE organization_type != 'ward' AND website_url IS NOT NULL
+        """).fetchall())
+    finally:
+        con.execute("DETACH official_sites")
+
+
+def survey(con: duckdb.DuckDBPyConnection, names: list[dict], registered: dict[str, dict],
+           previous: list[Site]) -> list[Site]:
+    """The sites after checking the known ones and looking for new ones."""
+    seeds: dict[str, dict[str, tuple[str, str]]] = {name["lg_code"]: {} for name in names}
+    for row in previous:
+        if row.lg_code in seeds:
+            seeds[row.lg_code][row.url] = row.title, row.found_from
+    for code, known in seeds.items():
+        for site in registered.get(code, {}).get("sites", []):
+            known.setdefault(site["url"], (site["name"], "list"))
+    withdrawn = registered_sites.withdrawn()
+    found = site_survey.refresh(seeds, official_sites(con), previous, date.today().isoformat())
+    return [row for row in found if (row.lg_code, row.url) not in withdrawn]
+
+
+def directory_rows(names: list[dict], registered: dict[str, dict], surveyed: list[Site]):
+    """A site is shown once it has opened, until its page or host is gone. A refusal or no answer
+    can be on our side, so it does not take away a site that opened before."""
+    by_code = defaultdict(list)
+    for row in surveyed:
+        by_code[row.lg_code].append(row)
 
     for name in names:
         code = name["lg_code"]
         original = registered.get(code, {})
-        surveyed = catalogs_by_code[code]
-        unreachable = {row["url"] for row in surveyed if row["kind"] == "unreachable"}
-        sites = {}
-        for row in surveyed:
-            if row["kind"] != "unreachable":
-                sites.setdefault(row["url"], {"url": row["url"], "name": row["title"]})
+        shown = [row for row in by_code[code] if row.last_opened_on and row.status != "not_found"]
+        unreachable = {row.url for row in by_code[code]} - {row.url for row in shown}
+        sites = {row.url: {"url": row.url, "name": row.title} for row in shown}
         for site in original.get("sites", []):
             if http_url(site["url"]) and site["url"] not in unreachable:
                 sites.setdefault(site["url"], site)
-        # Reachable entries win when another survey classified the same URL differently.
-        dead_site_count = max(original.get("deadSiteCount", 0), len(unreachable - sites.keys()))
+        dead_site_count = original.get("deadSiteCount", 0) + len(unreachable)
         yield (
             code, original.get("name"), original.get("portalPageUrl"), list(sites.values()),
             original.get("api", "unknown"), original.get("license"),
@@ -83,9 +137,11 @@ def copy_directory(
 ) -> None:
     baseline = registered_sites.baseline()
     inventory = json.loads((REFERENCE / "catalog-discovery.json").read_text(encoding="utf-8"))
-    with (ROOT / "catalogs.csv").open(encoding="utf-8", newline="") as source:
-        catalogs = list(csv.DictReader(source))
-
+    registered = baseline["municipalities"]
+    surveyed = previous_sites(con)
+    refresh = os.environ.get("SYNC_MODE") == "refresh-discovery"
+    if refresh:
+        surveyed = survey(con, names, registered, surveyed)
     con.execute("""CREATE TABLE directory_reference (
         local_government_code VARCHAR,
         registered_name VARCHAR,
@@ -99,9 +155,7 @@ def copy_directory(
         dead_site_count INTEGER,
         listed BOOLEAN
     )""")
-    registered = baseline["municipalities"]
-    directory = list(directory_rows(names, registered, catalogs))
-    con.executemany("INSERT INTO directory_reference VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", directory)
+    directory = list(directory_rows(names, registered, surveyed))
 
     items = inventory["items"]
     if [row["no"] for row in items] != list(range(1, 32)):
@@ -127,12 +181,13 @@ def copy_directory(
     combined = {codes[r["code5"]]: (r["items"], inventory["measuredAt"]) for r in rows}
     combined.update(previous_discovery(con))
     datasets = previous_datasets(con)
-    if os.environ.get("SYNC_MODE") == "refresh-discovery":
+    if refresh:
         candidates = [
-            {"code": code, "sites": discovery.measurement_sites(registered.get(code, {}).get("sites", []), surveyed)}
-            for code, _, _, surveyed, *_ in directory
+            {"code": code, "sites": discovery.measurement_sites(registered.get(code, {}).get("sites", []), sites)}
+            for code, _, _, sites, *_ in directory
         ]
-        refreshed, refreshed_datasets = discovery.refresh(candidates, names, items)
+        refreshed, refreshed_datasets, publishers = discovery.refresh(candidates, names, items)
+        surveyed += site_survey.newly_listed(publishers, candidates, date.today().isoformat())
         combined.update(refreshed)
         datasets.update(refreshed_datasets)
         targets = discovery.reading_order(registry.targets(), datasets.keys())
@@ -149,6 +204,14 @@ def copy_directory(
     if listed_datasets:
         con.executemany("INSERT INTO catalog_datasets VALUES (?, ?, ?, ?, ?, ?)", listed_datasets)
 
+    con.executemany("INSERT INTO directory_reference VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    list(directory_rows(names, registered, surveyed)))
+    con.execute("""CREATE TABLE publication_sites (
+        local_government_code VARCHAR, url VARCHAR, title VARCHAR, kind VARCHAR, found_from VARCHAR,
+        status VARCHAR, first_found_on DATE, last_opened_on DATE, last_checked_on DATE
+    )""")
+    con.executemany("INSERT INTO publication_sites VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", list(map(astuple, surveyed)))
+
     metadata = {key: baseline[key] for key in ("asOf", "sourcePageUrl", "sourceUrl", "survey")}
     metadata.update(
         checksGeneratedAt=checks_date or date.today().isoformat(),
@@ -159,5 +222,5 @@ def copy_directory(
         json.dumps(metadata, ensure_ascii=False),
     ])
     for table in ("directory_reference", "catalog_items", "catalog_item_discovery", "catalog_datasets",
-                  "directory_metadata"):
+                  "directory_metadata", "publication_sites"):
         con.execute(f"COPY {table} TO '{build}/{table}.parquet' (FORMAT parquet)")

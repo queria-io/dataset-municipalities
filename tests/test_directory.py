@@ -3,7 +3,21 @@ import threading
 import duckdb
 import pytest
 
-from municipalities import catalog, directory, discovery, registry
+from municipalities import catalog, directory, discovery, registry, site_survey
+from municipalities.site_survey import Site
+
+
+def surveyed(code, url, title, status="open", opened="2026-12-08"):
+    return Site(code, url, title, "site", "list", status, "2026-12-08", opened, "2026-12-08")
+
+
+def test_a_site_stays_until_its_page_is_gone():
+    urls = {status: f"https://example.org/{status}" for status in ("refused", "no_response", "not_found")}
+    rows = [surveyed("012131", url, status, status) for status, url in urls.items()]
+    never = surveyed("012131", "https://example.org/never", "never", "refused", opened=None)
+    [row] = directory.directory_rows([{"lg_code": "012131"}], {}, [*rows, never])
+    assert [site["name"] for site in row[3]] == ["refused", "no_response"]
+    assert row[-2] == 2
 
 
 def test_directory_preserves_registration_and_prioritizes_catalog_survey():
@@ -17,10 +31,9 @@ def test_directory_preserves_registration_and_prioritizes_catalog_survey():
         ],
     }}
     records = [
-        {"lg_code": "012131", "kind": "unreachable", "url": "https://example.org/old", "title": ""},
-        {"lg_code": "012131", "kind": "site", "url": "https://example.org/new", "title": "新URL"},
-        {"lg_code": "012131", "kind": "site", "url": "javascript:example", "title": "不正なURL"},
-        {"lg_code": "012025", "kind": "ckan", "url": "https://example.com", "title": "函館市"},
+        surveyed("012131", "https://example.org/old", "", status="not_found"),
+        surveyed("012131", "https://example.org/new", "新URL"),
+        surveyed("012025", "https://example.com", "函館市"),
     ]
 
     registered, newly_discovered, unmeasured = list(directory.directory_rows(names, baseline, records))
@@ -100,7 +113,8 @@ def test_discovery_refresh_requires_attribution_and_preserves_measured_empty(mon
         {"title": "AED", "organization": {"name": "unknown"}},
     ])
 
-    results, datasets = discovery.refresh(entries, registry_rows, items)
+    results, datasets, publishers = discovery.refresh(entries, registry_rows, items)
+    assert publishers == {"data.bodik.jp": {"012131", "012025", "012033"}}
     assert {code: nums for code, (nums, _) in results.items()} == {"012131": [8], "012025": []}
     assert {code: [row[:2] for row in rows] for code, rows in datasets.items()} == {
         "012131": [("AED", "https://data.bodik.jp/dataset/aed")],
@@ -140,6 +154,9 @@ def test_measurement_uses_current_portal_after_migration():
 def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeypatch):
     previous = {
         "catalog_item_discovery": [],
+        "publication_sites": [
+            ("012131", "https://example.org/old", "旧", "site", "list", "open", "2026-11-02", "2026-11-02", "2026-11-02"),
+        ],
         "catalog_datasets": [
             ("012131", "旧AED", "https://data.bodik.jp/dataset/old", ["CSV"], "2025-01-01", "data.bodik.jp"),
             ("012025", "避難所", "https://data.bodik.jp/dataset/shelter", ["PDF"], "2025-01-01", "data.bodik.jp"),
@@ -150,7 +167,11 @@ def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeyp
     monkeypatch.setattr(discovery, "refresh", lambda *args: (
         {"012131": ([8], "2026-12-20")},
         {"012131": [("AED", "https://data.bodik.jp/dataset/aed", ["CSV"], "2026-12-01", "data.bodik.jp")]},
+        {"data.bodik.jp": {"012131"}},
     ))
+    monkeypatch.setattr(directory, "official_sites", lambda con: {})
+    monkeypatch.setattr(site_survey, "refresh", lambda seeds, tops, previous, today: previous)
+    monkeypatch.setattr(site_survey, "front", lambda portal: ("open", "BODIK"))
     monkeypatch.setattr(discovery, "own_catalogs", lambda targets, measured: {
         "011002": [("統計書", "https://example.org/toukei", ["XLSX"], "", "example.org")],
     })
@@ -160,6 +181,9 @@ def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeyp
             SELECT local_government_code, title FROM catalog_datasets
             WHERE local_government_code IN ('012131', '012025', '011002') ORDER BY 1
         """).fetchall()
+        sites = con.execute(
+            "SELECT url, found_from FROM publication_sites WHERE local_government_code = '012131'").fetchall()
+    assert ("https://example.org/old", "list") in sites
     assert rows == [("011002", "統計書"), ("012025", "避難所"), ("012131", "AED")]
 
 
