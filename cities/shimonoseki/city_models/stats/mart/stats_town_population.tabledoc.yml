@@ -4,7 +4,7 @@ title:
   en: Households and population by town
 description:
   ja: |-
-    下関市の住民基本台帳による町丁ごとの世帯数と男女別人口で、各年の 1 月 1 日に近い月末と最新の時点の値です。1 行が 1 時点の、全市の合計または町丁の 1 行です。
+    下関市の住民基本台帳による町丁ごとの世帯数と男女別人口で、各年の 1 月 1 日に近い月末と最新の時点の値です。1 行が 1 時点の、全市の合計または町丁の 1 行です。人口は外国人住民を含みます（市の「地区別の人口と世帯数」は、外国人人口を内数と注記しています。2015〜2016 年の時点は、原典の注記では未確認です）。
 
     - `row_type` は `市`（全市の合計）と `町丁` の 2 種類です。全市の行は `street_address` が NULL です。町丁の行の人口・男・女の和は全市の行と一致します
     - 人口・男・女は「年齢5歳階級別人口（町名別）」の町丁の値、全市の行は「年齢別人口（全市）」の値です。`source_url` はその値を載せているファイルです
@@ -14,7 +14,7 @@ description:
     - 2020 年 1 月 1 日には 2020-01-31 の値を使います。原典の 2019 年 12 月末の町名別の表は、全市の表の人数と合いません
     - 町丁の名前は、空白を除き、全角の数字と記号を半角にそろえています
   en: |-
-    The number of households and the population by sex of each town of Shimonoseki City from the Basic Resident Register, at a month end near January 1 of each year and at the latest point. Each row is the city total or one town at one point in time.
+    The number of households and the population by sex of each town of Shimonoseki City from the Basic Resident Register, at a month end near January 1 of each year and at the latest point. Each row is the city total or one town at one point in time. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.
 
     - `row_type` is `市` (city total) or `町丁` (town). The city total row has a NULL `street_address`. The sums of the population, male and female of the town rows equal the city total row
     - The population, male and female of towns come from the table of population by five-year age group by town, and those of the city total row from the table of the city population by age. `source_url` is the file with those values

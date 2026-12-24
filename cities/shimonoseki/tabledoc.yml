@@ -5,7 +5,7 @@ title:
   en: Open data of Shimonoseki City
 description:
   ja: |-
-    stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の男女別人口を、各年の 1 月 1 日に近い時点と最新の時点で持ちます。出典は下関市の「年齢5歳階級別人口（町名別）」「人口と世帯数（町名別）」「年齢別人口（全市）」で、山口県オープンデータカタログサイトに下関市がクリエイティブ・コモンズ 表示（CC BY）で登録しているページの Excel を、Queria が加工して作成しました。世帯数は 2018 年より前の時点にはありません。
+    stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の男女別人口を、各年の 1 月 1 日に近い時点と最新の時点で持ちます。出典は下関市の「年齢5歳階級別人口（町名別）」「人口と世帯数（町名別）」「年齢別人口（全市）」で、山口県オープンデータカタログサイトに下関市がクリエイティブ・コモンズ 表示（CC BY）で登録しているページの Excel を、Queria が加工して作成しました。世帯数は 2018 年より前の時点にはありません。人口は外国人住民を含みます（市の「地区別の人口と世帯数」は、外国人人口を内数と注記しています。2015〜2016 年の時点は、原典の注記では未確認です）。
 
     山口県下関市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
@@ -15,7 +15,7 @@ description:
 
     出典：下関市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
-    The stats schema has the number of households and the population by sex by town, and the population by town, sex and five-year age group, at the point near January 1 of each year and at the latest point. The sources are the Excel files of the pages of Shimonoseki City for the population by five-year age group by town, the population and households by town, and the city population by age, which the city registers in the Yamaguchi Prefecture Open Data Catalog under Creative Commons Attribution (CC BY), processed by Queria. There are no household counts at points before 2018.
+    The stats schema has the number of households and the population by sex by town, and the population by town, sex and five-year age group, at the point near January 1 of each year and at the latest point. The sources are the Excel files of the pages of Shimonoseki City for the population by five-year age group by town, the population and households by town, and the city population by age, which the city registers in the Yamaguchi Prefecture Open Data Catalog under Creative Commons Attribution (CC BY), processed by Queria. There are no household counts at points before 2018. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.
 
     A dataset of the Standard Open Dataset for Local Governments published by Shimonoseki City, Yamaguchi Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 

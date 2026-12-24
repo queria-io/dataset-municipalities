@@ -4,13 +4,13 @@ title:
   en: Population by town and age
 description:
   ja: |-
-    下関市の住民基本台帳による町丁ごとの 5 歳階級別の男女別人口で、各年の 1 月 1 日に近い月末と最新の時点の値です。1 行が 1 時点の、全市または町丁の、総数または 1 つの年齢階級の行です。
+    下関市の住民基本台帳による町丁ごとの 5 歳階級別の男女別人口で、各年の 1 月 1 日に近い月末と最新の時点の値です。1 行が 1 時点の、全市または町丁の、総数または 1 つの年齢階級の行です。人口は外国人住民を含みます（市の「地区別の人口と世帯数」は、外国人人口を内数と注記しています。2015〜2016 年の時点は、原典の注記では未確認です）。
 
     - `row_type`・`street_address`・行の順・時点は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。全市と町丁の行を足すと同じ人口を重ねて数えるので、区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
     - `age_group` は `総数`、`0～4歳` から `95～99歳`、`100歳以上` です。原典に年齢不詳の列はありません
     - 町丁の行の和は、年齢階級ごとに全市の行と一致します
   en: |-
-    The population by sex and five-year age group of each town of Shimonoseki City from the Basic Resident Register, at a month end near January 1 of each year and at the latest point. Each row is the total or one age group of the city or a town, at one point in time.
+    The population by sex and five-year age group of each town of Shimonoseki City from the Basic Resident Register, at a month end near January 1 of each year and at the latest point. Each row is the total or one age group of the city or a town, at one point in time. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.
 
     - `row_type`, `street_address`, the order of rows and the points follow the same rules as households and population by town (`town_population`). Adding the city rows and the town rows counts the same people twice, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
     - `age_group` is `総数` (total), `0～4歳` to `95～99歳`, and `100歳以上`. The source has no unknown-age column
