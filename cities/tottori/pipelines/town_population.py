@@ -345,10 +345,6 @@ WRONG_TOTAL_DATE = date(2010, 12, 31)
 WRONG_TOTAL_ROWS = {"佐治町刈地・小原"}
 
 
-# 2004-12-31 は、旧鳥取市の合計の行の名前が全市の行と同じ「鳥取市計」になっている
-MISLABELED_AREA_DATE = date(2004, 12, 31)
-
-
 # 2006-12-31 は、湖山町南一丁目の行が 0 で、二丁目から五丁目の行にひとつ前の丁目の値がある。
 # 五丁目の値は町の行に無い（旧鳥取市の合計の行には含まれる）ので、階級は欠損にして、人口は合計の行との差にする
 SHIFTED_DATE = date(2006, 12, 31)
@@ -384,7 +380,8 @@ def parse_age(rows: list[list], as_of: date, where: str) -> dict[str, tuple]:
     paired = labels[column + 2] == "総数"
     records = (_paired_records if paired else _triple_records)(rows, head, column, labels, where)
     totals = [i for i, (name, _) in enumerate(records) if name == CITY_TOTAL]
-    if as_of == MISLABELED_AREA_DATE and len(totals) == 2:
+    # 「鳥取市計」が 2 行ある表は、1 行目が旧鳥取市の合計の行（名前が全市の行と同じになっている）
+    if len(totals) == 2:
         records[totals[0]] = ("旧鳥取市計", records[totals[0]][1])
     # 地区の合計の行は取り込まない
     records = [(name, sexes) for name, sexes in records if not _is_district(name)]

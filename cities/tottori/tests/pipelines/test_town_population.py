@@ -97,3 +97,17 @@ def test_parse_age_drops_member_of_merged_row():
 def test_select_points_takes_nearest_to_january_and_latest():
     points = [date(2015, 12, 31), date(2016, 1, 31), date(2016, 6, 30), date(2016, 11, 30)]
     assert tp._select_points(points) == [date(2015, 12, 31), date(2016, 11, 30)]
+
+
+def test_parse_age_reads_first_of_two_city_totals_as_former_city():
+    rows = [
+        LABELS,
+        *_block("馬場町", 2, 3),
+        *_block("鳥取市計", 2, 3),
+        *_block("国府町雨滝", 1, 1),
+        *_block("旧国府町計", 1, 1),
+        *_block("鳥取市計", 3, 4),
+    ]
+    city, areas = tp.parse_age(rows, AS_OF, "x")["総数"]
+    assert city[0] == 7
+    assert [(name, values[0]) for name, values, _ in areas] == [("旧鳥取市", 5), ("国府町", 2)]

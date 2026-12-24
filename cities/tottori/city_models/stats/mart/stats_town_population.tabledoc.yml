@@ -8,7 +8,7 @@ description:
 
     - `row_type` は `市`（全市の合計）、`地域`（旧鳥取市と合併した 8 町村の区域の合計）、`町丁` の 3 種類です。全市の行は `street_address` が NULL です
     - 行の順は、全市の行、地域の行、その地域の町丁の行です。町丁の行の和は全市の行と、地域の町丁の行の和は地域の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
-    - 2004 年 11 月 1 日の合併より前の時点は旧鳥取市の区域だけで、`地域` の行はありません。全市の値は合併の前後でつながりません
+    - 2004 年 11 月 1 日の合併より前の時点は旧鳥取市の区域だけで、`地域` の行はありません。全市の値は合併の前後でつながりません。旧鳥取市の区域の系列は、合併前は `市` の行、合併後は `地域` の `旧鳥取市` の行でつながります
     - 原典の空欄は 0 です。人口が 0 の町丁の行もあります
     - 2017 年 12 月末の表は、合併した 8 町村の区域の末尾の町の名前が「〜町計」になっているので、前後の年の表にある町の名前にしています
     - 町丁の名前は、空白を除き、数字を半角にそろえています
@@ -17,7 +17,7 @@ description:
 
     - `row_type` is `市` (city total), `地域` (total of the area of the former Tottori City or of one of the 8 merged towns and villages) or `町丁` (town or chome). The city total row has a NULL `street_address`
     - The rows are in the order: the city total row, an area row, and the town rows of the area. The sum of all towns equals the city row, and the sum of the towns of an area equals the area row. Adding rows of different types counts the same people more than once, so choose one type
-    - Points before the merger of November 1, 2004 cover only the former Tottori City and have no `地域` rows. The city totals are not continuous across the merger
+    - Points before the merger of November 1, 2004 cover only the former Tottori City and have no `地域` rows. The city totals are not continuous across the merger. The series of the former Tottori City area continues from the `市` rows before the merger to the `地域` rows of `旧鳥取市` after it
     - Blank cells of the source are 0. Some towns have no population
     - In the table of the end of December 2017, the last town of each of the 8 merged areas is named as a total. It is given the town name in the tables of the adjacent years
     - Spaces are removed and digits are half-width in names
