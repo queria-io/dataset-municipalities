@@ -22,7 +22,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 
-from municipalities import site
+from municipalities import observations, ownership, portal_license, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
@@ -53,7 +53,9 @@ class Source:
     format: str
     modified: str  # ISO date of the resource (or its package)
     page_url: str
-    license: str  # the catalog's license id of the package
+    license: str
+    license_origin: str = "configured"
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,7 @@ class Resource:
     format: str
     modified: str
     license: str = ""
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,17 @@ class Package:
     # Who published it: the id find() filters by, and the name a municipality is matched by
     organization: str = ""
     organization_name: str = ""
+    license_origin: str = "site"
+    license_terms: tuple[str, ...] = ()
+
+
+def _terms(record):
+    # Preserve each field for the audit, including disagreements between title, ID and URL.
+    nested = record.get("license")
+    fields = [record.get(key) for key in ("license_id", "license_title", "license_name", "license", "license_url")]
+    if isinstance(nested, dict):
+        fields.extend(nested.get(key) for key in ("name", "title", "url", "id"))
+    return tuple(dict.fromkeys(value.strip() for value in fields if isinstance(value, str) and value.strip()))
 
 
 # A catalog that refuses a client sending many requests answers 403 or 429 for a while
@@ -98,15 +112,18 @@ def _fetch(url: str) -> bytes:
             with site.open_url(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            observations.request_failure(url, e)
             if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
-        except IncompleteRead:
+        except IncompleteRead as e:
+            observations.request_failure(url, e)
             # Interrupted mid-response
             if wait is None:
                 raise
             time.sleep(wait)
-        except OSError:
+        except OSError as e:
+            observations.request_failure(url, e)
             # Connection reset, timed out or closed without a response
             reached = _reached(req)
             if wait is None or reached in _silent_hosts:
@@ -184,9 +201,12 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
             modified=p["metadata_modified"][:10],
             page_url=f"{portal}/dataset/{p['name']}",
             license=p.get("license_id") or "",
+            license_origin="catalog",
+            license_terms=_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
+                    license_terms=_terms(r),
                     url=r["url"],
                     format=(r.get("format") or _extension(r.get("name") or r["url"])).upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
@@ -283,6 +303,12 @@ def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str =
     ])
 
 
+def _shirasagi_terms(record):
+    # Older APIs use a Japanese label with a parenthesized CC abbreviation.
+    return tuple(term if term.startswith(("https://", "http://")) else portal_license.label(term) or term
+                 for term in _terms(record))
+
+
 def _shirasagi_packages(rows) -> list[Package]:
     return [
         Package(
@@ -291,13 +317,16 @@ def _shirasagi_packages(rows) -> list[Package]:
             modified=(p.get("updated") or "")[:10],
             page_url=p["url"],
             license="",
+            license_origin="catalog",
+            license_terms=_shirasagi_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
+                    license_terms=_shirasagi_terms(r),
                     url=r.get("url") or r.get("download_url"),
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("updated") or "")[:10],
-                    license=(r.get("license") or {}).get("name", ""),
+                    license=(r["license"].get("name") or "") if isinstance(r.get("license"), dict) else "",
                 )
                 for r in p.get("resources") or []
                 if r.get("url") or r.get("download_url")
@@ -341,6 +370,12 @@ def _arcgis_resource(p: dict) -> Resource | None:
     return None
 
 
+def _arcgis_terms(record):
+    # licenseInfo can be HTML. Only retain the normalized license from this field.
+    extra = tuple(t for k in ("licenseInfo", "licenseUrl") if (t := portal_license.arcgis_label(record.get(k))))
+    return _terms(record) + extra
+
+
 def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
     return [
         Package(
@@ -349,6 +384,8 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
             modified=_arcgis_date(p.get("modified")),
             page_url=f"https://www.arcgis.com/home/item.html?id={p['id']}",
             license=p.get("license") or "",
+            license_origin="catalog",
+            license_terms=_arcgis_terms(p),
             resources=[r] if (r := _arcgis_resource(p)) else [],
             organization=p.get("orgId") or "",
             organization_name=p.get("source") or "",
@@ -364,22 +401,41 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
 FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
 
 
-@functools.cache
 def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
+    page = _cached_page(url)[:2]
+    if page == ("", []):
+        observations.page_unavailable()
+    return page
+
+
+@functools.cache
+def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
     (a table often names the data in one cell and links it from another)."""
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
-    page = site.get(url)[1]
-    if not page:
-        return "", []
+    harp = portal_license.harp_source(url)
+    end, page = site.get(url, html_only=True, same_origin=True) if harp else site.get(url)
+    if not page or (harp and not portal_license.harp_page(end)):
+        return "", [], {}
+    if harp:
+        url = end  # A resource's source-url can redirect to the original dataset.
+    labels = portal_license.icon_labels(url, page) if harp else {}
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
         (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block))
         for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
         for h, _ in site.ANCHOR.findall(block)
     ]
-    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
+    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")], labels
+
+
+def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
+    """Publisher and file labels from the same Hokkaido page as the download links."""
+    if not portal_license.harp_source(url):
+        return "", {}
+    title, _, labels = _cached_page(url)
+    return portal_license.harp_publisher(title), labels
 
 
 def _file_stem(url: str) -> str:
@@ -387,23 +443,25 @@ def _file_stem(url: str) -> str:
     return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
 
 
-# A file whose name starts with a local government code: <code>_<item>.csv, as the standard datasets name it
-OWNER = re.compile(r"^(\d{6})_")
-
-
-def owned_by(lg_code: str, packages: list[Package], shared: bool = False) -> list[Package]:
-    """The packages without the files named with another local government's code. A shared portal
-    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them.
-
-    A shared catalog also lists a municipality's files under a neighbour's name now and then. There
-    only the codes of the same prefecture count: some municipalities leave the specification's
-    sample code (011002) in the names of their own files."""
-    def ours(r: Resource) -> bool:
-        owner = OWNER.match(_file_stem(r.url))
-        return not owner or owner[1] == lg_code or (shared and owner[1][:2] != lg_code[:2])
-
-    kept = (replace(p, resources=[r for r in p.resources if ours(r)]) for p in packages)
-    return [p for p in kept if p.resources]
+def owned_by(lg_code: str, packages: list[Package], *, verify_rows: bool = False) -> list[Package]:
+    """Filter each resource before choosing the best version, even on shared portals."""
+    kept = []
+    for package in packages:
+        if not (ownership.matches_label(lg_code, package.organization_name)
+                and ownership.matches_label(lg_code, package.title)
+                and ownership.matches_file(lg_code, package.page_url)):
+            continue
+        resources = [
+            r for r in package.resources
+            if ownership.matches_label(lg_code, r.name) and (
+                (ownership.matches_file(lg_code, r.url) and ownership.matches_file(lg_code, r.name))
+                or (verify_rows and r.format in READABLE and not ownership.names_neighbour(lg_code, r.url)
+                    and not ownership.names_neighbour(lg_code, r.name))
+            )
+        ]
+        if resources:
+            kept.append(replace(package, resources=resources))
+    return kept
 
 
 def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
@@ -423,11 +481,23 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     title, links = _page(top)
     first = [(top, title, links)] + [(u, *_page(u)) for u in follow(links, lambda u: u.startswith(base))]
     second = [(u, *_page(u)) for _, _, page_links in first for u in follow(page_links, lambda u: False)]
+
+    def package(page, page_title, url, text):
+        # Shared regional search results also link to neighbouring towns.
+        publisher = token = ""
+        if portal_license.harp_source(page):
+            publisher, labels = harp_metadata(page)
+            if publisher == "北海道":  # Region-wide files are checked at row level.
+                publisher = ""
+            token = labels.get(portal_license.resource_key(url), "")
+        modified = _japanese_date(text)
+        resource = Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(), modified,
+                            license_terms=(token,) if token else ())
+        return Package(id=url, title=f"{page_title} {text}", modified=modified, page_url=page, license="",
+                       resources=[resource], organization_name=publisher, license_origin="catalog" if token else "site")
+
     return list({
-        # The date written next to the link, when there is one
-        url: Package(id=url, title=f"{page_title} {text}", modified=_japanese_date(text), page_url=page, license="",
-                     resources=[Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(),
-                                         _japanese_date(text))])
+        url: package(page, page_title, url, text)
         for page, page_title, page_links in first + second
         for url, text in page_links
         if FILE.search(url) and (
@@ -607,6 +677,9 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
         resource = _resource(package, wanted)
         if resource:
+            terms = resource.license_terms + package.license_terms
+            # Keep the existing parcel admission check independent of audit metadata.
+            license_id = package.license if item.get("kind") == "parcel_map" else next(iter(terms), package.license)
             return Source(
                 package_title=package.title,
                 resource_name=resource.name,
@@ -614,6 +687,8 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
                 format=resource.format,
                 modified=resource.modified or package.modified,
                 page_url=package.page_url,
-                license=package.license,
+                license=license_id,
+                license_origin=package.license_origin,
+                license_terms=terms,
             )
     return None

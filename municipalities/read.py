@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from municipalities import gsi_evacuation, html_table, site
 from municipalities.catalog import _fetch
+from municipalities import observations
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,7 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+@observations.track_download
 def download(url: str, format: str = "") -> bytes:
     if format == "HTML":
         data = site.get_bytes(url, same_origin=True)

@@ -1,0 +1,38 @@
+name: Archive municipal observations
+on:
+  workflow_run:
+    workflows: [Apply]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  archive:
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/sync.yml' &&
+      contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    env:
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      REVISION: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      # Only use the trusted default-branch code. Never run code from the log archive.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Extract observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="$RUNNER_TEMP/logs.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/logs" > "$zip"
+          python3 scripts/archive_observations.py "$zip" "$RUN_ID" "$ATTEMPT" "$REVISION" > "$RUNNER_TEMP/rows.jsonl"
+      - name: Append to the independent history branch
+        run: bash scripts/store_observations.sh "$RUNNER_TEMP/rows.jsonl"

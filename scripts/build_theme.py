@@ -132,6 +132,9 @@ def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict, 
                     if codes is None:
                         raise ValueError("municipality codes are required for standard ODS tables")
                     query = key_legacy_table(con, query, names, city, codes[city], item)
+                if codes and city in codes and {"source_url", "出典URL"} & set(names):
+                    from municipalities.rejected_sources import exclude_legacy
+                    query = exclude_legacy(query, codes[city], item["id"])
                 queries.append(query)
                 break
     return queries

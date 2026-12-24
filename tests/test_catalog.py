@@ -180,12 +180,13 @@ def test_files_named_with_another_municipalitys_code_are_left_out():
     assert [r.name for p in kept for r in p.resources] == ["own", "unnamed"]
 
 
-def test_a_shared_catalog_leaves_out_a_neighbours_file_but_not_the_sample_code():
+def test_a_file_with_the_sample_code_is_kept_for_its_rows_to_be_checked_but_not_a_neighbours():
     package = catalog.Package("1", "AED", "2026-01-01", "p", "", [
         catalog.Resource("neighbour", "https://example.jp/222097_aed.csv", "CSV", "2026-01-01"),
         catalog.Resource("sample code", "https://example.jp/011002_aed.csv", "CSV", "2026-01-01"),
     ])
-    kept = catalog.owned_by("223441", [package], shared=True)
+    assert not catalog.owned_by("223441", [package])
+    kept = catalog.owned_by("223441", [package], verify_rows=True)
     assert [r.name for p in kept for r in p.resources] == ["sample code"]
 
 

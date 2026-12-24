@@ -315,6 +315,8 @@ def main() -> None:
     else:
         copy_cities(con)
         checks_date = date.today().isoformat()
+    from municipalities.rejected_sources import exclude_checks
+    exclude_checks(con, BUILD, FILE_CHECKS)
     copy_reference(con, checks_date)
     copy_rules(con)
     copy_statuses(con)

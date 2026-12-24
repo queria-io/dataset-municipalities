@@ -20,6 +20,8 @@ from functools import cache
 
 import certifi
 
+from municipalities import observations
+
 USER_AGENT = "queria-build (+https://queria.io)"
 WAIT = 2.0
 # A link with a fragment counts; a link to a fragment of the same page does not
@@ -138,29 +140,55 @@ def decode(raw: bytes, charset: str | None) -> str:
     return raw.decode(alias or "utf-8", errors="replace")
 
 
-def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -> bytes:
+@cache
+def license_status(url: str) -> str:
+    """Only called for allowlisted license links. Never count a probe as a failed download."""
+    h = _host(url)
+    with h.lock:
+        if not h.allows(url):
+            return "unchecked"
+        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with open_url(req, timeout=5, same_origin=True) as response:
+                return "ok" if response.status == 200 else "unknown"
+        except urllib.error.HTTPError as error:
+            return str(error.code) if error.code in (404, 410) else "unknown"
+        except Exception:
+            return "unknown"
+        finally:
+            h.last = time.monotonic()
+
+
+def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False, optional: bool = False) -> bytes:
     """The body as bytes (a PDF); empty under the same conditions as get()."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
+            if not optional:
+                observations.request_failure(url, "robots_denied")
             return b""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with open_url(req, timeout=60, same_origin=same_origin) as r:
                 return r.read(limit)
-        except Exception:
+        except Exception as error:
+            if not optional:
+                observations.request_failure(url, error)
             return b""
         finally:
             h.last = time.monotonic()
 
 
-def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False) -> tuple[str, str]:
+def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False, optional: bool = False) -> tuple[str, str]:
     """The final URL and the text; empty when robots.txt disallows it, it is not opened,
     or html_only and it is not HTML."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
+            if not optional:
+                observations.request_failure(url, "robots_denied")
             return "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -169,7 +197,9 @@ def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origi
                 if html_only and "html" not in r.headers.get("content-type", ""):
                     return "", ""
                 return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
-        except Exception:
+        except Exception as error:
+            if not optional:
+                observations.request_failure(url, error)
             return "", ""
         finally:
             h.last = time.monotonic()
