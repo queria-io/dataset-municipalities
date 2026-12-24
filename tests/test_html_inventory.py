@@ -37,32 +37,38 @@ def test_inventory_does_not_accept_an_unverified_page(monkeypatch, links, notice
         inventory(monkeypatch, links, notice)
 
 
-def test_harp_pagination_and_file_specific_terms(monkeypatch):
+def test_harp_inventory_reads_the_api_and_the_terms_of_each_file(monkeypatch):
     from municipalities import catalog, html_inventory
 
-    base = "https://www.harp.lg.jp/opendata/"
-    search = base + "dataset/search/?s%5Barea_id%5D=47"
-    next_page = search.replace("/search/?", "/search/index.p2.html?")
-    page = base + "dataset/20.html"
-    title = "資料【恵庭市】"
-    pages = {
-        base + "terms.html": "サービス提供団体が著作権を有する 表示4.0国際",
-        search: f'<a href="{base}dataset/1.html">資料【他市】</a><a href="{next_page}">次のページ</a>',
-        next_page: f'<a href="{page}">{title}</a>',
-        page: f'<h1 class="name">{title}</h1><dt>更新日時</dt><dd>2026年2月1日</dd>'
-              '<div class="resource"><dt>更新日時</dt><dd class="info-list__content">2026年1月1日</dd>'
-              '<div class="icons"><span class="license"><img alt="CC BY-ND"></span>'
-              '<a class="download" href="20/resource/42/a.csv">ダウンロード</a></div></div>',
-    }
-    monkeypatch.setattr(site, "get", lambda url, **kwargs: (url, pages[url]))
-    monkeypatch.setattr(catalog, "harp_html", lambda url: (url, pages[url]))
+    base = "https://www.harp.lg.jp/opendata"
+
+    def dataset(number, publisher, **resource):
+        return {
+            "id": number, "name": f"資料【{publisher}】", "url": f"{base}/dataset/{number}.html",
+            "updated": "2026-02-01T10:00:00+09:00", "groups": [{"name": f"北海道オープンデータポータルサイト/{publisher}"}],
+            "resources": [{
+                "name": "a.csv", "format": "CSV", "updated": "2026-01-01T10:00:00+09:00",
+                "url": f"{base}/fs/1/2/a.csv", "download_url": f"{base}/dataset/{number}/resource/42/a.csv",
+                "license": {"name": "表示－改変禁止（CC BY-ND）"}, **resource,
+            }],
+        }
+
+    rows = [dataset(20, "恵庭市"), dataset(1, "他市"), dataset(2, "北海道")]
+    terms = "サービス提供団体が著作権を有する 表示4.0国際"
+    monkeypatch.setattr(site, "get", lambda url, **kwargs: (url, terms))
+    monkeypatch.setattr(catalog, "_get", lambda url: {"result": {"count": len(rows), "results": rows}})
     item = next(i for i in build_city.load_items() if i["id"] == "open_data_list")
     entry = next(s for s in item["sources"] if s["lg_code"] == "012319")
-    source = build_city.listed_source(entry)
-    row, = html_inventory.harp_inventory(item, entry, source).rows
-    assert row["データセット_ID"] == "20" and row["ファイル_ID"] == "42"
-    assert row["ファイル_ライセンス"] == "CC-BY-ND"
-    assert row["ファイル_最終更新日"] == "2026-01-01"
-    pages[search] = pages[search].replace(next_page, "https://elsewhere.jp")
-    with pytest.raises(ValueError):
-        html_inventory.harp_inventory(item, entry, source)
+    catalog._harp.cache_clear()
+    try:
+        row, = html_inventory.harp_inventory(item, entry).rows
+        assert row["データセット_ID"] == "20" and row["ファイル_ID"] == "42"
+        assert row["ファイル_ライセンス"] == "CC-BY-ND"
+        assert row["ファイル_最終更新日"] == "2026-01-01"
+        assert row["ファイル_ダウンロードURL"] == f"{base}/dataset/20/resource/42/a.csv"
+        rows[0] = dataset(20, "恵庭市", download_url="https://elsewhere.jp/a.csv")
+        catalog._harp.cache_clear()
+        with pytest.raises(ValueError):
+            html_inventory.harp_inventory(item, entry)
+    finally:
+        catalog._harp.cache_clear()
