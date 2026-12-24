@@ -3,6 +3,7 @@ lg_code,action,url,new_url,title,reason,checked_on
 012033,exclude,http://www.city.otaru.lg.jp/sisei_tokei/kojin_joho/open_deta/,,,開けない,2026-08-09
 012106,exclude,https://www.city.iwamizawa.hokkaido.jp/content/detail/3159292/,,,開けない,2026-08-09
 012319,exclude,http://www.city.eniwa.hokkaido.jp/soshikikarasagasu/soumubu/somuka/15024.html,,,開けない,2026-08-09
+012343,move,https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=47,https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=49,北海道オープンデータポータル（北広島市）,地域番号47は恵庭市のページ。北広島市は49,2026-12-24
 013463,exclude,http://www.town.yakumo.lg.jp/modules/jigyo/category0080.html,,,開けない,2026-08-09
 013986,exclude,http://www.town.kimobetsu.hokkaido.jp/soshiki_shigoto/somuka/soumu_kikaku/2018-1207-1309-133.html,,,開けない,2026-08-09
 013994,exclude,https://www.town-kyogoku.jp/choseijyouhou/sonota/opendata/,,,開けない,2026-08-09
