@@ -41,11 +41,16 @@ def test_parse_town_rejects_unreadable_values(values):
         tp.parse_town(_town(["町", "", "01統計区", *values]), "x")
 
 
-def test_check_city_rejects_wrong_sum():
+def test_check_city_compares_only_the_latest_point():
     towns = [("a", [1, 2, 3]), ("b", [None, None, None])]
-    tp.check_city(towns, (1, 2, 3), "x")
+    past = date(2025, 1, 1)
+    tp.check_city(towns, {AS_OF: (1, 2, 3)}, AS_OF, latest=AS_OF)
     with pytest.raises(ValueError, match="合いません"):
-        tp.check_city(towns, (1, 2, 4), "x")
+        tp.check_city(towns, {AS_OF: (1, 2, 4)}, AS_OF, latest=AS_OF)
+    with pytest.raises(ValueError, match="全市の値がありません"):
+        tp.check_city(towns, {past: (1, 2, 3)}, AS_OF, latest=AS_OF)
+    tp.check_city(towns, {past: (9, 9, 9)}, past, latest=AS_OF)
+    tp.check_city(towns, {}, past, latest=AS_OF)
 
 
 def _age(*lines, survey="2025/12/31") -> list[list[str]]:

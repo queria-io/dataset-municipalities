@@ -4,7 +4,7 @@
 
 - 町丁別の世帯数と男女別人口は、年度ごとのデータセットに、各月 1 日現在の CSV が 1 つずつある。
 - 町丁別の年齢別人口は、1 つのデータセットに、各月の CSV が 1 つずつある。行の「調査年月日」は前月の末日。
-- 「年齢別人口・世帯数」の CSV には、各月 1 日現在の全市の世帯数と、男女・各歳別の人口がある。町丁の行の和との照合に使う。
+- 「年齢別人口・世帯数」の CSV には、各月 1 日現在の全市の世帯数と、男女・各歳別の人口がある。最新の時点の町丁の行の和との照合に使う。
 - 秘匿した町丁の値は「X」で、合算先の町丁の行に含まれる。
 
 取り込む時点は、各年の 1 月 1 日に最も近い時点と最新の時点だけ（_select_points）。型変換は dbt 側で行う。
@@ -257,11 +257,19 @@ def parse_age(rows: list[list[str]], as_of: date, where: str) -> list[tuple[str,
 # ---- 検査と行の組み立て ----
 
 
-def check_city(towns: list, city: tuple[int, int, int], where: str) -> None:
-    """町丁の行の和（世帯数・男・女）が、全市の値と一致することを確かめる。"""
+def check_city(towns: list, totals: dict, as_of: date, latest: date) -> None:
+    """最新の時点の町丁の行の和（世帯数・男・女）が、全市の値と一致することを確かめる。
+
+    過去の時点は照合しない（dbt の stats_town_population_total が固定の値と比べる）。全市の値のファイルは毎月上書きされるので、
+    過去の値が直されても取得は止めない。
+    """
+    if as_of != latest:
+        return
+    if as_of not in totals:
+        raise ValueError(f"{as_of}: 年齢別人口・世帯数に全市の値がありません")
     total = tuple(sum(values[i] or 0 for _, values in towns) for i in range(3))
-    if total != city:
-        raise ValueError(f"{where}: 町丁の和 {total} が全市の値 {city} と合いません")
+    if total != totals[as_of]:
+        raise ValueError(f"{as_of}: 町丁の和 {total} が全市の値 {totals[as_of]} と合いません")
 
 
 def check_match(towns: list, ages: list, as_of: date) -> None:
@@ -378,9 +386,7 @@ def download_town_population(dest_dir: str) -> None:
         town_item, age_item = town_files[as_of], age_files[as_of]
         towns = parse_town(fetch(town_item, cached), f"{as_of} 町丁別人口・世帯数")
         ages = parse_age(fetch(age_item, cached), as_of, f"{as_of} 年齢別人口")
-        if as_of not in city:
-            raise ValueError(f"{as_of}: 年齢別人口・世帯数に全市の値がありません")
-        check_city(towns, city[as_of], f"{as_of}")
+        check_city(towns, city, as_of, latest=town_points[-1])
         check_match(towns, ages, as_of)
         rows, by_age_rows = population_rows(towns, as_of, town_item["url"]), age_rows(ages, as_of, age_item["url"])
         population += rows

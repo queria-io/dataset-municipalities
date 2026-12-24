@@ -10,6 +10,7 @@ description:
     - 原典が「X」とした値（秘匿）は NULL です。秘匿した町丁の人数は、合算先の町丁の行に含まれます。2013 年と 2014 年の一部の町丁は、総数があり年齢階級だけが NULL です
     - 全市の行はありません。年齢階級が秘匿された町丁があるので、町丁の行の和が全市の値より小さい時点があります
     - 総数の行は、同じ時点の町丁別の世帯数と人口（`town_population`）の男女の人口と一致します。2013 年 1 月 1 日は例外で、太陽が丘第9工区の行が無くその人数がもりの里2丁目にあり、高池町の総数が NULL です
+    - 京町と観音町3丁目は、同じ名前の行が 2 つある時点があります。名前で集計するときは 2 行を足します
     - 原典の世帯数の列は取り込みません
   en: |-
     The population of each town of Kanazawa City by five-year age group from the resident register, at January 1 of each year and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file. The source is "Population and Households by Town and Five-Year Age" of Kanazawa City (CC BY), processed by Queria.
@@ -18,6 +19,7 @@ description:
     - Values marked "X" (suppressed) in the source are NULL. The counts of suppressed towns are included in the rows of the towns they are merged into. Some towns in 2013 and 2014 have a total but NULL age groups
     - There are no city total rows. Because the age groups of some towns are suppressed, the sum of the town rows is smaller than the city value at some points
     - The total rows equal the male and female population of households and population by town (`town_population`) at the same point. January 1, 2013 is an exception: there is no row for 太陽が丘第9工区, whose people are in もりの里2丁目, and the total of 高池町 is NULL
+    - 京町 and 観音町3丁目 have two rows of the same name at some points. Add the two rows when aggregating by name
     - The household column of the source is not imported
 topics:
   - 石川県
