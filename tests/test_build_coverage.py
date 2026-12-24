@@ -1,5 +1,7 @@
 import runpy
+from datetime import date
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import duckdb
 import pytest
@@ -13,8 +15,13 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
     monkeypatch.setitem(copy_cities.__globals__, "CITY_CATALOG", str(tmp_path / "{dataset}.duckdb"))
     monkeypatch.setitem(copy_cities.__globals__, "BUILD", build)
     monkeypatch.setattr(
-        copy_cities.__globals__["registry"], "targets", lambda: [{"dataset": "legacy"}, {"dataset": "current"}]
+        copy_cities.__globals__["registry"], "targets", lambda: [
+            {"lg_code": "112011", "dataset": "legacy"}, {"lg_code": "102016", "dataset": "current"},
+            {"lg_code": "012033", "dataset": "unbuilt"},
+        ]
     )
+    days = {"legacy": date(2026, 12, 2), "current": date(2026, 12, 23)}
+    monkeypatch.setitem(copy_cities.__globals__, "built_on", lambda _, dataset: days[dataset])
     tables = ("coverage", "issue", "source")
     for dataset, name, code in (
         ("legacy", "lg_code", "112011"),
@@ -37,6 +44,20 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
             )
             assert [column[0] for column in result.description] == ["local_government_code"]
             assert result.fetchall() == [("102016",), ("112011",)]
+        assert con.execute(
+            "SELECT * FROM read_parquet(?) ORDER BY ALL", [str(build / "checks_checked_on.parquet")],
+        ).fetchall() == [("102016", date(2026, 12, 23)), ("112011", date(2026, 12, 2))]
+
+
+def test_the_day_a_city_was_built_is_in_japan_time(tmp_path):
+    script = Path(__file__).resolve().parents[1] / "coverage" / "main.py"
+    built_on = runpy.run_path(str(script))["built_on"]
+    with duckdb.connect() as con:
+        con.execute("INSTALL ducklake; LOAD ducklake")
+        con.execute(f"ATTACH 'ducklake:{tmp_path / 'city.db'}' AS city (DATA_PATH '{tmp_path}')")
+        con.execute("CREATE TABLE city.t AS SELECT 1 AS a")
+        latest = con.execute("SELECT max(snapshot_time) FROM ducklake_snapshots('city')").fetchone()[0]
+        assert built_on(con, "city") == latest.astimezone(ZoneInfo("Asia/Tokyo")).date()
 
 
 @pytest.mark.parametrize("legacy", [False, True])
@@ -80,6 +101,11 @@ def test_reuse_published_checks_keeps_the_checked_pairs(tmp_path, monkeypatch, l
                 CREATE TABLE prior_checks.coverage.web_snapshot AS
                     SELECT '{"metadata":{"checksGeneratedAt":"2026-12-08"}}' AS snapshot
             """)
+            con.execute("""
+                CREATE TABLE prior_checks.coverage.municipalities AS
+                    SELECT * FROM (VALUES ('112011', DATE '2026-12-02'), ('102016', NULL))
+                        AS t(local_government_code, checked_on)
+            """)
         assert export(con) == "2026-12-08"
         rows = con.execute(
             "SELECT * FROM read_parquet(?)", [str(tmp_path / "checks_coverage.parquet")],
@@ -88,6 +114,9 @@ def test_reuse_published_checks_keeps_the_checked_pairs(tmp_path, monkeypatch, l
             "local_government_code", "item", "stage", "stale", "url", "modified", "rows",
         ]
         assert rows.fetchall() == [("112011", "aed", 1, False, None, None, 0)]
+        assert con.execute(
+            "SELECT * FROM read_parquet(?)", [str(tmp_path / "checks_checked_on.parquet")],
+        ).fetchall() == ([] if legacy else [("112011", date(2026, 12, 2))])
         for table in ("issue", "source"):
             assert con.execute(
                 "SELECT local_government_code, item FROM read_parquet(?)",
@@ -124,7 +153,8 @@ def test_a_city_changed_while_read_is_read_again(tmp_path, monkeypatch):
                 raise duckdb.HTTPException('ETag on reading file "city/metadata.db" was initially "a"')
             return self.con.execute(sql, *args)
 
+    monkeypatch.setitem(copy_city.__globals__, "built_on", lambda *_: date(2026, 12, 23))
     with duckdb.connect() as con:
-        assert copy_city(Changing(con), "city") == "city__local"
+        assert copy_city(Changing(con), "city") == ("city__local", date(2026, 12, 23))
         assert con.execute("SELECT count(*) FROM city__local.checks.coverage").fetchone() == (1,)
         assert "city" not in {n for (n,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}

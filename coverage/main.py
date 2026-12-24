@@ -176,10 +176,19 @@ def copy_rules(con: duckdb.DuckDBPyConnection) -> None:
 ATTEMPTS = 3
 
 
-def copy_city(con: duckdb.DuckDBPyConnection, dataset: str) -> str | None:
+def built_on(con: duckdb.DuckDBPyConnection, dataset: str) -> date:
+    """The day, in Japan, the attached version of a municipality's dataset was built. Its files are
+    downloaded and checked in that build."""
+    return con.execute(
+        "SELECT CAST(max(snapshot_time) AT TIME ZONE 'Asia/Tokyo' AS DATE) FROM ducklake_snapshots(?)", [dataset]
+    ).fetchone()[0]
+
+
+def copy_city(con: duckdb.DuckDBPyConnection, dataset: str) -> tuple[str, date] | None:
     """Copy a municipality's checks tables into an in-memory database and detach the published one.
-    Returns the local database's name, or None when the city is not read. A city pushed while it is
-    read changes its metadata file and DuckDB stops on the new ETag: that city is read again."""
+    Returns the local database's name and the day the city was checked, or None when the city is not
+    read. A city pushed while it is read changes its metadata file and DuckDB stops on the new ETag:
+    that city is read again."""
     local = f"{dataset}__local"
     for attempt in range(1, ATTEMPTS + 1):
         if not attach(con, dataset):
@@ -193,7 +202,7 @@ def copy_city(con: duckdb.DuckDBPyConnection, dataset: str) -> str | None:
                 [dataset, ["coverage", "issue", "source", *FILE_CHECKS]],
             ).fetchall():
                 con.execute(f"CREATE TABLE {local}.checks.{table} AS SELECT * FROM {dataset}.checks.{table}")
-            return local
+            return local, built_on(con, dataset)
         except duckdb.HTTPException as e:
             con.execute(f"DETACH DATABASE IF EXISTS {local}")
             if attempt == ATTEMPTS or "ETag" not in str(e):
@@ -204,9 +213,19 @@ def copy_city(con: duckdb.DuckDBPyConnection, dataset: str) -> str | None:
     return None
 
 
+def copy_checked_on(con: duckdb.DuckDBPyConnection, query: str, values: list | None = None) -> None:
+    """The day each municipality was checked, from a query of its code and the day."""
+    con.execute("CREATE OR REPLACE TABLE checked_on (local_government_code VARCHAR, checked_on DATE)")
+    con.execute(f"INSERT INTO checked_on {query}", values or [])
+    con.execute(f"COPY checked_on TO '{BUILD}/checks_checked_on.parquet' (FORMAT parquet)")
+
+
 def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
     # Each city is copied and detached at once: a city pushed during the long read rereads only itself
-    cities = [local for m in registry.targets() if (local := copy_city(con, m["dataset"]))]
+    read = [(m["lg_code"], *city) for m in registry.targets() if (city := copy_city(con, m["dataset"]))]
+    cities = [local for _, local, _ in read]
+    copy_checked_on(con, "SELECT * FROM (VALUES " + ", ".join(["(?, ?)"] * len(read)) + ")",
+                    [value for code, _, day in read for value in (code, day)])
     tables = ("coverage", "issue", "source")
     columns = published.columns(con, "checks", tables)
     for table in tables:
@@ -286,6 +305,11 @@ def export_published_checks(con: duckdb.DuckDBPyConnection) -> str:
     checks_date = previous_checks_date(con)
     for name, select in selections.items():
         con.execute(f"COPY ({select}) TO ? (FORMAT parquet)", [str(BUILD / f"checks_{name}.parquet")])
+    # A version published before the day was added has none
+    dated = "checked_on" in published.columns(con, "coverage", ("municipalities",)).get(
+        ("prior_checks", "municipalities"), ())
+    copy_checked_on(con, "SELECT local_government_code, checked_on FROM prior_checks.coverage.municipalities"
+                         " WHERE checked_on IS NOT NULL" if dated else "SELECT NULL, NULL WHERE false")
     names = {table: name for table, (_, name) in FILE_CHECKS.items()}
     published_tables = published.columns(con, "coverage", tuple(names.values()))
     copy_file_checks(con, {
