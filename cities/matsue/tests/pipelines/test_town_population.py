@@ -119,6 +119,40 @@ def test_parse_listing():
         tp.parse_listing(page, "町丁別・年齢別人口集計表（５歳刻み）")
 
 
+class _Listing:
+    """一覧のページを返すだけのクライアント。pages はページごとの [(月, ファイルの ID)]。"""
+
+    def __init__(self, count: int, pages: list[list[tuple[int, str]]]) -> None:
+        self.count, self.pages = count, pages
+
+    def request(self, url: str, form: dict) -> bytes:
+        rows = "".join(
+            f"<tr><td>1</td><td>町丁別世帯数・人口調表（2024年{month}月）</td><td></td>"
+            f"<td><a onclick=\"window.open('/data/download/{file_id}?count=1')\">x</a></td></tr>"
+            for month, file_id in self.pages[form["pagenum"] - 1]
+        )
+        links = "".join(f'<a data-pagenum="{n}" href="#">{n}</a>' for n in range(1, len(self.pages) + 1))
+        page = f"【統計タイトル】町丁別世帯数・人口調表 検索結果:{self.count}件<table>{rows}</table>{links}"
+        return page.encode()
+
+
+def test_listing_reads_every_page():
+    client = _Listing(2, [[(12, "12")], [(11, "11")]])
+    assert tp.listing(client, *tp.TOWN_TITLE) == {AS_OF: "12", date(2024, 11, 30): "11"}
+
+
+def test_listing_rejects_two_files_in_a_month():
+    client = _Listing(2, [[(12, "12")], [(12, "13")]])
+    with pytest.raises(ValueError, match="ファイルが複数あります"):
+        tp.listing(client, *tp.TOWN_TITLE)
+
+
+def test_listing_rejects_a_count_mismatch():
+    client = _Listing(3, [[(12, "12")], [(11, "11")]])
+    with pytest.raises(ValueError, match="件数が合いません"):
+        tp.listing(client, *tp.TOWN_TITLE)
+
+
 def test_select_points():
     points = [date(2007, 4, 30), date(2015, 11, 30), date(2015, 12, 31), date(2016, 1, 31), date(2016, 6, 30)]
     assert tp._select_points(points) == [date(2007, 4, 30), date(2015, 12, 31), date(2016, 6, 30)]
