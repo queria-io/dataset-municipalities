@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    下関市の住民基本台帳による町丁ごとの世帯数と男女別人口で、各年の 1 月 1 日に近い月末と最新の時点の値です。1 行が 1 時点の、全市の合計または町丁の 1 行です。人口は外国人住民を含みます（市の「地区別の人口と世帯数」は、外国人人口を内数と注記しています。2015〜2016 年の時点は、原典の注記では未確認です）。
+
+    - `row_type` は `市`（全市の合計）と `町丁` の 2 種類です。全市の行は `street_address` が NULL です。町丁の行の人口・男・女の和は全市の行と一致します
+    - 人口・男・女は「年齢5歳階級別人口（町名別）」の町丁の値、全市の行は「年齢別人口（全市）」の値です。`source_url` はその値を載せているファイルです
+    - 世帯数は「人口と世帯数（町名別）」の値です。2018 年より前の時点は NULL です
+    - 2 つの町名別の表は町の区切りが一部で違います（年齢の表は一部の町をほかの町と合わせて載せています）。世帯数は、同じ名前の町で男女の人数が両方の表で一致する行にだけ入れ、ほかの町は NULL です。このため町丁の世帯数の和は全市の世帯数より少なくなります。市の世帯数は全市の行を使います
+    - 2017 年 12 月末の時点から、王司・清末・吉田・内日・吉見の地区の一部の町が、大字の区切りにまとめて載っています。それより前の時点とは町の名前と区切りが違います
+    - 2020 年 1 月 1 日には 2020-01-31 の値を使います。原典の 2019 年 12 月末の町名別の表は、全市の表の人数と合いません
+    - 町丁の名前は、空白を除き、全角の数字と記号を半角にそろえています
+  en: |-
+    The number of households and the population by sex of each town of Shimonoseki City from the Basic Resident Register, at a month end near January 1 of each year and at the latest point. Each row is the city total or one town at one point in time. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.
+
+    - `row_type` is `市` (city total) or `町丁` (town). The city total row has a NULL `street_address`. The sums of the population, male and female of the town rows equal the city total row
+    - The population, male and female of towns come from the table of population by five-year age group by town, and those of the city total row from the table of the city population by age. `source_url` is the file with those values
+    - The households come from the table of population and households by town. Points before 2018 have NULL
+    - The two tables by town divide some towns differently (the age table lists some towns together with another town). The households are filled only for the rows whose town has the same name and the same male and female population in both tables, and are NULL for the others. So the sum of the households of the towns is smaller than that of the city. Use the city total row for the households of the city
+    - From the end of December 2017, some towns in the Ouji, Kiyosue, Yoshida, Uzui and Yoshimi districts are listed by larger areas (大字). Their names and boundaries differ from earlier points
+    - For January 1, 2020, the values of 2020-01-31 are used. The source table by town at the end of December 2019 does not match the city table
+    - Spaces are removed and full-width digits and symbols are half-width in names
+topics:
+  - 山口県
+  - 下関市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+  - town-households
+  - city-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 下関市の全国地方公共団体コードの上5桁（35201）
+  - name: city_and_county
+    title: 市区町村
+    description: 下関市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。2018 年より前の時点と、世帯数の表と区切りが違う町は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の人口を載せているファイルの URL
