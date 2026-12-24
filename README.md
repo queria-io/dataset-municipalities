@@ -118,7 +118,9 @@ harunobu は実行できなかったルールをそのレベルの点から外�
 
 定義書のある項目ごとに、定義書の列を [SHACL](https://www.w3.org/TR/shacl/) で書いた形を `shacl/<項目>.shacl.ttl` に置きます（`municipalities/shacl.py`）。必須の列は全部の行に値があること、書式（半角数字・時刻・URI・全角カナなど）のある列は値がその書式であることを確かめます。全国地方公共団体コードの列は 6 桁と検査数字も確かめます。統制語彙の列は、語彙の一覧が定義書に無いので確かめません。
 
-定義書の列には公式の IRI が無いので、列の IRI は仮に `https://example.org/ods/<項目>#<列名>` とします。`municipalities.shacl.check` は行を RDF にして [pySHACL](https://github.com/RDFLib/pySHACL) で検査し、列と決まりごとに合わない行の数を返します。
+定義書の列には公式の IRI が無いので、列の IRI は仮に `https://example.org/ods/<項目>#<列名>` とします。判定（`municipalities/judge.py`）は、この形から列ごとの必須と書式を読み、値を直接照らし合わせます。必須の列の空いている値は `empty_value`、書式と違う値は `value_format` の目印になります。どちらも段階は変えません。全角・半角の違いや 1 桁の時（8:30）のように、Queria が書式どおりの値を導ける値は直し、導けない値（9.00002E+12 など）はそのままにします。全国地方公共団体コード・緯度経度の空き・日付・数値の列は、すでにある目印（`empty_code`・`invalid_lg_code`・`date_format`・`number_format`）に任せます。
+
+`municipalities.shacl.validate_rdf` は行を RDF にして [pySHACL](https://github.com/RDFLib/pySHACL) で検査します。直接の照らし合わせと同じ数になることを試験で確かめています。
 
 ## 全国キー
 

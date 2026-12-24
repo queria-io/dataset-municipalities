@@ -6,7 +6,10 @@ shapes use the provisional namespace below.
 """
 
 import re
+import unicodedata
 from collections import Counter
+from dataclasses import dataclass
+from functools import cache
 from urllib.parse import quote, unquote
 
 from pyshacl import validate
@@ -97,7 +100,7 @@ def _check_digit(item_id: str, n: int, column: str) -> str:
 def shapes(item: dict, columns: list[dict]) -> str:
     """The item's shapes in Turtle: one property shape per column of the definition, and one shape per column of
     local government codes for the check digit."""
-    item_id = item["id"]
+    item_id = item.get("id", "")
     codes = [c["name"] for c in columns if COLUMNS.get(c["name"]) == LG_CODE]
     return "\n".join([
         "@prefix sh: <http://www.w3.org/ns/shacl#> .",
@@ -105,7 +108,7 @@ def shapes(item: dict, columns: list[dict]) -> str:
         f"@prefix ods: <{namespace(item_id)}> .",
         "",
         "ods:Shape a sh:NodeShape ;",
-        f"  sh:name {_literal(item['name'])} ;",
+        f"  sh:name {_literal(item.get('name', item_id))} ;",
         "  sh:targetClass ods:Record ;",
         "  sh:property " + " ,\n    ".join(_property(item_id, c) for c in columns) + " .",
         "",
@@ -144,11 +147,84 @@ def _kind(component, shape) -> str:
     return "check_digit" if "#CheckDigit" in str(shape) else KINDS[str(component).split("#", 1)[1]]
 
 
-def check(item: dict, columns: list[dict], records: list[dict]) -> Counter:
-    """The number of rows that break each rule, by (column, kind of rule)."""
+def validate_rdf(item: dict, columns: list[dict], records: list[dict]) -> Counter:
+    """The number of rows that break each rule, by (column, kind of rule), from pySHACL. Slow; the tests use it to
+    confirm that check() reads the shapes the same way."""
     shape = Graph().parse(data=shapes(item, columns), format="turtle")
     _, report, _ = validate(graph(item["id"], records), shacl_graph=shape, advanced=True)
     return Counter({
         (unquote(str(path).split("#", 1)[1]), _kind(component, shape_iri)): int(rows)
         for path, component, shape_iri, rows in (report + shape).query(RESULTS)
     })
+
+
+@dataclass(frozen=True)
+class Rule:
+    column: str
+    required: bool
+    pattern: re.Pattern | None
+    check_digit: bool
+
+
+RULES = """
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?name ?min ?pattern (BOUND(?digit) AS ?check) WHERE {
+  ?shape sh:targetClass ?class ; sh:property ?p .
+  ?p sh:path ?path ; sh:name ?name .
+  OPTIONAL { ?p sh:minCount ?min }
+  OPTIONAL { ?p sh:pattern ?pattern }
+  OPTIONAL { ?digit sh:target/a sh:SPARQLTarget ; sh:property/sh:path ?path }
+}"""
+
+
+@cache
+def rules(text: str) -> list[Rule]:
+    """The rules of each column, read from the shapes in Turtle."""
+    return [
+        Rule(str(name), bool(minimum) and int(minimum) > 0, re.compile(str(p)) if p else None, bool(check))
+        for name, minimum, p, check in Graph().parse(data=text, format="turtle").query(RULES)
+    ]
+
+
+def _candidate(value: str) -> str:
+    """The value Queria would write: width and full-width digits unified, a one-digit hour padded."""
+    v = unicodedata.normalize("NFKC", value).strip()
+    return f"0{v}" if re.fullmatch(r"[0-9]:[0-5][0-9]", v) else v
+
+
+@dataclass(frozen=True)
+class Finding:
+    row: int
+    column: str
+    kind: str  # empty, format or check_digit
+    fix: str | None  # a value that follows the rule, when Queria can derive one
+
+
+def _findings(rule: Rule, values: list[str]):
+    for n, v in enumerate(values):
+        if rule.required and v == "":
+            yield Finding(n, rule.column, "empty", None)
+        elif rule.pattern and v and not rule.pattern.search(v):
+            c = _candidate(v)
+            yield Finding(n, rule.column, "format", c if rule.pattern.search(c) else None)
+        elif rule.check_digit and re.fullmatch(r"[0-9]{6}", v) and _with_check_digit(v[:5]) != v:
+            yield Finding(n, rule.column, "check_digit", None)
+
+
+def findings(item: dict, columns: list[dict], records: list[dict]) -> list[Finding]:
+    """Each value that breaks a rule of the item's shapes. The rules are read from the shapes and matched
+    directly; pySHACL gives the same counts (validate_rdf)."""
+    if not columns:
+        return []
+    return [f for rule in rules(shapes(item, columns))
+            for f in _findings(rule, [r.get(rule.column, "").strip() for r in records])]
+
+
+def check(item: dict, columns: list[dict], records: list[dict]) -> Counter:
+    """The number of rows that break each rule, by (column, kind of rule, whether Queria can derive a value)."""
+    return Counter((f.column, f.kind, f.fix is not None) for f in findings(item, columns, records))
+
+
+def _with_check_digit(code5: str) -> str:
+    total = sum(int(d) * w for d, w in zip(code5, (6, 5, 4, 3, 2)))
+    return code5 + str((11 - total % 11) % 10)
