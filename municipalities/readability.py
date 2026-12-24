@@ -20,7 +20,10 @@ each score so that a reader can tell.
 
 import logging
 import os
+import resource
+import sys
 import tempfile
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,6 +33,9 @@ log = logging.getLogger(__name__)
 SUFFIXES = {"CSV": ".csv", "XLSX": ".xlsx"}
 # A larger file is not scored, so one file cannot hold up the build of a municipality
 MAX_BYTES = 30 * 1024 * 1024
+# harunobu can take more than 12 GB for a small file. Beyond this the file is left unscored, before
+# the build runs out of the memory of the machine (16 GB in GitHub Actions)
+MAX_MEMORY = 8 * 1024 ** 3
 LEVELS = (1, 2, 3)
 # The places kept for each rule of a file. The rule's count of violations is of all of them
 VIOLATIONS_KEPT = 20
@@ -70,6 +76,22 @@ class Score:
     violations: list[Violation]
 
 
+@contextmanager
+def memory_limit(size: int):
+    """Raise MemoryError when the block takes more than the size in addition to what is in use."""
+    if not sys.platform.startswith("linux"):  # macOS does not enforce the limit
+        yield
+        return
+    pages = int(Path("/proc/self/statm").read_text().split()[0])
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    limit = pages * resource.getpagesize() + size
+    resource.setrlimit(resource.RLIMIT_AS, (min([limit, *(x for x in (soft, hard) if x != resource.RLIM_INFINITY)]), hard))
+    try:
+        yield
+    finally:
+        resource.setrlimit(resource.RLIMIT_AS, (soft, hard))
+
+
 def score(data: bytes, format: str) -> Score | None:
     """The file's scores, or None when harunobu does not read its format or could not read it."""
     suffix = SUFFIXES.get(format)
@@ -84,8 +106,9 @@ def score(data: bytes, format: str) -> Score | None:
         path = Path(directory) / f"file{suffix}"
         path.write_bytes(data)
         try:
-            analysis = analyze(path, Config(mode="thorough"))
-            scoring = LevelScorer().score_analysis(analysis)
+            with memory_limit(MAX_MEMORY):
+                analysis = analyze(path, Config(mode="thorough"))
+                scoring = LevelScorer().score_analysis(analysis)
         except Exception as e:  # a file harunobu cannot read is left unscored, not fatal to the build
             log.warning("harunobu could not score the file (%s: %s)", type(e).__name__, e)
             return None

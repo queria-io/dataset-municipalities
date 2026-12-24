@@ -1,3 +1,8 @@
+import resource
+import sys
+
+import pytest
+
 from municipalities import readability
 
 CSV = "名称,緯度,経度\nA小学校,35.1,139.1\nB公民館,35.2,139.2\n".encode()
@@ -73,3 +78,12 @@ def test_only_the_first_places_of_a_rule_are_kept():
     kept = readability.kept_violations(places)
     assert [v.cell_range for v in kept if v.rule_id == "L1-06"] == [f"A{n}" for n in range(1, 21)]
     assert [v.cell_range for v in kept if v.rule_id == "L1-07"] == ["B2"]
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="macOS does not enforce the limit")
+def test_a_file_that_takes_too_much_memory_is_left_unscored(monkeypatch):
+    from harunobu.core import analyzer
+    monkeypatch.setattr(analyzer, "analyze", lambda path, config: bytearray(readability.MAX_MEMORY * 2))
+    before = resource.getrlimit(resource.RLIMIT_AS)
+    assert readability.score("名称,住所\nA,B\n".encode(), "CSV") is None
+    assert resource.getrlimit(resource.RLIMIT_AS) == before
