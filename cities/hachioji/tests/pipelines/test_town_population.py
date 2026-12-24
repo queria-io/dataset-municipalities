@@ -9,6 +9,36 @@ from pipelines import town_population as tp
 AS_OF = date(2025, 12, 31)
 
 
+# 人口関連オープンデータ一覧のページから、検査に使う部分を切り出したもの
+_CATALOG = """<table><tbody>
+<tr><td><a href="/hachiouji/jinko/005/index.html">町丁別年齢別人口（エクセル）</a></td></tr>
+<tr><td><a href="/hachiouji/jinko/004/index.html">町丁別世帯数及び人口（エクセル）</a></td></tr>
+</tbody></table>
+<h2>ライセンス表示について</h2>
+<p>オープンデータカタログページ（以下、「カタログページ」と言います。）で提供するデータは、クリエイティブ・コモンズ・ライセンス「CC BY」を採用しています。</p>
+<p>「データのタイトル」、八王子市、CC BY 4.0</p>
+"""
+
+
+def test_check_license_accepts_the_catalog_page():
+    tp.check_license(_CATALOG)
+
+
+@pytest.mark.parametrize(
+    "removed,message",
+    [
+        ("クリエイティブ・コモンズ・ライセンス「CC BY」を採用しています。", "ライセンス"),
+        ("八王子市、CC BY 4.0", "ライセンス"),
+        ('href="/hachiouji/jinko/004/index.html"', "一覧へのリンク"),
+        ('href="/hachiouji/jinko/005/index.html"', "一覧へのリンク"),
+    ],
+)
+def test_check_license_rejects_a_missing_part(removed, message):
+    assert removed in _CATALOG
+    with pytest.raises(RuntimeError, match=message):
+        tp.check_license(_CATALOG.replace(removed, ""))
+
+
 def test_listing_takes_the_year_from_the_link_or_the_fiscal_year_of_the_page():
     page = (
         "<title>平成23年度町丁別世帯数及び人口（エクセル）</title>"
