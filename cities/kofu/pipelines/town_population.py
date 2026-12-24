@@ -396,7 +396,7 @@ def reconcile(
     """町の年齢の表を、同じ日の町丁別人口と全市の年齢の表に照らす。(全市の表, 町丁の順の町の表) を返す。
 
     男と女のそれぞれで、年齢の和が町丁別人口と違う町は、その性の年齢ごとの値と男女計を None にする（値は推定しない）。
-    違う町が無いときは、町の和が年齢ごとに全市の値と一致しなければ止まる。違う町があるときは、ほかの町の和を
+    違う町が同じ性に 2 つ以上あるときは止まる。違う町が無いときは、町の和が年齢ごとに全市の値と一致しなければ止まる。違う町があるときは、ほかの町の和を
     全市の値から引いた残りが、どの年齢も 0 以上で、合計が違う町の町丁別人口の和と一致しなければ止まる。
     """
     town_city, towns = town
@@ -421,6 +421,8 @@ def reconcile(
         if sum(city[a][sex] for a in city) != town_city[column]:
             raise ValueError(f"{where}: 全市の年齢の表の和が町丁別人口と合いません")
         differ[sex] = [n for n, t in tables.items() if sum(t[a][sex] for a in t) != totals[n][column]]
+        if len(differ[sex]) > 1:
+            raise ValueError(f"{where}: 町丁別人口と合わない町が同じ性に複数あります: {differ[sex]}")
         rest = [city[a][sex] - sum(t[a][sex] for n, t in tables.items() if n not in differ[sex]) for a in city]
         if not differ[sex]:
             if any(rest):

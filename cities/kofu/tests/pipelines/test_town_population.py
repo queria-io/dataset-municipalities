@@ -107,6 +107,13 @@ def test_reconcile_stops_when_the_right_towns_exceed_the_city():
         tp.reconcile(blocks, city, _town(甲町=(2, 0), 丙町=(1, 0)), "x")
 
 
+def test_reconcile_stops_when_two_towns_are_wrong_for_a_sex():
+    city = _ages(a0=(3, 0), a1=(1, 0))
+    blocks = {"甲町": _ages(a0=(1, 0)), "乙町": _ages(a0=(1, 0))}
+    with pytest.raises(ValueError, match="同じ性に複数"):
+        tp.reconcile(blocks, city, _town(甲町=(2, 0), 乙町=(2, 0)), "x")
+
+
 def test_reconcile_stops_when_matching_towns_disagree_by_age():
     blocks = {"甲町": _ages(a0=(0, 1), a1=(1, 0)), "乙町": _ages(a0=(1, 1))}
     with pytest.raises(ValueError, match="全市の表と合いません"):
