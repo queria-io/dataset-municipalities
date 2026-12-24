@@ -19,6 +19,8 @@ def test_a_name_two_prefectures_share_is_the_one_of_the_catalogs_prefecture():
 def test_no_two_municipalities_are_registered_with_the_same_organization():
     from municipalities.registrations import read_registrations
 
+    codes = [row["lg_code"] for row in read_registrations(ROOT)]
+    assert codes == sorted(set(codes))
     seen: dict[tuple[str, str], str] = {}
     for row in read_registrations(ROOT):
         for organization in filter(None, row["portal_organization"].split("|")):

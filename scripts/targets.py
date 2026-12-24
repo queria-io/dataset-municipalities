@@ -125,10 +125,8 @@ def found(portal: str, prefecture: str | None, city: str | None, own: str, items
 
 def add(rows: list[dict]) -> int:
     """Add to municipalities.csv the rows of the codes it does not have yet; the number added."""
-    targets = list(csv.DictReader(open(ROOT / "municipalities.csv")))
-    # Datasets another repository builds (names_manual.csv elsewhere) are left to it
-    elsewhere = {r["lg_code"] for r in csv.DictReader(open(ROOT / "names_manual.csv")) if r["elsewhere"]}
-    have = {t["lg_code"] for t in read_registrations(ROOT)} | elsewhere
+    targets = read_registrations(ROOT)
+    have = {t["lg_code"] for t in targets}
     # Only prefectures and municipalities with a dataset name (names.csv)
     named = {n["lg_code"] for n in registry.names() if n["dataset"]}
     added = [r for r in rows if r["lg_code"] not in have and r["lg_code"] in named]
