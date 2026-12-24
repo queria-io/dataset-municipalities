@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    甲府市の「町丁別人口・世帯数」です。住民基本台帳による町丁（町または丁目）ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の、全市の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。2012 年 7 月掲載分から日本人と外国人を合わせた数です。2011 年以前の時点は日本人だけです。
+
+    - `row_type` は `市`（全市の合計）と `町丁` の 2 種類です。全市の行は `street_address` が NULL です。町丁の和は全市の行と一致します
+    - 区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
+    - 丁目がある町は丁目ごとの行で、町全体の合計の行はありません。「酒折町」と「酒折1丁目」のように、「〜町」の行と、町を除いた名前に丁目が付く行が両方ある場合があります。「〜町」の行は丁目の行の合計ではなく、別の区域です
+    - 人口が 0 の町丁の行もあります
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。漢数字の丁目は算用数字にしています
+  en: |-
+    The population and households by town published by Kofu City. It has the number of households and the population by sex of each town or chome, from the Basic Resident Register, at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is the city total or one town or chome at one point in time, with the URL of the source file. Figures published from July 2012 include both Japanese and foreign residents. Points in 2011 and earlier count Japanese residents only.
+
+    - `row_type` is `市` (city total) or `町丁` (town or chome). The city total row has a NULL `street_address`. The sum of the towns equals the city row
+    - Adding rows of different types counts the same people more than once, so choose one type
+    - A town divided into chome has one row per chome and no total row of the town. Some names have both a row ending in 町 and rows of chome of the name without 町, such as 酒折町 and 酒折1丁目. The 町 row is not the total of the chome rows but a different area
+    - Some towns have no population
+    - Spaces are removed and digits are half-width in names. Chome numbers written in kanji are converted to digits
+topics:
+  - 山梨県
+  - 甲府市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - open-data-catalog
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（2008 年の 1 月末と 12 月末など）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 甲府市の全国地方公共団体コードの上5桁（19201）
+  - name: city_and_county
+    title: 市区町村
+    description: 甲府市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    甲府市の「町別・年齢別・男女別人口」です。住民基本台帳（外国人住民を含む）による町丁ごとの各歳・男女別の人口で、毎年 3 月末の値です。1 行が 1 時点の、全市・町丁のいずれかの、総数または 1 つの年齢の行で、行ごとに出典のファイルの URL を持ちます。
+
+    - `row_type`・`street_address` の決まりは、町丁別の世帯数と人口（`town_population`）と同じです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` です。総数の行は `age_from` と `age_to` が NULL、`100歳以上` は `age_from` 100・`age_to` NULL です
+    - 町丁別の世帯数と人口の表とは時点が違います
+    - 原典の町ごとの表が、同じ日の町丁別人口と合わない場合は、全市の年齢別の値からほかの町を引いた値にしています（2022 年 3 月末の下飯田3丁目、2025 年 3 月末の伊勢2丁目、2026 年 3 月末の朝気1丁目と小瀬町）
+  en: |-
+    The population by town, age and sex published by Kofu City. It has the population of each town or chome by single year of age and sex, from the Basic Resident Register (including foreign residents), at the end of March of each year. Each row is the total or one age of the city or one town at one point in time, with the URL of the source file.
+
+    - `row_type` and `street_address` follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0歳` to `99歳`, and `100歳以上`. The total row has NULL `age_from` and `age_to`, and `100歳以上` has `age_from` 100 and NULL `age_to`
+    - The points differ from those of the households and population by town
+    - Where the source table of a town disagrees with the population by town of the same day, the values are the city-wide figures by age minus the other towns (下飯田3丁目 at the end of March 2022, 伊勢2丁目 at the end of March 2025, and 朝気1丁目 and 小瀬町 at the end of March 2026)
+topics:
+  - 山梨県
+  - 甲府市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - open-data-catalog
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（毎年の 3 月末）
+  - name: row_order
+    title: 行番号
+    description: その時点の市・町丁の順番（1 から）。同じ市・町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 甲府市の全国地方公共団体コードの上5桁（19201）
+  - name: city_and_county
+    title: 市区町村
+    description: 甲府市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL
+  - name: age_group
+    title: 年齢
+    description: 総数 / 0歳 から 99歳 / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL。町丁の行は町別の年齢のファイル。全市の行は、町別のファイルに全市の表が無いときは全市の年齢男女別人口のファイル
