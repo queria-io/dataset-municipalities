@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 前処理の記録
+  en: Preprocessing
+description:
+  ja: |-
+    取得したファイルを表に整形するときに、必要になった前処理です。1 行が 1 回の確認の 1 つの前処理です。
+
+    - kind が setting: 配布先ごとに指定した読み方。code の意味と必要になった理由は observation_codes にあります
+    - kind が correction: 行の値や見出しの補正。code は labels のラベルです
+
+    rows は補正後のテーブルで該当する行数で、除外した行は含みません。setting と、個人の氏名を置き換えた補正（private_home）では空です。
+  en: |-
+    The preprocessing each file needed to become a table. Each row is one kind of preprocessing in one check.
+
+    - setting: how to read the file, specified for its source. The meaning of code and why it was needed are in observation_codes
+    - correction: corrections to values or headings. code is a label in labels
+
+    rows is the number of affected rows in the corrected table, without the rows removed. It is empty for settings and for replacing personal names (private_home).
+columns:
+  - name: check_id
+    title: 確認の ID
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: observed_at
+    title: 確認日時
+  - name: is_latest
+    title: 最新の確認か
+    description:
+      ja: 同じ自治体と項目のうち、最も新しい確認なら true
+      en: true for the newest check of the municipality and item
+  - name: kind
+    title: 前処理の種類
+    description:
+      ja: setting（読み方の指定）か correction（補正）
+      en: setting (how to read the file) or correction
+  - name: code
+    title: 前処理のコード
+  - name: cause
+    title: 原因の区分
+    description:
+      ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）
+      en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell)
+  - name: rows
+    title: 該当した行数

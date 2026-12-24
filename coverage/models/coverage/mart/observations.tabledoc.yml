@@ -1,0 +1,121 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得の記録
+  en: Checks
+description:
+  ja: |-
+    自治体と項目ごとに、ファイルを探して取得し、表に整形した結果です。1 行が 1 回の確認で、過去の確認も残ります。いまの状況は is_latest が true の行です。
+
+    確認は 4 つの段階に分かれ、段階ごとに結果があります。
+
+    - discovery: ファイルの探索
+    - download: ファイルの取得
+    - shaping: 表への整形
+    - quality: 定義書との照合
+
+    結果は次の 4 つです。
+
+    - succeeded: 成功しました。quality では、違いがないか、違いをすべて補正できました
+    - failed: 失敗しました。quality では、補正できない違いが残っています
+    - none: 探索では、対象のファイルが見つかりませんでした。取得と整形では、文書形式や利用条件のため対象外としました
+    - not_run: 前の段階で終わったため実行していません。discovery が not_run の行は、探す先が登録されていないか、終了の記録がありません
+
+    見つからないことは、公開されていないことを意味しません。Queria のビルドのうち、記録を保存する Apply の結果だけを収録しています。
+  en: |-
+    The result of finding, downloading and shaping the file of each item of each municipality. Each row is one check, and past checks are kept. The current state is the rows where is_latest is true.
+
+    A check has four steps, each with its own result.
+
+    - discovery: finding the file
+    - download: downloading the file
+    - shaping: turning the file into a table
+    - quality: comparing the table with the specification
+
+    The results are:
+
+    - succeeded: the step succeeded. For quality, there was no difference or every difference was corrected
+    - failed: the step failed. For quality, differences remain that could not be corrected
+    - none: for discovery, no file was found. For download and shaping, the file was left out because of its format or its terms of use
+    - not_run: the check ended at an earlier step. When discovery is not_run, there is nowhere registered to search or there is no final record
+
+    A file that was not found is not necessarily unpublished. Only the builds of the Apply workflow, which archives its records, are included.
+columns:
+  - name: check_id
+    title: 確認の ID
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: observed_at
+    title: 確認日時
+  - name: is_latest
+    title: 最新の確認か
+    description:
+      ja: 同じ自治体と項目のうち、最も新しい確認なら true
+      en: true for the newest check of the municipality and item
+  - name: discovery
+    title: 探索の結果
+  - name: download
+    title: 取得の結果
+  - name: shaping
+    title: 整形の結果
+  - name: quality
+    title: 照合の結果
+  - name: reason
+    title: 途中で終わった理由
+    description:
+      ja: observation_codes の reason、labels のラベル、HTTP の応答（HTTP_404 など）、例外の名前のいずれか。最後まで進んだ確認と、見つからなかった確認では空
+      en: A reason in observation_codes, a label in labels, an HTTP response (such as HTTP_404) or the name of an exception. Empty when the check completed or no file was found
+  - name: cause
+    title: 原因の区分
+    description:
+      ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）。reason がある行だけ
+      en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell). Only where reason is present
+  - name: failed_requests
+    title: 失敗した通信の回数
+    description:
+      ja: 再試行を含む。確認が成功していても 0 とは限らない
+      en: Includes retries. Not always 0 when the check succeeded
+  - name: url
+    title: ファイルの URL
+    description:
+      ja: url_sha256 が sources のファイルと一致するときだけ。以前のファイルなどでは空
+      en: Only when url_sha256 matches a file in sources. Empty for earlier files and the like
+  - name: url_sha256
+    title: URL の SHA-256
+  - name: rows
+    title: 整形後の行数
+    description:
+      ja: 取得できなかった確認では空
+      en: Empty when the file was not downloaded
+  - name: license
+    title: ライセンス
+    description:
+      ja: 確認できた記載。空は、記載がないことを意味しない
+      en: As found. Empty does not mean that there is none
+  - name: license_source
+    title: ライセンスを確認した場所
+  - name: license_link
+    title: 利用条件のリンクの状態
+  - name: ids_compared
+    title: 前回と照合した行数
+    description:
+      ja: 前回のテーブルと照合できなかった確認では空。ids_ で始まるほかの列も同じ
+      en: Empty when the check could not be compared with the last table. The same for the other ids_ columns
+  - name: ids_changed
+    title: ID が変わった行数
+  - name: ids_format_only
+    title: ID の表記だけが変わった行数
+  - name: ids_renumbered
+    title: 連番が振り直された可能性のある行数
+  - name: ids_unresolved
+    title: 振り直しを判定できなかった行数
+  - name: elapsed_ms
+    title: 経過時間（ミリ秒）
+  - name: run_id
+    title: 実行の ID
+  - name: attempt
+    title: 実行の試行番号
+  - name: revision
+    title: 実行したコードのコミット
