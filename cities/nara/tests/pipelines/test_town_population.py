@@ -87,3 +87,51 @@ def test_license_and_links():
     assert tp.editions(_page(index)) == {2016: tp.SITE + "/a.html", 2017: tp.SITE + "/b.html"}
     with pytest.raises(RuntimeError):
         tp.editions(_page(index[1:]))
+
+
+@pytest.mark.parametrize(
+    ("district", "members"),
+    [
+        # 2 つの町の男が逆向きにずれ、男女の和も総数の列の和も地区の行と合う
+        ([2, 20, 10, 10], [("東町", [1, 10, 6, 5]), ("西町", [1, 10, 4, 5])]),
+        # 女が逆向きにずれる
+        ([2, 20, 10, 10], [("東町", [1, 10, 5, 6]), ("西町", [1, 10, 5, 4])]),
+        # 2 つの町の総数が違い、男女の和にすると地区の行と合う
+        ([2, 20, 10, 10], [("東町", [1, 11, 5, 5]), ("西町", [1, 11, 5, 5])]),
+        # 1 つの町だけだが、総数の列の和は地区の行と合っている
+        ([2, 20, 10, 10], [("東町", [1, 10, 6, 5]), ("西町", [1, 10, 5, 5])]),
+    ],
+)
+def test_total_is_not_fixed(district, members):
+    with pytest.raises(ValueError):
+        tp.fix_totals(district, members, URL)
+
+
+def _site(latest_links: list[tuple[str, str]], older_links: list[tuple[str, str]]) -> dict[str, str]:
+    index = [("/a.html", "奈良市統計書「統計なら」平成30年版"), ("/b.html", "奈良市統計書「統計なら」令和元年版")]
+    index = [("/x.html", "奈良市統計書「統計なら」平成28年版"), ("/y.html", "奈良市統計書「統計なら」平成29年版")] + index
+    table = [(tp.LICENSE_URL, "ライセンス"), ("/uploaded/attachment/1.xls", "07.町別世帯数、人口")]
+    pages = {tp.INDEX_PAGE: _page(index), tp.SITE + "/p.html": _page(table)}
+    for path in ("/x.html", "/y.html", "/a.html"):
+        pages[tp.SITE + path] = _page(older_links)
+    pages[tp.SITE + "/b.html"] = _page(latest_links)
+    pages[tp.SITE + "/uploaded/attachment/1.xls"] = "xls"
+    return pages
+
+
+def test_only_latest_edition_may_lack_population_page(monkeypatch, tmp_path):
+    link = [("/p.html", "R1-02.人口")]
+    monkeypatch.setattr(tp, "read_sheets", lambda data: [])
+    monkeypatch.setattr(tp, "parse_population", lambda year, url, sheets: [{"as_of_date": f"{year}-04-01"}])
+
+    pages = _site(latest_links=[], older_links=link)
+    monkeypatch.setattr(tp, "_get", lambda url: pages[url].encode())
+    tp.download_town_population(str(tmp_path))
+    lines = (tmp_path / "town_population.ndjson").read_text(encoding="utf-8").splitlines()
+    assert [line.split('"')[3] for line in lines] == ["2016-04-01", "2017-04-01", "2018-04-01"]
+
+    pages = _site(latest_links=link, older_links=[])
+    with pytest.raises(RuntimeError):
+        tp.download_town_population(str(tmp_path))
+    with pytest.raises(RuntimeError):
+        tp.population_page(_page(link + [("/q.html", "R1-02.人口")]), tp.SITE + "/b.html", True)

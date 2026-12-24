@@ -141,6 +141,16 @@ def editions(html: str) -> dict[int, str]:
     return found
 
 
+def population_page(html: str, edition: str, latest: bool) -> str | None:
+    """年版のページにある人口のページの URL。
+
+    最新の年版にまだ人口のページが無いときは None。それより前の年版に無いとき、2 つ以上あるときは止まる。"""
+    pattern = r"-0?2\.人口$"
+    if latest and not any(re.search(pattern, label) for _, label in _anchors(html, edition)):
+        return None
+    return _one_link(html, edition, pattern)
+
+
 def table_url(html: str, page: str) -> str:
     """人口のページがライセンスの表示を載せていることを確かめ、町別の表の URL を返す。"""
     if LICENSE_SENTENCE not in _text(html) or LICENSE_URL not in {url for url, _ in _anchors(html, page)}:
@@ -258,15 +268,15 @@ def sheet_date(sheets: list[list[list]], where: str) -> date:
 def fix_totals(district: list[int], members: list[tuple[str, list[int]]], where: str) -> list[tuple[str, list[int]]]:
     """町の総数だけが誤っている行を直す。
 
-    男 + 女が総数と違う町があり、総数を男 + 女にすると地区の町の総数の和が地区の行と一致するときに限る。
-    それ以外の男女の不一致は止まる。"""
+    男 + 女が総数と違う町が地区の中で 1 つだけで、原典の町の総数の和が地区の行の総数と合わず、
+    その町の総数を男 + 女にすると合うときに限る。それ以外の男女の不一致は止まる。"""
     wrong = [name for name, v in members if v[2] + v[3] != v[1]]
     if district[2] + district[3] != district[1]:
         raise ValueError(f"{where}: 地区の行の男 + 女が総数と違います: {district}")
     if not wrong:
         return members
     fixed = [(name, [v[0], v[2] + v[3], v[2], v[3]]) for name, v in members]
-    if sum(v[1] for _, v in fixed) != district[1]:
+    if len(wrong) != 1 or sum(v[1] for _, v in members) == district[1] or sum(v[1] for _, v in fixed) != district[1]:
         raise ValueError(f"{where}: 男 + 女が総数と違う町があります: {wrong}")
     logger.warning(f"  {where}: 総数を男 + 女に直します: {wrong}")
     return fixed
@@ -334,7 +344,10 @@ def download_town_population(dest_dir: str) -> None:
     pages = editions(_get(INDEX_PAGE).decode("utf-8"))
     entries, records = [], []
     for year, edition in sorted(pages.items()):
-        page = _one_link(_get(edition).decode("utf-8"), edition, r"-0?2\.人口$")
+        page = population_page(_get(edition).decode("utf-8"), edition, year == max(pages))
+        if page is None:
+            logger.warning(f"  {edition}: {year} 年版の人口のページがまだ無いので飛ばします")
+            continue
         url = table_url(_get(page).decode("utf-8"), page)
         path = cache / url.rsplit("/", 1)[-1]
         if path.exists() and year <= max(pages) - REFRESH_EDITIONS:
