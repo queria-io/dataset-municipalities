@@ -111,7 +111,7 @@ def host(url: str) -> str:
 
 def anchors(base: str, page: str) -> list[tuple[str, str]]:
     links = [
-        (urllib.parse.urljoin(base, html.unescape(href.strip())), re.sub(r"<[^>]+>|\s", "", text))
+        (site.join(base, href), re.sub(r"<[^>]+>|\s", "", text))
         for href, text in ANCHOR.findall(page)
     ]
     return [(u, t) for u, t in links if u.startswith("http") and not IGNORED.search(host(u))]
@@ -242,21 +242,30 @@ def survey(code: str, seeds: dict[str, tuple[str, str]], top: str, others: froze
             add(url, "error" if status == "open" else status, None, title, via)
             return
         k, catalog_url = kind(final, page)
-        if k in CATALOGS or outside(final):
+        if k in CATALOGS:
             add(catalog_url, "open", k, title_of(page) or title, via)
+        elif outside(final):
+            add(url, "open", k, title_of(page) or title, via)
+        # A page of the government's own website stays beside the catalog on another host it leads to
+        if outside(final) or (k in CATALOGS and host(catalog_url) == host(final)):
             return
         add(url, "open", "site", title_of(page) or title, via)
+        if via.startswith("http"):
+            # Found from another page: its links are one step too far from the government's own pages
+            return
         links = [u for u, t in anchors(final, page)
                  if host(u) != host(final) and host(u) not in others and OPEN_DATA.search(t + u)]
-        for link in dict.fromkeys(links):
+        for link in sorted(set(links), key=lambda u: (len(u), u)):
             follow(link, url)
 
     def follow(link: str, parent: str) -> None:
+        # One row for a website, however many of its pages are linked
+        name = discovery.portal_host(link)
+        if any(discovery.portal_host(u) == name for u in found.keys() | seeds.keys()):
+            return
         if shared := shared_portal(link):
-            # One row for a shared catalog, however many of its pages are linked
-            if not any(shared_portal(u) == shared for u in found.keys() | seeds.keys()):
-                status, title = front(shared[0])
-                add(link, status, shared[1], title, parent)
+            status, title = front(shared[0])
+            add(shared[0], status, shared[1], title, parent)
             return
         final, page = fetch(link)
         if not page:
@@ -280,7 +289,8 @@ def survey(code: str, seeds: dict[str, tuple[str, str]], top: str, others: froze
 def refresh(seeds: dict[str, dict[str, tuple[str, str]]], tops: dict[str, str], previous: list[Site],
             today: str, budget: float = 2400.0) -> list[Site]:
     """The sites of every government after a survey. After the budget (seconds) no further government
-    is started; the governments checked longest ago go first, and those left out keep their previous rows."""
+    is started; the governments checked longest ago go first. Those left out, and one whose pages
+    could not be read as expected, keep their previous rows."""
     known = defaultdict(dict)
     for row in previous:
         known[row.lg_code][row.url] = row
@@ -292,7 +302,11 @@ def refresh(seeds: dict[str, dict[str, tuple[str, str]]], tops: dict[str, str], 
         if time.monotonic() > deadline:
             return list(known[code].values())
         others = frozenset(h for c, h in hosts.items() if c != code and h != hosts.get(code))
-        found = survey(code, seeds[code], tops.get(code, ""), others)
+        try:
+            found = survey(code, seeds[code], tops.get(code, ""), others)
+        except Exception:  # noqa: BLE001 - one government failing leaves the others
+            log.exception("%s: publication sites not updated", code)
+            return list(known[code].values())
         with lock:
             done.append(code)
         rows = []

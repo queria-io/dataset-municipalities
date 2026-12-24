@@ -228,9 +228,17 @@ def text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def join(base: str, href: str) -> str:
+    """The link as an absolute URL, or empty when it is not a URL (a full-width # after //)."""
+    try:
+        return urllib.parse.urljoin(base, html.unescape(href.strip()))
+    except ValueError:
+        return ""
+
+
 def anchors(base: str, page: str) -> list[tuple[str, str]]:
     """The links of a page with their text, absolute and without fragments."""
-    links = [(urllib.parse.urljoin(base, html.unescape(h.strip())), text(t)) for h, t in ANCHOR.findall(page)]
+    links = [(join(base, h), text(t)) for h, t in ANCHOR.findall(page)]
     return [(u.split("#")[0], t) for u, t in links if u.startswith("http")]
 
 
