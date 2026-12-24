@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    奈良市の住民基本台帳による町丁別の世帯数と男女別人口です。2016 年からの各年の 4 月 1 日現在の値で、1 行が 1 時点の、地区の合計または町丁の 1 行です。行ごとに出典のファイルの URL を持ちます。
+
+    - 出典は奈良市統計書「統計なら」の各年版の「町別世帯数、人口」です。クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました
+    - `row_type` は `地区`（地区の合計）と `町丁` です。町丁の行は、`row_order` で直前にある地区の行の地区に含まれます。地区をまたいで町丁を足すと市の値になります。区分をまたいで足すと同じ人口を重ねて数えるので、`row_type = '町丁'` の行だけを使います
+    - 全市の合計の行は原典の表にありません
+    - 同じ名前の町丁が別の地区にあることがあり、別の行です（南新町は済美地区と都跡地区にあります）。町丁の名前で時点をつなぐときは、地区と名前の組を使います
+    - 原典の表にその年の行が無い町丁は、行がありません
+    - 2018 年の法蓮佐保山一丁目は、原典の人口の総数が男女の和と 10 人違います。男女の和が地区の合計の行と合うので、総数を男女の和にしています
+    - Excel で外字（私用領域の文字）になっている漢字は、通常の漢字にしています。町丁の名前は、空白を除いています
+  en: |-
+    The number of households and the population by sex of each town from the resident register of Nara City, as of April 1 of each year from 2016. Each row is the total of one district or one town at one point in time, with the URL of the source file.
+
+    - The source is the table "Households and Population by Town" in each annual edition of the city's statistical yearbook "Tokei Nara", used under the Creative Commons Attribution 2.1 Japan license (CC BY 2.1 JP) and processed by Queria
+    - `row_type` is `地区` (district total) or `町丁` (town). A town row belongs to the district of the closest district row before it in `row_order`. The towns of all districts add up to the city. Use only the rows with `row_type = '町丁'` to add up towns, so that people are not counted twice
+    - The source table has no city total row
+    - The same town name can appear in two districts, as separate rows (南新町 is in both 済美地区 and 都跡地区). Join points by the pair of district and name
+    - A town that is not in the source table of a year has no row
+    - For 法蓮佐保山一丁目 in 2018, the total population in the source differs from the sum of males and females by 10. The sum of males and females matches the district total, so it is used as the total
+    - Kanji stored as private-use characters in the Excel files are replaced with the usual characters. Spaces are removed from names
+topics:
+  - 奈良県
+  - 奈良市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点。各年の 4 月 1 日
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。地区の行の後に、その地区の町丁の行が原典の順で続く
+  - name: city_code
+    title: 市区町村コード
+    description: 奈良市の全国地方公共団体コードの上5桁（29201）
+  - name: city_and_county
+    title: 市区町村
+    description: 奈良市
+  - name: row_type
+    title: 行の区分
+    description: 地区（地区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。地区の行は地区の名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
