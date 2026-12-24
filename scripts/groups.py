@@ -1,5 +1,10 @@
 """The prefectures and cities the Apply workflow builds, in groups of 10, as GitHub Actions outputs.
 
+The groups are divided into lanes, one per region of Japan. The groups of a lane are built one
+after another, and the lanes at the same time. A municipality is built in the lane where most of
+the municipalities registered to its catalog are, so a shared catalog is read by one lane, and a
+dataset is always built in the same lane.
+
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
 listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
 workflow of their own are omitted from both outputs.
@@ -12,6 +17,7 @@ monthly run or a manual run rebuilds them all. `coverage` says whether to rebuil
 open_data_coverage afterwards.
 """
 
+import collections
 import csv
 import hashlib
 import json
@@ -19,6 +25,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -30,6 +37,9 @@ DOMESTIC_SCHEDULED = {"tokyo_nakano"}
 # These datasets are built by a workflow of their own (.github/workflows/pref-tokyo.yml).
 OWN_WORKFLOW = {"pref_tokyo"}
 DOMESTIC_THEMES = {"municipal_residential_address"}
+# The first two digits of lg_code up to which each region goes
+REGIONS = [("01", "hokkaido"), ("07", "tohoku"), ("14", "kanto"), ("23", "chubu"), ("30", "kinki"),
+           ("35", "chugoku"), ("39", "shikoku"), ("47", "kyushu")]
 
 
 def local_cities() -> set[str]:
@@ -47,13 +57,40 @@ def directories() -> list[Path]:
     ]
 
 
+def region(lg_code: str) -> str:
+    return next(name for last, name in REGIONS if lg_code[:2] <= last)
+
+
+def lanes() -> dict[str, str]:
+    """The lane of every dataset, by dataset name. It does not depend on which ones are built."""
+    catalogs = {m["lg_code"]: urlsplit(m["portal"].removeprefix("site+")).netloc
+                for m in read_registrations(ROOT) if m["portal"]}
+    readers = collections.defaultdict(collections.Counter)
+    for code, host in catalogs.items():
+        readers[host][region(code)] += 1
+    home = {host: count.most_common(1)[0][0] for host, count in readers.items()}
+    return {n["dataset"]: home[catalogs[n["lg_code"]]] if n["lg_code"] in catalogs else region(n["lg_code"])
+            for n in csv.DictReader(open(ROOT / "names.csv"))}
+
+
 def batches(hosted: list[str], size: int) -> list[dict]:
+    lane_of = lanes()
+    paths_of = {name: [] for _, name in REGIONS}
+    for path in hosted:
+        paths_of[lane_of[path.split("/")[1]]].append(path)
     result = []
-    for start in range(0, len(hosted), size):
-        group = " ".join(hosted[start:start + size])
-        # The full list is too long for a job name. Bind each slot to its exact ordered list.
-        result.append({"key": hashlib.sha256(group.encode()).hexdigest()[:20], "group": group})
+    for lane, paths in paths_of.items():
+        for start in range(0, len(paths), size):
+            group = " ".join(paths[start:start + size])
+            # The full list is too long for a job name. Bind each slot to its exact ordered list.
+            result.append({"lane": lane, "key": hashlib.sha256(group.encode()).hexdigest()[:20], "group": group})
     return result
+
+
+def by_lane(plan: list[dict]) -> list[dict]:
+    """One entry per lane for the workflow's matrix, with the lane's groups as a JSON string."""
+    return [{"lane": name, "batches": json.dumps(groups)} for _, name in REGIONS
+            if (groups := [b for b in plan if b["lane"] == name])]
 
 
 def hosted_directories() -> list[str]:
@@ -105,11 +142,9 @@ def main() -> None:
     only, coverage = selected()
     dirs = [d for d in directories() if only is None or d.relative_to(ROOT).as_posix() in only]
     hosted = [d.relative_to(ROOT).as_posix() for d in dirs if d.name not in local]
-    groups = [" ".join(hosted[i:i + SIZE]) for i in range(0, len(hosted), SIZE)]
-    print(f"groups={json.dumps(groups)}")
     resume = os.environ.get("RECORD_CITY_STEPS") == "true"
     print("recorded=" + ("true" if resume else "false"))
-    print("batches=" + json.dumps(batches(hosted, 10 if resume else SIZE)))
+    print("lanes=" + json.dumps(by_lane(batches(hosted, 10 if resume else SIZE))))
     print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
     print("coverage=" + ("true" if coverage else "false"))
     themes = sorted(

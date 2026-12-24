@@ -6,7 +6,7 @@ import yaml
 
 from scripts import groups, resume_cities as resume
 
-PATHS = ["cities/abashiri", "cities/abiko", "cities/bibai", "cities/hino"]
+PATHS = ["cities/akabira", "cities/ashibetsu", "cities/bibai", "cities/biei"]
 PLAN = groups.batches(PATHS, 10)
 RUN, SHA = 42, "a" * 40
 TIMEOUT = {"annotation_level": "failure", "message": "The job has exceeded the maximum execution time of 3h0m0s"}
@@ -15,7 +15,7 @@ TIMEOUT = {"annotation_level": "failure", "message": "The job has exceeded the m
 def job(*results, conclusion="cancelled", batch=PLAN[0]):
     slots = list(results) + ["skipped"] * (10 - len(results))
     return {
-        "id": 5, "name": "city-" + batch["key"] + " / sync",
+        "id": 5, "name": batch["lane"] + " / city-" + batch["key"] + " / sync",
         "run_id": RUN, "run_attempt": 1, "head_sha": SHA, "status": "completed",
         "conclusion": conclusion,
         "steps": [{"name": "Plan city targets", "conclusion": "success"}] + [
@@ -36,7 +36,8 @@ def evidence(monkeypatch):
 
 
 def test_fifty_targets_no_replay_or_publishing(evidence):
-    paths = groups.hosted_directories()[:50]
+    lane_of = groups.lanes()
+    paths = [p for p in groups.hosted_directories() if lane_of[p.split("/")[1]] == "hokkaido"][:50]
     plan = groups.batches(paths, 10)
     jobs = [job(*(["success"] * 10), conclusion="success", batch=b) for b in plan[:-1]]
     jobs.append(job(*(["success"] * 5), "cancelled", batch=plan[-1]))
@@ -58,7 +59,7 @@ def test_cancelled_without_timeout_is_not_retried(evidence, monkeypatch):
 
 @pytest.mark.parametrize("change", [
     {"run_attempt": 2}, {"run_id": 99}, {"head_sha": "other"}, {"status": "in_progress"},
-    {"name": "coverage / sync"}, {"name": "city-wrong / sync"}, {"steps": []},
+    {"name": "coverage / sync"}, {"name": "hokkaido / city-wrong / sync"}, {"steps": []},
     {"steps": job("cancelled", "success")["steps"]}, {"steps": job("skipped")["steps"]},
     {"steps": job("cancelled")["steps"][:-1]},
 ])
@@ -95,8 +96,8 @@ def test_select_from_real_plan(evidence, monkeypatch, capsys):
     monkeypatch.setenv("RECORD_CITY_STEPS", "true")
     groups.main()
     out = dict(line.split("=", 1) for line in capsys.readouterr().out.splitlines())
-    batches = json.loads(out["batches"])
-    assert [p for b in batches for p in b["group"].split()] == groups.hosted_directories()
+    batches = [b for lane in json.loads(out["lanes"]) for b in json.loads(lane["batches"])]
+    assert sorted(p for b in batches for p in b["group"].split()) == sorted(groups.hosted_directories())
     assert all(0 < len(b["group"].split()) <= 10 for b in batches)
     assert 0 < len(batches) <= 256
     monkeypatch.setattr(resume, "jobs", lambda _: [

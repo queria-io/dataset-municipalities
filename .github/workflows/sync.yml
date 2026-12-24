@@ -4,6 +4,7 @@ name: Apply
 # 項目ごとのデータセット (themes/<dataset>) は themes.yml が毎週作る。
 # どれも dataset-shared の共通の Apply を、データセットのディレクトリを渡して呼ぶ。
 # 市区町村の数が matrix の上限 (256) を超えるので、10 件ずつの組にして 1 つの job で順に作る。
+# 組は地方ごとの列に分け (scripts/groups.py)、列の中は 1 組ずつ、列どうしは同時に作る (lane.yml)。
 # 全部を作るのは毎月の実行と、directories を空にした手動の実行だけ。main への push では、
 # ファイルが変わった都道府県・市区町村だけを作る（scripts/groups.py）。
 
@@ -23,7 +24,7 @@ on:
 
 # 全部を作る実行どうしは重ねない。push の実行は変わった市区町村だけなので、全部を作る実行の
 # 後ろで待たせず、push ごとに別の group にする（取り消されて変更が公開されないままになるのを防ぐ）。
-# カタログへの書き込みは、共通の Apply の job が queria-catalog-write で直列にする
+# 同じデータセットはいつも同じ列で作るので、書き込みは共通の Apply の job が列ごとに直列にする
 concurrency:
   group: ${{ (github.event_name == 'push' || inputs.directories != '') && format('sync-{0}', github.run_id) || 'sync' }}
   cancel-in-progress: false
@@ -32,7 +33,7 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      batches: ${{ steps.cities.outputs.batches }}
+      lanes: ${{ steps.cities.outputs.lanes }}
       recorded: ${{ steps.cities.outputs.recorded }}
       local: ${{ steps.cities.outputs.local }}
       coverage: ${{ steps.cities.outputs.coverage }}
@@ -51,26 +52,21 @@ jobs:
           python3 scripts/groups.py >> "$GITHUB_OUTPUT"
 
   city:
-    name: city-${{ matrix.key }}
+    name: ${{ matrix.lane }}
     needs: plan
-    if: ${{ needs.plan.outputs.batches != '[]' }}
-    # 入札・プロポーザル・補助金は notices.yml が作った municipal_notices から自分の行を写す
+    if: ${{ needs.plan.outputs.lanes != '[]' }}
     # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
     permissions:
       contents: read
       id-token: write
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
-        include: ${{ fromJson(needs.plan.outputs.batches) }}
-    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
-    # 共通の Apply が city_steps 入力に対応した後で、時間切れからの再開を有効にする。
+        include: ${{ fromJson(needs.plan.outputs.lanes) }}
+    uses: ./.github/workflows/lane.yml
     with:
-      directory: ${{ matrix.group }}
-      timeout_minutes: 180
-      # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
-      changed_directories: true
+      lane: ${{ matrix.lane }}
+      batches: ${{ matrix.batches }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       # つくば市（cities/tsukuba）の住所を Queria の geocoder で座標にする
