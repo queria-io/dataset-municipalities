@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    大津市オープンデータの町丁別と学区別の人口です。住民基本台帳による町丁と学区（小学校区）ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の、全市・学区の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。
+
+    - `row_type` は `市`（全市の合計）、`学区`（学区の合計）、`町丁` の 3 種類です。全市の行は `street_address` が NULL です。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
+    - 行の順は、全市の行、学区の行、その学区の町丁の行です。原典が学区別の表を公開していない時点には、学区の行がありません
+    - 2 つの学区に分かれる町丁は学区ごとの行で、名前の後に学区を付けます（「衣川一丁目（堅田）」）。町丁全体の値は 2 行の和です
+    - 町丁の `household_total` は、原典に世帯数がある時点だけにあります（2016 年と 2021 年の 1 月 1 日に当たる時点は NULL）。全市と学区の世帯数は、どの時点にもあります
+    - 小さい町丁の扱いは時点で違います。隣の町丁に合算して「稲津三丁目・稲津四丁目」のような 1 行にする時点と、2 世帯以下の町丁を秘匿する時点があります。秘匿の町丁は人口の列が NULL です。秘匿のある時点は、町丁の行の和が学区と全市の値より小さくなります（行が無い町丁の分を含みます）
+    - 町丁の名前は、空白を除き、英数字を半角にそろえています
+  en: |-
+    The population by town and by school district from the Otsu City open data. It has the number of households and the population by sex of each town and elementary school district, from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. Each row is a total row of the city or a school district, or one town, at one point in time, with the URL of the source file.
+
+    - `row_type` is `市` (city total), `学区` (school district total) or `町丁` (town). The city total row has a NULL `street_address`. Adding rows of different types counts the same people more than once, so choose one type
+    - The rows are in the order: the city total row, a district row, and the town rows of the district. Points for which the source has no table by school district have no district rows
+    - A town divided into 2 school districts has one row per district, with the district after the name, such as 衣川一丁目（堅田）. The value of the whole town is the sum of the 2 rows
+    - `household_total` of towns exists only at points where the source has it (it is NULL at the points for January 1 of 2016 and 2021). The households of the city and the districts exist at every point
+    - Small towns are treated differently by point. Some points combine them with a neighbor into one row such as 稲津三丁目・稲津四丁目, and other points suppress towns with 2 households or fewer. Suppressed towns have NULL population columns. At points with suppression, the sum of the town rows is smaller than the district and city values (including towns that have no row)
+    - Spaces are removed and alphanumerics are half-width in names
+topics:
+  - 滋賀県
+  - 大津市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の調査年月日。各年の 1 月 1 日に最も近い時点と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、学区の行とその学区の町丁の行が続く
+  - name: city_code
+    title: 市区町村コード
+    description: 大津市の全国地方公共団体コードの上5桁（25201）
+  - name: city_and_county
+    title: 市区町村
+    description: 大津市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 学区（学区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 学区・町丁の名前。全市の行は NULL。2 つの学区に分かれる町丁は「町丁名（学区名）」
+  - name: household_total
+    title: 世帯数
+    description: 世帯数。原典に町丁の世帯数が無い時点と、秘匿の町丁は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿の町丁は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿の町丁は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿の町丁は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

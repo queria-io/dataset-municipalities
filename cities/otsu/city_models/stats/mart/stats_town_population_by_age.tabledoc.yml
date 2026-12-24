@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    大津市オープンデータの町丁別と学区別の年齢別人口です。住民基本台帳による町丁と学区（小学校区）ごとの 5 歳階級別・男女別の人口で、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の、全市・学区・町丁のいずれかの、総数または 1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。
+
+    - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0～4歳` から `80～84歳`、`85歳以上` です。総数の行は `age_from` と `age_to` が NULL、`85歳以上` は `age_from` 85・`age_to` NULL です
+    - 秘匿の町丁は、どの行も人口が NULL です。小さい町丁の扱いは `town_population` の説明のとおりです
+  en: |-
+    The population by age by town and by school district from the Otsu City open data. It has the population by sex and five-year age group of each town and elementary school district, from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of the city, a school district or a town, at one point in time, with the URL of the source file.
+
+    - `row_type`, `street_address` and the order of rows follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0～4歳` to `80～84歳`, and `85歳以上`. The total row has NULL `age_from` and `age_to`, and `85歳以上` has `age_from` 85 and NULL `age_to`
+    - All rows of a suppressed town have a NULL population. Small towns are treated as described for `town_population`
+topics:
+  - 滋賀県
+  - 大津市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の調査年月日。各年の 1 月 1 日に最も近い時点と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の市・学区・町丁の順番（1 から）。同じ市・学区・町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 大津市の全国地方公共団体コードの上5桁（25201）
+  - name: city_and_county
+    title: 市区町村
+    description: 大津市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 学区（学区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 学区・町丁の名前。全市の行は NULL。2 つの学区に分かれる町丁は「町丁名（学区名）」
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 80～84歳（5 歳階級。「～」は全角） / 85歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 85歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿の町丁は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿の町丁は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿の町丁は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
