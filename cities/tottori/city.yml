@@ -1,0 +1,26 @@
+# 鳥取市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の男女別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は鳥取市公式ウェブサイトの「町別世帯数・人口」（https://www.city.tottori.lg.jp/page/1012.html）と「町別世帯数、年齢(5歳階級)別人口」（https://www.city.tottori.lg.jp/page/1020.html）で、公共データ利用規約（第1.0版）（PDL1.0）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 町別世帯数・人口（鳥取市）
+  url: https://www.city.tottori.lg.jp/page/1012.html
+- id: town-population-by-age
+  title: 町別世帯数、年齢(5歳階級)別人口（鳥取市）
+  url: https://www.city.tottori.lg.jp/page/1020.html
+- id: license
+  title: コンテンツの利用（鳥取市）
+  url: https://www.city.tottori.lg.jp/site/userguide/30271.html
+licenses:
+- JP-PDL-1.0
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by sex by town and five-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are "Households and population by town" (https://www.city.tottori.lg.jp/page/1012.html) and "Households and population by town and five-year age group" (https://www.city.tottori.lg.jp/page/1020.html) on the official website of Tottori City, used under the Public Data License (Version 1.0) (PDL1.0) and processed by Queria.
