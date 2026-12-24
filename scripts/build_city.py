@@ -520,6 +520,16 @@ def check_disappeared(con, checks):
         check.emit("operations_comparison", operations=operations)
 
 
+def previous_sources(con, checks) -> set[str]:
+    """The items whose file the last build had. A file since known to be another publisher's is left out:
+    keeping the last build for it would keep the wrong rows."""
+    return {item for item, url, count in con.execute(
+                'SELECT s.item, s.url, c."rows" FROM previous.checks.source AS s '
+                "LEFT JOIN previous.checks.coverage AS c USING (item)").fetchall()
+            if item not in checks
+            or not rejected_sources.misassigned(checks[item].code, item, url, int(count or 0))}
+
+
 def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False,
                        checks: dict[str, observations.Check] | None = None) -> set[str] | None:
     """Compare IDs and operational signals before dbt replaces the ODS tables."""
@@ -586,7 +596,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
 
         if read_sources:
             try:
-                return {row[0] for row in con.execute("SELECT item FROM previous.checks.source").fetchall()}
+                return previous_sources(con, checks or {})
             except duckdb.Error as error:
                 log.warning("%s: previous sources unknown (%s)", dataset, error)
         return None
