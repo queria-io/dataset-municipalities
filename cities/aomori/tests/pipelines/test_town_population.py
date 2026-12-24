@@ -110,3 +110,26 @@ def test_age_rows():
 def test_age_rows_rejects(rows, message):
     with pytest.raises(ValueError, match=message):
         tp.age_rows([("101", "甲", 2, 1, 2)], tp.parse_age(_age_file(*rows), "x"), date(2017, 1, 1), "u")
+
+
+def test_age_rows_rejects_two_matching_rows():
+    # 同じコードの 2 行の世帯数と人数の計がどちらも合い、年齢の内訳が違う
+    ages = tp.parse_age(_age_file(("101", 2, 1, 2), ("101", 1, 2, 2)), "x")
+    with pytest.raises(ValueError, match="合いません"):
+        tp.age_rows([("101", "甲", 2, 1, 2)], ages, date(2017, 1, 1), "u")
+
+
+def test_download_stops_when_latest_points_differ(tmp_path, monkeypatch):
+    license_text = (
+        '<a href="https://creativecommons.org/licenses/by/4.0/">'
+        "この作品はクリエイティブ・コモンズ 表示 4.0 国際 ライセンスの下に提供されています。</a>"
+    )
+
+    def get(url):
+        month = 11 if url in tp.TOWN_PAGES else 10
+        return (license_text + _link(f"r08-{month}.csv", f"令和8年{month}月1日")).encode()
+
+    monkeypatch.setattr(tp, "_get", get)
+    with pytest.raises(RuntimeError, match="最新の時点が違います"):
+        tp.download_town_population(str(tmp_path))
+    assert not list(tmp_path.glob("*.ndjson"))
