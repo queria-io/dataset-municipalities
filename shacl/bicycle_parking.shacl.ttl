@@ -1,0 +1,75 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ods: <https://example.org/ods/bicycle_parking#> .
+
+ods:Shape a sh:NodeShape ;
+  sh:name "公営駐輪場一覧" ;
+  sh:targetClass ods:Record ;
+  sh:property [ sh:path <https://example.org/ods/bicycle_parking#全国地方公共団体コード> ; sh:name "全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#地方公共団体名> ; sh:name "地方公共団体名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#名称> ; sh:name "名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#名称_英字> ; sh:name "名称_英字" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#施設通称> ; sh:name "施設通称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#概要> ; sh:name "概要" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#説明> ; sh:name "説明" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#状態> ; sh:name "状態" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_全国地方公共団体コード> ; sh:name "所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#町字ID> ; sh:name "町字ID" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_連結表記> ; sh:name "所在地_連結表記" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_都道府県> ; sh:name "所在地_都道府県" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_市区町村> ; sh:name "所在地_市区町村" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_町字> ; sh:name "所在地_町字" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#所在地_番地以下> ; sh:name "所在地_番地以下" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#建物名等_方書> ; sh:name "建物名等_方書" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#緯度> ; sh:name "緯度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#経度> ; sh:name "経度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#座標参照系> ; sh:name "座標参照系" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#座標参照系コード> ; sh:name "座標参照系コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先名称> ; sh:name "連絡先名称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先電話番号> ; sh:name "連絡先電話番号" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先内線番号> ; sh:name "連絡先内線番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先メールアドレス> ; sh:name "連絡先メールアドレス" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先FormURL> ; sh:name "連絡先FormURL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#連絡先備考> ; sh:name "連絡先備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#郵便番号> ; sh:name "郵便番号" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#サービス曜日> ; sh:name "サービス曜日" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#開始時刻> ; sh:name "開始時刻" ; sh:maxCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#終了時刻> ; sh:name "終了時刻" ; sh:maxCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#日時備考> ; sh:name "日時備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#料金種別> ; sh:name "料金種別" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#料金> ; sh:name "料金" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#料金備考> ; sh:name "料金備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#決済種別> ; sh:name "決済種別" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#屋内外> ; sh:name "屋内外" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#最大駐輪台数> ; sh:name "最大駐輪台数" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/bicycle_parking#備考> ; sh:name "備考" ; sh:maxCount 1 ] .
+
+ods:Prefixes sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+ods:CheckDigit1 a sh:NodeShape ;
+  sh:target [ a sh:SPARQLTarget ; sh:prefixes ods:Prefixes ; sh:select """
+SELECT ?this WHERE {
+  ?this <https://example.org/ods/bicycle_parking#全国地方公共団体コード> ?value .
+  FILTER(REGEX(?value, \"^[0-9]{6}$\"))
+  BIND(6 * xsd:integer(SUBSTR(?value, 1, 1)) + 5 * xsd:integer(SUBSTR(?value, 2, 1))
+     + 4 * xsd:integer(SUBSTR(?value, 3, 1)) + 3 * xsd:integer(SUBSTR(?value, 4, 1))
+     + 2 * xsd:integer(SUBSTR(?value, 5, 1)) AS ?sum)
+  BIND(11 - ?sum + 11 * xsd:integer(FLOOR(?sum / 11)) AS ?check)
+  FILTER(xsd:integer(SUBSTR(?value, 6, 1)) != ?check - 10 * xsd:integer(FLOOR(?check / 10)))
+}""" ] ;
+  sh:property [ sh:path <https://example.org/ods/bicycle_parking#全国地方公共団体コード> ; sh:maxCount 0 ; sh:message "検査数字が合いません" ] .
+
+ods:CheckDigit2 a sh:NodeShape ;
+  sh:target [ a sh:SPARQLTarget ; sh:prefixes ods:Prefixes ; sh:select """
+SELECT ?this WHERE {
+  ?this <https://example.org/ods/bicycle_parking#所在地_全国地方公共団体コード> ?value .
+  FILTER(REGEX(?value, \"^[0-9]{6}$\"))
+  BIND(6 * xsd:integer(SUBSTR(?value, 1, 1)) + 5 * xsd:integer(SUBSTR(?value, 2, 1))
+     + 4 * xsd:integer(SUBSTR(?value, 3, 1)) + 3 * xsd:integer(SUBSTR(?value, 4, 1))
+     + 2 * xsd:integer(SUBSTR(?value, 5, 1)) AS ?sum)
+  BIND(11 - ?sum + 11 * xsd:integer(FLOOR(?sum / 11)) AS ?check)
+  FILTER(xsd:integer(SUBSTR(?value, 6, 1)) != ?check - 10 * xsd:integer(FLOOR(?check / 10)))
+}""" ] ;
+  sh:property [ sh:path <https://example.org/ods/bicycle_parking#所在地_全国地方公共団体コード> ; sh:maxCount 0 ; sh:message "検査数字が合いません" ] .

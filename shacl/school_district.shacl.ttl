@@ -1,0 +1,25 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ods: <https://example.org/ods/school_district#> .
+
+ods:Shape a sh:NodeShape ;
+  sh:name "小中学校通学区域情報" ;
+  sh:targetClass ods:Record ;
+  sh:property [ sh:path <https://example.org/ods/school_district#情報の管理主体_全国地方公共団体コード> ; sh:name "情報の管理主体_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#学校ID> ; sh:name "学校ID" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[!-~]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#学校コード> ; sh:name "学校コード" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#学校所在地_都道府県名> ; sh:name "学校所在地_都道府県名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#学校所在地_郡名> ; sh:name "学校所在地_郡名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#学校所在地_市区町村名> ; sh:name "学校所在地_市区町村名" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#学校所在地_行政区名> ; sh:name "学校所在地_行政区名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#学校所在地_全国地方公共団体コード> ; sh:name "学校所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#学校名称> ; sh:name "学校名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#学校名称_カナ> ; sh:name "学校名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#行政サービス拠点種別> ; sh:name "行政サービス拠点種別" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_district#通学区域_登録年月日> ; sh:name "通学区域_登録年月日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/school_district#通学区域_廃止日> ; sh:name "通学区域_廃止日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/school_district#通学区域の住所> ; sh:name "通学区域の住所" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#特記事項> ; sh:name "特記事項" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_district#ポリゴン_ファイル名> ; sh:name "ポリゴン_ファイル名" ; sh:maxCount 1 ] .
+
+ods:Prefixes sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .

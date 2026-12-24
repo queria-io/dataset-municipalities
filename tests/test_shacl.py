@@ -1,0 +1,45 @@
+from rdflib import Graph
+
+from municipalities import judge, shacl
+
+ITEM = {"id": "aed", "name": "AED設置箇所一覧"}
+COLUMNS = [
+    {"name": "全国地方公共団体コード", "requirement": "推奨", "format": "文字列（半角数字）"},
+    {"name": "名称", "requirement": "必須", "format": "文字列"},
+    {"name": "名称_カナ", "requirement": "推奨", "format": "文字列（全角カナ）"},
+    {"name": "開始時間", "requirement": "条件付き", "format": "時刻（hh:mm）"},
+    {"name": "法人番号", "requirement": "推奨", "format": "文字列（半角数字）"},
+]
+GOOD = {"全国地方公共団体コード": "131016", "名称": "区役所", "名称_カナ": "クヤクショ", "開始時間": "08:30",
+        "法人番号": "8000020131016"}
+
+
+def test_shapes_parse_as_turtle():
+    assert len(Graph().parse(data=shacl.shapes(ITEM, COLUMNS), format="turtle")) > 0
+
+
+def test_a_row_that_follows_the_definition_passes():
+    assert shacl.check(ITEM, COLUMNS, [GOOD]) == {}
+
+
+def test_rows_are_counted_by_column_and_rule():
+    rows = [
+        GOOD | {"名称": ""},
+        GOOD | {"名称_カナ": "ｸﾔｸｼｮ", "開始時間": "午前8時30分"},
+        GOOD | {"法人番号": "8.00002E+12", "開始時間": "8:30"},
+        GOOD | {"全国地方公共団体コード": "131017"},
+    ]
+    assert shacl.check(ITEM, COLUMNS, rows) == {
+        ("名称", "empty"): 1,
+        ("名称_カナ", "format"): 1,
+        ("開始時間", "format"): 2,
+        ("法人番号", "format"): 1,
+        ("全国地方公共団体コード", "check_digit"): 1,
+    }
+
+
+def test_check_digit_agrees_with_the_judge():
+    codes = [judge.check_digit(f"{n:05d}") for n in range(1000, 48000, 97)]
+    wrong = [c[:5] + str((int(c[5]) + 1) % 10) for c in codes]
+    rows = [GOOD | {"全国地方公共団体コード": c} for c in codes + wrong]
+    assert shacl.check(ITEM, COLUMNS, rows) == {("全国地方公共団体コード", "check_digit"): len(wrong)}
