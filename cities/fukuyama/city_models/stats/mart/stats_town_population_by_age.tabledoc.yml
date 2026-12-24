@@ -1,0 +1,74 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    福山市の町丁・大字別の 5 歳階級別の人口です。各年の 3 月末の値で、1 行が 1 時点の、全市・町丁・住居表示未決定分のいずれかの、総数または 1 つの年齢階級です。行ごとに出典のファイルの URL を持ちます。出典は福山市オープンデータ「町別人口」（CC BY）で、Queria が加工しました。
+
+    - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。区分をまたいで足すと同じ人口を重ねて数えます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0～4歳` から `105～109歳`、`110歳以上` です。総数の行は `age_from` と `age_to` が NULL、`110歳以上` は `age_from` 110・`age_to` NULL です。原典に年齢不詳の列はありません
+    - 2012 年の原典の年齢の列は男女計だけなので、その時点の `population_male`・`population_female` は NULL です
+    - どの時点も、総数の行は同じ時点の町丁別の世帯数と人口と一致します
+    - 2012 年の値は、2013 年からと集計の範囲が違います（`town_population` の説明）
+  en: |-
+    The population by five-year age group by town (cho, chome and oaza) of Fukuyama City, at the end of March of each year. Each row is the total or one age group of the city, a town or the undetermined-address row at one point in time, with the URL of the source file. The source is "Population by Town" of the Fukuyama City open data (CC BY), processed by Queria.
+
+    - `row_type`, `street_address` and the order of rows follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0～4歳` to `105～109歳`, and `110歳以上`. The total row has NULL `age_from` and `age_to`, and `110歳以上` has `age_from` 110 and NULL `age_to`. The source has no unknown-age column
+    - The age columns of the 2012 source are for both sexes only, so `population_male` and `population_female` are NULL at that point
+    - At every point, the total rows equal the households and population by town of the same point
+    - The 2012 values differ in coverage from 2013 on (see `town_population`)
+topics:
+  - 広島県
+  - 福山市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - terms-of-use
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 3 月末）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から。原典の順）。同じ町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 福山市の全国地方公共団体コードの上5桁（34207）
+  - name: city_and_county
+    title: 市区町村
+    description: 福山市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁（町丁・大字・町）/ その他（住居表示未決定分）
+  - name: street_address
+    title: 町丁
+    description: 町丁・大字の名前。全市の行は NULL
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 105～109歳（5 歳階級。「～」は全角） / 110歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 110歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。2012 年の時点は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。2012 年の時点は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
