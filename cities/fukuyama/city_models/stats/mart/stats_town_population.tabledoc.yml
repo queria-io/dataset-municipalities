@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    福山市の町丁・大字別の世帯数と男女別人口です。各年の 3 月末の値で（2023 年より前の時点は、3 月 31 日現在か 4 月 1 日現在かを確認できていません）、1 行が 1 時点の、全市・町丁・住居表示未決定分のいずれかです。行ごとに出典のファイルの URL を持ちます。出典は福山市オープンデータ「町別人口」（CC BY）で、Queria が加工しました。
+
+    - `row_type` は `市`（原典の合計の行）、`町丁`、`その他`（住居表示未決定分）です。町丁の行と `その他` の行の和は市の行と一致します。二重に数えないよう、`市` の行とそれ以外を足しません
+    - 町丁の行は、町・丁目・大字などの単位です。「内海町」と「内海町イ」のように名前の始まりが同じ行は、別の区域です。「新浜町一丁目・二丁目」のように原典がまとめた行は、そのまま持ちます
+    - 2012 年の値は、2013 年からと集計の範囲が違います。市は小学校区別の表について、2013 年の表から外国人住民の人口と外国人住民単独の世帯数を加え、2012 年までは外国人登録者と外国人住民単独の世帯数を含まない（世帯数は日本人と外国人の混合世帯を含む）と説明しています。町別の表についての説明は確認できていません
+    - 原典に秘匿の記載はありません。世帯数と人口が 0 の行は、原典にあるものを持ちます
+    - 町丁の名前は、空白を除き、文字の形をそろえています（NFKC）
+  en: |-
+    The number of households and the population by sex by town (cho, chome and oaza) of Fukuyama City, at the end of March of each year. For points before 2023, it is not confirmed whether the values are as of March 31 or April 1. Each row is the city total, a town or the undetermined-address row at one point in time, with the URL of the source file. The source is "Population by Town" of the Fukuyama City open data (CC BY), processed by Queria.
+
+    - `row_type` is `市` (the total row of the source), `町丁` (town) or `その他` (addresses not yet determined). The town rows and the `その他` row add up to the city row. Do not add the city row to the other rows
+    - A town row is a cho, chome or oaza. Rows whose names start the same, such as 内海町 and 内海町イ, are different areas. Rows that the source combines, such as 新浜町一丁目・二丁目, are kept as they are
+    - The 2012 values differ in coverage from 2013 on. For its tables by elementary school district, the city explains that the population of foreign residents and the households of only foreign residents are added from the 2013 table, and that values up to 2012 do not include registered foreigners or households of only foreign residents (households mixing Japanese and foreign members are included). No explanation for the table by town has been found
+    - The source does not mention suppression. Rows with no households and no population are included where the source has them
+    - Spaces are removed from town names and character forms are normalized (NFKC)
+topics:
+  - 広島県
+  - 福山市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - terms-of-use
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 3 月末。2023 年より前の時点は、3 月 31 日現在か 4 月 1 日現在かを確認できていません）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から。原典の順）
+  - name: city_code
+    title: 市区町村コード
+    description: 福山市の全国地方公共団体コードの上5桁（34207）
+  - name: city_and_county
+    title: 市区町村
+    description: 福山市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁（町丁・大字・町）/ その他（住居表示未決定分）
+  - name: street_address
+    title: 町丁
+    description: 町丁・大字の名前。全市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
