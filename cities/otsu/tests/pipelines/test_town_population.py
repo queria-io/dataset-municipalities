@@ -38,15 +38,31 @@ def _tree(towns=TOWNS, districts=DISTRICTS):
     return tp.build_tree(town, district, "x")
 
 
+# 衣川一丁目が 2 つの学区に行を持つ時点
+SPLIT_DISTRICTS = [
+    ("市全体", "", _values(1016, 1008, 1008)),
+    *DISTRICTS[1:],
+    ("仰木の里東", "", _values(4, 5, 4)),
+]
+SPLIT_TOWNS = [*TOWNS, ("衣川一丁目", "仰木の里東", _values(4, 5, 4))]
+
+
+def test_point_rows_suffix_district_only_at_points_with_split():
+    names = [r["street_address"] for r in tp.point_rows(_tree(), AS_OF, "town", "district")[0]]
+    assert "衣川一丁目" in names and not any("（" in name for name in names)
+
+
 def test_point_rows_follow_districts_and_keep_suppressed_towns():
-    population, by_age = tp.point_rows(_tree(), {"衣川一丁目"}, AS_OF, "town", "district")
+    population, by_age = tp.point_rows(_tree(SPLIT_TOWNS, SPLIT_DISTRICTS), AS_OF, "town", "district")
     assert [(r["row_type"], r["street_address"], r["population_total"], r["source_url"]) for r in population] == [
-        ("市", "", "2007", "district"),
+        ("市", "", "2016", "district"),
         ("学区", "小松", "7", "district"),
         ("町丁", "北小松", "5", "town"),
         ("町丁", "北比良", "", "town"),
         ("学区", "堅田", "2000", "district"),
         ("町丁", "衣川一丁目（堅田）", "2000", "town"),
+        ("学区", "仰木の里東", "9", "district"),
+        ("町丁", "衣川一丁目（仰木の里東）", "9", "town"),
     ]
     assert len(by_age) == len(population) * 19
     assert by_age[0]["age_group"] == "総数"
@@ -55,7 +71,7 @@ def test_point_rows_follow_districts_and_keep_suppressed_towns():
 
 def test_without_district_file_uses_city_row_of_town_file():
     towns = [("市全体", "", DISTRICTS[0][2]), *TOWNS]
-    population, _ = tp.point_rows(_tree(towns, None), set(), AS_OF, "town", "town")
+    population, _ = tp.point_rows(_tree(towns, None), AS_OF, "town", "town")
     assert [r["row_type"] for r in population] == ["市", "町丁", "町丁", "町丁"]
     with pytest.raises(ValueError, match="全市の行"):
         _tree(TOWNS, None)
@@ -70,6 +86,8 @@ def test_without_district_file_uses_city_row_of_town_file():
         [("北小松", "小松", _values(7, 2, 3)), TOWNS[1], TOWNS[2]],
         # 町丁の和が学区より大きい
         [("北小松", "小松", _values(8, 4, 4)), TOWNS[1], TOWNS[2]],
+        # 秘匿のある時点で、人口だけが上限を超えて少ない
+        [*TOWNS[:2], ("衣川一丁目", "堅田", _values(1002, 989, 1000))],
     ],
 )
 def test_build_tree_rejects_wrong_sums(towns):
@@ -84,11 +102,6 @@ def test_read_rows_rejects_another_date_and_wrong_age_sum():
     wrong[4] += 1
     with pytest.raises(ValueError, match="年齢の和"):
         tp.read_rows(_csv([("北小松", "小松", wrong)], 1), AS_OF, "x")
-
-
-def test_split_names_cover_all_points():
-    trees = [_tree(), (None, [("仰木の里東", None, [("衣川一丁目", None)])])]
-    assert tp.split_names(trees) == {"衣川一丁目"}
 
 
 def test_select_points_takes_nearest_to_january_and_latest():

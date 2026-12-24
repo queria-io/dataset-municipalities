@@ -7,9 +7,10 @@
 - 学区別の CSV は、全市（市全体）の行と学区の行。町丁別があって学区別が公開されていない時点は、町丁別の市全体の行を
   全市の行にし、学区の行は持たない。
 - 町丁別の CSV は町丁の行（時点によっては市全体の行もある）で、「備考」の列が学区の名前。2 つの学区に分かれる町丁は行が 2 つある。
-  この行は町丁の名前の後に学区を付けて区別する（「衣川一丁目（堅田）」）。
-- 町丁の世帯数は、空の時点と値がある時点がある。値がすべて X の町丁は秘匿で、人数は学区と全市の値に含まれる。秘匿のある時点は、
-  町丁別の CSV に行が無く、学区の値にだけ含まれる町丁もある。
+  その時点の 2 行は、町丁の名前の後に学区を付けて区別する（「衣川一丁目（堅田）」）。
+- 町丁の世帯数は、空の時点と値がある時点がある。
+- 値がすべて X の町丁は秘匿で、人数は学区と全市の値に含まれる。秘匿のある時点には、X の行が無いのに町丁の和が
+  学区の値より小さい学区もある。
 
 取り込む時点は、各年の 1 月 1 日に最も近い時点と最新の時点だけ（_select_points）。型変換は dbt 側で行う。
 """
@@ -42,6 +43,10 @@ ROW_CITY = "市"
 ROW_DISTRICT = "学区"
 ROW_TOWN = "町丁"
 
+# 秘匿のある時点で、町丁の和が学区・全市の値より小さくてよい上限。X の町丁 1 つにつき（X が無ければ 1 つ分）。
+# 世帯数は原典の説明の「2 世帯以下」。人口は原典に上限が無いので、1 世帯 5 人と置く
+_HIDDEN_HOUSEHOLDS = 2
+_HIDDEN_PERSONS = 10
 # CSV の全市の行の地域名
 _CITY_LABEL = "市全体"
 
@@ -184,14 +189,20 @@ def _total(rows: list[list[int | None]]) -> list[int | None]:
 def _check_sum(parent: list[int], items: list[tuple], has_households: bool, suppressed: bool, where: str) -> None:
     """町丁の和が parent（学区か全市の値）と合うことを確かめる。
 
-    秘匿の町丁がある時点（suppressed）は、和が parent 以下。秘匿されるのは 2 世帯以下の町丁で、値が X の行になるか、
-    行そのものが無いので、世帯数の差は X の町丁の数（無ければ 1）の 2 倍まで。
+    秘匿の町丁がある時点（suppressed）は、和が parent 以下で、世帯数と人口の差が X の町丁の数（無ければ 1）から決まる
+    上限まで。それ以外の時点は一致する。
     """
     shown = [values for _, values in items if values is not None]
-    hidden = len(items) - len(shown)
-    first = 0 if has_households else 1
-    rest = [v - sum(s[i] for s in shown) for i, v in enumerate(parent) if i >= first]
-    if min(rest) < 0 or (not suppressed and any(rest)) or (has_households and rest[0] > 2 * max(hidden, 1)):
+    allowance = max(len(items) - len(shown), 1)
+    # 値は世帯数、人口、男、女、年齢の順。町丁の世帯数が無い時点は、世帯数を比べない
+    rest = [None if i == 0 and not has_households else v - sum(s[i] for s in shown) for i, v in enumerate(parent)]
+    compared = [v for v in rest if v is not None]
+    if (
+        min(compared) < 0
+        or (not suppressed and any(compared))
+        or (has_households and rest[0] > _HIDDEN_HOUSEHOLDS * allowance)
+        or rest[1] > _HIDDEN_PERSONS * allowance
+    ):
         raise ValueError(f"{where}: 町丁の和が合いません")
 
 
@@ -244,13 +255,12 @@ def build_tree(town_rows: list[tuple], district_rows: list[tuple] | None, where:
     return city, [(district, values, towns[district]) for district, values in districts]
 
 
-def split_names(trees) -> set[str]:
-    """2 つ以上の学区に現れる町丁の名前。時点をまたいで名前をそろえるため、全時点を合わせて調べる。"""
+def split_names(tree: list[tuple]) -> set[str]:
+    """この時点で 2 つ以上の学区に行がある町丁の名前。時点ごとに調べるので、後の時点が増えても過去の行の名前は変わらない。"""
     districts: dict[str, set[str]] = {}
-    for _, tree in trees:
-        for district, _, items in tree:
-            for name, _ in items:
-                districts.setdefault(name, set()).add(district)
+    for district, _, items in tree:
+        for name, _ in items:
+            districts.setdefault(name, set()).add(district)
     return {name for name, found in districts.items() if len(found) > 1}
 
 
@@ -258,9 +268,10 @@ def _text(value: int | None) -> str:
     return "" if value is None else str(value)
 
 
-def point_rows(tree: tuple, split: set[str], as_of: date, town_url: str, city_url: str) -> tuple[list, list]:
+def point_rows(tree: tuple, as_of: date, town_url: str, city_url: str) -> tuple[list, list]:
     """1 つの時点の (人口の行, 年齢別の行)。全市、学区、その町丁の順。"""
     city, districts = tree
+    split = split_names(districts)
     entries = [(ROW_CITY, "", city, city_url)]
     for district, values, items in districts:
         if values is not None:
@@ -338,12 +349,11 @@ def download_town_population(dest_dir: str) -> None:
             )
         trees.append((as_of, build_tree(rows["town"], rows.get("district"), f"{as_of}")))
 
-    split = split_names(tree for _, tree in trees)
     population, by_age = [], []
     for as_of, tree in trees:
         town_url = town_files[as_of]["url"]
         city_url = district_files.get(as_of, town_files[as_of])["url"]
-        rows_, ages = point_rows(tree, split, as_of, town_url, city_url)
+        rows_, ages = point_rows(tree, as_of, town_url, city_url)
         population += rows_
         by_age += ages
         logger.info(f"  {as_of}: population {len(rows_)} rows, age {len(ages)} rows")

@@ -1,6 +1,6 @@
 # 大津市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
 description: |-
-  stats スキーマに、住民基本台帳による町丁別・学区別の世帯数と男女別人口、5 歳階級別の年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。町丁の世帯数は、原典に値がある時点だけです。出典は大津市オープンデータの「地域・年齢別人口【町丁別】」と「地域・年齢別人口」（学区別）で、クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+  stats スキーマに、住民基本台帳による町丁別・学区別の世帯数と男女別人口、5 歳階級別の年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。町丁の世帯数は、2006〜2021 年の時点にはありません。外国人を含むかは、原典に記載がなく、未確認です。出典は大津市オープンデータの「地域・年齢別人口【町丁別】」と「地域・年齢別人口」（学区別）で、クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
 topics:
 - 人口
 - 世帯
@@ -18,4 +18,4 @@ schemas:
 - name: stats
   title: 世帯と人口
 description_en: >-
-  The stats schema has the number of households and the population by sex, and the population by five-year age group, by town and by elementary school district from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. The number of households by town exists only at points where the source has it. The sources are "Population by Area and Age (by town)" and "Population by Area and Age" (by school district) of the Otsu City open data, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+  The stats schema has the number of households and the population by sex, and the population by five-year age group, by town and by elementary school district from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. There are no households by town at the points of 2006 to 2021. The source does not state whether foreign residents are included, and this is not confirmed. The sources are "Population by Area and Age (by town)" and "Population by Area and Age" (by school district) of the Otsu City open data, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

@@ -8,12 +8,14 @@ description:
 
     - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
     - `age_group` は `総数`、`0～4歳` から `80～84歳`、`85歳以上` です。総数の行は `age_from` と `age_to` が NULL、`85歳以上` は `age_from` 85・`age_to` NULL です
+    - 外国人を含むかは、原典に記載がなく、未確認です
     - 秘匿の町丁は、どの行も人口が NULL です。小さい町丁の扱いは `town_population` の説明のとおりです
   en: |-
     The population by age by town and by school district from the Otsu City open data. It has the population by sex and five-year age group of each town and elementary school district, from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of the city, a school district or a town, at one point in time, with the URL of the source file.
 
     - `row_type`, `street_address` and the order of rows follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
     - `age_group` is `総数` (total), `0～4歳` to `80～84歳`, and `85歳以上`. The total row has NULL `age_from` and `age_to`, and `85歳以上` has `age_from` 85 and NULL `age_to`
+    - The source does not state whether foreign residents are included, and this is not confirmed
     - All rows of a suppressed town have a NULL population. Small towns are treated as described for `town_population`
 topics:
   - 滋賀県

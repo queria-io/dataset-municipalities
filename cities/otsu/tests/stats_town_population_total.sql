@@ -1,7 +1,7 @@
 {# 町丁別の世帯数と人口で、学区の行の和が市の行と一致し、町丁の行の和が学区の行・市の行と合うこと。
    学区の町丁の行は、学区の行の次から、次の学区の行の前まで。学区の行が無い時点は、市の行とだけ比べる。
-   秘匿の町丁（人口が NULL）がある時点は、町丁の和が学区・市の値以下で、世帯数の差が秘匿の町丁の数（無ければ 1）の
-   2 倍まで（市の行は、学区ごとの上限の和まで）。秘匿が無い時点は一致すること。 #}
+   秘匿の町丁（人口が NULL）がある時点は、町丁の和が学区・市の値以下で、差が秘匿の町丁の数（無ければ 1）につき
+   世帯数は 2、人口は 10 まで（pipelines/town_population.py の上限と同じ）。秘匿が無い時点は一致すること。 #}
 
 with ordered as (
     select
@@ -35,7 +35,7 @@ comparisons as (
     -- 町丁と学区
     select
         o.as_of_date, o.street_address as area, p.suppressed,
-        2 * greatest(t.hidden, 1) as allowance, t.households is not null as has_households,
+        greatest(t.hidden, 1) as allowance, t.households is not null as has_households,
         o.household_total - t.households as households, o.population_total - t.total as total,
         o.population_male - t.male as male, o.population_female - t.female as female
     from ordered as o
@@ -55,7 +55,7 @@ comparisons as (
     inner join points as p on p.as_of_date = o.as_of_date
     left join (
         select
-            as_of_date, sum(2 * greatest(hidden, 1)) as allowance,
+            as_of_date, greatest(sum(hidden), 1) as allowance,
             sum(households) as households, sum(total) as total, sum(male) as male, sum(female) as female
         from towns
         group by as_of_date
@@ -67,8 +67,9 @@ select as_of_date, area, households, total, male, female
 from comparisons
 where total is null or male is null or female is null
     or least(total, male, female) < 0
+    or total > 10 * allowance
     or (not suppressed and (total <> 0 or male <> 0 or female <> 0))
-    or (has_households and (households is null or households < 0 or households > allowance or (not suppressed and households <> 0)))
+    or (has_households and (households is null or households < 0 or households > 2 * allowance or (not suppressed and households <> 0)))
 
 union all
 

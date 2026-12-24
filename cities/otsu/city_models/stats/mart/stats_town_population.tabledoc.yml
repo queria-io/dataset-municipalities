@@ -8,18 +8,22 @@ description:
 
     - `row_type` は `市`（全市の合計）、`学区`（学区の合計）、`町丁` の 3 種類です。全市の行は `street_address` が NULL です。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
     - 行の順は、全市の行、学区の行、その学区の町丁の行です。原典が学区別の表を公開していない時点には、学区の行がありません
-    - 2 つの学区に分かれる町丁は学区ごとの行で、名前の後に学区を付けます（「衣川一丁目（堅田）」）。町丁全体の値は 2 行の和です
-    - 町丁の `household_total` は、原典に世帯数がある時点だけにあります（2016 年と 2021 年の 1 月 1 日に当たる時点は NULL）。全市と学区の世帯数は、どの時点にもあります
-    - 小さい町丁の扱いは時点で違います。隣の町丁に合算して「稲津三丁目・稲津四丁目」のような 1 行にする時点と、2 世帯以下の町丁を秘匿する時点があります。秘匿の町丁は人口の列が NULL です。秘匿のある時点は、町丁の行の和が学区と全市の値より小さくなります（行が無い町丁の分を含みます）
+    - その時点で 2 つの学区に分かれる町丁は学区ごとの行で、名前の後に学区を付けます（「衣川一丁目（堅田）」）。町丁全体の値は 2 行の和です。分かれていない時点は学区を付けないので、同じ町丁でも時点によって名前が違うことがあります
+    - 町丁の `household_total` は、2006〜2021 年のすべての時点で原典に無く、NULL です。全市と学区の世帯数はあります
+    - 小さい町丁の扱いは時点で違います。隣の町丁に合算して「稲津三丁目・稲津四丁目」のような 1 行にする時点と、2 世帯以下の町丁を秘匿する時点があります。秘匿の町丁は人口の列が NULL です。秘匿のある時点は、町丁の行の和が学区と全市の値より小さくなります
+    - 2006〜2021 年の合算の行の名前は、個々の町丁の名前と一致しません。同じ町丁の合算でも、時点によって表記が変わります（町丁の順序が入れ替わる、「大石龍門三丁目・四丁目」のように町名を省く）。町丁の名前で時点をつなぐときは、この行を別に扱います
+    - 外国人を含むかは、原典に記載がなく、未確認です。2006-03-31 の全市の人口と世帯数は、市の統計年鑑の「住民基本台帳人口＋外国人登録人口」の値と一致します
     - 町丁の名前は、空白を除き、英数字を半角にそろえています
   en: |-
     The population by town and by school district from the Otsu City open data. It has the number of households and the population by sex of each town and elementary school district, from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. Each row is a total row of the city or a school district, or one town, at one point in time, with the URL of the source file.
 
     - `row_type` is `市` (city total), `学区` (school district total) or `町丁` (town). The city total row has a NULL `street_address`. Adding rows of different types counts the same people more than once, so choose one type
     - The rows are in the order: the city total row, a district row, and the town rows of the district. Points for which the source has no table by school district have no district rows
-    - A town divided into 2 school districts has one row per district, with the district after the name, such as 衣川一丁目（堅田）. The value of the whole town is the sum of the 2 rows
-    - `household_total` of towns exists only at points where the source has it (it is NULL at the points for January 1 of 2016 and 2021). The households of the city and the districts exist at every point
-    - Small towns are treated differently by point. Some points combine them with a neighbor into one row such as 稲津三丁目・稲津四丁目, and other points suppress towns with 2 households or fewer. Suppressed towns have NULL population columns. At points with suppression, the sum of the town rows is smaller than the district and city values (including towns that have no row)
+    - A town divided into 2 school districts at a point has one row per district, with the district after the name, such as 衣川一丁目（堅田）. The value of the whole town is the sum of the 2 rows. Points at which the town is not divided have no district after the name, so the name of a town can differ between points
+    - The source has no households by town at any point of 2006 to 2021, so `household_total` of towns is NULL there. The households of the city and the districts are present
+    - Small towns are treated differently by point. Some points combine them with a neighbor into one row such as 稲津三丁目・稲津四丁目, and other points suppress towns with 2 households or fewer. Suppressed towns have NULL population columns. At points with suppression, the sum of the town rows is smaller than the district and city values
+    - At the points of 2006 to 2021, the name of a combined row does not match the names of the individual towns. The same combination can be written differently between points (the order of the towns changes, or the town name is omitted as in 大石龍門三丁目・四丁目). Handle these rows separately when linking points by town name
+    - The source does not state whether foreign residents are included, and this is not confirmed. The city population and households at 2006-03-31 equal the "resident register population plus alien registration population" in the statistical yearbook of the city
     - Spaces are removed and alphanumerics are half-width in names
 topics:
   - 滋賀県
