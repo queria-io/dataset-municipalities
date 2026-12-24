@@ -1,14 +1,14 @@
 """越谷市の町丁別の世帯数・男女別人口と、町丁別・年齢別人口のダウンロード。
 
 埼玉県オープンデータポータルサイトにある越谷市のリソース（公共データ利用規約第1.0版。PDL1.0）を取り込む。
-市の公式サイトのファイルは、無断転載が禁止されているので取得しない。
 
 - 「越谷市統計年報」の《2.人口》（XLSX。年版ごと）: 「町（丁）字別人口・世帯数」の表に、1 月 1 日時点の世帯数と
   男女別人口がある。印刷の 1 ページが左右 2 段で、ページごとに左の段、右の段の順に読む。地区の行の後ろにその地区の
   町丁の行が並び、市の総数の行は表の最初か最後にある。
 - 「地域・年齢別人口」（CSV。自治体標準オープンデータ。月ごと）: 町丁ごとに 1 行で、世帯数と 5 歳階級
   （85 歳以上まで）の男女別人口がある。後ろに地区の合計の行と総数の行がある。町丁がどの地区かの列は無いので、
-  最新の年版の統計年報の区分を当て、地区の合計の行と一致することを確かめる。
+  最新の年版の統計年報の区分と地区の名前を当て、地区の合計の行と一致することを確かめる。年版に無い町丁は、
+  地区の合計の残りから地区が 1 つに決まるときだけ、その地区に置く。
 
 世帯数と人口の 1 月 1 日の時点は、2025 年までは統計年報、2026 年からは自治体標準の CSV から作る。
 ほかに、自治体標準の CSV の最新の月を取り込む。年齢別人口は、自治体標準の CSV の、各年の 1 月 1 日に最も近い月と
@@ -318,15 +318,33 @@ def parse_standard(as_of: date, url: str, rows: list[list]) -> tuple[dict, list[
 def standard_population(
     as_of: date, url: str, city: dict, districts: list, towns: list, mapping: dict[str, str]
 ) -> list[dict]:
-    """自治体標準の CSV の町丁に mapping の地区を当てて、市・地区・町丁の行にする。地区は CSV の合計の行の順と名前。"""
+    """自治体標準の CSV の町丁に mapping の地区を当てて、市・地区・町丁の行にする。
+    地区は CSV の合計の行の順で、名前は mapping の値（統計年報の名前）。
+
+    mapping に無い町丁は、地区の合計から分かっている町丁の和を引いた残りが 0 でない地区が 1 つだけで、
+    その残りが分からない町丁の和と一致するときに、その地区に置く。"""
     where = f"{url} {as_of}"
-    members: dict[str, list] = {_key(district): [] for district, _ in districts}
-    for name, values in towns:
-        district = _key(mapping.get(_key(name), ""))
-        if district not in members:
-            raise ValueError(f"{where}: 町丁の地区が統計年報から分かりません: {name}")
-        members[district].append((name, values))
-    return _district_records(as_of, url, city, [(d, v, members[_key(d)]) for d, v in districts])
+    names = {_key(district): district for district in mapping.values()}
+    totals = {_key(district): values for district, values in districts}
+    unnamed = sorted(district for district, _ in districts if _key(district) not in names)
+    if unnamed:
+        raise ValueError(f"{where}: 統計年報に無い地区があります: {unnamed}")
+    placed = {_key(name): _key(mapping[_key(name)]) for name, _ in towns if _key(name) in mapping}
+    outside = sorted(name for name, district in placed.items() if district not in totals)
+    if outside:
+        raise ValueError(f"{where}: 町丁の地区の合計の行がありません: {outside}")
+    unknown = [(name, values) for name, values in towns if _key(name) not in placed]
+    if unknown:
+        known = {d: _sum([v for name, v in towns if placed.get(_key(name)) == d]) for d in totals}
+        remainders = {d: {k: totals[d][k] - known[d][k] for k in VALUE_KEYS} for d in totals}
+        differ = [d for d, remainder in remainders.items() if any(remainder.values())]
+        if len(differ) != 1 or remainders[differ[0]] != _sum([values for _, values in unknown]):
+            raise ValueError(f"{where}: 町丁の地区が分かりません: {[name for name, _ in unknown]}")
+        placed.update({_key(name): differ[0] for name, _ in unknown})
+    members = [
+        (names[d], values, [town for town in towns if placed[_key(town[0])] == d]) for d, values in totals.items()
+    ]
+    return _district_records(as_of, url, city, members)
 
 
 def cross_check(age_rows: list[dict], population_rows: list[dict]) -> None:

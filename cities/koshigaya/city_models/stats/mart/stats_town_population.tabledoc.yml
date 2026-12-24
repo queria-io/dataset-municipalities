@@ -8,7 +8,7 @@ description:
 
     - `row_type` は `市`、`地区`、`町丁` の 3 種類です。町丁の行の和が市の行と、地区ごとの町丁の行の和が地区の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
     - 行の順は、市の行、地区の行、その地区の町丁の行です。ある町丁の地区は、直前の地区の行です
-    - 原典は「越谷市統計年報」と「地域・年齢別人口」の 2 種類で、どちらかは `source_url` で分かります。「地域・年齢別人口」には町丁の地区の列が無いので、新しい年版の統計年報の区分を当て、原典の地区の合計と一致することを確かめています
+    - 原典は「越谷市統計年報」と「地域・年齢別人口」の 2 種類で、どちらかは `source_url` で分かります。「地域・年齢別人口」には町丁の地区の列が無いので、新しい年版の統計年報の区分と地区の名前を当て、原典の地区の合計と一致することを確かめています
     - 2012-01-01 は、住民基本台帳人口に外国人登録者数を足した値です
     - 町丁の名前は空白を除き、数字と英字・カナの幅をそろえています（NFKC）。「ヶ」と「ケ」などの表記は原典のままで、時点で違うことがあります
     - 町丁の区域や名前は年によって変わります
@@ -17,7 +17,7 @@ description:
 
     - `row_type` is `市` (city), `地区` (district) or `町丁` (town). The sum of the town rows equals the city row, and the sum of the town rows of a district equals the district row. Adding rows of different types counts the same people more than once, so choose one type
     - The rows are in the order: the city row, a district row and the town rows of the district. The district of a town is the preceding district row
-    - There are two kinds of source, the Koshigaya statistical yearbook (「越谷市統計年報」) and the population by area and age (「地域・年齢別人口」), and `source_url` shows which one a row comes from. The latter has no column for the district of a town, so the districts of a recent yearbook are applied and checked against the district totals of the source
+    - There are two kinds of source, the Koshigaya statistical yearbook (「越谷市統計年報」) and the population by area and age (「地域・年齢別人口」), and `source_url` shows which one a row comes from. The latter has no column for the district of a town, so the districts and district names of a recent yearbook are applied and checked against the district totals of the source
     - 2012-01-01 is the resident register population plus the number of registered foreigners
     - Spaces are removed from town names and the widths of digits, letters and kana are normalized (NFKC). Spellings such as 「ヶ」 and 「ケ」 are as in the source and can differ between points
     - Town areas and names change over the years

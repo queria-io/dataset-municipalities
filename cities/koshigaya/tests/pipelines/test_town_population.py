@@ -124,8 +124,57 @@ def test_standard_stops():
     with pytest.raises(ValueError, match="調査年月日"):
         tp.parse_standard(AS_OF, URL, _standard("2024-02-01"))
     city, districts, towns, _ = tp.parse_standard(AS_OF, URL, _standard())
-    with pytest.raises(ValueError, match="地区が統計年報から分かりません"):
-        tp.standard_population(AS_OF, URL, city, districts, towns, {"大字大里": "桜井地区"})
+
+
+def _values(households, male, female):
+    return dict(zip(tp.VALUE_KEYS, (households, male + female, male, female)))
+
+
+def _districts(*towns):
+    """(町丁の名前, 値) の一覧から、総数と、桜井地区（1・2 番目）と新方地区（残り）の合計。"""
+    districts = [("桜井地区", tp._sum([v for _, v in towns[:2]])), ("新方地区", tp._sum([v for _, v in towns[2:]]))]
+    return tp._sum([v for _, v in towns]), districts
+
+
+TOWNS = [("大字大里", _values(1, 1, 2)), ("新町", _values(2, 3, 4)), ("大字弥十郎", _values(3, 5, 6))]
+MAPPING = {"大字大里": "桜井地区", "大字弥十郎": "新方地区"}
+
+
+def test_unknown_town_is_placed_by_the_remainder():
+    city, districts = _districts(*TOWNS)
+    rows = tp.standard_population(AS_OF, URL, city, districts, TOWNS, MAPPING)
+    assert [r["street_address"] for r in rows] == ["", "桜井地区", "大字大里", "新町", "新方地区", "大字弥十郎"]
+
+
+@pytest.mark.parametrize("key", tp.VALUE_KEYS)
+def test_unknown_town_stops_when_the_remainder_differs(key):
+    city, districts = _districts(*TOWNS)
+    districts[0][1][key] += 1
+    with pytest.raises(ValueError, match="地区が分かりません"):
+        tp.standard_population(AS_OF, URL, city, districts, TOWNS, MAPPING)
+
+
+def test_unknown_town_stops_when_two_districts_have_remainders():
+    towns = [*TOWNS, ("別の町", _values(1, 1, 1))]
+    city, districts = _districts(*towns)
+    with pytest.raises(ValueError, match="地区が分かりません"):
+        tp.standard_population(AS_OF, URL, city, districts, towns, MAPPING)
+
+
+def test_unknown_town_without_people_stops():
+    towns = [TOWNS[0], ("新町", _values(0, 0, 0)), TOWNS[2]]
+    city, districts = _districts(*towns)
+    with pytest.raises(ValueError, match="地区が分かりません"):
+        tp.standard_population(AS_OF, URL, city, districts, towns, MAPPING)
+
+
+def test_district_names_come_from_the_yearbook():
+    towns = [("越ヶ谷1丁目", _values(1, 1, 2))]
+    total = towns[0][1]
+    rows = tp.standard_population(AS_OF, URL, total, [("越ケ谷地区", total)], towns, {"越ケ谷1丁目": "越ヶ谷地区"})
+    assert rows[1]["street_address"] == "越ヶ谷地区"
+    with pytest.raises(ValueError, match="統計年報に無い地区"):
+        tp.standard_population(AS_OF, URL, total, [("別の地区", total)], towns, {"越ケ谷1丁目": "越ヶ谷地区"})
 
 
 def test_population_points():
