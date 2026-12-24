@@ -1,0 +1,77 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    青森市の「住所別年齢別人口集計表5歳階級別」です。住民基本台帳による丁目または小字ごとの 5 歳階級別の人口で、町丁別の世帯数と人口（`town_population`）の時点のうち、年齢別のファイルがある時点（2009 年 12 月末から）の値です。1 行が 1 時点の 1 つの丁目か小字の、総数または 1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。出典は青森市のオープンデータ（CC BY 4.0）で、Queria が加工しました。
+
+    - `row_type`・`street_address`・行の順は `town_population` と同じです。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0～4歳` から `95～99歳`、`100歳以上` です。原典に総数の列は無いので、`総数` は年齢階級の和です
+    - 原典に男女の区分は無いので、`population_male` と `population_female` は NULL です
+    - 外国人住民は、平成 24 年（2012 年）7 月以降の値に含みます。それより前の値は含みません
+    - どの時点も、総数の行は同じ時点の `town_population` の人口と一致します
+    - 町丁の名前は、住所コードで対応させた同じ時点の `town_population` の名前です
+  en: |-
+    The population table by address and five-year age group published by Aomori City. It has the population by age group of each chome or koaza, from the Basic Resident Register, at the points of households and population by town (`town_population`) that have a file by age (from the end of December 2009). Each row is the total or one age group of one chome or koaza at one point in time, with the URL of the source file. The source is the open data of Aomori City (CC BY 4.0), processed by Queria.
+
+    - `row_type`, `street_address` and the order of rows are the same as `town_population`. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0～4歳` to `95～99歳`, and `100歳以上`. The source has no total column, so `総数` is the sum of the age groups
+    - The source has no breakdown by sex, so `population_male` and `population_female` are NULL
+    - Foreign residents are included from July 2012. Earlier values do not include them
+    - At every point, the total rows equal the population of `town_population` of the same point
+    - Town names are those of `town_population` of the same point, matched by the address code
+topics:
+  - 青森県
+  - 青森市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age-2009
+  - town-population-by-age-2012
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日に最も近い時点と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: 同じ時点の town_population の行の順番。同じ丁目・小字の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 青森市の全国地方公共団体コードの上5桁（02201）
+  - name: city_and_county
+    title: 市区町村
+    description: 青森市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 丁目または小字の名前
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 95～99歳（5 歳階級。「～」は全角） / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: NULL（原典に男女の区分が無い）
+  - name: population_female
+    title: 人口（女）
+    description: NULL（原典に男女の区分が無い）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

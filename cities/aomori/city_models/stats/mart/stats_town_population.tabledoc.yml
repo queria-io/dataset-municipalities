@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    青森市の「住所(小字)別人口集計表」です。住民基本台帳による丁目または小字ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の 1 つの丁目か小字で、行ごとに出典のファイルの URL を持ちます。出典は青森市のオープンデータ（CC BY 4.0）で、Queria が加工しました。
+
+    - `row_type` は `町丁` だけです。丁目の行も小字の行も `町丁` で、町や大字の合計の行はありません
+    - 原典に全市の合計の行は無いので、全市の値は町丁の行の和です
+    - 時点は、2014 年 2 月末までが各月の月末、それより後が 1 日現在です。1 月 1 日には、前の年の 12 月末か、その年の 1 月 1 日を使います
+    - 外国人住民は、平成 24 年（2012 年）7 月以降の値に含みます。それより前の値は含みません
+    - 世帯数は、2012 年 7 月以降は日本人の世帯、外国人の世帯、混合の世帯の合計です。人口は原典の男と女（2012 年 7 月以降は日本人と外国人の男女）の和です
+    - 原典に秘匿の記載はありません
+    - 町丁の名前は、空白を除き、数字を半角にそろえています
+  en: |-
+    The population table by address (koaza) published by Aomori City. It has the number of households and the population by sex of each chome or koaza, from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. Each row is one chome or koaza at one point in time, with the URL of the source file. The source is the open data of Aomori City (CC BY 4.0), processed by Queria.
+
+    - `row_type` is only `町丁`. Both chome rows and koaza rows are `町丁`, and there are no total rows of towns or oaza
+    - The source has no city total row, so the city total is the sum of the rows
+    - Points up to the end of February 2014 are month ends, and later points are the first day of a month. For January 1, the end of December of the previous year or January 1 is used
+    - Foreign residents are included from July 2012. Earlier values do not include them
+    - From July 2012, households are the sum of Japanese, foreign and mixed households. The population is the sum of male and female (Japanese and foreign) of the source
+    - The source does not mention suppression
+    - Spaces are removed and digits are half-width in names
+topics:
+  - 青森県
+  - 青森市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（2007 年の 3 月末と 12 月末など）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日に最も近い時点と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から。原典の順）
+  - name: city_code
+    title: 市区町村コード
+    description: 青森市の全国地方公共団体コードの上5桁（02201）
+  - name: city_and_county
+    title: 市区町村
+    description: 青森市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 丁目または小字の名前（「浪打1丁目」「大字三内字沢部」など）。空白を除き数字を半角にそろえた名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
