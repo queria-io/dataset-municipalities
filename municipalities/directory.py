@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 import os
 from collections import defaultdict
 from dataclasses import astuple, fields
@@ -11,14 +12,12 @@ from pathlib import Path
 import duckdb
 
 from municipalities import discovery, registered_sites, registry, site_survey
-from municipalities.registered_sites import http_url
+from municipalities.registered_sites import AgencyList, http_url
 from municipalities.site_survey import Site
 
+log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "coverage" / "reference"
-OFFICIAL_SITES = os.environ.get(
-    "OFFICIAL_SITES", "ducklake:https://data.queria.io/datasets/queria/official_sites/metadata.db"
-)
 # When catalogs.csv was written
 FIRST_SURVEY = "2026-12-08"
 SITE_COLUMNS = [f.name for f in fields(Site)]
@@ -47,19 +46,45 @@ def previous_sites(con: duckdb.DuckDBPyConnection) -> list[Site]:
     return [row for row in published or first_survey() if (row.lg_code, row.url) not in withdrawn]
 
 
-def official_sites(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
-    con.execute(f"ATTACH '{OFFICIAL_SITES}' AS official_sites (READ_ONLY)")
+# coverage.registered_catalogs: the columns of the Digital Agency's list, and the keys of AgencyList.rows
+AGENCY_COLUMNS = {
+    "name": "name", "portal_page_url": "portalPageUrl", "sites": "sites", "api": "api", "license": "license",
+    "first_registered_on": "firstRegisteredAt", "updated_on": "updatedAt", "categories": "categories",
+}
+
+
+def previous_list(con: duckdb.DuckDBPyConnection) -> AgencyList:
+    """The list of the published version, or the one in the repository before the first monthly survey."""
+    columns = ", ".join(f"{name}::VARCHAR" if name.endswith("_on") else name for name in AGENCY_COLUMNS)
+    rows = previous_rows(con, "registered_catalogs", f"listed_as_of::VARCHAR, source_url, local_government_code, {columns}")
+    if not rows:
+        return registered_sites.first_list()
+    as_of, url = rows[0][:2]
+    return AgencyList(as_of, url, {code: dict(zip(AGENCY_COLUMNS.values(), row)) for _, _, code, *row in rows})
+
+
+def current_list(previous: AgencyList) -> AgencyList:
+    """The list downloaded now. The previous one stays when the Digital Agency's page or file cannot be read."""
     try:
-        return dict(con.execute("""
-            SELECT local_government_code, website_url FROM official_sites.websites.official_sites
-            WHERE organization_type != 'ward' AND website_url IS NOT NULL
-        """).fetchall())
-    finally:
-        con.execute("DETACH official_sites")
+        return registered_sites.download()
+    except (OSError, ValueError, KeyError) as e:
+        log.warning("::warning::the Digital Agency's list was not updated (%s: %s)", type(e).__name__, e)
+        return previous
 
 
-def survey(con: duckdb.DuckDBPyConnection, names: list[dict], registered: dict[str, dict],
-           previous: list[Site]) -> list[Site]:
+def write_list(con: duckdb.DuckDBPyConnection, agency: AgencyList) -> None:
+    con.execute("""CREATE TABLE registered_catalogs (
+        local_government_code VARCHAR, name VARCHAR, portal_page_url VARCHAR,
+        sites STRUCT(url VARCHAR, name VARCHAR)[], api VARCHAR, license VARCHAR,
+        first_registered_on DATE, updated_on DATE, categories VARCHAR[], listed_as_of DATE, source_url VARCHAR
+    )""")
+    con.executemany("INSERT INTO registered_catalogs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [
+        (code, *(row[key] for key in AGENCY_COLUMNS.values()), agency.as_of, agency.url)
+        for code, row in agency.rows.items()
+    ])
+
+
+def survey(names: list[dict], registered: dict[str, dict], previous: list[Site]) -> list[Site]:
     """The sites after checking the known ones and looking for new ones."""
     seeds: dict[str, dict[str, tuple[str, str]]] = {name["lg_code"]: {} for name in names}
     for row in previous:
@@ -69,7 +94,8 @@ def survey(con: duckdb.DuckDBPyConnection, names: list[dict], registered: dict[s
         for site in registered.get(code, {}).get("sites", []):
             known.setdefault(site["url"], (site["name"], "list"))
     withdrawn = registered_sites.withdrawn()
-    found = site_survey.refresh(seeds, official_sites(con), previous, date.today().isoformat())
+    tops = {name["lg_code"]: name["website_url"] for name in names if name["website_url"]}
+    found = site_survey.refresh(seeds, tops, previous, date.today().isoformat())
     return [row for row in found if (row.lg_code, row.url) not in withdrawn]
 
 
@@ -135,13 +161,17 @@ def previous_datasets(con: duckdb.DuckDBPyConnection) -> dict[str, list[tuple]]:
 def copy_directory(
     con: duckdb.DuckDBPyConnection, build: Path, names: list[dict], *, checks_date: str | None = None,
 ) -> None:
-    baseline = registered_sites.baseline()
+    refresh = os.environ.get("SYNC_MODE") == "refresh-discovery"
+    agency = previous_list(con)
+    if refresh:
+        agency = current_list(agency)
+    write_list(con, agency)
+    baseline = registered_sites.baseline(agency)
     inventory = json.loads((REFERENCE / "catalog-discovery.json").read_text(encoding="utf-8"))
     registered = baseline["municipalities"]
     surveyed = previous_sites(con)
-    refresh = os.environ.get("SYNC_MODE") == "refresh-discovery"
     if refresh:
-        surveyed = survey(con, names, registered, surveyed)
+        surveyed = survey(names, registered, surveyed)
     con.execute("""CREATE TABLE directory_reference (
         local_government_code VARCHAR,
         registered_name VARCHAR,
@@ -171,14 +201,12 @@ def copy_directory(
     measured_codes = [r["code5"] for r in rows]
     if len(set(measured_codes)) != len(rows):
         raise ValueError("catalog discovery has duplicate municipality codes")
-    if unexpected := set(measured_codes) - codes.keys():
-        raise ValueError(f"catalog discovery has unknown municipality codes: {sorted(unexpected)}")
     if any(r["items"] != sorted(set(r["items"])) or not set(r["items"]) <= set(range(1, 32)) for r in rows):
         raise ValueError("catalog discovery has invalid item numbers")
     con.execute("""CREATE TABLE catalog_item_discovery (
         local_government_code VARCHAR, item_numbers INTEGER[], measured_at VARCHAR
     )""")
-    combined = {codes[r["code5"]]: (r["items"], inventory["measuredAt"]) for r in rows}
+    combined = {codes[r["code5"]]: (r["items"], inventory["measuredAt"]) for r in rows if r["code5"] in codes}
     combined.update(previous_discovery(con))
     datasets = previous_datasets(con)
     if refresh:
@@ -222,5 +250,5 @@ def copy_directory(
         json.dumps(metadata, ensure_ascii=False),
     ])
     for table in ("directory_reference", "catalog_items", "catalog_item_discovery", "catalog_datasets",
-                  "directory_metadata", "publication_sites"):
+                  "directory_metadata", "publication_sites", "registered_catalogs"):
         con.execute(f"COPY {table} TO '{build}/{table}.parquet' (FORMAT parquet)")

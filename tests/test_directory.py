@@ -3,8 +3,11 @@ import threading
 import duckdb
 import pytest
 
-from municipalities import catalog, directory, discovery, registry, site_survey
+from municipalities import catalog, directory, discovery, registered_sites, registry, site_survey
 from municipalities.site_survey import Site
+
+
+NAMES = [name | {"website_url": None} for name in registry.names()]
 
 
 def surveyed(code, url, title, status="open", opened="2026-12-08"):
@@ -51,7 +54,7 @@ def test_directory_preserves_registration_and_prioritizes_catalog_survey():
 def test_catalog_discovery_distinguishes_missing_and_measured_empty(tmp_path, monkeypatch):
     monkeypatch.delenv("FDL_WORKING", raising=False)
     monkeypatch.delenv("SYNC_MODE", raising=False)
-    names = registry.names()
+    names = NAMES
     with duckdb.connect() as con:
         directory.copy_directory(con, tmp_path, names)
         assert con.execute("SELECT count(*) FROM directory_reference").fetchone() == (len(names),)
@@ -162,21 +165,21 @@ def test_catalog_datasets_replace_measured_and_keep_unmeasured(tmp_path, monkeyp
             ("012025", "避難所", "https://data.bodik.jp/dataset/shelter", ["PDF"], "2025-01-01", "data.bodik.jp"),
         ],
     }
-    monkeypatch.setattr(directory, "previous_rows", lambda con, table, columns: previous[table])
+    monkeypatch.setattr(directory, "previous_rows", lambda con, table, columns: previous.get(table, []))
     monkeypatch.setenv("SYNC_MODE", "refresh-discovery")
     monkeypatch.setattr(discovery, "refresh", lambda *args: (
         {"012131": ([8], "2026-12-20")},
         {"012131": [("AED", "https://data.bodik.jp/dataset/aed", ["CSV"], "2026-12-01", "data.bodik.jp")]},
         {"data.bodik.jp": {"012131"}},
     ))
-    monkeypatch.setattr(directory, "official_sites", lambda con: {})
+    monkeypatch.setattr(directory, "current_list", lambda previous: previous)
     monkeypatch.setattr(site_survey, "refresh", lambda seeds, tops, previous, today: previous)
     monkeypatch.setattr(site_survey, "front", lambda portal: ("open", "BODIK"))
     monkeypatch.setattr(discovery, "own_catalogs", lambda targets, measured: {
         "011002": [("統計書", "https://example.org/toukei", ["XLSX"], "", "example.org")],
     })
     with duckdb.connect() as con:
-        directory.copy_directory(con, tmp_path, registry.names())
+        directory.copy_directory(con, tmp_path, NAMES)
         rows = con.execute("""
             SELECT local_government_code, title FROM catalog_datasets
             WHERE local_government_code IN ('012131', '012025', '011002') ORDER BY 1
@@ -247,3 +250,23 @@ def test_municipalities_without_rows_are_read_first():
     order = [target["lg_code"] for target in discovery.reading_order(targets, known)]
     assert set(order[:10]) == {str(code) for code in range(10, 20)}
     assert set(order[10:]) == known
+
+
+def test_the_published_list_reads_back_as_it_was(tmp_path):
+    agency = registered_sites.first_list()
+    with duckdb.connect() as con:
+        directory.write_list(con, agency)
+        con.execute("CREATE SCHEMA coverage; CREATE TABLE coverage.registered_catalogs AS FROM main.registered_catalogs")
+
+        def rows(con, table, columns):
+            return con.execute(f"SELECT {columns} FROM coverage.{table}").fetchall()
+
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(directory, "previous_rows", rows)
+            assert directory.previous_list(con) == agency
+
+
+def test_an_unreadable_list_keeps_the_previous_one(monkeypatch):
+    previous = registered_sites.first_list()
+    monkeypatch.setattr(registered_sites.site, "get_bytes", lambda url: b"")
+    assert directory.current_list(previous) is previous

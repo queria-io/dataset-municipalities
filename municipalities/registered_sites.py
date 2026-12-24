@@ -1,7 +1,7 @@
 """Where each government says it publishes open data: the Digital Agency's list and our corrections to it.
 
-coverage/reference/opendata_lg_list_<YYYYMMDD>.csv: the Digital Agency's list as downloaded, one file per
-reference date. The latest one is read.
+The Digital Agency's list is downloaded in the monthly survey and published as coverage.registered_catalogs.
+Until the first download, coverage/reference/opendata_lg_list_20260630.csv is read.
 corrections.csv: what we confirmed differs from that list, one row per government and URL:
 - add: a site the list lacks (url, title)
 - exclude: a listed site that no longer opens (url)
@@ -10,20 +10,25 @@ corrections.csv: what we confirmed differs from that list, one row per governmen
 """
 
 import csv
+import io
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
+
+from municipalities import site
 
 ROOT = Path(__file__).resolve().parent.parent
-REFERENCE = ROOT / "coverage" / "reference"
+FIRST_LIST = ROOT / "coverage" / "reference" / "opendata_lg_list_20260630.csv"
 SOURCE_PAGE_URL = "https://www.digital.go.jp/resources/data_local_governments"
-# Where the latest list was downloaded from
-SOURCE_URL = (
+# Where FIRST_LIST was downloaded from
+FIRST_URL = (
     "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/"
     "2b1128e2-c699-4aa0-9206-37169a6697c8/3d2142af/20260630_resources_opendata_lg_list_02.csv"
 )
+LIST_LINK = re.compile(r'href="([^"]*/(\d{8})_resources_opendata_lg_list[^"/]*\.csv)"')
 ACTIONS = {"add", "exclude", "move", "unverified"}
 BLANK = re.compile(r"[-‐‑‒–—―−－ー]*")
 LICENSES = {"cc-by": "CC-BY", "ccby": "CC-BY", "pdl1.0": "PDL1.0", "政府標準利用規約2.0": "政府標準利用規約2.0"}
@@ -48,7 +53,10 @@ def blank(value: str) -> bool:
 
 def _date(value: str) -> str | None:
     found = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", value.strip())
-    return f"{found[1]}-{int(found[2]):02}-{int(found[3]):02}" if found else None
+    try:
+        return date(*map(int, found.groups())).isoformat() if found else None
+    except ValueError:
+        return None
 
 
 def _api(value: str) -> str:
@@ -73,13 +81,48 @@ def _sites(row: dict) -> list[dict]:
     return list(sites.values())
 
 
-def latest_list() -> tuple[Path, str]:
-    """The latest downloaded list and its reference date."""
-    path = max(REFERENCE.glob("opendata_lg_list_*.csv"), key=lambda p: p.name)
-    stamp = path.stem.removeprefix("opendata_lg_list_")
-    if not SOURCE_URL.rsplit("/", 1)[1].startswith(stamp):
-        raise ValueError(f"SOURCE_URL is not where {path.name} was downloaded from")
-    return path, date.fromisoformat(stamp).isoformat()
+@dataclass(frozen=True)
+class AgencyList:
+    """The list as of a date, by lg_code, before the corrections."""
+
+    as_of: str
+    url: str
+    rows: dict[str, dict]
+
+
+def _parse(text: str) -> dict[str, dict]:
+    rows = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        if not (code := row["団体コード"].strip()):
+            continue
+        page = row["自治体サイトのオープンデータページURL"].strip()
+        rows[code] = {
+            "name": row["団体名"].strip(),
+            "portalPageUrl": page if http_url(page) else None,
+            "sites": _sites(row),
+            "api": _api(row["API有無"]),
+            "license": _license(row["ライセンス"]),
+            "firstRegisteredAt": _date(row["初回登録日"]),
+            "updatedAt": _date(row["更新日"]),
+            "categories": _categories(row["主な分類"]),
+        }
+    if not rows:
+        raise ValueError("the Digital Agency's list has no rows")
+    return rows
+
+
+def first_list() -> AgencyList:
+    return AgencyList("2026-06-30", FIRST_URL, _parse(FIRST_LIST.read_text(encoding="utf-8-sig")))
+
+
+def download() -> AgencyList:
+    """The list the Digital Agency's page links to now. The date is in the file's name."""
+    page = site.get_bytes(SOURCE_PAGE_URL).decode("utf-8")
+    links = {(stamp, urljoin(SOURCE_PAGE_URL, href)) for href, stamp in LIST_LINK.findall(page)}
+    if not links:
+        raise ValueError(f"no list is linked from {SOURCE_PAGE_URL}")
+    stamp, url = max(links)
+    return AgencyList(date.fromisoformat(stamp).isoformat(), url, _parse(site.get_bytes(url).decode("utf-8-sig")))
 
 
 def corrections(path: Path = ROOT / "corrections.csv") -> list[dict]:
@@ -130,31 +173,20 @@ def _corrected(sites: list[dict], fixes: list[dict]) -> tuple[list[dict], dict]:
     return list(result.values()), changed
 
 
-def baseline() -> dict:
+def baseline(agency: AgencyList) -> dict:
     """The list with the corrections applied, by lg_code, and what the corrections changed."""
-    path, as_of = latest_list()
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        listed = [row for row in csv.DictReader(source) if row["団体コード"].strip()]
     rows, fixes = corrections(), defaultdict(list)
     for row in rows:
         fixes[row["lg_code"]].append(row)
 
     result, total = {}, Counter()
-    for row in listed:
-        code = row["団体コード"].strip()
-        page = row["自治体サイトのオープンデータページURL"].strip()
+    for code, listed in agency.rows.items():
         excluded = {fix["url"] for fix in fixes[code] if fix["action"] == "exclude"}
-        sites, changed = _corrected(_sites(row), fixes[code])
+        sites, changed = _corrected(listed["sites"], fixes[code])
         total.update(changed)
-        result[code] = {
-            "name": row["団体名"].strip(),
-            "portalPageUrl": page if http_url(page) and page not in excluded else None,
+        result[code] = listed | {
+            "portalPageUrl": None if listed["portalPageUrl"] in excluded else listed["portalPageUrl"],
             "sites": sites,
-            "api": _api(row["API有無"]),
-            "license": _license(row["ライセンス"]),
-            "firstRegisteredAt": _date(row["初回登録日"]),
-            "updatedAt": _date(row["更新日"]),
-            "categories": _categories(row["主な分類"]),
             "deadSiteCount": changed["removed"],
             "listed": True,
         }
@@ -163,9 +195,9 @@ def baseline() -> dict:
         total.update(changed)
         result[code] = {"sites": sites, "listed": False}
     return {
-        "asOf": as_of,
+        "asOf": agency.as_of,
         "sourcePageUrl": SOURCE_PAGE_URL,
-        "sourceUrl": SOURCE_URL,
+        "sourceUrl": agency.url,
         "municipalities": result,
         "survey": {
             "checkedAt": max(row["checked_on"] for row in rows),

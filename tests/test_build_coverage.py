@@ -18,6 +18,7 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
         copy_cities.__globals__["registry"], "targets", lambda: [
             {"lg_code": "112011", "dataset": "legacy"}, {"lg_code": "102016", "dataset": "current"},
             {"lg_code": "012033", "dataset": "unbuilt"},
+            {"lg_code": "999999", "dataset": "merged_into_another"},
         ]
     )
     days = {"legacy": date(2026, 12, 2), "current": date(2026, 12, 23)}
@@ -33,7 +34,7 @@ def test_coverage_reads_checks_with_old_and_new_codes(tmp_path, monkeypatch):
                 city.execute(f"CREATE TABLE checks.{table} AS SELECT ? AS {name}", [code])
 
     with duckdb.connect() as con:
-        copy_cities(con)
+        copy_cities(con, ["112011", "102016", "012033"])
         # Each city is copied and its published catalog detached at once
         attached = {name for (name,) in con.execute("SELECT database_name FROM duckdb_databases()").fetchall()}
         assert not attached & {"legacy", "current"}

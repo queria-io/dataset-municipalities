@@ -12,6 +12,7 @@ description:
     - issues: ファイルごとの定義書との違い。文言はラベルごとに決まっています
     - labels: 定義書との違いのラベルと文言、Queria が直せるか
     - directory: 全国の自治体のオープンデータの掲載先と登録情報
+    - registered_catalogs: デジタル庁の一覧に登録された内容（毎月更新）
     - publication_sites: オープンデータの掲載サイトを毎月確認した結果
     - catalog_items、catalog_item_discovery: 31項目の定義と、カタログのデータセット名に基づく公開状況の調査
     - catalog_datasets: 自治体がカタログに載せているデータセットの一覧（名前・ページ・ファイル形式）
@@ -32,6 +33,7 @@ description:
     - issues: the differences from the specification for each file. The wording is fixed for each label
     - labels: the labels and wording of the differences from the specification, and whether Queria can correct them
     - directory: open data websites and registration details for all Japanese local governments
+    - registered_catalogs: the entries of the Digital Agency's list, updated every month
     - publication_sites: the monthly checks of the websites where open data is published
     - catalog_items and catalog_item_discovery: the 31 item definitions and an inventory based on catalogue dataset titles
     - catalog_datasets: the datasets local governments list in their catalogues (title, page and file formats)

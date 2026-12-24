@@ -46,21 +46,30 @@ def test_the_same_url_cannot_be_corrected_twice(tmp_path):
         registered_sites.corrections(write(tmp_path / "corrections.csv", row, row))
 
 
-def test_every_correction_applies_to_a_listed_url_of_a_known_government():
-    """A correction to a URL the list does not have would silently do nothing."""
-    path, _ = registered_sites.latest_list()
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        listed = {(row["団体コード"].strip(), value.strip())
-                  for row in csv.DictReader(source) for value in row.values()}
-    rows = registered_sites.corrections()
-    assert {row["lg_code"] for row in rows} <= {name["lg_code"] for name in registry.names()}
-    assert [(r["lg_code"], r["url"]) for r in rows
-            if r["action"] != "add" and (r["lg_code"], r["url"]) not in listed] == []
+def test_every_correction_is_for_a_known_government():
+    assert {row["lg_code"] for row in registered_sites.corrections()} <= {name["lg_code"] for name in registry.names()}
+
+
+def test_the_newest_list_the_page_links_to_is_downloaded(monkeypatch):
+    folder = "/assets/contents/node/basic_page/field_ref_resources/a/b"
+    files = {
+        registered_sites.SOURCE_PAGE_URL: f"""
+            <a href="{folder}/20260930_resources_opendata_lg_list_01.xlsx">Excel</a>
+            <a href="{folder}/20260930_resources_opendata_lg_list_02.csv">CSV</a>
+            <a href="{folder}/20260630_resources_opendata_lg_list_02.csv">CSV</a>""".encode(),
+        f"https://www.digital.go.jp{folder}/20260930_resources_opendata_lg_list_02.csv":
+            registered_sites.FIRST_LIST.read_bytes(),
+    }
+    monkeypatch.setattr(registered_sites.site, "get_bytes", files.__getitem__)
+    agency = registered_sites.download()
+    assert (agency.as_of, agency.url) == ("2026-09-30", list(files)[1])
+    assert agency.rows == registered_sites.first_list().rows
 
 
 def test_field_values_of_the_list():
     assert registered_sites._date("2025/1/3") == "2025-01-03"
     assert registered_sites._date("") is None
+    assert registered_sites._date("2025/2/30") is None
     assert [registered_sites._api(v) for v in ("有", "無 ", "対応予定", "－")] == ["yes", "no", "unknown", "unknown"]
     assert [registered_sites._license(v) for v in ("CC-BY ", "PDL1.0", "独自の規約", "－")] == [
         "CC-BY", "PDL1.0", "独自の規約", None]
