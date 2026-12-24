@@ -30,6 +30,9 @@ from dbt.cli.main import dbtRunner
 from municipalities import (
     catalog,
     gsi_evacuation,
+    hokkaido_hospital,
+    hokkaido_tables,
+    html_inventory,
     id_history,
     judge,
     land_number_crosswalk,
@@ -250,7 +253,14 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
     if item.get("kind") == "town_population":
         return town_population.build(listed[m["lg_code"]], item, today)
-    source = listed_source(listed[m["lg_code"]]) if m["lg_code"] in listed else find(m, item)
+    entry = listed.get(m["lg_code"], {})
+    if "care_addresses" in entry:
+        source = hokkaido_tables.care_source(entry["page_url"])
+    else:
+        source = listed_source(entry) if entry else find(m, item)
+    if (item["id"] == "hospital" and m["lg_code"] in item.get("hokkaido_directory", ())
+            and (source is None or source.page_url == hokkaido_hospital.PAGE)):
+        return hokkaido_hospital.build(m, item, load_aliases() | item.get("aliases", {}), today)
     if source is None:
         return None, None
     mismatched_file = not (ownership.matches_file(m["lg_code"], source.url)
@@ -323,14 +333,19 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                 raise
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
+    if item["id"] == "open_data_list" and entry.get("harp_inventory"):
+        return source, html_inventory.harp_inventory(item, entry, source)
+    if item["id"] == "open_data_list" and entry.get("inventory_heading"):
+        return source, html_inventory.records(item, listed[m["lg_code"]], source)
     if source.format in catalog.DOCUMENT:
         # Read by people, not judged against the columns
         return source, judge.Result([judge.Issue("document_only", original=source.format)], names, [])
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
-    entry = listed.get(m["lg_code"], {})
     try:
         data = read.download(source.url, source.format)
-        if source.format == "HTML":
+        if "care_addresses" in entry:
+            table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
+        elif source.format == "HTML":
             table = read.read(data, source.format, html_header=entry["html_header"])
         elif "delimiter" in entry:
             table = read.read(data, source.format, delimiter=entry["delimiter"])
@@ -338,13 +353,16 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             table = read.read(data, source.format, sheet=sheet)
         else:
             table = read.read(data, source.format)
+        if "layout" in entry:
+            table = read.Table(hokkaido_tables.select(table.rows, entry["layout"]), table.encoding)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if catalog.refuses(m.get("portal", ""), e):
             raise  # Every other file would be refused too. The published version is kept
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if "row_filter" in entry or "delimiter" in entry or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed):
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+                or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
@@ -367,6 +385,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
+    if entry.get("polling_coordinates"):
+        item = item | {"polling_coordinates": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
     if "row_filter" in entry and not result.rows:

@@ -108,6 +108,8 @@ class Check:
         self.file_list = None
 
     def configure(self, entry):
+        if entry.get("care_addresses") or entry.get("layout") in ("sorachi_aed", "eniwa_bicycles", "nemuro_evacuation"):
+            self.configured["row_filter"] = 1
         for key in ("row_filter", "delimiter", "html_header", "sheet", "aliases"):
             if key in entry:
                 self.configured[key] = 1

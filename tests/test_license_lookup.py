@@ -131,6 +131,7 @@ def test_harp_reuses_discovery_and_rejects_related_towns(monkeypatch):
               <a class="download" href="{url}.xlsx">別資料</a></div>"""
 
     monkeypatch.setattr(site, "get", read)
+    catalog.harp_html.cache_clear()
     catalog._cached_page.cache_clear()
     try:
         packages = catalog._site("site+" + page, "AED")
@@ -141,9 +142,11 @@ def test_harp_reuses_discovery_and_rejects_related_towns(monkeypatch):
         assert calls == [page]
         shared = read(page, html_only=True, same_origin=True)[1].replace("幌延町", "北海道")
         monkeypatch.setattr(site, "get", lambda *a, **kw: (page, shared))
+        catalog.harp_html.cache_clear()
         catalog._cached_page.cache_clear()
         assert catalog.owned_by("014842", catalog._site("site+" + page, "AED"))
     finally:
+        catalog.harp_html.cache_clear()
         catalog._cached_page.cache_clear()
 
 
@@ -182,11 +185,14 @@ def test_harp_source_url_uses_the_final_dataset_and_exact_resource(monkeypatch):
       <div class="icons"><span class="license"><img alt="CC BY"></span>
       <a class="download" href="600/resource/910/aed.xlsx">AED</a></div>"""
     monkeypatch.setattr(site, "get", lambda *a, **kw: (page, html))
+    catalog.harp_html.cache_clear()
     catalog._cached_page.cache_clear()
     try:
         assert catalog.harp_metadata(source) == ("足寄町", {root + "600/resource/910/aed.xlsx": "CC-BY"})
         monkeypatch.setattr(site, "get", lambda *a, **kw: ("https://elsewhere.jp/600.html", html))
+        catalog.harp_html.cache_clear()
         catalog._cached_page.cache_clear()
         assert catalog.harp_metadata(source) == ("", {})
     finally:
+        catalog.harp_html.cache_clear()
         catalog._cached_page.cache_clear()

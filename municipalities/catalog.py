@@ -423,6 +423,11 @@ def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
     return page
 
 
+@functools.lru_cache(maxsize=96)
+def harp_html(url):
+    return site.get(url, html_only=True, same_origin=True)
+
+
 @functools.cache
 def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
@@ -430,7 +435,7 @@ def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
     harp = portal_license.harp_source(url)
-    end, page = site.get(url, html_only=True, same_origin=True) if harp else site.get(url)
+    end, page = harp_html(url) if harp else site.get(url)
     if not page or (harp and not portal_license.harp_page(end)):
         return "", [], {}
     if harp:

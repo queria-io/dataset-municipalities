@@ -119,6 +119,7 @@
     - {"lg_code": "294241", "title": "AED設置箇所一覧", "page_url": "https://www.town.kanmaki.nara.jp/soshiki/somu/gyomu/opendata/index.html", "url": "https://www.town.kanmaki.nara.jp/material/files/group/1/CSV_AED.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "392120", "title": "AED設置箇所一覧", "page_url": "https://www.city.kami.lg.jp/soshiki/3/opendata.html", "url": "https://www.city.kami.lg.jp/uploaded/attachment/39049.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435112", "title": "AED設置箇所一覧", "page_url": "https://www.vill.itsuki.lg.jp/kiji0031782/index.html", "url": "https://www.vill.itsuki.lg.jp/kiji0031782/3_1782_up_orxihmqy.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "012254", "title": "北海道内のAED設置施設一覧【北海道】", "page_url": "https://www.harp.lg.jp/opendata/dataset/600.html", "url": "https://www.harp.lg.jp/opendata/dataset/600/resource/910/aed-zendou_2018_12.xlsx", "format": "XLSX", "modified": "2019-03-04", "sheet": "05空知", "layout": "sorachi_aed"}
     - lg_code: '011002'
       title: "市有施設に設置されており一般市民が利用可能なAED一覧"
       page_url: https://ckan.pf-sapporo.jp/dataset/aed
@@ -1148,6 +1149,8 @@
     - {"lg_code": "435104", "title": "指定緊急避難場所一覧", "page_url": "https://www.vill.sagara.lg.jp/q/aview/72/2218.html", "url": "https://www.vill.sagara.lg.jp/dl?q=5707_filelib_031c439b51bbc125b2d5fafd2917ecc0.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435112", "title": "指定緊急避難場所一覧", "page_url": "https://www.vill.itsuki.lg.jp/kiji0031782/index.html", "url": "https://www.vill.itsuki.lg.jp/kiji0031782/3_1782_2332_up_s4vxbuzz.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435139", "title": "指定緊急避難場所一覧", "page_url": "https://www.kumamura.com/kiji0031341/index.html", "url": "https://www.kumamura.com/kiji0031341/3_1341_3_435139_evacuation_space.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "013714", "title": "指定緊急避難場所一覧【北海道せたな町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1622.html", "url": "https://www.harp.lg.jp/opendata/dataset/1622/resource/3561/01371.csv", "format": "CSV", "modified": "2020-12-01", "aliases": {"施設・場所名": "名称", "洪水": "災害種別_洪水", "崖崩れ、土石流及び地滑り": "災害種別_崖崩れ、土石流及び地滑り", "高潮": "災害種別_高潮", "地震": "災害種別_地震", "津波": "災害種別_津波", "大規模な火事": "災害種別_大規模な火事", "内水氾濫": "災害種別_内水氾濫", "火山現象": "災害種別_火山現象"}}
+    - {"lg_code": "012238", "title": "指定緊急避難場所一覧【北海道根室市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1631.html", "url": "https://www.harp.lg.jp/opendata/dataset/1631/resource/3619/012238-001_evacuation_space.xlsx", "format": "XLSX", "modified": "2021-01-19", "layout": "nemuro_evacuation", "aliases": {"施設名": "名称", "施設名（かな）": "名称_カナ"}}
     - {"lg_code": "223417", "title": "避難所", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-1072.html", "url": "https://opendata.pref.shizuoka.jp/fs/2/6/4/4/2/_/___28.csv", "format": "CSV", "license": "表示（CC BY）", "modified": "2024-03-15"}
     - {"lg_code": "273619", "title": "指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/273619_evacuation_space", "url": "https://data.bodik.jp/dataset/6bb8d924-abe4-4120-9505-a8fa6b0cb37f/resource/50f39c21-7ed2-4578-8e06-0aef818d5e13/download/273619_evacuation_space.csv", "format": "CSV", "license": "cc-by-40-intl", "modified": "2024-03-22"}
     - {"lg_code": "282090", "title": "豊岡市指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/282090_hinanjo", "url": "https://data.bodik.jp/ja/dataset/4e6d9d6a-227d-4acb-940d-ba42418792d6/resource/f879b993-d6b5-45d5-83e4-2e11e53c5513/download/hinanjo.csv", "format": "CSV", "license": "cc-by-40-intl", "modified": "2024-01-22"}
@@ -3183,6 +3186,7 @@
     - {"lg_code": "435066", "title": "地域・年齢別人口", "page_url": "https://www.town.yunomae.lg.jp/kiji0033190/index.html", "url": "https://www.town.yunomae.lg.jp/kiji0033190/3_3190_8653_up_0enpml3t.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435104", "title": "地域・年齢別人口", "page_url": "https://www.vill.sagara.lg.jp/q/aview/72/2218.html", "url": "https://www.vill.sagara.lg.jp/dl?q=5708_filelib_966a7536f541efac8bc6440dd78704df.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435139", "title": "地域・年齢別人口", "page_url": "https://www.kumamura.com/kiji0031341/index.html", "url": "https://www.kumamura.com/kiji0031341/3_1341_4_435139_population.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "012106", "title": "地域・年齢別人口【岩見沢市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1669.html", "url": "https://www.harp.lg.jp/opendata/dataset/1669/resource/3731/012106_population_20210228.csv", "format": "CSV", "modified": "2021-03-17"}
     - lg_code: '012220'
       title: "地域・年齢別人口【三笠市】"
       page_url: https://ckan.hoda.jp/dataset/population
@@ -8454,6 +8458,24 @@
   excludes: []
   row_name: データセット_タイトル
   identifiers: [全国地方公共団体コード]
+  sources:
+    - lg_code: "012319"
+      publisher: 恵庭市
+      title: 北海道オープンデータポータル掲載資料一覧（恵庭市、配布情報から作成）
+      page_url: https://www.harp.lg.jp/opendata/terms.html
+      url: https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=47
+      format: HTML
+      harp_inventory: true
+      license: CC-BY-4.0
+    - lg_code: "012262"
+      publisher: 砂川市
+      title: オープンデータ一覧
+      page_url: https://www.city.sunagawa.hokkaido.jp/website/webaccessibility/opendate.html
+      url: https://www.city.sunagawa.hokkaido.jp/website/webaccessibility/opendate.html
+      format: HTML
+      inventory_heading: ★オープンデータ一覧★（随時更新していく予定です）
+      license: CC-BY-4.0
+      license_notice: 砂川市のオープンデータは、クリエイティブ・コモンズ表示4.0国際に基づき利用できるものとします。
   aliases: {市区町村コード: 全国地方公共団体コード, 'NO': データセット_ID, 市区町村名: 地方公共団体名, データ名称: データセット_タイトル, データ概要: データセット_概要, 分類: データセット_分類, 登録日: データセット_公開日,
     最終更新日: データセット_最終更新日, URL: データセット_URL, 更新頻度: データセット_更新頻度, 備考: データセット_備考, ファイルタイトル: ファイル_タイトル, データ形式: ファイル形式, ライセンス: ファイル_ライセンス,
     利用規約: ファイル_利用規約, 著作権表記: ファイル_著作権表記, API対応有無: ファイル_API対応有無}
@@ -8577,6 +8599,7 @@
     - {"lg_code": "292061", "title": "介護サービス事業所一覧", "page_url": "https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html", "url": "https://www.city.sakurai.lg.jp/material/files/group/40/292061_care_servise.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "293636", "title": "介護サービス事業所一覧", "page_url": "https://www.town.tawaramoto.nara.jp/gyosei/open_data/open_data_list/index.html", "url": "https://www.town.tawaramoto.nara.jp/material/files/group/3/care_service.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "435112", "title": "介護サービス事業所一覧", "page_url": "https://www.vill.itsuki.lg.jp/kiji0031782/index.html", "url": "https://www.vill.itsuki.lg.jp/kiji0031782/3_1782_up_8u8e6nr6.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "015628", "page_url": "https://www.pref.hokkaido.lg.jp/hf/khf/sus/kyoutsuu/ichiran/ichiran.html", "care_addresses": ["紋別郡西興部村", "西興部村"], "aliases": {"事業所名称": "介護サービス事業所名称", "事業所所在地": "所在地_連結表記", "サービス": "実施サービス", "申請者名称": "法人の名称", "事業所電話番号": "電話番号", "事業所FAX番号": "FAX番号"}}
     - {"lg_code": "082201", "title": "介護保険事業所一覧", "page_url": "https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/48/jigyousyoitiran20261101.xlsx", "format": "XLSX", "license": "CC-BY-4.0", "aliases": {"事業所名": "介護サービス事業所名称", "サービス種類": "実施サービス", "所在地": "所在地_連結表記", "法人名": "法人の名称", "介護保険事業所番号": "事業所番号"}}
 - id: hospital
   licenses:
@@ -8591,6 +8614,16 @@
   name: 医療機関一覧
   name_en: Medical Institution List
   keywords: [医療機関一覧]
+  hokkaido_directory: [
+    "012084", "012106", "012122", "012238", "012254", "012262", "012319", "012335",
+    "012343", "012360", "013048", "013323", "013439", "013463", "013625", "013633",
+    "013706", "013714", "013919", "013951", "013986", "013994", "014001", "014061",
+    "014303", "014338", "014346", "014389", "014630", "014656", "014826", "014851",
+    "014869", "014877", "015628", "015717", "015814", "015857", "015865", "016012",
+    "016047", "016098", "016101", "016322", "016331", "016349", "016357", "016365",
+    "016381", "016390", "016446", "016454", "016462", "016471", "016489", "016497",
+    "016624", "016632", "016641", "016659", "016675", "016918", "016934", "016942"
+  ]
   excludes: []
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
@@ -8855,6 +8888,7 @@
     台数: 最大駐輪台数, 利用可能曜日: サービス曜日, 開始時間: 開始時刻, 終了時間: 終了時刻, 利用可能時間特記事項: 日時備考, 利用可能日時特記事項: 日時備考, 料金(基本): 料金, 料金(詳細): 料金備考}
   sources:
     - {"lg_code": "092088", "title": "公共駐輪場一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=43", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=474", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-03"}
+    - {"lg_code": "012319", "title": "市営駐車場・駐輪場【恵庭市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/2009.html", "url": "https://www.harp.lg.jp/opendata/dataset/2009/resource/6408/012319_%EF%BD%8Dunicipal%20parking%20lot%E3%83%BBbicycle%20parking%20lot.csv", "format": "CSV", "modified": "2024-01-16", "layout": "eniwa_bicycles", "aliases": {"設置場所（住所）": "所在地_連結表記", "使用料金": "料金備考", "利用可能期間": "日時備考"}}
 - id: polling_place
   dataset: municipal_polling_place
   ods_no: 27
@@ -8876,6 +8910,10 @@
     - {"lg_code": "243418", "title": "投票所一覧", "page_url": "https://www2.town.komono.mie.jp/soshiki/1/2122.html", "url": "https://www2.town.komono.mie.jp/uploaded/attachment/4997.csv", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "292109", "title": "投票所一覧", "page_url": "https://www.city.kashiba.lg.jp/soshiki/5/31946.html", "url": "https://www.city.kashiba.lg.jp/uploaded/attachment/13957.csv", "format": "CSV", "license": "CC-BY-4.0"}
 
+    - {"lg_code": "014851", "title": "投票所一覧【初山別村】", "page_url": "https://www.harp.lg.jp/opendata/dataset/2031.html", "url": "https://www.harp.lg.jp/opendata/dataset/2031/resource/6693/014851_polling_place.csv", "format": "CSV", "modified": "2024-04-18", "aliases": {"投票所名": "名称", "投票区": "投票区名", "投票区分": "投票所区分", "区　域": "説明", "投票区の区域": "説明"}, "polling_coordinates": true}
+    - {"lg_code": "012254", "title": "投票所一覧【北海道滝川市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/110.html", "url": "https://www.harp.lg.jp/opendata/dataset/110/resource/172/012254_tohyojo.csv", "format": "CSV", "modified": "2021-03-08", "aliases": {"投票所名": "名称", "投票区": "投票区名", "投票区分": "投票所区分", "区　域": "説明", "投票区の区域": "説明"}}
+    - {"lg_code": "012122", "title": "投票所一覧【留萌市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1809.html", "url": "https://www.harp.lg.jp/opendata/dataset/1809/resource/4432/%E6%8A%95%E7%A5%A8%E6%89%80%E4%B8%80%E8%A6%A7.xlsx", "format": "XLSX", "modified": "2022-05-16", "aliases": {"投票所名": "名称", "投票区": "投票区名", "投票区分": "投票所区分", "区　域": "説明", "投票区の区域": "説明"}}
+    - {"lg_code": "012319", "title": "恵庭市投票所・期日前投票所一覧【恵庭市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1969.html", "url": "https://www.harp.lg.jp/opendata/dataset/1969/resource/8654/012319_polling%20station.csv", "format": "CSV", "modified": "2026-02-26", "aliases": {"投票所名": "名称", "投票区": "投票区名", "投票区分": "投票所区分", "区　域": "説明", "投票区の区域": "説明"}, "polling_coordinates": true}
 - id: garbage_separation
   dataset: municipal_garbage_separation
   ods_no: 28

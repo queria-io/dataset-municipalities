@@ -168,3 +168,32 @@ def test_values_are_checked_against_the_definition_and_fixed_only_when_derivable
     }
     assert result.rows[0]["名称_カナ"] == "エー" and "value_format" in result.rows[0]["_fixes"]
     assert result.rows[0]["法人番号"] == "8.00002E+12"
+
+
+def test_legacy_inventory_keeps_dataset_fields_without_inventing_file_metadata():
+    from scripts.build_city import load_aliases, load_items
+
+    item = next(i for i in load_items() if i["id"] == "open_data_list")
+    aliases = load_aliases() | item["aliases"]
+
+    def inventory(header, values):
+        return judge.judge(item, item["columns"], aliases, [header, values], "016918", "", TODAY)
+
+    header = ["都道府県コード又は市区町村コード", "NO", "市区町村名", "データ名称", "データ形式", "最終更新日", "URL"]
+    row = ["16918", "1", "別海町", "016918_care_service", "CSV", "2020/1/8", "https://example.jp/list"]
+    result = inventory(header, row)
+    assert {i.column for i in result.issues if i.label == "missing_column" and not i.fixed} == {
+        "ファイル_ID", "ファイル_タイトル", "ファイル_最終更新日"
+    }
+    record, = result.rows
+    assert record["全国地方公共団体コード"] == "016918"
+    assert record["データセット_最終更新日"] == "2020-01-08"
+    assert record["データセット_URL"] == "https://example.jp/list"
+    assert not any(record[n] for n in ("ファイル_ID", "ファイル_タイトル", "ファイル_最終更新日"))
+
+    # A title or identifier is still required; an AED list cannot substitute for this inventory.
+    assert not inventory(header, row[:3] + [""] + row[4:]).rows
+    assert not inventory(header, row[:1] + [""] + row[2:]).rows
+    assert not inventory(header[:3] + ["名称", "住所", "緯度", "経度"], row).rows
+    assert not inventory(header[:5], row[:5]).rows
+    assert inventory(header + ["ファイル_タイトル", "ファイル_最終更新日"], row + ["施設.csv", ""]).rows
