@@ -66,12 +66,12 @@ def unfinished(steps: list[dict], paths: list[str]) -> list[str]:
 
 
 def select(plan: list[dict], records: list[dict], run_id: int, sha: str) -> list[str]:
-    by_job = {f"city-{batch['key']} / sync": batch["group"].split() for batch in plan}
+    by_job = {f"{batch['lane']} / city-{batch['key']} / sync": batch["group"].split() for batch in plan}
     if len(by_job) != len(plan):
         raise ValueError("duplicate group")
     pending = []
     for job in records:
-        if not job["name"].startswith("city-") or not job["name"].endswith(" / sync"):
+        if " / city-" not in job["name"] or not job["name"].endswith(" / sync"):
             continue
         paths = by_job.pop(job["name"])
         if (job["run_id"], job["run_attempt"], job["head_sha"], job["status"]) != (run_id, 1, sha, "completed"):

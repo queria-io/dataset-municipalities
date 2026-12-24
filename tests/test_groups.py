@@ -3,10 +3,14 @@ import subprocess
 import sys
 
 
+def _groups(out: dict) -> list[str]:
+    return [b["group"] for lane in json.loads(out["lanes"]) for b in json.loads(lane["batches"])]
+
+
 def test_a_city_of_a_catalog_that_refuses_hosted_runners_is_left_out_of_the_groups():
     out = dict(line.split("=", 1) for line in subprocess.run(
         [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
-    grouped = {c for g in json.loads(out["groups"]) for c in g.split()}
+    grouped = {c for g in _groups(out) for c in g.split()}
     assert "cities/abiko" not in grouped and "cities/abiko" in out["local"].split()
     assert "cities/abashiri" in grouped
 
@@ -14,7 +18,7 @@ def test_a_city_of_a_catalog_that_refuses_hosted_runners_is_left_out_of_the_grou
 def test_a_city_with_a_domestic_schedule_is_left_out_of_hosted_runs_and_manual_notices():
     out = dict(line.split("=", 1) for line in subprocess.run(
         [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
-    grouped = {city for group in json.loads(out["groups"]) for city in group.split()}
+    grouped = {city for group in _groups(out) for city in group.split()}
     assert "cities/tokyo_nakano" not in grouped
     assert "cities/tokyo_nakano" not in out["local"].split()
     assert "cities/nerima" in grouped
@@ -23,7 +27,7 @@ def test_a_city_with_a_domestic_schedule_is_left_out_of_hosted_runs_and_manual_n
 def test_a_prefecture_with_a_workflow_of_its_own_is_left_out_of_the_groups():
     out = dict(line.split("=", 1) for line in subprocess.run(
         [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
-    grouped = {d for g in json.loads(out["groups"]) for d in g.split()}
+    grouped = {d for g in _groups(out) for d in g.split()}
     assert "prefectures/pref_tokyo" not in grouped | set(out["local"].split())
 
 
@@ -32,7 +36,7 @@ def test_apply_limits_timeouts_to_small_batches_and_keeps_all_targets():
 
     out = dict(line.split("=", 1) for line in subprocess.run(
         [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
-    groups = [group.split() for group in json.loads(out["groups"])]
+    groups = [group.split() for group in _groups(out)]
     assert 0 < len(groups) <= 256
     assert all(1 <= len(group) <= 10 for group in groups)
     local = set(out["local"].split())
@@ -40,7 +44,7 @@ def test_apply_limits_timeouts_to_small_batches_and_keeps_all_targets():
         d.as_posix() for parent in ("prefectures", "cities") for d in sorted(Path(parent).iterdir())
         if d.is_dir() and d.as_posix() not in local | {"cities/tokyo_nakano", "prefectures/pref_tokyo"}
     ]
-    assert [d for group in groups for d in group] == expected
+    assert sorted(d for group in groups for d in group) == sorted(expected)
 
 
 def _plan(env: dict) -> dict:
@@ -53,7 +57,7 @@ def _plan(env: dict) -> dict:
 
 def test_a_manual_run_with_directories_builds_only_those():
     out = _plan({"DIRECTORIES": "cities/abashiri cities/abiko"})
-    assert [d for g in json.loads(out["groups"]) for d in g.split()] == ["cities/abashiri"]
+    assert [d for g in _groups(out) for d in g.split()] == ["cities/abashiri"]
     assert out["local"] == "cities/abiko"
     assert out["coverage"] == "true"
 
@@ -88,3 +92,29 @@ def test_a_push_from_a_new_branch_builds_everything(monkeypatch):
     monkeypatch.setenv("CHANGED_BASE", "0" * 40)
     monkeypatch.delenv("DIRECTORIES", raising=False)
     assert groups.selected() == (None, True)
+
+
+def test_a_catalog_is_read_by_one_lane():
+    from pathlib import Path
+
+    from municipalities.registrations import read_registrations
+    from scripts import groups
+
+    lanes = groups.lanes()
+    names = {n["lg_code"]: n["dataset"] for n in groups.csv.DictReader(open("names.csv"))}
+    readers = {}
+    for m in read_registrations(Path(".")):
+        if m["portal"]:
+            host = groups.urlsplit(m["portal"].removeprefix("site+")).netloc
+            readers.setdefault(host, set()).add(lanes[names[m["lg_code"]]])
+    assert all(len(lane) == 1 for lane in readers.values())
+    assert readers["data.bodik.jp"] == {"kyushu"}
+    assert set(lanes.values()) == {name for _, name in groups.REGIONS}
+
+
+def test_the_lane_does_not_depend_on_which_directories_are_built():
+    whole = {b["group"]: lane["lane"] for lane in json.loads(_plan({})["lanes"]) for b in json.loads(lane["batches"])}
+    lane_of = {d: lane for group, lane in whole.items() for d in group.split()}
+    some = json.loads(_plan({"DIRECTORIES": "cities/otsu cities/abashiri"})["lanes"])
+    assert {lane["lane"]: json.loads(lane["batches"])[0]["group"] for lane in some} == {
+        lane_of["cities/otsu"]: "cities/otsu", lane_of["cities/abashiri"]: "cities/abashiri"}
