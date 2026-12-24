@@ -1,0 +1,45 @@
+# 取得の記録（coverage.observations・preprocessing・findings）のコードと意味。
+# kind: reason     途中で終わった理由
+#       setting    配布先ごとに人が指定した読み方と、指定が必要になった理由
+#       operation  公開と更新の確認項目（municipalities/operation_signals.py）。該当は確認の候補で、通常の更新も含む
+# cause: source_file   公開されたファイルや掲載の内容から決まる
+#        queria        Queria の登録や処理による
+#        undetermined  記録だけからは判定できない
+# 定義書との違いのラベルは labels.yml にある。ここには原因を判定できないものだけを kind: label で書き、
+# ほかのラベルは source_file とする。
+# HTTP の応答（HTTP_404 など）と例外の名前はここに書かない。cause は、探索・取得・読み込みでは undetermined、
+# 読み込んだあとの処理では queria とする。
+- {kind: reason, code: no_rows, cause: undetermined, text: 整形後の行が0行です, text_en: No rows remained after shaping}
+- {kind: reason, code: publisher_mismatch, cause: undetermined, text: 見つかったファイルの公開者が対象の自治体と一致しません, text_en: The publisher of the file found is not the municipality}
+- {kind: reason, code: incomplete_search, cause: undetermined, text: 一部のページを読めず、探索を完了できませんでした, text_en: The search was not completed because some pages could not be read}
+- {kind: reason, code: interrupted, cause: undetermined, text: 終了の記録がなく、結果は不明です, text_en: No final record; the result is unknown}
+- {kind: reason, code: robots_denied, cause: undetermined, text: robots.txt で取得が許可されていません, text_en: robots.txt does not allow the request}
+- {kind: label, code: unreachable, cause: undetermined}
+- {kind: label, code: license_unknown, cause: undetermined}
+- {kind: setting, code: row_filter, cause: source_file, text: 複数の自治体の行が1つのファイルに入っているため、対象の行を選びました, text_en: Rows were selected because one file holds several municipalities}
+- {kind: setting, code: delimiter, cause: source_file, text: カンマ以外で区切られているため、区切り文字を指定しました, text_en: The delimiter was specified because it is not a comma}
+- {kind: setting, code: html_header, cause: source_file, text: データが HTML の表で公開されているため、見出しの行を指定しました, text_en: The header row was specified because the data is an HTML table}
+- {kind: setting, code: sheet, cause: source_file, text: ブックに複数のシートがあるため、対象のシートを指定しました, text_en: The sheet was specified because the workbook has several}
+- {kind: setting, code: aliases, cause: source_file, text: 列名が定義書と違うため、列の対応を指定しました, text_en: The columns were mapped because their names differ from the specification}
+- {kind: operation, code: OP-01, cause: source_file, text: 文書だけで公開されています, text_en: Published only as a document}
+- {kind: operation, code: OP-02, cause: undetermined, text: 公開データの一覧に更新の情報がありません, text_en: The data list has no update information}
+- {kind: operation, code: OP-03, cause: undetermined, text: 利用条件を確認できません, text_en: The terms of use could not be confirmed}
+- {kind: operation, code: OP-05, cause: undetermined, text: 団体コードが対象の自治体と一致しません, text_en: The local government code is not the municipality's}
+- {kind: operation, code: OP-06, cause: source_file, text: 避難場所の災害種別が空欄です, text_en: The disaster types of an evacuation site are blank}
+- {kind: operation, code: OP-07, cause: undetermined, text: アクセスの制限や通信の障害がありました, text_en: Access was restricted or the connection failed}
+- {kind: operation, code: OP-08, cause: undetermined, text: 前回より行が減ったか、ファイルが見つかりません, text_en: Fewer rows than last time or the file was not found}
+- {kind: operation, code: OP-09, cause: source_file, text: 見出しの前や途中に見出し以外の行があります, text_en: Extra heading lines before or among the rows}
+- {kind: operation, code: OP-10, cause: undetermined, text: 列の不足、消失、型の変化があります, text_en: Columns are missing or their types changed}
+- {kind: operation, code: OP-11, cause: undetermined, text: 同じ調査日に同じ名前の地域があります, text_en: Areas share a name on the same reference date}
+- {kind: operation, code: OP-12, cause: source_file, text: 記入例の行があります, text_en: Example rows are included}
+- {kind: operation, code: OP-13, cause: undetermined, text: 総人口と男女の合計が一致しません, text_en: The total population is not the sum of men and women}
+- {kind: operation, code: OP-14, cause: source_file, text: 緯度と経度の両方が空欄です, text_en: Both latitude and longitude are blank}
+- {kind: operation, code: OP-15, cause: undetermined, text: 地番図の座標参照系や形状を確認する必要があります, text_en: The coordinate system or shapes of the parcel map need review}
+- {kind: operation, code: OP-16, cause: undetermined, text: 欠測や秘匿を示す値があります, text_en: Values marked as missing or suppressed}
+- {kind: operation, code: OP-17, cause: undetermined, text: 調査日が更新日より1年以上前か、前回より後退しています, text_en: The reference date is over a year before the update or went backwards}
+- {kind: operation, code: OP-18, cause: undetermined, text: IDが振り直された可能性があります, text_en: IDs may have been renumbered}
+- {kind: operation, code: OP-19, cause: undetermined, text: 登録したファイルのURLが404または410を返しました, text_en: The registered file URL returned 404 or 410}
+- {kind: operation, code: OP-20, cause: undetermined, text: 同じURLのファイルの内容が変わりました, text_en: The file at the same URL changed}
+- {kind: operation, code: OP-21, cause: undetermined, text: 同じ地域と調査日の値が変わりました, text_en: Values changed for the same area and reference date}
+- {kind: operation, code: OP-22, cause: undetermined, text: 公開の停止や終了の可能性があります, text_en: Publication may have stopped or ended}
+- {kind: operation, code: OP-23, cause: undetermined, text: 公開データの一覧に連絡先がありません, text_en: The data list has no contact}

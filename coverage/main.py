@@ -1,7 +1,7 @@
 """open_data_coverage を作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する。
 
 1. 市区町村のデータセット（cities/<dataset>）を読み、checks のテーブルを全市区町村分まとめる
-2. 項目・ラベル・市区町村の一覧（リポジトリのファイル）とあわせて build/ に書く
+2. 項目・ラベル・市区町村の一覧（リポジトリのファイル）と取得の記録（municipal-observations ブランチ）を build/ に書く
 3. dbt でテーブルを作る
 
 市区町村のデータセットは data.queria.io から読む。CITY_CATALOG で読み先を変えられる
@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import directory, private_home, published, registry, status  # noqa: E402
+from municipalities import directory, observation_tables, private_home, published, registry, status  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -98,6 +98,14 @@ def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
         malformed=malformed,
     ))
     con.execute(f"COPY status TO '{BUILD}/status.parquet' (FORMAT parquet)")
+
+
+def copy_observations(con: duckdb.DuckDBPyConnection) -> None:
+    """The record of every check, from the archive the Apply workflow leaves (OBSERVATIONS_ARCHIVE
+    changes where it is read)."""
+    runs = observation_tables.fetch(os.environ.get("OBSERVATIONS_ARCHIVE", observation_tables.ARCHIVE), BUILD / "runs")
+    observation_tables.write(con, runs, BUILD)
+    log.info("observations: %d runs", len(runs))
 
 
 def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
@@ -320,6 +328,7 @@ def main() -> None:
     copy_reference(con, checks_date)
     copy_rules(con)
     copy_statuses(con)
+    copy_observations(con)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
         raise SystemExit("dbt build failed")

@@ -26,6 +26,7 @@
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く。渋谷区（`cities/shibuya`）は ArcGIS Hub の全レイヤーを持ち、`arcgis.yml`（レイヤーと取り込む先のテーブル）と `arcgis_columns.yml`（列の英語名）から `pipelines/arcgis.py` の `models()` が `city_models/` を書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
+| `observation_codes.yml` | 取得の記録のコードと意味、原因の区分 |
 | `notices/` | municipal_notices のビルド、モデル、説明。`scripts/build_notices.py` が official_sites の公式サイトを巡回する |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
@@ -393,6 +394,17 @@ main の Apply では終了後に Archive municipal observations がその回の
 - `ready`、`empty`、`failed`、`skipped`、前回の収録を確認できた `not_found` のうち、最も新しい結果を採用します。未確認や通信途中の記録では更新しません。該当する対策がない場合も、前回の結果を空の配列で置き換えます。配列が空でも取得に成功したとは限りません。
 - 列名（rename）、団体コード（code）、緯度・経度（geo）、必須列（required）、日付（date）、数値（number）、見出し前の行（head）、重複行（dup）、合計行（sum）、配布先（link）を区別します。配布先は最終結果がファイル取得時のHTTP 404だった場合に限ります。`breakdown` にはコードと緯度・経度に分けた不足・空欄の判定数と補正済みの判定数、国土地理院経由の印を記録します。
 - 都道府県と国土地理院の配布ファイルは除きます。`report-index.json` に除外した項目の確認時刻も残すため、古い実行の保存が遅れても以前の指摘は復活しません。
+
+### 記録のテーブル
+
+open_data_coverage のビルドは、`municipal-observations` ブランチの `runs/` をすべて読み、次のテーブルにします（`municipalities/observation_tables.py`）。過去の確認も残し、自治体と項目ごとの最新の確認に `is_latest` を付けます。ブランチがまだない場合は空のテーブルになります。ほかの理由で読めない場合はビルドを止め、公開中のバージョンを残します。
+
+- `coverage.observations`: 1 行が 1 回の確認。探索（`discovery`）、取得（`download`）、整形（`shaping`）、照合（`quality`）の結果を分けて持ち、途中で終わった理由と原因の区分（公開されたファイル、Queria、判定できない）を付けます
+- `coverage.preprocessing`: 必要になった前処理。配布先ごとの読み方の指定と、行の補正
+- `coverage.findings`: 定義書との違いと、公開と更新の確認項目
+- `coverage.observation_codes`: 上のテーブルのコードの意味。`observation_codes.yml` で編集します
+
+手元の記録で確認するときは、環境変数 `OBSERVATIONS_ARCHIVE` に `runs/` を含む tar.gz の URL（`file://` も可）を指定します。
 
 ### 公開と更新の確認
 
