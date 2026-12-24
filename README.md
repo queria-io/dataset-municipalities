@@ -220,6 +220,11 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 
 `coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と `coverage/reference/directory.json` を読みます。登録情報の出典と基準日は同 JSON に記録しています。
 
+`coverage/reference` には、`directory.json` の元にしたファイルも置いています。ビルドはこれらを読みません。
+
+- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです
+- `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確かめた記録。開けなかった URL（`deadUrls`）、確かめられなかった URL（`unverifiableUrls`）、一覧に無く見つけた掲載先（`found`）、見つからなかった団体と検索した語（`notFound`）、移転先に差し替えた URL（`replacements`）を持ちます
+
 `coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
 
 `coverage.catalog_datasets` は、自治体がカタログに載せているデータセットを、自治体標準オープンデータセットかどうかを問わず 1 行ずつ持ちます（データセット名、カタログのページ、ファイル形式、更新日）。共同カタログは上の調査で読み、それ以外の自治体は `catalog.listing` で自前のカタログ（CKAN・DataEye・SHIRASAGI・ArcGIS Hub）を読みます。カタログを持たない自治体は、オープンデータのページから辿れる、ファイルのあるページを 1 つのデータセットとして数えます。自治体ごとの件数や、PDF だけのデータセットの数はこの表から数えます。カタログの読み直しは `SYNC_MODE=refresh-discovery` のビルド（定期実行と手動実行の Apply）で行い、それ以外のビルドは前のバージョンの行を引き継ぎます。
