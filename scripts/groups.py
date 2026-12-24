@@ -104,23 +104,24 @@ def changed_files(base: str) -> list[str]:
     return out.splitlines()
 
 
-def changed_codes(base: str, path: str) -> set[str]:
-    """lg_code of the rows added or removed in a CSV whose first column is lg_code."""
-    out = subprocess.run(["git", "diff", "--unified=0", base, "HEAD", "--", path], cwd=ROOT,
+def changed_codes(base: str, *paths: str) -> set[str]:
+    """lg_code of the rows added or removed in CSVs whose first column is lg_code.
+    A row that only moved, within a file or between them, did not change."""
+    out = subprocess.run(["git", "diff", "--unified=0", "--no-renames", base, "HEAD", "--", *paths], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
-    return {line[1:].split(",", 1)[0] for line in out.splitlines()
-            if line[:1] in "+-" and not line.startswith(("+++", "---"))}
+    lines = [line for line in out.splitlines() if line[:1] in "+-" and not line.startswith(("+++", "---"))]
+    added, removed = ({line[1:] for line in lines if line[0] == sign} for sign in "+-")
+    return {row.split(",", 1)[0] for row in added ^ removed}
+
+
+# A changed row of these rebuilds its municipality
+CHANGED_ROWS = [("catalogs.csv",), ("names.csv",), ("municipalities.csv", "registrations"), ("rejected_sources.csv",)]
 
 
 def changed_directories(base: str) -> tuple[set[str], bool]:
     files = changed_files(base)
     dirs = {"/".join(f.split("/")[:2]) for f in files if f.startswith(("prefectures/", "cities/"))}
-    codes = changed_codes(base, "catalogs.csv") | changed_codes(base, "names.csv")
-    for path in files:
-        if path in ("municipalities.csv", "rejected_sources.csv") or (
-            path.startswith("registrations/") and path.endswith(".csv")
-        ):
-            codes.update(changed_codes(base, path))
+    codes = {code for paths in CHANGED_ROWS for code in changed_codes(base, *paths)}
     names = {n["lg_code"]: n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv"))}
     dirs |= {f"cities/{names[c]}" for c in codes if c in names}
     return dirs, any(f.startswith("coverage/") for f in files)

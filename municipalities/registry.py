@@ -57,13 +57,10 @@ def names() -> list[dict]:
 
 def listed() -> list[dict]:
     """Municipalities that an item lists in items.yml, independently of catalog search.
-    They are built with no catalog. Those another repository
-    builds (names_manual.csv elsewhere) are left to it."""
-    elsewhere = {r["lg_code"] for r in _read("names_manual.csv") if r["elsewhere"]}
+    They are built with no catalog."""
     all_items = items()
     codes = {s["lg_code"] for item in all_items for s in item.get("sources", [])}
     codes.update(code for item in all_items for code in item.get("city_codes", []))
-    codes -= elsewhere
     return [{"lg_code": c, "portal": "", "portal_organization": ""} for c in sorted(codes)]
 
 

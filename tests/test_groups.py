@@ -68,10 +68,31 @@ def test_a_push_builds_only_the_cities_whose_files_changed(monkeypatch):
 
     files = ["cities/abashiri/models/x.sql", "municipalities/catalog.py", "coverage/models/y.sql"]
     monkeypatch.setattr(groups, "changed_files", lambda base: files)
-    monkeypatch.setattr(groups, "changed_codes", lambda base, path: {"112071"} if path == "catalogs.csv" else set())
+    monkeypatch.setattr(groups, "changed_codes", lambda base, *paths: {"112071"} if "catalogs.csv" in paths else set())
     dirs, coverage = groups.changed_directories("abc")
     assert dirs == {"cities/abashiri", "cities/chichibu"}
     assert coverage
+
+
+def test_a_row_moved_to_another_file_is_not_a_change(tmp_path, monkeypatch):
+    sys.path.insert(0, "scripts")
+    import groups
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args],
+                       cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    (tmp_path / "a.csv").write_text("lg_code,portal\n112071,x\n")
+    (tmp_path / "b.csv").write_text("lg_code,portal\n012131,y\n012025,z\n")
+    git("add", "-A")
+    git("commit", "-qm", "1")
+    (tmp_path / "a.csv").write_text("lg_code,portal\n012025,new\n012131,y\n112071,x\n")
+    (tmp_path / "b.csv").unlink()
+    git("add", "-A")
+    git("commit", "-qm", "2")
+    monkeypatch.setattr(groups, "ROOT", tmp_path)
+    assert groups.changed_codes("HEAD~1", "a.csv", "b.csv") == {"012025", "lg_code"}
 
 
 def test_a_push_of_shared_code_alone_builds_no_city(monkeypatch):
@@ -79,7 +100,7 @@ def test_a_push_of_shared_code_alone_builds_no_city(monkeypatch):
     import groups
 
     monkeypatch.setattr(groups, "changed_files", lambda base: ["municipalities/catalog.py"])
-    monkeypatch.setattr(groups, "changed_codes", lambda base, path: set())
+    monkeypatch.setattr(groups, "changed_codes", lambda base, *paths: set())
     monkeypatch.setenv("CHANGED_BASE", "abc")
     monkeypatch.delenv("DIRECTORIES", raising=False)
     assert groups.selected() == (set(), False)

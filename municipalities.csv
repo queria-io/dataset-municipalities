@@ -30,6 +30,7 @@ lg_code,portal,portal_organization
 013048,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=53,
 013323,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=54,
 013331,site+http://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html,
+013374,site+https://www.town.nanae.hokkaido.jp/hotnews/detail/00006757.html,
 013439,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=56,
 013455,https://ckan.odp.jig.jp,jp-hokkaido-mori
 013463,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=58,
@@ -47,20 +48,27 @@ lg_code,portal,portal_organization
 014001,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=73,
 014061,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=78,
 014087,site+https://www.town.yoichi.hokkaido.jp/kurashi/kurashinojouhou/2023-0227-2154-11.html,
+014095,site+https://www.akaigawa.com/kurashi/gyosei/%e8%b5%a4%e4%ba%95%e5%b7%9d%e6%9d%91%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e3%83%87%e3%83%bc%e3%82%bf%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%80%80/,
 014257,https://data.bodik.jp,014257
 014273,site+https://www.town.yuni.lg.jp/newstopics/7612,
 014303,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=86,
 014338,site+https://www.harp.lg.jp/opendata/dataset/search/?utf8=%E2%9C%93&s%5Bkeyword%5D=&s%5Bcategory_id%5D=&s%5Bestat_category_id%5D=&s%5Barea_id%5D=89&s%5Btag%5D=&s%5Bformat%5D=&s%5Blicense_id%5D=&s%5Bdataset_group_id%5D=&s%5Bsort%5D=released&s%5Boption%5D=all_keywords&search=%E6%A4%9C%E7%B4%A2,
 014346,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=90,
 014389,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=93,
+014621,https://ckan.hoda.jp,minamifurano
 014630,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=97,
 014656,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=99,
 014699,site+http://www.town.bifuka.hokkaido.jp/cms/section/soumu/nuv41p00000035n1.html,
+014729,https://ckan.hoda.jp,horokanai
+014818,https://ckan.hoda.jp,mashike
 014826,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=102,
 014842,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Bestat_category_id%5D=183,
 014851,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=103,
 014869,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=104,
 014877,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=105,
+015148,https://ckan.hoda.jp,esashi-n
+015199,https://ckan.hoda.jp,rishirifuji
+015458,https://ckan.hoda.jp,shari
 015598,https://hub.arcgis.com,gCyfikRyGf00dwrD
 015628,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=114,
 015717,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=117,
@@ -72,6 +80,7 @@ lg_code,portal,portal_organization
 016012,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=122,
 016021,site+https://www.town.biratori.hokkaido.jp/choseijoho/johokokai/975.html,
 016047,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=123,
+016080,https://ckan.hoda.jp,samani
 016098,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=124,
 016101,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=125,
 016314,https://hub.arcgis.com,tsKXQsjKbg51LvL9
@@ -80,6 +89,7 @@ lg_code,portal,portal_organization
 016349,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=129,
 016357,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=130,
 016365,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=131,
+016373,https://ckan.hoda.jp,memuro
 016381,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=132,
 016390,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=133,
 016438,site+https://www.town.makubetsu.lg.jp/chosei/choseiunei/johokokai/1102.html,
@@ -89,6 +99,7 @@ lg_code,portal,portal_organization
 016471,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=137,
 016489,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=138,
 016497,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=139,
+016616,site+http://www.town.kushiro.lg.jp/opendata/,
 016624,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=141,
 016632,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=142,
 016641,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=143,
@@ -98,16 +109,21 @@ lg_code,portal,portal_organization
 016934,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=148,
 016942,site+https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=149,
 020001,https://opendata.pref.aomori.lg.jp,青森県　総務部　行政経営課　自治体DX推進グループ|青森県　総務部　市町村課　総務・行政グループ|青森県　総務部　税務課　指導グループ|青森県　健康福祉部　がん・生活習慣病対策課　がん対策推進グループ
+022012,site+https://www.city.aomori.aomori.jp/opendata/index.html,
 022039,"site+http://www.city.hachinohe.aomori.jp/index.cfm/8,98085,35,516,html",
 022063,https://opendata.pref.aomori.lg.jp,十和田市
 022080,https://opendata.pref.aomori.lg.jp,むつ市
+023078,site+https://www.town.sotogahama.lg.jp/gyosei/jouhou/opendata.html,
 024023,site+https://www.town.shichinohe.lg.jp/gyosei/zaisei/kaikaku/post-269.html,
 024252,site+https://www.kazamaura.jp/2020/09/11/%E9%A2%A8%E9%96%93%E6%B5%A6%E6%9D%91%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/,
+024414,https://opendata.pref.aomori.lg.jp,三戸町
 024457,https://opendata.pref.aomori.lg.jp,南部町
 030007,https://iwate.dataeye.jp,2
 032018,https://iwate.dataeye.jp,4
 032026,https://iwate.dataeye.jp,14
 032069,site+https://www.city.kitakami.iwate.jp/life/shisei/sogoseisaku/ict/18872.html,
+032085,"site+https://www.city.tono.iwate.jp/index.cfm/49,58531,269,html",
+032115,https://iwate.dataeye.jp,20
 032131,https://iwate.dataeye.jp,13
 032140,https://iwate.dataeye.jp,27
 032158,https://iwate.dataeye.jp,19
@@ -158,12 +174,18 @@ lg_code,portal,portal_organization
 045811,https://miyagi.dataeye.jp,35
 046060,https://miyagi.dataeye.jp,36
 050008,https://ckan.pref.akita.lg.jp,
+052019,site+https://www.city.akita.lg.jp/opendata/,
 052027,site+https://www.city.noshiro.lg.jp/section/kikaku/chiiki-joho/joho-ka/18418,
 052035,site+https://www.city.yokote.lg.jp/shisei/1001176/1001461/1005572/index.html,
+052060,site+https://www.city.oga.akita.jp/soshik/somuka/somu/1360.html,
 052078,site+https://www.city-yuzawa.jp/site/opendata/5780.html,
+052094,https://data.bodik.jp,052094
+052108,site+https://www.city.yurihonjo.lg.jp/opendata/,
 052124,site+https://www.city.daisen.lg.jp/open-data/dataset/,
+053481,site+https://www.town.mitane.akita.jp/open_date/,
 054348,site+https://www.town.misato.akita.jp/archive/p20260217165415,
 062014,site+https://www.city.yamagata-yamagata.lg.jp/opendata/index.html,
+062022,site+https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/69.html,
 062031,site+https://www.city.tsuruoka.lg.jp/shisei/gaiyo/tokei/open_data.html,
 062049,site+http://www.city.sakata.lg.jp/shisei/opendata/index.html,
 062065,site+https://www.city.sagae.yamagata.jp/shisei/open_data/index.html,
@@ -172,6 +194,7 @@ lg_code,portal,portal_organization
 062090,site+https://www.city.nagai.yamagata.jp/event_shisei/nagaishinoshokai/4/index.html,
 062111,site+https://www.city.higashine.yamagata.jp/section_list/section001/library,
 062138,site+http://www.city.nanyo.yamagata.jp/jouhou/3622,
+063029,site+https://www.town.nakayama.yamagata.jp/gyoseijoho/OpenData/index.html,
 063215,site+https://www.town.kahoku.yamagata.jp/gyouseizyouhou/matinogaiyou/toukei_o-punde-ta/opendata/4722.html,
 063240,https://data.bodik.jp,063240
 063614,site+https://www.town.kaneyama.yamagata.jp/kurashi/chosei/machinosugata/3721.html,
@@ -188,6 +211,7 @@ lg_code,portal,portal_organization
 073440,site+https://www.vill.tenei.fukushima.jp/site/opnedata/,
 073628,site+https://www.town.shimogo.fukushima.jp/organization/sougouseisaku/kikakuseisaku/1284.html,
 073644,site+https://www.vill.hinoemata.lg.jp/soumu/gaiyo/000285.html,
+073679,site+https://www.town.tadami.lg.jp/open/index.html,
 074021,site+https://www.vill.kitashiobara.fukushima.jp/soshiki/somukikaku/1203.html,
 074055,site+https://www.town.nishiaizu.fukushima.jp/soshiki/2/11089.html,
 074080,https://hub.arcgis.com,ZItwwXxSiNppVqNz
@@ -195,8 +219,10 @@ lg_code,portal,portal_organization
 074233,site+http://www.town.yanaizu.fukushima.jp/docs/2021012600017/,
 074446,site+https://www.town.mishima.fukushima.jp/soshiki/soumu/257.html,
 074616,site+https://www.vill.nishigo.fukushima.jp/sonseijoho/tokeijoho/3246.html,
+074659,site+http://www.vill-nakajima.jp/page/page000740.html,
 074667,site+https://www.town.yabuki.fukushima.jp/opendata.php,
 074829,site+http://www.town.yamatsuri.fukushima.jp/page/page000537.html,
+075019,site+https://www.town.ishikawa.fukushima.jp/opendata/index.html,
 075027,site+https://www.vill.tamakawa.fukushima.jp/opendata/,
 075035,site+https://www.vill.hirata.fukushima.jp/soshiki/1/520.html,
 075043,site+http://www.town.asakawa.fukushima.jp/outline/opendata/,
@@ -228,6 +254,7 @@ lg_code,portal,portal_organization
 092151,site+https://www.city.nasukarasuyama.lg.jp/opendata.php,
 092169,site+https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html,
 093017,site+https://www.town.kaminokawa.lg.jp/0303/info-0000002199-0.html,
+093441,site+https://www.town.ichikai.tochigi.jp/info/1874,
 093611,site+http://www.town.mibu.tochigi.jp/docs/2019110600022/,
 102016,https://ckan.odp.jig.jp,jp-gunma-maebashi
 102024,site+https://www.city.takasaki.gunma.jp/docs/2020060400037/,
@@ -310,29 +337,42 @@ lg_code,portal,portal_organization
 122068,https://opendata.pref.chiba.lg.jp,8
 122076,https://opendata.pref.chiba.lg.jp,9
 122084,https://opendata.pref.chiba.lg.jp,10
+122106,https://opendata.pref.chiba.lg.jp,11
 122114,site+https://www.city.narita.chiba.jp/shisei/index0711.html,
+122122,https://opendata.pref.chiba.lg.jp,13
 122157,https://opendata.pref.chiba.lg.jp,15
 122165,https://opendata.pref.chiba.lg.jp,16
 122173,https://opendata.pref.chiba.lg.jp,188
 122181,site+https://www.city.katsuura.lg.jp/page/1520.html,
 122190,https://opendata.pref.chiba.lg.jp,19
 122203,https://hub.arcgis.com,CmCcqeRAPUx17PGk
+122211,https://opendata.pref.chiba.lg.jp,21
 122220,https://opendata.pref.chiba.lg.jp,22
+122238,https://opendata.pref.chiba.lg.jp,23
 122254,https://opendata.pref.chiba.lg.jp,25
+122262,https://opendata.pref.chiba.lg.jp,26
 122271,https://data.bodik.jp,122271
+122289,https://opendata.pref.chiba.lg.jp,28
 122297,https://opendata.pref.chiba.lg.jp,29
 122301,https://opendata.pref.chiba.lg.jp,30
 122319,https://hub.arcgis.com,XQ0QPRYPwCyNflPa
 122327,https://opendata.pref.chiba.lg.jp,32
 122335,https://opendata.pref.chiba.lg.jp,33
+122343,https://opendata.pref.chiba.lg.jp,34
 122351,https://opendata.pref.chiba.lg.jp,35
 122360,https://opendata.pref.chiba.lg.jp,36
+122378,https://opendata.pref.chiba.lg.jp,37
+122386,https://opendata.pref.chiba.lg.jp,38
 122394,https://opendata.pref.chiba.lg.jp,39
 123226,https://hub.arcgis.com,SM50N3aYQLP8dPIK
 123293,https://opendata.pref.chiba.lg.jp,41
 123471,https://opendata.pref.chiba.lg.jp,43
+123498,https://opendata.pref.chiba.lg.jp,44
 124095,https://opendata.pref.chiba.lg.jp,46
+124109,https://opendata.pref.chiba.lg.jp,47
+124273,https://opendata.pref.chiba.lg.jp,53
 124419,https://opendata.pref.chiba.lg.jp,54
+124630,https://opendata.pref.chiba.lg.jp,56
 130001,https://catalog.data.metro.tokyo.lg.jp,t000003|t000005|t000008|t000021|t000029|t000054|t000055
 131016,https://catalog.data.metro.tokyo.lg.jp,t131016
 131024,https://catalog.data.metro.tokyo.lg.jp,t131024
@@ -376,16 +416,27 @@ lg_code,portal,portal_organization
 132209,https://catalog.data.metro.tokyo.lg.jp,t132209
 132217,site+https://www.city.kiyose.lg.jp/opendata/index.html,
 132225,https://catalog.data.metro.tokyo.lg.jp,t132225
+132241,https://catalog.data.metro.tokyo.lg.jp,t132241
+132250,site+https://www.city.inagi.tokyo.jp/opendata/index.html,
 132276,https://catalog.data.metro.tokyo.lg.jp,t132276
 132284,https://catalog.data.metro.tokyo.lg.jp,t132284
 132292,https://catalog.data.metro.tokyo.lg.jp,t132292
+133035,https://catalog.data.metro.tokyo.lg.jp,t133035
+133086,site+https://www.town.okutama.tokyo.jp/gyosei/8/johokanri/denshigyoseisurvice/2397.html,
+133621,https://catalog.data.metro.tokyo.lg.jp,t133621
+133817,https://catalog.data.metro.tokyo.lg.jp,t133817
 140007,https://catalog.opendata.pref.kanagawa.jp,030|010|150|020|070|080
 141003,https://data.city.yokohama.lg.jp,
+141305,site+http://www.city.kawasaki.jp/shisei/category/51-7-4-0-0-0-0-0-0-0.html,
+141500,http://opendata.city.sagamihara.kanagawa.jp,d0002
 142018,https://data.bodik.jp,142018
 142034,site+http://www.city.hiratsuka.kanagawa.jp/keikaku/page-c_00951.html,
 142042,https://ckan.odp.jig.jp,jp-kanagawa-kamakura
+142069,site+https://www.city.odawara.kanagawa.jp/field/municipality/itpolicy/p25549.html,
+142077,site+https://www.city.chigasaki.kanagawa.jp/jyohosuishin/1045355/1045139.html,
 142085,site+https://www.city.zushi.kanagawa.jp/shisei/johokokai/1006645/index.html,
 142107,site+https://www.city.miura.kanagawa.jp/soshiki/digitalka/digitalka_dx/316.html,
+142115,site+https://www.city.hadano.kanagawa.jp/shisei/gyoseiunei/1/9681.html,
 142123,https://data.bodik.jp,142123
 142131,site+https://www.city.yamato.lg.jp/gyosei/soshik/11/digitalservice/opendata/5284.html,
 142140,site+https://www.city.isehara.kanagawa.jp/docs/2019020600020/,
@@ -401,6 +452,7 @@ lg_code,portal,portal_organization
 144029,site+https://www.town.kiyokawa.kanagawa.jp/soshiki/soumu/kanri/2462.html,
 151009,site+http://www.city.niigata.lg.jp/shisei/seisaku/it/open-data/index.html,
 152021,site+https://www.city.nagaoka.niigata.jp/shisei/cate10/index.html,
+152056,site+https://www.city.kashiwazaki.lg.jp/shiseijoho/opendata/19472.html,
 152064,site+http://www.city.shibata.lg.jp/machidukuri/opendata/index.html,
 152129,site+https://www.city.murakami.lg.jp/soshiki/136/open-data.html,
 152137,site+https://www.city.tsubame.niigata.jp/soshiki/somu/1/gis_opendata/17993.html,
@@ -408,8 +460,10 @@ lg_code,portal,portal_organization
 152188,site+https://www.city.gosen.lg.jp/organization/3/opendata/5878.html,
 152226,site+https://www.city.joetsu.niigata.jp/soshiki/gyoukaku/open-data-portal.html,
 152234,site+https://www.city.agano.niigata.jp/shisei_machizukuri/shinogaiyo/tokei_opundata/index.html,
+152242,https://opendata-sado-city.hub.arcgis.com,
 153427,https://hub.arcgis.com,7mXnSlMYnMxBsiQb
 154059,site+https://www.town.izumozaki.niigata.jp/chosei/suji/opendata.html,
+154610,site+https://www.town.yuzawa.lg.jp/kurashinojoho/machinitsuiteshiritai/opendata/4/7957.html,
 162019,https://opdt.city.toyama.lg.jp,
 162027,site+https://www.city.takaoka.toyama.jp/gyosei/gyoseijoho/takaokashinogaiyo/3/1/index.html,
 162043,site+https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=13031&cdkb=ctg&cd=4701&topkb=C,
@@ -428,6 +482,7 @@ lg_code,portal,portal_organization
 172120,site+https://www.city.nonoichi.lg.jp/soshiki/10/155.html,
 173614,site+https://www.town.tsubata.lg.jp/page/1773.html,
 173657,https://catalog-data.city.kanazawa.ishikawa.jp,uchinada
+173860,https://ckan.opendata.pref.ishikawa.lg.jp,ishikawa17386
 174076,site+https://www.town.nakanoto.ishikawa.jp/administrative_information/5366.html,
 180009,https://ckan.odp.jig.jp,jp-fukui
 182010,https://ckan.odp.jig.jp,jp-fukui-fukui
@@ -448,11 +503,14 @@ lg_code,portal,portal_organization
 184837,https://ckan.odp.jig.jp,jp-fukui-oi-ohi
 185019,https://ckan.odp.jig.jp,jp-fukui-mikatakaminaka-wakasa
 190004,https://catalog.dataplatform-yamanashi.jp,ymns_toukei|ymns_jouho|ymns_imuka|ymns_manabi-shien|ymns_kosodate|ymns_kyouiku-kikaku
+192015,https://catalog.dataplatform-yamanashi.jp,city_kofu
 192040,https://hub.arcgis.com,dwwLA5QaLYDb0O08
 192074,site+https://www.city.nirasaki.lg.jp/soshikiichiran/digitalsenryakuka/dx/1/opendata.html,
 192091,site+https://www.city.hokuto.yamanashi.jp/docs/opendata_top.html,
 192112,site+https://www.city.fuefuki.yamanashi.jp/joho/shisejoho/kocho/opendata.html,
+192121,site+https://www.city.uenohara.yamanashi.jp/page/106341.html,
 193640,site+https://www.town.hayakawa.yamanashi.jp/town/2025-0613-1444-56.html,
+193666,https://catalog.dataplatform-yamanashi.jp,town_nanbu
 200000,https://data.bodik.jp,200000
 202011,site+https://www.city.nagano.nagano.jp/n023500/contents/p004876.html,
 202029,site+https://www.city.matsumoto.nagano.jp/soshiki/5/4172.html,
@@ -461,6 +519,8 @@ lg_code,portal,portal_organization
 202053,site+https://www.city.iida.lg.jp/soshiki/168/opendata.html,
 202070,site+https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html,
 202088,site+https://www.city.komoro.lg.jp/official/shisei_machizukuri/8284.html,
+202096,site+http://www.inacity.jp/shisei/johokokai/inacityopendata.html,
+202118,site+https://www.city.nakano.nagano.jp/docs/opendata/,
 202134,https://hub.arcgis.com,w9GuYzGjvY3dpIsH
 202142,https://data.bodik.jp,202142
 202151,https://hub.arcgis.com,HqylJXaQ6Li32QCG
@@ -481,8 +541,10 @@ lg_code,portal,portal_organization
 212075,https://gifu-opendata.pref.gifu.lg.jp,40070
 212083,https://gifu-opendata.pref.gifu.lg.jp,40080
 212091,https://gifu-opendata.pref.gifu.lg.jp,40090
+212105,https://gifu-opendata.pref.gifu.lg.jp,40100
 212113,https://gifu-opendata.pref.gifu.lg.jp,40110
 212121,https://gifu-opendata.pref.gifu.lg.jp,40120
+212130,https://gifu-opendata.pref.gifu.lg.jp,40130
 212148,https://gifu-opendata.pref.gifu.lg.jp,40140
 212156,https://gifu-opendata.pref.gifu.lg.jp,40150
 212164,https://gifu-opendata.pref.gifu.lg.jp,40160
@@ -490,6 +552,9 @@ lg_code,portal,portal_organization
 212181,https://gifu-opendata.pref.gifu.lg.jp,40180
 212199,https://gifu-opendata.pref.gifu.lg.jp,40190
 212202,https://gifu-opendata.pref.gifu.lg.jp,40200
+212211,https://gifu-opendata.pref.gifu.lg.jp,40210
+213021,https://gifu-opendata.pref.gifu.lg.jp,40220
+213039,https://gifu-opendata.pref.gifu.lg.jp,40230
 213411,https://gifu-opendata.pref.gifu.lg.jp,40240
 213616,https://gifu-opendata.pref.gifu.lg.jp,40250
 213624,https://gifu-opendata.pref.gifu.lg.jp,40260
@@ -497,13 +562,18 @@ lg_code,portal,portal_organization
 213829,https://gifu-opendata.pref.gifu.lg.jp,40280
 213837,https://gifu-opendata.pref.gifu.lg.jp,40290
 214019,https://gifu-opendata.pref.gifu.lg.jp,40300
+214035,https://gifu-opendata.pref.gifu.lg.jp,40310
 214043,https://gifu-opendata.pref.gifu.lg.jp,40320
 214213,https://gifu-opendata.pref.gifu.lg.jp,40330
+215015,https://gifu-opendata.pref.gifu.lg.jp,40340
 215023,https://gifu-opendata.pref.gifu.lg.jp,40350
+215031,https://gifu-opendata.pref.gifu.lg.jp,40360
+215040,https://gifu-opendata.pref.gifu.lg.jp,40370
 215058,https://gifu-opendata.pref.gifu.lg.jp,40380
 215066,https://gifu-opendata.pref.gifu.lg.jp,40390
 215074,https://gifu-opendata.pref.gifu.lg.jp,40400
 215210,https://gifu-opendata.pref.gifu.lg.jp,40410
+216046,https://gifu-opendata.pref.gifu.lg.jp,40420
 220001,https://opendata.pref.shizuoka.jp,静岡県|静岡県企画部統計活用課|静岡県企画部統計活用課、健康福祉部福祉指導課|静岡県企画部統計活用課、健康福祉部医務課|静岡県企画部統計活用課、静岡県交通基盤部都市局公園緑地課|静岡県企画部統計活用課、静岡県くらし・環境部環境局環境ふれあい課
 221007,https://data.bodik.jp,221007
 221309,https://opendata.pref.shizuoka.jp,静岡県/浜松市
@@ -542,6 +612,7 @@ lg_code,portal,portal_organization
 224618,https://opendata.pref.shizuoka.jp,森町
 231002,https://data.bodik.jp,231002
 232017,https://ckan.odp.jig.jp,jp-aichi-toyohashi
+232025,https://data.bodik.jp,232025
 232114,https://data.bodik.jp,232114
 232122,https://ckan.odp.jig.jp,jp-aichi-anjo
 232131,site+https://www.city.nishio.aichi.jp/shisei/tokei/1001558/index.html,
@@ -550,6 +621,7 @@ lg_code,portal,portal_organization
 232386,https://ckan.odp.jig.jp,jp-aichi-nagakute
 233421,https://ckan.odp.jig.jp,jp-aichi-toyoyama
 240001,https://data.bodik.jp,240001
+242012,site+https://www.info.city.tsu.mie.jp/kurashi/koseki_juuminhyou/1002332/1008442.html,
 242021,https://data.bodik.jp,242021
 242039,https://hub.arcgis.com,SX0d9EWUIcdyfaJS
 242047,https://data.bodik.jp,242047
@@ -585,6 +657,8 @@ lg_code,portal,portal_organization
 252131,https://data.bodik.jp,252131
 252140,https://data.bodik.jp,252140
 253839,https://data.bodik.jp,253839
+253847,https://data.bodik.jp,253847
+254258,https://data.bodik.jp,254258
 260002,https://data.bodik.jp,260002
 261009,https://data.bodik.jp,261009
 262013,https://data.bodik.jp,262013
@@ -613,17 +687,22 @@ lg_code,portal,portal_organization
 264636,https://data.bodik.jp,264636
 264652,https://data.bodik.jp,264652
 270008,https://data.bodik.jp,270008
+271004,site+https://www.city.osaka.lg.jp/contents/wdu290/opendata/,
 271403,https://data.bodik.jp,271403
-272027,,
+272027,https://data.bodik.jp,272027
 272035,https://data.bodik.jp,272035
 272078,https://data.bodik.jp,272078
 272086,https://data.bodik.jp,272086
+272094,site+https://www.city.moriguchi.osaka.jp/kakukanoannai/kikakuzaiseibu/gyouzaisei-dxsuishin/3312.html,
 272116,https://data.bodik.jp,272116
+272132,https://data.bodik.jp,272132
 272141,https://data.bodik.jp,272141
 272159,https://data.bodik.jp,272159
+272167,site+https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html,
 272175,https://data.bodik.jp,272175
 272183,https://data.bodik.jp,272183
 272205,https://data.bodik.jp,272205
+272221,https://data.bodik.jp,272221
 272230,https://data.bodik.jp,272230
 272248,https://data.bodik.jp,272248
 272272,https://data.bodik.jp,272272
@@ -656,8 +735,14 @@ lg_code,portal,portal_organization
 292010,https://ckan.odp.jig.jp,jp-nara-nara
 292028,site+https://www.city.yamatotakada.nara.jp/shisei/gaiyo/tokei_opendata/4846.html,
 292052,https://data.bodik.jp,292052
+292087,site+https://www.city.gose.nara.jp/0000002623.html,
 292095,https://data.bodik.jp,292095
+292117,site+https://www.city.katsuragi.nara.jp/soshiki/johosuishinka/2/1064.html,
 293431,https://data.bodik.jp,293431
+293440,site+https://www.town.ikaruga.nara.jp/0000001682.html,
+293865,site+https://www.vill.mitsue.nara.jp/kurashi/annai/somuka/2/opendata/1808.html,
+294420,site+http://www.town.oyodo.lg.jp/contents_detail.php?co=new&frmId=1163,
+294471,site+https://www.vill.nosegawa.nara.jp/top/village_government/opendata/index.html,
 294535,site+http://www.vill.higashiyoshino.nara.jp/life/opendata/,
 300004,https://data.bodik.jp,300004
 302015,https://data.bodik.jp,302015
@@ -671,12 +756,24 @@ lg_code,portal,portal_organization
 302091,https://data.bodik.jp,302091
 303046,https://data.bodik.jp,303046
 303666,site+https://www.town.aridagawa.lg.jp/top/kakuka/kibi/3/3/opendata/index.html,
+303836,site+https://www.town.yura.lg.jp/tyousei/09/2020091500010.html,
 303917,site+https://www.town.minabe.lg.jp/tyousei/01/2025-0210-1144-1.html,
+303925,site+https://www.town.hidakagawa.lg.jp/tyousei/jouhoukoukai/opendata.html,
+304069,site+http://www.town.susami.lg.jp/docs/2021012700014/,
 304247,https://data.bodik.jp,304247
+304280,site+https://www.town.kushimoto.wakayama.jp/gyosei/opendata/,
 310000,https://ckan.odp.jig.jp,jp-tottori
+312011,https://odp-pref-tottori.tori-info.co.jp,鳥取市
+312029,https://odp-pref-tottori.tori-info.co.jp,米子市
+312045,https://odp-pref-tottori.tori-info.co.jp,境港市
+313289,https://odp-pref-tottori.tori-info.co.jp,智頭町選挙管理委員会
 313645,https://odp-pref-tottori.tori-info.co.jp,三朝町
+313700,https://odp-pref-tottori.tori-info.co.jp,湯梨浜町
 313718,https://odp-pref-tottori.tori-info.co.jp,琴浦町
+313840,https://odp-pref-tottori.tori-info.co.jp,日吉津村
+313866,https://odp-pref-tottori.tori-info.co.jp,大山町
 313891,https://odp-pref-tottori.tori-info.co.jp,南部町
+313904,https://odp-pref-tottori.tori-info.co.jp,伯耆町
 314021,https://odp-pref-tottori.tori-info.co.jp,日野町
 320005,https://shimane-opendata.jp,17
 322016,https://shimane-opendata.jp,11
@@ -688,6 +785,7 @@ lg_code,portal,portal_organization
 322075,https://shimane-opendata.jp,9
 322091,https://shimane-opendata.jp,4
 323438,https://shimane-opendata.jp,6
+323861,https://shimane-opendata.jp,18
 324418,https://hiroshima-opendata.dataeye.jp,142
 324485,https://shimane-opendata.jp,19
 324493,https://hiroshima-opendata.dataeye.jp,140
@@ -698,6 +796,7 @@ lg_code,portal,portal_organization
 325279,https://shimane-opendata.jp,15
 325287,https://shimane-opendata.jp,3
 330001,https://www.okayama-opendata.jp,48
+331007,site+https://www.city.okayama.jp/shisei/0000012555.html,
 332020,https://www.okayama-opendata.jp,21
 332038,https://www.okayama-opendata.jp,1
 332046,https://www.okayama-opendata.jp,50
@@ -707,13 +806,17 @@ lg_code,portal,portal_organization
 332097,https://www.okayama-opendata.jp,23
 332101,https://www.okayama-opendata.jp,15
 332127,https://www.okayama-opendata.jp,53
+332143,https://www.okayama-opendata.jp,55
 332160,https://www.okayama-opendata.jp,16
 334235,https://www.okayama-opendata.jp,24
 334456,https://www.okayama-opendata.jp,17
 334618,https://www.okayama-opendata.jp,18
 336068,https://www.okayama-opendata.jp,5
 336220,https://www.okayama-opendata.jp,6
+336238,https://www.okayama-opendata.jp,7
+336432,https://www.okayama-opendata.jp,57
 336637,https://www.okayama-opendata.jp,8
+336661,https://www.okayama-opendata.jp,9
 336815,https://www.okayama-opendata.jp,62
 340006,https://hiroshima-opendata.dataeye.jp,131
 341002,https://hiroshima-opendata.dataeye.jp,78
@@ -728,34 +831,51 @@ lg_code,portal,portal_organization
 342114,https://hiroshima-opendata.dataeye.jp,82
 342122,https://hiroshima-opendata.dataeye.jp,83
 342131,https://hiroshima-opendata.dataeye.jp,84
+342149,https://hiroshima-opendata.dataeye.jp,85
 342157,https://hiroshima-opendata.dataeye.jp,86
 343021,https://hiroshima-opendata.dataeye.jp,87
 343048,https://hiroshima-opendata.dataeye.jp,88
+343072,https://hiroshima-opendata.dataeye.jp,89
 343099,https://hiroshima-opendata.dataeye.jp,90
+343684,https://hiroshima-opendata.dataeye.jp,91
 343692,https://hiroshima-opendata.dataeye.jp,92
 344311,https://hiroshima-opendata.dataeye.jp,93
 344621,https://hiroshima-opendata.dataeye.jp,94
 350001,https://hub.arcgis.com,8aCiBGqnmcTR5Um9
+352012,https://yamaguchi-opendata.jp/ckan,35201
 352021,https://hub.arcgis.com,Me1SjH4qZb3z5r5Z
+352039,https://yamaguchi-opendata.jp/ckan,35203
 352080,https://hiroshima-opendata.dataeye.jp,95
+352110,https://yamaguchi-opendata.jp/ckan,35211
+352128,https://hiroshima-opendata.dataeye.jp,96
+352136,https://yamaguchi-opendata.jp/ckan,35213
+352161,https://yamaguchi-opendata.jp/ckan,35216
+353051,https://yamaguchi-opendata.jp/ckan,35305
 353213,https://hiroshima-opendata.dataeye.jp,98
 353418,https://hiroshima-opendata.dataeye.jp,99
 353434,https://hiroshima-opendata.dataeye.jp,100
 353442,https://hiroshima-opendata.dataeye.jp,101
+355020,https://yamaguchi-opendata.jp/ckan,35502
 360007,https://opendata.pref.tokushima.lg.jp,徳島県 企画総務部 情報政策課|徳島県 企画総務部 統計課
 362018,https://opendata.pref.tokushima.lg.jp,徳島市 危機管理局 危機管理課
+362026,https://opendata.pref.tokushima.lg.jp,鳴門市 市長直轄組織 行革デジタル推進本部
 362034,https://opendata.pref.tokushima.lg.jp,小松島市 総務部 総務課
 362042,https://opendata.pref.tokushima.lg.jp,徳島県/阿南市/保健福祉部/保健センター
+362051,https://opendata.pref.tokushima.lg.jp,吉野川市 健康福祉部 子育て支援課|吉野川市 総務部 管財システム課
 362069,https://opendata.pref.tokushima.lg.jp,阿波市 企画総務部 市政情報課
 362077,https://opendata.pref.tokushima.lg.jp,美馬市 企画総務部 DX推進課
+363022,https://opendata.pref.tokushima.lg.jp,上勝町
 363219,https://opendata.pref.tokushima.lg.jp,佐那河内村 企画政策課
 363413,https://opendata.pref.tokushima.lg.jp,石井町 総務課
+363685,https://opendata.pref.tokushima.lg.jp,那賀町　情報政策室
 363839,https://opendata.pref.tokushima.lg.jp,牟岐町 デジタル推進課
 363871,site+https://www.town.minami.lg.jp/docs/820.html,
+363880,https://opendata.pref.tokushima.lg.jp,海陽町 まち・みらい課
 364011,https://opendata.pref.tokushima.lg.jp,松茂町 総務課
 364029,https://opendata.pref.tokushima.lg.jp,北島町 危機情報管理課
 364037,https://opendata.pref.tokushima.lg.jp,藍住町　総務企画課　危機管理室
 364045,https://opendata.pref.tokushima.lg.jp,板野町 総務課
+364053,https://opendata.pref.tokushima.lg.jp,上板町 企画防災課|上板町
 370002,https://opendata.pref.kagawa.lg.jp,香川県 健康福祉部 医療政策課 政策医療グループ|香川県/教育委員会事務局/総務課/香川県 教育委員会事務局 総務課 企画・広報グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 DX推進グループ|香川県 政策部 デジタル戦略総室デジタル戦略課 総務・スマート県庁推進グループ|香川県 健康福祉部 生活衛生課 食品衛生・諸営業グループ|香川県 政策部 政策課 総務･分権・連携グループ
 372013,https://opendata.smartcity-takamatsu.jp/ckan,
 372030,site+https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html,
@@ -763,12 +883,15 @@ lg_code,portal,portal_organization
 372064,https://opendata.pref.kagawa.lg.jp,さぬき市
 372072,site+https://www.higashikagawa.jp/shiseijoho/shinogaiyo/tokei_opendata/index.html,
 372081,https://opendata.pref.kagawa.lg.jp,三豊市
+373222,site+https://www.town.tonosho.kagawa.jp/gyosei/soshiki/somu/opendate/2258.html,
 373249,site+https://www.town.shodoshima.lg.jp/gyousei/choseijoho/opendeta/5455.html,
 373419,site+https://www.town.miki.lg.jp/life/dtl.php?hdnKey=6927,
 373869,https://opendata.pref.kagawa.lg.jp,宇多津町
 373877,site+https://www.town.ayagawa.lg.jp/docs/2021032800015/,
 374032,site+https://www.town.kotohira.kagawa.jp/soshiki/2/6607.html,
+374041,site+https://www.town.tadotsu.kagawa.jp/choseijoho/opendata/1603.html,
 382019,site+http://www.city.matsuyama.ehime.jp/shisei/opendata/top.html,
+382027,site+http://www.city.imabari.ehime.jp/opendata/data.html,
 382035,site+https://www.city.uwajima.ehime.jp/site/opendata-catalog/population.html,
 382043,site+http://www.city.yawatahama.ehime.jp/docs/2020121500041/,
 382051,site+http://www.city.niihama.lg.jp/site/opendata/,
@@ -777,14 +900,19 @@ lg_code,portal,portal_organization
 382132,site+https://www.city.shikokuchuo.ehime.jp/site/opendate/,
 382159,site+https://www.city.toon.ehime.jp/life/4/26/93/,
 383562,site+https://www.town.kamijima.lg.jp/site/opendata/,
+383864,https://data.bodik.jp,383864
 384011,site+https://www.town.masaki.ehime.jp/site/opendata/,
 384020,https://data.bodik.jp,384020
 384224,site+https://www.town.uchiko.ehime.jp/site/open-data/,
 384429,site+https://www.town.ikata.ehime.jp/site/opendata/,
+384844,site+https://www.town.matsuno.ehime.jp/soshiki/1/10371.html,
 384887,site+https://www.town.kihoku.ehime.jp/soshiki/bousai/17934.html,
+385069,site+https://www.town.ainan.ehime.jp/kurashi/chosei/opendata/opendata/ainan-opendata.html,
 392014,site+https://www.city.kochi.kochi.jp/soshiki/80/kochicity-opendata.html,
+392022,site+https://www.city.muroto.kochi.jp/pages/opendata.php,
 392049,site+https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=6794,
 392081,site+http://www.city.sukumo.kochi.jp/06/14/,
+392111,site+https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11501.html,
 393860,site+https://www.town.ino.kochi.jp/chosei/kohokocho/6919/,
 394017,site+https://www.town.nakatosa.lg.jp/opendata/,
 394050,site+https://www.town.yusuhara.lg.jp/life/detail.php?hdnKey=564,
@@ -795,13 +923,17 @@ lg_code,portal,portal_organization
 401307,https://odm.bodik.jp,401307
 402028,https://data.bodik.jp,402028
 402036,https://data.bodik.jp,402036
+402044,https://data.bodik.jp,402044
 402052,https://data.bodik.jp,402052
+402061,https://data.bodik.jp,402061
 402079,https://data.bodik.jp,402079
 402109,https://data.bodik.jp,402109
 402117,https://data.bodik.jp,402117
 402125,https://data.bodik.jp,402125
 402133,https://data.bodik.jp,402133
+402141,https://data.bodik.jp,402141
 402150,https://data.bodik.jp,402150
+402168,https://data.bodik.jp,402168
 402176,https://data.bodik.jp,402176
 402184,https://data.bodik.jp,402184
 402192,https://data.bodik.jp,402192
@@ -811,11 +943,15 @@ lg_code,portal,portal_organization
 402249,https://data.bodik.jp,402249
 402257,https://data.bodik.jp,402257
 402265,https://data.bodik.jp,402265
+402273,https://data.bodik.jp,402273
 402281,https://data.bodik.jp,402281
 402290,https://data.bodik.jp,402290
 402303,https://data.bodik.jp,402303
 402311,https://data.bodik.jp,403059
+403415,https://data.bodik.jp,403415
 403423,https://data.bodik.jp,403423
+403431,https://data.bodik.jp,403431
+403440,https://data.bodik.jp,403440
 403458,https://data.bodik.jp,403458
 403482,https://data.bodik.jp,403482
 403491,https://data.bodik.jp,403491
@@ -831,6 +967,8 @@ lg_code,portal,portal_organization
 405221,https://data.bodik.jp,405221
 405442,https://data.bodik.jp,405442
 406015,https://data.bodik.jp,406015
+406058,https://data.bodik.jp,406058
+406082,https://data.bodik.jp,406082
 406104,https://data.bodik.jp,406104
 406210,https://data.bodik.jp,406210
 406252,https://data.bodik.jp,406252
@@ -889,6 +1027,8 @@ lg_code,portal,portal_organization
 434043,https://data.bodik.jp,434043
 434230,https://datacatalogportal.dlp-kumamoto.jp/ckan,minamioguni_town
 434248,https://datacatalogportal.dlp-kumamoto.jp/ckan,oguni_town
+434256,site+https://www.ubuyama-v.jp/soshikikarasagasu/somuka/sonseijoho/1524.html,
+434281,https://datacatalogportal.dlp-kumamoto.jp/ckan,takamori_town
 434329,https://data.bodik.jp,434329
 434337,https://datacatalogportal.dlp-kumamoto.jp/ckan,minamiaso_village
 434418,https://datacatalogportal.dlp-kumamoto.jp/ckan,mifune_town
@@ -902,6 +1042,7 @@ lg_code,portal,portal_organization
 435058,https://data.bodik.jp,435058
 435074,site+https://www.vill.mizukami.lg.jp/q/aview/46/2795.html,
 435147,https://datacatalogportal.dlp-kumamoto.jp/ckan,asagiri_town
+435317,https://datacatalogportal.dlp-kumamoto.jp/ckan,reihoku_town
 440001,https://data.bodik.jp,440001
 442011,https://data.bodik.jp,442011
 442020,https://data.bodik.jp,442020
@@ -925,6 +1066,10 @@ lg_code,portal,portal_organization
 452017,https://data.bodik.jp,452017
 452025,https://data.bodik.jp,452025
 452033,https://data.bodik.jp,452033
+452041,https://data.bodik.jp,452041
+452050,https://data.bodik.jp,452050
+452068,https://data.bodik.jp,452068
+452076,https://data.bodik.jp,452076
 452084,https://data.bodik.jp,452084
 452092,https://data.bodik.jp,452092
 453617,,
@@ -939,6 +1084,8 @@ lg_code,portal,portal_organization
 462144,https://data.bodik.jp,462144
 462152,https://data.bodik.jp,462152
 462161,https://hub.arcgis.com,ruiLLQIvxE9JPmz1
+462179,https://data.bodik.jp,462179
+462187,https://data.bodik.jp,462187
 462195,https://hub.arcgis.com,MDr1eDhMXwl9134M
 462209,https://data.bodik.jp,462209
 462217,https://data.bodik.jp,462217
@@ -948,12 +1095,16 @@ lg_code,portal,portal_organization
 462250,https://data.bodik.jp,462250
 464040,https://data.bodik.jp,464040
 464686,https://data.bodik.jp,464686
+464821,https://data.bodik.jp,464821
 464902,https://data.bodik.jp,464902
 464911,https://data.bodik.jp,464911
+464929,https://data.bodik.jp,464929
 465011,https://data.bodik.jp,465011
+465020,https://data.bodik.jp,465020
 465305,https://data.bodik.jp,465305
 465313,https://data.bodik.jp,465313
 465348,https://data.bodik.jp,465348
+465356,site+http://www.yoron.jp/life/pub/detail.aspx?c_id=26&type=top&id=1870,
 470007,https://data.bodik.jp,470007
 472018,https://data.bodik.jp,472018
 472051,site+https://www.city.ginowan.lg.jp/opendata_top/index.html,
