@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    越谷市の町丁ごとの世帯数と男女別人口（住民基本台帳）です。各年の 1 月 1 日と最新の時点の値です。1 行が 1 時点の、市の合計・地区の合計・町丁のいずれかで、行ごとに出典のファイルの URL を持ちます。外国人住民を含みます。
+
+    - `row_type` は `市`、`地区`、`町丁` の 3 種類です。町丁の行の和が市の行と、地区ごとの町丁の行の和が地区の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
+    - 行の順は、市の行、地区の行、その地区の町丁の行です。ある町丁の地区は、直前の地区の行です
+    - 原典は「越谷市統計年報」と「地域・年齢別人口」の 2 種類で、どちらかは `source_url` で分かります。「地域・年齢別人口」には町丁の地区の列が無いので、新しい年版の統計年報の区分を当て、原典の地区の合計と一致することを確かめています
+    - 2012-01-01 は、住民基本台帳人口に外国人登録者数を足した値です
+    - 町丁の名前は空白を除き、数字と英字・カナの幅をそろえています（NFKC）。「ヶ」と「ケ」などの表記は原典のままで、時点で違うことがあります
+    - 町丁の区域や名前は年によって変わります
+  en: |-
+    The number of households and the population by sex of each town of Koshigaya City (resident register), at January 1 of each year and at the latest point. Each row is the city total, a district total or one town at one point in time, with the URL of the source file. Foreign residents are included.
+
+    - `row_type` is `市` (city), `地区` (district) or `町丁` (town). The sum of the town rows equals the city row, and the sum of the town rows of a district equals the district row. Adding rows of different types counts the same people more than once, so choose one type
+    - The rows are in the order: the city row, a district row and the town rows of the district. The district of a town is the preceding district row
+    - There are two kinds of source, the Koshigaya statistical yearbook (「越谷市統計年報」) and the population by area and age (「地域・年齢別人口」), and `source_url` shows which one a row comes from. The latter has no column for the district of a town, so the districts of a recent yearbook are applied and checked against the district totals of the source
+    - 2012-01-01 is the resident register population plus the number of registered foreigners
+    - Spaces are removed from town names and the widths of digits, letters and kana are normalized (NFKC). Spellings such as 「ヶ」 and 「ケ」 are as in the source and can differ between points
+    - Town areas and names change over the years
+topics:
+  - 埼玉県
+  - 越谷市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population-yearbook
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日と、最新の時点の 1 日）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）
+  - name: city_code
+    title: 市区町村コード
+    description: 越谷市の全国地方公共団体コードの上5桁（11222）
+  - name: city_and_county
+    title: 市区町村
+    description: 越谷市
+  - name: row_type
+    title: 行の区分
+    description: 市（市の合計）/ 地区（地区の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 地区・町丁の名前。市の行は NULL
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

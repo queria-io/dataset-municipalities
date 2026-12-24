@@ -1,0 +1,30 @@
+# 越谷市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別の 5 歳階級別人口を持ちます。時点は各年の 1 月 1 日に最も近いものと最新のものです。出典は埼玉県オープンデータポータルサイトで越谷市が公開する「越谷市統計年報」「地域・年齢別人口」で、公共データ利用規約（第1.0版）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population-yearbook
+  title: 越谷市統計年報（埼玉県オープンデータポータルサイト）
+  url: https://opendata.pref.saitama.lg.jp/datasets?organization_id=43
+- id: town-population-by-age
+  title: 【越谷市】地域・年齢別人口（埼玉県オープンデータポータルサイト）
+  url: https://opendata.pref.saitama.lg.jp/datasets/492
+- id: terms-of-use
+  title: 埼玉県オープンデータポータルサイト利用規約
+  url: https://opendata.pref.saitama.lg.jp/pages/terms
+licenses:
+- id: JP-PDL-1.0
+  title: 公共データ利用規約（第1.0版）
+  url: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+  commercial_use: true
+  attribution_required: true
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by town and five-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are the Koshigaya statistical yearbook and the population by area and age that Koshigaya City publishes on the Saitama Prefecture Open Data Portal, used under the Public Data License 1.0 and processed by Queria.
