@@ -18,6 +18,7 @@
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
+| `shacl/<項目>.shacl.ttl` | 定義書の列を SHACL で書いた形。`scripts/generate.py` が `items/<項目>.columns.csv` から書く |
 | `labels.yml` | 定義書との違いのラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
@@ -112,6 +113,14 @@ open_data_coverage は、都道府県・市区町村と項目のすべての組�
 自治体のデータセットを作るときに、取得した CSV と Excel（.xlsx）のファイルを、デジタル庁の「行政データにおける機械可読性に関するルール」の判定ツール [harunobu](https://github.com/digital-go-jp/machine_readability_rule) で採点します（`municipalities/readability.py`）。harunobu のバージョンは `pyproject.toml` でコミットを指定して固定します。AI による補完は環境変数 `HARUNOBU_AI_DISABLED` で止めます。30 MB を超えるファイルと、harunobu が読めないファイルは採点しません。
 
 harunobu は実行できなかったルールをそのレベルの点から外すので、点の横に実行できなかったルールの数（`not_run`）を残します。シートや表が複数あるファイルでは、点は harunobu のとおり表ごとに減点した値で、ルールの数はファイル全体で 1 ルール 1 件と数えます。このルールの対象は国の行政機関で、地方公共団体は対象に入っていません。判定したファイルのレベル 1 が 0 点（致命的なルールを満たさない）のときは、状況を要整形にします。ほかの点は状況を変えません。
+
+## 定義書の SHACL
+
+定義書のある項目ごとに、定義書の列を [SHACL](https://www.w3.org/TR/shacl/) で書いた形を `shacl/<項目>.shacl.ttl` に置きます（`municipalities/shacl.py`）。必須の列は全部の行に値があること、書式（半角数字・時刻・URI・全角カナなど）のある列は値がその書式であることを確かめます。全国地方公共団体コードの列は 6 桁と検査数字も確かめます。統制語彙の列は、語彙の一覧が定義書に無いので確かめません。
+
+定義書の列には公式の IRI が無いので、列の IRI は仮に `https://example.org/ods/<項目>#<列名>` とします。判定（`municipalities/judge.py`）は、この形から列ごとの必須と書式を読み、値を直接照らし合わせます。必須の列の空いている値は `empty_value`、書式と違う値は `value_format` の目印になります。どちらも段階は変えません。全角・半角の違いや 1 桁の時（8:30）のように、Queria が書式どおりの値を導ける値は直し、導けない値（9.00002E+12 など）はそのままにします。全国地方公共団体コード・緯度経度の空き・日付・数値の列は、すでにある目印（`empty_code`・`invalid_lg_code`・`date_format`・`number_format`）に任せます。
+
+`municipalities.shacl.validate_rdf` は行を RDF にして [pySHACL](https://github.com/RDFLib/pySHACL) で検査します。直接の照らし合わせと同じ数になることを試験で確かめています。
 
 ## 全国キー
 

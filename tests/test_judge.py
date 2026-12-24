@@ -148,3 +148,23 @@ def test_spreadsheet_midnight_is_normalized_for_date_columns():
         "2026-03-12", "2026-03-12", "2026-03-12 01:30:00",
     ]
     assert [row["_fixes"] for row in result.rows] == [["date_format"], [], []]
+
+
+def test_values_are_checked_against_the_definition_and_fixed_only_when_derivable():
+    columns = COLUMNS + [{"name": "名称_カナ", "requirement": "推奨", "format": "文字列（全角カナ）"},
+                         {"name": "法人番号", "requirement": "推奨", "format": "文字列（半角数字）"}]
+    rows = [
+        [c["name"] for c in columns],
+        ["252018", "", "滋賀県大津市1", "35.0", "135.9", "", "ｴｰ", "8.00002E+12"],
+        ["252018", "B小学校", "滋賀県大津市2", "", "", "", "ビー", "8000020252018"],
+    ]
+    result = judge.judge(ITEM, columns, {}, rows, "252018", "2026-11-01", TODAY)
+    assert {(i.label, i.column, i.count, i.fixed) for i in result.issues} == {
+        ("empty_value", "名称", 1, False),
+        ("value_format", "名称_カナ", 1, True),
+        ("value_format", "法人番号", 1, False),
+        ("empty_code", "緯度", 1, False),
+        ("empty_code", "経度", 1, False),
+    }
+    assert result.rows[0]["名称_カナ"] == "エー" and "value_format" in result.rows[0]["_fixes"]
+    assert result.rows[0]["法人番号"] == "8.00002E+12"

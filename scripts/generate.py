@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import gsi_evacuation, registry  # noqa: E402
+from municipalities import gsi_evacuation, registry, shacl  # noqa: E402
 # The two columns Queria adds to the definition's columns are written by build_city.py under their
 # Japanese names; the stg model gives them public names.
 STG_RENAME = 'select * rename ("出典URL" as source_url, "直した箇所" as corrections) from {{{{ ref(\'{raw}\') }}}}\n'
@@ -452,6 +452,8 @@ def main() -> None:
     all_items = items()
     for item in all_items:
         item_models(item)
+        if item.get("ods_no"):
+            write(ROOT / f"shacl/{item['id']}.shacl.ttl", shacl.shapes(item, item["columns"]))
     catalog_items = [i for i in all_items if "city_codes" not in i]
     for m in registry.targets():
         city(m, catalog_items)
