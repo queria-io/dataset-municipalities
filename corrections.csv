@@ -1,0 +1,344 @@
+lg_code,action,url,new_url,title,reason,checked_on
+012025,add,https://data.bodik.jp/organization/012025,,函館市 - 組織 - BODIK ODCS (CKAN),"町別5歳階級別人口表 (CSV), 年齢別人口表 (CSV), オープンデータマップ用データセット (GeoJSON)",2026-08-09
+012033,exclude,http://www.city.otaru.lg.jp/sisei_tokei/kojin_joho/open_deta/,,,開けない,2026-08-09
+012106,exclude,https://www.city.iwamizawa.hokkaido.jp/content/detail/3159292/,,,開けない,2026-08-09
+012319,exclude,http://www.city.eniwa.hokkaido.jp/soshikikarasagasu/soumubu/somuka/15024.html,,,開けない,2026-08-09
+012343,move,https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=47,https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=49,北海道オープンデータポータル（北広島市）,地域番号47は恵庭市のページ。北広島市は49,2026-12-24
+013463,exclude,http://www.town.yakumo.lg.jp/modules/jigyo/category0080.html,,,開けない,2026-08-09
+013986,exclude,http://www.town.kimobetsu.hokkaido.jp/soshiki_shigoto/somuka/soumu_kikaku/2018-1207-1309-133.html,,,開けない,2026-08-09
+013994,exclude,https://www.town-kyogoku.jp/choseijyouhou/sonota/opendata/,,,開けない,2026-08-09
+014281,exclude,https://www.maoi-net.jp/shokai/gaiyo/opendata.html,,,開けない,2026-08-09
+016012,add,https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=122,,北海道オープンデータプラットフォーム データセット検索 (日高町で絞り込み),データセット3件 (医療機関一覧 / 介護サービス事業所一覧 / 指定緊急避難場所・避難所一覧) と一括ダウンロードリンク,2026-08-09
+016934,exclude,https://www.shibetsutown.jp/gyosei/opendata/,,,開けない,2026-08-09
+022080,exclude,"http://www.city.mutsu.lg.jp/index.cfm/13,84624,13,286,html",,,開けない,2026-08-09
+023434,exclude,http://www.nishimeya.jp/sonsei/toukei/opendate/post-99.html,,,開けない,2026-08-09
+023621,exclude,"http://www.town.owani.lg.jp/index.cfm/9,0,86,200,html",,,開けない,2026-08-09
+023876,exclude,"http://www.town.nakadomari.lg.jp/index.cfm/8,14119,11,html",,,開けない,2026-08-09
+024023,exclude,http://shichinoheprd0101.powercms.hosting/gyosei/zaisei/kaikaku/post-269.html,,,開けない,2026-08-09
+024236,exclude,https://www.town.ooma.lg.jp/life/news/1604,,,開けない,2026-08-09
+032093,add,https://www.geospatial.jp/ckan/organization/iwate-0232093,,G空間情報センター 一関市,0232093_岩手県_一関市_歯科診療所 (CSV)、0232093_岩手県_一関市_福祉施設 (CSV)、0232093_岩手県_一関市_児童館 (CSV) ほか計38データセット,2026-08-09
+063665,add,https://www.vill.sakegawa.yamagata.jp/government/jigyo-keikaku/1247,,オープンデータ（鮭川村）,AED設置個所一覧 (CSV 3kB)、オープンデータ利用規約 (PDF),2026-08-09
+072028,unverified,https://www.data4citizen.jp,,,アクセス制限などで確認できない,2026-08-09
+072079,add,https://data.bodik.jp/organization/072079,,須賀川市 - 組織 - BODIK ODCS (CKAN),"子育て(オープンデータ) (XLSX), 交流(オープンデータ) (XLSX), CSV 20件・XLSX 51件のリソース",2026-08-09
+072117,exclude,https://www.city.tamura.lg.jp/soshiki/3/opendata.html,,,開けない,2026-08-09
+072133,exclude,https://www.city.fukushima-date.lg.jp/soshiki/3/39641.html,,,開けない,2026-08-09
+073016,exclude,https://www.town.koori.fukushima.jp/soshiki/seisaku/2_1/8191.html,,,開けない,2026-08-09
+074080,exclude,https://www.town.inawashiro.fukushima.jp/cb/hpc/Article-16715.html,,,開けない,2026-08-09
+092045,add,https://www.city.sano.lg.jp/kurashi_gyosei/shiseijoho_nyusatsu/tokei_johokokai/1/index.html,,オープンデータ／佐野市,"260804_all.csv（オープンデータ一覧, CSV 21.9KB）",2026-08-09
+092045,exclude,http://www.city.sano.lg.jp/open/index.html,,,開けない,2026-08-09
+092169,add,https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html,,下野市オープンデータライブラリ,"manage/contents/upload/6062a5cbd09b9.csv（AED設置場所一覧）, manage/contents/upload/69f2c346c4554.zip（地番図データ shapefile）",2026-08-09
+092169,exclude,http://www.city.shimotsuke.lg.jp/0017/info-0000006947-4.html,,,開けない,2026-08-09
+102121,exclude,https://www.city.midori.gunma.jp/www/contents/1638945221034/index.html,,,開けない,2026-08-09
+103454,exclude,https://www.town.yoshioka.gunma.jp/chousei/toukei/post_77.html,,,開けない,2026-08-09
+104213,exclude,https://www.town.nakanojo.gunma.jp/~info/2-kikakuseisaku/opendata/opendata_top.html,,,開けない,2026-08-09
+104299,exclude,https://www.toukei.pref.gunma.jp/index.html,,,開けない,2026-08-09
+112178,exclude,http://www.city.kounosu.saitama.jp/opendata/,,,開けない,2026-08-09
+112259,exclude,http://www.city.iruma.saitama.jp/shisei/jyohokoukai/1008616.html,,,開けない,2026-08-09
+112291,exclude,http://www.city.wako.lg.jp/home/shisei/_5745/_13903.html,,,開けない,2026-08-09
+112330,exclude,http://www.city.kitamoto.saitama.jp/opendata/,,,開けない,2026-08-09
+113433,exclude,https://www.town.ogawa.saitama.jp/0000004304.html,,,開けない,2026-08-09
+120006,add,https://opendata.pref.chiba.lg.jp/,,千葉県オープンデータサイト,"【千葉県】食品営業許可施設一覧, 【千葉県】環境衛生関係施設一覧, 【千葉県】調達情報",2026-08-09
+122025,exclude,https://www.city.choshi.chiba.jp/sisei/open_data/index.html,,,開けない,2026-08-09
+122068,exclude,"http://www.city.kisarazu.lg.jp/14,45452,50,305.html",,,開けない,2026-08-09
+122327,add,https://www.city.shiroi.chiba.jp/shisei/joho/j01/8480.html,,白井市のオープンデータ／白井市,"122327_population.csv, 122327_evacuation_space.csv, 122327_aed.csv",2026-08-09
+122327,exclude,https://www.city.shiroi.chiba.jp/soshiki/somu/s06/som001/som010/8319.html,,,開けない,2026-08-09
+122386,exclude,https://www.city.isumi.lg.jp/soshikikarasagasu/kikikanrika/johokikikanrihan/1750.html,,,開けない,2026-08-09
+130001,exclude,http://opendata-portal.metro.tokyo.jp/www/index.html,,,開けない,2026-08-09
+131091,exclude,http://www.city.shinagawa.tokyo.jp/hp/menu000024200/hpg000024168.htm,,,開けない,2026-08-09
+131105,add,https://data.bodik.jp/organization/131105,,目黒区 - 組織 - BODIK ODCS (CKAN),"【最新】町丁別・年齢別・男女別人口および町丁別世帯数 (XLS系), 公表情報 (CSV), 位置情報タグ付きデータ 28件",2026-08-09
+131113,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%A4%A7%E7%94%B0%E5%8C%BA,,,アクセス制限などで確認できない,2026-08-09
+131121,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA,,,アクセス制限などで確認できない,2026-08-09
+131156,exclude,http://www2.wagmap.jp/suginami/top/opendata.asp,,,開けない,2026-08-09
+131172,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%8C%97%E5%8C%BA,,,アクセス制限などで確認できない,2026-08-09
+131229,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%91%9B%E9%A3%BE%E5%8C%BA,,,アクセス制限などで確認できない,2026-08-09
+132055,exclude,http://www.city.ome.tokyo.jp/shisei/opendata/top.html,,,開けない,2026-08-09
+132071,exclude,https://www.city.akishima.lg.jp/s022/030/030/opendata.html,,,開けない,2026-08-09
+132080,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%AA%BF%E5%B8%83%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+132101,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%B0%8F%E9%87%91%E4%BA%95%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+132110,unverified,https://catalog.data.metro.tokyo.lg.jp/dataset?_organization_limit=0&organization=t132110,,,アクセス制限などで確認できない,2026-08-09
+132144,exclude,http://www.city.kokubunji.tokyo.jp/shisei/torikumi/1018253.html,,,開けない,2026-08-09
+132152,unverified,https://catalog.data.metro.tokyo.lg.jp/dataset?_organization_limit=0&organization=t132152,,,アクセス制限などで確認できない,2026-08-09
+132187,exclude,http://www.city.fussa.tokyo.jp/municipal/outline/opendata/1005584.html,,,開けない,2026-08-09
+132195,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E7%8B%9B%E6%B1%9F%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+132209,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E6%9D%B1%E5%A4%A7%E5%92%8C%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+132241,add,https://www.city.tama.lg.jp/opendata/index.html,,オープンデータ｜多摩市公式ホームページ,一覧に無い掲載先,2026-08-09
+132241,exclude,http://www.city.tama.lg.jp/opendata.html,,,開けない,2026-08-09
+132284,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E3%81%82%E3%81%8D%E3%82%8B%E9%87%8E%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+132292,unverified,https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82,,,アクセス制限などで確認できない,2026-08-09
+133035,unverified,https://catalog.data.metro.tokyo.lg.jp/organization/t133035,,,アクセス制限などで確認できない,2026-08-09
+133051,unverified,https://catalog.data.metro.tokyo.lg.jp/organization/t133051,,,アクセス制限などで確認できない,2026-08-09
+133612,add,https://catalog.data.metro.tokyo.lg.jp/organization/t133612,,東京都オープンデータカタログサイト 大島町,133612_oshimamachi_sportsfacilities.csv、公立図書館情報(CSV),2026-08-09
+133621,unverified,https://catalog.data.metro.tokyo.lg.jp/organization/t133621,,,アクセス制限などで確認できない,2026-08-09
+133639,unverified,https://catalog.data.metro.tokyo.lg.jp/organization/t133639,,,アクセス制限などで確認できない,2026-08-09
+133817,add,https://catalog.data.metro.tokyo.lg.jp/organization/t133817,,東京都オープンデータカタログサイト 三宅村,133817_miyakemura_sportsfacilities.csv、ゴミの分別方法一覧(CSV)、ゴミの分類区分(CSV),2026-08-09
+133825,add,https://catalog.data.metro.tokyo.lg.jp/organization/t133825,,東京都オープンデータカタログサイト 御蔵島村,133825_mikurajimamura_madoguchi.csv、区市町村シンボル一覧(CSV)、組織情報一覧(CSV),2026-08-09
+134015,unverified,http://www.town.hachijo.tokyo.jp/kakuka/kikaku_zaisei/kizai_opendata.html,,,アクセス制限などで確認できない,2026-08-09
+134023,unverified,https://catalog.data.metro.tokyo.lg.jp/organization/t134023,,,アクセス制限などで確認できない,2026-08-09
+134210,add,https://catalog.data.metro.tokyo.lg.jp/organization/t134210,,東京都オープンデータカタログサイト 小笠原村,134210_ogasawaramura_sportsfacilities.csv、公立図書館情報(CSV)、都市公園・都立公園一覧(CSV),2026-08-09
+143014,exclude,http://www.town.hayama.lg.jp/chousei/outline/opendata.html,,,開けない,2026-08-09
+143014,unverified,http://www.pref.kanagawa.jp/docs/b8k/cnt/f534212/,,,アクセス制限などで確認できない,2026-08-09
+143413,add,https://www.town.oiso.kanagawa.jp/soshiki/seisaku/seisaku/tantou/dx/11460.html,,大磯町オープンデータ／大磯町ホームページ,"143413_aed_open_2025121092722.csv, 143413_evacuation_space_open_2026010690521.csv, 143413_public_facility_open_2025121093051.csv",2026-08-09
+143413,exclude,http://www.town.oiso.kanagawa.jp/soshiki/seisaku/seisaku/tantou/kouhou/11460.html,,,開けない,2026-08-09
+152099,exclude,http://www.city.kamo.niigata.jp/section/joho/opendata/,,,開けない,2026-08-09
+160008,add,https://ckan.tdcp.pref.toyama.jp/dataset/,,富山データ連携基盤 データセット一覧 (CKAN),降積雪量データ / 県・河川水位データ / ダム諸量データ / 富山県観光ウェブアンケートデータ / 食品製造・販売、飲食店、喫茶店一覧（フォーマットは CSV / PDF / ZIP）,2026-08-09
+160008,exclude,http://opendata.pref.toyama.jp/,,,開けない,2026-08-09
+162051,add,https://data.bodik.jp/organization/162051,,氷見市 - 組織 - BODIK ODCS (CKAN),"氷見市統計 (XLS/XLSX), オープンデータマップ用データセット (GeoJSON), ひみしりつはくぶつかんナイトミュージアム",2026-08-09
+163236,exclude,http://opendata.pref.toyama.jp/,,,開けない,2026-08-09
+163236,exclude,https://www.town.tateyama.toyama.jp/soshikikarasagasu/kikakuseisakuka/johokanrigakari/1/1/3577.html,,,開けない,2026-08-09
+172014,exclude,http://www4.city.kanazawa.lg.jp/11010/opendata/,,,開けない,2026-08-09
+172031,add,https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17203,,いしかわオープンデータカタログ,15_こども食堂一覧 (CSV) / 14_消防水利施設一覧 (CSV) / 03_指定緊急避難場所一覧 (CSV),2026-08-09
+172031,exclude,https://www.city.komatsu.lg.jp/soshiki/ICTkaikaku/8086.html,,,開けない,2026-08-09
+172065,add,https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17206,,いしかわオープンデータカタログ,温泉の分析情報 (CSV) / 救急事案件数 (CSV・JSON・RDF),2026-08-09
+172065,exclude,http://opendata-portal.city.kaga.ishikawa.jp/www/index.html,,,開けない,2026-08-09
+172111,exclude,https://nomi.podcloud.jp/ja,,,開けない,2026-08-09
+172120,exclude,http://www.city.nonoichi.lg.jp/hisyo/opendata/opendata_top.html,,,開けない,2026-08-09
+173843,add,https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17384,,いしかわオープンデータカタログ,地域・年齢別人口 (CSV) / 子育て施設一覧 (CSV) / 公衆無線LANアクセスポイント一覧 (CSV),2026-08-09
+173843,exclude,https://www.town.shika.lg.jp/jouhou/contents/shikatown-opendata-Library.html,,,開けない,2026-08-09
+173860,add,https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17386,,いしかわオープンデータカタログ,地域・年齢別人口 (XLSX) / 公衆無線LANアクセスポイント一覧 (CSV) / 公共施設一覧 (CSV),2026-08-09
+173860,exclude,http://www.hodatsushimizu.jp/kurashi/info/detail.jsp?id=6961,,,開けない,2026-08-09
+173860,exclude,https://hinan.gsi.go.jp/hinanjocjp/defaultFtpData/csv/17386.csv,,,開けない,2026-08-09
+182028,exclude,http://www.city.tsuruga.lg.jp/about_city/tokei_nenpo/opendata.html,,,開けない,2026-08-09
+192139,add,https://www.city.koshu.yamanashi.jp/docs/2019103000082/,,甲州市の統計情報,1-1shimin.xlsx(位置及び面積)、2-2shimin.xlsx(年齢5歳階級男女別人口)、14-1zaisei.xlsx(財政) ほか約120本,2026-08-09
+193640,add,https://www.town.hayakawa.yamanashi.jp/town/2025-0613-1444-56.html,,早川町オープンデータライブラリ,Evacuation_shelter.xlsx(指定緊急避難場所一覧)、freewifiaplist.xlsx(公衆無線LANアクセスポイント一覧),2026-08-09
+200000,add,https://data.bodik.jp/organization/200000,,長野県 - 組織 - BODIK ODCS (CKAN),"長野県地域別将来推計人口（令和５年推計）, 土砂災害警戒区域 (ShapeFile/ZIP), 長野県内GTFSデータ",2026-08-09
+202045,add,https://data-okaya-city.opendata.arcgis.com/,,岡谷市 ArcGIS Open Data,(一覧が JS 描画のためファイル名は未確認。形式は Shape / CSV / KML / GeoJSON と市の案内ページに記載),2026-08-09
+202045,exclude,http://www.city.okaya.lg.jp/site/opendata/,,,開けない,2026-08-09
+202142,add,https://data.bodik.jp/organization/202142,,茅野市 - 組織 - BODIK ODCS (CKAN),"地域・年齢別人口一覧（住民基本台帳人口） (CSV), AED設置場所一覧 (CSV), 防災ガイドマップ（洪水浸水想定区域） (GeoJSON)",2026-08-09
+202151,exclude,https://www.city.shiojiri.lg.jp/gyosei/shisaku/johoka/kk144020150928.html,,,開けない,2026-08-09
+202177,exclude,http://www.city.saku.nagano.jp/shisei/profile/opendata.html,,,開けない,2026-08-09
+202185,exclude,https://www.city.chikuma.lg.jp/docs/2021030900038/,,,開けない,2026-08-09
+203068,exclude,http://www.minamiaiki.jp/jyosei-kurashi.htm,,,開けない,2026-08-09
+203092,exclude,https://www.town.sakuho.nagano.jp/oshirase/kakuka/sogoseisakuka/sogoseisakuka_1914.html,,,開けない,2026-08-09
+203238,add,https://www.town.miyota.nagano.jp/category/data/150542.html,,御代田町オープンデータ,指定緊急避難場所一覧 124613.csv / 指定緊急避難場所・指定避難所一覧 124607.csv,2026-08-09
+203238,exclude,https://www.town.miyota.nagano.jp/category/miyotaopendata/150542.html,,,開けない,2026-08-09
+203246,add,https://www.town.tateshina.nagano.jp/soshiki/kikaku/kikakushinko/745.html,,立科町オープンデータサイト,kinkyuhinanzyo.csv (指定緊急避難場所) / 2025101.zip (たてしなスマイル交通 GTFS),2026-08-09
+203246,exclude,http://www.town.tateshina.nagano.jp/0000001341.html,,,開けない,2026-08-09
+203505,exclude,http://town.nagawa.nagano.jp/life/2020031900016/,,,開けない,2026-08-09
+203858,exclude,https://www.vill.minamiminowa.lg.jp/soshiki/chiiki/opendate.html,,,開けない,2026-08-09
+204048,exclude,http://www.town.anan.nagano.jp/tyosei/cat6/001971.html,,,開けない,2026-08-09
+204129,exclude,http://www.urugi.jp/g/shiryou/post-5.html,,,開けない,2026-08-09
+204170,exclude,http://www.vill.ooshika.nagano.jp/2020/02/18/opendata/,,,開けない,2026-08-09
+212067,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40060,,岐阜県オープンデータカタログサイト,【中津川市】消防水利施設一覧 / 【中津川市】AED設置場所一覧 / 【中津川市】薬局一覧,2026-08-09
+212067,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40060,,,開けない,2026-08-09
+212075,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40070,,岐阜県オープンデータカタログサイト,【美濃市】消防水利施設一覧 / 【美濃市】医療機関一覧 / 【美濃市】介護サービス事業所一覧,2026-08-09
+212075,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40070,,,開けない,2026-08-09
+212083,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40080,,岐阜県オープンデータカタログサイト,【瑞浪市】AED設置場所一覧 / 【瑞浪市】医療機関一覧 / 【瑞浪市】薬局一覧,2026-08-09
+212083,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40080,,,開けない,2026-08-09
+212105,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40100,,岐阜県オープンデータカタログサイト,【恵那市】AED設置場所一覧 / 【恵那市】公園一覧 / 【恵那市】小・中学校施設,2026-08-09
+212105,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40100,,,開けない,2026-08-09
+212113,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40110,,岐阜県オープンデータカタログサイト,【美濃加茂市】消防水利施設一覧 / 【美濃加茂市】公園一覧 / 【美濃加茂市】医療機関一覧,2026-08-09
+212113,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40110,,,開けない,2026-08-09
+212148,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40140,,岐阜県オープンデータカタログサイト,【可児市】AED設置場所一覧 / 【可児市】コミュニティバスGTFSデータ / 【可児市】子育て施設一覧,2026-08-09
+212148,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40140,,,開けない,2026-08-09
+212172,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40170,,岐阜県オープンデータカタログサイト,【飛騨市】AED設置場所一覧 / 【飛騨市】公共施設 / 【飛騨市】指定福祉避難所,2026-08-09
+212172,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40170,,,開けない,2026-08-09
+212202,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40200,,岐阜県オープンデータカタログサイト,【下呂市】消防水利施設一覧 / 【下呂市】AED設置場所一覧 / 【下呂市】介護サービス事業所一覧,2026-08-09
+212202,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40200,,,開けない,2026-08-09
+213021,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40220,,岐阜県オープンデータカタログサイト（羽島郡岐南町）,【羽島郡岐南町】AED設置場所一覧 (XLSX/CSV) / 【羽島郡岐南町】医療機関一覧 (XLSX/CSV) / 【羽島郡岐南町】第9回都市計画基礎調査 (DOCX/ZIP),2026-08-09
+213021,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40220,,,開けない,2026-08-09
+213829,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40280,,岐阜県オープンデータカタログサイト（安八郡輪之内町）,【安八郡輪之内町】AED設置場所一覧 (XLSX/CSV) / 【安八郡輪之内町】医療機関一覧 (XLSX/CSV) / 【安八郡輪之内町】第9回都市計画基礎調査,2026-08-09
+213829,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40280,,,開けない,2026-08-09
+213837,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40290,,岐阜県オープンデータカタログサイト（安八郡安八町）,【安八郡安八町】AED設置個所一覧 (XLSX/CSV) / 【安八郡安八町】薬局一覧 (XLSX/CSV) / 【安八郡安八町】公園一覧,2026-08-09
+213837,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40290,,,開けない,2026-08-09
+214019,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40300,,岐阜県オープンデータカタログサイト（揖斐郡揖斐川町）,【揖斐郡揖斐川町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡揖斐川町】小・中学校施設 (XLSX/CSV) / 【揖斐郡揖斐川町】医療機関一覧,2026-08-09
+214019,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40300,,,開けない,2026-08-09
+214035,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40310,,岐阜県オープンデータカタログサイト（揖斐郡大野町）,【揖斐郡大野町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡大野町】薬局一覧 (XLSX/CSV) / 【揖斐郡大野町】公園一覧,2026-08-09
+214035,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40310,,,開けない,2026-08-09
+214043,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40320,,岐阜県オープンデータカタログサイト（揖斐郡池田町）,【揖斐郡池田町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡池田町】年齢別人口 / 【揖斐郡池田町】第9回都市計画基礎調査,2026-08-09
+214043,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40320,,,開けない,2026-08-09
+215015,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40340,,岐阜県オープンデータカタログサイト（加茂郡坂祝町）,【加茂郡坂祝町】AED設置場所一覧 (XLSX) / 【加茂郡坂祝町】公共施設 (CSV) / 【加茂郡坂祝町】第9回都市計画基礎調査 (DOCX/ZIP/XLSX),2026-08-09
+215015,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40340,,,開けない,2026-08-09
+215023,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40350,,岐阜県オープンデータカタログサイト（加茂郡富加町）,【加茂郡富加町】公共施設 (CSV) / 【加茂郡富加町】指定一般避難所 / 【加茂郡富加町】第9回都市計画基礎調査 (DOCX/ZIP/XLSX),2026-08-09
+215023,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40350,,,開けない,2026-08-09
+215066,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40390,,岐阜県オープンデータカタログサイト（加茂郡白川町）,【加茂郡白川町】消防水利施設一覧 (XLSX/CSV) / 【加茂郡白川町】医療機関一覧 (XLSX/CSV) / 【白川町】ごみ収集日程表,2026-08-09
+215066,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40390,,,開けない,2026-08-09
+215210,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40410,,岐阜県オープンデータカタログサイト（可児郡御嵩町）,【可児郡御嵩町】消防水利施設一覧 (XLSX/CSV) / 【可児郡御嵩町】AED設置場所一覧 (XLSX/CSV) / 【可児郡御嵩町】医療機関一覧,2026-08-09
+215210,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40410,,,開けない,2026-08-09
+216046,add,https://gifu-opendata.pref.gifu.lg.jp/organization/40420,,岐阜県オープンデータカタログサイト（大野郡白川村）,【大野郡白川村】公共施設 (CSV/XLSX) / 【大野郡白川村】指定一般避難所 (CSV/XLSX) / 【大野郡白川村】公園一覧,2026-08-09
+216046,exclude,https://data.gifu-opendata.pref.gifu.lg.jp/organization/40420,,,開けない,2026-08-09
+221007,add,https://data.bodik.jp/organization/221007,,静岡市（BODIK オープンデータカタログサイト）,都市計画基本図・都市計画図 / 薬事関係台帳 (CSV) / 大気汚染常時監視データ (CSV・XLSX),2026-08-09
+221007,exclude,http://dataset.city.shizuoka.jp/,,,開けない,2026-08-09
+222062,exclude,https://www.city.mishima.shizuoka.jp/ipn017227.html,,,開けない,2026-08-09
+222089,exclude,https://www.city.ito.shizuoka.jp/gyosei/shiseijoho/itoshinotorikumi/opendata/3938.html,,,開けない,2026-08-09
+222097,exclude,https://www.city.shimada.shizuoka.jp/jouhou/opendata.html,,,開けない,2026-08-09
+222119,exclude,https://www.city.iwata.shizuoka.jp/shisei/opendata.php,,,開けない,2026-08-09
+223018,add,https://opendata.pref.shizuoka.jp/dataset/chiiki/shizuoka/kamo-higashiizu/,,静岡県オープンデータ（東伊豆町データカタログ）,AED設置箇所一覧 / 指定緊急避難場所一覧 / 地域・年齢別人口（いずれも CSV、2023-12 登録）,2026-08-09
+223018,exclude,http://open-data.pref.shizuoka.jp/higashiizu-town/,,,開けない,2026-08-09
+224294,exclude,http://www.town.kawanehon.shizuoka.jp/chosei/10/2/1674.html,,,開けない,2026-08-09
+230006,add,https://www.pref.aichi.jp/opendata/,,愛知県オープンデータカタログ,（検索フォームのみでファイル直リンクは無し。データ形式ファセットに CSV/XLS/XLSX/ZIP 等）,2026-08-09
+232025,unverified,http://www.city.okazaki.lg.jp/1550/1553/208000/p015630.html,,,アクセス制限などで確認できない,2026-08-09
+232190,add,https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html,,小牧市 オープンデータライブラリ,232190_population.csv（年齢別人口） / 公共施設一覧 CSV（49.9KB） / 都市公園一覧 CSV（8.1KB）,2026-08-09
+232190,exclude,http://www.city.komaki.aichi.jp/admin/jigyousha/opendata/13529.html,,,開けない,2026-08-09
+232301,add,https://www.city.nisshin.lg.jp/opendata/index.html,,日進市オープンデータポータルサイト,町別人口・世帯数(令和8年4月1日) / 小字別・年齢別・男女別人口(令和8年4月1日) / 学区別・年齢別人口(令和8年4月1日),2026-08-09
+232301,exclude,http://www.city.nisshin.lg.jp/seisaku/opendata/index.html,,,開けない,2026-08-09
+232327,add,https://www.e-aichi.jp/opendata_catalog/category/4-2-32-0-0-0-0-0-0-0.html,,eあいち オープンデータカタログ 自治体から探す - 愛西市,愛西市のＡＥＤ設置場所(Excel)、愛西市の人口移動・推移(PDF),2026-08-09
+232351,add,https://www.e-aichi.jp/opendata_catalog/category/4-2-35-0-0-0-0-0-0-0.html,,eあいち オープンデータカタログ 自治体から探す - 弥富市,弥富市の学校一覧(CSV)、弥富市の介護事業所一覧(CSV)、弥富市の避難所、避難場所一覧(Excel),2026-08-09
+232386,exclude,https://www.city.nagakute.lg.jp/jyouhou/opendata.html,,,開けない,2026-08-09
+234427,exclude,http://opendata.town.aichi-higashiura.lg.jp/,,,開けない,2026-08-09
+242110,exclude,https://www.city.toba.mie.jp/soshiki/koho_joho/gyomu/gaiyo/tokei/1407.html,,,開けない,2026-08-09
+245437,exclude,https://hinan.gsi.go.jp/hinanjocjp/defaultFtpData/csv/24543.csv,,,開けない,2026-08-09
+250007,add,https://data.bodik.jp/organization/250007,,滋賀県（BODIK オープンデータカタログサイト）,滋賀県 標準的なバス情報フォーマット（GTFS準拠） (ZIP) / 滋賀県 鳥獣保護区GISデータ / 滋賀県 自然公園区域GISデータ,2026-08-09
+252085,add,https://odcs.bodik.jp/252085/,,栗東市（BODIK ODCS オープンデータカタログ）,栗東市 地域・年齢別人口、栗東市 公共施設一覧、栗東市指定避難所一覧,2026-08-09
+252107,add,https://data.bodik.jp/organization/252107,,野洲市（BODIK オープンデータカタログサイト）,野洲市子育て施設一覧 / 野洲市指定緊急避難場所一覧 / 野洲市公共施設一覧 (CSV・GeoJSON・XLSX),2026-08-09
+252115,add,https://data.bodik.jp/organization/252115,,BODIK ODCS 湖南市,郵便 (CSV) / 保健福祉施設 / 保育園・幼稚園,2026-08-09
+252115,exclude,https://www.city.shiga-konan.lg.jp/soshiki/somu/gyouzaisei/ict/26721.html,,,開けない,2026-08-09
+252140,add,https://odcs.bodik.jp/252140/,,米原市（BODIK ODCS オープンデータカタログ）,令和7年_米原市統計書、公共施設一覧、AED設置場所,2026-08-09
+260002,exclude,http://hyakugo.kyoto.jp/,,,開けない,2026-08-09
+272027,add,https://data.bodik.jp/organization/272027,,岸和田市（BODIK オープンデータカタログサイト）,町別人口・世帯数 (CSV) / イベント情報 (CSV) / 外国人国籍別人口 (CSV・XLSX),2026-08-09
+272078,add,https://data.bodik.jp/organization/272078,,BODIK ODCS 高槻市,文化財施設 (CSV) / 文化財 / 子どもの予防接種（委託医療機関）,2026-08-09
+272078,exclude,http://www.city.takatsuki.osaka.jp/kakuka/soumu/itseisak/gyomuannai/opendata/opendata.html,,,開けない,2026-08-09
+272116,add,https://data.bodik.jp/organization/272116,,茨木市（BODIK オープンデータカタログサイト）,茨木市公衆無線LANアクセスポイント一覧（令和7年10月現在） / 茨木市町丁字別5歳階級別人口（令和6年10月31日現在） (CSV・JSON・RDF),2026-08-09
+272132,add,https://data.bodik.jp/organization/272132,,BODIK ODCS 泉佐野市,【大阪府泉佐野市】国民健康保険 (CSV) / 【大阪府泉佐野市】警察 / 【大阪府泉佐野市】救急車出動状況,2026-08-09
+272132,exclude,http://www.city.izumisano.lg.jp/kakuka/koushitsu/seisaku/menu/1616547203916.html,,,開けない,2026-08-09
+272159,add,https://data.bodik.jp/organization/272159,,寝屋川市（BODIK オープンデータカタログサイト）,障がい事業所一覧 (CSV) / あん摩マッサージ指圧師・はり師・きゅう師、柔道整復師施設所一覧 (CSV) / 市民活動センターの利用者数等の推移 (CSV),2026-08-09
+273627,add,https://data.bodik.jp/organization/273627,,BODIK ODCS 田尻町,"男女別人口総数及び世帯総数（平成27年国勢調査） (CSV, GeoJSON)",2026-08-09
+273627,exclude,http://www.town.tajiri.osaka.jp/kakuka/soumu/somu/info/1616558974668.html,,,開けない,2026-08-09
+280003,add,https://data.bodik.jp/organization/280003,,兵庫県（BODIK オープンデータカタログサイト）,河川水位データ_兵庫県 / ダム諸量データ_兵庫県 / 雨量データ_兵庫県 (CSV・GeoJSON・XLSX),2026-08-09
+281000,exclude,http://www.city.kobe.lg.jp/information/opendata/index.html,,,開けない,2026-08-09
+282022,add,https://www.city.amagasaki.hyogo.jp/opendata/,,尼崎市オープンデータカタログサイト,個別ファイル名は本ページ上に無し（検索 CGI 経由で配信）,2026-08-09
+282022,exclude,http://data.city.amagasaki.hyogo.jp/,,,開けない,2026-08-09
+282103,add,https://opendata-api-kakogawa.jp/odp/,,加古川市オープンデータカタログサイト,加古川市地形図（白地図）データ (/ckan/dataset/basemap) / AED設置施設 (/ckan/dataset/aedfacilities) / 令和５年度版加古川市統計書,2026-08-09
+282103,exclude,https://www.opendata-kakogawa.jp/,,,開けない,2026-08-09
+282146,unverified,http://www.city.takarazuka.hyogo.jp/1014984/index.html,,,アクセス制限などで確認できない,2026-08-09
+282171,add,https://www.city.kawanishi.hyogo.jp/opendata/index.html,,川西市オープンデータ,配水池の概要と建築年度 / 配水管など延長・弁栓数 / 指定給水装置工事事業者一覧（いずれもデータページ、拡張子は未確認）,2026-08-09
+282171,exclude,http://open-data.pref.hyogo.lg.jp/,,,開けない,2026-08-09
+282197,add,https://data.bodik.jp/organization/282197,,BODIK ODCS 三田市,地区別年齢別人口構成表(令和8年度) (XLS) / 三田市立幼稚園園児数 / 行政町別年齢別人口表,2026-08-09
+282197,exclude,http://www.city.sanda.lg.jp/shiseijouhou/sonohoka/opendata/datateikyo.html,,,開けない,2026-08-09
+282227,add,https://data.bodik.jp/organization/282227,,BODIK ODCS 養父市,養父市＿公衆無線LAN（YabuCity-WiFi）使用可能場所 (CSV) / 「やっぷるポイント」利用可能店舗一覧 / テレビ電話窓口 設置場所一覧,2026-08-09
+282227,exclude,https://www.city.yabu.hyogo.jp/gyosei/koho/7815.html,,,開けない,2026-08-09
+283819,exclude,https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html,,,開けない,2026-08-09
+284424,exclude,https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html,,,開けない,2026-08-09
+285013,add,https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371,,佐用町オープンデータ｜お知らせ｜佐用町 公式ホームページ,"285013_public_facility.csv, 285013_evacuation_space.csv, 285013_preschool.csv",2026-08-09
+285854,add,https://data.bodik.jp/organization/285854,,BODIK ODCS 香美町,香美町_保育所・幼稚園 (CSV) / 香美町_小学校・中学校 / 香美町_投開票所,2026-08-09
+285854,exclude,https://www.town.mikata-kami.lg.jp/www/contents/1611316301933/index.html,,,開けない,2026-08-09
+292052,add,https://data.bodik.jp/organization/292052,,BODIK ODCS 橿原市,"橿原市_子育て施設一覧 (CSV, XLSX) / 橿原市_地域・年齢別人口一覧",2026-08-09
+292052,exclude,https://www.city.kashihara.nara.jp/article?id=5dd4f2b365909e70ea27fa56,,,開けない,2026-08-09
+300004,add,https://odcs.bodik.jp/300004/,,和歌山県オープンデータカタログサイト (BODIK ODCS),【和歌山県】地域・年齢別人口 / 【和歌山県】避難先情報一覧 / 【和歌山県】福祉保健施設一覧,2026-08-09
+300004,exclude,https://www.pref.wakayama.lg.jp/prefg/020400/opendata/d00207954.html,,,開けない,2026-08-09
+302023,add,https://odcs.bodik.jp/302023/,,海南市オープンデータカタログサイト (BODIK ODCS),指定緊急避難場所一覧（自治体標準オープンデータセット）_海南市 / 公共施設一覧（自治体標準オープンデータセット）_海南市 / 海南市コミュニティバスGTFS-JPファイル_海南市,2026-08-09
+302023,exclude,http://www.city.kainan.lg.jp/business/1411525750773.html,,,開けない,2026-08-09
+312011,exclude,http://www.city.tottori.lg.jp/www/contents/1484885510512/index.html,,,開けない,2026-08-09
+313726,exclude,http://www.e-hokuei.net/item/14079.htm,,,開けない,2026-08-09
+313904,add,https://odp-pref-tottori.tori-info.co.jp/dataset/search/?s%5Barea_id%5D=325,,鳥取県オープンデータポータル 地域=伯耆町,伯耆町_地域・年齢別人口 / 伯耆町_子育て施設一覧 / 伯耆町_指定緊急避難所一覧,2026-08-09
+313904,exclude,https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html,,,開けない,2026-08-09
+322016,exclude,http://mob.tpj.co.jp/,,,開けない,2026-08-09
+325252,add,https://data.bodik.jp/organization/325252,,BODIK ODCS 海士町,海士町の観光施設一覧 (CSV)、海士町のAED設置箇所一覧 (XLSX)、海士交通_バス時刻表 (GTFS-JP zip),2026-08-09
+332151,add,https://mimasaka.dataeye.jp/datasets,,データカタログ | 美作市,【美作市】オープンデータ一覧(CSV)、美作市_公共施設のAED設置位置情報(CSV),2026-08-09
+342033,add,https://hiroshima-opendata.dataeye.jp/datasets?organization_id%5B%5D=80,,広島広域都市圏・広島県オープンデータポータルサイト（竹原市）,竹原市_地域・年齢別人口(CSV/XLSX)、竹原市_指定緊急避難場所一覧(CSV/XLSX)、【竹原市】オープンデータ一覧(CSV),2026-08-09
+342041,exclude,https://data.city.mihara.hiroshima.jp/,,,開けない,2026-08-09
+342092,add,https://hiroshima-opendata.dataeye.jp/datasets?organization_id%5B%5D=105,,広島広域都市圏・広島県オープンデータポータルサイト（三次市）,三次市_指定緊急避難場所一覧(CSV)、【三次市】オープンデータ一覧(CSV),2026-08-09
+342106,add,https://hiroshima-opendata.dataeye.jp/datasets?organization_id=135,,広島広域都市圏・広島県オープンデータポータルサイト（庄原市）,庄原市_ＡＥＤ設置箇所一覧(CSV)、庄原市_公共施設一覧(CSV)、庄原市_地域・年齢別人口(CSV),2026-08-09
+342149,exclude,https://www.akitakata.jp/ja/shisei/section/jouhoukanri/opendata/,,,開けない,2026-08-09
+342157,exclude,http://www.city.etajima.hiroshima.jp/cms/articles/show/4457,,,開けない,2026-08-09
+343072,exclude,http://mob.tpj.co.jp/ckan/organization/kumano,,,開けない,2026-08-09
+344311,add,https://hiroshima-opendata.dataeye.jp/datasets?organization_id=93,,広島広域都市圏・広島県オープンデータポータルサイト（大崎上島町）,大崎上島町_指定緊急避難場所一覧(CSV)、【大崎上島町】オープンデータ一覧(CSV),2026-08-09
+344621,add,https://hiroshima-opendata.dataeye.jp/datasets?organization_id=94,,広島広域都市圏・広島県オープンデータポータルサイト（世羅町）,世羅町_避難場所一覧(CSV/XLSX)、世羅町_公共施設一覧(CSV/XLSX)、世羅町_公衆無線LANアクセスポイント一覧(CSV/XLSX),2026-08-09
+352012,exclude,http://www.city.shimonoseki.lg.jp/www/contents/1526946685418/index.html,,,開けない,2026-08-09
+352021,add,https://yamaguchi-opendata.jp/ckan/organization/35202,,山口県オープンデータカタログサイト 宇部市,"【宇部市】うべ元気ブランド (CSV) / 【宇部市】緊急避難場所及び避難所 (XML, XLSX) / 【宇部市】固定資産税路線価図",2026-08-09
+352021,exclude,http://odcs.bodik.jp/352021/,,,開けない,2026-08-09
+352021,exclude,http://www.city.ube.yamaguchi.jp/shisei/keikaku/jouhoudenshi/opendata/,,,開けない,2026-08-09
+352039,add,https://yamaguchi-opendata.jp/ckan/organization/35203,,山口県オープンデータカタログサイト 山口市,【山口市】赤ちゃんの駅 (CSV) / 【山口市】地域コミュニティ施設 (CSV) / 【山口市】公園・遊び場 (CSV),2026-08-09
+352039,exclude,http://aac-omap.com/ygmapdoc/?page_id=44,,,開けない,2026-08-09
+355020,add,https://yamaguchi-opendata.jp/ckan/organization/35502,,山口県オープンデータカタログサイト（CKAN）団体「阿武町」,【阿武町】AED設置箇所一覧(CSV)、【阿武町】指定緊急避難場所一覧(CSV)、【阿武町】公共施設一覧(CSV),2026-08-09
+362069,add,https://data.bodik.jp/organization/362069,,BODIK ODCS 阿波市,避難所・救護施設一覧 (XLSX)、子育て施設一覧 (XLSX)、観光地一覧 (XLSX),2026-08-09
+363421,add,https://opendata.pref.tokushima.lg.jp/dataset/chiiki/tokushima/kamiyama/,,徳島県オープンデータポータル 神山町データカタログ,神山町子育て施設 / 神山町ハザードマップ（上分） / 市町村別指標2017（神山町）,2026-08-09
+363421,exclude,https://www.town.kamiyama.lg.jp/office/soumu/info/2021/03/post-117.html,,,開けない,2026-08-09
+373869,exclude,https://www.town.utazu.lg.jp/chosei/chosei/joho-kokai/opendata/,,,開けない,2026-08-09
+380008,add,https://www.pref.ehime.jp/opendata-catalog/,,愛媛県オープンデータカタログ,オープンデータ一覧 / AED設置場所一覧 / 指定緊急避難場所一覧,2026-08-09
+380008,exclude,http://www.pref.ehime.jp/opendata/index.html,,,開けない,2026-08-09
+382035,exclude,https://www.city.uwajima.ehime.jp/soshiki/3/opendata.html,,,開けない,2026-08-09
+383864,add,https://data.bodik.jp/organization/383864,,BODIK ODCS 久万高原町,地域・年齢別人口 (CSV)、食品等営業許可・届出一覧 (CSV)、衆議院議員選挙開票結果 (XLSX),2026-08-09
+392031,exclude,https://www.pref.kochi.lg.jp/opendata/docs/bosai_anzen_machizukuri/,,,開けない,2026-08-09
+393011,exclude,https://www.pref.kochi.lg.jp/opendata/docs/,,,開けない,2026-08-09
+401005,add,https://odcs.bodik.jp/401005/,,北九州市オープンデータカタログサイト (BODIK ODCS),北九州市 介護保険制度の実施状況 / 北九州市 各月末登録人口 / 北九州市 理容所一覧,2026-08-09
+401005,exclude,http://www.city.kitakyushu.lg.jp/shisei/15300028.html,,,開けない,2026-08-09
+401307,add,https://odcs.bodik.jp/401307/,,福岡市オープンデータカタログサイト (BODIK ODCS),福岡市 小学校給食共通フォーマット（CSV） / 福岡市 小学校の給食物資材料名（毎月）（Excel） / 福岡市 地質調査（ボーリング）調査データ,2026-08-09
+401307,exclude,http://www.open-governmentdata.org/fukuoka-city/,,,開けない,2026-08-09
+402052,add,https://odcs.bodik.jp/402052/,,飯塚市オープンデータカタログサイト (BODIK ODCS),公共施設一覧（最新データ） / 地域・年齢別人口 / 介護サービス事業所一覧,2026-08-09
+402052,exclude,https://www.city.iizuka.lg.jp/jyohoseisaku/jyouhousenryaku4.html,,,開けない,2026-08-09
+402061,move,http://tagawa.bodik.jp/,https://odcs.bodik.jp/402061/,田川市,移転,2026-08-09
+402109,add,https://odcs.bodik.jp/402109/,,八女市オープンデータカタログサイト (BODIK ODCS),八女市の避難場所一覧 / オープンデータマップ用データセット,2026-08-09
+402109,exclude,http://www.city.yame.fukuoka.jp/shisei/1583996014794.html,,,開けない,2026-08-09
+402133,add,https://odcs.bodik.jp/402133/,,行橋市オープンデータカタログサイト (BODIK ODCS),行橋市 指定緊急避難場所一覧 / オープンデータマップ用データセット,2026-08-09
+402133,exclude,http://www.city.yukuhashi.fukuoka.jp/doc/2021020400036/,,,開けない,2026-08-09
+402141,add,https://odcs.bodik.jp/402141/,,豊前市オープンデータサイト（BODIK ODCS）,"豊前市公共施設一覧 — buzenkokyoshisetsu.csv (CSV, 2025-02-21)、オープンデータマップ用データセット (GeoJSON / XLSX)",2026-08-09
+402150,add,https://odcs.bodik.jp/402150/,,中間市オープンデータカタログサイト (BODIK ODCS),中間市地番図（令和８年１月１日時点） / 中間市 指定緊急避難場所一覧 / オープンデータマップ用データセット,2026-08-09
+402150,exclude,http://www.city.nakama.lg.jp/gyose/opendata/opendata.html,,,開けない,2026-08-09
+402176,move,http://chikushino.bodik.jp,https://odcs.bodik.jp/402176/,筑紫野市,移転,2026-08-09
+402184,move,http://kasuga.bodik.jp,https://odcs.bodik.jp/402184/,春日市,移転,2026-08-09
+402192,move,http://onojo.bodik.jp,https://odcs.bodik.jp/402192/,大野城市,移転,2026-08-09
+402231,move,http://koga.bodik.jp,https://odcs.bodik.jp/402231/,古賀市,移転,2026-08-09
+402265,add,https://data.bodik.jp/organization/402265,,BODIK ODCS 宮若市,宮若市 指定緊急避難場所一覧 (CSV)、宮若市 市民経済計算 (CSV)、宮若市 公衆無線LANアクセスポイント (CSV),2026-08-09
+402281,add,https://odcs.bodik.jp/402281/,,朝倉市オープンデータカタログサイト (BODIK ODCS),朝倉市避難所データセット / オープンデータマップ用データセット,2026-08-09
+402281,exclude,https://www.city.asakura.lg.jp/www/contents/1673311195664/index.html,,,開けない,2026-08-09
+402303,move,http://itoshima.bodik.jp,https://odcs.bodik.jp/402303/,糸島市,移転,2026-08-09
+403423,move,http://sasaguri.bodik.jp,https://odcs.bodik.jp/403423/,篠栗町,移転,2026-08-09
+403440,move,http://sue.bodik.jp,https://odcs.bodik.jp/403440/,須恵町,移転,2026-08-09
+403458,move,http://shingu.bodik.jp,https://odcs.bodik.jp/403458/,新宮町,移転,2026-08-09
+403482,move,http://hisayama.bodik.jp,https://odcs.bodik.jp/403482/,久山町,移転,2026-08-09
+403491,add,https://data.bodik.jp/organization/403491,,BODIK ODCS（粕屋町）,"403491_population_shogakkoku2025（令和7年 小学校区別人口, CSV/PDF）, 403491_population_oaza2025（令和7年 大字別人口, CSV/PDF）",2026-08-09
+403491,exclude,https://www.open-governmentdata.org/kasuya-town/,,,開けない,2026-08-09
+403849,add,https://data.bodik.jp/organization/403849,,BODIK ODCS（遠賀町）,"403849_hinan（遠賀町 指定緊急避難場所一覧, CSV）, 403849_opendatamap（オープンデータマップ用データセット, GeoJSON/XLSX）",2026-08-09
+403849,exclude,http://www.town.onga.lg.jp/machi_navi/tokei_data/opendate/index.html,,,開けない,2026-08-09
+404012,add,https://odcs.bodik.jp/404012/,,小竹町オープンデータサイト（BODIK ODCS）,"小竹町指定緊急避難所一覧 (CSV, 2022-12-23)、オープンデータマップ用データセット (GeoJSON / XLSX)",2026-08-09
+405442,add,https://data.bodik.jp/organization/405442,,BODIK ODCS（広川町）,"405442_01（避難場所・避難所データ, XLSX/GeoJSON）, 405442_opendatamap（オープンデータマップ用データセット, GeoJSON）",2026-08-09
+405442,exclude,http://www.town.hirokawa.fukuoka.jp/departmentTop/node_64/node_65/gyousei/node_22528,,,開けない,2026-08-09
+406082,add,https://odcs.bodik.jp/406082/,,大任町オープンデータサイト（BODIK ODCS）,"大任町公共施設一覧 — oto_koukyo.csv (CSV, 2025-11-17)、オープンデータマップ用データセット (GeoJSON / XLSX)",2026-08-09
+406252,add,https://data.bodik.jp/organization/406252,,BODIK ODCS（みやこ町）,"406252_gyoseikujinko（みやこ町 行政区・年齢別人口一覧, CSV/XLSX）, 406252_koukyoushisetsu（みやこ町 公共施設一覧, CSV）",2026-08-09
+406252,exclude,http://www.town.miyako.lg.jp/gyouseikeiei/koho/opendate.html,,,開けない,2026-08-09
+406465,add,https://odcs.bodik.jp/406465/,,上毛町オープンデータ（BODIK ODCS 団体コード 406465）,上毛町 都市計画情報(2025-02-10)、オープンデータマップ用データセット(2025-01-23),2026-08-09
+412023,add,https://www.city.karatsu.lg.jp/page/1039.html,,人流データの公開（唐津市 統計）,エリア別滞在人口(Excel/26KB)、時間帯別滞在人口 平日休日別(Excel/130KB)、時間帯別滞在人口 年代別(Excel/149KB),2026-08-09
+412031,add,https://www.city.tosu.lg.jp/site/profile-tosu/2778.html,,鳥栖市オープンデータ,"/uploaded/attachment/7432.csv（412031_cultural_property）, /uploaded/attachment/7433.csv（412031_evacuation_space）",2026-08-09
+412031,exclude,http://www.city.tosu.lg.jp/Category5-19-0.htm,,,開けない,2026-08-09
+412066,add,https://odcs.bodik.jp/412066/,,武雄市オープンデータ（BODIK ODCS 団体コード 412066）,我が家のゴミ出し日、指定避難所・指定緊急避難場所、みんなのバス コース図・時刻表（北方町）,2026-08-09
+422037,add,https://data.bodik.jp/organization/422037,,BODIK ODCS（島原市）,"422037_careservice（介護サービス事業所一覧, CSV）, 422037_hotel（宿泊施設一覧, CSV）, 422037_neighborhoodassociation（町内会自治会一覧, CSV）",2026-08-09
+422037,exclude,https://www.city.shimabara.lg.jp/page17443.html,,,開けない,2026-08-09
+422045,add,https://data.bodik.jp/organization/422045,,BODIK ODCS（諫早市）,"422045_preschool（子育て施設一覧, CSV）, 422045_kaigo_tanka-table_202404（介護予防・日常生活支援総合事業のサービス単価表, CSV/XLSX）",2026-08-09
+422045,exclude,https://www.city.isahaya.nagasaki.jp/post05/82468.html,,,開けない,2026-08-09
+422100,add,https://data.bodik.jp/organization/422100,,BODIK ODCS（壱岐市）,"422100_eva_001（【壱岐市】指定緊急避難場所一覧, CSV/XLSX）, 422100_preschool（【壱岐市】子育て施設一覧, CSV）",2026-08-09
+422100,exclude,https://www.city.iki.nagasaki.jp/soshiki/jyouhoukanrika/ikiopendata.html,,,開けない,2026-08-09
+422126,add,https://data.bodik.jp/organization/422126,,BODIK ODCS（西海市）,"422126_kankosyoko（観光施設一覧（西海市）, CSV）, 422126_hoikuen（公共施設一覧（西海市の保育園等）, CSV）",2026-08-09
+422126,exclude,https://www.city.saikai.nagasaki.jp/shisei/joho/5750.html,,,開けない,2026-08-09
+423211,add,https://data.bodik.jp/organization/423211,,BODIK ODCS（東彼杵町）,"423211_shiteikinkyuhinan（指定緊急避難場所一覧（東彼杵町）, CSV）, 423211_kosodateshisetsu（子育て施設一覧（東彼杵町）, CSV）",2026-08-09
+423211,exclude,http://www.sonogi.jp/open-date.html,,,開けない,2026-08-09
+431001,add,https://data.bodik.jp/organization/431001,,BODIK ODCS（熊本市）,"431001_seisaku33（熊本市_病院一覧, XLSX）, 431001_seisaku34（熊本市_診療所一覧, XLSX）",2026-08-09
+431001,exclude,http://www.city.kumamoto.jp/hpkiji/pub/List.aspx?c_id=5&class_set_id=2&class_id=2032,,,開けない,2026-08-09
+432113,add,https://data.bodik.jp/organization/432113,,BODIK ODCS 宇土市,宇土市指定緊急避難場所一覧 (CSV)、宇土市公共施設一覧 (CSV)、宇土市内公共施設AED保有施設一覧 (CSV),2026-08-09
+433683,exclude,https://www.town.nagasu.lg.jp/soshiki/machizukuri/ict/177062548024049/,,,開けない,2026-08-09
+433691,add,https://data.bodik.jp/organization/433691,,BODIK ODCS（和水町）,"433691_firefightingwater（和水町_消防水利施設一覧, CSV）, 433691_foodbusiness（和水町_食品等営業許可・届出一覧, CSV）",2026-08-09
+433691,exclude,https://www.town.nagomi.lg.jp/hpkiji/pub/Detail.aspx?c_id=3&id=4423,,,開けない,2026-08-09
+434035,add,https://data.bodik.jp/organization/434035,,BODIK ODCS（大津町）,"434035_public_facilities（大津町公共施設一覧, XLSX）, 434035_population_by_region_and_age（大津町地域別・年齢人口一覧, XLSX）",2026-08-09
+434035,exclude,https://www.town.ozu.kumamoto.jp/kiji00310520/index.html,,,開けない,2026-08-09
+434281,unverified,http://www.town.takamori.kumamoto.jp/chosha/seisaku/2021/02/post-257.html,,,アクセス制限などで確認できない,2026-08-09
+442011,add,https://data.bodik.jp/organization/442011,,BODIK ODCS 大分市,町丁目別5歳刻み人口・世帯数 (XLSX/CSV)、障害福祉サービス等指定事業 (CSV)、産業別就業者数 (XLSX/XLS),2026-08-09
+442038,add,https://data.bodik.jp/organization/442038,,BODIK ODCS 中津市,中津市地域・年齢別人口 (CSV)、中津市AED設置場所一覧 (CSV)、中津市公共施設一覧 (CSV),2026-08-09
+442097,add,https://data.bodik.jp/organization/442097,,BODIK ODCS（豊後高田市）,"442097_population（豊後高田市 地域別・年齢別人口, CSV）, 442097_hinan（豊後高田市 指定緊急避難所）, 442097_public_facility（公共施設一覧）",2026-08-09
+442097,exclude,https://www.city.bungotakada.oita.jp/page/page_06256.html,,,開けない,2026-08-09
+442101,add,https://data.bodik.jp/organization/442101,,BODIK ODCS 杵築市,杵築市地域・年齢別人口 (CSV)、杵築市市税目別決算状況 (XLS)、杵築市観光動態調査 (XLSX),2026-08-09
+442143,add,https://data.bodik.jp/organization/442143,,BODIK ODCS 国東市,地域・年齢別人口 (CSV)、国東市指定緊急避難場所一覧 (CSV)、AED設置場所 (CSV),2026-08-09
+444618,add,https://data.bodik.jp/organization/444618,,BODIK オープンデータカタログ（九重町）,九重町 地域・年齢別人口（R8.4.1）(CSV)、九重町 公共施設一覧(CSV)、九重町 指定緊急避難場所一覧(CSV),2026-08-09
+452084,add,https://odcs.bodik.jp/452084/,,西都市オープンデータ（BODIK ODCS 団体コード 452084）,西都市の医療施設一覧、西都市の指定緊急避難場所一覧、西都市オープンデータ一覧,2026-08-09
+460001,add,https://data.bodik.jp/organization/460001,,BODIK オープンデータカタログ（鹿児島県）,鹿児島県食品営業届出施設一覧(CSV)、【鹿児島県】屋外広告業登録者一覧(XLSX)、鹿児島県洪水浸水想定区域図(ZIP),2026-08-09
+462039,add,https://data.bodik.jp/organization/462039,,BODIK オープンデータカタログ（鹿屋市）,鹿屋市 地域・年齢別人口(CSV)、鹿屋市 指定緊急避難場所一覧(CSV)、鹿屋市 介護サービス事業所一覧(CSV),2026-08-09
+462179,add,https://data.bodik.jp/organization/462179,,BODIK オープンデータカタログサイト（CKAN）曽於市,曽於市イベント一覧 (CSV/XLSX)、曽於市人口統計（大字別）(CSV)、曽於市の避難施設 (CSV/GeoJSON),2026-08-09
+462179,exclude,https://www.city.soo.kagoshima.jp/news/2020/2020-0331-1348-10.html,,,開けない,2026-08-09
+462250,add,https://data.bodik.jp/organization/462250,,BODIK オープンデータカタログサイト（CKAN）姶良市,地域・年齢別人口 (CSV)、AED設置箇所一覧 (CSV/GeoJSON)、医療機関一覧 (CSV/XLSX),2026-08-09
+462250,exclude,https://www.city.aira.lg.jp/densan/opendata/opendata.html,,,開けない,2026-08-09
+464686,add,https://data.bodik.jp/organization/464686,,BODIK オープンデータカタログサイト（CKAN）大崎町,年齢別人口【大崎町】(CSV)、人口・世帯数（地域（大字）単位）【大崎町】(CSV)、指定緊急避難場所一覧【大崎町】(CSV/GeoJSON),2026-08-09
+464686,exclude,https://www.town.kagoshima-osaki.lg.jp/so_densan/opendate.html,,,開けない,2026-08-09
+464929,add,https://data.bodik.jp/organization/464929,,BODIK オープンデータカタログサイト（CKAN）肝付町,肝付町 地域・年齢別人口 (CSV)、肝付町AED設置個所一覧 (CSV/GeoJSON)、肝付町 消防水利一覧 (CSV/XLSX),2026-08-09
+464929,exclude,https://kimotsuki-town.jp/soshiki/ict/3722.html,,,開けない,2026-08-09
+464929,move,http://kimotsuki.bodik.jp/,https://odcs.bodik.jp/464929/,肝付町,移転,2026-08-09
+465011,add,https://data.bodik.jp/organization/465011,,BODIK オープンデータカタログ（中種子町）,地域・年齢別人口(XLSX)、医療機関一覧(XLSX)、指定緊急避難場所一覧(XLSX),2026-08-09
+470007,add,https://data.bodik.jp/organization/470007,,BODIK オープンデータカタログ（沖縄県）,沖縄県クルーズ寄港予約・実績(CSV)、新規食品営業許可・届出一覧（月別）(CSV)、土地利用規制現況図(ZIP),2026-08-09
+472085,add,https://data.bodik.jp/organization/472085,,BODIK オープンデータカタログサイト（CKAN）浦添市,大字別・年齢別・男女別人口 (CSV)、行政区別・年齢別・男女別人口 (CSV)、オープンデータマップ用データセット (GeoJSON),2026-08-09
+472085,exclude,http://www.city.urasoe.lg.jp/categories/kubun/open_data/,,,開けない,2026-08-09
+472093,add,https://data.bodik.jp/organization/472093,,BODIK オープンデータカタログ（名護市）,指定緊急避難所一覧(CSV)、人口(CSV)、オープンデータマップ用データセット(GeoJSON),2026-08-09
+472123,add,https://data.bodik.jp/organization/472123,,BODIK オープンデータカタログ（豊見城市）,地域・年齢別人口(CSV)、指定緊急避難場所一覧(CSV)、オープンデータマップ用データセット(GeoJSON),2026-08-09
+472123,exclude,http://www.city.tomigusuku.okinawa.jp/municipal_government/4338,,,開けない,2026-08-09
+473243,add,https://data.bodik.jp/organization/473243,,BODIK オープンデータカタログサイト（CKAN）読谷村,令和8年 読谷村 地域・年齢別人口 (CSV)、読谷村 AED設置場所一覧 (CSV/GeoJSON)、令和５年度読谷村統計書 (XLSX),2026-08-09
+473243,exclude,https://www.vill.yomitan.okinawa.jp/sections/finance2/post-2155.html,,,開けない,2026-08-09
+473286,add,https://data.bodik.jp/organization/473286,,BODIK オープンデータカタログサイト（CKAN）中城村,人口（行政区別・年齢別）(CSV)、ＡＥＤ設置箇所一覧 (CSV/GeoJSON)、オープンデータマップ用データセット (GeoJSON),2026-08-09
+473286,exclude,https://www.vill.nakagusuku.okinawa.jp/detail.jsp?id=52876&menuid=11514&funcid=1#opendata,,,開けない,2026-08-09
+473570,add,https://data.bodik.jp/organization/473570,,BODIK オープンデータカタログサイト（CKAN）南大東村,AED設置箇所一覧 (CSV/GeoJSON)、介護サービス事業所一覧 (CSV/XLSX)、地域・年齢別人口 (CSV),2026-08-09
+473570,exclude,http://www.vill.minamidaito.okinawa.jp/opendata.html,,,開けない,2026-08-09

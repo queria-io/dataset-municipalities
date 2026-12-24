@@ -6,26 +6,17 @@ import os
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import duckdb
 
-from municipalities import discovery, registry
+from municipalities import discovery, registered_sites, registry
+from municipalities.registered_sites import http_url
 
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCE = ROOT / "coverage" / "reference"
 
 
-def http_url(url: str) -> bool:
-    try:
-        parts = urlsplit(url)
-        return parts.scheme in {"http", "https"} and bool(parts.hostname) and parts.username is None
-    except ValueError:
-        return False
-
-
-def directory_rows(names: list[dict], baseline: list[dict], catalogs: list[dict]):
-    registered = {row["code"]: row for row in baseline}
+def directory_rows(names: list[dict], registered: dict[str, dict], catalogs: list[dict]):
     catalogs_by_code = defaultdict(list)
     for row in catalogs:
         if http_url(row["url"]):
@@ -90,7 +81,7 @@ def previous_datasets(con: duckdb.DuckDBPyConnection) -> dict[str, list[tuple]]:
 def copy_directory(
     con: duckdb.DuckDBPyConnection, build: Path, names: list[dict], *, checks_date: str | None = None,
 ) -> None:
-    baseline = json.loads((REFERENCE / "directory.json").read_text(encoding="utf-8"))
+    baseline = registered_sites.baseline()
     inventory = json.loads((REFERENCE / "catalog-discovery.json").read_text(encoding="utf-8"))
     with (ROOT / "catalogs.csv").open(encoding="utf-8", newline="") as source:
         catalogs = list(csv.DictReader(source))
@@ -108,7 +99,8 @@ def copy_directory(
         dead_site_count INTEGER,
         listed BOOLEAN
     )""")
-    directory = list(directory_rows(names, baseline["municipalities"], catalogs))
+    registered = baseline["municipalities"]
+    directory = list(directory_rows(names, registered, catalogs))
     con.executemany("INSERT INTO directory_reference VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", directory)
 
     items = inventory["items"]
@@ -136,9 +128,8 @@ def copy_directory(
     combined.update(previous_discovery(con))
     datasets = previous_datasets(con)
     if os.environ.get("SYNC_MODE") == "refresh-discovery":
-        sites_by_code = {row["code"]: row["sites"] for row in baseline["municipalities"]}
         candidates = [
-            {"code": code, "sites": discovery.measurement_sites(sites_by_code.get(code, []), surveyed)}
+            {"code": code, "sites": discovery.measurement_sites(registered.get(code, {}).get("sites", []), surveyed)}
             for code, _, _, surveyed, *_ in directory
         ]
         refreshed, refreshed_datasets = discovery.refresh(candidates, names, items)

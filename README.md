@@ -218,12 +218,21 @@ Actions の「Verify municipal inputs」で「Run workflow」を選びます。�
 
 open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項目の状況）、`statuses`（状況の一覧と文言）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
-`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と `coverage/reference/directory.json` を読みます。登録情報の出典と基準日は同 JSON に記録しています。
+`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と、デジタル庁の一覧に `corrections.csv` の訂正を反映した結果を読みます（`municipalities/registered_sites.py`）。
 
-`coverage/reference` には、`directory.json` の元にしたファイルも置いています。ビルドはこれらを読みません。
+デジタル庁の一覧と実際の掲載サイトが違うときは、`corrections.csv` に 1 行書きます。`lg_code`・`action`・`url`・`reason`（理由）・`checked_on`（確認日）は必須です。`action` は次の 4 つです。
 
-- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです
-- `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確かめた記録。開けなかった URL（`deadUrls`）、確かめられなかった URL（`unverifiableUrls`）、一覧に無く見つけた掲載先（`found`）、見つからなかった団体と検索した語（`notFound`）、移転先に差し替えた URL（`replacements`）を持ちます
+- `add`: 一覧に無い掲載サイトを追加します。`title` にサイト名を書きます
+- `exclude`: 開けなくなった URL を外します
+- `move`: 移転した URL を `new_url` と `title` に置き換えます
+- `unverified`: アクセス制限などで確認できなかった URL です。掲載サイトには残します
+
+一覧に無い URL への訂正や、同じ URL への 2 つの訂正があるとテストかビルドが失敗します。
+
+`coverage/reference` には、次のファイルも置いています。
+
+- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです。新しい一覧は、日付を付けた別のファイルとして追加し、`registered_sites.py` の `SOURCE_URL` を書き換えます。ビルドは日付が最も新しいファイルを読みます
+- `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確認した記録です。`corrections.csv` の最初の行はこの記録から作りました。見つからなかった団体と検索した語（`notFound`）はこのファイルだけにあります。ビルドは読みません
 
 `coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
 

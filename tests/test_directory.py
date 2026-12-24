@@ -8,15 +8,14 @@ from municipalities import catalog, directory, discovery, registry
 
 def test_directory_preserves_registration_and_prioritizes_catalog_survey():
     names = [{"lg_code": "012131"}, {"lg_code": "012025"}, {"lg_code": "012033"}]
-    baseline = [{
-        "code": "012131",
+    baseline = {"012131": {
         "name": "北海道苫小牧市",
         "listed": True,
         "sites": [
             {"url": "https://example.org/old", "name": "旧URL"},
             {"url": "https://example.org/extra", "name": "公式掲載先"},
         ],
-    }]
+    }}
     records = [
         {"lg_code": "012131", "kind": "unreachable", "url": "https://example.org/old", "title": ""},
         {"lg_code": "012131", "kind": "site", "url": "https://example.org/new", "title": "新URL"},
