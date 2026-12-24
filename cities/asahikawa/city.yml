@@ -1,8 +1,22 @@
-description: >-
-  地番参考図は、旭川市が公開する「あさひかわデジタルマップ」の「字界（住所）」と「土地（面）」（2026年1月1日時点）を、
-  クリエイティブ・コモンズ 表示 2.1 日本の条件で利用し、町字と地番の列を統一したものです。
+description: |-
+  地番参考図は、旭川市が公開する「あさひかわデジタルマップ」の「字界（住所）」と「土地（面）」（2026年1月1日時点）を、クリエイティブ・コモンズ 表示 2.1 日本の条件で利用し、町字と地番の列を統一したものです。
   https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html
+
+  stats スキーマに、住民基本台帳による町丁別の世帯数と人口を、各年の 1 月 1 日と最新の時点で持ちます。男女別の値はありません。出典は旭川市のオープンデータ「旭川市の世帯数及び人口」で、クリエイティブ・コモンズ 表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。
 licenses:
   - CC-BY-2.1-JP
-description_en: >-
+description_en: |-
   The parcel number reference map uses the "Aza boundaries (addresses)" and "Land (polygons)" of the "Asahikawa Digital Map" published by Asahikawa City (as of January 1, 2026) under the terms of Creative Commons Attribution 2.1 Japan, with the town and lot number columns standardized. https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html
+
+  The stats schema has the number of households and the population of each town block from the Basic Resident Register, at January 1 of each year and at the latest point, without a breakdown by sex. The source is "Households and Population of Asahikawa City" of the Asahikawa City open data, used under Creative Commons Attribution 2.1 Japan (CC BY 2.1 JP) and processed by Queria.
+topics:
+  - 人口
+  - 世帯
+  - 町丁
+sources:
+  - id: town-population
+    title: 旭川市の世帯数及び人口（オープンデータ）（旭川市）
+    url: https://www.city.asahikawa.hokkaido.jp/700/jouhouseisaku/jouhouseisaku004/d056285.html
+schemas:
+  - name: stats
+    title: 世帯と人口
