@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    八王子市の「町丁別世帯数及び人口」です。住民基本台帳による町丁（町または丁目）ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の、全市の合計または町丁の 1 行で、行ごとに出典のファイルの URL を持ちます。2012 年 7 月末より前の値は日本人だけで、2012 年 7 月末からは外国人住民を含みます。
+
+    - `row_type` は `市`（全市の合計）と `町丁` の 2 種類です。全市の行は `street_address` が NULL で、町丁の行の和と一致します。町丁ごとに見るときは `row_type = '町丁'` に絞ります
+    - 丁目がある町は丁目ごとの行で、町全体の合計の行はありません
+    - 原典に秘匿はありません
+    - 町丁の名前は、空白と異体字セレクタを除き、数字を半角にそろえています。「絹ケ丘」の表記は「絹ヶ丘」にそろえています
+  en: |-
+    "Households and Population by Town" published by Hachioji City. It has the number of households and the population by sex of each town or chome, from the Basic Resident Register, at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is the city total or one town or chome, at one point in time, with the URL of the source file. Values before the end of July 2012 cover Japanese residents only. Foreign residents are included from the end of July 2012.
+
+    - `row_type` is `市` (city total) or `町丁` (town or chome). The city total row has a NULL `street_address` and equals the sum of the town rows. To see each town, filter by `row_type = '町丁'`
+    - A town divided into chome has one row per chome and no total row of the town
+    - There is no suppression in the source
+    - Spaces and ideographic variation selectors are removed and digits are half-width in names. The spelling 絹ケ丘 is unified to 絹ヶ丘
+topics:
+  - 東京都
+  - 八王子市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - open-data-catalog
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（2011 年の 4 月末と 12 月末）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 八王子市の全国地方公共団体コードの上5桁（13201）
+  - name: city_and_county
+    title: 市区町村
+    description: 八王子市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL。空白を除き数字を半角にそろえた名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

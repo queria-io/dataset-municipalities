@@ -43,6 +43,53 @@ def attach(con: duckdb.DuckDBPyConnection, dataset: str) -> bool:
         return False
 
 
+ATTEMPTS = 3
+
+
+def item_tables(item: dict) -> tuple[str, ...]:
+    """The names a municipality may publish the item's table under, newest first."""
+    return tuple(dict.fromkeys((registry.table(item), item["id"])))
+
+
+def copy_city(con: duckdb.DuckDBPyConnection, dataset: str, tables: tuple[str, ...], folder: Path) -> bool:
+    """Copy a municipality's tables of the item to Parquet files and detach its published catalog at once.
+    The files are then attached under the dataset's name, so the rest reads them as if published.
+    A city pushed while it is read changes its metadata file and DuckDB stops on the new ETag: that
+    city is read again. One not built yet is left out."""
+    published_name = f"{dataset}__published"
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            con.execute(f"ATTACH '{CITY_CATALOG.format(dataset=dataset)}' AS {published_name} (READ_ONLY)")
+        except duckdb.Error as e:
+            if "ETag" in str(e) and attempt < ATTEMPTS:
+                log.warning("%s: changed while attached, attaching again (%d/%d)", dataset, attempt, ATTEMPTS)
+                continue
+            log.warning("%s: not read (%s)", dataset, e)
+            return False
+        try:
+            present = [table for (table,) in con.execute(
+                "SELECT table_name FROM duckdb_tables() WHERE database_name = ? AND schema_name = 'ods'"
+                " AND table_name IN (SELECT unnest(?))",
+                [published_name, list(tables)],
+            ).fetchall()]
+            for table in present:
+                path = literal(str(folder / f"{dataset}__{table}.parquet"))
+                con.execute(f"COPY (SELECT * FROM {published_name}.ods.{table}) TO {path} (FORMAT parquet)")
+            break
+        except duckdb.HTTPException as e:
+            if attempt == ATTEMPTS or "ETag" not in str(e):
+                raise
+            log.warning("%s: changed while read, reading again (%d/%d)", dataset, attempt, ATTEMPTS)
+        finally:
+            con.execute(f"DETACH {published_name}")
+    con.execute(f"ATTACH ':memory:' AS {dataset}")
+    con.execute(f"CREATE SCHEMA {dataset}.ods")
+    for table in present:
+        path = literal(str(folder / f"{dataset}__{table}.parquet"))
+        con.execute(f"CREATE VIEW {dataset}.ods.{table} AS SELECT * FROM read_parquet({path})")
+    return True
+
+
 def key_legacy_table(con, query: str, names: set[str], city: str, code: str, item: dict) -> str:
     """Add keys to one published table that predates the national_key column."""
     table = f"legacy_ods_{city}"
@@ -72,7 +119,7 @@ def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict, 
     if "ods_no" in item:
         with (ROOT / "items" / f"{item['id']}.columns.csv").open(encoding="utf-8") as schema:
             item = item | {"columns": list(csv.DictReader(schema))}
-    tables = tuple(dict.fromkeys((registry.table(item), item["id"])))
+    tables = item_tables(item)
     available = published.columns(con, "ods", tables)
     queries = []
     for city in cities:
@@ -214,7 +261,10 @@ def main() -> None:
     elif item.get("sources_only"):
         union = " UNION ALL BY NAME ".join(scoped_queries(con, item, targets))
     else:
-        cities = [m["dataset"] for m in targets if attach(con, m["dataset"])]
+        # Each city is copied and detached at once: a city pushed during the long read rereads only itself
+        folder = BUILD / "cities"
+        folder.mkdir(exist_ok=True)
+        cities = [m["dataset"] for m in targets if copy_city(con, m["dataset"], item_tables(item), folder)]
         codes = {m["dataset"]: m["lg_code"] for m in targets}
         queries = item_queries(con, cities, item, codes)
         if not queries:

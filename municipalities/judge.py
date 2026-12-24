@@ -6,8 +6,11 @@ result: fixing never changes the stage the file is judged at.
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
+
+from municipalities import shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
@@ -16,6 +19,7 @@ NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
 STALE_DAYS = 365
+VALUE_LABELS = {"empty": "empty_value", "format": "value_format"}
 
 
 @dataclass(frozen=True)
@@ -166,6 +170,16 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         inspect_inventory(keys, unique)
 
     fixed = [dict(r, _fixes=[]) for r in unique]
+
+    # The definition's rules for each value (shacl/), on columns the other labels do not already cover
+    checked = [c for c in columns if c["name"] in found and "全国地方公共団体コード" not in c["name"]
+               and not c["format"].startswith(("日付", "数値"))]
+    values = [f for f in shacl.findings(item, checked, fixed) if f.kind != "empty" or f.column not in ("緯度", "経度")]
+    counts = Counter((VALUE_LABELS[f.kind], f.column, f.fix is not None) for f in values)
+    issues += [Issue(label, column=col, count=n, fixed=fix) for (label, col, fix), n in counts.items()]
+    for f in [f for f in values if f.fix is not None]:
+        fixed[f.row][f.column] = f.fix
+        fixed[f.row]["_fixes"].append("value_format")
 
     # An identifier column left out of the file; only the publisher's own code can be filled in
     for col in [c for c in item["identifiers"] if c in names and c not in found]:

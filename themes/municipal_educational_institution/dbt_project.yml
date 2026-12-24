@@ -5,6 +5,9 @@ profile: "municipal_educational_institution"
 model-paths: ["models"]
 macro-paths: ["../../shared/macros"]
 clean-targets: ["target", "dbt_packages"]
+# 市区町村ごとに読めるように、行グループを小さくする
+on-run-start:
+  - "CALL municipal_educational_institution.set_option('parquet_row_group_size', 4096)"
 vars:
   public_names: true
   standard_tables: ["ods.*"]

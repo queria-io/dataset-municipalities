@@ -18,6 +18,7 @@
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
+| `shacl/<項目>.shacl.ttl` | 定義書の列を SHACL で書いた形。`scripts/generate.py` が `items/<項目>.columns.csv` から書く |
 | `labels.yml` | 定義書との違いのラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
@@ -26,6 +27,7 @@
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く。渋谷区（`cities/shibuya`）は ArcGIS Hub の全レイヤーを持ち、`arcgis.yml`（レイヤーと取り込む先のテーブル）と `arcgis_columns.yml`（列の英語名）から `pipelines/arcgis.py` の `models()` が `city_models/` を書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
+| `observation_codes.yml` | 取得の記録のコードと意味、原因の区分 |
 | `notices/` | municipal_notices のビルド、モデル、説明。`scripts/build_notices.py` が official_sites の公式サイトを巡回する |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
 | `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
@@ -44,6 +46,10 @@
 都道府県が自ら公開したファイル（組織の名前が「東京都福祉局」のように都道府県名で始まるもの）は、都道府県のデータセットで判定します。状況はファイルを公開した自治体ごとに決め、都道府県のファイルで市区町村の状況は変えません。都道府県が市区町村ごとに分けて公開したファイル（東京都23区の地番参考図など）は、`items/items.yml` の `sources` で各市区町村のデータセットに入れ、都道府県のデータセットには入れません。カタログで組織が自治体と対応しないものは対象にしません。前から別のリポジトリで作っている市区町村は `names_manual.csv` の `elsewhere` に 1 を書き、対象から外します。
 
 カタログを追加するときは、`catalogs.csv` で見つかったカタログを `portals.csv` に書きます。
+
+CKAN のカタログ（BODIK など）は、団体のデータセットの一覧を 1 回だけ取得し、項目の語とファイル名はその一覧と照合します。同じサイトへの要求は 2 秒以上空けます。403 は再試行しません。ファイルが 403 のときはカタログにも 1 回だけ確認し、カタログも 403 ならその団体のビルドを止めて、公開中のバージョンを残します。
+
+HTML の表を収録する場合は、`items/items.yml` の `sources` で配布ページを指定し、`format: HTML` と `html_header`（先頭行の全列名を掲載順に並べたリスト）を書きます。武豊町のごみ分別検索のように同じ見出しの表がいくつもある場合は、ページの掲載順につなぎます。結合セルを含む対象表、入れ子の表、対象行が 0 件の場合は処理を止めます。カタログに HTML とだけ書かれたページは自動で収録しません。
 
 市区町村を追加するときは、`uv run python scripts/targets.py`（都道府県は `--prefectures` を付ける）と `uv run python scripts/generate.py` を実行し、Queria にデータセットを作ります。
 
@@ -96,11 +102,25 @@ open_data_coverage は、都道府県・市区町村と項目のすべての組�
 | 2 | 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う |
 | 3 | 定義書どおりで、共通コードも埋まっている |
 
+ファイル名が CSV でも実際にタブで区切られている場合は、`items/items.yml` の該当する `sources` の配布元に `delimiter: "\t"` を指定します。指定のない CSV はカンマで区切ります。
+
+共同配布の表で自治体を一意に識別できる場合は、対象の配布ファイルの `sources` に `row_filter: {column: '自治体名', value: '売木村'}` のように指定できます。1 行目の列名と各行の値を完全一致で照合し、該当する行だけを判定・変換し、原表のプレビューに使います。機械判読性は配布ファイル全体で測ります。指定列の欠落・重複、該当行や変換結果が 0 行の場合はビルドを止めます。
+
+国土地理院配布の指定緊急避難場所は、自治体別の公開元を確認できた場合はそちらを優先します。追加したCSVのファイル更新日時は自治体が内容を更新した日と区別できないため、内容の更新日を確認できない場合は modified を空欄にします。
+
 ## 機械判読性の採点
 
 自治体のデータセットを作るときに、取得した CSV と Excel（.xlsx）のファイルを、デジタル庁の「行政データにおける機械可読性に関するルール」の判定ツール [harunobu](https://github.com/digital-go-jp/machine_readability_rule) で採点します（`municipalities/readability.py`）。harunobu のバージョンは `pyproject.toml` でコミットを指定して固定します。AI による補完は環境変数 `HARUNOBU_AI_DISABLED` で止めます。30 MB を超えるファイルと、harunobu が読めないファイルは採点しません。
 
 harunobu は実行できなかったルールをそのレベルの点から外すので、点の横に実行できなかったルールの数（`not_run`）を残します。シートや表が複数あるファイルでは、点は harunobu のとおり表ごとに減点した値で、ルールの数はファイル全体で 1 ルール 1 件と数えます。このルールの対象は国の行政機関で、地方公共団体は対象に入っていません。判定したファイルのレベル 1 が 0 点（致命的なルールを満たさない）のときは、状況を要整形にします。ほかの点は状況を変えません。
+
+## 定義書の SHACL
+
+定義書のある項目ごとに、定義書の列を [SHACL](https://www.w3.org/TR/shacl/) で書いた形を `shacl/<項目>.shacl.ttl` に置きます（`municipalities/shacl.py`）。必須の列は全部の行に値があること、書式（半角数字・時刻・URI・全角カナなど）のある列は値がその書式であることを確かめます。全国地方公共団体コードの列は 6 桁と検査数字も確かめます。統制語彙の列（有・無、可・否、分類など）は、値の一覧が定義書の「データ項目特記事項」シートに文章と表で書かれていて `items/` に写していないので、まだ確かめません。定義書は、必須の項目を埋めるのが難しいときは空欄にして行を残すよう定めています。必須の列の空きは、誤りではなく目印として数えます。
+
+定義書の列には公式の IRI が無いので、列の IRI は仮に `https://example.org/ods/<項目>#<列名>` とします。判定（`municipalities/judge.py`）は、この形から列ごとの必須と書式を読み、値を直接照らし合わせます。必須の列の空いている値は `empty_value`、書式と違う値は `value_format` の目印になります。どちらも段階は変えません。全角・半角の違いや 1 桁の時（8:30）のように、Queria が書式どおりの値を導ける値は直し、導けない値（9.00002E+12 など）はそのままにします。全国地方公共団体コード・緯度経度の空き・日付・数値の列は、すでにある目印（`empty_code`・`invalid_lg_code`・`date_format`・`number_format`）に任せます。
+
+`municipalities.shacl.validate_rdf` は行を RDF にして [pySHACL](https://github.com/RDFLib/pySHACL) で検査します。直接の照らし合わせと同じ数になることを試験で確かめています。
 
 ## 全国キー
 
@@ -199,6 +219,11 @@ Actions の「Verify municipal inputs」で「Run workflow」を選びます。�
 open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項目の状況）、`statuses`（状況の一覧と文言）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
 `coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と `coverage/reference/directory.json` を読みます。登録情報の出典と基準日は同 JSON に記録しています。
+
+`coverage/reference` には、`directory.json` の元にしたファイルも置いています。ビルドはこれらを読みません。
+
+- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです
+- `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確かめた記録。開けなかった URL（`deadUrls`）、確かめられなかった URL（`unverifiableUrls`）、一覧に無く見つけた掲載先（`found`）、見つからなかった団体と検索した語（`notFound`）、移転先に差し替えた URL（`replacements`）を持ちます
 
 `coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
 
@@ -385,6 +410,17 @@ main の Apply では終了後に Archive municipal observations がその回の
 - `ready`、`empty`、`failed`、`skipped`、前回の収録を確認できた `not_found` のうち、最も新しい結果を採用します。未確認や通信途中の記録では更新しません。該当する対策がない場合も、前回の結果を空の配列で置き換えます。配列が空でも取得に成功したとは限りません。
 - 列名（rename）、団体コード（code）、緯度・経度（geo）、必須列（required）、日付（date）、数値（number）、見出し前の行（head）、重複行（dup）、合計行（sum）、配布先（link）を区別します。配布先は最終結果がファイル取得時のHTTP 404だった場合に限ります。`breakdown` にはコードと緯度・経度に分けた不足・空欄の判定数と補正済みの判定数、国土地理院経由の印を記録します。
 - 都道府県と国土地理院の配布ファイルは除きます。`report-index.json` に除外した項目の確認時刻も残すため、古い実行の保存が遅れても以前の指摘は復活しません。
+
+### 記録のテーブル
+
+open_data_coverage のビルドは、`municipal-observations` ブランチの `runs/` をすべて読み、次のテーブルにします（`municipalities/observation_tables.py`）。過去の確認も残し、自治体と項目ごとの最新の確認に `is_latest` を付けます。ブランチがまだない場合は空のテーブルになります。ほかの理由で読めない場合はビルドを止め、公開中のバージョンを残します。
+
+- `coverage.observations`: 1 行が 1 回の確認。探索（`discovery`）、取得（`download`）、整形（`shaping`）、照合（`quality`）の結果を分けて持ち、途中で終わった理由と原因の区分（公開されたファイル、Queria、判定できない）を付けます
+- `coverage.preprocessing`: 必要になった前処理。配布先ごとの読み方の指定と、行の補正
+- `coverage.findings`: 定義書との違いと、公開と更新の確認項目
+- `coverage.observation_codes`: 上のテーブルのコードの意味。`observation_codes.yml` で編集します
+
+手元の記録で確認するときは、環境変数 `OBSERVATIONS_ARCHIVE` に `runs/` を含む tar.gz の URL（`file://` も可）を指定します。
 
 ### 公開と更新の確認
 

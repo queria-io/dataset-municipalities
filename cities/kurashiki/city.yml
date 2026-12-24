@@ -1,0 +1,19 @@
+# 倉敷市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別・年齢階級別の人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は倉敷市の「町名別5歳区切り人口（3ヵ月ごと更新）」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by town and age group, at the point nearest to January 1 of each year and at the latest point. The source is "Population by Town and Five-Year Age Group (updated every three months)" of Kurashiki City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 町名別5歳区切り人口（3ヵ月ごと更新）（倉敷市）
+  url: https://www.city.kurashiki.okayama.jp/cityinfo/statistics/1002688/1012466/index.html
+update_frequency: quarterly
+schemas:
+- name: stats
+  title: 世帯と人口

@@ -219,6 +219,18 @@ def judge_parcel_parts(item: dict, source: catalog.Source, publisher: str, layou
     return judge.Result(issues, [c["name"] for c in item["columns"]], rows)
 
 
+def filter_source_rows(rows: list[list[str]], rule: dict) -> list[list[str]]:
+    """Select one municipality from a shared file before assigning municipal keys."""
+    column, value = rule["column"], rule["value"]
+    if not column or not value or not rows or rows[0].count(column) != 1:
+        raise ValueError("Expected one municipality column in the shared file header")
+    index = rows[0].index(column)
+    selected = [row for row in rows[1:] if len(row) > index and row[index] == value]
+    if not selected:
+        raise ValueError("No matching municipality in the shared file")
+    return [rows[0], *selected]
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -314,7 +326,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
                 raise ValueError("No parcel rows in the configured file")
             return source, result
         except Exception as e:
-            if entry or layout.get("point_layer") or layout.get("town_chiban_separator"):
+            if (entry or layout.get("point_layer") or layout.get("town_chiban_separator")
+                    or catalog.refuses(m.get("portal", ""), e)):
                 # A broken configured source must not replace the published parcel table.
                 log.error("%s: %s not read (%s)", item["id"], source.url, e)
                 raise
@@ -330,33 +343,42 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
-        sheet = entry.get("sheet")
         if "care_addresses" in entry:
             table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
+        elif source.format == "HTML":
+            table = read.read(data, source.format, html_header=entry["html_header"])
+        elif "delimiter" in entry:
+            table = read.read(data, source.format, delimiter=entry["delimiter"])
+        elif sheet := entry.get("sheet"):
+            table = read.read(data, source.format, sheet=sheet)
         else:
-            table = read.read(data, source.format, sheet=sheet) if sheet else read.read(data, source.format)
+            table = read.read(data, source.format)
         if "layout" in entry:
             table = read.Table(hokkaido_tables.select(table.rows, entry["layout"]), table.encoding)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
+        if catalog.refuses(m.get("portal", ""), e):
+            raise  # Every other file would be refused too. The published version is kept
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (gsi_source and m["lg_code"] in listed) or "care_addresses" in entry or "layout" in entry:
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+                or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
+    rows = filter_source_rows(table.rows, entry["row_filter"]) if "row_filter" in entry else table.rows
     # A configured source can refine its own columns without affecting other sources.
     observations.stage("normalize")
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    header_at = judge.find_header(table.rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
-    rows = ownership.select_rows(m["lg_code"], table.rows, header_at, aliases, require_match=mismatched_file)
-    if rows is not table.rows:
-        log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(rows), len(table.rows))
-        if not rows:
+    header_at = judge.find_header(rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
+    selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases, require_match=mismatched_file)
+    if selected is not rows:
+        log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(selected), len(rows))
+        if not selected:
             observations.reject_publisher()
             return None, None
     elif files is not None:
@@ -365,8 +387,14 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         files[item["id"]] = ReadFile(source.format, data, rows)
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
-    result = judge.judge(item, item["columns"], aliases, rows, m["lg_code"], source.modified, today,
+    result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
+    if "row_filter" in entry and not result.rows:
+        raise ValueError("No standard rows after filtering the shared file")
+    if "delimiter" in entry and not result.rows:
+        raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
+    if source.format == "HTML" and not result.rows:
+        raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
@@ -418,8 +446,9 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     if not m["portal"]:
         return None
     orgs = m["portal_organization"].split("|")
-    # Several organizations: the catalog is searched once and the packages kept by publisher
-    packages = (catalog.packages(m["portal"], orgs[0], item) if len(orgs) == 1 else
+    # Several organizations: CKAN lists them together; the others are searched once and the packages kept by publisher
+    together = len(orgs) == 1 or catalog.kind(m["portal"]) == "ckan"
+    packages = (catalog.packages(m["portal"], m["portal_organization"], item) if together else
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
     offered = [p for p in packages if p.resources]
     scoped = [p for p in offered if not orgs[0] or not p.organization or p.organization in orgs]
@@ -511,6 +540,16 @@ def check_disappeared(con, checks):
         check.emit("operations_comparison", operations=operations)
 
 
+def previous_sources(con, checks) -> set[str]:
+    """The items whose file the last build had. A file since known to be another publisher's is left out:
+    keeping the last build for it would keep the wrong rows."""
+    return {item for item, url, count in con.execute(
+                'SELECT s.item, s.url, c."rows" FROM previous.checks.source AS s '
+                "LEFT JOIN previous.checks.coverage AS c USING (item)").fetchall()
+            if item not in checks
+            or not rejected_sources.misassigned(checks[item].code, item, url, int(count or 0))}
+
+
 def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = False,
                        checks: dict[str, observations.Check] | None = None) -> set[str] | None:
     """Compare IDs and operational signals before dbt replaces the ODS tables."""
@@ -577,7 +616,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
 
         if read_sources:
             try:
-                return {row[0] for row in con.execute("SELECT item FROM previous.checks.source").fetchall()}
+                return previous_sources(con, checks or {})
             except duckdb.Error as error:
                 log.warning("%s: previous sources unknown (%s)", dataset, error)
         return None
@@ -606,6 +645,14 @@ def source_state(results: list, previous: set[str] | None) -> str | None:
     if previous is None or not previous.issubset(attempted):
         return "partial"
     return "checked" if complete else "partial"
+
+
+def require_sources(dataset: str, results: list, previous: set[str] | None) -> None:
+    """Stop when no file is found for a city whose last build had some. A catalog that does not answer
+    looks the same as one without files, and building would replace the published rows with nothing."""
+    if previous and all(source is None for _, source, _ in results):
+        raise SystemExit(f"{dataset}: no file found, but the last build had {len(previous)}. "
+                         "The published version is kept")
 
 
 def report_sources(helper: Path, state: str | None) -> None:
@@ -687,9 +734,10 @@ def main() -> None:
     log.info("%s: comparing source IDs with the previous build", dataset)
     helper = ROOT / "shared/scripts/dataset_event.py"
     observe = os.environ.get("GITHUB_ACTIONS") == "true" and helper.is_file()
-    previous = audit_previous_ids(dataset, results, read_sources=observe, checks=checks)
+    previous = audit_previous_ids(dataset, results, read_sources=True, checks=checks)
     if observe:
         report_sources(helper, source_state(results, previous))
+    require_sources(dataset, results, previous)
     write_tables(m, results)
     log.info("%s: copying municipal notices", dataset)
     copy_notices(m["lg_code"])

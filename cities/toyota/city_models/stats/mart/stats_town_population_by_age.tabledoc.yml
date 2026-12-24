@@ -9,14 +9,14 @@ description:
     - 原典に全市・地区・町の合計の行は無いので、合計の行はありません。全市と地区の合計は、`town_population` の `row_type` が `市`・`地区` の行と同じです。時点ごとの町丁字の総数の和が全市の行と、時点・地区ごとの和が地区の行と一致します
     - 行は、町丁字別の世帯数と人口（`town_population`）の、丁目・字・町名のみの行と、それらを持たない町の行です。`row_type`、`street_address` と行の順は、同じ時点の `town_population` と同じで、各行の総数・男・女も一致します。人口が 0 の町丁字も行があります
     - `age_group` は `総数`、`0歳` から `99歳`、`100歳以上` です。総数の行は `age_from` と `age_to` が NULL、`100歳以上` は `age_from` 100・`age_to` NULL、1 歳ごとの行は `age_from` と `age_to` が同じ値です。階級は全時点で同じです。`100歳以上` は、原典の 100〜119 歳と 120 歳以上の列の和です。原典に年齢不詳の列はありません。男女計は `population_total`、男は `population_male`、女は `population_female` です。1 歳ごとの和が総数と一致します。原典に秘匿はありません
-    - 町丁字の名前は、空白を除き、数字を半角にそろえています。外字の名前の一部と、2026 年 12 月 1 日の時点の 1 つの名前の違いは直してあります（README に対象と件数があります）
+    - 町丁字の名前は、空白を除き、数字を半角にそろえています。名前の外字と、小原地区の町丁字 1 つの名前の誤りは直してあります。最新の時点のファイルに直せない原典の誤りがあるときは、ひとつ前の時点が最新です（README に決まりがあります）
   en: |-
     The "Population by Age and Town (by single year)" published by Toyota City. It has the population by sex and single year of age (age at the reference date) of each town and subarea, from June 2013 to the latest point (the point nearest to January 1 of each year, and the latest point). Each row is the total or one age of one town or subarea at one point in time, with the URL of the source file. The source page does not state the basis (the resident register) or whether foreign nationals are included, and neither is confirmed.
 
     - The source has no total rows of the city, districts or towns, so there are none. The city and district totals are the rows of `town_population` whose `row_type` is `市` and `地区`. For every point, the sum of the 総数 of the towns and subareas equals the city row, and for every point and district it equals the district row
     - The rows are the chome, aza and town-name-only rows of `town_population`, and the town rows that have none of them. `row_type`, `street_address` and the order are the same as in `town_population` at the same point, and the total, male and female of each row are equal. The towns and subareas with no population also have rows
     - `age_group` is `総数`, `0歳` to `99歳`, and `100歳以上`. The 総数 row has NULL `age_from` and `age_to`, `100歳以上` has `age_from` 100 and NULL `age_to`, and a single-year row has the same `age_from` and `age_to`. The groups are the same at every point. `100歳以上` is the sum of the columns of 100 to 119 years and 120 years and over of the source. The source has no unknown-age column. `population_total` is the population of both sexes, `population_male` is male and `population_female` is female. The single-year values add up to the 総数. There is no suppression in the source
-    - Spaces are removed and digits are half-width in names. Some names with private-use characters, and one differing name at December 1, 2026, have been corrected (the README has the targets and counts)
+    - Spaces are removed and digits are half-width in names. Private-use characters in names, and a wrong name of one subarea in the Obara district, have been corrected. If the files of the latest point have a source error that cannot be corrected, the previous point is used as the latest (the README has the rules)
 topics:
   - 愛知県
   - 豊田市

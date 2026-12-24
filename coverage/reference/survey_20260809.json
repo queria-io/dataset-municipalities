@@ -1,0 +1,1723 @@
+{
+  "checkedAt": "2026-08-09",
+  "deadUrls": [
+    "http://aac-omap.com/ygmapdoc/?report_id=44",
+    "http://chikushino.bodik.jp",
+    "http://data.city.amagasaki.hyogo.jp/",
+    "http://dataset.city.shizuoka.jp/",
+    "http://hisayama.bodik.jp",
+    "http://hyakugo.kyoto.jp/",
+    "http://itoshima.bodik.jp",
+    "http://kasuga.bodik.jp",
+    "http://kimotsuki.bodik.jp/",
+    "http://koga.bodik.jp",
+    "http://mob.tpj.co.jp/",
+    "http://mob.tpj.co.jp/ckan/organization/kumano",
+    "http://odcs.bodik.jp/352021/",
+    "http://onojo.bodik.jp",
+    "http://open-data.pref.hyogo.lg.jp/",
+    "http://open-data.pref.shizuoka.jp/higashiizu-town/",
+    "http://opendata-portal.city.kaga.ishikawa.jp/www/index.html",
+    "http://opendata-portal.metro.tokyo.jp/www/index.html",
+    "http://opendata.pref.toyama.jp/",
+    "http://opendata.town.aichi-higashiura.lg.jp/",
+    "http://sasaguri.bodik.jp",
+    "http://shichinoheprd0101.powercms.hosting/gyosei/zaisei/kaikaku/post-269.html",
+    "http://shingu.bodik.jp",
+    "http://sue.bodik.jp",
+    "http://tagawa.bodik.jp/",
+    "http://town.nagawa.nagano.jp/life/2020031900016/",
+    "http://www.city.eniwa.hokkaido.jp/soshikikarasagasu/soumubu/somuka/15024.html",
+    "http://www.city.etajima.hiroshima.jp/cms/articles/show/4457",
+    "http://www.city.fussa.tokyo.jp/municipal/outline/opendata/1005584.html",
+    "http://www.city.iruma.saitama.jp/shisei/jyohokoukai/1008616.html",
+    "http://www.city.izumisano.lg.jp/kakuka/koushitsu/seisaku/menu/1616547203916.html",
+    "http://www.city.kainan.lg.jp/business/1411525750773.html",
+    "http://www.city.kamo.niigata.jp/section/joho/opendata/",
+    "http://www.city.kisarazu.lg.jp/14,45452,50,305.html",
+    "http://www.city.kitakyushu.lg.jp/shisei/15300028.html",
+    "http://www.city.kitamoto.saitama.jp/opendata/",
+    "http://www.city.kobe.lg.jp/information/opendata/index.html",
+    "http://www.city.kokubunji.tokyo.jp/shisei/torikumi/1018253.html",
+    "http://www.city.komaki.aichi.jp/admin/jigyousha/opendata/13529.html",
+    "http://www.city.kounosu.saitama.jp/opendata/",
+    "http://www.city.kumamoto.jp/hpkiji/pub/List.aspx?c_id=5&class_set_id=2&class_id=2032",
+    "http://www.city.mutsu.lg.jp/index.cfm/13,84624,13,286,html",
+    "http://www.city.nakama.lg.jp/gyose/opendata/opendata.html",
+    "http://www.city.nisshin.lg.jp/seisaku/opendata/index.html",
+    "http://www.city.nonoichi.lg.jp/hisyo/opendata/opendata_top.html",
+    "http://www.city.okaya.lg.jp/site/opendata/",
+    "http://www.city.ome.tokyo.jp/shisei/opendata/top.html",
+    "http://www.city.otaru.lg.jp/sisei_tokei/kojin_joho/open_deta/",
+    "http://www.city.saku.nagano.jp/shisei/profile/opendata.html",
+    "http://www.city.sanda.lg.jp/shiseijouhou/sonohoka/opendata/datateikyo.html",
+    "http://www.city.sano.lg.jp/open/index.html",
+    "http://www.city.shimonoseki.lg.jp/www/contents/1526946685418/index.html",
+    "http://www.city.shimotsuke.lg.jp/0017/info-0000006947-4.html",
+    "http://www.city.shinagawa.tokyo.jp/hp/menu000024200/hpg000024168.htm",
+    "http://www.city.takatsuki.osaka.jp/kakuka/soumu/itseisak/gyomuannai/opendata/opendata.html",
+    "http://www.city.tama.lg.jp/opendata.html",
+    "http://www.city.tomigusuku.okinawa.jp/municipal_government/4338",
+    "http://www.city.tosu.lg.jp/Category5-19-0.htm",
+    "http://www.city.tottori.lg.jp/www/contents/1484885510512/index.html",
+    "http://www.city.tsuruga.lg.jp/about_city/tokei_nenpo/opendata.html",
+    "http://www.city.ube.yamaguchi.jp/shisei/keikaku/jouhoudenshi/opendata/",
+    "http://www.city.urasoe.lg.jp/categories/kubun/open_data/",
+    "http://www.city.wako.lg.jp/home/shisei/_5745/_13903.html",
+    "http://www.city.yame.fukuoka.jp/shisei/1583996014794.html",
+    "http://www.city.yukuhashi.fukuoka.jp/doc/2021020400036/",
+    "http://www.e-hokuei.net/item/14079.htm",
+    "http://www.hodatsushimizu.jp/kurashi/info/detail.jsp?id=6961",
+    "http://www.minamiaiki.jp/jyosei-kurashi.htm",
+    "http://www.nishimeya.jp/sonsei/toukei/opendate/post-99.html",
+    "http://www.open-governmentdata.org/fukuoka-city/",
+    "http://www.pref.ehime.jp/opendata/index.html",
+    "http://www.sonogi.jp/open-date.html",
+    "http://www.town.anan.nagano.jp/tyosei/cat6/001971.html",
+    "http://www.town.hayama.lg.jp/chousei/outline/opendata.html",
+    "http://www.town.hirokawa.fukuoka.jp/departmentTop/node_64/node_65/gyousei/node_22528",
+    "http://www.town.kawanehon.shizuoka.jp/chosei/10/2/1674.html",
+    "http://www.town.kimobetsu.hokkaido.jp/soshiki_shigoto/somuka/soumu_kikaku/2018-1207-1309-133.html",
+    "http://www.town.miyako.lg.jp/gyouseikeiei/koho/opendate.html",
+    "http://www.town.nakadomari.lg.jp/index.cfm/8,14119,11,html",
+    "http://www.town.oiso.kanagawa.jp/soshiki/seisaku/seisaku/tantou/kouhou/11460.html",
+    "http://www.town.onga.lg.jp/machi_navi/tokei_data/opendate/index.html",
+    "http://www.town.owani.lg.jp/index.cfm/9,0,86,200,html",
+    "http://www.town.tajiri.osaka.jp/kakuka/soumu/somu/info/1616558974668.html",
+    "http://www.town.tateshina.nagano.jp/0000001341.html",
+    "http://www.town.yakumo.lg.jp/modules/jigyo/category0080.html",
+    "http://www.urugi.jp/g/shiryou/post-5.html",
+    "http://www.vill.minamidaito.okinawa.jp/opendata.html",
+    "http://www.vill.ooshika.nagano.jp/2020/02/18/opendata/",
+    "http://www2.wagmap.jp/suginami/top/opendata.asp",
+    "http://www4.city.kanazawa.lg.jp/11010/opendata/",
+    "https://data.city.mihara.hiroshima.jp/",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40060",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40070",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40080",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40100",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40110",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40140",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40170",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40200",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40220",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40280",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40290",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40300",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40310",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40320",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40340",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40350",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40390",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40410",
+    "https://data.gifu-opendata.pref.gifu.lg.jp/organization/40420",
+    "https://hinan.gsi.go.jp/hinanjocjp/defaultFtpData/csv/17386.csv",
+    "https://hinan.gsi.go.jp/hinanjocjp/defaultFtpData/csv/24543.csv",
+    "https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html",
+    "https://kimotsuki-town.jp/soshiki/ict/3722.html",
+    "https://nomi.podcloud.jp/ja",
+    "https://www.akitakata.jp/ja/shisei/section/jouhoukanri/opendata/",
+    "https://www.city.aira.lg.jp/densan/opendata/opendata.html",
+    "https://www.city.akishima.lg.jp/s022/030/030/opendata.html",
+    "https://www.city.asakura.lg.jp/www/contents/1673311195664/index.html",
+    "https://www.city.bungotakada.oita.jp/page/page_06256.html",
+    "https://www.city.chikuma.lg.jp/docs/2021030900038/",
+    "https://www.city.choshi.chiba.jp/sisei/open_data/index.html",
+    "https://www.city.fukushima-date.lg.jp/soshiki/3/39641.html",
+    "https://www.city.iizuka.lg.jp/jyohoseisaku/jyouhousenryaku4.html",
+    "https://www.city.iki.nagasaki.jp/soshiki/jyouhoukanrika/ikiopendata.html",
+    "https://www.city.isahaya.nagasaki.jp/post05/82468.html",
+    "https://www.city.isumi.lg.jp/soshikikarasagasu/kikikanrika/johokikikanrihan/1750.html",
+    "https://www.city.ito.shizuoka.jp/gyosei/shiseijoho/itoshinotorikumi/opendata/3938.html",
+    "https://www.city.iwamizawa.hokkaido.jp/content/detail/3159292/",
+    "https://www.city.iwata.shizuoka.jp/shisei/opendata.php",
+    "https://www.city.kashihara.nara.jp/article?id=5dd4f2b365909e70ea27fa56",
+    "https://www.city.komatsu.lg.jp/soshiki/ICTkaikaku/8086.html",
+    "https://www.city.midori.gunma.jp/www/contents/1638945221034/index.html",
+    "https://www.city.mishima.shizuoka.jp/ipn017227.html",
+    "https://www.city.nagakute.lg.jp/jyouhou/opendata.html",
+    "https://www.city.saikai.nagasaki.jp/shisei/joho/5750.html",
+    "https://www.city.shiga-konan.lg.jp/soshiki/somu/gyouzaisei/ict/26721.html",
+    "https://www.city.shimabara.lg.jp/page17443.html",
+    "https://www.city.shimada.shizuoka.jp/jouhou/opendata.html",
+    "https://www.city.shiojiri.lg.jp/gyosei/shisaku/johoka/kk144020150928.html",
+    "https://www.city.shiroi.chiba.jp/soshiki/somu/s06/som001/som010/8319.html",
+    "https://www.city.soo.kagoshima.jp/news/2020/2020-0331-1348-10.html",
+    "https://www.city.tamura.lg.jp/soshiki/3/opendata.html",
+    "https://www.city.toba.mie.jp/soshiki/koho_joho/gyomu/gaiyo/tokei/1407.html",
+    "https://www.city.uwajima.ehime.jp/soshiki/3/opendata.html",
+    "https://www.city.yabu.hyogo.jp/gyosei/koho/7815.html",
+    "https://www.maoi-net.jp/shokai/gaiyo/opendata.html",
+    "https://www.open-governmentdata.org/kasuya-town/",
+    "https://www.opendata-kakogawa.jp/",
+    "https://www.pref.kochi.lg.jp/opendata/docs/",
+    "https://www.pref.kochi.lg.jp/opendata/docs/bosai_anzen_machizukuri/",
+    "https://www.pref.wakayama.lg.jp/prefg/020400/opendata/d00207954.html",
+    "https://www.shibetsutown.jp/gyosei/opendata/",
+    "https://www.toukei.pref.gunma.jp/index.html",
+    "https://www.town-kyogoku.jp/choseijyouhou/sonota/opendata/",
+    "https://www.town.inawashiro.fukushima.jp/cb/hpc/Article-16715.html",
+    "https://www.town.kagoshima-osaki.lg.jp/so_densan/opendate.html",
+    "https://www.town.kamiyama.lg.jp/office/soumu/info/2021/03/post-117.html",
+    "https://www.town.koori.fukushima.jp/soshiki/seisaku/2_1/8191.html",
+    "https://www.town.mikata-kami.lg.jp/www/contents/1611316301933/index.html",
+    "https://www.town.miyota.nagano.jp/category/miyotaopendata/150542.html",
+    "https://www.town.nagasu.lg.jp/soshiki/machizukuri/ict/177062548024049/",
+    "https://www.town.nagomi.lg.jp/hpkiji/pub/Detail.aspx?c_id=3&id=4423",
+    "https://www.town.nakanojo.gunma.jp/~info/2-kikakuseisaku/opendata/opendata_top.html",
+    "https://www.town.ogawa.saitama.jp/0000004304.html",
+    "https://www.town.ooma.lg.jp/life/news/1604",
+    "https://www.town.ozu.kumamoto.jp/kiji00310520/index.html",
+    "https://www.town.sakuho.nagano.jp/oshirase/kakuka/sogoseisakuka/sogoseisakuka_1914.html",
+    "https://www.town.shika.lg.jp/jouhou/contents/shikatown-opendata-Library.html",
+    "https://www.town.tateyama.toyama.jp/soshikikarasagasu/kikakuseisakuka/johokanrigakari/1/1/3577.html",
+    "https://www.town.utazu.lg.jp/chosei/chosei/joho-kokai/opendata/",
+    "https://www.town.yoshioka.gunma.jp/chousei/toukei/post_77.html",
+    "https://www.vill.minamiminowa.lg.jp/soshiki/chiiki/opendate.html",
+    "https://www.vill.nakagusuku.okinawa.jp/detail.jsp?id=52876&menuid=11514&funcid=1#opendata",
+    "https://www.vill.yomitan.okinawa.jp/sections/finance2/post-2155.html"
+  ],
+  "unverifiableUrls": [
+    "http://www.city.okazaki.lg.jp/1550/1553/208000/p015630.html",
+    "http://www.city.takarazuka.hyogo.jp/1014984/index.html",
+    "http://www.pref.kanagawa.jp/docs/b8k/cnt/f534212/",
+    "http://www.town.hachijo.tokyo.jp/kakuka/kikaku_zaisei/kizai_opendata.html",
+    "http://www.town.takamori.kumamoto.jp/chosha/seisaku/2021/02/post-257.html",
+    "https://catalog.data.metro.tokyo.lg.jp/dataset?_organization_limit=0&organization=t132110",
+    "https://catalog.data.metro.tokyo.lg.jp/dataset?_organization_limit=0&organization=t132152",
+    "https://catalog.data.metro.tokyo.lg.jp/organization/t133035",
+    "https://catalog.data.metro.tokyo.lg.jp/organization/t133051",
+    "https://catalog.data.metro.tokyo.lg.jp/organization/t133621",
+    "https://catalog.data.metro.tokyo.lg.jp/organization/t133639",
+    "https://catalog.data.metro.tokyo.lg.jp/organization/t134023",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E3%81%82%E3%81%8D%E3%82%8B%E9%87%8E%E5%B8%82",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%8C%97%E5%8C%BA",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%A4%A7%E7%94%B0%E5%8C%BA",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E5%B0%8F%E9%87%91%E4%BA%95%E5%B8%82",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E6%9D%B1%E5%A4%A7%E5%92%8C%E5%B8%82",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E7%8B%9B%E6%B1%9F%E5%B8%82",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%91%9B%E9%A3%BE%E5%8C%BA",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%A5%BF%E6%9D%B1%E4%BA%AC%E5%B8%82",
+    "https://catalog.data.metro.tokyo.lg.jp/search/??size=10&organizations=%E8%AA%BF%E5%B8%83%E5%B8%82",
+    "https://www.data4citizen.jp"
+  ],
+  "found": [
+    {
+      "code": "012025",
+      "url": "https://data.bodik.jp/organization/012025",
+      "name": "函館市 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "町別5歳階級別人口表 (CSV), 年齢別人口表 (CSV), オープンデータマップ用データセット (GeoJSON)"
+    },
+    {
+      "code": "016012",
+      "url": "https://www.harp.lg.jp/opendata/dataset/search/?s%5Barea_id%5D=122",
+      "name": "北海道オープンデータプラットフォーム データセット検索 (日高町で絞り込み)",
+      "sampleFiles": "データセット3件 (医療機関一覧 / 介護サービス事業所一覧 / 指定緊急避難場所・避難所一覧) と一括ダウンロードリンク"
+    },
+    {
+      "code": "032093",
+      "url": "https://www.geospatial.jp/ckan/organization/iwate-0232093",
+      "name": "G空間情報センター 一関市",
+      "sampleFiles": "0232093_岩手県_一関市_歯科診療所 (CSV)、0232093_岩手県_一関市_福祉施設 (CSV)、0232093_岩手県_一関市_児童館 (CSV) ほか計38データセット"
+    },
+    {
+      "code": "063665",
+      "url": "https://www.vill.sakegawa.yamagata.jp/government/jigyo-keikaku/1247",
+      "name": "オープンデータ（鮭川村）",
+      "sampleFiles": "AED設置個所一覧 (CSV 3kB)、オープンデータ利用規約 (PDF)"
+    },
+    {
+      "code": "072079",
+      "url": "https://data.bodik.jp/organization/072079",
+      "name": "須賀川市 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "子育て(オープンデータ) (XLSX), 交流(オープンデータ) (XLSX), CSV 20件・XLSX 51件のリソース"
+    },
+    {
+      "code": "092045",
+      "url": "https://www.city.sano.lg.jp/kurashi_gyosei/shiseijoho_nyusatsu/tokei_johokokai/1/index.html",
+      "name": "オープンデータ／佐野市",
+      "sampleFiles": "260804_all.csv（オープンデータ一覧, CSV 21.9KB）"
+    },
+    {
+      "code": "092169",
+      "url": "https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html",
+      "name": "下野市オープンデータライブラリ",
+      "sampleFiles": "manage/contents/upload/6062a5cbd09b9.csv（AED設置場所一覧）, manage/contents/upload/69f2c346c4554.zip（地番図データ shapefile）"
+    },
+    {
+      "code": "120006",
+      "url": "https://opendata.pref.chiba.lg.jp/",
+      "name": "千葉県オープンデータサイト",
+      "sampleFiles": "【千葉県】食品営業許可施設一覧, 【千葉県】環境衛生関係施設一覧, 【千葉県】調達情報"
+    },
+    {
+      "code": "122327",
+      "url": "https://www.city.shiroi.chiba.jp/shisei/joho/j01/8480.html",
+      "name": "白井市のオープンデータ／白井市",
+      "sampleFiles": "122327_population.csv, 122327_evacuation_space.csv, 122327_aed.csv"
+    },
+    {
+      "code": "131105",
+      "url": "https://data.bodik.jp/organization/131105",
+      "name": "目黒区 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "【最新】町丁別・年齢別・男女別人口および町丁別世帯数 (XLS系), 公表情報 (CSV), 位置情報タグ付きデータ 28件"
+    },
+    {
+      "code": "132241",
+      "url": "https://www.city.tama.lg.jp/opendata/index.html",
+      "name": "オープンデータ｜多摩市公式ホームページ",
+      "sampleFiles": ""
+    },
+    {
+      "code": "133612",
+      "url": "https://catalog.data.metro.tokyo.lg.jp/organization/t133612",
+      "name": "東京都オープンデータカタログサイト 大島町",
+      "sampleFiles": "133612_oshimamachi_sportsfacilities.csv、公立図書館情報(CSV)"
+    },
+    {
+      "code": "133817",
+      "url": "https://catalog.data.metro.tokyo.lg.jp/organization/t133817",
+      "name": "東京都オープンデータカタログサイト 三宅村",
+      "sampleFiles": "133817_miyakemura_sportsfacilities.csv、ゴミの分別方法一覧(CSV)、ゴミの分類区分(CSV)"
+    },
+    {
+      "code": "133825",
+      "url": "https://catalog.data.metro.tokyo.lg.jp/organization/t133825",
+      "name": "東京都オープンデータカタログサイト 御蔵島村",
+      "sampleFiles": "133825_mikurajimamura_madoguchi.csv、区市町村シンボル一覧(CSV)、組織情報一覧(CSV)"
+    },
+    {
+      "code": "134210",
+      "url": "https://catalog.data.metro.tokyo.lg.jp/organization/t134210",
+      "name": "東京都オープンデータカタログサイト 小笠原村",
+      "sampleFiles": "134210_ogasawaramura_sportsfacilities.csv、公立図書館情報(CSV)、都市公園・都立公園一覧(CSV)"
+    },
+    {
+      "code": "143413",
+      "url": "https://www.town.oiso.kanagawa.jp/soshiki/seisaku/seisaku/tantou/dx/11460.html",
+      "name": "大磯町オープンデータ／大磯町ホームページ",
+      "sampleFiles": "143413_aed_open_2025121092722.csv, 143413_evacuation_space_open_2026010690521.csv, 143413_public_facility_open_2025121093051.csv"
+    },
+    {
+      "code": "160008",
+      "url": "https://ckan.tdcp.pref.toyama.jp/dataset/",
+      "name": "富山データ連携基盤 データセット一覧 (CKAN)",
+      "sampleFiles": "降積雪量データ / 県・河川水位データ / ダム諸量データ / 富山県観光ウェブアンケートデータ / 食品製造・販売、飲食店、喫茶店一覧（フォーマットは CSV / PDF / ZIP）"
+    },
+    {
+      "code": "162051",
+      "url": "https://data.bodik.jp/organization/162051",
+      "name": "氷見市 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "氷見市統計 (XLS/XLSX), オープンデータマップ用データセット (GeoJSON), ひみしりつはくぶつかんナイトミュージアム"
+    },
+    {
+      "code": "172031",
+      "url": "https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17203",
+      "name": "いしかわオープンデータカタログ",
+      "sampleFiles": "15_こども食堂一覧 (CSV) / 14_消防水利施設一覧 (CSV) / 03_指定緊急避難場所一覧 (CSV)"
+    },
+    {
+      "code": "172065",
+      "url": "https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17206",
+      "name": "いしかわオープンデータカタログ",
+      "sampleFiles": "温泉の分析情報 (CSV) / 救急事案件数 (CSV・JSON・RDF)"
+    },
+    {
+      "code": "173843",
+      "url": "https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17384",
+      "name": "いしかわオープンデータカタログ",
+      "sampleFiles": "地域・年齢別人口 (CSV) / 子育て施設一覧 (CSV) / 公衆無線LANアクセスポイント一覧 (CSV)"
+    },
+    {
+      "code": "173860",
+      "url": "https://ckan.opendata.pref.ishikawa.lg.jp/organization/ishikawa17386",
+      "name": "いしかわオープンデータカタログ",
+      "sampleFiles": "地域・年齢別人口 (XLSX) / 公衆無線LANアクセスポイント一覧 (CSV) / 公共施設一覧 (CSV)"
+    },
+    {
+      "code": "192139",
+      "url": "https://www.city.koshu.yamanashi.jp/docs/2019103000082/",
+      "name": "甲州市の統計情報",
+      "sampleFiles": "1-1shimin.xlsx(位置及び面積)、2-2shimin.xlsx(年齢5歳階級男女別人口)、14-1zaisei.xlsx(財政) ほか約120本"
+    },
+    {
+      "code": "193640",
+      "url": "https://www.town.hayakawa.yamanashi.jp/town/2025-0613-1444-56.html",
+      "name": "早川町オープンデータライブラリ",
+      "sampleFiles": "Evacuation_shelter.xlsx(指定緊急避難場所一覧)、freewifiaplist.xlsx(公衆無線LANアクセスポイント一覧)"
+    },
+    {
+      "code": "200000",
+      "url": "https://data.bodik.jp/organization/200000",
+      "name": "長野県 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "長野県地域別将来推計人口（令和５年推計）, 土砂災害警戒区域 (ShapeFile/ZIP), 長野県内GTFSデータ"
+    },
+    {
+      "code": "202045",
+      "url": "https://data-okaya-city.opendata.arcgis.com/",
+      "name": "岡谷市 ArcGIS Open Data",
+      "sampleFiles": "(一覧が JS 描画のためファイル名は未確認。形式は Shape / CSV / KML / GeoJSON と市の案内ページに記載)"
+    },
+    {
+      "code": "202142",
+      "url": "https://data.bodik.jp/organization/202142",
+      "name": "茅野市 - 組織 - BODIK ODCS (CKAN)",
+      "sampleFiles": "地域・年齢別人口一覧（住民基本台帳人口） (CSV), AED設置場所一覧 (CSV), 防災ガイドマップ（洪水浸水想定区域） (GeoJSON)"
+    },
+    {
+      "code": "203238",
+      "url": "https://www.town.miyota.nagano.jp/category/data/150542.html",
+      "name": "御代田町オープンデータ",
+      "sampleFiles": "指定緊急避難場所一覧 124613.csv / 指定緊急避難場所・指定避難所一覧 124607.csv"
+    },
+    {
+      "code": "203246",
+      "url": "https://www.town.tateshina.nagano.jp/soshiki/kikaku/kikakushinko/745.html",
+      "name": "立科町オープンデータサイト",
+      "sampleFiles": "kinkyuhinanzyo.csv (指定緊急避難場所) / 2025101.zip (たてしなスマイル交通 GTFS)"
+    },
+    {
+      "code": "212067",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40060",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【中津川市】消防水利施設一覧 / 【中津川市】AED設置場所一覧 / 【中津川市】薬局一覧"
+    },
+    {
+      "code": "212075",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40070",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【美濃市】消防水利施設一覧 / 【美濃市】医療機関一覧 / 【美濃市】介護サービス事業所一覧"
+    },
+    {
+      "code": "212083",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40080",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【瑞浪市】AED設置場所一覧 / 【瑞浪市】医療機関一覧 / 【瑞浪市】薬局一覧"
+    },
+    {
+      "code": "212105",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40100",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【恵那市】AED設置場所一覧 / 【恵那市】公園一覧 / 【恵那市】小・中学校施設"
+    },
+    {
+      "code": "212113",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40110",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【美濃加茂市】消防水利施設一覧 / 【美濃加茂市】公園一覧 / 【美濃加茂市】医療機関一覧"
+    },
+    {
+      "code": "212148",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40140",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【可児市】AED設置場所一覧 / 【可児市】コミュニティバスGTFSデータ / 【可児市】子育て施設一覧"
+    },
+    {
+      "code": "212172",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40170",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【飛騨市】AED設置場所一覧 / 【飛騨市】公共施設 / 【飛騨市】指定福祉避難所"
+    },
+    {
+      "code": "212202",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40200",
+      "name": "岐阜県オープンデータカタログサイト",
+      "sampleFiles": "【下呂市】消防水利施設一覧 / 【下呂市】AED設置場所一覧 / 【下呂市】介護サービス事業所一覧"
+    },
+    {
+      "code": "213021",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40220",
+      "name": "岐阜県オープンデータカタログサイト（羽島郡岐南町）",
+      "sampleFiles": "【羽島郡岐南町】AED設置場所一覧 (XLSX/CSV) / 【羽島郡岐南町】医療機関一覧 (XLSX/CSV) / 【羽島郡岐南町】第9回都市計画基礎調査 (DOCX/ZIP)"
+    },
+    {
+      "code": "213829",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40280",
+      "name": "岐阜県オープンデータカタログサイト（安八郡輪之内町）",
+      "sampleFiles": "【安八郡輪之内町】AED設置場所一覧 (XLSX/CSV) / 【安八郡輪之内町】医療機関一覧 (XLSX/CSV) / 【安八郡輪之内町】第9回都市計画基礎調査"
+    },
+    {
+      "code": "213837",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40290",
+      "name": "岐阜県オープンデータカタログサイト（安八郡安八町）",
+      "sampleFiles": "【安八郡安八町】AED設置個所一覧 (XLSX/CSV) / 【安八郡安八町】薬局一覧 (XLSX/CSV) / 【安八郡安八町】公園一覧"
+    },
+    {
+      "code": "214019",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40300",
+      "name": "岐阜県オープンデータカタログサイト（揖斐郡揖斐川町）",
+      "sampleFiles": "【揖斐郡揖斐川町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡揖斐川町】小・中学校施設 (XLSX/CSV) / 【揖斐郡揖斐川町】医療機関一覧"
+    },
+    {
+      "code": "214035",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40310",
+      "name": "岐阜県オープンデータカタログサイト（揖斐郡大野町）",
+      "sampleFiles": "【揖斐郡大野町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡大野町】薬局一覧 (XLSX/CSV) / 【揖斐郡大野町】公園一覧"
+    },
+    {
+      "code": "214043",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40320",
+      "name": "岐阜県オープンデータカタログサイト（揖斐郡池田町）",
+      "sampleFiles": "【揖斐郡池田町】AED設置場所一覧 (XLSX/CSV) / 【揖斐郡池田町】年齢別人口 / 【揖斐郡池田町】第9回都市計画基礎調査"
+    },
+    {
+      "code": "215015",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40340",
+      "name": "岐阜県オープンデータカタログサイト（加茂郡坂祝町）",
+      "sampleFiles": "【加茂郡坂祝町】AED設置場所一覧 (XLSX) / 【加茂郡坂祝町】公共施設 (CSV) / 【加茂郡坂祝町】第9回都市計画基礎調査 (DOCX/ZIP/XLSX)"
+    },
+    {
+      "code": "215023",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40350",
+      "name": "岐阜県オープンデータカタログサイト（加茂郡富加町）",
+      "sampleFiles": "【加茂郡富加町】公共施設 (CSV) / 【加茂郡富加町】指定一般避難所 / 【加茂郡富加町】第9回都市計画基礎調査 (DOCX/ZIP/XLSX)"
+    },
+    {
+      "code": "215066",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40390",
+      "name": "岐阜県オープンデータカタログサイト（加茂郡白川町）",
+      "sampleFiles": "【加茂郡白川町】消防水利施設一覧 (XLSX/CSV) / 【加茂郡白川町】医療機関一覧 (XLSX/CSV) / 【白川町】ごみ収集日程表"
+    },
+    {
+      "code": "215210",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40410",
+      "name": "岐阜県オープンデータカタログサイト（可児郡御嵩町）",
+      "sampleFiles": "【可児郡御嵩町】消防水利施設一覧 (XLSX/CSV) / 【可児郡御嵩町】AED設置場所一覧 (XLSX/CSV) / 【可児郡御嵩町】医療機関一覧"
+    },
+    {
+      "code": "216046",
+      "url": "https://gifu-opendata.pref.gifu.lg.jp/organization/40420",
+      "name": "岐阜県オープンデータカタログサイト（大野郡白川村）",
+      "sampleFiles": "【大野郡白川村】公共施設 (CSV/XLSX) / 【大野郡白川村】指定一般避難所 (CSV/XLSX) / 【大野郡白川村】公園一覧"
+    },
+    {
+      "code": "221007",
+      "url": "https://data.bodik.jp/organization/221007",
+      "name": "静岡市（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "都市計画基本図・都市計画図 / 薬事関係台帳 (CSV) / 大気汚染常時監視データ (CSV・XLSX)"
+    },
+    {
+      "code": "223018",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/chiiki/shizuoka/kamo-higashiizu/",
+      "name": "静岡県オープンデータ（東伊豆町データカタログ）",
+      "sampleFiles": "AED設置箇所一覧 / 指定緊急避難場所一覧 / 地域・年齢別人口（いずれも CSV、2023-12 登録）"
+    },
+    {
+      "code": "230006",
+      "url": "https://www.pref.aichi.jp/opendata/",
+      "name": "愛知県オープンデータカタログ",
+      "sampleFiles": "（検索フォームのみでファイル直リンクは無し。データ形式ファセットに CSV/XLS/XLSX/ZIP 等）"
+    },
+    {
+      "code": "232190",
+      "url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html",
+      "name": "小牧市 オープンデータライブラリ",
+      "sampleFiles": "232190_population.csv（年齢別人口） / 公共施設一覧 CSV（49.9KB） / 都市公園一覧 CSV（8.1KB）"
+    },
+    {
+      "code": "232301",
+      "url": "https://www.city.nisshin.lg.jp/opendata/index.html",
+      "name": "日進市オープンデータポータルサイト",
+      "sampleFiles": "町別人口・世帯数(令和8年4月1日) / 小字別・年齢別・男女別人口(令和8年4月1日) / 学区別・年齢別人口(令和8年4月1日)"
+    },
+    {
+      "code": "232327",
+      "url": "https://www.e-aichi.jp/opendata_catalog/category/4-2-32-0-0-0-0-0-0-0.html",
+      "name": "eあいち オープンデータカタログ 自治体から探す - 愛西市",
+      "sampleFiles": "愛西市のＡＥＤ設置場所(Excel)、愛西市の人口移動・推移(PDF)"
+    },
+    {
+      "code": "232351",
+      "url": "https://www.e-aichi.jp/opendata_catalog/category/4-2-35-0-0-0-0-0-0-0.html",
+      "name": "eあいち オープンデータカタログ 自治体から探す - 弥富市",
+      "sampleFiles": "弥富市の学校一覧(CSV)、弥富市の介護事業所一覧(CSV)、弥富市の避難所、避難場所一覧(Excel)"
+    },
+    {
+      "code": "250007",
+      "url": "https://data.bodik.jp/organization/250007",
+      "name": "滋賀県（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "滋賀県 標準的なバス情報フォーマット（GTFS準拠） (ZIP) / 滋賀県 鳥獣保護区GISデータ / 滋賀県 自然公園区域GISデータ"
+    },
+    {
+      "code": "252085",
+      "url": "https://odcs.bodik.jp/252085/",
+      "name": "栗東市（BODIK ODCS オープンデータカタログ）",
+      "sampleFiles": "栗東市 地域・年齢別人口、栗東市 公共施設一覧、栗東市指定避難所一覧"
+    },
+    {
+      "code": "252107",
+      "url": "https://data.bodik.jp/organization/252107",
+      "name": "野洲市（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "野洲市子育て施設一覧 / 野洲市指定緊急避難場所一覧 / 野洲市公共施設一覧 (CSV・GeoJSON・XLSX)"
+    },
+    {
+      "code": "252115",
+      "url": "https://data.bodik.jp/organization/252115",
+      "name": "BODIK ODCS 湖南市",
+      "sampleFiles": "郵便 (CSV) / 保健福祉施設 / 保育園・幼稚園"
+    },
+    {
+      "code": "252140",
+      "url": "https://odcs.bodik.jp/252140/",
+      "name": "米原市（BODIK ODCS オープンデータカタログ）",
+      "sampleFiles": "令和7年_米原市統計書、公共施設一覧、AED設置場所"
+    },
+    {
+      "code": "272027",
+      "url": "https://data.bodik.jp/organization/272027",
+      "name": "岸和田市（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "町別人口・世帯数 (CSV) / イベント情報 (CSV) / 外国人国籍別人口 (CSV・XLSX)"
+    },
+    {
+      "code": "272078",
+      "url": "https://data.bodik.jp/organization/272078",
+      "name": "BODIK ODCS 高槻市",
+      "sampleFiles": "文化財施設 (CSV) / 文化財 / 子どもの予防接種（委託医療機関）"
+    },
+    {
+      "code": "272116",
+      "url": "https://data.bodik.jp/organization/272116",
+      "name": "茨木市（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "茨木市公衆無線LANアクセスポイント一覧（令和7年10月現在） / 茨木市町丁字別5歳階級別人口（令和6年10月31日現在） (CSV・JSON・RDF)"
+    },
+    {
+      "code": "272132",
+      "url": "https://data.bodik.jp/organization/272132",
+      "name": "BODIK ODCS 泉佐野市",
+      "sampleFiles": "【大阪府泉佐野市】国民健康保険 (CSV) / 【大阪府泉佐野市】警察 / 【大阪府泉佐野市】救急車出動状況"
+    },
+    {
+      "code": "272159",
+      "url": "https://data.bodik.jp/organization/272159",
+      "name": "寝屋川市（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "障がい事業所一覧 (CSV) / あん摩マッサージ指圧師・はり師・きゅう師、柔道整復師施設所一覧 (CSV) / 市民活動センターの利用者数等の推移 (CSV)"
+    },
+    {
+      "code": "273627",
+      "url": "https://data.bodik.jp/organization/273627",
+      "name": "BODIK ODCS 田尻町",
+      "sampleFiles": "男女別人口総数及び世帯総数（平成27年国勢調査） (CSV, GeoJSON)"
+    },
+    {
+      "code": "280003",
+      "url": "https://data.bodik.jp/organization/280003",
+      "name": "兵庫県（BODIK オープンデータカタログサイト）",
+      "sampleFiles": "河川水位データ_兵庫県 / ダム諸量データ_兵庫県 / 雨量データ_兵庫県 (CSV・GeoJSON・XLSX)"
+    },
+    {
+      "code": "282022",
+      "url": "https://www.city.amagasaki.hyogo.jp/opendata/",
+      "name": "尼崎市オープンデータカタログサイト",
+      "sampleFiles": "個別ファイル名は本ページ上に無し（検索 CGI 経由で配信）"
+    },
+    {
+      "code": "282103",
+      "url": "https://opendata-api-kakogawa.jp/odp/",
+      "name": "加古川市オープンデータカタログサイト",
+      "sampleFiles": "加古川市地形図（白地図）データ (/ckan/dataset/basemap) / AED設置施設 (/ckan/dataset/aedfacilities) / 令和５年度版加古川市統計書"
+    },
+    {
+      "code": "282171",
+      "url": "https://www.city.kawanishi.hyogo.jp/opendata/index.html",
+      "name": "川西市オープンデータ",
+      "sampleFiles": "配水池の概要と建築年度 / 配水管など延長・弁栓数 / 指定給水装置工事事業者一覧（いずれもデータページ、拡張子は未確認）"
+    },
+    {
+      "code": "282197",
+      "url": "https://data.bodik.jp/organization/282197",
+      "name": "BODIK ODCS 三田市",
+      "sampleFiles": "地区別年齢別人口構成表(令和8年度) (XLS) / 三田市立幼稚園園児数 / 行政町別年齢別人口表"
+    },
+    {
+      "code": "282227",
+      "url": "https://data.bodik.jp/organization/282227",
+      "name": "BODIK ODCS 養父市",
+      "sampleFiles": "養父市＿公衆無線LAN（YabuCity-WiFi）使用可能場所 (CSV) / 「やっぷるポイント」利用可能店舗一覧 / テレビ電話窓口 設置場所一覧"
+    },
+    {
+      "code": "285013",
+      "url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371",
+      "name": "佐用町オープンデータ｜お知らせ｜佐用町 公式ホームページ",
+      "sampleFiles": "285013_public_facility.csv, 285013_evacuation_space.csv, 285013_preschool.csv"
+    },
+    {
+      "code": "285854",
+      "url": "https://data.bodik.jp/organization/285854",
+      "name": "BODIK ODCS 香美町",
+      "sampleFiles": "香美町_保育所・幼稚園 (CSV) / 香美町_小学校・中学校 / 香美町_投開票所"
+    },
+    {
+      "code": "292052",
+      "url": "https://data.bodik.jp/organization/292052",
+      "name": "BODIK ODCS 橿原市",
+      "sampleFiles": "橿原市_子育て施設一覧 (CSV, XLSX) / 橿原市_地域・年齢別人口一覧"
+    },
+    {
+      "code": "300004",
+      "url": "https://odcs.bodik.jp/300004/",
+      "name": "和歌山県オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "【和歌山県】地域・年齢別人口 / 【和歌山県】避難先情報一覧 / 【和歌山県】福祉保健施設一覧"
+    },
+    {
+      "code": "302023",
+      "url": "https://odcs.bodik.jp/302023/",
+      "name": "海南市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "指定緊急避難場所一覧（自治体標準オープンデータセット）_海南市 / 公共施設一覧（自治体標準オープンデータセット）_海南市 / 海南市コミュニティバスGTFS-JPファイル_海南市"
+    },
+    {
+      "code": "313904",
+      "url": "https://odp-pref-tottori.tori-info.co.jp/dataset/search/?s%5Barea_id%5D=325",
+      "name": "鳥取県オープンデータポータル 地域=伯耆町",
+      "sampleFiles": "伯耆町_地域・年齢別人口 / 伯耆町_子育て施設一覧 / 伯耆町_指定緊急避難所一覧"
+    },
+    {
+      "code": "325252",
+      "url": "https://data.bodik.jp/organization/325252",
+      "name": "BODIK ODCS 海士町",
+      "sampleFiles": "海士町の観光施設一覧 (CSV)、海士町のAED設置箇所一覧 (XLSX)、海士交通_バス時刻表 (GTFS-JP zip)"
+    },
+    {
+      "code": "332151",
+      "url": "https://mimasaka.dataeye.jp/datasets",
+      "name": "データカタログ | 美作市",
+      "sampleFiles": "【美作市】オープンデータ一覧(CSV)、美作市_公共施設のAED設置位置情報(CSV)"
+    },
+    {
+      "code": "342033",
+      "url": "https://hiroshima-opendata.dataeye.jp/datasets?organization_id%5B%5D=80",
+      "name": "広島広域都市圏・広島県オープンデータポータルサイト（竹原市）",
+      "sampleFiles": "竹原市_地域・年齢別人口(CSV/XLSX)、竹原市_指定緊急避難場所一覧(CSV/XLSX)、【竹原市】オープンデータ一覧(CSV)"
+    },
+    {
+      "code": "342092",
+      "url": "https://hiroshima-opendata.dataeye.jp/datasets?organization_id%5B%5D=105",
+      "name": "広島広域都市圏・広島県オープンデータポータルサイト（三次市）",
+      "sampleFiles": "三次市_指定緊急避難場所一覧(CSV)、【三次市】オープンデータ一覧(CSV)"
+    },
+    {
+      "code": "342106",
+      "url": "https://hiroshima-opendata.dataeye.jp/datasets?organization_id=135",
+      "name": "広島広域都市圏・広島県オープンデータポータルサイト（庄原市）",
+      "sampleFiles": "庄原市_ＡＥＤ設置箇所一覧(CSV)、庄原市_公共施設一覧(CSV)、庄原市_地域・年齢別人口(CSV)"
+    },
+    {
+      "code": "344311",
+      "url": "https://hiroshima-opendata.dataeye.jp/datasets?organization_id=93",
+      "name": "広島広域都市圏・広島県オープンデータポータルサイト（大崎上島町）",
+      "sampleFiles": "大崎上島町_指定緊急避難場所一覧(CSV)、【大崎上島町】オープンデータ一覧(CSV)"
+    },
+    {
+      "code": "344621",
+      "url": "https://hiroshima-opendata.dataeye.jp/datasets?organization_id=94",
+      "name": "広島広域都市圏・広島県オープンデータポータルサイト（世羅町）",
+      "sampleFiles": "世羅町_避難場所一覧(CSV/XLSX)、世羅町_公共施設一覧(CSV/XLSX)、世羅町_公衆無線LANアクセスポイント一覧(CSV/XLSX)"
+    },
+    {
+      "code": "352021",
+      "url": "https://yamaguchi-opendata.jp/ckan/organization/35202",
+      "name": "山口県オープンデータカタログサイト 宇部市",
+      "sampleFiles": "【宇部市】うべ元気ブランド (CSV) / 【宇部市】緊急避難場所及び避難所 (XML, XLSX) / 【宇部市】固定資産税路線価図"
+    },
+    {
+      "code": "352039",
+      "url": "https://yamaguchi-opendata.jp/ckan/organization/35203",
+      "name": "山口県オープンデータカタログサイト 山口市",
+      "sampleFiles": "【山口市】赤ちゃんの駅 (CSV) / 【山口市】地域コミュニティ施設 (CSV) / 【山口市】公園・遊び場 (CSV)"
+    },
+    {
+      "code": "355020",
+      "url": "https://yamaguchi-opendata.jp/ckan/organization/35502",
+      "name": "山口県オープンデータカタログサイト（CKAN）団体「阿武町」",
+      "sampleFiles": "【阿武町】AED設置箇所一覧(CSV)、【阿武町】指定緊急避難場所一覧(CSV)、【阿武町】公共施設一覧(CSV)"
+    },
+    {
+      "code": "362069",
+      "url": "https://data.bodik.jp/organization/362069",
+      "name": "BODIK ODCS 阿波市",
+      "sampleFiles": "避難所・救護施設一覧 (XLSX)、子育て施設一覧 (XLSX)、観光地一覧 (XLSX)"
+    },
+    {
+      "code": "363421",
+      "url": "https://opendata.pref.tokushima.lg.jp/dataset/chiiki/tokushima/kamiyama/",
+      "name": "徳島県オープンデータポータル 神山町データカタログ",
+      "sampleFiles": "神山町子育て施設 / 神山町ハザードマップ（上分） / 市町村別指標2017（神山町）"
+    },
+    {
+      "code": "380008",
+      "url": "https://www.pref.ehime.jp/opendata-catalog/",
+      "name": "愛媛県オープンデータカタログ",
+      "sampleFiles": "オープンデータ一覧 / AED設置場所一覧 / 指定緊急避難場所一覧"
+    },
+    {
+      "code": "383864",
+      "url": "https://data.bodik.jp/organization/383864",
+      "name": "BODIK ODCS 久万高原町",
+      "sampleFiles": "地域・年齢別人口 (CSV)、食品等営業許可・届出一覧 (CSV)、衆議院議員選挙開票結果 (XLSX)"
+    },
+    {
+      "code": "401005",
+      "url": "https://odcs.bodik.jp/401005/",
+      "name": "北九州市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "北九州市 介護保険制度の実施状況 / 北九州市 各月末登録人口 / 北九州市 理容所一覧"
+    },
+    {
+      "code": "401307",
+      "url": "https://odcs.bodik.jp/401307/",
+      "name": "福岡市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "福岡市 小学校給食共通フォーマット（CSV） / 福岡市 小学校の給食物資材料名（毎月）（Excel） / 福岡市 地質調査（ボーリング）調査データ"
+    },
+    {
+      "code": "402052",
+      "url": "https://odcs.bodik.jp/402052/",
+      "name": "飯塚市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "公共施設一覧（最新データ） / 地域・年齢別人口 / 介護サービス事業所一覧"
+    },
+    {
+      "code": "402109",
+      "url": "https://odcs.bodik.jp/402109/",
+      "name": "八女市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "八女市の避難場所一覧 / オープンデータマップ用データセット"
+    },
+    {
+      "code": "402133",
+      "url": "https://odcs.bodik.jp/402133/",
+      "name": "行橋市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "行橋市 指定緊急避難場所一覧 / オープンデータマップ用データセット"
+    },
+    {
+      "code": "402141",
+      "url": "https://odcs.bodik.jp/402141/",
+      "name": "豊前市オープンデータサイト（BODIK ODCS）",
+      "sampleFiles": "豊前市公共施設一覧 — buzenkokyoshisetsu.csv (CSV, 2025-02-21)、オープンデータマップ用データセット (GeoJSON / XLSX)"
+    },
+    {
+      "code": "402150",
+      "url": "https://odcs.bodik.jp/402150/",
+      "name": "中間市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "中間市地番図（令和８年１月１日時点） / 中間市 指定緊急避難場所一覧 / オープンデータマップ用データセット"
+    },
+    {
+      "code": "402265",
+      "url": "https://data.bodik.jp/organization/402265",
+      "name": "BODIK ODCS 宮若市",
+      "sampleFiles": "宮若市 指定緊急避難場所一覧 (CSV)、宮若市 市民経済計算 (CSV)、宮若市 公衆無線LANアクセスポイント (CSV)"
+    },
+    {
+      "code": "402281",
+      "url": "https://odcs.bodik.jp/402281/",
+      "name": "朝倉市オープンデータカタログサイト (BODIK ODCS)",
+      "sampleFiles": "朝倉市避難所データセット / オープンデータマップ用データセット"
+    },
+    {
+      "code": "403491",
+      "url": "https://data.bodik.jp/organization/403491",
+      "name": "BODIK ODCS（粕屋町）",
+      "sampleFiles": "403491_population_shogakkoku2025（令和7年 小学校区別人口, CSV/PDF）, 403491_population_oaza2025（令和7年 大字別人口, CSV/PDF）"
+    },
+    {
+      "code": "403849",
+      "url": "https://data.bodik.jp/organization/403849",
+      "name": "BODIK ODCS（遠賀町）",
+      "sampleFiles": "403849_hinan（遠賀町 指定緊急避難場所一覧, CSV）, 403849_opendatamap（オープンデータマップ用データセット, GeoJSON/XLSX）"
+    },
+    {
+      "code": "404012",
+      "url": "https://odcs.bodik.jp/404012/",
+      "name": "小竹町オープンデータサイト（BODIK ODCS）",
+      "sampleFiles": "小竹町指定緊急避難所一覧 (CSV, 2022-12-23)、オープンデータマップ用データセット (GeoJSON / XLSX)"
+    },
+    {
+      "code": "405442",
+      "url": "https://data.bodik.jp/organization/405442",
+      "name": "BODIK ODCS（広川町）",
+      "sampleFiles": "405442_01（避難場所・避難所データ, XLSX/GeoJSON）, 405442_opendatamap（オープンデータマップ用データセット, GeoJSON）"
+    },
+    {
+      "code": "406082",
+      "url": "https://odcs.bodik.jp/406082/",
+      "name": "大任町オープンデータサイト（BODIK ODCS）",
+      "sampleFiles": "大任町公共施設一覧 — oto_koukyo.csv (CSV, 2025-11-17)、オープンデータマップ用データセット (GeoJSON / XLSX)"
+    },
+    {
+      "code": "406252",
+      "url": "https://data.bodik.jp/organization/406252",
+      "name": "BODIK ODCS（みやこ町）",
+      "sampleFiles": "406252_gyoseikujinko（みやこ町 行政区・年齢別人口一覧, CSV/XLSX）, 406252_koukyoushisetsu（みやこ町 公共施設一覧, CSV）"
+    },
+    {
+      "code": "406465",
+      "url": "https://odcs.bodik.jp/406465/",
+      "name": "上毛町オープンデータ（BODIK ODCS 団体コード 406465）",
+      "sampleFiles": "上毛町 都市計画情報(2025-02-10)、オープンデータマップ用データセット(2025-01-23)"
+    },
+    {
+      "code": "412023",
+      "url": "https://www.city.karatsu.lg.jp/page/1039.html",
+      "name": "人流データの公開（唐津市 統計）",
+      "sampleFiles": "エリア別滞在人口(Excel/26KB)、時間帯別滞在人口 平日休日別(Excel/130KB)、時間帯別滞在人口 年代別(Excel/149KB)"
+    },
+    {
+      "code": "412031",
+      "url": "https://www.city.tosu.lg.jp/site/profile-tosu/2778.html",
+      "name": "鳥栖市オープンデータ",
+      "sampleFiles": "/uploaded/attachment/7432.csv（412031_cultural_property）, /uploaded/attachment/7433.csv（412031_evacuation_space）"
+    },
+    {
+      "code": "412066",
+      "url": "https://odcs.bodik.jp/412066/",
+      "name": "武雄市オープンデータ（BODIK ODCS 団体コード 412066）",
+      "sampleFiles": "我が家のゴミ出し日、指定避難所・指定緊急避難場所、みんなのバス コース図・時刻表（北方町）"
+    },
+    {
+      "code": "422037",
+      "url": "https://data.bodik.jp/organization/422037",
+      "name": "BODIK ODCS（島原市）",
+      "sampleFiles": "422037_careservice（介護サービス事業所一覧, CSV）, 422037_hotel（宿泊施設一覧, CSV）, 422037_neighborhoodassociation（町内会自治会一覧, CSV）"
+    },
+    {
+      "code": "422045",
+      "url": "https://data.bodik.jp/organization/422045",
+      "name": "BODIK ODCS（諫早市）",
+      "sampleFiles": "422045_preschool（子育て施設一覧, CSV）, 422045_kaigo_tanka-table_202404（介護予防・日常生活支援総合事業のサービス単価表, CSV/XLSX）"
+    },
+    {
+      "code": "422100",
+      "url": "https://data.bodik.jp/organization/422100",
+      "name": "BODIK ODCS（壱岐市）",
+      "sampleFiles": "422100_eva_001（【壱岐市】指定緊急避難場所一覧, CSV/XLSX）, 422100_preschool（【壱岐市】子育て施設一覧, CSV）"
+    },
+    {
+      "code": "422126",
+      "url": "https://data.bodik.jp/organization/422126",
+      "name": "BODIK ODCS（西海市）",
+      "sampleFiles": "422126_kankosyoko（観光施設一覧（西海市）, CSV）, 422126_hoikuen（公共施設一覧（西海市の保育園等）, CSV）"
+    },
+    {
+      "code": "423211",
+      "url": "https://data.bodik.jp/organization/423211",
+      "name": "BODIK ODCS（東彼杵町）",
+      "sampleFiles": "423211_shiteikinkyuhinan（指定緊急避難場所一覧（東彼杵町）, CSV）, 423211_kosodateshisetsu（子育て施設一覧（東彼杵町）, CSV）"
+    },
+    {
+      "code": "431001",
+      "url": "https://data.bodik.jp/organization/431001",
+      "name": "BODIK ODCS（熊本市）",
+      "sampleFiles": "431001_seisaku33（熊本市_病院一覧, XLSX）, 431001_seisaku34（熊本市_診療所一覧, XLSX）"
+    },
+    {
+      "code": "432113",
+      "url": "https://data.bodik.jp/organization/432113",
+      "name": "BODIK ODCS 宇土市",
+      "sampleFiles": "宇土市指定緊急避難場所一覧 (CSV)、宇土市公共施設一覧 (CSV)、宇土市内公共施設AED保有施設一覧 (CSV)"
+    },
+    {
+      "code": "433691",
+      "url": "https://data.bodik.jp/organization/433691",
+      "name": "BODIK ODCS（和水町）",
+      "sampleFiles": "433691_firefightingwater（和水町_消防水利施設一覧, CSV）, 433691_foodbusiness（和水町_食品等営業許可・届出一覧, CSV）"
+    },
+    {
+      "code": "434035",
+      "url": "https://data.bodik.jp/organization/434035",
+      "name": "BODIK ODCS（大津町）",
+      "sampleFiles": "434035_public_facilities（大津町公共施設一覧, XLSX）, 434035_population_by_region_and_age（大津町地域別・年齢人口一覧, XLSX）"
+    },
+    {
+      "code": "442011",
+      "url": "https://data.bodik.jp/organization/442011",
+      "name": "BODIK ODCS 大分市",
+      "sampleFiles": "町丁目別5歳刻み人口・世帯数 (XLSX/CSV)、障害福祉サービス等指定事業 (CSV)、産業別就業者数 (XLSX/XLS)"
+    },
+    {
+      "code": "442038",
+      "url": "https://data.bodik.jp/organization/442038",
+      "name": "BODIK ODCS 中津市",
+      "sampleFiles": "中津市地域・年齢別人口 (CSV)、中津市AED設置場所一覧 (CSV)、中津市公共施設一覧 (CSV)"
+    },
+    {
+      "code": "442097",
+      "url": "https://data.bodik.jp/organization/442097",
+      "name": "BODIK ODCS（豊後高田市）",
+      "sampleFiles": "442097_population（豊後高田市 地域別・年齢別人口, CSV）, 442097_hinan（豊後高田市 指定緊急避難所）, 442097_public_facility（公共施設一覧）"
+    },
+    {
+      "code": "442101",
+      "url": "https://data.bodik.jp/organization/442101",
+      "name": "BODIK ODCS 杵築市",
+      "sampleFiles": "杵築市地域・年齢別人口 (CSV)、杵築市市税目別決算状況 (XLS)、杵築市観光動態調査 (XLSX)"
+    },
+    {
+      "code": "442143",
+      "url": "https://data.bodik.jp/organization/442143",
+      "name": "BODIK ODCS 国東市",
+      "sampleFiles": "地域・年齢別人口 (CSV)、国東市指定緊急避難場所一覧 (CSV)、AED設置場所 (CSV)"
+    },
+    {
+      "code": "444618",
+      "url": "https://data.bodik.jp/organization/444618",
+      "name": "BODIK オープンデータカタログ（九重町）",
+      "sampleFiles": "九重町 地域・年齢別人口（R8.4.1）(CSV)、九重町 公共施設一覧(CSV)、九重町 指定緊急避難場所一覧(CSV)"
+    },
+    {
+      "code": "452084",
+      "url": "https://odcs.bodik.jp/452084/",
+      "name": "西都市オープンデータ（BODIK ODCS 団体コード 452084）",
+      "sampleFiles": "西都市の医療施設一覧、西都市の指定緊急避難場所一覧、西都市オープンデータ一覧"
+    },
+    {
+      "code": "460001",
+      "url": "https://data.bodik.jp/organization/460001",
+      "name": "BODIK オープンデータカタログ（鹿児島県）",
+      "sampleFiles": "鹿児島県食品営業届出施設一覧(CSV)、【鹿児島県】屋外広告業登録者一覧(XLSX)、鹿児島県洪水浸水想定区域図(ZIP)"
+    },
+    {
+      "code": "462039",
+      "url": "https://data.bodik.jp/organization/462039",
+      "name": "BODIK オープンデータカタログ（鹿屋市）",
+      "sampleFiles": "鹿屋市 地域・年齢別人口(CSV)、鹿屋市 指定緊急避難場所一覧(CSV)、鹿屋市 介護サービス事業所一覧(CSV)"
+    },
+    {
+      "code": "462179",
+      "url": "https://data.bodik.jp/organization/462179",
+      "name": "BODIK オープンデータカタログサイト（CKAN）曽於市",
+      "sampleFiles": "曽於市イベント一覧 (CSV/XLSX)、曽於市人口統計（大字別）(CSV)、曽於市の避難施設 (CSV/GeoJSON)"
+    },
+    {
+      "code": "462250",
+      "url": "https://data.bodik.jp/organization/462250",
+      "name": "BODIK オープンデータカタログサイト（CKAN）姶良市",
+      "sampleFiles": "地域・年齢別人口 (CSV)、AED設置箇所一覧 (CSV/GeoJSON)、医療機関一覧 (CSV/XLSX)"
+    },
+    {
+      "code": "464686",
+      "url": "https://data.bodik.jp/organization/464686",
+      "name": "BODIK オープンデータカタログサイト（CKAN）大崎町",
+      "sampleFiles": "年齢別人口【大崎町】(CSV)、人口・世帯数（地域（大字）単位）【大崎町】(CSV)、指定緊急避難場所一覧【大崎町】(CSV/GeoJSON)"
+    },
+    {
+      "code": "464929",
+      "url": "https://data.bodik.jp/organization/464929",
+      "name": "BODIK オープンデータカタログサイト（CKAN）肝付町",
+      "sampleFiles": "肝付町 地域・年齢別人口 (CSV)、肝付町AED設置個所一覧 (CSV/GeoJSON)、肝付町 消防水利一覧 (CSV/XLSX)"
+    },
+    {
+      "code": "465011",
+      "url": "https://data.bodik.jp/organization/465011",
+      "name": "BODIK オープンデータカタログ（中種子町）",
+      "sampleFiles": "地域・年齢別人口(XLSX)、医療機関一覧(XLSX)、指定緊急避難場所一覧(XLSX)"
+    },
+    {
+      "code": "470007",
+      "url": "https://data.bodik.jp/organization/470007",
+      "name": "BODIK オープンデータカタログ（沖縄県）",
+      "sampleFiles": "沖縄県クルーズ寄港予約・実績(CSV)、新規食品営業許可・届出一覧（月別）(CSV)、土地利用規制現況図(ZIP)"
+    },
+    {
+      "code": "472085",
+      "url": "https://data.bodik.jp/organization/472085",
+      "name": "BODIK オープンデータカタログサイト（CKAN）浦添市",
+      "sampleFiles": "大字別・年齢別・男女別人口 (CSV)、行政区別・年齢別・男女別人口 (CSV)、オープンデータマップ用データセット (GeoJSON)"
+    },
+    {
+      "code": "472093",
+      "url": "https://data.bodik.jp/organization/472093",
+      "name": "BODIK オープンデータカタログ（名護市）",
+      "sampleFiles": "指定緊急避難所一覧(CSV)、人口(CSV)、オープンデータマップ用データセット(GeoJSON)"
+    },
+    {
+      "code": "472123",
+      "url": "https://data.bodik.jp/organization/472123",
+      "name": "BODIK オープンデータカタログ（豊見城市）",
+      "sampleFiles": "地域・年齢別人口(CSV)、指定緊急避難場所一覧(CSV)、オープンデータマップ用データセット(GeoJSON)"
+    },
+    {
+      "code": "473243",
+      "url": "https://data.bodik.jp/organization/473243",
+      "name": "BODIK オープンデータカタログサイト（CKAN）読谷村",
+      "sampleFiles": "令和8年 読谷村 地域・年齢別人口 (CSV)、読谷村 AED設置場所一覧 (CSV/GeoJSON)、令和５年度読谷村統計書 (XLSX)"
+    },
+    {
+      "code": "473286",
+      "url": "https://data.bodik.jp/organization/473286",
+      "name": "BODIK オープンデータカタログサイト（CKAN）中城村",
+      "sampleFiles": "人口（行政区別・年齢別）(CSV)、ＡＥＤ設置箇所一覧 (CSV/GeoJSON)、オープンデータマップ用データセット (GeoJSON)"
+    },
+    {
+      "code": "473570",
+      "url": "https://data.bodik.jp/organization/473570",
+      "name": "BODIK オープンデータカタログサイト（CKAN）南大東村",
+      "sampleFiles": "AED設置箇所一覧 (CSV/GeoJSON)、介護サービス事業所一覧 (CSV/XLSX)、地域・年齢別人口 (CSV)"
+    }
+  ],
+  "notFound": [
+    {
+      "code": "015121",
+      "searched": "「北海道 浜頓別町 オープンデータ」「浜頓別町 オープンデータ 一覧 CSV」。北海道オープンデータポータルの団体一覧にも含まれず。"
+    },
+    {
+      "code": "015180",
+      "searched": "「北海道 利尻町 オープンデータ」。北海道オープンデータポータルの団体一覧にも利尻町は無い。"
+    },
+    {
+      "code": "015610",
+      "searched": "「北海道 興部町 オープンデータ」。北海道オープンデータポータルの団体一覧にも無い。"
+    },
+    {
+      "code": "015849",
+      "searched": "「北海道 洞爺湖町 オープンデータ」"
+    },
+    {
+      "code": "016950",
+      "searched": "「北方領土 色丹村 泊村 留夜別村 留別村 紗那村 蘂取村 オープンデータ」"
+    },
+    {
+      "code": "016969",
+      "searched": "「北方領土 色丹村 泊村 留夜別村 留別村 紗那村 蘂取村 オープンデータ」"
+    },
+    {
+      "code": "016977",
+      "searched": "「北方領土 ... オープンデータ」"
+    },
+    {
+      "code": "016985",
+      "searched": "「北方領土 ... オープンデータ」"
+    },
+    {
+      "code": "016993",
+      "searched": "「北方領土 ... オープンデータ」"
+    },
+    {
+      "code": "017000",
+      "searched": "「北方領土 ... オープンデータ」"
+    },
+    {
+      "code": "032034",
+      "searched": "「岩手県 大船渡市 オープンデータ」"
+    },
+    {
+      "code": "032050",
+      "searched": "「岩手県 花巻市 オープンデータ」「花巻市 オープンデータ 一覧 CSV ダウンロード」"
+    },
+    {
+      "code": "032107",
+      "searched": "「岩手県陸前高田市 オープンデータ」ほか。iwate.dataeye.jp 参加団体・岩手県のリンク集にも掲載なし。"
+    },
+    {
+      "code": "033014",
+      "searched": "「岩手県雫石町 オープンデータ」。iwate.dataeye.jp・岩手県リンク集にも記載なし。"
+    },
+    {
+      "code": "033030",
+      "searched": "「岩手県岩手町 オープンデータ」。iwate.dataeye.jp・岩手県リンク集にも記載なし。"
+    },
+    {
+      "code": "033219",
+      "searched": "「岩手県紫波町 オープンデータ」。iwate.dataeye.jp・岩手県リンク集にも記載なし。"
+    },
+    {
+      "code": "033669",
+      "searched": "「岩手県西和賀町 オープンデータ」。iwate.dataeye.jp・岩手県リンク集にも記載なし。"
+    },
+    {
+      "code": "034843",
+      "searched": "「岩手県田野畑村 オープンデータ」。岩手県リンク集・iwate.dataeye.jp にも記載なし。"
+    },
+    {
+      "code": "034851",
+      "searched": "「岩手県普代村 オープンデータ」。岩手県リンク集・iwate.dataeye.jp にも記載なし。"
+    },
+    {
+      "code": "035017",
+      "searched": "「岩手県軽米町 オープンデータ」。岩手県リンク集・iwate.dataeye.jp にも記載なし。"
+    },
+    {
+      "code": "035068",
+      "searched": "「岩手県九戸村 オープンデータ」。岩手県リンク集・iwate.dataeye.jp にも記載なし。"
+    },
+    {
+      "code": "052132",
+      "searched": "「秋田県北秋田市 オープンデータ」ほか。秋田県ポータルのリンク集にも無い。"
+    },
+    {
+      "code": "053031",
+      "searched": "「秋田県小坂町 オープンデータ」。odcs.bodik.jp/053031/ は HTTP 404。秋田県リンク集にも無し。"
+    },
+    {
+      "code": "053279",
+      "searched": "「秋田県上小阿仁村 オープンデータ」。秋田県リンク集にも記載なし。"
+    },
+    {
+      "code": "053465",
+      "searched": "「秋田県藤里町 オープンデータ」。秋田県リンク集にも記載なし。"
+    },
+    {
+      "code": "053619",
+      "searched": "「秋田県五城目町 オープンデータ 公衆トイレ」+ 秋田県ポータルのリンク集"
+    },
+    {
+      "code": "053635",
+      "searched": "「秋田県八郎潟町 オープンデータ」。秋田県リンク集にも記載なし。"
+    },
+    {
+      "code": "053686",
+      "searched": "「秋田県大潟村 オープンデータ」ほか"
+    },
+    {
+      "code": "054640",
+      "searched": "「秋田県東成瀬村 オープンデータ」"
+    },
+    {
+      "code": "062057",
+      "searched": "「山形県新庄市 オープンデータ」+ 山形県カタログの県内市町村リンク一覧"
+    },
+    {
+      "code": "062120",
+      "searched": "「山形県尾花沢市 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063010",
+      "searched": "「山形県山辺町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063231",
+      "searched": "「山形県朝日町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063240",
+      "searched": "「山形県大江町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063410",
+      "searched": "「山形県大石田町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063622",
+      "searched": "「山形県最上町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063649",
+      "searched": "「山形県真室川町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063673",
+      "searched": "「山形県戸沢村 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063819",
+      "searched": "「山形県高畠町 オープンデータ」+ 県リンク一覧"
+    },
+    {
+      "code": "063827",
+      "searched": "「山形県 川西町 オープンデータ」ほか"
+    },
+    {
+      "code": "064017",
+      "searched": "「山形県 小国町 オープンデータ」"
+    },
+    {
+      "code": "064025",
+      "searched": "「山形県 白鷹町 オープンデータ」"
+    },
+    {
+      "code": "064033",
+      "searched": "「山形県 飯豊町 オープンデータ」"
+    },
+    {
+      "code": "064610",
+      "searched": "「山形県 遊佐町 オープンデータ」"
+    },
+    {
+      "code": "074080",
+      "searched": "「福島県猪苗代町 オープンデータ」「猪苗代町 オープンデータ 一覧 CSV」「猪苗代町 オープンデータ カタログ 町ホームページ」「福島県 オープンデータ ポータル 市町村 猪苗代」「town.inawashiro.fukushima.jp オープンデータ」"
+    },
+    {
+      "code": "085219",
+      "searched": "「茨城県 八千代町 オープンデータ」ほか + 茨城県 od-00.html・ibaraki-opendata.jp"
+    },
+    {
+      "code": "103454",
+      "searched": "「群馬県吉岡町 オープンデータ」「吉岡町 オープンデータ 一覧 町政」"
+    },
+    {
+      "code": "103675",
+      "searched": "「群馬県 神流町 オープンデータ」"
+    },
+    {
+      "code": "104442",
+      "searched": "「群馬県 川場村 オープンデータ」"
+    },
+    {
+      "code": "105244",
+      "searched": "「群馬県 大泉町 オープンデータ」ほか"
+    },
+    {
+      "code": "122378",
+      "searched": "「千葉県 山武市 オープンデータ」"
+    },
+    {
+      "code": "124109",
+      "searched": "「千葉県 横芝光町 オープンデータ」"
+    },
+    {
+      "code": "124273",
+      "searched": "「千葉県 長南町 オープンデータ」"
+    },
+    {
+      "code": "124630",
+      "searched": "「千葉県 鋸南町 オープンデータ」"
+    },
+    {
+      "code": "132055",
+      "searched": "「東京都青梅市 オープンデータ」"
+    },
+    {
+      "code": "133078",
+      "searched": "「東京都 檜原村 オープンデータ」ほか + 東京都カタログ CKAN organization_list"
+    },
+    {
+      "code": "133647",
+      "searched": "「東京都 神津島村 オープンデータ」+ CKAN API"
+    },
+    {
+      "code": "152242",
+      "searched": "「新潟県 佐渡市 オープンデータ」"
+    },
+    {
+      "code": "152277",
+      "searched": "「新潟県 胎内市 オープンデータ」ほか"
+    },
+    {
+      "code": "153079",
+      "searched": "「新潟県 聖籠町 オープンデータ」"
+    },
+    {
+      "code": "154822",
+      "searched": "「新潟県 津南町 オープンデータ」"
+    },
+    {
+      "code": "155047",
+      "searched": "「新潟県 刈羽村 オープンデータ」"
+    },
+    {
+      "code": "155810",
+      "searched": "「新潟県 関川村 オープンデータ」"
+    },
+    {
+      "code": "155861",
+      "searched": "「新潟県 粟島浦村 オープンデータ」"
+    },
+    {
+      "code": "163236",
+      "searched": "「富山県立山町 オープンデータ」「立山町 オープンデータ 企画政策課 一覧」"
+    },
+    {
+      "code": "192058",
+      "searched": "「山梨県 山梨市 オープンデータ」ほか"
+    },
+    {
+      "code": "192066",
+      "searched": "「山梨県 大月市 オープンデータ」"
+    },
+    {
+      "code": "192082",
+      "searched": "「山梨県 南アルプス市 オープンデータ」ほか"
+    },
+    {
+      "code": "192147",
+      "searched": "「山梨県中央市 オープンデータ」ほか + 県リンク一覧・やまなしデータプラットフォーム"
+    },
+    {
+      "code": "194220",
+      "searched": "山梨県オープンデータサイトの市町村リンク一覧"
+    },
+    {
+      "code": "194239",
+      "searched": "「山梨県西桂町 オープンデータ」+ 県リンク一覧・データプラットフォーム"
+    },
+    {
+      "code": "194301",
+      "searched": "「山梨県富士河口湖町 オープンデータ」+ 県リンク一覧・データプラットフォーム"
+    },
+    {
+      "code": "194425",
+      "searched": "「山梨県小菅村 オープンデータ」+ 県リンク一覧・データプラットフォーム"
+    },
+    {
+      "code": "194433",
+      "searched": "山梨県オープンデータサイトの市町村リンク一覧"
+    },
+    {
+      "code": "233625",
+      "searched": "eあいち「自治体から探す」"
+    },
+    {
+      "code": "234249",
+      "searched": "eあいち「自治体から探す」"
+    },
+    {
+      "code": "234478",
+      "searched": "「愛知県武豊町 オープンデータ 公開」ほか + eあいちの武豊町ページ"
+    },
+    {
+      "code": "242110",
+      "searched": "「三重県鳥羽市 オープンデータ」「鳥羽市 オープンデータ 一覧 CSV」「鳥羽市 オープンデータ 指定緊急避難場所 子どものお出かけ先」「鳥羽市オープンデータ site:city.toba.mie.jp」"
+    },
+    {
+      "code": "254428",
+      "searched": "探索結果ではこのコードがプレースホルダ行になっていたため再調査。data.bodik.jp の organization ファセットで 254428=甲良町 に1件あることを確認し、package_search を1回実行してデータセットとリソースを確認した。"
+    },
+    {
+      "code": "272191",
+      "searched": "「大阪府和泉市 オープンデータ」「和泉市 オープンデータ 一覧 city.osaka-izumi.lg.jp」「和泉市 オープンデータ 公開 データ提供」、city.osaka-izumi.lg.jp ドメイン限定検索、BODIK CKAN organization_list / package_search、BODIK ODCS 参加サイト一覧（大阪府）"
+    },
+    {
+      "code": "272221",
+      "searched": "「大阪府羽曳野市 オープンデータ」「羽曳野市 オープンデータ 一覧 CSV」「羽曳野市 オープンデータ 取り組み ホームページ」「羽曳野市 オープンデータ BODIK odcs 大阪府」、city.habikino.lg.jp ドメイン限定検索、sitemap.xml 取得、BODIK ODCS 参加サイト一覧、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "273821",
+      "searched": "「大阪府和泉市 オープンデータ」と同一の BODIK 調査経路（BODIK CKAN organization_list で 273821 を発見 → package_search で内容確認 → BODIK ODCS 参加サイト一覧（大阪府）で参加を確認）、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "273830",
+      "searched": "BODIK CKAN organization_list で 273830 を発見 → package_search で内容確認 → BODIK ODCS 参加サイト一覧（大阪府）で参加を確認、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "282081",
+      "searched": "「兵庫県相生市 オープンデータ 一覧」「相生市 オープンデータ 兵庫県 city.aioi.lg.jp」「\"相生市オープンデータ\"」、sitemap.xml 取得、統計書インデックスと令和7年版統計書ページの実取得、兵庫県リンク集突合、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "282260",
+      "searched": "「兵庫県淡路市 オープンデータ」「\"淡路市オープンデータ\" カタログ」、city.awaji.lg.jp ドメイン限定検索、sitemap.xml 取得（404）、兵庫県リンク集突合、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "283010",
+      "searched": "「猪名川町 オープンデータ 兵庫県 川辺郡」、town.inagawa.lg.jp ドメイン限定検索、sitemap.xml 取得、兵庫県リンク集突合、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "283819",
+      "searched": "「兵庫県稲美町 オープンデータ」で検索し、町のオープンデータページを取得して外部リンクを確認"
+    },
+    {
+      "code": "283827",
+      "searched": "兵庫県「関連サイトに掲載のオープンデータ」市町リンク集から播磨町ページを特定し実取得、デジタル庁一覧 xlsx 突合（兵庫県34団体に播磨町は未掲載）"
+    },
+    {
+      "code": "284424",
+      "searched": "「兵庫県市川町 オープンデータ」で検索し、町の「市川町オープンデータ」ページを取得して本文を確認"
+    },
+    {
+      "code": "284467",
+      "searched": "「神河町 オープンデータ 兵庫県神崎郡」、sitemap.xml 取得（404）、兵庫県リンク集突合、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "284815",
+      "searched": "兵庫県「関連サイトに掲載のオープンデータ」市町リンク集から上郡町ページを特定し実取得、配下の「上郡町統計資料」ページも取得、デジタル庁一覧 xlsx 突合（兵庫県34団体に上郡町は未掲載）"
+    },
+    {
+      "code": "293423",
+      "searched": "「奈良県平群町 オープンデータ」、sitemap.xml 取得（404）、奈良県オープンデータカタログサイト取得、BODIK ODCS 奈良県参加サイト一覧、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "294519",
+      "searched": "「奈良県上北山村 オープンデータ」「奈良県吉野郡上北山村 オープンデータ 公開」、奈良県オープンデータカタログサイト取得、BODIK ODCS 奈良県参加サイト一覧、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "303410",
+      "searched": "「和歌山県かつらぎ町 オープンデータ」、sitemap.xml 取得（404）、BODIK ODCS 和歌山県参加サイト一覧、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "303445",
+      "searched": "「和歌山県高野町 オープンデータ」+ data.bodik.jp organization_list"
+    },
+    {
+      "code": "303615",
+      "searched": "「和歌山県湯浅町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "303810",
+      "searched": "「和歌山県美浜町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "303828",
+      "searched": "「和歌山県日高町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "303909",
+      "searched": "「和歌山県印南町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "304042",
+      "searched": "「和歌山県上富田町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "304220",
+      "searched": "「和歌山県太地町 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "304271",
+      "searched": "「和歌山県北山村 オープンデータ」+ BODIK organization_list"
+    },
+    {
+      "code": "332119",
+      "searched": "「岡山県備前市 オープンデータ」+ おかやまオープンデータカタログ参加23団体"
+    },
+    {
+      "code": "332135",
+      "searched": "「岡山県赤磐市 オープンデータ」ほか + おかやまカタログ参加団体"
+    },
+    {
+      "code": "335860",
+      "searched": "「岡山県新庄村 オープンデータ」+ おかやまカタログ参加団体"
+    },
+    {
+      "code": "342050",
+      "searched": "「広島県尾道市 オープンデータ」"
+    },
+    {
+      "code": "345458",
+      "searched": "「広島県神石高原町 オープンデータ CSV」ほか + organization_id=136"
+    },
+    {
+      "code": "392103",
+      "searched": "「高知県四万十市 オープンデータ」+ 該当URLの取得(404)"
+    },
+    {
+      "code": "393011",
+      "searched": "「高知県東洋町 オープンデータ」「東洋町 オープンデータ 高知県 CSV 一覧」「\"東洋町\" オープンデータ 公共施設一覧 AED 避難所 データ」「高知県安芸郡東洋町 役場 オープンデータ 取組 ページ」"
+    },
+    {
+      "code": "404489",
+      "searched": "「福岡県東峰村 オープンデータ」+ BODIK ODCS 組織一覧・福岡県カタログ"
+    },
+    {
+      "code": "406023",
+      "searched": "「福岡県添田町 オープンデータ」+ BODIK ODCS 組織一覧・福岡県カタログ"
+    },
+    {
+      "code": "406090",
+      "searched": "「福岡県田川郡赤村 オープンデータ」、akamura.net ドメイン限定検索、sitemap.xml 取得（404）、BODIK CKAN organization_list、BODIK ODCS 福岡県参加サイト一覧、デジタル庁一覧 xlsx 突合"
+    },
+    {
+      "code": "406422",
+      "searched": "BODIK ODCS 組織一覧・ファセット・福岡県カタログに 406422 無し。WebSearch 未実行"
+    },
+    {
+      "code": "412074",
+      "searched": "「佐賀県鹿島市 オープンデータ」+ odcs.bodik.jp/412074/ (404)"
+    },
+    {
+      "code": "412090",
+      "searched": "「佐賀県嬉野市 オープンデータ」+ odcs.bodik.jp/412091/ (404)"
+    },
+    {
+      "code": "412104",
+      "searched": "「佐賀県神埼市 オープンデータ」+ odcs.bodik.jp/412104/ (404)"
+    },
+    {
+      "code": "413453",
+      "searched": "「佐賀県上峰町 オープンデータ」+ odcs.bodik.jp/413453/ (404)"
+    },
+    {
+      "code": "414239",
+      "searched": "「佐賀県大町町 オープンデータ」+ odcs.bodik.jp/414239/ (404)"
+    },
+    {
+      "code": "414247",
+      "searched": "「佐賀県江北町 オープンデータ」+ odcs.bodik.jp/414247/ (404)"
+    },
+    {
+      "code": "414255",
+      "searched": "「佐賀県白石町 オープンデータ」+ odcs.bodik.jp/414255/ (404)"
+    },
+    {
+      "code": "414417",
+      "searched": "「佐賀県太良町 オープンデータ」+ odcs.bodik.jp/414417/ (404)"
+    },
+    {
+      "code": "433683",
+      "searched": "「熊本県長洲町 オープンデータ」「長洲町 オープンデータ CSV 一覧 town.nagasu.lg.jp」「\"長洲町\" オープンデータサイト 公開 データカタログ」"
+    },
+    {
+      "code": "453412",
+      "searched": "「宮崎県三股町 オープンデータ」ほか + odcs.bodik.jp/453412/ (404)"
+    },
+    {
+      "code": "453617",
+      "searched": "「宮崎県高原町 オープンデータ」+ odcs.bodik.jp/453617/ (404)"
+    },
+    {
+      "code": "453820",
+      "searched": "「宮崎県国富町 オープンデータ」+ odcs.bodik.jp/453820/ (404)"
+    },
+    {
+      "code": "453838",
+      "searched": "「宮崎県綾町 オープンデータ」+ CKAN API"
+    },
+    {
+      "code": "454036",
+      "searched": "「宮崎県西米良村 オープンデータ」+ CKAN API"
+    },
+    {
+      "code": "454290",
+      "searched": "「宮崎県諸塚村 オープンデータ」+ BODIK 組織一覧に 454290 無し"
+    },
+    {
+      "code": "454303",
+      "searched": "「宮崎県椎葉村 オープンデータ」+ BODIK 組織一覧に 454303 無し"
+    },
+    {
+      "code": "454427",
+      "searched": "「宮崎県日之影町 オープンデータ」ほか + BODIK 組織一覧に 454427 無し"
+    },
+    {
+      "code": "454435",
+      "searched": "「宮崎県五ヶ瀬町 オープンデータ」+ CKAN API"
+    },
+    {
+      "code": "462047",
+      "searched": "「鹿児島県枕崎市 オープンデータ」ほか + BODIK 組織一覧に 462047 無し"
+    },
+    {
+      "code": "462063",
+      "searched": "「鹿児島県阿久根市 オープンデータ」+ CKAN API"
+    },
+    {
+      "code": "462136",
+      "searched": "「鹿児島県西之表市 オープンデータ カタログ」+ BODIK 組織一覧に 462136 無し"
+    },
+    {
+      "code": "462195",
+      "searched": "「鹿児島県いちき串木野市 オープンデータ」ほか + BODIK 組織一覧に 462195 無し"
+    },
+    {
+      "code": "462241",
+      "searched": "「鹿児島県伊佐市 オープンデータ」+ BODIK 組織一覧に 462241 無し"
+    },
+    {
+      "code": "463035",
+      "searched": "「鹿児島県三島村 オープンデータ」+ BODIK 組織一覧に 463035 無し"
+    },
+    {
+      "code": "463043",
+      "searched": "「鹿児島県十島村 オープンデータ」+ BODIK 組織一覧に 463043 無し"
+    },
+    {
+      "code": "463922",
+      "searched": "「鹿児島県 さつま町 オープンデータ」ほか + BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "464520",
+      "searched": "「鹿児島県 湧水町 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465054",
+      "searched": "「鹿児島県 屋久島町 オープンデータ CSV」ほか + BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465232",
+      "searched": "「鹿児島県 大和村 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465240",
+      "searched": "「鹿児島県 宇検村 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465259",
+      "searched": "「鹿児島県 瀬戸内町 オープンデータ」ほか + BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465275",
+      "searched": "「鹿児島県 龍郷町 オープンデータ 一覧」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465291",
+      "searched": "「鹿児島県 喜界町 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465305",
+      "searched": "「徳之島町 オープンデータ BODIK」+ CKAN organization_show"
+    },
+    {
+      "code": "465313",
+      "searched": "「鹿児島県 天城町 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465321",
+      "searched": "「鹿児島県 伊仙町 オープンデータ」+ BODIK ODCS 組織一覧に登録なし"
+    },
+    {
+      "code": "465330",
+      "searched": "「鹿児島県 和泊町 オープンデータ」ほか + BODIK ODCS 組織一覧に登録なし"
+    }
+  ],
+  "replacements": [
+    {
+      "code": "402231",
+      "oldUrl": "http://koga.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/402231/",
+      "name": "古賀市"
+    },
+    {
+      "code": "402184",
+      "oldUrl": "http://kasuga.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/402184/",
+      "name": "春日市"
+    },
+    {
+      "code": "402176",
+      "oldUrl": "http://chikushino.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/402176/",
+      "name": "筑紫野市"
+    },
+    {
+      "code": "402192",
+      "oldUrl": "http://onojo.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/402192/",
+      "name": "大野城市"
+    },
+    {
+      "code": "402061",
+      "oldUrl": "http://tagawa.bodik.jp/",
+      "newUrl": "https://odcs.bodik.jp/402061/",
+      "name": "田川市"
+    },
+    {
+      "code": "402303",
+      "oldUrl": "http://itoshima.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/402303/",
+      "name": "糸島市"
+    },
+    {
+      "code": "403423",
+      "oldUrl": "http://sasaguri.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/403423/",
+      "name": "篠栗町"
+    },
+    {
+      "code": "403440",
+      "oldUrl": "http://sue.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/403440/",
+      "name": "須恵町"
+    },
+    {
+      "code": "403458",
+      "oldUrl": "http://shingu.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/403458/",
+      "name": "新宮町"
+    },
+    {
+      "code": "403482",
+      "oldUrl": "http://hisayama.bodik.jp",
+      "newUrl": "https://odcs.bodik.jp/403482/",
+      "name": "久山町"
+    },
+    {
+      "code": "464929",
+      "oldUrl": "http://kimotsuki.bodik.jp/",
+      "newUrl": "https://odcs.bodik.jp/464929/",
+      "name": "肝付町"
+    }
+  ]
+}

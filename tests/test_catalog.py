@@ -1,6 +1,7 @@
 import io
 import json
 import threading
+import urllib.error
 from http.client import HTTPResponse, IncompleteRead
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -27,6 +28,7 @@ def test_download_retries_incomplete_http_body(monkeypatch, body):
 
     monkeypatch.setattr(catalog.site, "open_url", open_url)
     monkeypatch.setattr(catalog, "RETRY_WAITS", (30,))
+    monkeypatch.setattr(catalog, "PAUSE", 0)
     monkeypatch.setattr(catalog.time, "sleep", waits.append)
     url = "https://catalog.example.jp/parcel.zip"
     if body == b"complete":
@@ -54,6 +56,7 @@ def test_download_does_not_wait_again_for_a_silent_redirect_target(monkeypatch):
     waits = []
     monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
     monkeypatch.setattr(catalog, "_silent_hosts", set())
+    monkeypatch.setattr(catalog, "PAUSE", 0)
     monkeypatch.setattr(catalog.time, "sleep", waits.append)
     base = f"http://127.0.0.1:{server.server_port}"
     try:
@@ -180,6 +183,16 @@ def test_files_named_with_another_municipalitys_code_are_left_out():
     assert [r.name for p in kept for r in p.resources] == ["own", "unnamed"]
 
 
+def test_a_file_with_the_sample_code_is_kept_for_its_rows_to_be_checked_but_not_a_neighbours():
+    package = catalog.Package("1", "AED", "2026-01-01", "p", "", [
+        catalog.Resource("neighbour", "https://example.jp/222097_aed.csv", "CSV", "2026-01-01"),
+        catalog.Resource("sample code", "https://example.jp/011002_aed.csv", "CSV", "2026-01-01"),
+    ])
+    assert not catalog.owned_by("223441", [package])
+    kept = catalog.owned_by("223441", [package], verify_rows=True)
+    assert [r.name for p in kept for r in p.resources] == ["sample code"]
+
+
 def test_a_document_is_taken_when_there_is_no_table():
     pdf = catalog.Package("1", "AED", "2026-01-01", "p", "", [catalog.Resource("pdf", "d", "PDF", "2026-02-01")])
     assert catalog.choose(ITEM, [pdf]).format == "PDF"
@@ -248,3 +261,67 @@ def test_site_listing_refuses_an_unread_open_data_page(monkeypatch):
     monkeypatch.setattr(catalog, "_page", lambda url: ("", []))
     with pytest.raises(OSError):
         catalog.listing("site+https://city.example/opendata/", "")
+
+
+def ckan_row(name, title, url, modified="2026-01-01T00:00:00"):
+    return {"id": name, "name": name, "title": title, "metadata_modified": modified,
+            "resources": [{"name": title, "url": url, "format": "CSV"}],
+            "organization": {"name": "112011", "title": "川越市"}}
+
+
+def test_ckan_is_listed_once_for_every_item(monkeypatch):
+    rows = [ckan_row("a", "市内のAED設置箇所と利用状況", "https://c.example.jp/1.csv"),
+            ckan_row("b", "ＡＥＤ設置箇所", "https://c.example.jp/2.csv"),
+            ckan_row("c", "福祉", "https://c.example.jp/112011_hospital.csv")]
+    asked = []
+
+    def get(url):
+        asked.append(url)
+        start = int(url.rsplit("start=", 1)[1])
+        return {"result": {"count": 3, "results": rows[start:start + 2]}}
+
+    monkeypatch.setattr(catalog, "_get", get)
+    portal = "https://once.example.jp"
+    hospital = {"id": "hospital", "ods_no": 1, "keywords": ["病院"], "excludes": [], "prefer": []}
+    # The same day: the title nearest to the word
+    assert catalog.find(portal, "112011", ITEM).url == "https://c.example.jp/2.csv"
+    assert catalog.find(portal, "112011", hospital).url == "https://c.example.jp/112011_hospital.csv"
+    assert len(catalog.listing(portal, "112011")) == 3
+    assert len(asked) == 2 and not any("q=AED" in url for url in asked)
+
+
+def refusal(url, code=403):
+    return urllib.error.HTTPError(url, code, "", {}, None)
+
+
+def test_a_refused_request_is_not_repeated(monkeypatch):
+    asked, waits = [], []
+
+    def open_url(request, timeout):
+        asked.append(request.full_url)
+        raise refusal(request.full_url)
+
+    monkeypatch.setattr(catalog.site, "open_url", open_url)
+    monkeypatch.setattr(catalog.time, "sleep", waits.append)
+    for name in ("a", "b"):
+        with pytest.raises(urllib.error.HTTPError):
+            read.download(f"https://refused.example.jp/{name}.csv", "CSV")
+    assert len(asked) == 2
+    assert len(waits) == 1 and 0 < waits[0] <= catalog.PAUSE
+
+
+@pytest.mark.parametrize(("url", "code", "answer", "refused"), [
+    ("https://p.example.jp/a.csv", 403, 403, True),
+    ("https://p.example.jp/a.csv", 403, 200, False),  # only this file
+    ("https://p.example.jp/a.csv", 404, 403, False),
+    ("https://files.example.jp/a.csv", 403, 403, False),
+])
+def test_a_catalog_that_refuses_everything_stops_the_municipality(monkeypatch, url, code, answer, refused):
+    def fetch(asked):
+        if answer != 200:
+            raise refusal(asked, answer)
+        return b"{}"
+
+    monkeypatch.setattr(catalog, "_fetch", fetch)
+    assert catalog.refuses("https://p.example.jp", refusal(url, code)) is refused
+    assert catalog.refuses("", OSError("reset")) is False

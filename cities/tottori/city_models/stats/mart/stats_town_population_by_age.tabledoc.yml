@@ -1,0 +1,79 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    鳥取市の「町別世帯数、年齢(5歳階級)別人口」です。住民基本台帳による町丁ごとの 5 歳階級別の男女別人口で、原典は四半期（3・6・9・12 月末）の表があり、そのうち各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の、全市・旧市町村・町丁のいずれかの、総数または 1 つの年齢階級の行で、行ごとに出典のファイルの URL を持ちます。原典の記載では、平成 24 年（2012 年）7 月以降の値は外国人住民を含みます。
+
+    - `row_type`・`street_address` の決まりは、町丁別の世帯数と人口（`town_population`）と同じです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。旧鳥取市の区域の系列は、合併前は `市` の行、合併後は `地域` の `旧鳥取市` の行でつながります。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - `age_group` は `総数`、`0～4歳` から `95～99歳`、`100歳以上` です。原典の 100 歳以上の階級は 1 つにまとめています。原典の 3 区分（0～14歳・15～64歳・65歳以上）の列は取り込みません
+    - 原典が年齢を秘匿した町丁は、年齢階級の行の人口（男女計・男・女）が NULL で、総数の行だけに値があります。全市・旧市町村の行は秘匿した町丁の分を含むので、町丁の行の年齢階級の和はその分だけ小さくなります
+    - 人数の少ない町を近くの町と合算した表があります。合算した行の名前は「福部町久志羅・中」のような形で、値は両方の町の和です。含まれる町の行はありません
+    - 総数の行は、同じ時点の町丁別の世帯数と人口（合算した行は町の和）と一致します。2001 年 3 月末と最新の四半期末は、町丁別の世帯数と人口に同じ時点が無いことがあります
+    - 2006 年 12 月末の表は、湖山町南一丁目から五丁目の行がひとつずつずれています。一丁目から四丁目は次の行の値にし、五丁目は総数を旧鳥取市の合計との差にして、年齢階級は NULL にしています
+    - 2010 年 12 月末の「佐治町刈地・小原」は、合計の行が男女の和と合わないので、男女の和にしています
+    - 2004 年 12 月末の表は旧鳥取市の合計の行の名前が「鳥取市計」になっているので、旧鳥取市の行にしています
+  en: |-
+    The "households and population by town and five-year age group" tables of Tottori City. They have the population by sex and five-year age group of each town or chome, from the Basic Resident Register. The source has quarterly tables (the ends of March, June, September and December), of which the one nearest to January 1 of each year and the latest one are used. Each row is the total or one age group of the city, a former municipality or a town, at one point in time, with the URL of the source file. According to the source, foreign residents are included from July 2012.
+
+    - `row_type` and `street_address` follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. The series of the former Tottori City area continues from the `市` rows before the merger of November 1, 2004 to the `地域` rows of `旧鳥取市` after it. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - `age_group` is `総数` (total), `0～4歳` to `95～99歳`, and `100歳以上`. The source groups of 100 and over are combined. The three broad age groups of the source are not imported
+    - For towns whose ages the source suppresses, the age group rows are NULL (total, male and female) and only the total row has values. The city and area rows include these towns, so the sum of the town rows of an age group is smaller by that amount
+    - Some tables combine a small town with a neighbouring one. The combined row is named like 福部町久志羅・中 and has the sum of both towns. The towns it contains have no rows of their own
+    - The total rows equal the households and population by town of the same point (the sum of the towns for combined rows). The end of March 2001 and the latest quarter end may have no table of households and population by town
+    - In the table of the end of December 2006, the rows of 湖山町南 1 to 5 chome are shifted by one. Chome 1 to 4 take the values of the next row. Chome 5 takes its total from the difference with the total of the former Tottori City, and its age groups are NULL
+    - The total row of 佐治町刈地・小原 at the end of December 2010 does not equal male plus female, so the sum of male and female is used
+    - The total row of the former Tottori City at the end of December 2004 is named as the city total, and is given as the row of the former Tottori City
+topics:
+  - 鳥取県
+  - 鳥取市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い四半期末と、最新の四半期末）
+  - name: row_order
+    title: 行番号
+    description: その時点の市・旧市町村・町丁の順番（1 から）。同じ市・旧市町村・町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 鳥取市の全国地方公共団体コードの上5桁（31201）
+  - name: city_and_county
+    title: 市区町村
+    description: 鳥取市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地域（旧市町村の区域の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 旧市町村・町丁の名前。全市の行は NULL。合算した行は「福部町久志羅・中」の形
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 95～99歳（5 歳階級。「～」は全角） / 100歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。年齢を秘匿した町丁の年齢階級は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。年齢を秘匿した町丁の年齢階級は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。年齢を秘匿した町丁の年齢階級は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

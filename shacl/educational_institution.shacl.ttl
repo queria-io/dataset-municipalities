@@ -1,0 +1,32 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ods: <https://example.org/ods/educational_institution#> .
+
+ods:Shape a sh:NodeShape ;
+  sh:name "教育機関一覧" ;
+  sh:targetClass ods:Record ;
+  sh:property [ sh:path <https://example.org/ods/educational_institution#学校コード> ; sh:name "学校コード" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#学校種> ; sh:name "学校種" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#都道府県番号> ; sh:name "都道府県番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#設置区分> ; sh:name "設置区分" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#設置者情報> ; sh:name "設置者情報" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#本分校> ; sh:name "本分校" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#本校学校コード> ; sh:name "本校学校コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#本校学校名> ; sh:name "本校学校名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#学校名> ; sh:name "学校名" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#学校名カナ表記> ; sh:name "学校名カナ表記" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#学校略称> ; sh:name "学校略称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#教育機関_学校所在地_市区町村> ; sh:name "教育機関_学校所在地_市区町村" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#教育機関_学校所在地_町字> ; sh:name "教育機関_学校所在地_町字" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#教育機関_学校所在地_番地以下> ; sh:name "教育機関_学校所在地_番地以下" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#郵便番号> ; sh:name "郵便番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#緯度> ; sh:name "緯度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#経度> ; sh:name "経度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#連絡先名称> ; sh:name "連絡先名称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/educational_institution#連絡先電話番号> ; sh:name "連絡先電話番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#属性情報設定年月日> ; sh:name "属性情報設定年月日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#属性情報廃止年月日> ; sh:name "属性情報廃止年月日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#旧学校調査番号> ; sh:name "旧学校調査番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#移行後の学校コード> ; sh:name "移行後の学校コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] .
+
+ods:Prefixes sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .

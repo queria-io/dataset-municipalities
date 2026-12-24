@@ -5,6 +5,8 @@ title:
   en: Open data of Hachioji City
 description:
   ja: |-
+    stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は八王子市の「町丁別世帯数及び人口」と「町丁別年齢別人口」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+
     東京都八王子市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
     checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
@@ -13,6 +15,8 @@ description:
 
     出典：八王子市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
+    The stats schema has the number of households and the population by sex by town, and the population by town and five-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town" and "Population by Town and Age" of Hachioji City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+
     A dataset of the Standard Open Dataset for Local Governments published by Hachioji City, Tokyo Metropolis, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
     The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
@@ -25,6 +29,11 @@ topics:
 - オープンデータ
 - 東京都
 - 八王子市
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
 language: ja
 licenses:
 - CC-BY-4.0
@@ -34,11 +43,24 @@ contributors:
   roles:
   - rightsHolder
 image: cover.png
+sources:
+- id: town-population
+  title: 住民基本台帳 町丁別世帯数及び人口（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/hachiouji/jinko/004/index.html
+- id: town-population-by-age
+  title: 住民基本台帳 町丁別年齢別人口（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/hachiouji/jinko/005/index.html
+- id: open-data-catalog
+  title: 人口関連オープンデータ一覧（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/contents/open/002/p005866.html
+update_frequency: monthly
 schemas:
 - name: ods
   title:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
+- name: stats
+  title: 世帯と人口
 - name: checks
   hidden: true
 - name: notices

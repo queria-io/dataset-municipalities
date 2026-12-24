@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    宇都宮市の住民基本台帳による町丁別の世帯数と男女別人口です。各年の 1 月 1 日に最も近い月末と最新の時点の値で、1 行が 1 時点の、全市の合計または町丁の 1 行です。行ごとに出典のファイルの URL を持ちます。原典のファイルに外国人を含むかの記載は無く、未確認です。2012 年 3 月末は、外国人住民が住民基本台帳の対象になった 2012 年 7 月の法改正より前の時点です。
+
+    - `row_type` は `市`（全市の合計）と `町丁` の 2 種類です。町丁の行の和が市の行と一致します。両方を足すと同じ人口を 2 回数えるので、使う区分を 1 つ選びます
+    - 市の行は「住民基本台帳人口」の値で、町丁の行は「町丁別人口」「町丁別人口（過去3月末現在）」の値です。全市の行は `street_address` が NULL です
+    - 原典の「地区名」の列と地区ごとの合計は持ちません
+    - 2013 年・2014 年・2015 年の 3 月末の原典には合計の列が無いので、町丁の `population_total` は男と女の和です
+    - 原典に秘匿はありません。人口が 0 の町丁の行は、原典にあるものを持ちます
+    - 町丁の名前は、空白を除き、数字を半角にそろえています。2019 年 3 月末の平塚町は、原典の外字を「塚」にしています
+  en: |-
+    The number of households and the population by sex of each town of Utsunomiya City from the resident register, at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is the city total or one town at one point in time, with the URL of the source file. The source files do not state whether foreign residents are included, so it is unconfirmed. The end of March 2012 is before the July 2012 amendment of the law that added foreign residents to the resident register.
+
+    - `row_type` is `市` (city total) or `町丁` (town). The sum of the towns equals the city row. Adding both counts the same people twice, so choose one type
+    - The city row comes from "Resident Register Population", and the town rows from "Population by Town" and "Population by Town (past end of March)". The city row has a NULL `street_address`
+    - The district column of the source and district totals are not included
+    - The source files of the end of March 2013, 2014 and 2015 have no total column, so `population_total` of a town is the sum of male and female
+    - The source has no suppression. Rows of towns with no population are included where the source has them
+    - Spaces are removed and digits are half-width in names. A private-use character in 平塚町 at the end of March 2019 is replaced with 「塚」
+topics:
+  - 栃木県
+  - 宇都宮市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+  - town-population-past
+  - city-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。全市の行の次に、町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 宇都宮市の全国地方公共団体コードの上5桁（09201）
+  - name: city_and_county
+    title: 市区町村
+    description: 宇都宮市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。全市の行は NULL。空白を除き数字を半角にそろえた名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

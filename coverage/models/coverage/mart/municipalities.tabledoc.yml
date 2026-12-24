@@ -20,3 +20,6 @@ columns:
     description: 都道府県は prefecture、市区町村は municipality
   - name: dataset
     title: データセットの名前
+  - name: checked_on
+    title: 調査日
+    description: 公開されているファイルを取得して判定した日（日本時間）。判定していない自治体は空

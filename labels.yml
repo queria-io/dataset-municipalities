@@ -115,6 +115,20 @@
   fixable: true
   requirement: 項目の統一
   effect: aligned
+- code: empty_value
+  text: 定義書で必須の「{column}」に、値のない行が {count} 件あります
+  fix: 「{column}」の値が分かる行に値を入れる（埋めるのが難しい行は、空欄のまま残す）
+  fixable: false
+  requirement: 項目の統一
+  affects_stage: false
+  effect: flag
+- code: value_format
+  text: 「{column}」に定義書の形と違う値が {count} 件あります
+  fix: 「{column}」の値を定義書の形（文字の種類・桁・時刻の書き方など）で書く
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: flag
 - code: invalid_lg_code
   text: 「{column}」に全国地方公共団体コードとして読めない値があります（{count} 件）
   fix: 「{column}」には、検査数字を含む 6 桁の全国地方公共団体コードを書く

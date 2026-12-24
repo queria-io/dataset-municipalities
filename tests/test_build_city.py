@@ -1,4 +1,8 @@
 from dataclasses import replace
+from types import SimpleNamespace
+
+import duckdb
+import pytest
 
 from municipalities import catalog
 from scripts import build_city
@@ -151,6 +155,32 @@ def test_source_state_accounts_for_missing_files_and_unknown_history():
     assert build_city.source_state([missing], {"other"}) == "partial"
     assert build_city.source_state([(AED, object(), None)], {"aed"}) == "partial"
     assert build_city.source_state([(AED, object(), replace(result, rows=[]))], {"aed"}) == "partial"
+
+
+def test_a_city_that_had_files_is_not_built_empty():
+    missing = (AED, None, None)
+    with pytest.raises(SystemExit, match="fussa: no file found"):
+        build_city.require_sources("fussa", [missing], {"aed"})
+    build_city.require_sources("fussa", [missing, ({"id": "other"}, object(), None)], {"aed"})
+    build_city.require_sources("fussa", [missing], set())
+    build_city.require_sources("fussa", [missing], None)
+
+
+def test_a_file_known_to_be_another_publishers_does_not_keep_the_last_build(monkeypatch):
+    rejected = {("394246", "aed"): {"https://example.jp/other.csv": 0}}
+    monkeypatch.setattr(build_city.rejected_sources, "rejected", lambda: rejected)
+    with duckdb.connect() as con:
+        con.execute("""
+            ATTACH ':memory:' AS previous;
+            CREATE SCHEMA previous.checks;
+            CREATE TABLE previous.checks.source AS
+                SELECT * FROM (VALUES ('aed', 'https://example.jp/other.csv'),
+                                      ('tourism', 'https://example.jp/own.csv')) AS t(item, url);
+            CREATE TABLE previous.checks.coverage AS SELECT item, 57 AS "rows" FROM previous.checks.source;
+        """)
+        checks = {item: SimpleNamespace(code="394246") for item in ("aed", "tourism")}
+        assert build_city.previous_sources(con, checks) == {"tourism"}
+        assert build_city.previous_sources(con, {}) == {"aed", "tourism"}
 
 
 def test_skips_are_not_checks_and_unreachable_is_partial():

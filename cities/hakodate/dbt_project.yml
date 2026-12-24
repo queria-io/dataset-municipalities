@@ -2,8 +2,9 @@
 name: "hakodate"
 version: "1.0.0"
 profile: "hakodate"
-model-paths: ["models"]
-macro-paths: ["../../shared/macros"]
+model-paths: ["models", "city_models"]
+macro-paths: ["../../shared/macros", "macros"]
+test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 vars:
   public_names: true
@@ -24,6 +25,11 @@ models:
       stg:
         +materialized: ephemeral
     notices:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    stats:
       raw:
         +materialized: ephemeral
       stg:
