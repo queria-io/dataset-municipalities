@@ -168,7 +168,7 @@ def theme(item: dict, table_doc: dict) -> None:
     """themes/<dataset>: the item's rows of every municipality, as a dataset of its own."""
     i, name = item["id"], item["dataset"]
     base = ROOT / f"themes/{name}"
-    project(base, name, ["ods"], standard_tables=["ods.*"])
+    project(base, name, ["ods"], standard_tables=["ods.*"], row_group_size=4096)
     models = base / "models/ods"
     write(models / f"raw/raw_{i}.sql", HEADER + "{# main.py が全自治体の ods から集めた行 #}\n\n"
           f"select * from read_parquet('build/{i}.parquet')\n")
@@ -235,13 +235,14 @@ runpy.run_path("../../scripts/build_theme.py", run_name="__main__")
 
 
 def project(base: Path, name: str, schemas: list[str], standard_tables: list[str] = (),
-            scoped_items: list[str] = ()) -> None:
+            scoped_items: list[str] = (), row_group_size: int | None = None) -> None:
     """The dbt project and profile of a dataset directory two levels below the root.
 
     Public names drop the schema, dataset and layer from a mart model's name (public_names), and
     standard_tables are the tables that keep the names of the standard they copy.
     A municipality's own tables, besides the items, are in city_models/ with their macros in
     macros/ and their tests in tests/; fetch.py gets the files they read.
+    A small row_group_size lets readers get one municipality's rows without decoding the others.
     """
     own = sorted(d.name for d in (base / "city_models").glob("*") if d.is_dir())
     schemas = list(dict.fromkeys(schemas + own))
@@ -253,6 +254,10 @@ def project(base: Path, name: str, schemas: list[str], standard_tables: list[str
     extensions = "httpfs, ducklake, sqlite, spatial" if own else "httpfs, ducklake, sqlite"
     standard = ("\n  standard_tables: [" + ", ".join(f'"{t}"' for t in standard_tables) + "]") if standard_tables else ""
     scoped = f"\n  scoped_ods_items: [{', '.join(scoped_items)}]" if scoped_items else ""
+    row_groups = f"""# 市区町村ごとに読めるように、行グループを小さくする
+on-run-start:
+  - "CALL {name}.set_option('parquet_row_group_size', {row_group_size})"
+""" if row_group_size else ""
     layers = "".join(f"""
     {schema}:
       raw:
@@ -265,7 +270,7 @@ version: "1.0.0"
 profile: "{name}"
 {paths}
 clean-targets: ["target", "dbt_packages"]
-vars:
+{row_groups}vars:
   public_names: true{standard}{scoped}
 models:
   {name}:
