@@ -5,6 +5,7 @@ Three kinds of catalog, told apart by the portal's URL:
 - dataeye (*.dataeye.jp and DATAEYE_HOSTS): the organization is the catalog's organization_id
 - ArcGIS Hub (https://hub.arcgis.com, or one municipality's Hub site): the organization is the orgId
 - SHIRASAGI (SHIRASAGI_HOSTS): the organization is the dataset's author (the municipality's name)
+- HARP (https://www.harp.lg.jp/opendata, the Hokkaido portal): the organization is the municipality's name
 - site (site+<URL>): the open data page on a municipality's own website, and the pages below it
 Each gives packages with their files; choosing the package and the file is the same for all.
 """
@@ -26,6 +27,7 @@ from municipalities import observations, ownership, portal_license, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
+HARP = "https://www.harp.lg.jp/opendata"
 # dataeye catalogs on their own domains
 DATAEYE_HOSTS = {"opendata.pref.saitama.lg.jp", "opendata.pref.chiba.lg.jp", "shimane-opendata.jp", "www.okayama-opendata.jp"}
 # SHIRASAGI (prefectures' shared catalogs)
@@ -157,6 +159,8 @@ def kind(portal: str) -> str:
     if portal.startswith(SITE):
         return "site"
     host = urllib.parse.urlparse(portal).netloc
+    if portal == HARP:
+        return "harp"
     if host == "hub.arcgis.com" or host.endswith(".arcgis.com"):
         return "arcgis"
     if host in SHIRASAGI_HOSTS:
@@ -534,6 +538,43 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     }.values())
 
 
+# HARP: SHIRASAGI's API, read with one search for the municipality's name. robots.txt asks for a
+# minute between requests, so the pages of the datasets are not read
+
+
+@functools.cache
+def _harp(municipality: str) -> tuple[Package, ...]:
+    """The datasets of the municipality, and those of the prefecture that name it (the shelters of a
+    region). The publisher of the prefecture's is left empty: whose the rows are is checked in the file."""
+    q = urllib.parse.urlencode({"q": municipality, "rows": 500})
+    result = _get(f"{HARP}/api/package_search?{q}")["result"]
+    if result["count"] > len(result["results"]):
+        raise ValueError(f"{municipality}: more datasets than one request returns")
+    found = []
+    for row in result["results"]:
+        publishers = {part for group in row.get("groups") or [] for part in group["name"].split("/")[1:]}
+        if municipality not in publishers and "北海道" not in publishers:
+            continue
+        # The address on the portal, not that of the copy (/fs/...), which changes with each upload
+        files = [r | {"url": r.get("download_url")} for r in row.get("resources") or []]
+        [package] = shirasagi_packages([row | {"resources": files}])
+        found.append(replace(package, organization="",
+                             organization_name=municipality if municipality in publishers else ""))
+    return tuple(found)
+
+
+def _harp_files(municipality: str, keyword: str, slug: str) -> list[Package]:
+    """Each file the keyword or the standard file name names, as a package of its own."""
+    return [
+        replace(p, id=r.url, title=f"{p.title} {r.name}", modified=r.modified, resources=[r])
+        for p in _harp(municipality)
+        # Of files updated on one day the first is chosen, so the formats go in the order of _resource
+        for r in sorted(p.resources, key=lambda r: READABLE.index(r.format) if r.format in READABLE else len(READABLE))
+        if FILE.search(r.url) and (
+            normalize(keyword) in normalize(f"{p.title} {r.name}") or (slug and _file_stem(r.url).endswith(f"_{slug}")))
+    ]
+
+
 # Every dataset a municipality lists, whatever it is about
 
 
@@ -645,6 +686,7 @@ def listing(portal: str, organization: str) -> list[Package]:
             "ckan": lambda: _ckan(portal, org),
             "dataeye": lambda: dataeye_list(portal, org),
             "arcgis": lambda: _arcgis(portal, org, ""),
+            "harp": lambda: [p for p in _harp(org) if p.organization_name],
         }[source_kind]()
         found.update((p.id, p) for p in packages)
     return list(found.values())
@@ -702,10 +744,11 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
         "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k, item.get("shirasagi_publisher_id", "")),
         "site": lambda k: _site(portal, k, slug),
+        "harp": lambda k: _harp_files(organization, k, slug),
     }[source_kind]
     titled = {
         p.id: p for k in item["keywords"] for p in by_kind(k)
-        if _matches(item, p.title) or (source_kind == "site" and _named(item, p))
+        if _matches(item, p.title) or (source_kind in ("site", "harp") and _named(item, p))
     }
     # A file named as the standard datasets name it, whatever the title of its package
     found = [_named(item, p) for p in (

@@ -334,7 +334,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             log.warning("%s: %s not read (%s)", item["id"], source.url, e)
             return source, judge.Result([judge.Issue("unreachable", original=_reason(e))], names, [])
     if item["id"] == "open_data_list" and entry.get("harp_inventory"):
-        return source, html_inventory.harp_inventory(item, entry, source)
+        return source, html_inventory.harp_inventory(item, entry)
     if item["id"] == "open_data_list" and entry.get("inventory_heading"):
         return source, html_inventory.records(item, listed[m["lg_code"]], source)
     if source.format in catalog.DOCUMENT:
@@ -453,7 +453,7 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     offered = [p for p in packages if p.resources]
     scoped = [p for p in offered if not orgs[0] or not p.organization or p.organization in orgs]
     packages = catalog.owned_by(m["lg_code"], scoped)
-    if not packages and "ods_no" in item and catalog.kind(m["portal"]) != "site":
+    if not packages and "ods_no" in item and catalog.kind(m["portal"]) not in ("site", "harp"):
         # Some publishers reuse a template file name. The rows must independently
         # identify the issuer before accepting a file named with a different code.
         packages = catalog.owned_by(m["lg_code"], scoped, verify_rows=True)

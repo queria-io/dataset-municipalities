@@ -348,3 +348,52 @@ def test_a_catalog_that_refuses_everything_stops_the_municipality(monkeypatch, u
     monkeypatch.setattr(catalog, "_fetch", fetch)
     assert catalog.refuses("https://p.example.jp", refusal(url, code)) is refused
     assert catalog.refuses("", OSError("reset")) is False
+
+
+def test_harp_reads_a_municipality_with_one_request(monkeypatch):
+    base = "https://www.harp.lg.jp/opendata"
+
+    def dataset(number, title, publisher, *files):
+        return {
+            "id": number, "name": title, "url": f"{base}/dataset/{number}.html", "updated": "2026-02-01T10:00:00+09:00",
+            "author": "総務課", "groups": [{"name": f"北海道オープンデータポータルサイト/{publisher}"}],
+            "resources": [{
+                "name": name, "format": name.rsplit(".", 1)[1].upper(), "updated": "2026-01-01T10:00:00+09:00",
+                "url": f"{base}/fs/{number}/{name}", "download_url": f"{base}/dataset/{number}/resource/{i}/{name}",
+                "license": {"name": "表示（CC BY）"},
+            } for i, name in enumerate(files)],
+        }
+
+    rows = [
+        dataset(1, "剣淵町オープンデータ AED設置箇所一覧", "剣淵町", "01.xlsx", "01.csv", "01.pdf"),
+        dataset(2, "管内の避難場所【北海道】", "北海道/総務部", "014656_剣淵町_避難場所.csv", "014648_和寒町_避難場所.csv"),
+        dataset(3, "剣淵町と隣町のAED設置箇所一覧", "和寒町", "02.csv"),
+    ]
+    requests = []
+
+    def get(url):
+        requests.append(url)
+        return {"result": {"count": len(rows), "results": rows}}
+
+    monkeypatch.setattr(catalog, "_get", get)
+    catalog._harp.cache_clear()
+    try:
+        assert catalog.kind(catalog.HARP) == "harp"
+        aed = catalog.packages(catalog.HARP, "剣淵町", {"id": "aed", "keywords": ["AED"], "excludes": []})
+        assert [(p.organization_name, p.resources[0].url) for p in aed] == [
+            ("剣淵町", f"{base}/dataset/1/resource/1/01.csv"), ("剣淵町", f"{base}/dataset/1/resource/0/01.xlsx")]
+        # The prefecture's file is offered without a publisher; its file name says whose it is
+        shelters = catalog.packages(catalog.HARP, "剣淵町", {"id": "shelter", "keywords": ["避難場所"], "excludes": []})
+        assert {p.organization_name for p in shelters} == {""}
+        assert [p.id for p in catalog.owned_by("014656", shelters)] == [f"{base}/dataset/2/resource/0/014656_剣淵町_避難場所.csv"]
+        # The list of the municipality's datasets has only its own
+        assert [p.id for p in catalog.listing(catalog.HARP, "剣淵町")] == ["1"]
+        assert len(requests) == 1
+
+        rows *= 200
+        catalog._harp.cache_clear()
+        monkeypatch.setattr(catalog, "_get", lambda url: {"result": {"count": 600, "results": rows[:500]}})
+        with pytest.raises(ValueError):
+            catalog._harp("剣淵町")
+    finally:
+        catalog._harp.cache_clear()

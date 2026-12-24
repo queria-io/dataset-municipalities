@@ -12,7 +12,7 @@ from pathlib import Path
 import duckdb
 
 from municipalities import discovery, registered_sites, registry, site_survey
-from municipalities.catalog import SITE, Package, Resource
+from municipalities.catalog import HARP, SITE, Package, Resource
 from municipalities.registered_sites import AgencyList, http_url
 from municipalities.site_survey import Site
 
@@ -198,7 +198,8 @@ def refresh_listed(
     # A page of a shared catalogue is not read: the datasets come from the catalogue's API
     registered = [
         target for target in registry.targets()
-        if target["portal"] and not (target["portal"].startswith(SITE) and discovery.target_host(target) in publishers)
+        if target["portal"] and not (
+            target["portal"].startswith((SITE, HARP)) and discovery.target_host(target) in publishers)
     ]
     in_shared = {code for code, _ in shared}
     targets = registered + discovery.own_sites(
