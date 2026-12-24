@@ -9,7 +9,8 @@
   全市の表（「合計」「甲府市」）が最後にあるファイルと、無いファイルがある。
 - 年齢男女別人口（月末ごと）: 全市の各歳の人口。全市の表が無い町別のファイルの市の行に使う。
 
-町別の年齢の表は、同じ日の町丁別の人口と全市の年齢の表に合わせて直す（reconcile）。
+町別の年齢の表は、同じ日の町丁別の人口と全市の年齢の表に照らし、町丁別の人口と合わない町と性の年齢ごとの値は
+NULL にする（reconcile）。
 取り込む時点は、各年の 1 月 1 日に最も近い時点と最新の時点だけ（_select_points）。型変換は dbt 側で行う。
 """
 
@@ -370,7 +371,7 @@ def parse_city_age(rows: list[list], as_of: date, where: str) -> dict:
     return ages
 
 
-# ---- 町の年齢の表を直す ----
+# ---- 町の年齢の表を照らす ----
 
 
 def _is_gaiji(char: str) -> bool:
@@ -391,11 +392,12 @@ def match_names(names: list[str], town_names: list[str]) -> dict[str, str]:
 
 def reconcile(
     blocks: dict[str, dict], city: dict, town: tuple[list[int], list[tuple[str, list[int]]]], where: str
-) -> tuple[dict, dict[str, dict], list[str]]:
-    """町の年齢の表を、同じ日の町丁別人口と全市の年齢の表に合わせる。(全市の表, 町丁の順の町の表, 直した町) を返す。
+) -> tuple[dict, dict[str, dict]]:
+    """町の年齢の表を、同じ日の町丁別人口と全市の年齢の表に照らす。(全市の表, 町丁の順の町の表) を返す。
 
-    男と女のそれぞれで、表の和が町丁別人口と違う町が 1 つだけのとき、その町の年齢ごとの値を
-    「全市の値 − ほかの町の和」にする。違う町が 2 つ以上あるとき、直した和が町丁別人口と合わないときは止まる。
+    男と女のそれぞれで、年齢の和が町丁別人口と違う町は、その性の年齢ごとの値と男女計を None にする（値は推定しない）。
+    違う町が無いときは、町の和が年齢ごとに全市の値と一致しなければ止まる。違う町があるときは、ほかの町の和を
+    全市の値から引いた残りが、どの年齢も 0 以上で、合計が違う町の町丁別人口の和と一致しなければ止まる。
     """
     town_city, towns = town
     totals = dict(towns)
@@ -412,32 +414,27 @@ def reconcile(
                 raise ValueError(f"{where}: 年齢の表が無い町があります: {name}")
             tables[name] = padded({})
     city = padded(city)
-    corrected: set[str] = set()
+    if any(male + female != total for male, female, total in city.values()):
+        raise ValueError(f"{where}: 全市の年齢の表の男女の和が合いません")
+    differ: dict[int, list[str]] = {}
     for sex, column in ((0, 1), (1, 2)):
         if sum(city[a][sex] for a in city) != town_city[column]:
             raise ValueError(f"{where}: 全市の年齢の表の和が町丁別人口と合いません")
-        rest = {a: city[a][sex] - sum(t[a][sex] for t in tables.values()) for a in city}
-        differ = [n for n, t in tables.items() if sum(t[a][sex] for a in t) != totals[n][column]]
-        if not differ:
-            if any(rest.values()):
+        differ[sex] = [n for n, t in tables.items() if sum(t[a][sex] for a in t) != totals[n][column]]
+        rest = [city[a][sex] - sum(t[a][sex] for n, t in tables.items() if n not in differ[sex]) for a in city]
+        if not differ[sex]:
+            if any(rest):
                 raise ValueError(f"{where}: 町の年齢の表の和が全市の表と合いません")
-            continue
-        if len(differ) > 1:
-            raise ValueError(f"{where}: 町丁別人口と合わない町が複数あり、直せません: {differ}")
-        table = tables[differ[0]]
-        for a, difference in rest.items():
-            table[a][sex] += difference
-        if min(v[sex] for v in table.values()) < 0 or sum(v[sex] for v in table.values()) != totals[differ[0]][column]:
-            raise ValueError(f"{where}: {differ[0]} を全市の表との差で直せません")
-        corrected.add(differ[0])
-    for name, table in [(CITY_NAME, city), *tables.items()]:
+        elif min(rest) < 0 or sum(rest) != sum(totals[n][column] for n in differ[sex]):
+            raise ValueError(f"{where}: 町丁別人口と合う町の和が全市の表と合いません")
+    for name, table in tables.items():
+        unknown = [sex for sex in (0, 1) if name in differ[sex]]
         for age, values in table.items():
-            if name in corrected:
-                values[2] = values[0] + values[1]
-            elif values[0] + values[1] != values[2]:
+            if not unknown and values[0] + values[1] != values[2]:
                 raise ValueError(f"{where}: {name} の {age}歳の男女の和が合いません")
-    ordered = {name: tables[name] for name, _ in towns}
-    return city, ordered, [name for name in ordered if name in corrected]
+            for sex in unknown:
+                values[sex] = values[2] = None
+    return city, {name: tables[name] for name, _ in towns}
 
 
 # ---- 行の組み立て ----
@@ -471,22 +468,36 @@ def population_rows(town: tuple, as_of: date, url: str) -> list[dict]:
     ]
 
 
-def age_rows(city: dict, towns: dict[str, dict], as_of: date, city_url: str, url: str) -> list[dict]:
-    entries = [(ROW_CITY, "", city, city_url)] + [(ROW_TOWN, name, table, url) for name, table in towns.items()]
+def _sum(values: list[int | None]) -> int | None:
+    return None if None in values else sum(values)
+
+
+def age_rows(
+    city: dict, towns: dict[str, dict], town: tuple, as_of: date, city_url: str, url: str
+) -> list[dict]:
+    """総数の行は町丁別人口の男・女・人口（town）。年齢の行は、値が None の年齢を含むと空欄にする。"""
+    city_values, town_values = town
+    totals = dict(town_values)
+    entries = [(ROW_CITY, "", city, city_values, city_url)] + [
+        (ROW_TOWN, name, table, totals[name], url) for name, table in towns.items()
+    ]
     rows = []
-    for order, (row_type, name, table, source) in enumerate(entries, 1):
+    for order, (row_type, name, table, (_, *total_values), source) in enumerate(entries, 1):
         for group, low, high in AGE_GROUPS:
-            ages = [a for a in table if (low is None or a >= low) and (high is None or a <= high)]
-            male, female, total = [sum(table[a][i] for a in ages) for i in range(3)]
+            if group == AGE_TOTAL:
+                male, female, total = total_values
+            else:
+                ages = [a for a in table if a >= low and (high is None or a <= high)]
+                male, female, total = [_sum([table[a][i] for a in ages]) for i in range(3)]
             rows.append(
                 _base_row(as_of, order, row_type, name)
                 | {
                     "age_group": group,
                     "age_from": "" if low is None else str(low),
                     "age_to": "" if high is None else str(high),
-                    "population_total": str(total),
-                    "population_male": str(male),
-                    "population_female": str(female),
+                    "population_total": "" if total is None else str(total),
+                    "population_male": "" if male is None else str(male),
+                    "population_female": "" if female is None else str(female),
                     "source_url": source,
                 }
             )
@@ -562,10 +573,13 @@ def download_town_population(dest_dir: str) -> None:
                 raise ValueError(f"{where}: 全市の年齢の表がありません")
             city_url = city_age_files[as_of]
             city = parse_city_age(book(city_url, as_of), as_of, where)
-        city, towns, corrected = reconcile(blocks, city, town(as_of), where)
-        if corrected:
-            logger.warning(f"  {where}: 全市の表との差で直した町: {'、'.join(corrected)}")
-        rows = age_rows(city, towns, as_of, city_url, age_files[as_of])
+        reference = town(as_of)
+        city, towns = reconcile(blocks, city, reference, where)
+        for sex, label in ((0, "男"), (1, "女")):
+            names = [name for name, table in towns.items() if table[0][sex] is None]
+            if names:
+                logger.warning(f"  {where}: 町丁別人口と合わず年齢ごとの{label}を NULL にした町: {'、'.join(names)}")
+        rows = age_rows(city, towns, reference, as_of, city_url, age_files[as_of])
         by_age += rows
         record("age", as_of, age_files[as_of], len(rows))
 

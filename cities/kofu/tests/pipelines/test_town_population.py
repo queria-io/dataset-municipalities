@@ -81,53 +81,54 @@ def _town(**towns) -> tuple:
     return [sum(c) for c in zip(*(v for _, v in rows))], rows
 
 
-def test_reconcile_replaces_the_only_wrong_town():
-    city = _ages(a0=(3, 1), a1=(2, 5))
-    blocks = {"甲町": _ages(a0=(1, 0), a1=(1, 2)), "乙町": _ages(a0=(0, 0), a1=(2, 1))}
-    town = _town(甲町=(2, 2), 乙町=(3, 4))
-    _, towns, corrected = tp.reconcile(blocks, city, town, "x")
-    assert corrected == ["乙町"]
-    assert towns["乙町"] == _ages(a0=(2, 1), a1=(1, 3))
+def test_reconcile_clears_the_wrong_town_and_sex():
+    city = _ages(a0=(3, 0), a1=(2, 6))
+    blocks = {"甲町": _ages(a0=(1, 0), a1=(1, 2)), "乙町": _ages(a0=(0, 0), a1=(2, 4))}
+    _, towns = tp.reconcile(blocks, city, _town(甲町=(2, 2), 乙町=(3, 4)), "x")
+    assert towns["甲町"] == _ages(a0=(1, 0), a1=(1, 2))
+    assert towns["乙町"] == {0: [None, 0, None], 1: [None, 4, None]}
 
 
-def test_reconcile_can_correct_one_town_for_each_sex():
-    city = _ages(a0=(2, 1), a1=(1, 2))
-    blocks = {"甲町": _ages(a0=(1, 0), a1=(0, 1)), "乙町": _ages(a0=(0, 1), a1=(1, 0))}
-    _, towns, corrected = tp.reconcile(blocks, city, _town(甲町=(2, 1), 乙町=(1, 2)), "x")
-    assert corrected == ["甲町", "乙町"]
-    assert towns["甲町"] == _ages(a0=(2, 0), a1=(0, 1))
-    assert towns["乙町"] == _ages(a0=(0, 1), a1=(1, 1))
+def test_reconcile_does_not_move_a_shift_into_another_town():
+    # 全市と町丁別人口は正しく、甲町の年齢は和を保ったまま 1 歳ずれ、丙町は 1 人少ない
+    city = _ages(a0=(2, 0), a1=(3, 0), a2=(2, 0))
+    town = _town(甲町=(2, 0), 乙町=(2, 0), 丙町=(3, 0))
+    shifted = _ages(a0=(0, 0), a1=(1, 0), a2=(1, 0))
+    blocks = {"甲町": shifted, "乙町": _ages(a0=(0, 0), a1=(1, 0), a2=(1, 0)), "丙町": _ages(a0=(1, 0), a1=(1, 0))}
+    _, towns = tp.reconcile(blocks, city, town, "x")
+    assert towns["甲町"] == shifted
+    assert [towns["丙町"][a] for a in range(3)] == [[None, 0, None]] * 3
+
+
+def test_reconcile_stops_when_the_right_towns_exceed_the_city():
+    city = _ages(a0=(2, 0), a1=(1, 0), a2=(0, 0))
+    blocks = {"甲町": _ages(a0=(0, 0), a1=(2, 0)), "丙町": _ages()}
+    with pytest.raises(ValueError, match="全市の表と合いません"):
+        tp.reconcile(blocks, city, _town(甲町=(2, 0), 丙町=(1, 0)), "x")
+
+
+def test_reconcile_stops_when_matching_towns_disagree_by_age():
+    blocks = {"甲町": _ages(a0=(0, 1), a1=(1, 0)), "乙町": _ages(a0=(1, 1))}
+    with pytest.raises(ValueError, match="全市の表と合いません"):
+        tp.reconcile(blocks, _ages(a0=(2, 2), a1=(0, 0)), _town(甲町=(1, 1), 乙町=(1, 1)), "x")
 
 
 def test_reconcile_fills_an_empty_town():
     city = _ages(a0=(1, 1))
     town = _town(甲町=(1, 1), 塔岩町=(0, 0))
-    _, towns, corrected = tp.reconcile({"甲町": _ages(a0=(1, 1))}, city, town, "x")
-    assert corrected == [] and towns["塔岩町"] == _ages(a0=(0, 0))
+    _, towns = tp.reconcile({"甲町": _ages(a0=(1, 1))}, city, town, "x")
+    assert towns["塔岩町"] == _ages(a0=(0, 0))
 
 
-@pytest.mark.parametrize(
-    "blocks,message",
-    [
-        # 2 つの町が町丁別人口と合わない
-        ({"甲町": _ages(a0=(0, 1)), "乙町": _ages(a0=(0, 1))}, "複数"),
-        # 町の和は町丁別人口と合うが、年齢ごとの値が全市の表と合わない
-        ({"甲町": _ages(a0=(0, 1), a1=(1, 0)), "乙町": _ages(a0=(1, 1))}, "全市の表と合いません"),
-    ],
-)
-def test_reconcile_stops(blocks, message):
-    with pytest.raises(ValueError, match=message):
-        tp.reconcile(blocks, _ages(a0=(2, 2), a1=(0, 0)), _town(甲町=(1, 1), 乙町=(1, 1)), "x")
-
-
-def test_age_rows_put_ages_from_100_together():
-    table = _ages(a0=(1, 0), a100=(0, 2), a103=(1, 1))
-    rows = tp.age_rows(table, {}, AS_OF, "c", "a")
-    assert len(rows) == 102
-    assert (rows[0]["age_group"], rows[0]["population_total"], rows[0]["source_url"]) == ("総数", "5", "c")
-    assert [(r["age_group"], r["age_from"], r["age_to"], r["population_total"]) for r in rows[-1:]] == [
-        ("100歳以上", "100", "", "4")
-    ]
+def test_age_rows_keep_totals_and_put_ages_from_100_together():
+    city = _ages(a0=(1, 0), a100=(0, 2), a103=(1, 1))
+    towns = {"甲町": {a: [None, v[1], None] for a, v in city.items()}}
+    rows = tp.age_rows(city, towns, _town(甲町=(2, 3)), AS_OF, "c", "a")
+    assert len(rows) == 2 * 102
+    values = ("population_total", "population_male", "population_female", "source_url")
+    assert [tuple(r[k] for k in values) for r in (rows[0], rows[101])] == [("5", "2", "3", "c"), ("4", "1", "3", "c")]
+    assert [tuple(r[k] for k in values) for r in (rows[102], rows[203])] == [("5", "2", "3", "a"), ("", "", "3", "a")]
+    assert (rows[203]["age_group"], rows[203]["age_from"], rows[203]["age_to"]) == ("100歳以上", "100", "")
 
 
 def _page() -> str:
