@@ -152,9 +152,10 @@ def classify(title: str, items: list[dict]) -> set[int]:
 
 def refresh(
     directory: list[dict], registry: list[dict], items: list[dict],
-) -> tuple[dict[str, tuple[list[int], str]], dict[str, list[tuple]]]:
+) -> tuple[dict[str, tuple[list[int], str]], dict[str, list[tuple]], dict[str, set[str]]]:
     """The item numbers measured for each municipality whose catalogues could all be read,
-    and the datasets of those catalogues (title, page URL, formats, modified, host) by municipality."""
+    the datasets of those catalogues (title, page URL, formats, modified, host) by municipality,
+    and the municipalities with a dataset in each catalogue read."""
     # Avoid treating shared catalogues that cannot be mapped to an organization
     # as an observed absence. Only known public front ends participate.
     sites = {
@@ -171,6 +172,7 @@ def refresh(
     titles = defaultdict(set)
     observed_hosts = defaultdict(set)
     datasets = defaultdict(list)
+    publishers = {}
 
     def read(portal):
         host, endpoint, kind, page_size = portal
@@ -188,6 +190,7 @@ def refresh(
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         for host, rows in pool.map(read, [portal for portal in PORTALS if portal[0] in hosts]):
+            publishers[host] = {code for code, *_ in rows}
             for code, title, url, formats, modified in rows:
                 if host in sites.get(code, ()):
                     observed_hosts[code].add(host)
@@ -199,6 +202,7 @@ def refresh(
     return (
         {code: (sorted(titles[code]), measured_at) for code in measured},
         {code: datasets[code] for code in measured},
+        publishers,
     )
 
 

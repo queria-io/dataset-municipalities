@@ -8,6 +8,7 @@ request at a time each. The wait is spent only on the network: callers cache wha
 import codecs
 import html
 import re
+import socket
 import ssl
 import threading
 import time
@@ -181,37 +182,63 @@ def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False, o
             h.last = time.monotonic()
 
 
-def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False, optional: bool = False) -> tuple[str, str]:
-    """The final URL and the text; empty when robots.txt disallows it, it is not opened,
-    or html_only and it is not HTML."""
+def _status(error: Exception) -> str:
+    if isinstance(error, urllib.error.HTTPError):
+        return {404: "not_found", 410: "not_found", 401: "refused", 403: "refused"}.get(error.code, "error")
+    reason = getattr(error, "reason", error)
+    if isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_NONAME:
+        return "not_found"
+    return "no_response"
+
+
+def page(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False,
+         optional: bool = False) -> tuple[str, str, str]:
+    """The status, the final URL and the text; both empty unless the status is open.
+
+    not_found: 404, 410 or a host name that does not exist. refused: robots.txt, 401 or 403.
+    error: another HTTP error. no_response: no answer. skipped: html_only and it is not HTML."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
             if not optional:
                 observations.request_failure(url, "robots_denied")
-            return "", ""
+            return "refused", "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with open_url(req, timeout=30, same_origin=same_origin) as r:
                 if html_only and "html" not in r.headers.get("content-type", ""):
-                    return "", ""
-                return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
+                    return "skipped", "", ""
+                return "open", r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
         except Exception as error:
             if not optional:
                 observations.request_failure(url, error)
-            return "", ""
+            return _status(error), "", ""
         finally:
             h.last = time.monotonic()
+
+
+def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False, optional: bool = False) -> tuple[str, str]:
+    """The final URL and the text; empty when robots.txt disallows it, it is not opened,
+    or html_only and it is not HTML."""
+    return page(url, html_only, limit, same_origin=same_origin, optional=optional)[1:]
 
 
 def text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def join(base: str, href: str) -> str:
+    """The link as an absolute URL, or empty when it is not a URL (a full-width # after //)."""
+    try:
+        return urllib.parse.urljoin(base, html.unescape(href.strip()))
+    except ValueError:
+        return ""
+
+
 def anchors(base: str, page: str) -> list[tuple[str, str]]:
     """The links of a page with their text, absolute and without fragments."""
-    links = [(urllib.parse.urljoin(base, html.unescape(h.strip())), text(t)) for h, t in ANCHOR.findall(page)]
+    links = [(join(base, h), text(t)) for h, t in ANCHOR.findall(page)]
     return [(u.split("#")[0], t) for u, t in links if u.startswith("http")]
 
 

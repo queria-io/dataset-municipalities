@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: オープンデータの掲載サイトの確認結果
+  en: Checks of open data websites
+description:
+  ja: 自治体がオープンデータを掲載しているページとカタログを、毎月確認した結果です。1 行が 1 つの自治体の 1 つの URL です。デジタル庁の一覧と前回までに見つけた URL を開き、リンク先のカタログも記録します。どれも開けない自治体は、公式サイトからオープンデータのページを探します。複数の自治体が使う共同カタログは、カタログのトップページが開くかどうかを記録します。
+  en: The monthly checks of the pages and catalogues where local governments publish open data. Each row is one URL of one local government. The URLs in the Digital Agency directory and those found before are opened, and the catalogues they link to are recorded. When none of them opens, the open data page is searched for from the official website. For a catalogue shared by several local governments, the status is that of the catalogue's front page.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: url
+    title: 掲載サイトのURL
+  - name: title
+    title: ページの題名
+  - name: kind
+    title: 掲載サイトの種類
+    description: ckan・dataeye・shirasagi・arcgis はカタログ、site は自治体のウェブサイトのページ、other はそのほかのページです。一度も開けていない URL では空です。
+  - name: found_from
+    title: 見つけた元
+    description: list はデジタル庁の一覧とその訂正、top・section・path・sitemap は公式サイトのトップページ・分類のページ・よくあるパス・サイトマップです。ほかのページのリンクから見つけたときは、そのページの URL です。
+  - name: status
+    title: 前回の確認の結果
+    description: open は開けた、not_found はページかホストが無い、refused は robots.txt かサーバーが接続を断った、error はサーバーのエラー、no_response は応答が無いことを示します。
+  - name: first_found_on
+    title: 最初に見つけた日
+  - name: last_opened_on
+    title: 最後に開けた日
+  - name: last_checked_on
+    title: 最後に確認した日

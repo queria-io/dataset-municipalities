@@ -12,6 +12,7 @@ description:
     - issues: ファイルごとの定義書との違い。文言はラベルごとに決まっています
     - labels: 定義書との違いのラベルと文言、Queria が直せるか
     - directory: 全国の自治体のオープンデータの掲載先と登録情報
+    - publication_sites: オープンデータの掲載サイトを毎月確認した結果
     - catalog_items、catalog_item_discovery: 31項目の定義と、カタログのデータセット名に基づく公開状況の調査
     - catalog_datasets: 自治体がカタログに載せているデータセットの一覧（名前・ページ・ファイル形式）
     - readability、readability_rules、readability_rule_definitions: デジタル庁の機械可読性のルールの判定ツール harunobu で、CSV と Excel のファイルを採点した結果と、ルールの一覧
@@ -31,6 +32,7 @@ description:
     - issues: the differences from the specification for each file. The wording is fixed for each label
     - labels: the labels and wording of the differences from the specification, and whether Queria can correct them
     - directory: open data websites and registration details for all Japanese local governments
+    - publication_sites: the monthly checks of the websites where open data is published
     - catalog_items and catalog_item_discovery: the 31 item definitions and an inventory based on catalogue dataset titles
     - catalog_datasets: the datasets local governments list in their catalogues (title, page and file formats)
     - readability, readability_rules and readability_rule_definitions: the scores of CSV and Excel files from harunobu, the Digital Agency's checker of its machine readability rules, and the list of the rules

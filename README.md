@@ -14,7 +14,7 @@
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を `|` で区切って並べる（組織の名前に空白を含むカタログがあるため） |
 | `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。北海道オープンデータポータルのように複数の団体が載るサイトは、その団体の地域で絞り込んだ検索ページを書く。`site+` で見つけたファイルのうち、名前が別の団体コード（`<団体コード>_<項目>.csv`）で始まるものは使わない。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
-| `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。`scripts/catalogs.py` が書く |
+| `catalogs.csv` | 全国の都道府県・市区町村のオープンデータのページとカタログの一覧。種類（`ckan`・`dataeye`・`shirasagi`・`arcgis`・自前の HP の `site`・`other`・開けなかった `unreachable`）、URL、ページの題名、見つけた元。2026年12月8日の調査の結果で、毎月の確認の出発点と、`scripts/targets.py` の入力に使う |
 | `items/items.yml` | 項目。カタログで探す語と、判定に使う列 |
 | `items/<項目>.columns.csv` | 定義書の列（デジタル庁 データセット定義書 A・B・C）。`scripts/definitions.py` が定義書の Excel から作る |
 | `items/aliases.yml` | 前の定義書の列名と今の列名の対応 |
@@ -30,14 +30,14 @@
 | `observation_codes.yml` | 取得の記録のコードと意味、原因の区分 |
 | `notices/` | municipal_notices のビルド、モデル、説明。`scripts/build_notices.py` が official_sites の公式サイトを巡回する |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
-| `scripts/catalogs.py` | デジタル庁の「オープンデータ取組済自治体一覧」のサイト URL から、オープンデータのページとカタログを探して `catalogs.csv` を書く。URL が無いか開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
 | `scripts/groups.py` | Apply が作る市区町村を地方ごとの列と 10 件ずつの組に分け、themes.yml が作るテーマのデータセットを並べる。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
 | `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
-| `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`scripts/catalogs.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
+| `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`site_survey.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
+| `municipalities/site_survey.py` | オープンデータの掲載サイトの毎月の確認。デジタル庁の一覧と訂正、前回までに見つけた URL を開き、リンク先のカタログも記録する。どれも開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
 | `scripts/notices.py` | 公式サイトの一覧から上の巡回を実行し、`notices.csv`（1 行が 1 件）と `crawls.csv`（1 行が 1 市区町村）を書く。`uv run python scripts/notices.py official_sites.csv out/ [団体コード ...]` |
 
@@ -233,6 +233,10 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 
 - `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです。新しい一覧は、日付を付けた別のファイルとして追加し、`registered_sites.py` の `SOURCE_URL` を書き換えます。ビルドは日付が最も新しいファイルを読みます
 - `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確認した記録です。`corrections.csv` の最初の行はこの記録から作りました。見つからなかった団体と検索した語（`notFound`）はこのファイルだけにあります。ビルドは読みません
+
+`coverage.publication_sites` は、掲載サイトを自治体と URL の組ごとに 1 行ずつ持ちます（種類、見つけた元、前回の確認の結果、最初に見つけた日、最後に開けた日、最後に確認した日）。`SYNC_MODE=refresh-discovery` のビルドで全団体を確認し、それ以外のビルドは前のバージョンの行を引き継ぎます。公式サイトの URL は `official_sites` のデータセットから読みます。共同カタログは団体ごとに読まず、トップページを 1 回だけ開きます。共同カタログのデータセットに新しい団体があれば、その団体の掲載サイトに加えます。`corrections.csv` で除外・移転とした URL は含めません。
+
+`coverage.directory` の掲載サイトは、一度でも開けた URL です。ページかホストがなくなった URL（`not_found`）は外し、接続の拒否や応答なしでは外しません。
 
 `coverage.catalog_items` は自治体標準オープンデータセットの31項目、`coverage.catalog_item_discovery` は各カタログのデータセット名にキーワードが含まれていた項目を持ちます。行があり項目番号が空なら、調査できた範囲で名前が合うデータセットがなかったことを示します。未測定の市区町村には行がありません。定義書との照合には従来の `coverage.coverages` を使います。
 
