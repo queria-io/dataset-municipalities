@@ -12,6 +12,7 @@ from pathlib import Path
 import duckdb
 
 from municipalities import discovery, registered_sites, registry, site_survey
+from municipalities.catalog import SITE, Package, Resource
 from municipalities.registered_sites import AgencyList, http_url
 from municipalities.site_survey import Site
 
@@ -150,12 +151,72 @@ def previous_discovery(con: duckdb.DuckDBPyConnection) -> dict[str, tuple[list[i
     }
 
 
-def previous_datasets(con: duckdb.DuckDBPyConnection) -> dict[str, list[tuple]]:
-    datasets = defaultdict(list)
-    for code, *row in previous_rows(
-            con, "catalog_datasets", "local_government_code, title, page_url, formats, modified, host"):
-        datasets[code].append(tuple(row))
-    return datasets
+# The tables of the datasets listed and of their files, both written by listed_rows
+LISTED_COLUMNS = {
+    "catalog_datasets": {
+        "local_government_code": "VARCHAR", "title": "VARCHAR", "page_url": "VARCHAR", "formats": "VARCHAR[]",
+        "modified": "VARCHAR", "host": "VARCHAR",
+    },
+    "catalog_files": {
+        "local_government_code": "VARCHAR", "dataset_title": "VARCHAR", "dataset_page_url": "VARCHAR",
+        "name": "VARCHAR", "url": "VARCHAR", "format": "VARCHAR", "modified": "VARCHAR",
+        "license": "VARCHAR", "license_given_for": "VARCHAR", "host": "VARCHAR",
+    },
+}
+
+
+def license_of(package: Package, resource: Resource) -> tuple[str | None, str | None]:
+    """The license as the catalog writes it, and whether it is given for the file or the dataset."""
+    for given_for, of in (("file", resource), ("dataset", package)):
+        if text := of.license or next(iter(of.license_terms), ""):
+            return text, given_for
+    return None, None
+
+
+def listed_rows(listed: discovery.Listed) -> dict[str, list[tuple]]:
+    """The rows of the two tables of LISTED_COLUMNS."""
+    return {
+        "catalog_datasets": [
+            (code, p.title, p.page_url, sorted({r.format for r in p.resources} - {""}), p.modified, host)
+            for (code, host), packages in listed.items() for p in packages
+        ],
+        "catalog_files": [
+            (code, p.title, p.page_url, r.name, r.url, r.format, r.modified, *license_of(p, r), host)
+            for (code, host), packages in listed.items() for p in packages
+            for r in {r.url: r for r in p.resources if http_url(r.url)}.values()
+        ],
+    }
+
+
+def refresh_listed(
+    names: list[dict], surveyed: list[Site], shared: discovery.Listed, publishers: dict[str, set[str]],
+    previous: dict[str, list[tuple]],
+) -> dict[str, list[tuple]]:
+    """The rows of the two tables after reading every government's catalogs and open data pages.
+    What could not be read now keeps its previous rows. The rest of the previous rows go: the
+    dataset, its catalog or its registration is gone."""
+    # A page of a shared catalogue is not read: the datasets come from the catalogue's API
+    registered = [
+        target for target in registry.targets()
+        if target["portal"] and not (target["portal"].startswith(SITE) and discovery.target_host(target) in publishers)
+    ]
+    in_shared = {code for code, _ in shared}
+    targets = registered + discovery.own_sites(
+        surveyed, {name["lg_code"]: name["website_url"] for name in names if name["website_url"]},
+        in_shared | {target["lg_code"] for target in registered})
+    pairs = {(target["lg_code"], discovery.target_host(target)) for target in targets}
+    known = {row[0] for row in previous["catalog_datasets"]}
+    listed = shared | discovery.own_catalogs(discovery.reading_order(
+        [t for t in targets if (t["lg_code"], discovery.target_host(t)) not in shared], known))
+    unread = {host for host, codes in publishers.items() if not codes}
+
+    def kept(row: tuple) -> bool:
+        pair = row[0], row[-1]
+        return pair not in listed and (pair in pairs or pair[1] in unread)
+
+    return {
+        table: [row for row in previous[table] if kept(row)] + rows for table, rows in listed_rows(listed).items()
+    }
 
 
 def copy_directory(
@@ -208,29 +269,29 @@ def copy_directory(
     )""")
     combined = {codes[r["code5"]]: (r["items"], inventory["measuredAt"]) for r in rows if r["code5"] in codes}
     combined.update(previous_discovery(con))
-    datasets = previous_datasets(con)
+    listed = {table: previous_rows(con, table, ", ".join(columns)) for table, columns in LISTED_COLUMNS.items()}
     if refresh:
         candidates = [
             {"code": code, "sites": discovery.measurement_sites(registered.get(code, {}).get("sites", []), sites)}
             for code, _, _, sites, *_ in directory
         ]
-        refreshed, refreshed_datasets, publishers = discovery.refresh(candidates, names, items)
+        refreshed, shared, publishers = discovery.refresh(candidates, names, items)
         surveyed += site_survey.newly_listed(publishers, candidates, date.today().isoformat())
         combined.update(refreshed)
-        datasets.update(refreshed_datasets)
-        targets = discovery.reading_order(registry.targets(), datasets.keys())
-        datasets.update(discovery.own_catalogs(targets, set(refreshed_datasets)))
+        listed = refresh_listed(names, surveyed, shared, publishers, listed)
     code_set = set(codes.values())
     measured = [(code, numbers, date) for code, (numbers, date) in combined.items() if code in code_set]
     if measured:
         con.executemany("INSERT INTO catalog_item_discovery VALUES (?, ?, ?)", measured)
-    con.execute("""CREATE TABLE catalog_datasets (
-        local_government_code VARCHAR, title VARCHAR, page_url VARCHAR, formats VARCHAR[], modified VARCHAR,
-        host VARCHAR
-    )""")
-    listed_datasets = [(code, *row) for code, rows in datasets.items() if code in code_set for row in rows]
-    if listed_datasets:
-        con.executemany("INSERT INTO catalog_datasets VALUES (?, ?, ?, ?, ?, ?)", listed_datasets)
+    for table, columns in LISTED_COLUMNS.items():
+        # Through a file: inserting a hundred thousand rows one by one takes minutes
+        rows = build / f"{table}.jsonl"
+        with rows.open("w", encoding="utf-8") as out:
+            out.writelines(json.dumps(dict(zip(columns, row)), ensure_ascii=False) + "\n"
+                           for row in listed[table] if row[0] in code_set)
+        con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_json(?, columns = ?, format = 'newline_delimited')",
+                    [str(rows), columns])
+        rows.unlink()
 
     con.executemany("INSERT INTO directory_reference VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     list(directory_rows(names, registered, surveyed)))
@@ -249,6 +310,6 @@ def copy_directory(
     con.execute("CREATE TABLE directory_metadata AS SELECT ?::JSON AS metadata", [
         json.dumps(metadata, ensure_ascii=False),
     ])
-    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", "catalog_datasets",
+    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", *LISTED_COLUMNS,
                   "directory_metadata", "publication_sites", "registered_catalogs"):
         con.execute(f"COPY {table} TO '{build}/{table}.parquet' (FORMAT parquet)")

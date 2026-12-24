@@ -94,8 +94,8 @@ jobs:
       directory: coverage
       changed_directories: true
       mode: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.directories == '')) && 'refresh-discovery' || '' }}
-      # 全団体のデータセットを読むのに約 20 分かかり、その後に集計する。45 分では終わらない
-      timeout_minutes: 120
+      # 掲載サイトの確認に約 25 分、全団体のデータセットを読むのに約 30 分かかり、その後に集計する
+      timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 

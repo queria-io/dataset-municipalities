@@ -123,6 +123,14 @@ def _host(url: str) -> _Host:
         return _hosts.setdefault(key, _Host(key))
 
 
+def crawl_delay(url: str) -> float:
+    """The seconds robots.txt asks to leave between two requests, or 0."""
+    h = _host(url)
+    with h.lock:
+        h.allows(url)
+        return float(h.robots.crawl_delay(USER_AGENT) or 0)
+
+
 def decode(raw: bytes, charset: str | None) -> str:
     """Bytes as text by the charset the response names, or its meta tag.
 

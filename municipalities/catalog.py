@@ -186,7 +186,7 @@ def _ckan(portal: str, organization: str) -> tuple[Package, ...]:
         result = _get(f"{portal}/api/3/action/package_search?{q}")["result"]
         rows += result["results"]
         if not result["results"] or len(rows) >= result["count"]:
-            return tuple(_ckan_packages(portal, rows))
+            return tuple(ckan_packages(portal, rows))
 
 
 def refuses(portal: str, error: Exception) -> bool:
@@ -208,7 +208,7 @@ def _extension(name: str) -> str:
     return m[1] if m else ""
 
 
-def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
+def ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
     return [
         Package(
             id=p["id"],
@@ -222,8 +222,8 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
                 Resource(
                     name=r.get("name") or "",
                     license_terms=_terms(r),
-                    url=r["url"],
-                    format=(r.get("format") or _extension(r.get("name") or r["url"])).upper(),
+                    url=r.get("url") or "",
+                    format=(r.get("format") or _extension(r.get("name") or r.get("url") or "")).upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
                 )
                 for r in p["resources"]
@@ -309,7 +309,7 @@ def shirasagi_search(portal: str, keyword: str) -> list[dict]:
 
 
 def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str = "") -> list[Package]:
-    return _shirasagi_packages([
+    return shirasagi_packages([
         p for p in shirasagi_search(portal, keyword)
         if (
             str((p.get("user") or {}).get("id") or "") == publisher_id if publisher_id
@@ -324,7 +324,7 @@ def _shirasagi_terms(record):
                  for term in _terms(record))
 
 
-def _shirasagi_packages(rows) -> list[Package]:
+def shirasagi_packages(rows) -> list[Package]:
     return [
         Package(
             id=str(p["id"]),
@@ -429,32 +429,40 @@ def harp_html(url):
 
 
 @functools.cache
-def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str]]:
+def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str], list[tuple[str, str]]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
-    (a table often names the data in one cell and links it from another)."""
+    (a table often names the data in one cell and links it from another), the labels of its files,
+    and the links again, each with its own text."""
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
     harp = portal_license.harp_source(url)
     end, page = harp_html(url) if harp else site.get(url)
     if not page or (harp and not portal_license.harp_page(end)):
-        return "", [], {}
+        return "", [], {}, []
     if harp:
         url = end  # A resource's source-url can redirect to the original dataset.
     labels = portal_license.icon_labels(url, page) if harp else {}
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
-        (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block))
+        (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block), _text(text))
         for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
-        for h, _ in site.ANCHOR.findall(block)
+        for h, text in site.ANCHOR.findall(block)
     ]
-    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")], labels
+    links = [link for link in links if link[0].startswith("http")]
+    return (_text(title[1]) if title else "", [(u, around) for u, around, _ in links], labels,
+            [(u, own) for u, _, own in links])
+
+
+def _anchors(url: str) -> list[tuple[str, str]]:
+    """The page's links, each with its own text only."""
+    return _cached_page(url)[3]
 
 
 def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
     """Publisher and file labels from the same Hokkaido page as the download links."""
     if not portal_license.harp_source(url):
         return "", {}
-    title, _, labels = _cached_page(url)
+    title, _, labels, _ = _cached_page(url)
     return portal_license.harp_publisher(title), labels
 
 
@@ -531,6 +539,12 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
 
 # Any file a person can download, PDF included: a website's open data page has no list of datasets
 ANY_FILE = re.compile(r"\.(csv|xlsx|xls|pdf|docx|doc|zip|json|geojson|xml|txt|kml|shp)(\?.*)?$", re.I)
+# On a website, XML, JSON and TXT are the feeds and settings of the page itself (RSS, sitemap, robots.txt)
+FEED = {"xml", "json", "txt"}
+OPEN_DATA = re.compile(r"オープンデータ|open[-_ ]?data", re.I)
+# The conditions of use of the data, which are not data
+TERMS = re.compile(r"利用規約|利用ルール")
+INDEX = re.compile(r"/(?:index\.\w+)?$", re.I)
 
 
 def dataeye_list(portal: str, organization: str) -> list[Package]:
@@ -557,44 +571,62 @@ def _shirasagi_all(portal: str) -> tuple[dict, ...]:
     return tuple(shirasagi_search(portal, ""))
 
 
+def _files(links: list[tuple[str, str]]) -> dict[str, str]:
+    """The data files among the links of a website's page, with the text around each."""
+    return {
+        u: t for u, t in links
+        if (m := ANY_FILE.search(u)) and m[1].lower() not in FEED and not TERMS.search(normalize(t))
+    }
+
+
+def _menu(url: str) -> set[str]:
+    """The links of the pages above a page: its website's top page and the folders it is in. What a
+    page shares with them is the website's menu, not what the page is about."""
+    parts = urllib.parse.urlsplit(url)
+    folders = parts.path.split("/")[:-1]
+    above = [f"{parts.scheme}://{parts.netloc}{'/'.join(folders[:n])}/" for n in range(1, len(folders) + 1)]
+    return {link for page in above if page != INDEX.sub("/", url) for link, _ in _anchors(page)}
+
+
 def _site_all(portal: str) -> list[Package]:
-    """The open data pages of a municipality's website: each page below the open data page (or
-    named open data) with files is one dataset, and each file on the open data page itself is one."""
+    """The open data pages of a municipality's website. Each file on the open data page itself is one
+    dataset. So is each of these pages with files:
+    - one named open data, or in the open data page's own folder (/opendata/), and those below it
+    - one with a CSV or Excel file that the open data page links to outside the website's menu
+    Pages of one address and title that differ in the query (a list sorted in several ways) are one."""
     top = portal.removeprefix(SITE)
     host = urllib.parse.urlparse(top).netloc
-    base = top.rsplit("/", 1)[0] + "/"
+    # The website's top page is an index too, but not a folder of open data
+    folder = INDEX.sub("/", top) if INDEX.search(top) and urllib.parse.urlparse(INDEX.sub("", top)).path else ""
 
-    def below(links: list[tuple[str, str]]) -> list[str]:
-        return [
-            u for u, t in links
-            if urllib.parse.urlparse(u).netloc == host and not ANY_FILE.search(u)
-            and (u.startswith(base) or "オープンデータ" in normalize(t))
-        ]
+    def linked(page: str) -> dict[str, str]:
+        return {u: t for u, t in _anchors(page)
+                if urllib.parse.urlparse(u).netloc == host and u != top and not ANY_FILE.search(u)}
 
-    title, links = _page(top)
+    def named(links: dict[str, str]) -> list[str]:
+        return [u for u, t in links.items()
+                if (folder and u.startswith(folder)) or OPEN_DATA.search(normalize(t) + u)]
+
+    _, links = _page(top)
     if not links:
         # site.get answers nothing on a refusal or an error: not read, rather than no datasets
         raise OSError(f"{top}: the open data page could not be read")
-    first = list(dict.fromkeys(u for u in below(links) if u != top))[:100]
-    pages = {u: _page(u) for u in first}
-    second = list(dict.fromkeys(u for _, page_links in pages.values() for u in below(page_links)
-                                if u != top and u not in pages))[:200]
-    pages.update((u, _page(u)) for u in second)
+    first = named(linked(top))[:100]
+    second = list(dict.fromkeys(u for page in first for u in named(linked(page)) if u not in first))[:200]
+    about = [u for u in linked(top) if u not in {*_menu(top), *first, *second}][:100]
+    found = {u: _files(_page(u)[1]) for u in [*first, *second, *about]}
 
-    def files(page_links: list[tuple[str, str]]) -> dict[str, str]:
-        return {u: t for u, t in page_links if ANY_FILE.search(u)}
+    def package(page: str, title: str, files: dict[str, str], modified: str = "") -> Package:
+        return Package(id=next(iter(files)) if page == top else page, title=title, modified=modified, page_url=page, license="",
+                       resources=[Resource(t[:200], f, ANY_FILE.search(f)[1].upper(), "") for f, t in files.items()])
 
-    on_top = [
-        Package(id=u, title=t[:200] or u.rsplit("/", 1)[-1], modified=_japanese_date(t), page_url=top, license="",
-                resources=[Resource("", u, ANY_FILE.search(u)[1].upper(), "")])
-        for u, t in files(links).items()
-    ]
-    return on_top + [
-        Package(id=u, title=page_title, modified="", page_url=u, license="",
-                resources=[Resource("", f, ANY_FILE.search(f)[1].upper(), "") for f in found])
-        for u, (page_title, page_links) in pages.items()
-        if (found := files(page_links))
-    ]
+    merged: dict[tuple[str, str], tuple[str, dict[str, str]]] = {}
+    for u, files in found.items():
+        if files and (u not in about or any(FILE.search(f) for f in files)):
+            merged.setdefault((u.split("?")[0], _page(u)[0]), (u, {}))[1].update(files)
+    return [
+        package(top, t[:200] or u.rsplit("/", 1)[-1], {u: t}, _japanese_date(t)) for u, t in _files(links).items()
+    ] + [package(u, title, files) for (_, title), (u, files) in merged.items()]
 
 
 def listing(portal: str, organization: str) -> list[Package]:
@@ -606,7 +638,7 @@ def listing(portal: str, organization: str) -> list[Package]:
     orgs = organization.split("|") if organization else [""]
     if source_kind == "shirasagi":
         rows = [p for p in _shirasagi_all(portal) if not organization or p.get("author") in orgs]
-        return _shirasagi_packages(rows)
+        return shirasagi_packages(rows)
     found = {}
     for org in orgs:
         packages = {

@@ -28,7 +28,7 @@ def test_catalog_retains_resource_and_package_evidence(monkeypatch):
     terms = "https://creativecommons.org/licenses/by/4.0/"
     calls = []
     monkeypatch.setattr(site, "license_status", lambda url: calls.append(url) or "404")
-    packages = catalog._ckan_packages("https://example.test", [{
+    packages = catalog.ckan_packages("https://example.test", [{
         "name": "aed", "id": "id", "title": "AED", "metadata_modified": "2026-12-23",
         "license_id": "cc-by-40-intl", "license_title": "CC BY", "license_url": terms,
         "resources": [{"url": "x", "format": "CSV", "license_title": "CC BY 2.1 JP",
@@ -46,10 +46,10 @@ def test_catalog_retains_resource_and_package_evidence(monkeypatch):
 
 
 def test_shirasagi_license_and_empty_metadata():
-    packages = catalog._shirasagi_packages([dict(id=1, name="x", url="y", resources=[
+    packages = catalog.shirasagi_packages([dict(id=1, name="x", url="y", resources=[
         {"url": "x", "format": "CSV", "license": {"name": "CC BY 4.0"}}])])
     assert licenses.inspect(catalog.choose({}, packages))["terms"] == ["CC-BY-4.0"]
-    empty = catalog._shirasagi_packages([dict(id=1, name="x", url="y", resources=[{"url": "x", "format": "CSV"}])])
+    empty = catalog.shirasagi_packages([dict(id=1, name="x", url="y", resources=[{"url": "x", "format": "CSV"}])])
     assert licenses.inspect(catalog.choose({}, empty)) == dict(origin="catalog", license="", terms=[], link="unchecked")
 
 

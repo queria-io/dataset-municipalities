@@ -162,10 +162,10 @@ def test_harp_survey_resumes_without_caching_an_outage_as_missing(tmp_path, monk
     def page(url):
         calls.append(url)
         if len(calls) == 2:
-            return "", [], {}
+            return "", [], {}, []
         return "AED【幌延町】 - 北海道オープンデータポータルサイト", [("link", "")], {
             r["file"]: "CC-BY" for r in rows if r["page"] == url
-        }
+        }, []
 
     monkeypatch.setattr(catalog, "_cached_page", page)
     out = tmp_path / "survey.jsonl"

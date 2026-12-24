@@ -240,21 +240,44 @@ def test_site_listing_counts_pages_with_files_and_files_on_the_open_data_page(mo
             ("https://city.example/opendata/aed/", "AED"),
             ("https://city.example/docs/1/", "小樽市オープンデータ【防災】"),
             ("https://city.example/docs/2/", "市長の部屋"),
+            ("https://city.example/docs/3/", "人口統計"),
+            ("https://city.example/docs/4/", "申請書"),
+            ("https://city.example/opendata/rule.pdf", "オープンデータ利用規約"),
+            ("https://city.example/rss.xml", "RSS"),
         ]),
+        # The top page links to page 4: the website's menu, not what the open data page is about
+        "https://city.example/": ("市", [("https://city.example/docs/4/", "申請書")]),
         "https://city.example/opendata/aed/": ("AED", [("https://city.example/opendata/aed.xlsx", "AED")]),
         "https://city.example/docs/1/": ("防災", [
             ("https://city.example/docs/1/shelter.csv", "避難所"), ("https://city.example/docs/1/map.pdf", "地図"),
         ]),
         "https://city.example/docs/2/": ("市長", [("https://city.example/docs/2/a.pdf", "日程")]),
+        "https://city.example/docs/3/": ("人口", [("https://city.example/docs/3/a.xlsx", "人口")]),
+        "https://city.example/docs/4/": ("申請書", [("https://city.example/docs/4/a.xlsx", "申請書")]),
     }
     monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
+    monkeypatch.setattr(catalog, "_anchors", lambda url: pages.get(url, ("", []))[1])
     found = {(p.title, p.page_url, tuple(r.format for r in p.resources))
              for p in catalog.listing("site+https://city.example/opendata/", "")}
     assert found == {
         ("オープンデータ一覧 2026年4月1日", "https://city.example/opendata/", ("CSV",)),
         ("AED", "https://city.example/opendata/aed/", ("XLSX",)),
         ("防災", "https://city.example/docs/1/", ("CSV", "PDF")),
+        ("人口", "https://city.example/docs/3/", ("XLSX",)),
     }
+
+
+def test_site_listing_takes_a_page_sorted_in_two_ways_as_one(monkeypatch):
+    top = "https://city.example/opendata/index.php"
+    pages = {
+        top: ("カタログ", [(f"{top}?sort=a", "オープンデータ 名前順"), (f"{top}?sort=b", "オープンデータ 日付順")]),
+        f"{top}?sort=a": ("カタログ", [("https://city.example/1.csv", "1"), ("https://city.example/2.csv", "2")]),
+        f"{top}?sort=b": ("カタログ", [("https://city.example/2.csv", "2"), ("https://city.example/3.csv", "3")]),
+    }
+    monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
+    monkeypatch.setattr(catalog, "_anchors", lambda url: pages.get(url, ("", []))[1])
+    [found] = catalog.listing(f"site+{top}", "")
+    assert [r.url[-5:] for r in found.resources] == ["1.csv", "2.csv", "3.csv"]
 
 
 def test_site_listing_refuses_an_unread_open_data_page(monkeypatch):
