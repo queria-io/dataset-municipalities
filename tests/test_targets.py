@@ -16,12 +16,14 @@ def test_a_name_two_prefectures_share_is_the_one_of_the_catalogs_prefecture():
     assert targets.matcher("熊本県")("takamori_town", "高森町") == "434281"
 
 
-def test_no_two_municipalities_are_registered_with_the_same_organization():
+def test_no_two_municipalities_are_registered_with_the_same_page_or_organization():
     from municipalities.registrations import read_registrations
 
     seen: dict[tuple[str, str], str] = {}
     for row in read_registrations(ROOT):
-        for organization in filter(None, row["portal_organization"].split("|")):
+        if not row["portal"]:
+            continue
+        for organization in row["portal_organization"].split("|"):
             key = (row["portal"], organization)
             assert seen.setdefault(key, row["lg_code"]) == row["lg_code"], key
 
