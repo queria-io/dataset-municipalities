@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: デジタル庁の一覧の登録内容
+  en: Digital Agency directory entries
+description:
+  ja: デジタル庁「オープンデータに取り組んでいる地方公共団体一覧」に登録された内容です。1 行が 1 つの自治体です。毎月ダウンロードし、最も新しい一覧に置き換えます。Queria が確認した訂正は反映していません。訂正を反映した掲載サイトは directory にあります。
+  en: The entries of the Digital Agency's list of local governments working on open data. Each row is one local government. The list is downloaded every month and replaced with the latest one. Corrections confirmed by Queria are not applied here; the corrected websites are in directory.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: name
+    title: 一覧に登録された名称
+  - name: portal_page_url
+    title: オープンデータの案内ページのURL
+  - name: sites
+    title: オープンデータの掲載サイト
+    description: URL と名称の組。名称の登録が無いときは URL のホスト名
+  - name: api
+    title: APIの有無
+    description: yes は有、no は無、unknown は対応予定か登録なし
+  - name: license
+    title: ライセンス
+  - name: first_registered_on
+    title: 初回登録日
+  - name: updated_on
+    title: 更新日
+  - name: categories
+    title: 主な分類
+  - name: listed_as_of
+    title: 一覧の時点
+  - name: source_url
+    title: ダウンロードしたファイルのURL

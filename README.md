@@ -10,7 +10,7 @@
 
 | パス | 内容 |
 | --- | --- |
-| `names.csv` | 全国の都道府県・市区町村と、そのデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
+| `names.csv` | 都道府県・市区町村のデータセットの名前。`scripts/names.py` が書く。一度付けた名前は変えない |
 | `names_manual.csv` | 規則では決まらない名前、前から使っている名前 |
 | `municipalities.csv` | データセットを作る都道府県・市区町村と、ファイルを探すカタログの場所。`scripts/targets.py` が追加する。都道府県は局ごとに組織が分かれるので、組織を `|` で区切って並べる（組織の名前に空白を含むカタログがあるため） |
 | `portals.csv` | 探すカタログ。組織が属する都道府県か、1 団体だけのカタログならその全国地方公共団体コード。CKAN・DataEye・SHIRASAGI・ArcGIS Hub を読む。自前の HP のページは `site+<URL>` と書き、そのページと下のページのリンクから CSV・Excel を探す。北海道オープンデータポータルのように複数の団体が載るサイトは、その団体の地域で絞り込んだ検索ページを書く。`site+` で見つけたファイルのうち、名前が別の団体コード（`<団体コード>_<項目>.csv`）で始まるものは使わない。GitHub の実行環境からの接続を断るカタログは `runner` に `local` と書く（その市区町村は Apply の組から外れる）。都道府県のカタログで、名前に都道府県が付かない課の組織の id が決まった文字で始まるときは、それを `own` に書く（山梨県の `ymns_`） |
@@ -34,7 +34,7 @@
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
 | `scripts/covers.py` | 市区町村のデータセットのカードの絵（`cities/<データセット>/cover.png`）を、国土数値情報の行政区域の形で描く。市章は使わない。描いたあとに `scripts/generate.py` を流すと `tabledoc.yml` の `image` が指す |
 | `scripts/groups.py` | Apply が作る市区町村を地方ごとの列と 10 件ずつの組に分け、themes.yml が作るテーマのデータセットを並べる。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
-| `scripts/names.py` | 公式サイトのドメインからデータセットの名前を決め、`names.csv` を書く |
+| `scripts/names.py` | `official_sites` のデータセットの自治体と公式サイトのドメインから、データセットの名前を決めて `names.csv` を書く。引数は不要 |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`site_survey.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
 | `municipalities/site_survey.py` | オープンデータの掲載サイトの毎月の確認。デジタル庁の一覧と訂正、前回までに見つけた URL を開き、リンク先のカタログも記録する。どれも開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
@@ -218,7 +218,7 @@ Actions の「Verify municipal inputs」で「Run workflow」を選びます。�
 
 open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項目の状況）、`statuses`（状況の一覧と文言）、`issues`、`sources`、`labels`、`items`、`municipalities` と、項目ごとに全市区町村の行をまとめたテーブルを持ちます。
 
-`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体名は `names.csv`、掲載サイトは `catalogs.csv` と、デジタル庁の一覧に `corrections.csv` の訂正を反映した結果を読みます（`municipalities/registered_sites.py`）。
+`coverage.directory` は全国の自治体名、デジタル庁の一覧への登録情報、掲載サイトを持ちます。自治体の一覧は `official_sites` のデータセットから読み、データセットの名前だけを `names.csv` から付けます（`municipalities/governments.py`）。新しい自治体は、`names.csv` に名前が無くても一覧に入り、ビルドのログに警告を出します。掲載サイトは、毎月の確認の結果と、デジタル庁の一覧に `corrections.csv` の訂正を反映した結果を読みます（`municipalities/registered_sites.py`）。
 
 デジタル庁の一覧と実際の掲載サイトが違うときは、`corrections.csv` に 1 行書きます。`lg_code`・`action`・`url`・`reason`（理由）・`checked_on`（確認日）は必須です。`action` は次の 4 つです。
 
@@ -227,11 +227,13 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 - `move`: 移転した URL を `new_url` と `title` に置き換えます
 - `unverified`: アクセス制限などで確認できなかった URL です。掲載サイトには残します
 
-一覧に無い URL への訂正や、同じ URL への 2 つの訂正があるとテストかビルドが失敗します。
+同じ URL への 2 つの訂正があるとビルドが失敗します。
+
+デジタル庁の一覧は、毎月の確認のたびに[掲載ページ](https://www.digital.go.jp/resources/data_local_governments)から最新の CSV をダウンロードし、`coverage.registered_catalogs` に公開します。ダウンロードできないときは、前のバージョンの一覧を使い、ビルドのログに警告を出します。
 
 `coverage/reference` には、次のファイルも置いています。
 
-- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです。新しい一覧は、日付を付けた別のファイルとして追加し、`registered_sites.py` の `SOURCE_URL` を書き換えます。ビルドは日付が最も新しいファイルを読みます
+- `opendata_lg_list_20260630.csv`: デジタル庁「[オープンデータに取り組んでいる地方公共団体一覧](https://www.digital.go.jp/resources/data_local_governments)」の CSV（2026年6月30日時点）。取得したままのファイルです。`coverage.registered_catalogs` がまだ公開されていないときに読みます
 - `survey_20260809.json`: 上の一覧の掲載サイトを2026年8月9日に確認した記録です。`corrections.csv` の最初の行はこの記録から作りました。見つからなかった団体と検索した語（`notFound`）はこのファイルだけにあります。ビルドは読みません
 
 `coverage.publication_sites` は、掲載サイトを自治体と URL の組ごとに 1 行ずつ持ちます（種類、見つけた元、前回の確認の結果、最初に見つけた日、最後に開けた日、最後に確認した日）。`SYNC_MODE=refresh-discovery` のビルドで全団体を確認し、それ以外のビルドは前のバージョンの行を引き継ぎます。公式サイトの URL は `official_sites` のデータセットから読みます。共同カタログは団体ごとに読まず、トップページを 1 回だけ開きます。共同カタログのデータセットに新しい団体があれば、その団体の掲載サイトに加えます。`corrections.csv` で除外・移転とした URL は含めません。

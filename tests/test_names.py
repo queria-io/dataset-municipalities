@@ -6,7 +6,7 @@ import names  # noqa: E402
 
 
 def site(code, name, pref, url):
-    return {"lg_code": code, "name": name, "prefecture_name": pref, "organization_type": "municipality", "url": url}
+    return {"lg_code": code, "name": name, "prefecture": pref, "website_url": url}
 
 
 def test_shared_names_get_the_prefecture_then_the_kind():

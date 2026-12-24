@@ -1,7 +1,7 @@
 """open_data_coverage を作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する。
 
 1. 市区町村のデータセット（cities/<dataset>）を読み、checks のテーブルを全市区町村分まとめる
-2. 項目・ラベル・市区町村の一覧（リポジトリのファイル）と取得の記録（municipal-observations ブランチ）を build/ に書く
+2. 項目・ラベル（リポジトリのファイル）、都道府県・市区町村の一覧（official_sites のデータセット）と取得の記録（municipal-observations ブランチ）を build/ に書く
 3. dbt でテーブルを作る
 
 市区町村のデータセットは data.queria.io から読む。CITY_CATALOG で読み先を変えられる
@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import directory, observation_tables, private_home, published, registry, status  # noqa: E402
+from municipalities import directory, governments, observation_tables, private_home, published, registry, status  # noqa: E402
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -33,7 +33,7 @@ CITY_CATALOG = os.environ.get(
 )
 
 
-def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
+def copy_reference(con: duckdb.DuckDBPyConnection, names: list[dict], checks_date: str) -> None:
     items = registry.items(catalog_only=True)
     labels = yaml.safe_load((ROOT / "labels.yml").read_text())
     con.execute("CREATE TABLE item (item VARCHAR, ods_no INTEGER, name VARCHAR)")
@@ -51,7 +51,6 @@ def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
     # Every prefecture and municipality in Japan; dataset is set only for the ones built
     built = {m["lg_code"] for m in registry.targets()}
     con.execute("CREATE TABLE municipality (lg_code VARCHAR, name VARCHAR, prefecture VARCHAR, level VARCHAR, dataset VARCHAR)")
-    names = registry.names()
     con.executemany("INSERT INTO municipality VALUES (?, ?, ?, ?, ?)",
                     [[n["lg_code"], n["name"], n["prefecture"],
                       "prefecture" if registry.is_prefecture(n["lg_code"]) else "municipality",
@@ -62,7 +61,7 @@ def copy_reference(con: duckdb.DuckDBPyConnection, checks_date: str) -> None:
         con.execute(f"COPY {table} TO '{BUILD}/{table}.parquet' (FORMAT parquet)")
 
 
-def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
+def copy_statuses(con: duckdb.DuckDBPyConnection, entities: list[str]) -> None:
     """The status of every prefecture and municipality and item, from the checks and the catalog survey."""
     items = registry.items(catalog_only=True)
     effects = {x["code"]: x["effect"] for x in yaml.safe_load((ROOT / "labels.yml").read_text())}
@@ -90,7 +89,6 @@ def copy_statuses(con: duckdb.DuckDBPyConnection) -> None:
         f" JOIN '{BUILD}/checks_readability.parquet' r USING (local_government_code, item, url)"
         " WHERE r.level = 1 AND r.forced_zero"
     ).fetchall())
-    entities = [n["lg_code"] for n in registry.names()]
     con.execute("CREATE TABLE status (local_government_code VARCHAR, item VARCHAR, status VARCHAR,"
                 " conformance VARCHAR, marks VARCHAR[])")
     con.executemany("INSERT INTO status VALUES (?, ?, ?, ?, ?)", status.rows(
@@ -220,9 +218,10 @@ def copy_checked_on(con: duckdb.DuckDBPyConnection, query: str, values: list | N
     con.execute(f"COPY checked_on TO '{BUILD}/checks_checked_on.parquet' (FORMAT parquet)")
 
 
-def copy_cities(con: duckdb.DuckDBPyConnection) -> None:
+def copy_cities(con: duckdb.DuckDBPyConnection, entities: list[str]) -> None:
+    targets = [m for m in registry.targets() if m["lg_code"] in set(entities)]
     # Each city is copied and detached at once: a city pushed during the long read rereads only itself
-    read = [(m["lg_code"], *city) for m in registry.targets() if (city := copy_city(con, m["dataset"]))]
+    read = [(m["lg_code"], *city) for m in targets if (city := copy_city(con, m["dataset"]))]
     cities = [local for _, local, _ in read]
     copy_checked_on(con, "SELECT * FROM (VALUES " + ", ".join(["(?, ?)"] * len(read)) + ")",
                     [value for code, _, day in read for value in (code, day)])
@@ -342,16 +341,18 @@ def main() -> None:
     BUILD.mkdir(exist_ok=True)
     con = duckdb.connect()
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
+    names = governments.read()
+    entities = [name["lg_code"] for name in names]
     if os.environ.get("COVERAGE_REUSE_PUBLISHED_CHECKS") == "1":
         checks_date = copy_published_checks(con)
     else:
-        copy_cities(con)
+        copy_cities(con, entities)
         checks_date = date.today().isoformat()
     from municipalities.rejected_sources import exclude_checks
     exclude_checks(con, BUILD, FILE_CHECKS)
-    copy_reference(con, checks_date)
+    copy_reference(con, names, checks_date)
     copy_rules(con)
-    copy_statuses(con)
+    copy_statuses(con, entities)
     copy_observations(con)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
