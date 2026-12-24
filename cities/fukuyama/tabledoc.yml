@@ -5,7 +5,7 @@ title:
   en: Open data of Fukuyama City
 description:
   ja: |-
-    stats スキーマに、町丁・大字別の世帯数と男女別人口、町丁・大字別の 5 歳階級別の年齢別人口を、各年の 3 月末の時点で持ちます。出典は福山市オープンデータの「町別人口」で、クリエイティブ・コモンズ 表示（CC BY、版の記載なし）に従い、Queria が加工して作成しました。
+    stats スキーマに、町丁・大字別の世帯数と男女別人口、町丁・大字別の 5 歳階級別の年齢別人口を、各年の 3 月末の時点で持ちます。2023 年より前の時点は、3 月 31 日現在か 4 月 1 日現在かを確認できていません。出典は福山市オープンデータの「町別人口」で、クリエイティブ・コモンズ 表示（CC BY、版の記載なし）に従い、Queria が加工して作成しました。
 
     広島県福山市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
 
@@ -19,7 +19,7 @@ description:
 
     福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を Queria が加工したものです。 筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。 地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。 [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
   en: |-
-    The stats schema has the number of households and the population by sex by town (cho, chome and oaza), and the population by town and five-year age group, at the end of March of each year. The source is "Population by Town" of the Fukuyama City open data, used under Creative Commons Attribution (CC BY, no version stated) and processed by Queria.
+    The stats schema has the number of households and the population by sex by town (cho, chome and oaza), and the population by town and five-year age group, at the end of March of each year. For points before 2023, it is not confirmed whether the values are as of March 31 or April 1. The source is "Population by Town" of the Fukuyama City open data, used under Creative Commons Attribution (CC BY, no version stated) and processed by Queria.
 
     A dataset of the Standard Open Dataset for Local Governments published by Fukuyama City, Hiroshima Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
