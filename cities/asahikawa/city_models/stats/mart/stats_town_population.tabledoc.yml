@@ -4,7 +4,7 @@ title:
   en: Households and population by town
 description:
   ja: |-
-    旭川市の住民基本台帳による住所（町丁）別の世帯数と人口です。各年の 1 月 1 日と最新の時点の値で、1 行が 1 時点の 1 町丁です。行ごとに出典のファイルの URL を持ちます。出典は旭川市「旭川市の世帯数及び人口」（CC BY 2.1 JP）で、Queria が加工しました。
+    旭川市の住民基本台帳による住所（町丁）別の世帯数と人口です。各年の 1 月 1 日と、オープンデータのメタデータに載る最新の時点の値で、1 行が 1 時点の 1 町丁です。行ごとに出典のファイルの URL を持ちます。出典は旭川市「旭川市の世帯数及び人口」（CC BY 2.1 JP）で、Queria が加工しました。
 
     - `row_type` は `町丁` だけです。原典に全市の合計の行は無いので、全市の値は町丁の行の和です
     - 原典に男女別の列は無いので、`population_male` と `population_female` は NULL です
@@ -14,7 +14,7 @@ description:
     - 「東旭川町豊田」は、時点によって「東旭川町豊田(1)」と「東旭川町豊田(2)」の 2 行に分かれます
     - 町丁の名前は、空白と漢字の異体字の指定を除き、数字と記号を半角にそろえています
   en: |-
-    The number of households and the population of each address (town block) of Asahikawa City from the Basic Resident Register, at January 1 of each year and at the latest point. Each row is one town block at one point in time, with the URL of the source file. The source is "Households and Population of Asahikawa City" (CC BY 2.1 JP), processed by Queria.
+    The number of households and the population of each address (town block) of Asahikawa City from the Basic Resident Register, at January 1 of each year and at the latest point listed in the open data metadata. Each row is one town block at one point in time, with the URL of the source file. The source is "Households and Population of Asahikawa City" (CC BY 2.1 JP), processed by Queria.
 
     - `row_type` is only `町丁` (town block). The source has no city total row, so the city total is the sum of the town rows
     - The source has no population by sex, so `population_male` and `population_female` are NULL
@@ -38,7 +38,7 @@ columns:
     description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
   - name: as_of_date
     title: 現在日
-    description: 集計時点（各年の 1 月 1 日と、最新の時点）
+    description: 集計時点（各年の 1 月 1 日と、オープンデータのメタデータに載る最新の時点）
   - name: row_order
     title: 行番号
     description: その時点の行の順番（1 から。原典で住所が最初に出る順）
