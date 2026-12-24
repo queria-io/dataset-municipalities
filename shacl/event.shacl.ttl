@@ -13,7 +13,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/event#言語コード> ; sh:name "言語コード" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
     [ sh:path <https://example.org/ods/event#イベント通称> ; sh:name "イベント通称" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/event#サブタイトル> ; sh:name "サブタイトル" ; sh:maxCount 1 ] ,
-    [ sh:path <https://example.org/ods/event#イベント名_カナ> ; sh:name "イベント名_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/event#イベント名_カナ> ; sh:name "イベント名_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/event#イベント名_英語> ; sh:name "イベント名_英語" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/event#コンテンツURL> ; sh:name "コンテンツURL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
     [ sh:path <https://example.org/ods/event#状態> ; sh:name "状態" ; sh:maxCount 1 ] ,

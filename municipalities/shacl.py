@@ -28,7 +28,8 @@ FORMATS = (
     ("文字列（半角英数字）", r"^[!-~]+$"),
     ("文字列（半角文字）", r"^[ -~]+$"),
     ("文字列（半角英字）", r"^[ -~]+$"),
-    ("文字列（全角カナ）", r"^[ァ-ヶー・　]+$"),
+    # Brackets, digits and Latin letters occur in names; half-width kana, hiragana and kanji are what the format rules out
+    ("文字列（全角カナ）", r"^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$"),
     ("日付（YYYY-MM-DD）", r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
     ("時刻", r"^([01][0-9]|2[0-3]):[0-5][0-9]$"),
     ("URI", r"^https?://\S+$"),

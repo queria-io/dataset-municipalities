@@ -9,7 +9,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/polling_place#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
     [ sh:path <https://example.org/ods/polling_place#地方公共団体名> ; sh:name "地方公共団体名" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/polling_place#名称> ; sh:name "名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/polling_place#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/polling_place#名称_カナ> ; sh:name "名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/polling_place#名称_英字> ; sh:name "名称_英字" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
     [ sh:path <https://example.org/ods/polling_place#施設通称> ; sh:name "施設通称" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/polling_place#概要> ; sh:name "概要" ; sh:maxCount 1 ] ,

@@ -9,7 +9,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/food_business#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
     [ sh:path <https://example.org/ods/food_business#地方公共団体名> ; sh:name "地方公共団体名" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/food_business#施設名称> ; sh:name "施設名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/food_business#施設名称_カナ> ; sh:name "施設名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/food_business#施設名称_カナ> ; sh:name "施設名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/food_business#施設名称_英字> ; sh:name "施設名称_英字" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
     [ sh:path <https://example.org/ods/food_business#営業の種類> ; sh:name "営業の種類" ; sh:maxCount 1 ; sh:minCount 1 ] ,
     [ sh:path <https://example.org/ods/food_business#業態> ; sh:name "業態" ; sh:maxCount 1 ] ,

@@ -14,7 +14,7 @@ ods:Shape a sh:NodeShape ;
     [ sh:path <https://example.org/ods/educational_institution#本校学校コード> ; sh:name "本校学校コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
     [ sh:path <https://example.org/ods/educational_institution#本校学校名> ; sh:name "本校学校名" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/educational_institution#学校名> ; sh:name "学校名" ; sh:maxCount 1 ; sh:minCount 1 ] ,
-    [ sh:path <https://example.org/ods/educational_institution#学校名カナ表記> ; sh:name "学校名カナ表記" ; sh:maxCount 1 ; sh:pattern "^[ァ-ヶー・　]+$" ] ,
+    [ sh:path <https://example.org/ods/educational_institution#学校名カナ表記> ; sh:name "学校名カナ表記" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
     [ sh:path <https://example.org/ods/educational_institution#学校略称> ; sh:name "学校略称" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/educational_institution#教育機関_学校所在地_市区町村> ; sh:name "教育機関_学校所在地_市区町村" ; sh:maxCount 1 ] ,
     [ sh:path <https://example.org/ods/educational_institution#教育機関_学校所在地_町字> ; sh:name "教育機関_学校所在地_町字" ; sh:maxCount 1 ] ,
