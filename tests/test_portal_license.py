@@ -63,7 +63,7 @@ def test_shirasagi_file_level_icon_matches_data_url_or_download_href():
 
 def test_shirasagi_selects_the_exact_resource_and_keeps_the_terms_link():
     terms = "https://creativecommons.org/licenses/by-nd/4.0/"
-    packages = catalog._shirasagi_packages([dict(id=1, name="x", url="y", resources=[
+    packages = catalog.shirasagi_packages([dict(id=1, name="x", url="y", resources=[
         {"format": "PDF", "url": "a", "license": {"name": "CC BY"}},
         {"format": "CSV", "url": "b", "license": {"name": "表示-改変禁止（CC BY-ND）", "url": terms}},
     ])])
