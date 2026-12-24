@@ -30,8 +30,6 @@ DOMESTIC_SCHEDULED = {"tokyo_nakano"}
 # These datasets are built by a workflow of their own (.github/workflows/pref-tokyo.yml).
 OWN_WORKFLOW = {"pref_tokyo"}
 DOMESTIC_THEMES = {"municipal_residential_address"}
-# A changed row of these rebuilds its municipality
-CHANGED_ROWS = [("catalogs.csv",), ("names.csv",), ("municipalities.csv", "registrations"), ("rejected_sources.csv",)]
 
 
 def local_cities() -> set[str]:
@@ -77,6 +75,10 @@ def changed_codes(base: str, *paths: str) -> set[str]:
     lines = [line for line in out.splitlines() if line[:1] in "+-" and not line.startswith(("+++", "---"))]
     added, removed = ({line[1:] for line in lines if line[0] == sign} for sign in "+-")
     return {row.split(",", 1)[0] for row in added ^ removed}
+
+
+# A changed row of these rebuilds its municipality
+CHANGED_ROWS = [("catalogs.csv",), ("names.csv",), ("municipalities.csv", "registrations"), ("rejected_sources.csv",)]
 
 
 def changed_directories(base: str) -> tuple[set[str], bool]:
