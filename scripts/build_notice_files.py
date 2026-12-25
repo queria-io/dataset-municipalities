@@ -8,13 +8,23 @@ Run by shared/scripts/build-fdl.sh in notice_files/ (its main.py runs this).
    request every two seconds per website, and write the new contents to data/assets/ (municipalities/notice_files.py)
 3. Replace the rows of the government in _source.files (shared/ingest.py) and build the table with dbt
 
+The rows and their files are saved together. After every NOTICE_FILES_SAVE_FILES files asked for, the
+rows fetched so far are committed with their files and pushed to the apply branch, so a build that fails
+later does not ask the websites for them again. sha256 of _source.files is declared an asset column: fdl
+push refuses rows whose files are not in the dataset. When the cloned version does not declare it, its
+rows were pushed without their files: those not in the published files.files are dropped and their
+governments are asked again.
+
 A run stops asking after NOTICE_FILES_MAX_MINUTES and leaves the remaining governments for the next run.
 NOTICES_CODES (space separated local government codes) limits the run, for a local trial.
 """
 
+import json
 import logging
 import os
+import subprocess
 import sys
+import time
 from datetime import date
 from itertools import groupby
 from pathlib import Path
@@ -31,7 +41,9 @@ from municipalities.notice_files import COLUMNS, is_file, retrieve, version  # n
 from municipalities.notices import write_parquet  # noqa: E402
 from shared.ingest import ingest, working_catalog  # noqa: E402
 
-TABLE = "municipal_notice_files._source.files"
+CATALOG = "municipal_notice_files"
+SOURCE = "_source.files"
+TABLE = f"{CATALOG}.{SOURCE}"
 ASSETS = Path("data/assets")
 NOTICES_CATALOG = os.environ.get(
     "NOTICES_CATALOG", "ducklake:https://data.queria.io/datasets/queria/municipal_notices/metadata.db"
@@ -41,6 +53,11 @@ CODES = os.environ.get("NOTICES_CODES", "").split()
 # The workflow's timeout (360) less the time of dbt build, fdl commit and the upload of the files
 MAX_MINUTES = int(os.environ.get("NOTICE_FILES_MAX_MINUTES", "240"))
 WORKERS = 30
+# The rows and files fetched are saved to the apply branch after this many files asked for
+SAVE_FILES = int(os.environ.get("NOTICE_FILES_SAVE_FILES", "3000"))
+SAVE_TRIES = 3
+# The build stops when more than this share of the governments do not answer
+MAX_FAILED = 0.1
 
 
 def wanted() -> dict[str, list[dict]]:
@@ -70,29 +87,124 @@ def kept(con) -> dict[str, list[dict]]:
     return {code: [dict(zip(COLUMNS, r)) for r in group] for code, group in groupby(rows, key=lambda r: r[0])}
 
 
+def published(con) -> set[tuple[str, str]]:
+    """The URL and SHA-256 of the rows of files.files, whose files are in the dataset."""
+    try:
+        return set(con.execute("SELECT url, sha256 FROM municipal_notice_files.files.files").fetchall())
+    except duckdb.CatalogException:
+        return set()
+
+
+def exists(con) -> bool:
+    try:
+        con.execute(f"SELECT 1 FROM {TABLE} LIMIT 0")
+    except duckdb.CatalogException:
+        return False
+    return True
+
+
+def fdl(*args: str) -> bool:
+    return subprocess.run(["fdl", *args]).returncode == 0
+
+
+def saves() -> bool:
+    """Whether the build runs on a working catalog of fdl with a dataset to push to (shared/scripts/build-fdl.sh)."""
+    return bool(os.environ.get("FDL_WORKING") and os.environ.get("FDL_REMOTE"))
+
+
+def pushed_with_files() -> bool:
+    """Whether the cloned version declares sha256 of _source.files an asset column: its rows have their files."""
+    if not saves():
+        return False
+    got = subprocess.run(["fdl", "table", os.environ["FDL_WORKING"], "--json"], capture_output=True, text=True)
+    return got.returncode == 0 and "sha256" in json.loads(got.stdout)["assets"].get(SOURCE, [])
+
+
+def declare() -> bool:
+    return fdl("table", os.environ["FDL_WORKING"], SOURCE, "--assets", "sha256")
+
+
+def save() -> None:
+    """Commit the rows fetched so far with their files and push them to apply. Call with the catalog closed.
+
+    The files pushed are removed from data/assets: the dataset holds them. When the save fails the
+    build goes on, and the commit at the end of the build takes the files."""
+    working = os.environ["FDL_WORKING"]
+    author = ["--author", os.environ["FDL_AUTHOR"]] if os.environ.get("FDL_AUTHOR") else []
+    saved = (
+        declare()
+        and fdl("commit", working, "-m", "Save the fetched files", *author, "--assets", str(ASSETS))
+        and any(fdl("push", working, "--no-profile") for _ in range(SAVE_TRIES))
+    )
+    if not saved:
+        log.warning("the fetched files were not saved: the build goes on")
+        return
+    for file in ASSETS.iterdir():
+        file.unlink()
+    log.info("saved the files fetched so far")
+
+
+def batches(units: dict[str, str | None], files: dict[str, list[dict]], size: int) -> list[dict[str, str | None]]:
+    """units in order, cut after each run of governments with size files or more."""
+    out, count = [{}], 0
+    for code, unit_version in units.items():
+        out[-1][code] = unit_version
+        count += len(files[code])
+        if count >= size:
+            out, count = [*out, {}], 0
+    return [batch for batch in out if batch]
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     files = wanted()
     if not files:
         raise SystemExit("no files of bid results in municipal_notices")
     month = date.today().isoformat()[:7]
+    trusted = pushed_with_files()
+    with working_catalog(CATALOG) as con:
+        rows = kept(con)
+        with_file = None if trusted else published(con)
+    previous = {code: [r for r in group if with_file is None or (r["url"], r["sha256"]) in with_file]
+                for code, group in rows.items()}
+    without_file = {code for code, group in rows.items() if len(previous[code]) < len(group)}
+    if without_file:
+        log.info("%d governments have rows in _source.files with no file in the dataset: they are asked again",
+                 len(without_file))
     # Governments with fewer files first: ingest takes the results in this order, so one with
     # thousands of files at the head would hold back the others
-    units = {code: version([f["url"] for f in rows], month)
-             for code, rows in sorted(files.items(), key=lambda item: len(item[1]))}
-    with working_catalog("municipal_notice_files") as con:
-        previous = kept(con)
+    units = {code: None if code in without_file else version([f["url"] for f in wanted_files], month)
+             for code, wanted_files in sorted(files.items(), key=lambda item: len(item[1]))}
 
-        def fetch(code: str, out: Path) -> None:
-            rows = retrieve(files[code], previous.get(code, []), ASSETS)
-            if rows:
-                write_parquet(out / "rows.parquet", COLUMNS, [[r[c] for c in COLUMNS] for r in rows])
+    def fetch(code: str, out: Path) -> None:
+        fetched = retrieve(files[code], previous.get(code, []), ASSETS)
+        if fetched:
+            write_parquet(out / "rows.parquet", COLUMNS, [[r[c] for c in COLUMNS] for r in fetched])
 
-        result = ingest(TABLE, units, fetch, max_minutes=MAX_MINUTES, workers=WORKERS, con=con)
+    deadline = time.monotonic() + MAX_MINUTES * 60
+    loaded, failed, remaining = [], [], []
+    for batch in batches(units, files, SAVE_FILES):
+        minutes = (deadline - time.monotonic()) / 60
+        if minutes <= 0:
+            remaining += batch
+            continue
+        with working_catalog(CATALOG) as con:
+            # ingest saves rows only, without their files, so its saves are off; failures are counted over all batches
+            result = ingest(TABLE, batch, fetch, max_minutes=minutes, workers=WORKERS, save_minutes=None,
+                            max_failed=1, min_rows=0 if without_file else 0.5, con=con)
+            has_rows = exists(con)
+        loaded, failed, remaining = loaded + result.loaded, failed + result.failed, remaining + result.remaining
+        if len(failed) > MAX_FAILED * len(units):
+            raise SystemExit(f"{len(failed)} of {len(units)} governments do not answer")
+        if saves() and has_rows and result.loaded:
+            save()
     log.info("%d governments with %d files: %d asked, %d not answering, %d left for the next run",
-             len(units), sum(map(len, files.values())), len(result.loaded), len(result.failed), len(result.remaining))
+             len(units), sum(map(len, files.values())), len(loaded), len(failed), len(remaining))
     if not dbtRunner().invoke(["build"]).success:
         raise SystemExit("dbt build failed")
+    # The commit at the end of the build starts from these declarations
+    if saves() and not declare():
+        raise SystemExit("fdl table failed")
 
 
 if __name__ == "__main__":
