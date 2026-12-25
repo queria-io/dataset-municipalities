@@ -32,5 +32,7 @@ jobs:
     with:
       directory: notices
       timeout_minutes: 360
+      # municipal_notices に書くのはこの workflow だけなので、巡回の 5 時間に集計 (sync.yml の coverage) を待たせない
+      concurrency_group: queria-catalog-write-notices
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
