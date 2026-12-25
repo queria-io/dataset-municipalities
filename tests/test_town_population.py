@@ -118,3 +118,28 @@ def test_snapshot_rows_read_tables_side_by_side_and_dash_as_zero():
     data = "町丁名,世帯数,総数,男,女,町丁名,世帯数,総数,男,女\n柿園,2,5,2,3,浅牟田,-,-,-,-\n古町,1,3,1,2,合計,3,8,3,5\n"
     rows = town_population.snapshot_rows(entry, snapshot(date(2026, 10, 1)), data.encode())
     assert [row[2:6] for row in rows[1:]] == [["柿園", "", "5", "2"], ["浅牟田", "", "0", "0"], ["古町", "", "3", "1"]]
+
+
+def test_website_snapshots_read_the_date_from_the_link_text(monkeypatch):
+    entry = {"title": "地区別人口", "page_url": "https://example.jp/", "license": "CC-BY-4.0", "date_from_title": True,
+             "date_pattern": r"^令和(?P<year>\d+)年度", "year_offset": 2019}
+    links = [("https://example.jp/2.csv", "令和7年度 [27KB]"), ("https://example.jp/1.csv", "令和6年度 [27KB]"),
+             ("https://example.jp/0.csv", "平成30年度 [27KB]")]
+    monkeypatch.setattr(town_population, "page_links", lambda _: links)
+    assert len(town_population.website_snapshots(entry)) == 2
+    assert town_population.latest(entry, date(2026, 12, 25)).source.url == "https://example.jp/2.csv"
+
+
+def test_snapshot_rows_accept_the_same_total_on_every_page():
+    entry = {"lg_code": "122254", "header_rows": 1, "fields": {"area_name": 0, "population": 1, "households": 2},
+             "total_row": "全地区合計", "skip_rows": ".*地区計"}
+    snapshot = town_population.Snapshot(
+        date(2026, 3, 31), catalog.Source("地区別人口", "", "file.csv", "CSV", "", "", "CC-BY-4.0")
+    )
+    data = "大字名,人口,世帯\n三直,5,3\n君津地区計,5,3\n全地区合計,9,5\n豊英,4,2\n全地区合計,9,5\n"
+    rows = town_population.snapshot_rows(entry, snapshot, data.encode())
+    assert [row[2] for row in rows[1:]] == ["三直", "豊英"]
+    with pytest.raises(ValueError, match="published total"):
+        town_population.snapshot_rows(entry, snapshot, (data + "全地区合計,8,5\n").encode())
+    with pytest.raises(ValueError, match="published total"):
+        town_population.snapshot_rows(entry, snapshot, data.replace("全地区合計", "小糸地区計").encode())
