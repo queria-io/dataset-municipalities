@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 岡谷市
 language: ja
+spatial_coverage:
+- '202045'
 licenses:
 - CC-BY-4.0
 contributors:

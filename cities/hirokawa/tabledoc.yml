@@ -18,6 +18,8 @@ topics:
 - 福岡県
 - 広川町
 language: ja
+spatial_coverage:
+- '405442'
 licenses:
 - CC-BY-4.0
 contributors:

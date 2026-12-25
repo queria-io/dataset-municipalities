@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 多古町
 language: ja
+spatial_coverage:
+- '123471'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 大阪府
 - 泉大津市
 language: ja
+spatial_coverage:
+- '272060'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

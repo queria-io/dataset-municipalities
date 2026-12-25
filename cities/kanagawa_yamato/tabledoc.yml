@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 大和市
 language: ja
+spatial_coverage:
+- '142131'
 licenses:
 - CC-BY-4.0
 contributors:

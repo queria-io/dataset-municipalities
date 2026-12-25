@@ -22,6 +22,8 @@ topics:
 - 愛媛県
 - 八幡浜市
 language: ja
+spatial_coverage:
+- '382043'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

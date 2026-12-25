@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 青梅市
 language: ja
+spatial_coverage:
+- '132055'
 licenses:
 - CC-BY-4.0
 contributors:

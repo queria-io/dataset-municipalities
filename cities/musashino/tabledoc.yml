@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 武蔵野市
 language: ja
+spatial_coverage:
+- '132039'
 licenses:
 - CC-BY-4.0
 contributors:

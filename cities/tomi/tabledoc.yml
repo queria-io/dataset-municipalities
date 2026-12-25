@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 東御市
 language: ja
+spatial_coverage:
+- '202193'
 licenses:
 - CC-BY-4.0
 contributors:

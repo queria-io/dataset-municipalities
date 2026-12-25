@@ -18,6 +18,8 @@ topics:
 - 沖縄県
 - 伊江村
 language: ja
+spatial_coverage:
+- '473154'
 licenses:
 - CC-BY-4.0
 contributors:

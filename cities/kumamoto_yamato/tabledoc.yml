@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 山都町
 language: ja
+spatial_coverage:
+- '434477'
 licenses:
 - CC-BY-4.0
 contributors:

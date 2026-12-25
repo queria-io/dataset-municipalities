@@ -22,6 +22,8 @@ topics:
 - 奈良県
 - 山添村
 language: ja
+spatial_coverage:
+- '293229'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

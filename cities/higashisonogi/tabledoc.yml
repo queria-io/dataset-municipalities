@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 東彼杵町
 language: ja
+spatial_coverage:
+- '423211'
 licenses:
 - CC-BY-4.0
 contributors:

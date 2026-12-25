@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 朝来市
 language: ja
+spatial_coverage:
+- '282251'
 licenses:
 - CC-BY-4.0
 contributors:

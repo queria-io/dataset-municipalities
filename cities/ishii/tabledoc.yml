@@ -18,6 +18,8 @@ topics:
 - 徳島県
 - 石井町
 language: ja
+spatial_coverage:
+- '363413'
 licenses:
 - CC-BY-4.0
 contributors:

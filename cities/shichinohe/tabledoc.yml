@@ -26,6 +26,8 @@ topics:
 - 青森県
 - 七戸町
 language: ja
+spatial_coverage:
+- '024023'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

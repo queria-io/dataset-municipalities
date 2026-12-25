@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 加東市
 language: ja
+spatial_coverage:
+- '282286'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 清水町
 language: ja
+spatial_coverage:
+- '223417'
 licenses:
 - CC-BY-4.0
 contributors:

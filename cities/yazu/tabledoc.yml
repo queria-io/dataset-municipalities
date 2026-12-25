@@ -22,6 +22,8 @@ topics:
 - 鳥取県
 - 八頭町
 language: ja
+spatial_coverage:
+- '313297'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

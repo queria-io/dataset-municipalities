@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 野々市市
 language: ja
+spatial_coverage:
+- '172120'
 licenses:
 - CC-BY-4.0
 contributors:

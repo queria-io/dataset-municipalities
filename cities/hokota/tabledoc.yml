@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 鉾田市
 language: ja
+spatial_coverage:
+- 082341
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 昭和村
 language: ja
+spatial_coverage:
+- '074462'
 licenses:
 - CC-BY-4.0
 contributors:

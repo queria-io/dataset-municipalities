@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 福生市
 language: ja
+spatial_coverage:
+- '132187'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 愛知県
 - 常滑市
 language: ja
+spatial_coverage:
+- '232165'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 洋野町
 language: ja
+spatial_coverage:
+- '035076'
 licenses:
 - CC-BY-4.0
 contributors:

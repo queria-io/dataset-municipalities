@@ -22,6 +22,8 @@ topics:
 - 長崎県
 - 雲仙市
 language: ja
+spatial_coverage:
+- '422134'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

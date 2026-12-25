@@ -18,6 +18,8 @@ topics:
 - 鹿児島県
 - 伊佐市
 language: ja
+spatial_coverage:
+- '462241'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 岡山県
 - 新庄村
 language: ja
+spatial_coverage:
+- '335860'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

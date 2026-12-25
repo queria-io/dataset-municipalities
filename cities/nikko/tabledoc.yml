@@ -22,6 +22,8 @@ topics:
 - 栃木県
 - 日光市
 language: ja
+spatial_coverage:
+- 092061
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 和歌山県
 language: ja
+spatial_coverage:
+- '300004'
 licenses:
 - CC-BY-4.0
 contributors:

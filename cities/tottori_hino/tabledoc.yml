@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 日野町
 language: ja
+spatial_coverage:
+- '314021'
 licenses:
 - CC-BY-4.0
 contributors:

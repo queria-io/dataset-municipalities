@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 五島市
 language: ja
+spatial_coverage:
+- '422118'
 licenses:
 - CC-BY-4.0
 contributors:

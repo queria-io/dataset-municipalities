@@ -22,6 +22,8 @@ topics:
 - 青森県
 - 階上町
 language: ja
+spatial_coverage:
+- '024465'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

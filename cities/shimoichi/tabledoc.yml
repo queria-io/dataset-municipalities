@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 下市町
 language: ja
+spatial_coverage:
+- '294438'
 licenses:
 - CC-BY-4.0
 contributors:

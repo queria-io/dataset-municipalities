@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 高森町
 language: ja
+spatial_coverage:
+- '434281'
 licenses:
 - CC-BY-4.0
 contributors:

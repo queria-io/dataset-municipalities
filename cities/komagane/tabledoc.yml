@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 駒ヶ根市
 language: ja
+spatial_coverage:
+- '202100'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 大東市
 language: ja
+spatial_coverage:
+- '272183'
 licenses:
 - CC-BY-4.0
 contributors:

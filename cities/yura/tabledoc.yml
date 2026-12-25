@@ -22,6 +22,8 @@ topics:
 - 和歌山県
 - 由良町
 language: ja
+spatial_coverage:
+- '303836'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - 消防水利施設一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

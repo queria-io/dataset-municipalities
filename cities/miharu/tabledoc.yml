@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 三春町
 language: ja
+spatial_coverage:
+- '075213'
 licenses:
 - CC-BY-4.0
 contributors:

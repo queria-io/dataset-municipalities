@@ -27,6 +27,8 @@ topics:
 - 学区
 - 町丁目
 language: ja
+spatial_coverage:
+- '231002'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -49,7 +51,9 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。

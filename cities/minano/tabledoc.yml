@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 皆野町
 language: ja
+spatial_coverage:
+- '113620'
 licenses:
 - CC-BY-4.0
 contributors:

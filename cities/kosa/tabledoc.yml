@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 甲佐町
 language: ja
+spatial_coverage:
+- '434442'
 licenses:
 - CC-BY-4.0
 contributors:

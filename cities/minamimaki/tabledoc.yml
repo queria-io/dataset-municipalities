@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 南牧村
 language: ja
+spatial_coverage:
+- '203050'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

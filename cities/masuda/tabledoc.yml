@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 益田市
 language: ja
+spatial_coverage:
+- '322041'
 licenses:
 - CC-BY-4.0
 contributors:

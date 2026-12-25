@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 中川村
 language: ja
+spatial_coverage:
+- '203866'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 新潟県
 - 新潟市
 language: ja
+spatial_coverage:
+- '151009'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -16,6 +16,8 @@ sources:
 update_frequency: quarterly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by town and chome (April and October from October 1998 to April 2003, and every three months since July 2003) and the population by 5-year age group, town and chome (as of October 1 of each year since 1998). The source is DATA-SMART CITY SAPPORO of Sapporo City (CC BY 4.0).

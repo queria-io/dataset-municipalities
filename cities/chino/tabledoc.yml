@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 茅野市
 language: ja
+spatial_coverage:
+- '202142'
 licenses:
 - CC-BY-4.0
 contributors:

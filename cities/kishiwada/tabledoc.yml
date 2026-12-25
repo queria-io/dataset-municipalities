@@ -30,6 +30,8 @@ topics:
 - 大阪府
 - 岸和田市
 language: ja
+spatial_coverage:
+- '272027'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

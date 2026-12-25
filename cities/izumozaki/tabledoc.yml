@@ -18,6 +18,8 @@ topics:
 - 新潟県
 - 出雲崎町
 language: ja
+spatial_coverage:
+- '154059'
 licenses:
 - CC-BY-4.0
 contributors:

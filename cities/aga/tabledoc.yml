@@ -22,6 +22,8 @@ topics:
 - 新潟県
 - 阿賀町
 language: ja
+spatial_coverage:
+- '153851'
 licenses:
 - CC-BY-4.0
 contributors:

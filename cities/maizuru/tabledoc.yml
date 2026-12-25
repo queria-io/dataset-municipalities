@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 舞鶴市
 language: ja
+spatial_coverage:
+- '262021'
 licenses:
 - CC-BY-4.0
 contributors:

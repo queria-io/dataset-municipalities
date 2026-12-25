@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 箕面市
 language: ja
+spatial_coverage:
+- '272205'
 licenses:
 - CC-BY-4.0
 contributors:

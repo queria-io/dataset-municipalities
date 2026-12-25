@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 大分県
 language: ja
+spatial_coverage:
+- '440001'
 licenses:
 - CC-BY-4.0
 contributors:

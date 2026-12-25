@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 杉並区
 language: ja
+spatial_coverage:
+- '131156'
 licenses:
 - CC-BY-4.0
 contributors:

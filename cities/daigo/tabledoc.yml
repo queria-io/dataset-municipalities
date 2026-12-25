@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 大子町
 language: ja
+spatial_coverage:
+- 083640
 licenses:
 - CC-BY-4.0
 contributors:

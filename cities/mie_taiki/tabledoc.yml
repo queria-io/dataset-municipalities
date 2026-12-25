@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 大紀町
 language: ja
+spatial_coverage:
+- '244716'
 licenses:
 - CC-BY-4.0
 contributors:

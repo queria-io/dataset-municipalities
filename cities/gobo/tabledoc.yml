@@ -18,6 +18,8 @@ topics:
 - 和歌山県
 - 御坊市
 language: ja
+spatial_coverage:
+- '302058'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 中央区
 language: ja
+spatial_coverage:
+- '131024'
 licenses:
 - CC-BY-4.0
 contributors:

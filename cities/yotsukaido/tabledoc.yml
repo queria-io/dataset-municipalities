@@ -22,6 +22,8 @@ topics:
 - 千葉県
 - 四街道市
 language: ja
+spatial_coverage:
+- '122289'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

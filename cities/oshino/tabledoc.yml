@@ -22,6 +22,8 @@ topics:
 - 山梨県
 - 忍野村
 language: ja
+spatial_coverage:
+- '194247'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

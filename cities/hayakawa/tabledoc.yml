@@ -18,6 +18,8 @@ topics:
 - 山梨県
 - 早川町
 language: ja
+spatial_coverage:
+- '193640'
 licenses:
 - CC-BY-4.0
 contributors:

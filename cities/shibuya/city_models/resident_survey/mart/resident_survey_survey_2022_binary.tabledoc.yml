@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 令和4年度 区民意識調査 ローデータ（自由回答なし・01形式）
+title:
+  ja: 令和4年度 区民意識調査 ローデータ（自由回答なし・01形式）
+  en: 'Resident awareness survey, fiscal 2022: raw data (without free-text answers, 0/1 format)'
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「令和4年度 区民意識調査 ローデータ（自由回答なし・01形式）」です。列の title は区が付けた列名です。
 sources:
 - arcgis

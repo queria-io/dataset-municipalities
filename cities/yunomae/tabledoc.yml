@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 湯前町
 language: ja
+spatial_coverage:
+- '435066'
 licenses:
 - CC-BY-4.0
 contributors:

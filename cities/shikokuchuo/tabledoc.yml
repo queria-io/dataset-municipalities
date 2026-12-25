@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 四国中央市
 language: ja
+spatial_coverage:
+- '382132'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 橿原市
 language: ja
+spatial_coverage:
+- '292052'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 静岡県
 - 伊東市
 language: ja
+spatial_coverage:
+- '222089'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 沖縄県
 - 国頭村
 language: ja
+spatial_coverage:
+- '473014'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 小川町
 language: ja
+spatial_coverage:
+- '113433'
 licenses:
 - CC-BY-4.0
 contributors:

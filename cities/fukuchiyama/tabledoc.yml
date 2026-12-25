@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 福知山市
 language: ja
+spatial_coverage:
+- '262013'
 licenses:
 - CC-BY-4.0
 contributors:

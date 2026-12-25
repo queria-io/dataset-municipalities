@@ -22,6 +22,8 @@ topics:
 - 岐阜県
 - 恵那市
 language: ja
+spatial_coverage:
+- '212105'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

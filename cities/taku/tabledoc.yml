@@ -22,6 +22,8 @@ topics:
 - 佐賀県
 - 多久市
 language: ja
+spatial_coverage:
+- '412040'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

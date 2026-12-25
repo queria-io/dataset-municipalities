@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 産山村
 language: ja
+spatial_coverage:
+- '434256'
 licenses:
 - CC-BY-4.0
 contributors:

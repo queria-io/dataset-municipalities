@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 東伊豆町
 language: ja
+spatial_coverage:
+- '223018'
 licenses:
 - CC-BY-4.0
 contributors:

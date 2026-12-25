@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 大和高田市
 language: ja
+spatial_coverage:
+- '292028'
 licenses:
 - CC-BY-4.0
 contributors:

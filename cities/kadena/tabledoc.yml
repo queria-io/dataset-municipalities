@@ -18,6 +18,8 @@ topics:
 - 沖縄県
 - 嘉手納町
 language: ja
+spatial_coverage:
+- '473251'
 licenses:
 - CC-BY-4.0
 contributors:

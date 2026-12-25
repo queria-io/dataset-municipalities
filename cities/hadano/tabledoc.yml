@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 秦野市
 language: ja
+spatial_coverage:
+- '142115'
 licenses:
 - CC-BY-4.0
 contributors:

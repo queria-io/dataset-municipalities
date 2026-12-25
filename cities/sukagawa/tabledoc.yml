@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 須賀川市
 language: ja
+spatial_coverage:
+- 072079
 licenses:
 - CC-BY-4.0
 contributors:

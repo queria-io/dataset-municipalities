@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 玉東町
 language: ja
+spatial_coverage:
+- '433641'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 錦町
 language: ja
+spatial_coverage:
+- '435015'
 licenses:
 - CC-BY-4.0
 contributors:

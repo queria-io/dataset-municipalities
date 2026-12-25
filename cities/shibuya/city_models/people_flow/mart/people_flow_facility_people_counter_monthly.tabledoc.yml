@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 主な施設利用概況（人数カウンター、月ごとの公開分）
+title:
+  ja: 主な施設利用概況（人数カウンター、月ごとの公開分）
+  en: Use of major facilities (people counters, monthly releases)
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「主な施設利用概況（人数カウンター、月ごとの公開分）」です。列の title は区が付けた列名です。複数のレイヤーを縦に積んでいて、arcgis_item_id で元のレイヤーを分けます。
 sources:
 - arcgis

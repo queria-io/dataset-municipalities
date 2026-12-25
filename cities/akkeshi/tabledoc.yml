@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 厚岸町
 language: ja
+spatial_coverage:
+- '016624'
 licenses:
 - CC-BY-4.0
 contributors:

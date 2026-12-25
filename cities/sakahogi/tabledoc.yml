@@ -18,6 +18,8 @@ topics:
 - 岐阜県
 - 坂祝町
 language: ja
+spatial_coverage:
+- '215015'
 licenses:
 - CC-BY-4.0
 contributors:

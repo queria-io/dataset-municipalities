@@ -22,6 +22,8 @@ topics:
 - 北海道
 - 夕張市
 language: ja
+spatial_coverage:
+- 012092
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 富良野市
 language: ja
+spatial_coverage:
+- 012297
 licenses:
 - CC-BY-4.0
 contributors:

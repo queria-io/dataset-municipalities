@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 水上村
 language: ja
+spatial_coverage:
+- '435074'
 licenses:
 - CC-BY-4.0
 contributors:

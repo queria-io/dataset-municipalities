@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 岩見沢市
 language: ja
+spatial_coverage:
+- '012106'
 licenses:
 - CC-BY-4.0
 contributors:

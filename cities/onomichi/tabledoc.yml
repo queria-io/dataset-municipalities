@@ -22,6 +22,8 @@ topics:
 - 広島県
 - 尾道市
 language: ja
+spatial_coverage:
+- '342050'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

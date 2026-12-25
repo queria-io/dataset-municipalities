@@ -18,6 +18,8 @@ topics:
 - 徳島県
 - 美馬市
 language: ja
+spatial_coverage:
+- '362077'
 licenses:
 - CC-BY-4.0
 contributors:

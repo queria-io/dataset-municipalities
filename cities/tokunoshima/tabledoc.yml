@@ -18,6 +18,8 @@ topics:
 - 鹿児島県
 - 徳之島町
 language: ja
+spatial_coverage:
+- '465305'
 licenses:
 - CC-BY-4.0
 contributors:

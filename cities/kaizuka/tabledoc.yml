@@ -22,6 +22,8 @@ topics:
 - 大阪府
 - 貝塚市
 language: ja
+spatial_coverage:
+- '272086'
 licenses:
 - CC-BY-4.0
 contributors:

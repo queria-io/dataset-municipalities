@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 大竹市
 language: ja
+spatial_coverage:
+- '342114'
 licenses:
 - CC-BY-4.0
 contributors:

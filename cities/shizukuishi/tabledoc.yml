@@ -22,6 +22,8 @@ topics:
 - 岩手県
 - 雫石町
 language: ja
+spatial_coverage:
+- '033014'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

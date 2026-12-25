@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 赤穂市
 language: ja
+spatial_coverage:
+- '282120'
 licenses:
 - CC-BY-4.0
 contributors:

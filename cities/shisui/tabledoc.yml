@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 酒々井町
 language: ja
+spatial_coverage:
+- '123226'
 licenses:
 - CC-BY-4.0
 contributors:

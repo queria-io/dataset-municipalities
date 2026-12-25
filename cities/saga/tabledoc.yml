@@ -26,6 +26,8 @@ topics:
 - 佐賀県
 - 佐賀市
 language: ja
+spatial_coverage:
+- '412015'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

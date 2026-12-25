@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 新得町
 language: ja
+spatial_coverage:
+- '016357'
 licenses:
 - CC-BY-4.0
 contributors:

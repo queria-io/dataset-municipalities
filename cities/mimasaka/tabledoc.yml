@@ -22,6 +22,8 @@ topics:
 - 岡山県
 - 美作市
 language: ja
+spatial_coverage:
+- '332151'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

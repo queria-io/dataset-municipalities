@@ -19,6 +19,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town (resident register) at 29 dates from 1998 (the end of December of each year, and the latest month end when the latest year has no end of December), and the population by sex and single year of age at 30 dates from 1998 (the end of March of each year, the end of September for 2013, and the end of September of the latest year). The sources are "Population by town (based on the Basic Resident Register)" and "Population by town and age (based on the Basic Resident Register)" of Yokohama City, used under CC BY 4.0 and processed by Queria.

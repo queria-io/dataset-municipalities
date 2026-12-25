@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 利府町
 language: ja
+spatial_coverage:
+- '044067'
 licenses:
 - CC-BY-4.0
 contributors:

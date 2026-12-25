@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 中島村
 language: ja
+spatial_coverage:
+- 074659
 licenses:
 - CC-BY-4.0
 contributors:

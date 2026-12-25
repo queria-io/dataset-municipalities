@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 旭市
 language: ja
+spatial_coverage:
+- '122157'
 licenses:
 - CC-BY-4.0
 contributors:

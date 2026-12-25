@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 世田谷区
 language: ja
+spatial_coverage:
+- '131121'
 licenses:
 - CC-BY-4.0
 contributors:

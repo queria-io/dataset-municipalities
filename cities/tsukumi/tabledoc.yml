@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 津久見市
 language: ja
+spatial_coverage:
+- '442071'
 licenses:
 - CC-BY-4.0
 contributors:

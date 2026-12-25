@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 田原本町
 language: ja
+spatial_coverage:
+- '293636'
 licenses:
 - CC-BY-4.0
 contributors:

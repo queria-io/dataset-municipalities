@@ -22,6 +22,8 @@ topics:
 - 島根県
 - 美郷町
 language: ja
+spatial_coverage:
+- '324485'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

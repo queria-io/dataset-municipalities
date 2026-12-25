@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 宮代町
 language: ja
+spatial_coverage:
+- '114421'
 licenses:
 - CC-BY-4.0
 contributors:

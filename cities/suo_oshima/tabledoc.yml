@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 周防大島町
 language: ja
+spatial_coverage:
+- '353051'
 licenses:
 - CC-BY-4.0
 contributors:

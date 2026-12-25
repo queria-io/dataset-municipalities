@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 松前町
 language: ja
+spatial_coverage:
+- '384011'
 licenses:
 - CC-BY-4.0
 contributors:

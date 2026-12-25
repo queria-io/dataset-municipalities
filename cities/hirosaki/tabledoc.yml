@@ -22,6 +22,8 @@ topics:
 - 青森県
 - 弘前市
 language: ja
+spatial_coverage:
+- '022021'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

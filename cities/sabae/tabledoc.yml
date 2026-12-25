@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 鯖江市
 language: ja
+spatial_coverage:
+- '182079'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 日田市
 language: ja
+spatial_coverage:
+- '442046'
 licenses:
 - CC-BY-4.0
 contributors:

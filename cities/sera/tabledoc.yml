@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 世羅町
 language: ja
+spatial_coverage:
+- '344621'
 licenses:
 - CC-BY-4.0
 contributors:

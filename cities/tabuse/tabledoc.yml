@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 田布施町
 language: ja
+spatial_coverage:
+- '353434'
 licenses:
 - CC-BY-4.0
 contributors:

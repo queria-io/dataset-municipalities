@@ -20,6 +20,8 @@ sources:
 update_frequency: irregular
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town (cho and chome) from the resident register, and the population by town and five-year age group, from September 1989, at the point nearest to January 1 of each year (the end of September of the previous year until 1999, the end of March from 2000) and at the latest point. The sources are "Households, Population by Sex and Age by Town" (one dataset per ward) and "Population by Age, Ward and Sex" of the Kitakyushu City open data, used under Creative Commons Attribution (CC BY) and processed by Queria.

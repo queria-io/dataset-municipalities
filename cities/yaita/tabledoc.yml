@@ -18,6 +18,8 @@ topics:
 - 栃木県
 - 矢板市
 language: ja
+spatial_coverage:
+- 092118
 licenses:
 - CC-BY-4.0
 contributors:

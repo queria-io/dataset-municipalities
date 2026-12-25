@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 坂井市
 language: ja
+spatial_coverage:
+- '182109'
 licenses:
 - CC-BY-4.0
 contributors:

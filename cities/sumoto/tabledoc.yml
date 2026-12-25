@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 洲本市
 language: ja
+spatial_coverage:
+- '282057'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 湧別町
 language: ja
+spatial_coverage:
+- 015598
 licenses:
 - CC-BY-4.0
 contributors:

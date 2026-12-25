@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 調布市
 language: ja
+spatial_coverage:
+- '132080'
 licenses:
 - CC-BY-4.0
 contributors:

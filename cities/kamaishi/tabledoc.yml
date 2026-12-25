@@ -22,6 +22,8 @@ topics:
 - 岩手県
 - 釜石市
 language: ja
+spatial_coverage:
+- '032115'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

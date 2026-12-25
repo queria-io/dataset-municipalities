@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 河津町
 language: ja
+spatial_coverage:
+- '223026'
 licenses:
 - CC-BY-4.0
 contributors:

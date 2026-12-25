@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - 投票所一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

@@ -18,6 +18,8 @@ topics:
 - 愛知県
 - 岡崎市
 language: ja
+spatial_coverage:
+- '232025'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -19,4 +19,6 @@ sources:
     url: https://www.city.asahikawa.hokkaido.jp/700/jouhouseisaku/jouhouseisaku004/d056285.html
 schemas:
   - name: stats
-    title: 世帯と人口
+    title:
+      ja: 世帯と人口
+      en: Households and population

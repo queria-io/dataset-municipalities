@@ -22,6 +22,8 @@ topics:
 - 長崎県
 - 西海市
 language: ja
+spatial_coverage:
+- '422126'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

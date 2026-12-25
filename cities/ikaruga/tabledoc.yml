@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 斑鳩町
 language: ja
+spatial_coverage:
+- '293440'
 licenses:
 - CC-BY-4.0
 contributors:

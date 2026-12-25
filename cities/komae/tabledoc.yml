@@ -22,6 +22,8 @@ topics:
 - 東京都
 - 狛江市
 language: ja
+spatial_coverage:
+- '132195'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

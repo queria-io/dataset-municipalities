@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 三朝町
 language: ja
+spatial_coverage:
+- '313645'
 licenses:
 - CC-BY-4.0
 contributors:

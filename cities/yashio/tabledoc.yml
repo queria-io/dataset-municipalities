@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 八潮市
 language: ja
+spatial_coverage:
+- '112348'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

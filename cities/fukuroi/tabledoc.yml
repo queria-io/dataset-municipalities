@@ -22,6 +22,8 @@ topics:
 - 静岡県
 - 袋井市
 language: ja
+spatial_coverage:
+- '222160'
 licenses:
 - CC-BY-4.0
 contributors:

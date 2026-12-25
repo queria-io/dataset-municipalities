@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 伊勢原市
 language: ja
+spatial_coverage:
+- '142140'
 licenses:
 - CC-BY-4.0
 contributors:

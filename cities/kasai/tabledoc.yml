@@ -22,6 +22,8 @@ topics:
 - 兵庫県
 - 加西市
 language: ja
+spatial_coverage:
+- '282201'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

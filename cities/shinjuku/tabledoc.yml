@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 新宿区
 language: ja
+spatial_coverage:
+- '131041'
 licenses:
 - CC-BY-4.0
 contributors:

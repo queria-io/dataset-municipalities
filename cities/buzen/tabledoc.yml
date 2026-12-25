@@ -22,6 +22,8 @@ topics:
 - 福岡県
 - 豊前市
 language: ja
+spatial_coverage:
+- '402141'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

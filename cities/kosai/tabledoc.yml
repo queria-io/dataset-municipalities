@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 湖西市
 language: ja
+spatial_coverage:
+- '222216'
 licenses:
 - CC-BY-4.0
 contributors:

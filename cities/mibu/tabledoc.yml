@@ -18,6 +18,8 @@ topics:
 - 栃木県
 - 壬生町
 language: ja
+spatial_coverage:
+- 093611
 licenses:
 - CC-BY-4.0
 contributors:

@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ハチ公バス路線
+title:
+  ja: ハチ公バス路線
+  en: Hachiko Bus routes
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ハチ公バス路線」です。列の title は区が付けた列名です。
 sources:
 - arcgis

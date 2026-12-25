@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 葉山町
 language: ja
+spatial_coverage:
+- '143014'
 licenses:
 - CC-BY-4.0
 contributors:

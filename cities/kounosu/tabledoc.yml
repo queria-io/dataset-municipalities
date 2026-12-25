@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 鴻巣市
 language: ja
+spatial_coverage:
+- '112178'
 licenses:
 - CC-BY-4.0
 contributors:

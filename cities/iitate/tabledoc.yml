@@ -26,6 +26,8 @@ topics:
 - 福島県
 - 飯舘村
 language: ja
+spatial_coverage:
+- '075647'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

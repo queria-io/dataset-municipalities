@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 伊予市
 language: ja
+spatial_coverage:
+- '382108'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 東広島市
 language: ja
+spatial_coverage:
+- '342122'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 朝日村
 language: ja
+spatial_coverage:
+- '204510'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

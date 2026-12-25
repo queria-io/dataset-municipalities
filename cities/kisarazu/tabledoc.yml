@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 木更津市
 language: ja
+spatial_coverage:
+- '122068'
 licenses:
 - CC-BY-4.0
 contributors:

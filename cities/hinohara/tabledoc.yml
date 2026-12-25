@@ -22,6 +22,8 @@ topics:
 - 東京都
 - 檜原村
 language: ja
+spatial_coverage:
+- '133078'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

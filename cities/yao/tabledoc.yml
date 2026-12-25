@@ -22,6 +22,8 @@ topics:
 - 大阪府
 - 八尾市
 language: ja
+spatial_coverage:
+- '272124'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

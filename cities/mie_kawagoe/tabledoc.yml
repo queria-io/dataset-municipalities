@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 川越町
 language: ja
+spatial_coverage:
+- '243442'
 licenses:
 - CC-BY-4.0
 contributors:

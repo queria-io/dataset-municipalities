@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 上尾市
 language: ja
+spatial_coverage:
+- '112194'
 licenses:
 - CC-BY-4.0
 contributors:

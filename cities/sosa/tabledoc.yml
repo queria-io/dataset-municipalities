@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 匝瑳市
 language: ja
+spatial_coverage:
+- '122351'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 秋田県
 - 北秋田市
 language: ja
+spatial_coverage:
+- '052132'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

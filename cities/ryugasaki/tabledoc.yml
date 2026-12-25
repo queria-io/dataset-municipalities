@@ -22,6 +22,8 @@ topics:
 - 茨城県
 - 龍ケ崎市
 language: ja
+spatial_coverage:
+- 082082
 licenses:
 - CC-BY-4.0
 contributors:

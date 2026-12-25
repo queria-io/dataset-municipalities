@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 富田林市
 language: ja
+spatial_coverage:
+- '272141'
 licenses:
 - CC-BY-4.0
 contributors:

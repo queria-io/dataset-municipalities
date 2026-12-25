@@ -50,16 +50,28 @@ sources:
 update_frequency: weekly
 schemas:
   - name: catalog
-    title: カタログ
+    title:
+      ja: カタログ
+      en: Catalog
   - name: childcare
-    title: 子育て施設
+    title:
+      ja: 子育て施設
+      en: Childcare facilities
   - name: construction
-    title: 工事情報
+    title:
+      ja: 工事情報
+      en: Construction work
   - name: public_health_centers
-    title: 保健所台帳
+    title:
+      ja: 保健所台帳
+      en: Public health center registers
   - name: stats
-    title: 都の統計
+    title:
+      ja: 都の統計
+      en: Tokyo Metropolitan Government statistics
   - name: industry
-    title: 産業活動指数
+    title:
+      ja: 産業活動指数
+      en: Indices of industrial activity
 description_en: |-
   The catalog schema has the metadata of all datasets registered in the Tokyo Open Data Catalog, the childcare schema has the licensed nursery schools and children's centers in Tokyo, the construction schema has the roadworks on metropolitan roads in the 23 wards and the elevator inspection and work schedule of Toei Subway stations, the public_health_centers schema has the food-related businesses and environmental sanitation facilities of the public health center register, the stats schema has the households and population from the resident register, the households and population by town, the foreign population, the Monthly Labour Survey, the Labour Force in Tokyo, and the Living Conditions of Tokyo Residents, and the industry schema has the Tertiary Industry Activity Index. The sources are the Tokyo Open Data Catalog, the Bureau of Social Welfare, the Bureau of Construction, the Bureau of Transportation, the Bureau of Public Health and Medical Care, and the Statistics Division of the Bureau of General Affairs of the Tokyo Metropolitan Government (CC BY 4.0).

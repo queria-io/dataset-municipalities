@@ -18,6 +18,8 @@ topics:
 - 栃木県
 - 足利市
 language: ja
+spatial_coverage:
+- 092029
 licenses:
 - CC-BY-4.0
 contributors:

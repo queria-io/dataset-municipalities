@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 福井県
 language: ja
+spatial_coverage:
+- '180009'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 小浜市
 language: ja
+spatial_coverage:
+- '182044'
 licenses:
 - CC-BY-4.0
 contributors:

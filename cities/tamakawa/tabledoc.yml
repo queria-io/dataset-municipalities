@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 玉川村
 language: ja
+spatial_coverage:
+- '075027'
 licenses:
 - CC-BY-4.0
 contributors:

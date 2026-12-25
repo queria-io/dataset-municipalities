@@ -18,6 +18,8 @@ topics:
 - 新潟県
 - 弥彦村
 language: ja
+spatial_coverage:
+- '153427'
 licenses:
 - CC-BY-4.0
 contributors:

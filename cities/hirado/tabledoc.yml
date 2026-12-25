@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 平戸市
 language: ja
+spatial_coverage:
+- '422070'
 licenses:
 - CC-BY-4.0
 contributors:

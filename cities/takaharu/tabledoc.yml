@@ -18,6 +18,8 @@ topics:
 - 宮崎県
 - 高原町
 language: ja
+spatial_coverage:
+- '453617'
 licenses:
 - CC-BY-4.0
 contributors:

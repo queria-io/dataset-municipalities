@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 塩尻市
 language: ja
+spatial_coverage:
+- '202151'
 licenses:
 - CC-BY-4.0
 contributors:

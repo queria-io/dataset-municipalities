@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 廿日市市
 language: ja
+spatial_coverage:
+- '342131'
 licenses:
 - CC-BY-4.0
 contributors:

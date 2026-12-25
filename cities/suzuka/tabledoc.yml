@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 鈴鹿市
 language: ja
+spatial_coverage:
+- '242071'
 licenses:
 - CC-BY-4.0
 contributors:

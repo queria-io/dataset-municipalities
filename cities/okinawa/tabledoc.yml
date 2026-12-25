@@ -18,6 +18,8 @@ topics:
 - 沖縄県
 - 沖縄市
 language: ja
+spatial_coverage:
+- '472115'
 licenses:
 - CC-BY-4.0
 contributors:

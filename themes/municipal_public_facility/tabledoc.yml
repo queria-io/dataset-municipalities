@@ -25,6 +25,8 @@ topics:
 - オープンデータ
 - 公共施設一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

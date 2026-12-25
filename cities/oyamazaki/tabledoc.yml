@@ -22,6 +22,8 @@ topics:
 - 京都府
 - 大山崎町
 language: ja
+spatial_coverage:
+- '263036'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

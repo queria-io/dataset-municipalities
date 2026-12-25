@@ -22,6 +22,8 @@ topics:
 - 沖縄県
 - 渡名喜村
 language: ja
+spatial_coverage:
+- '473561'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

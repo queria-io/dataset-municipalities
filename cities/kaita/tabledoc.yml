@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 海田町
 language: ja
+spatial_coverage:
+- '343048'
 licenses:
 - CC-BY-4.0
 contributors:

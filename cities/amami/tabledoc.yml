@@ -18,6 +18,8 @@ topics:
 - 鹿児島県
 - 奄美市
 language: ja
+spatial_coverage:
+- '462225'
 licenses:
 - CC-BY-4.0
 contributors:

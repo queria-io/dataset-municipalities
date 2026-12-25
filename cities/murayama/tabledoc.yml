@@ -18,6 +18,8 @@ topics:
 - 山形県
 - 村山市
 language: ja
+spatial_coverage:
+- 062081
 licenses:
 - CC-BY-4.0
 contributors:

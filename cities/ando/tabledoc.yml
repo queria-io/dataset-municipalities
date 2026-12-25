@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 安堵町
 language: ja
+spatial_coverage:
+- '293458'
 licenses:
 - CC-BY-4.0
 contributors:

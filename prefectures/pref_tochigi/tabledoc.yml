@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 栃木県
 language: ja
+spatial_coverage:
+- 090000
 licenses:
 - CC-BY-4.0
 contributors:

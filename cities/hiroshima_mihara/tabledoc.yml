@@ -22,6 +22,8 @@ topics:
 - 広島県
 - 三原市
 language: ja
+spatial_coverage:
+- '342041'
 licenses:
 - CC-BY-4.0
 contributors:

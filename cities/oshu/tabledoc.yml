@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 奥州市
 language: ja
+spatial_coverage:
+- 032158
 licenses:
 - CC-BY-4.0
 contributors:

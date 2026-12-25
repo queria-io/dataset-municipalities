@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 野田村
 language: ja
+spatial_coverage:
+- '035033'
 licenses:
 - CC-BY-4.0
 contributors:

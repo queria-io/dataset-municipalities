@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 富士宮市
 language: ja
+spatial_coverage:
+- '222071'
 licenses:
 - CC-BY-4.0
 contributors:

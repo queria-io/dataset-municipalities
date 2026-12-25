@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 阿武町
 language: ja
+spatial_coverage:
+- '355020'
 licenses:
 - CC-BY-4.0
 contributors:

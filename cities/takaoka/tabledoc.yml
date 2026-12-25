@@ -22,6 +22,8 @@ topics:
 - 富山県
 - 高岡市
 language: ja
+spatial_coverage:
+- '162027'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -22,6 +22,8 @@ topics:
 - 秋田県
 - 大仙市
 language: ja
+spatial_coverage:
+- '052124'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -22,6 +22,8 @@ topics:
 - 富山県
 - 立山町
 language: ja
+spatial_coverage:
+- '163236'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

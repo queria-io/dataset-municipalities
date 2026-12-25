@@ -22,6 +22,8 @@ topics:
 - 岐阜県
 - 岐南町
 language: ja
+spatial_coverage:
+- '213021'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

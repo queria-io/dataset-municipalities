@@ -26,6 +26,8 @@ topics:
 - 宮崎県
 - 新富町
 language: ja
+spatial_coverage:
+- '454028'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 群馬県
 - 藤岡市
 language: ja
+spatial_coverage:
+- '102091'
 licenses:
 - CC-BY-4.0
 contributors:

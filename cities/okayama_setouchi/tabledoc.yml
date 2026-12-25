@@ -18,6 +18,8 @@ topics:
 - 岡山県
 - 瀬戸内市
 language: ja
+spatial_coverage:
+- '332127'
 licenses:
 - CC-BY-4.0
 contributors:

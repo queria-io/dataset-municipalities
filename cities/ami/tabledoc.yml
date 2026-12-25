@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 阿見町
 language: ja
+spatial_coverage:
+- 084433
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 松崎町
 language: ja
+spatial_coverage:
+- '223051'
 licenses:
 - CC-BY-4.0
 contributors:

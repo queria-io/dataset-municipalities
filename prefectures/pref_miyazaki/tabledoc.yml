@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 宮崎県
 language: ja
+spatial_coverage:
+- '450006'
 licenses:
 - CC-BY-4.0
 contributors:

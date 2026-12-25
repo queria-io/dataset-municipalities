@@ -22,6 +22,8 @@ topics:
 - 福島県
 - 喜多方市
 language: ja
+spatial_coverage:
+- 072087
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

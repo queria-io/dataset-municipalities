@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 吉賀町
 language: ja
+spatial_coverage:
+- '325058'
 licenses:
 - CC-BY-4.0
 contributors:

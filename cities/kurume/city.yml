@@ -18,6 +18,8 @@ licenses:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town from the resident register, at January 1 of each year and at the latest point. The source is "Population and Households by Town (Kurume City)" of the Kurume City open data, used under Creative Commons Attribution (CC BY) and processed by Queria.

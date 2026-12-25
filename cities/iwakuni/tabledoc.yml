@@ -22,6 +22,8 @@ topics:
 - 山口県
 - 岩国市
 language: ja
+spatial_coverage:
+- '352080'
 licenses:
 - CC-BY-4.0
 contributors:

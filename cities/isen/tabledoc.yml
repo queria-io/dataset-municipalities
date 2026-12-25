@@ -22,6 +22,8 @@ topics:
 - 鹿児島県
 - 伊仙町
 language: ja
+spatial_coverage:
+- '465321'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

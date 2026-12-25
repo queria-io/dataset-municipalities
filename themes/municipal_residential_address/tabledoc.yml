@@ -19,6 +19,8 @@ topics:
 - オープンデータ
 - 住居表示
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

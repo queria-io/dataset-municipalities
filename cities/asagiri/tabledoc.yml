@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - あさぎり町
 language: ja
+spatial_coverage:
+- '435147'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 五木村
 language: ja
+spatial_coverage:
+- '435112'
 licenses:
 - CC-BY-4.0
 contributors:

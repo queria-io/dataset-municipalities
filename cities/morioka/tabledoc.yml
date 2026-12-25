@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 盛岡市
 language: ja
+spatial_coverage:
+- 032018
 licenses:
 - CC-BY-4.0
 contributors:

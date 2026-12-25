@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 江津市
 language: ja
+spatial_coverage:
+- '322075'
 licenses:
 - CC-BY-4.0
 contributors:

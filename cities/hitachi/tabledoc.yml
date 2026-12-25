@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 日立市
 language: ja
+spatial_coverage:
+- 082023
 licenses:
 - CC-BY-4.0
 contributors:

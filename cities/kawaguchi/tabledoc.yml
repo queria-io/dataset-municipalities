@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 川口市
 language: ja
+spatial_coverage:
+- '112038'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

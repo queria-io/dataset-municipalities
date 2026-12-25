@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 寝屋川市
 language: ja
+spatial_coverage:
+- '272159'
 licenses:
 - CC-BY-4.0
 contributors:

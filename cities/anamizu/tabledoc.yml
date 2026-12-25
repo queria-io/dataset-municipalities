@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 穴水町
 language: ja
+spatial_coverage:
+- '174611'
 licenses:
 - CC-BY-4.0
 contributors:

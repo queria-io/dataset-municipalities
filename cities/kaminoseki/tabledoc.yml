@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 上関町
 language: ja
+spatial_coverage:
+- '353418'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 岩手県
 language: ja
+spatial_coverage:
+- '030007'
 licenses:
 - CC-BY-4.0
 contributors:

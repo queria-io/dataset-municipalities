@@ -22,6 +22,8 @@ topics:
 - 神奈川県
 - 開成町
 language: ja
+spatial_coverage:
+- '143669'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

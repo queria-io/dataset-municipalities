@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 阿蘇市
 language: ja
+spatial_coverage:
+- '432148'
 licenses:
 - CC-BY-4.0
 contributors:

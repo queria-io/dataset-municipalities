@@ -26,6 +26,8 @@ topics:
 - 防災
 - GIS
 language: ja
+spatial_coverage:
+- '132128'
 licenses:
 - CC-BY-4.0
 contributors:

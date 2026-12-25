@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 乙部町
 language: ja
+spatial_coverage:
+- '013641'
 licenses:
 - CC-BY-4.0
 contributors:

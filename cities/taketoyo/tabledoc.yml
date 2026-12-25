@@ -28,6 +28,8 @@ topics:
 - 愛知県
 - 武豊町
 language: ja
+spatial_coverage:
+- '234478'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

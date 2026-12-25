@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 中井町
 language: ja
+spatial_coverage:
+- '143618'
 licenses:
 - CC-BY-4.0
 contributors:

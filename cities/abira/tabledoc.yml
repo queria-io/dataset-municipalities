@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 安平町
 language: ja
+spatial_coverage:
+- 015857
 licenses:
 - CC-BY-4.0
 contributors:

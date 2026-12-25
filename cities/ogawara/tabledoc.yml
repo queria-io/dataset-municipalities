@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 大河原町
 language: ja
+spatial_coverage:
+- '043214'
 licenses:
 - CC-BY-4.0
 contributors:

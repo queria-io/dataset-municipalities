@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 諏訪市
 language: ja
+spatial_coverage:
+- '202061'
 licenses:
 - CC-BY-4.0
 contributors:

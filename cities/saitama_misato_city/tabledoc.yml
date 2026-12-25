@@ -26,6 +26,8 @@ topics:
 - 埼玉県
 - 三郷市
 language: ja
+spatial_coverage:
+- '112372'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

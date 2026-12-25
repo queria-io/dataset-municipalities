@@ -22,6 +22,8 @@ topics:
 - 福岡県
 - 大任町
 language: ja
+spatial_coverage:
+- '406082'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

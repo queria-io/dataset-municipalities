@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 福崎町
 language: ja
+spatial_coverage:
+- '284432'
 licenses:
 - CC-BY-4.0
 contributors:

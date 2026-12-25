@@ -22,6 +22,8 @@ topics:
 - 長崎県
 - 時津町
 language: ja
+spatial_coverage:
+- '423084'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

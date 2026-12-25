@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 明和町
 language: ja
+spatial_coverage:
+- '244422'
 licenses:
 - CC-BY-4.0
 contributors:

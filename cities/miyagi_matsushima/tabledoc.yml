@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 松島町
 language: ja
+spatial_coverage:
+- '044016'
 licenses:
 - CC-BY-4.0
 contributors:

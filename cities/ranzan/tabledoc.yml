@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 嵐山町
 language: ja
+spatial_coverage:
+- '113425'
 licenses:
 - CC-BY-4.0
 contributors:

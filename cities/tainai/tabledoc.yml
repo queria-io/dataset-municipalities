@@ -22,6 +22,8 @@ topics:
 - 新潟県
 - 胎内市
 language: ja
+spatial_coverage:
+- '152277'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

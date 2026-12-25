@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 浜松市
 language: ja
+spatial_coverage:
+- '221309'
 licenses:
 - CC-BY-4.0
 contributors:

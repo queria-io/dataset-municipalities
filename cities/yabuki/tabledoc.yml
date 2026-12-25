@@ -26,6 +26,8 @@ topics:
 - 福島県
 - 矢吹町
 language: ja
+spatial_coverage:
+- '074667'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

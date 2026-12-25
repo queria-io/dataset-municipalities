@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 大網白里市
 language: ja
+spatial_coverage:
+- '122394'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -16,6 +16,8 @@ sources:
 update_frequency: irregular
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex, and the population by five-year age group, by town and by elementary school district from the Basic Resident Register, at the point nearest to January 1 of each year and at the latest point. There are no households by town at the points of 2006 to 2021. The source does not state whether foreign residents are included, and this is not confirmed. The sources are "Population by Area and Age (by town)" and "Population by Area and Age" (by school district) of the Otsu City open data, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

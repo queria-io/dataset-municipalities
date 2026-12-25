@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 秋田県
 language: ja
+spatial_coverage:
+- 050008
 licenses:
 - CC-BY-4.0
 contributors:

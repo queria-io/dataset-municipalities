@@ -18,6 +18,8 @@ topics:
 - 滋賀県
 - 近江八幡市
 language: ja
+spatial_coverage:
+- '252042'
 licenses:
 - CC-BY-4.0
 contributors:

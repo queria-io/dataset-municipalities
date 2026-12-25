@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 美浜町
 language: ja
+spatial_coverage:
+- '184420'
 licenses:
 - CC-BY-4.0
 contributors:

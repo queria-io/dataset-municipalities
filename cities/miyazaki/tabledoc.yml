@@ -18,6 +18,8 @@ topics:
 - 宮崎県
 - 宮崎市
 language: ja
+spatial_coverage:
+- '452017'
 licenses:
 - CC-BY-4.0
 contributors:

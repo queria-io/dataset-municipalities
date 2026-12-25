@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 向日市
 language: ja
+spatial_coverage:
+- '262081'
 licenses:
 - CC-BY-4.0
 contributors:

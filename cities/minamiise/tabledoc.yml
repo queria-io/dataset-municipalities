@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 南伊勢町
 language: ja
+spatial_coverage:
+- '244724'
 licenses:
 - CC-BY-4.0
 contributors:

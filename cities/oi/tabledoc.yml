@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 大井町
 language: ja
+spatial_coverage:
+- '143626'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -26,6 +26,8 @@ topics:
 - 栃木県
 - 下野市
 language: ja
+spatial_coverage:
+- 092169
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

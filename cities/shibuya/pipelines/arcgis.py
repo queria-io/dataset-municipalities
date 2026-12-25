@@ -249,7 +249,7 @@ def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
     key = ["arcgis_item_id", "object_id"] if len(items) > 1 else ["object_id"]
     return {
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
-        "title": spec["title"],
+        "title": {"ja": spec["title"], "en": spec["title_en"]},
         "description": (spec.get("description", "") + "\n\n" if spec.get("description") else "")
         + f"渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「{spec['title']}」です。列の title は区が付けた列名です。"
         + ("複数のレイヤーを縦に積んでいて、arcgis_item_id で元のレイヤーを分けます。" if len(items) > 1 else ""),

@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 真鶴町
 language: ja
+spatial_coverage:
+- '143839'
 licenses:
 - CC-BY-4.0
 contributors:

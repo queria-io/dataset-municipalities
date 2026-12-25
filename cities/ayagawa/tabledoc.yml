@@ -18,6 +18,8 @@ topics:
 - 香川県
 - 綾川町
 language: ja
+spatial_coverage:
+- '373877'
 licenses:
 - CC-BY-4.0
 contributors:

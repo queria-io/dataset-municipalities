@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 色麻町
 language: ja
+spatial_coverage:
+- '044440'
 licenses:
 - CC-BY-4.0
 contributors:

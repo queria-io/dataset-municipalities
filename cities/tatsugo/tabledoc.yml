@@ -22,6 +22,8 @@ topics:
 - 鹿児島県
 - 龍郷町
 language: ja
+spatial_coverage:
+- '465275'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

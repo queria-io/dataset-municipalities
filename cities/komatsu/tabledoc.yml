@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 小松市
 language: ja
+spatial_coverage:
+- '172031'
 licenses:
 - CC-BY-4.0
 contributors:

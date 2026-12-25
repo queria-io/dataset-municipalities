@@ -18,6 +18,8 @@ topics:
 - 福岡県
 - 春日市
 language: ja
+spatial_coverage:
+- '402184'
 licenses:
 - CC-BY-4.0
 contributors:

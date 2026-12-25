@@ -26,6 +26,8 @@ topics:
 - 埼玉県
 - 草加市
 language: ja
+spatial_coverage:
+- '112216'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

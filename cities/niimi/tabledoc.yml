@@ -18,6 +18,8 @@ topics:
 - 岡山県
 - 新見市
 language: ja
+spatial_coverage:
+- '332101'
 licenses:
 - CC-BY-4.0
 contributors:

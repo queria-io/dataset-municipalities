@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 石岡市
 language: ja
+spatial_coverage:
+- 082058
 licenses:
 - CC-BY-4.0
 contributors:

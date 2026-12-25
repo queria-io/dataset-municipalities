@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 諫早市
 language: ja
+spatial_coverage:
+- '422045'
 licenses:
 - CC-BY-4.0
 contributors:

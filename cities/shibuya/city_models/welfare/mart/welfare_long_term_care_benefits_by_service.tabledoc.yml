@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護保険 介護給付・予防給付のサービス別実績額
+title:
+  ja: 介護保険 介護給付・予防給付のサービス別実績額
+  en: 'Long-term care insurance: care and preventive benefits paid by service'
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「介護保険 介護給付・予防給付のサービス別実績額」です。列の title は区が付けた列名です。
 sources:
 - arcgis

@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 朝霞市
 language: ja
+spatial_coverage:
+- '112275'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 八街市
 language: ja
+spatial_coverage:
+- '122301'
 licenses:
 - CC-BY-4.0
 contributors:

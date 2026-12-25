@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 人口分布（町丁目の地図）
+title:
+  ja: 人口分布（町丁目の地図）
+  en: Population distribution (map by town and chome)
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「人口分布（町丁目の地図）」です。列の title は区が付けた列名です。
 sources:
 - arcgis

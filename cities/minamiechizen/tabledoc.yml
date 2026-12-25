@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 南越前町
 language: ja
+spatial_coverage:
+- '184047'
 licenses:
 - CC-BY-4.0
 contributors:

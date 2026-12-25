@@ -22,6 +22,8 @@ topics:
 - 沖縄県
 - 浦添市
 language: ja
+spatial_coverage:
+- '472085'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -32,6 +32,8 @@ topics:
 - 住居表示
 - GIS
 language: ja
+spatial_coverage:
+- '131148'
 licenses:
 - CC-BY-4.0
 contributors:

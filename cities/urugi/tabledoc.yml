@@ -26,6 +26,8 @@ topics:
 - 長野県
 - 売木村
 language: ja
+spatial_coverage:
+- '204129'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

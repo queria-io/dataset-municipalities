@@ -22,6 +22,8 @@ topics:
 - 大分県
 - 国東市
 language: ja
+spatial_coverage:
+- '442143'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

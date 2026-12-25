@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 門真市
 language: ja
+spatial_coverage:
+- '272230'
 licenses:
 - CC-BY-4.0
 contributors:

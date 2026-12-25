@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 綾部市
 language: ja
+spatial_coverage:
+- '262030'
 licenses:
 - CC-BY-4.0
 contributors:

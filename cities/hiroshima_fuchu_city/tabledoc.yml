@@ -22,6 +22,8 @@ topics:
 - 広島県
 - 府中市
 language: ja
+spatial_coverage:
+- '342084'
 licenses:
 - CC-BY-4.0
 contributors:

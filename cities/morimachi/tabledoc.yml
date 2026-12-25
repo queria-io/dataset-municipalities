@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 森町
 language: ja
+spatial_coverage:
+- '224618'
 licenses:
 - CC-BY-4.0
 contributors:

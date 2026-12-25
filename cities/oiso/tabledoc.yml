@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 大磯町
 language: ja
+spatial_coverage:
+- '143413'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 春日部市
 language: ja
+spatial_coverage:
+- '112143'
 licenses:
 - CC-BY-4.0
 contributors:

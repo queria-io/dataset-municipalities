@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 高取町
 language: ja
+spatial_coverage:
+- '294012'
 licenses:
 - CC-BY-4.0
 contributors:

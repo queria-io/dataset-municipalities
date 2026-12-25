@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 熊取町
 language: ja
+spatial_coverage:
+- '273619'
 licenses:
 - CC-BY-4.0
 contributors:

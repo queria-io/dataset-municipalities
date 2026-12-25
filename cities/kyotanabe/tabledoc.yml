@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 京田辺市
 language: ja
+spatial_coverage:
+- '262111'
 licenses:
 - CC-BY-4.0
 contributors:

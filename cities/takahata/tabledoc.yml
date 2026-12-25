@@ -22,6 +22,8 @@ topics:
 - 山形県
 - 高畠町
 language: ja
+spatial_coverage:
+- 063819
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

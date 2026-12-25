@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 泰阜村
 language: ja
+spatial_coverage:
+- '204145'
 licenses:
 - CC-BY-4.0
 contributors:

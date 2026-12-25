@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 三郷町
 language: ja
+spatial_coverage:
+- '293431'
 licenses:
 - CC-BY-4.0
 contributors:

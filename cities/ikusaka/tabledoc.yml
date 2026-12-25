@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 生坂村
 language: ja
+spatial_coverage:
+- '204480'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

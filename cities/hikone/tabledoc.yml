@@ -26,6 +26,8 @@ topics:
 - 滋賀県
 - 彦根市
 language: ja
+spatial_coverage:
+- '252026'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

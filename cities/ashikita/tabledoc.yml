@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 芦北町
 language: ja
+spatial_coverage:
+- '434825'
 licenses:
 - CC-BY-4.0
 contributors:

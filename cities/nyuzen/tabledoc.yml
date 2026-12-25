@@ -18,6 +18,8 @@ topics:
 - 富山県
 - 入善町
 language: ja
+spatial_coverage:
+- '163422'
 licenses:
 - CC-BY-4.0
 contributors:

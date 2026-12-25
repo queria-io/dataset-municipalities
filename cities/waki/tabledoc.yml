@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 和木町
 language: ja
+spatial_coverage:
+- '353213'
 licenses:
 - CC-BY-4.0
 contributors:

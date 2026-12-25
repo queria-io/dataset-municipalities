@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 栄村
 language: ja
+spatial_coverage:
+- '206024'
 licenses:
 - CC-BY-4.0
 contributors:

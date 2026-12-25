@@ -26,6 +26,8 @@ topics:
 - 静岡県
 - 島田市
 language: ja
+spatial_coverage:
+- '222097'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 富里市
 language: ja
+spatial_coverage:
+- '122335'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 和歌山県
 - すさみ町
 language: ja
+spatial_coverage:
+- '304069'
 licenses:
 - CC-BY-4.0
 contributors:

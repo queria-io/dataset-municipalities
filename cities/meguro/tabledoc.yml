@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 目黒区
 language: ja
+spatial_coverage:
+- '131105'
 licenses:
 - CC-BY-4.0
 contributors:

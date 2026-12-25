@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 宝達志水町
 language: ja
+spatial_coverage:
+- '173860'
 licenses:
 - CC-BY-4.0
 contributors:

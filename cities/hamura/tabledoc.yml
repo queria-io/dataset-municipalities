@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 羽村市
 language: ja
+spatial_coverage:
+- '132276'
 licenses:
 - CC-BY-4.0
 contributors:

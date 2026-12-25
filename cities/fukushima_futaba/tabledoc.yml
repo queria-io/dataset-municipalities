@@ -26,6 +26,8 @@ topics:
 - 福島県
 - 双葉町
 language: ja
+spatial_coverage:
+- 075469
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 南伊豆町
 language: ja
+spatial_coverage:
+- '223042'
 licenses:
 - CC-BY-4.0
 contributors:
