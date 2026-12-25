@@ -25,6 +25,8 @@ from municipalities import observations
 
 USER_AGENT = "queria-build (+https://queria.io)"
 WAIT = 2.0
+# A page answered with 408 is asked again this many times, WAIT seconds apart
+TIMEOUT_RETRIES = 2
 # A link with a fragment counts; a link to a fragment of the same page does not
 ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#][^\"']*)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 
@@ -214,10 +216,17 @@ def page(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_orig
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with open_url(req, timeout=30, same_origin=same_origin) as r:
-                if html_only and "html" not in r.headers.get("content-type", ""):
-                    return "skipped", "", ""
-                return "open", r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
+            for attempt in range(TIMEOUT_RETRIES + 1):
+                try:
+                    with open_url(req, timeout=30, same_origin=same_origin) as r:
+                        if html_only and "html" not in r.headers.get("content-type", ""):
+                            return "skipped", "", ""
+                        return "open", r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
+                except urllib.error.HTTPError as error:
+                    # Some sites answer 408 to a share of requests whatever the interval; the next one opens
+                    if error.code != 408 or attempt == TIMEOUT_RETRIES:
+                        raise
+                    time.sleep(WAIT)
         except Exception as error:
             if not optional:
                 observations.request_failure(url, error)

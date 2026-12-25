@@ -1,9 +1,9 @@
-"""Build municipal_notices (notices/): tenders, proposals and subsidies on every municipality's website.
+"""Build municipal_notices (notices/): tenders, proposals and subsidies on every prefecture's and municipality's website.
 
 Run by shared/scripts/build-fdl.sh in notices/ (its main.py runs this).
 
 A full crawl (the default):
-1. Read the official sites of municipalities, designated cities and Tokyo's special wards from
+1. Read the official sites of prefectures, municipalities, designated cities and Tokyo's special wards from
    the official_sites dataset (OFFICIAL_SITES changes where it is read, for a local trial)
 2. Crawl them in parallel, one request every two seconds per website (municipalities/notices.py)
 3. List the pages to watch (the list pages found, by municipality and kind) as sources
@@ -13,8 +13,8 @@ A watch (SYNC_MODE=watch), every week:
 2. Open only the list pages in sources and add the notices that were not collected before
 A watch runs as a full crawl while no sources are published.
 
-Both keep the day a notice was first collected (first_seen_at) from the published table, then
-write build/*.parquet and build the tables with dbt.
+Both keep the day a notice was first collected (first_seen_at) from the published table, and the
+published notices they did not find, then write build/*.parquet and build the tables with dbt.
 
 NOTICES_CODES (space separated local government codes) limits the run, for a local trial.
 """
@@ -36,7 +36,7 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities.notices import (  # noqa: E402
-    CRAWL_COLUMNS, ISSUE_TYPES, NOTICE_COLUMNS, SOURCE_COLUMNS, Source, crawl, sources, watch, write_tables,
+    CRAWL_COLUMNS, ISSUE_TYPES, NOTICE_COLUMNS, SOURCE_COLUMNS, Source, crawl, kind_of, sources, watch, with_known, write_tables,
 )
 
 BUILD = Path("build")
@@ -46,7 +46,7 @@ OFFICIAL_SITES = os.environ.get(
 NOTICES_CATALOG = os.environ.get(
     "NOTICES_CATALOG", "ducklake:https://data.queria.io/datasets/queria/municipal_notices/metadata.db"
 )
-TYPES = ("municipality", "designated_city", "special_ward")
+TYPES = ("prefecture", "municipality", "designated_city", "special_ward")
 CODES = os.environ.get("NOTICES_CODES", "").split()
 
 
@@ -99,25 +99,58 @@ def published(table: str, columns: dict[str, str] | list[str]) -> list[list]:
             for r in rows if not CODES or r[0] in CODES]
 
 
-def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
-    """Crawl every website. first_seen_at and found_at stay as published for what was already known."""
+def still_collected(row: list) -> bool:
+    """A published row the rules of today would collect as the same kind (a PDF's title was read from its text)."""
     columns = list(NOTICE_COLUMNS)
-    kind, url, seen_at, first = (columns.index(c) for c in ("kind", "url", "crawled_at", "first_seen_at"))
-    first_seen = {(r[kind], r[url]): r[first] or r[seen_at] for r in published("notices", NOTICE_COLUMNS)}
-    found_at = {(r[1], r[2]): r[6] for r in published("sources", SOURCE_COLUMNS) if r[2]}
+    kind, page_type, title = (row[columns.index(c)] for c in ("kind", "page_type", "title"))
+    return page_type == "pdf" or kind_of(title)[0] == kind
+
+
+def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
+    """Crawl every website. first_seen_at and found_at stay as published for what was already known.
+
+    A published list page the crawl did not reach is kept with its notices (with_known)."""
+    columns = list(NOTICE_COLUMNS)
+    code, kind, url, page_url, seen_at, first = (
+        columns.index(c) for c in ("lg_code", "kind", "url", "page_url", "crawled_at", "first_seen_at")
+    )
+    old_notices = published("notices", NOTICE_COLUMNS)
+    for r in old_notices:
+        r[first] = r[first] or r[seen_at]
+    first_seen = {(r[kind], r[url]): r[first] for r in old_notices}
+    listed: dict[tuple[str, str, str], list[list]] = {}
+    for r in old_notices:
+        listed.setdefault((r[code], r[kind], r[page_url]), []).append(r)
+    old_pages: dict[str, list[list]] = {}
+    for r in published("sources", SOURCE_COLUMNS):
+        old_pages.setdefault(r[0], []).append(r)
+    dates = {(r[1], r[2]): r[6:8] for rows in old_pages.values() for r in rows if r[2]}
     targets = sites()
     notices, crawls, issues, pages = [], [], [], []
     with ThreadPoolExecutor(30) as pool:
         for i, c in enumerate(pool.map(lambda s: crawl(*s), targets), 1):
             notices += [[*astuple(n), today, first_seen.get((n.kind, n.url), today)] for n in c.notices]
             issues += [[*astuple(i), today] for i in c.issues]
-            pages += [[*astuple(s), found_at.get((s.kind, s.url), today) if s.url else "", today]
-                      for s in sources(c.lg_code, c.notices, c.error)]
+            found = sources(c.lg_code, c.notices, c.error)
+            reached = {(s.kind, s.url) for s in found}
+            for s in with_known(found, [Source(*r[:6]) for r in old_pages.get(c.lg_code, [])]):
+                known = (s.kind, s.url) not in reached
+                found_at, checked_at = dates.get((s.kind, s.url), [today, today])
+                pages.append([*astuple(s), found_at if s.url else "", checked_at if known else today])
+                if known:
+                    got = {(n.kind, n.url) for n in c.notices}
+                    notices += [r for r in listed.get((s.lg_code, s.kind, s.url), [])
+                                if r[url] != s.url and (r[kind], r[url]) not in got]
             s = c.summary()
             crawls.append([s[k] for k in CRAWL_COLUMNS[:-1]] + [today])
             if i % 50 == 0:
                 log.info("%d/%d municipalities", i, len(targets))
     log.info("%d notices from %d municipalities", len(notices), len(targets))
+    # A published notice the crawl did not find stays, with the day it was last seen: the page limit
+    # hides some from one crawl, and one taken off the website is still read with the next year's
+    crawled = {r[code] for r in crawls}
+    found = {(r[kind], r[url]) for r in notices}
+    notices += [r for r in old_notices if r[code] in crawled and (r[kind], r[url]) not in found and still_collected(r)]
     return notices, crawls, issues, pages
 
 

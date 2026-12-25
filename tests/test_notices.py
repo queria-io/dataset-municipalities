@@ -116,3 +116,61 @@ def test_a_watched_page_that_does_not_open_is_recorded(monkeypatch):
     source = notices.Source("262030", "proposal", "https://www.city.ayabe.lg.jp/category/p.html", "プロポーザル", 5, "ok")
     result = notices.watch("262030", [source], set())
     assert (result.new, [(s.notices, s.status) for s in result.sources]) == ([], [(0, "not_opened")])
+
+
+def test_a_known_page_the_crawl_missed_stays_a_source():
+    page = "https://www.city.ayabe.lg.jp/category/p.html"
+    previous = [
+        notices.Source("262030", "proposal", page, "プロポーザル", 5, "ok"),
+        notices.Source("262030", "subsidy", "https://www.city.ayabe.lg.jp/s.html", "補助金", 0, "not_opened"),
+        notices.Source("262030", "tender_notice", "", "", 0, "no_list_page"),
+    ]
+    rows = notices.with_known(notices.sources("262030", [], "top page not opened"), previous)
+    assert [(s.kind, s.url, s.status) for s in rows if s.url] == [("proposal", page, "ok")]
+    assert sorted(s.kind for s in rows if not s.url) == ["subsidy", "tender_notice", "tender_result"]
+
+
+def test_a_page_answered_with_408_is_asked_again(monkeypatch):
+    import io
+    import urllib.error
+
+    from municipalities import site
+
+    calls = []
+
+    class Response(io.BytesIO):
+        headers = __import__("email").message_from_string("content-type: text/html; charset=utf-8")
+
+        def geturl(self):
+            return "https://retry.example/a.html"
+
+    def opened(request, *, timeout, same_origin=False):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(request.full_url, 408, "", None, None)
+        return Response(b"<title>a</title>")
+
+    monkeypatch.setattr(site, "open_url", opened)
+    monkeypatch.setattr(site, "_robots", lambda origin: type("R", (), {"can_fetch": lambda self, a, u: True})())
+    monkeypatch.setattr(site, "WAIT", 0)
+    assert site.page("https://retry.example/a.html", html_only=True) == ("open", "https://retry.example/a.html", "<title>a</title>")
+    assert len(calls) == 2
+
+
+def test_a_section_page_that_links_to_a_notice_is_a_source():
+    section = "https://www.town.example.lg.jp/nyusatsu/index.html"
+    item = notices.Notice("999999", "tender_notice", "item", "庁舎清掃業務の一般競争入札", "https://www.town.example.lg.jp/nyusatsu/1.html",
+                          section, "", "", "", "tender_notice:一般競争入札")
+    entry = notices.Notice("999999", "subsidy", "item", "住宅改修補助金", "https://www.town.example.lg.jp/hojo.html",
+                           "https://www.town.example.lg.jp/hojo.html", "", "", "", "subsidy:補助金")
+    rows = notices.sources("999999", [item, entry])
+    assert [(s.kind, s.url, s.notices) for s in rows if s.url] == [("tender_notice", section, 1)]
+    assert "subsidy" in {s.kind for s in rows if not s.url}
+
+
+def test_the_site_name_is_not_the_title_wherever_it_stands():
+    assert notices.page_title("<title>さいたま市／入札</title>") == "入札"
+    assert notices.page_title("<title>補助金・助成 - 那須町公式ホームページ</title>") == "補助金・助成"
+    assert notices.page_title("<title>中央区ホームページ</title><h1>中央区</h1><h1>入札・契約情報</h1>") == "入札・契約情報"
+    assert notices.page_title("<title>鹿児島県 指宿市</title>") == "鹿児島県 指宿市"
+    assert notices.page_title("<title>住宅防犯対策補助金｜日野市公式ホームページ</title>") == "住宅防犯対策補助金"

@@ -22,6 +22,8 @@ from municipalities.site import anchors, get, get_bytes, host, origin, sitemap, 
 from municipalities.site import page as open_page
 
 MAX_PAGES = 300
+# A top page with this many links of its own site or fewer is a gate to the real top pages
+GATE_LINKS = 10
 MAX_DEPTH = 4
 
 TOPIC = re.compile(r"入札|契約|発注|プロポーザル|公募|企画提案|補助|助成|支援金|奨励金|給付金|交付金")
@@ -83,10 +85,23 @@ def kind_of(title: str) -> tuple[str, str]:
     return "other", ""
 
 
+# A part of a <title> that names the website, not the page ("さいたま市", "中央区ホームページ", "鹿児島県 指宿市")
+SITE_NAME = re.compile(
+    r"^(.{1,8}[都道府県]\s*)?.{1,10}[都道府県市区町村](役所|役場)?\s*(公式|の)?\s*"
+    r"(ホームページ|ウェブサイト|webサイト|サイト|ポータル|HP)?(へようこそ)?$", re.I
+)
+HEADING = re.compile(r"<h1[^>]*>(.*?)</h1>", re.I | re.S)
+
+
 def page_title(page: str) -> str:
-    """The title without the site name after a separator."""
+    """The title without the site name around a separator; the first heading when the title is only the site name."""
     m = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
-    return re.split(r"\s*[｜|／]\s*|\s+-\s+", text(m[1]))[0] if m else ""
+    parts = [p for p in re.split(r"\s*[｜|／]\s*|\s+[-–—]\s+", text(m[1])) if p] if m else []
+    named = [p for p in parts if not SITE_NAME.match(p)]
+    if named or not parts:
+        return named[0] if named else ""
+    headings = [h for h in (text(h) for h in HEADING.findall(page)) if h and not SITE_NAME.match(h)]
+    return headings[0] if headings else parts[0]
 
 
 def breadcrumb(page: str) -> str:
@@ -233,9 +248,10 @@ def top_directories(links: list[tuple[str, str]]) -> list[str]:
 
 def crawl(lg_code: str, top: str) -> Crawl:
     started = time.monotonic()
-    base, page = get(top, html_only=True)
+    status, base, page = open_page(top, html_only=True)
     if not page:
-        return Crawl(lg_code, top, 0, round(time.monotonic() - started), "top page not opened", [])
+        # The status tells a site that refuses the crawler from one that did not answer
+        return Crawl(lg_code, top, 0, round(time.monotonic() - started), f"top page not opened: {status}", [])
     own = host(base)
     links = [(u, t) for u, t in anchors(base, page) if host(u) == own]
     sections = list(dict.fromkeys(u for u, t in links if SECTION.search(t)))[:20]
@@ -246,17 +262,26 @@ def crawl(lg_code: str, top: str) -> Crawl:
         # A top page that names no section: the directories it links to
         for d in top_directories(links):
             entries += [u for u, t in anchors(*get(d, html_only=True)) if host(u) == own and TOPIC.search(t)]
+    if not entries and len(links) <= GATE_LINKS:
+        # A gate page (a choice between the residents' site and the tourists' one): the pages it links to
+        for g in list(dict.fromkeys(u for u, _ in links if not SKIP.search(u)))[:GATE_LINKS]:
+            inner = [(u, t) for u, t in anchors(*get(g, html_only=True)) if host(u) == own]
+            inner += [(u, t) for s in list(dict.fromkeys(u for u, t in inner if SECTION.search(t)))[:20]
+                      for u, t in anchors(*get(s, html_only=True)) if host(u) == own]
+            entries += [u for u, t in inner if TOPIC.search(t)]
     if not entries:
         entries = sitemap(origin(base), lambda u: bool(TOPIC_PATH.search(u)))[:50]
-    queue = list(dict.fromkeys((u, 0) for u in entries if not SKIP.search(u)))
-    seen, found, issues, fetched = {u for u, _ in queue}, [], [], 0
+    queue = list(dict.fromkeys((u, 0, "") for u in entries if not SKIP.search(u)))
+    seen, found, issues, fetched = {u for u, _, _ in queue}, [], [], 0
     while queue and fetched < MAX_PAGES:
-        url, depth = queue.pop(0)
+        url, depth, parent = queue.pop(0)
         final, page = get(url, html_only=True)
         fetched += 1
         if not page or host(final) != own or not in_section(page):
             continue
-        page_notices = notices(lg_code, final, page)
+        # A notice's own page keeps the page of the section that links to it: the page to watch for the next one
+        page_notices = [replace(n, page_url=parent) if parent and n.page_type == "item" else n
+                        for n in notices(lg_code, final, page)]
         found += page_notices
         if page_notices:
             issues += bad_dates(lg_code, final, text(page))
@@ -265,7 +290,7 @@ def crawl(lg_code: str, top: str) -> Crawl:
         for u, t in anchors(final, page):
             if u not in seen and host(u) == own and not SKIP.search(u) and follows(final, u, t):
                 seen.add(u)
-                queue.append((u, depth + 1))
+                queue.append((u, depth + 1, final))
     unique = list({(n.kind, n.url): n for n in found}.values())
     pdfs = [n for n in unique if n.page_type == "pdf"][:MAX_PDFS]
     unique = [n for n in unique if n.page_type != "pdf"] + [titled(n) for n in pdfs]
@@ -288,18 +313,32 @@ class Source:
 def sources(lg_code: str, found: list[Notice], error: str = "") -> list[Source]:
     """The list pages of a crawl by kind, and one row without a URL for each kind that has none.
 
-    A list page is a source for the kinds of its links, not for the kind of its own title."""
+    A list page is a source for the kinds of its links, not for the kind of its own title. A page
+    of the section that links to a notice's own page is a source too, however few it links to."""
     titles = {n.url: n.title for n in found if n.page_type == "list"}
     pages: dict[tuple[str, str], list[Notice]] = {}
     for n in found:
-        if n.page_type not in ("item", "list"):
+        if n.page_type not in ("item", "list") or (n.page_type == "item" and n.page_url != n.url):
             pages.setdefault((n.kind, n.page_url), []).append(n)
     listed = [
-        Source(lg_code, kind, url, titles.get(url) or rows[0].breadcrumb.split(" > ")[-1], len(rows), "ok")
+        Source(lg_code, kind, url, titles.get(url) or "", len(rows), "ok")
         for (kind, url), rows in pages.items()
     ]
     missing = sorted(COLLECTED - {s.kind for s in listed})
-    return listed + [Source(lg_code, kind, "", "", 0, error.replace(" ", "_") or "no_list_page") for kind in missing]
+    reason = error.split(":")[0].replace(" ", "_") or "no_list_page"
+    return listed + [Source(lg_code, kind, "", "", 0, reason) for kind in missing]
+
+
+def with_known(found: list[Source], previous: list[Source]) -> list[Source]:
+    """The sources of a crawl and the known pages it did not reach.
+
+    A page that held notices when it was last opened stays a source when a crawl misses it (the
+    top page did not open, the page limit was reached). The row without a URL of a kind goes
+    when a known page stands for it."""
+    reached = {(s.kind, s.url) for s in found}
+    kept = [s for s in previous if s.url and s.status == "ok" and (s.kind, s.url) not in reached]
+    kinds = {s.kind for s in kept}
+    return [s for s in found if s.url or s.kind not in kinds] + kept
 
 
 MAX_NEW_PAGES = 30
