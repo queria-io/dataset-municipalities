@@ -1,0 +1,22 @@
+# scripts/generate.py が書いたファイル
+name: "municipal_roadside_land_value"
+version: "1.0.0"
+profile: "municipal_roadside_land_value"
+model-paths: ["models"]
+macro-paths: ["../../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+# 市区町村ごとに読めるように、行グループを小さくする
+on-run-start:
+  - "CALL municipal_roadside_land_value.set_option('parquet_row_group_size', 4096)"
+vars:
+  public_names: true
+  standard_tables: ["ods.*"]
+models:
+  municipal_roadside_land_value:
+    +database: municipal_roadside_land_value
+    +materialized: table
+    ods:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

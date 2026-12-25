@@ -19,6 +19,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：加古川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
   en: |-
     The parcel number reference map of Kakogawa City is "Reiwa 8 Kakogawa City Parcel Number Reference Map (Land and House Map) Data" published by the city ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name is added from the oaza boundaries in the same package, and the format of lot numbers and coordinates is standardized. Of the zero-area contours inside parcel boundaries, those with fewer than 3 distinct vertices were removed, and the outer contour and area of each parcel were preserved. [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
 
@@ -29,6 +31,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Kakogawa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

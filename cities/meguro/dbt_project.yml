@@ -8,7 +8,7 @@ clean-targets: ["target", "dbt_packages"]
 vars:
   public_names: true
   standard_tables: ["ods.*"]
-  scoped_ods_items: [town_population]
+  scoped_ods_items: [town_population, roadside_land_value]
 models:
   meguro:
     +database: meguro

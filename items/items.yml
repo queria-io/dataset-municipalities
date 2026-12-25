@@ -9657,3 +9657,592 @@
       header_row: 1
       header: [実施日, 旧町名, 旧番地, 旧枝番1, 旧枝番2, 町名, 番, 号, 号枝]
       fields: {effective_date_text: 0, land_town: 1, land_number: 2, land_number_suffix: 3, land_number_second_suffix: 4, residential_town: 5, block_number: 6, residence_number: 7, residence_number_suffix: 8}
+
+- id: roadside_land_value
+  dataset: municipal_roadside_land_value
+  table: roadside_land_values
+  name: 固定資産税路線価
+  name_en: Fixed Asset Tax Roadside Land Values
+  kind: roadside_land_value
+  sources_only: true
+  column_descriptions: true
+  keywords: []
+  excludes: []
+  identifiers:
+    - local_government_code
+  column_types:
+    fiscal_year: INTEGER
+    price_survey_date: DATE
+    adjustment_date: DATE
+    price: BIGINT
+    is_land_readjustment: BOOLEAN
+  basis: 道路区間ごとの価格と線を共通の列にそろえ、価格を1㎡あたりの円に、線を世界測地系の経度・緯度の WKT にし
+  basis_en: arranged in common columns for the price and the line of each road section, with prices in yen per square meter and lines as WKT in longitude and latitude of the World Geodetic System
+  table_description: 自治体が固定資産税の土地の評価のために道路区間ごとに付けた、1㎡あたりの価格（固定資産税路線価）です。価格は価格調査基準日（price_survey_date）の地価公示価格の7割を目安に決められます。adjustment_date がある行は、その日までに地価が下がった区間の価格が下げられています。地価が上がった区間の価格は、価格調査基準日の水準のままです。自治体ごとに、公開されている最新の年度のファイルを収録します。
+  table_description_en: Prices per square meter that municipalities assign to each road section to assess land for the fixed asset tax (roadside land values). A price is set at about 70% of the official land price as of the price survey date (price_survey_date). In rows with an adjustment_date, the prices of sections where land prices fell by that date have been lowered. Prices of sections where land prices rose stay at the level of the price survey date. Each municipality contributes its latest published fiscal year.
+  topics:
+    - 固定資産税
+    - 路線価
+    - 地価
+  licenses:
+    - CC-BY-4.0
+  source_note: 東京都23区は東京都主税局の[令和6基準年度固定資産税路線価図データ](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017)（CC BY 4.0）、[町田市](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html)・[豊田市](https://data.bodik.jp/dataset/232114_rosenkazu)・[貝塚市](https://data.bodik.jp/dataset/272086_rosenkazu)は CC BY 4.0、[加古川市](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)は[市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)と CC BY 4.0、[宇都宮市](https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka)と[福山市](https://data.city.fukuyama.hiroshima.jp/dataset/street_value)はバージョンの表示がない CC BY のデータを使用します。Queria が列を統一し、東京都の千円単位の価格を円に換算し、平面直角座標系の線を経緯度に変換しました。旧日本測地系で配布されている宇都宮市と加古川市の線は、[国土地理院の座標変換パラメータ](https://www.gsi.go.jp/sokuchikijun/tky2jgd_download.html) TKY2JGD.par Ver.2.1.2 で世界測地系に変換しました。福山市は価格の無い線1本を除きました。福山市の価格は時点修正前の計算価格、町田市の価格は3年目の修正後の価格（ROSEN_K3）です。
+  source_note_en: The 23 wards of Tokyo use the [fiscal 2024 base year roadside land value map data](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017) of the Tokyo Metropolitan Government Bureau of Taxation (CC BY 4.0). [Machida](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html), [Toyota](https://data.bodik.jp/dataset/232114_rosenkazu) and [Kaizuka](https://data.bodik.jp/dataset/272086_rosenkazu) publish under CC BY 4.0, [Kakogawa](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) under [the city's terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d) and CC BY 4.0, and [Utsunomiya](https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka) and [Fukuyama](https://data.city.fukuyama.hiroshima.jp/dataset/street_value) under CC BY with no stated version. Queria unified the columns, converted Tokyo's prices from thousands of yen to yen, and converted lines in plane rectangular coordinates to longitude and latitude. Lines of Utsunomiya and Kakogawa, which are distributed on the old Japanese datum, were converted to the World Geodetic System with [the Geospatial Information Authority's conversion parameters](https://www.gsi.go.jp/sokuchikijun/tky2jgd_download.html), TKY2JGD.par Ver.2.1.2. One line of Fukuyama with no price was left out. Fukuyama's price is the calculated price before the adjustment, and Machida's is the price after the third-year adjustment (ROSEN_K3).
+  sources:
+    - lg_code: '131016'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（千代田）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/chiyoda.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '01'
+      sha256: aa5c4c1f54c62ad9c65a1110b50c7b38bc5effb69dd44226a9945a8d326b4df5
+      expected_rows: 3401
+    - lg_code: '131024'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（中央）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/chuuou.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '02'
+      sha256: 28dab00df4b2089989e04e946639403ffe0b248b1191de1ea41d795d49cba6f1
+      expected_rows: 4530
+    - lg_code: '131032'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（港）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/minato.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '03'
+      sha256: a287d706e8c0904958d0b3a5847c1231f12cf98b358dc05d3dba3aed83ee6770
+      expected_rows: 6354
+    - lg_code: '131041'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（新宿）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/shinjuku.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '04'
+      sha256: 021b6ab9cd5b983ffcc01a22b0506bcb03fdf7ef96b3b8ea74364f6725e86833
+      expected_rows: 8523
+    - lg_code: '131059'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（文京）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/bunkyo.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '05'
+      sha256: 32572546c896ba7264ccd7d055b015556196ee0e020641d587fcc8ac70000aba
+      expected_rows: 6097
+    - lg_code: '131067'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（台東）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/taitou.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '06'
+      sha256: 00a8e1d273e6e8a50880d6b2e88d77055f61f69b0f88808d3b1d1026ebf6cc41
+      expected_rows: 7088
+    - lg_code: '131075'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（墨田）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/sumida.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '07'
+      sha256: 0d435232793361ebe1e2b807e5758131cd318013251f2ed7100c0f2c795c7885
+      expected_rows: 6348
+    - lg_code: '131083'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（江東）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/koutou.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: 08
+      sha256: 5385f49c5d83b675568e347cf5c85e96611f0c586d327251562f641f508dc830
+      expected_rows: 7268
+    - lg_code: '131091'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（品川）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/shinagawa.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: 09
+      sha256: 11261529165f2a943d9152c6501e1dd48fbfbb1614fd8975aea0b1fe45644c58
+      expected_rows: 9464
+    - lg_code: '131105'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（目黒）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/meguro.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '10'
+      sha256: a6927d3f83fb79c19c0a3b2d037ddc9fe1d17a382728f25cd01b737958e72163
+      expected_rows: 7097
+    - lg_code: '131113'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（大田）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/oota.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '11'
+      sha256: f947e0274a76f03287a1bcdfb72282a9a5d71403e09c6ecccf5b6aa2303c706a
+      expected_rows: 19752
+    - lg_code: '131121'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（世田谷）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/setagaya.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '12'
+      sha256: 9ed015c7800476202dd069cf76aa186638f6799070e2d43d9a0c3cc7b808f589
+      expected_rows: 30649
+    - lg_code: '131130'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（渋谷）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/shibuya.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '13'
+      sha256: ad2864889537356e7937ce02bffa1c3c5df61057f54a5f1f47cf10cf062004e2
+      expected_rows: 7476
+    - lg_code: '131148'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（中野）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/nakano.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '14'
+      sha256: f8f8fac25c3879dea098b389f52de6f84b964c8cea0294c59ac174a02a4e2696
+      expected_rows: 11801
+    - lg_code: '131156'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（杉並）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/suginami.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '15'
+      sha256: dff63b34f6d96561e649ca2ebe6c6616e0fed85af9ab85d85de7eb2e3c815710
+      expected_rows: 17517
+    - lg_code: '131164'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（豊島）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/toshima.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '16'
+      sha256: f2cba92384b3d907c6fdce753b4f767a2e0b04580a8075970eefba0dbbc1167c
+      expected_rows: 9478
+    - lg_code: '131172'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（北）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/kita.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '17'
+      sha256: 87c78612927c9679f2a4aba202faf36cbd1b75be85432885b1688bdf6993d78f
+      expected_rows: 8643
+    - lg_code: '131181'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（荒川）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/arakawa.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '18'
+      sha256: e4c8ec1b9a3628603afd461b2ad155ae538acc3d91539f7a33ec35862cdc4161
+      expected_rows: 5752
+    - lg_code: '131199'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（板橋）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/itabashi.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '19'
+      sha256: 67a3b94447e551225e92fb44f94ee5bfc730705a614209d3ef19671feaf0a9ad
+      expected_rows: 16754
+    - lg_code: '131202'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（練馬）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/nerima.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '20'
+      sha256: a9b702590b0706fca956c5adaf737766be179e011c4903f90acdb1da2884839f
+      expected_rows: 25500
+    - lg_code: '131211'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（足立）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/adachi.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '21'
+      sha256: ca3d032f037537f6720ae43034df2d196d01300e2a4396134342593adce39c95
+      expected_rows: 25830
+    - lg_code: '131229'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（葛飾）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/katsushika.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '22'
+      sha256: 29aefa4bf83d946f831f1c61c1866c4e832c4cdcbecf00d58267a1605162e4c0
+      expected_rows: 19082
+    - lg_code: '131237'
+      title: 東京都23区 令和6基準年度固定資産税路線価図データ（江戸川）
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017
+      url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/rosenka/edogawa.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2024
+      price_survey_date: '2023-01-01'
+      crs: EPSG:4326
+      layers:
+        - member: _路線.geojson
+          price: Price
+          price_scale: 1000
+          road_number: Hyotaku
+          land_readjustment: KukakuS
+          publisher:
+            Jimusyo: '23'
+      sha256: 14448bdfe798bfb723faa67c19ab7c3213e0cbc923e5d6cb3eee772462a2ed5e
+      expected_rows: 23517
+    - lg_code: 092011
+      title: 宇都宮市 固定資産税路線価図（令和8年1月1日時点、通常版）
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka
+      url: https://catalog.city.utsunomiya.tochigi.jp/dataset/783617b9-ee9b-49a3-9a85-836b5e983f03/resource/54f770f0-ce30-4a64-a6a5-4a7df8a8fd8f/download/09201_-1.zip
+      format: ZIP
+      license: CC-BY
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      adjustment_date: '2025-07-01'
+      crs: EPSG:30169
+      tky2jgd_parameters: utsunomiya-tky2jgd.par
+      layers:
+        - &id001
+          member: ROSN_LIN.SHP
+          price: ROSEN_K
+          road_number: ROSEN_N
+      sha256: e584717f1ff453515ca60035349230b9669fbeed1cc4808171bfcb5ec9fd1a4e
+      expected_rows: 17891
+    - lg_code: 092011
+      title: 宇都宮市 固定資産税路線価図（令和8年1月1日時点、区画整理版）
+      page_url: https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka
+      url: https://catalog.city.utsunomiya.tochigi.jp/dataset/783617b9-ee9b-49a3-9a85-836b5e983f03/resource/5beab637-a11a-42e5-87ad-c6f4d875689d/download/09201_.zip
+      format: ZIP
+      license: CC-BY
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      adjustment_date: '2025-07-01'
+      crs: EPSG:30169
+      tky2jgd_parameters: utsunomiya-tky2jgd.par
+      layers:
+        - member: ROSN_LIN.SHP
+          price: ROSEN_K
+          road_number: ROSEN_N
+          land_readjustment: true
+      sha256: f0d841ef3616cf9bacf71add7b3fe0d0ebd95ac418a8628f15493b9801c7608c
+      expected_rows: 104
+    - lg_code: '132098'
+      title: 町田市 固定資産税路線価データ（2026年1月1日現在）
+      page_url: https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html
+      url: https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.files/rosenka.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      adjustment_date: '2025-07-01'
+      crs: EPSG:2451
+      layers:
+        - member: 既存_主要路線.shp
+          price: ROSEN_K3
+          road_number: ROSEN_NO
+          line_id: ID
+          line_id_prefix: main-
+        - member: 既存_その他路線.shp
+          price: ROSEN_K3
+          road_number: ROSEN_NO
+          line_id: ID
+          line_id_prefix: other-
+      sha256: b74e368612a52dfcb5eafa39e6d6b5a1983dbf68e80166f9cb2fcbb65cce418f
+      expected_rows: 17385
+    - lg_code: '232114'
+      title: 豊田市 固定資産税路線価図（令和8年度）
+      page_url: https://data.bodik.jp/dataset/232114_rosenkazu
+      url: https://data.bodik.jp/ja/dataset/bb50d882-54b7-41bb-81e4-7bce48cac5ef/resource/fc0381e7-bf5b-4420-a9f7-4a66b9835532/download/02_.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      crs: EPSG:6675
+      layers:
+        - member: /路線.shp
+          price: KAKAKU
+      sha256: 770f4753e5812f1d50ce0c441e1d473b102ebcc0373f13a9f086b2d7dfd49e50
+      expected_rows: 28469
+    - lg_code: '272086'
+      title: 貝塚市 固定資産税路線価図（令和8年度）
+      page_url: https://data.bodik.jp/dataset/272086_rosenkazu
+      url: https://data.bodik.jp/dataset/86254a9c-747c-433f-81f6-e4fef96e67be/resource/b863d83b-6eba-4ace-89b5-dc67e4926a52/download/rosenkazu.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      crs: EPSG:2448
+      layers:
+        - member: /路線.shp
+          price: 路線価
+          road_number: 路線番号
+      sha256: e213fba5bf456d3080cb7b057ebdabc8c8201cc15b27630b88adfddd8980b442
+      expected_rows: 5096
+    - lg_code: '282103'
+      title: 加古川市 地価マップデータ（令和8年度）
+      page_url: https://opendata-api-kakogawa.jp/ckan/dataset/landhouse
+      url: https://opendata-api-kakogawa.jp/ckan/dataset/23514c57-f4ff-489f-82e7-332dbcf97e76/resource/6e47f634-78b1-4ed6-aac8-388557bfcd5a/download/r8_land-price.zip
+      format: ZIP
+      license: CC-BY-4.0
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      adjustment_date: '2025-07-01'
+      crs: EPSG:30165
+      tky2jgd_parameters: kakogawa-tky2jgd.par
+      layers:
+        - *id001
+      sha256: 6878fcfc3392af693d1180ec27d21ce8fd759df067b1c205dda2c36fc4b026f8
+      expected_rows: 13703
+    - lg_code: '342076'
+      title: 福山市 固定資産税路線価等公開図（2026年度）
+      page_url: https://data.city.fukuyama.hiroshima.jp/dataset/street_value
+      url: https://data.city.fukuyama.hiroshima.jp/dataset/5cec6ccc-451d-4eb7-8578-9aee03788955/resource/01f62fe3-cb03-4838-b5e5-ddf085612584/download/.zip
+      format: ZIP
+      license: CC-BY
+      fiscal_year: 2026
+      price_survey_date: '2023-01-01'
+      crs: EPSG:6671
+      layers:
+        - member: /路線価.shp
+          price: 計算価格
+          road_number: 路線番号
+          line_id: OBJLGKID
+          skip_unpriced: true
+      sha256: 3c4ab1a3c1e7cf0ab43f91d270fafac6cee0bf34658a693351e850f6977fc423
+      expected_rows: 30720

@@ -1,0 +1,28 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_roadside_land_value
+title:
+  ja: 固定資産税路線価（全国集約）
+  en: Fixed Asset Tax Roadside Land Values (nationwide collection)
+description:
+  ja: |-
+    対象の市区町村が公開した「固定資産税路線価」を、道路区間ごとの価格と線を共通の列にそろえ、価格を1㎡あたりの円に、線を世界測地系の経度・緯度の WKT にし、1つのテーブルにまとめたデータセットです。各行に元のファイルと利用条件を記録します。
+
+    東京都23区は東京都主税局の[令和6基準年度固定資産税路線価図データ](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017)（CC BY 4.0）、[町田市](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html)・[豊田市](https://data.bodik.jp/dataset/232114_rosenkazu)・[貝塚市](https://data.bodik.jp/dataset/272086_rosenkazu)は CC BY 4.0、[加古川市](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)は[市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)と CC BY 4.0、[宇都宮市](https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka)と[福山市](https://data.city.fukuyama.hiroshima.jp/dataset/street_value)はバージョンの表示がない CC BY のデータを使用します。Queria が列を統一し、東京都の千円単位の価格を円に換算し、平面直角座標系の線を経緯度に変換しました。旧日本測地系で配布されている宇都宮市と加古川市の線は、[国土地理院の座標変換パラメータ](https://www.gsi.go.jp/sokuchikijun/tky2jgd_download.html) TKY2JGD.par Ver.2.1.2 で世界測地系に変換しました。福山市は価格の無い線1本を除きました。福山市の価格は時点修正前の計算価格、町田市の価格は3年目の修正後の価格（ROSEN_K3）です。
+  en: |-
+    This dataset combines the Fixed Asset Tax Roadside Land Values from the participating municipalities, arranged in common columns for the price and the line of each road section, with prices in yen per square meter and lines as WKT in longitude and latitude of the World Geodetic System. Each row records the source file and license.
+
+    The 23 wards of Tokyo use the [fiscal 2024 base year roadside land value map data](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017) of the Tokyo Metropolitan Government Bureau of Taxation (CC BY 4.0). [Machida](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html), [Toyota](https://data.bodik.jp/dataset/232114_rosenkazu) and [Kaizuka](https://data.bodik.jp/dataset/272086_rosenkazu) publish under CC BY 4.0, [Kakogawa](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) under [the city's terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d) and CC BY 4.0, and [Utsunomiya](https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka) and [Fukuyama](https://data.city.fukuyama.hiroshima.jp/dataset/street_value) under CC BY with no stated version. Queria unified the columns, converted Tokyo's prices from thousands of yen to yen, and converted lines in plane rectangular coordinates to longitude and latitude. Lines of Utsunomiya and Kakogawa, which are distributed on the old Japanese datum, were converted to the World Geodetic System with [the Geospatial Information Authority's conversion parameters](https://www.gsi.go.jp/sokuchikijun/tky2jgd_download.html), TKY2JGD.par Ver.2.1.2. One line of Fukuyama with no price was left out. Fukuyama's price is the calculated price before the adjustment, and Machida's is the price after the third-year adjustment (ROSEN_K3).
+topics:
+- 固定資産税
+- 路線価
+- 地価
+- オープンデータ
+- 固定資産税路線価
+language: ja
+licenses:
+- CC-BY-4.0
+schemas:
+- name: ods
+  title:
+    ja: 固定資産税路線価
+    en: Fixed Asset Tax Roadside Land Values
