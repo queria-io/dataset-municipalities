@@ -47,6 +47,11 @@ def _codes(value: str) -> frozenset[str]:
     return frozenset(c for c in candidates if c in _index()[1])
 
 
+def _municipalities(codes: frozenset[str]) -> set[str]:
+    """A prefecture in a municipality's column (such as cells shifted by one) names no other municipality."""
+    return {c for c in codes if not registry.is_prefecture(c)}
+
+
 def _file_code(url: str) -> str:
     # CKAN package slugs and the standard file names encode the issuing body.
     name = unquote(url.partition("?")[0].partition("#")[0].rsplit("/", 1)[-1])
@@ -105,24 +110,26 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
         def first(columns):
             return next((row[i].strip() for i in columns if i < len(row) and row[i].strip()), "")
 
+        # The publisher's own code settles the row, even when the name column holds a slip
+        # or the place of the facility.
+        ids = _codes(first(identifiers))
+        if ids == {code}:
+            return True
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
-        names = name_codes(first(publishers), pref)
-        ids = _codes(first(identifiers))
+        names = _municipalities(name_codes(first(publishers), pref))
         if not names and not publishers:
-            names = name_codes(first(legacy), pref)
+            names = _municipalities(name_codes(first(legacy), pref))
         if names and code not in names:
             return False
         if len(names) == 1:
             return True
         if ids:
-            return code in ids and len(ids) == 1
+            return False
         if names:
             return None
-        # A prefecture in the municipality's column (cells shifted by one) does not name another municipality
-        places = {c for c in name_codes(first(locations), pref) or _codes(first(location_ids))
-                  if not registry.is_prefecture(c)}
+        places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
         if places:
             return code in places and len(places) == 1
         return None
