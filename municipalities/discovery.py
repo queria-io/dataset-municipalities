@@ -23,15 +23,17 @@ Listed = dict[tuple[str, str], list[catalog.Package]]
 # every title ends with the publisher in 【】.
 # These are the catalogues in the initial inventory. The host aliases are the
 # public front ends of the same catalogues, not separate sources.
+# A SHIRASAGI catalogue without q searches for ":", which leaves out the datasets without a colon in
+# their text. They are listed by a character every dataset has: "." of the names of its files.
 PORTALS = (
     ("data.bodik.jp", "https://data.bodik.jp/api/3/action/package_search", "ckan", 500),
     ("www.harp.lg.jp", "https://www.harp.lg.jp/opendata/api/package_search?q=】", "shirasagi", 500),
     ("opendata.pref.saitama.lg.jp", "https://opendata.pref.saitama.lg.jp/ckan_api/package_search", "dataeye", 100),
-    ("opendata.pref.shizuoka.jp", "https://opendata.pref.shizuoka.jp/api/package_search", "shirasagi", 500),
-    ("opendata.pref.aomori.lg.jp", "https://opendata.pref.aomori.lg.jp/api/package_search", "shirasagi", 500),
+    ("opendata.pref.shizuoka.jp", "https://opendata.pref.shizuoka.jp/api/package_search?q=.", "shirasagi", 500),
+    ("opendata.pref.aomori.lg.jp", "https://opendata.pref.aomori.lg.jp/api/package_search?q=.", "shirasagi", 500),
     ("miyagi.dataeye.jp", "https://miyagi.dataeye.jp/ckan_api/package_search", "dataeye", 100),
     ("hiroshima-opendata.dataeye.jp", "https://hiroshima-opendata.dataeye.jp/ckan_api/package_search", "dataeye", 100),
-    ("opendata.pref.tokushima.lg.jp", "https://opendata.pref.tokushima.lg.jp/api/package_search", "shirasagi", 500),
+    ("opendata.pref.tokushima.lg.jp", "https://opendata.pref.tokushima.lg.jp/api/package_search?q=.", "shirasagi", 500),
     ("shimane-opendata.jp", "https://shimane-opendata.jp/ckan_api/package_search", "dataeye", 100),
     ("catalog.data.metro.tokyo.lg.jp", "https://catalog.data.metro.tokyo.lg.jp/api/3/action/package_search", "ckan", 500),
     ("yamaguchi-opendata.jp", "https://yamaguchi-opendata.jp/ckan/api/3/action/package_search", "ckan", 500),
@@ -137,6 +139,15 @@ def names_in(registry: list[dict], prefecture: str) -> dict[str, str]:
     return {name: next(iter(found)) for name, found in codes.items() if len(found) == 1}
 
 
+def publisher_code(names: dict[str, str], publisher: str) -> str | None:
+    """The municipality of a publisher: its name, or the name of one of its departments, <name>教育委員会."""
+    publisher = normalized(publisher)
+    if publisher in names:
+        return names[publisher]
+    name = max((name for name in names if name[-1:] in "市区町村" and publisher.startswith(name)), key=len, default="")
+    return names.get(name)
+
+
 def rows_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dict[str, str]):
     """Each catalogue row with the municipality code its publisher maps to."""
     for row in rows:
@@ -161,7 +172,7 @@ def rows_by_code(rows: list[dict], kind: str, codes: dict[str, str], names: dict
                 else:
                     code = names.get(normalized(organization.get("title") or ""))
             else:
-                code = names.get(normalized(organization.get("title") or ""))
+                code = publisher_code(names, organization.get("title") or "")
         if code and title:
             yield row, code, title
 

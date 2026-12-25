@@ -611,7 +611,8 @@ def dataeye_list(portal: str, organization: str) -> list[Package]:
 @functools.cache
 def _shirasagi_all(portal: str) -> tuple[dict, ...]:
     # One SHIRASAGI catalog holds many municipalities: read it once and keep each one's datasets
-    return tuple(shirasagi_search(portal, ""))
+    # "." is in the names of the files; an empty search finds only the datasets with a colon in their text
+    return tuple(shirasagi_search(portal, "."))
 
 
 def _files(links: list[tuple[str, str]]) -> dict[str, str]:
