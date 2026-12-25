@@ -76,7 +76,10 @@ def main() -> None:
     if not files:
         raise SystemExit("no files of bid results in municipal_notices")
     month = date.today().isoformat()[:7]
-    units = {code: version([f["url"] for f in rows], month) for code, rows in files.items()}
+    # Governments with fewer files first: ingest takes the results in this order, so one with
+    # thousands of files at the head would hold back the others
+    units = {code: version([f["url"] for f in rows], month)
+             for code, rows in sorted(files.items(), key=lambda item: len(item[1]))}
     with working_catalog("municipal_notice_files") as con:
         previous = kept(con)
 
