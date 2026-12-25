@@ -13,6 +13,7 @@ topics:
 columns:
 - name: local_government_code
   description: 全国地方公共団体コード（例：131148 は東京都中野区）
+  entity: city
 - name: town_name
   description: 自治体資料の町名・丁目（例：中野一丁目）
 - name: block_number

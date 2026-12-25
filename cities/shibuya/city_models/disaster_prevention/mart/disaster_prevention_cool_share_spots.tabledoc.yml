@@ -9,6 +9,7 @@ primary_key:
 columns:
 - name: local_government_code
   title: 全国地方公共団体コード
+  entity: city
 - name: source_id
   title: ID
 - name: facility_name

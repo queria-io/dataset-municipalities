@@ -18,6 +18,7 @@ topics:
 - 食品等営業許可・届出一覧
 columns:
 - name: 全国地方公共団体コード
+  entity: city
 - name: ID
 - name: 地方公共団体名
 - name: 施設名称
