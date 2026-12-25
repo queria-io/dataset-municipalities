@@ -18,6 +18,8 @@ topics:
 - 山梨県
 - 笛吹市
 language: ja
+spatial_coverage:
+- '192112'
 licenses:
 - CC-BY-4.0
 contributors:

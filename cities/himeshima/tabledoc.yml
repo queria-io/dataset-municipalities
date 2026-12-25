@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 姫島村
 language: ja
+spatial_coverage:
+- '443221'
 licenses:
 - CC-BY-4.0
 contributors:

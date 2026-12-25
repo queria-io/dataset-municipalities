@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 台東区
 language: ja
+spatial_coverage:
+- '131067'
 licenses:
 - CC-BY-4.0
 contributors:

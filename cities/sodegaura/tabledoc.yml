@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 袖ケ浦市
 language: ja
+spatial_coverage:
+- '122297'
 licenses:
 - CC-BY-4.0
 contributors:

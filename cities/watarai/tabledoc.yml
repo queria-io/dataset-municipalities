@@ -22,6 +22,8 @@ topics:
 - 三重県
 - 度会町
 language: ja
+spatial_coverage:
+- '244708'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

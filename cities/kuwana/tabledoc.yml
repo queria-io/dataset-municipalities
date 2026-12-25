@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 桑名市
 language: ja
+spatial_coverage:
+- '242055'
 licenses:
 - CC-BY-4.0
 contributors:

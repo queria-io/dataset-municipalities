@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 三重県
 language: ja
+spatial_coverage:
+- '240001'
 licenses:
 - CC-BY-4.0
 contributors:

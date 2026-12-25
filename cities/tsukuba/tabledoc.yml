@@ -31,6 +31,8 @@ topics:
 - 学校
 - 駐輪場
 language: ja
+spatial_coverage:
+- 082201
 licenses:
 - CC-BY-4.0
 contributors:
@@ -63,13 +65,19 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: city
-  title: 市の HP のオープンデータ
+  title:
+    ja: 市の HP のオープンデータ
+    en: Open data from the city website
   description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）
 - name: ckan
-  title: CKAN のアーカイブ
+  title:
+    ja: CKAN のアーカイブ
+    en: CKAN archive
   description: つくば市オープンデータカタログ（CKAN）から取ったテーブルです。CKAN は年 1 回ほどしか更新されないので、最新は市の HP から取った city と ods を見てください
 - name: ckan_ods
-  title: CKAN のアーカイブ（定義書の列名）
+  title:
+    ja: CKAN のアーカイブ（定義書の列名）
+    en: CKAN archive (column names of the specification)
   description: ckan のテーブルを、定義書どおりの列名・並びで並べたテーブルです
 - name: checks
   description:

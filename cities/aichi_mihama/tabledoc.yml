@@ -22,6 +22,8 @@ topics:
 - 愛知県
 - 美浜町
 language: ja
+spatial_coverage:
+- '234460'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

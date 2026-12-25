@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 木曽岬町
 language: ja
+spatial_coverage:
+- '243035'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - 学校給食献立情報
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

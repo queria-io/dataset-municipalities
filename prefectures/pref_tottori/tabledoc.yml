@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 鳥取県
 language: ja
+spatial_coverage:
+- '310000'
 licenses:
 - CC-BY-4.0
 contributors:

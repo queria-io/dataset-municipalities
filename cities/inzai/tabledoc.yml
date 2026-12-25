@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 印西市
 language: ja
+spatial_coverage:
+- '122319'
 licenses:
 - CC-BY-4.0
 contributors:

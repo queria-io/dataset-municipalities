@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - ゴミの分別方法一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

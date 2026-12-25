@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 松伏町
 language: ja
+spatial_coverage:
+- '114651'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

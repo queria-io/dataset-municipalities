@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 南足柄市
 language: ja
+spatial_coverage:
+- '142174'
 licenses:
 - CC-BY-4.0
 contributors:

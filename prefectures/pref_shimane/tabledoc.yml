@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 島根県
 language: ja
+spatial_coverage:
+- '320005'
 licenses:
 - CC-BY-4.0
 contributors:

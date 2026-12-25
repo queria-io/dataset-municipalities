@@ -18,6 +18,8 @@ topics:
 - 鹿児島県
 - 鹿児島市
 language: ja
+spatial_coverage:
+- '462012'
 licenses:
 - CC-BY-4.0
 contributors:

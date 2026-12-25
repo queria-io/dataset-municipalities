@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 飯田市
 language: ja
+spatial_coverage:
+- '202053'
 licenses:
 - CC-BY-4.0
 contributors:

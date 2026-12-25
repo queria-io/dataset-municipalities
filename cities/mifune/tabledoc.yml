@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 御船町
 language: ja
+spatial_coverage:
+- '434418'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 多良木町
 language: ja
+spatial_coverage:
+- '435058'
 licenses:
 - CC-BY-4.0
 contributors:

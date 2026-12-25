@@ -22,6 +22,8 @@ topics:
 - 佐賀県
 - 上峰町
 language: ja
+spatial_coverage:
+- '413453'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

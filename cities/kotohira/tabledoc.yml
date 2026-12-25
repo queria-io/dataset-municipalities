@@ -18,6 +18,8 @@ topics:
 - 香川県
 - 琴平町
 language: ja
+spatial_coverage:
+- '374032'
 licenses:
 - CC-BY-4.0
 contributors:

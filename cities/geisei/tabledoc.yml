@@ -22,6 +22,8 @@ topics:
 - 高知県
 - 芸西村
 language: ja
+spatial_coverage:
+- '393070'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

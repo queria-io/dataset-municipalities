@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 加美町
 language: ja
+spatial_coverage:
+- 044458
 licenses:
 - CC-BY-4.0
 contributors:

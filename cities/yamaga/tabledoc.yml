@@ -22,6 +22,8 @@ topics:
 - 熊本県
 - 山鹿市
 language: ja
+spatial_coverage:
+- '432083'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

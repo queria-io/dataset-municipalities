@@ -200,6 +200,7 @@ def theme(item: dict, table_doc: dict) -> None:
         ),
         "topics": [*topics(item), "オープンデータ", item["name"]],
         "language": "ja",
+        "spatial_coverage": ["JP"],
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
         "schemas": [ods_schema(lang(item["name"], item["name_en"]) if "basis" in item else None)],
     }
@@ -406,6 +407,7 @@ def city(m: dict, all_items: list[dict]) -> None:
         "description": summary,
         "topics": ["自治体標準オープンデータセット", "オープンデータ", *dict.fromkeys([m["prefecture"], m["name"]])],
         "language": "ja",
+        "spatial_coverage": [m["lg_code"]],
         "licenses": ["CC-BY-4.0"],
         "contributors": [{"id": "publisher", "title": m["name"], "roles": ["rightsHolder"]}],
     }

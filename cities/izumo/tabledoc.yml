@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 出雲市
 language: ja
+spatial_coverage:
+- '322032'
 licenses:
 - CC-BY-4.0
 contributors:

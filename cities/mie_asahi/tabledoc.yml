@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 朝日町
 language: ja
+spatial_coverage:
+- '243434'
 licenses:
 - CC-BY-4.0
 contributors:

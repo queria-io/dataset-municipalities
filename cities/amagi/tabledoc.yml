@@ -18,6 +18,8 @@ topics:
 - 鹿児島県
 - 天城町
 language: ja
+spatial_coverage:
+- '465313'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 京丹後市
 language: ja
+spatial_coverage:
+- '262129'
 licenses:
 - CC-BY-4.0
 contributors:

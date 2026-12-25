@@ -25,6 +25,8 @@ topics:
 - オープンデータ
 - 指定緊急避難場所一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

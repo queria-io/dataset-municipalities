@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 気仙沼市
 language: ja
+spatial_coverage:
+- '042056'
 licenses:
 - CC-BY-4.0
 contributors:

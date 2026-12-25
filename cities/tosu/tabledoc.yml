@@ -18,6 +18,8 @@ topics:
 - 佐賀県
 - 鳥栖市
 language: ja
+spatial_coverage:
+- '412031'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 南関町
 language: ja
+spatial_coverage:
+- '433675'
 licenses:
 - CC-BY-4.0
 contributors:

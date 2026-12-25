@@ -18,6 +18,8 @@ topics:
 - 山形県
 - 長井市
 language: ja
+spatial_coverage:
+- 062090
 licenses:
 - CC-BY-4.0
 contributors:

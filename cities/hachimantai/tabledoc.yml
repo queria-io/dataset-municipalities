@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 八幡平市
 language: ja
+spatial_coverage:
+- '032140'
 licenses:
 - CC-BY-4.0
 contributors:

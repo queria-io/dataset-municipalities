@@ -18,6 +18,8 @@ topics:
 - 青森県
 - 十和田市
 language: ja
+spatial_coverage:
+- '022063'
 licenses:
 - CC-BY-4.0
 contributors:

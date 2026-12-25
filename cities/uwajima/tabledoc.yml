@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 宇和島市
 language: ja
+spatial_coverage:
+- '382035'
 licenses:
 - CC-BY-4.0
 contributors:

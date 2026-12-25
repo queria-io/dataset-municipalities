@@ -22,6 +22,8 @@ topics:
 - 北海道
 - 小樽市
 language: ja
+spatial_coverage:
+- '012033'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

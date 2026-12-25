@@ -22,6 +22,8 @@ topics:
 - 山梨県
 - 昭和町
 language: ja
+spatial_coverage:
+- '193844'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

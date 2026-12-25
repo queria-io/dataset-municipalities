@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 清川村
 language: ja
+spatial_coverage:
+- '144029'
 licenses:
 - CC-BY-4.0
 contributors:

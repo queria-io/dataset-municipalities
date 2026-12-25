@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - 地域・年齢別人口
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

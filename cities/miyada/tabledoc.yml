@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 宮田村
 language: ja
+spatial_coverage:
+- '203882'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

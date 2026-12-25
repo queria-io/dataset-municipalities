@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - かすみがうら市
 language: ja
+spatial_coverage:
+- 082309
 licenses:
 - CC-BY-4.0
 contributors:

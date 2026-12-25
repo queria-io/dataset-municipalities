@@ -18,6 +18,8 @@ topics:
 - 沖縄県
 - 東村
 language: ja
+spatial_coverage:
+- '473031'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -26,6 +26,8 @@ topics:
 - 三重県
 - 亀山市
 language: ja
+spatial_coverage:
+- '242101'
 licenses:
 - CC-BY-4.0
 contributors:

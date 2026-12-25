@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 尾鷲市
 language: ja
+spatial_coverage:
+- '242098'
 licenses:
 - CC-BY-4.0
 contributors:

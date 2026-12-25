@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ポイ捨て過料処分の実績
+title:
+  ja: ポイ捨て過料処分の実績
+  en: Fines for littering
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ポイ捨て過料処分の実績」です。列の title は区が付けた列名です。
 sources:
 - arcgis

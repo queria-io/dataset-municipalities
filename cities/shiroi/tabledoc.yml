@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 白井市
 language: ja
+spatial_coverage:
+- '122327'
 licenses:
 - CC-BY-4.0
 contributors:

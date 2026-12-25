@@ -22,6 +22,8 @@ topics:
 - 三重県
 - 東員町
 language: ja
+spatial_coverage:
+- '243248'
 licenses:
 - CC-BY-4.0
 contributors:

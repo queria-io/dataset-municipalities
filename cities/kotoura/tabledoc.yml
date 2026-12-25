@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 琴浦町
 language: ja
+spatial_coverage:
+- '313718'
 licenses:
 - CC-BY-4.0
 contributors:

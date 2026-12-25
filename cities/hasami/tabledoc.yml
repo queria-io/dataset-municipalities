@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 波佐見町
 language: ja
+spatial_coverage:
+- '423238'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 志摩市
 language: ja
+spatial_coverage:
+- '242152'
 licenses:
 - CC-BY-4.0
 contributors:

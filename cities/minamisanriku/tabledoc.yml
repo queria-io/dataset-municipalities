@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 南三陸町
 language: ja
+spatial_coverage:
+- '046060'
 licenses:
 - CC-BY-4.0
 contributors:

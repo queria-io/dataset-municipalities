@@ -18,6 +18,8 @@ topics:
 - 愛知県
 - 西尾市
 language: ja
+spatial_coverage:
+- '232131'
 licenses:
 - CC-BY-4.0
 contributors:

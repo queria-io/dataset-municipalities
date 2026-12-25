@@ -22,6 +22,8 @@ topics:
 - 秋田県
 - 鹿角市
 language: ja
+spatial_coverage:
+- 052094
 licenses:
 - CC-BY-4.0
 contributors:

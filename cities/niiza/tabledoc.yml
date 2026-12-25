@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 新座市
 language: ja
+spatial_coverage:
+- '112305'
 licenses:
 - CC-BY-4.0
 contributors:

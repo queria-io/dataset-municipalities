@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 島牧村
 language: ja
+spatial_coverage:
+- 013919
 licenses:
 - CC-BY-4.0
 contributors:

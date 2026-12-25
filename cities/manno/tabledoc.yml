@@ -18,6 +18,8 @@ topics:
 - 香川県
 - まんのう町
 language: ja
+spatial_coverage:
+- '374067'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 熊谷市
 language: ja
+spatial_coverage:
+- '112020'
 licenses:
 - CC-BY-4.0
 contributors:

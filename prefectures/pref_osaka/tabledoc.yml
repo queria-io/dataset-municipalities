@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 大阪府
 language: ja
+spatial_coverage:
+- '270008'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 津奈木町
 language: ja
+spatial_coverage:
+- '434841'
 licenses:
 - CC-BY-4.0
 contributors:

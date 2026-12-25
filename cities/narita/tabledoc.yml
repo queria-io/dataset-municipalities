@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 成田市
 language: ja
+spatial_coverage:
+- '122114'
 licenses:
 - CC-BY-4.0
 contributors:

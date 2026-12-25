@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 江東区
 language: ja
+spatial_coverage:
+- '131083'
 licenses:
 - CC-BY-4.0
 contributors:

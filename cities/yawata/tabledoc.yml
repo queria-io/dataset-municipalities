@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 八幡市
 language: ja
+spatial_coverage:
+- '262102'
 licenses:
 - CC-BY-4.0
 contributors:

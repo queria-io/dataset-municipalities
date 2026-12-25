@@ -22,4 +22,6 @@ sources:
 update_frequency: quarterly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population

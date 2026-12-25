@@ -22,6 +22,8 @@ topics:
 - 群馬県
 - 東吾妻町
 language: ja
+spatial_coverage:
+- '104299'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

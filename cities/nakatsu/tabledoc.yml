@@ -22,6 +22,8 @@ topics:
 - 大分県
 - 中津市
 language: ja
+spatial_coverage:
+- '442038'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

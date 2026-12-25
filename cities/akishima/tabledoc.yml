@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 昭島市
 language: ja
+spatial_coverage:
+- '132071'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 広島県
 language: ja
+spatial_coverage:
+- '340006'
 licenses:
 - CC-BY-4.0
 contributors:

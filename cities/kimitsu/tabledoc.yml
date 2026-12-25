@@ -26,6 +26,8 @@ topics:
 - 千葉県
 - 君津市
 language: ja
+spatial_coverage:
+- '122254'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

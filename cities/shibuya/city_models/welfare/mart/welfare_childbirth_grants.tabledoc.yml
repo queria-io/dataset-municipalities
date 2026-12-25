@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ハッピーマザー出産助成金支給件数・支給額
+title:
+  ja: ハッピーマザー出産助成金支給件数・支給額
+  en: 'Happy Mother childbirth grants: number and amount paid'
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ハッピーマザー出産助成金支給件数・支給額」です。列の title は区が付けた列名です。
 sources:
 - arcgis

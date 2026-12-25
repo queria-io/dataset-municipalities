@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 天草市
 language: ja
+spatial_coverage:
+- '432156'
 licenses:
 - CC-BY-4.0
 contributors:

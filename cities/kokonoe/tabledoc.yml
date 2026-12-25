@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 九重町
 language: ja
+spatial_coverage:
+- '444618'
 licenses:
 - CC-BY-4.0
 contributors:

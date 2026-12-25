@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 吉田町
 language: ja
+spatial_coverage:
+- '224243'
 licenses:
 - CC-BY-4.0
 contributors:

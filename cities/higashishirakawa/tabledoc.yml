@@ -18,6 +18,8 @@ topics:
 - 岐阜県
 - 東白川村
 language: ja
+spatial_coverage:
+- '215074'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 荒川区
 language: ja
+spatial_coverage:
+- '131181'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

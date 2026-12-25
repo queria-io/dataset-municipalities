@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 中能登町
 language: ja
+spatial_coverage:
+- '174076'
 licenses:
 - CC-BY-4.0
 contributors:

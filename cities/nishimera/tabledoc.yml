@@ -22,6 +22,8 @@ topics:
 - 宮崎県
 - 西米良村
 language: ja
+spatial_coverage:
+- '454036'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

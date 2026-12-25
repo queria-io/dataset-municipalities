@@ -18,6 +18,8 @@ topics:
 - 滋賀県
 - 野洲市
 language: ja
+spatial_coverage:
+- '252107'
 licenses:
 - CC-BY-4.0
 contributors:

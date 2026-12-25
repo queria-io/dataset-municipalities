@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 香取市
 language: ja
+spatial_coverage:
+- '122360'
 licenses:
 - CC-BY-4.0
 contributors:

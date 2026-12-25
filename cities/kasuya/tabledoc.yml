@@ -18,6 +18,8 @@ topics:
 - 福岡県
 - 粕屋町
 language: ja
+spatial_coverage:
+- '403491'
 licenses:
 - CC-BY-4.0
 contributors:

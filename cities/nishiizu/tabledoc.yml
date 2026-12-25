@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 西伊豆町
 language: ja
+spatial_coverage:
+- '223069'
 licenses:
 - CC-BY-4.0
 contributors:

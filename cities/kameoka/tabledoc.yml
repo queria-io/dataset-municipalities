@@ -22,6 +22,8 @@ topics:
 - 京都府
 - 亀岡市
 language: ja
+spatial_coverage:
+- '262064'
 licenses:
 - CC-BY-4.0
 contributors:

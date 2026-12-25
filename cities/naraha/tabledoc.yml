@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 楢葉町
 language: ja
+spatial_coverage:
+- '075426'
 licenses:
 - CC-BY-4.0
 contributors:

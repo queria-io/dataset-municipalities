@@ -22,6 +22,8 @@ topics:
 - 香川県
 - さぬき市
 language: ja
+spatial_coverage:
+- '372064'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

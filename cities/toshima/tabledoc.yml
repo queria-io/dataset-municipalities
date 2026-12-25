@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 豊島区
 language: ja
+spatial_coverage:
+- '131164'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

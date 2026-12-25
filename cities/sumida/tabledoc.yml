@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 墨田区
 language: ja
+spatial_coverage:
+- '131075'
 licenses:
 - CC-BY-4.0
 contributors:

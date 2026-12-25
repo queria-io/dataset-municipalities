@@ -26,6 +26,8 @@ topics:
 - 大阪府
 - 泉南市
 language: ja
+spatial_coverage:
+- '272281'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

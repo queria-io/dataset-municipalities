@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 東大阪市
 language: ja
+spatial_coverage:
+- '272272'
 licenses:
 - CC-BY-4.0
 contributors:

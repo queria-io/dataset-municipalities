@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 氷川町
 language: ja
+spatial_coverage:
+- '434680'
 licenses:
 - CC-BY-4.0
 contributors:

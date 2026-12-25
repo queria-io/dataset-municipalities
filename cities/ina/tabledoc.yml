@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 伊那市
 language: ja
+spatial_coverage:
+- '202096'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 島本町
 language: ja
+spatial_coverage:
+- '273015'
 licenses:
 - CC-BY-4.0
 contributors:

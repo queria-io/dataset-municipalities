@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 滋賀県
 language: ja
+spatial_coverage:
+- '250007'
 licenses:
 - CC-BY-4.0
 contributors:

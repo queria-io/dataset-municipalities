@@ -18,6 +18,8 @@ topics:
 - 山形県
 - 山形市
 language: ja
+spatial_coverage:
+- '062014'
 licenses:
 - CC-BY-4.0
 contributors:

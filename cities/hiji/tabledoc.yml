@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 日出町
 language: ja
+spatial_coverage:
+- '443417'
 licenses:
 - CC-BY-4.0
 contributors:

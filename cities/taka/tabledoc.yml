@@ -22,6 +22,8 @@ topics:
 - 兵庫県
 - 多可町
 language: ja
+spatial_coverage:
+- '283657'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

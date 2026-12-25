@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 原村
 language: ja
+spatial_coverage:
+- '203637'
 licenses:
 - CC-BY-4.0
 contributors:

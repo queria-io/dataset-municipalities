@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 消防水利施設一覧（標準形式）（CKAN のアーカイブ）
+title:
+  ja: つくば市 消防水利施設一覧（標準形式）（CKAN のアーカイブ）
+  en: Tsukuba City fire hydrants and water sources (standard format, CKAN archive)
 description: |-
   CKAN（つくば市オープンデータカタログ）から取った表のアーカイブです。最新は ods の同じ名前の表を見てください。
 

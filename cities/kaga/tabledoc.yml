@@ -22,6 +22,8 @@ topics:
 - 石川県
 - 加賀市
 language: ja
+spatial_coverage:
+- '172065'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

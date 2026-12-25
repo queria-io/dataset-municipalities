@@ -22,6 +22,8 @@ topics:
 - 山口県
 - 宇部市
 language: ja
+spatial_coverage:
+- '352021'
 licenses:
 - CC-BY-4.0
 contributors:

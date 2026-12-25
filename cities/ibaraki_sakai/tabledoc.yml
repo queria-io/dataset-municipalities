@@ -26,6 +26,8 @@ topics:
 - 茨城県
 - 境町
 language: ja
+spatial_coverage:
+- 085464
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

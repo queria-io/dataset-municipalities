@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 伊方町
 language: ja
+spatial_coverage:
+- '384429'
 licenses:
 - CC-BY-4.0
 contributors:

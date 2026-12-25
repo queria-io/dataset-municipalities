@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 多摩市
 language: ja
+spatial_coverage:
+- '132241'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

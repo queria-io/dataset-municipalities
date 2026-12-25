@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 船橋市
 language: ja
+spatial_coverage:
+- '122041'
 licenses:
 - CC-BY-4.0
 contributors:

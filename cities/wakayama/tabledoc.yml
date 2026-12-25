@@ -22,6 +22,8 @@ topics:
 - 和歌山県
 - 和歌山市
 language: ja
+spatial_coverage:
+- '302015'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

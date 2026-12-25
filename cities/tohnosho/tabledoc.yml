@@ -22,6 +22,8 @@ topics:
 - 千葉県
 - 東庄町
 language: ja
+spatial_coverage:
+- '123498'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

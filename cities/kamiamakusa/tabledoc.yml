@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 上天草市
 language: ja
+spatial_coverage:
+- '432121'
 licenses:
 - CC-BY-4.0
 contributors:

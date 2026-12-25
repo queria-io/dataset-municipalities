@@ -18,6 +18,8 @@ topics:
 - 佐賀県
 - 玄海町
 language: ja
+spatial_coverage:
+- '413879'
 licenses:
 - CC-BY-4.0
 contributors:

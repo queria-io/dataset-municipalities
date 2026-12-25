@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 山口市
 language: ja
+spatial_coverage:
+- '352039'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 栃木県
 - 益子町
 language: ja
+spatial_coverage:
+- 093424
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

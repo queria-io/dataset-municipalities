@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - オープンデータ一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

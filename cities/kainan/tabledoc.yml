@@ -18,6 +18,8 @@ topics:
 - 和歌山県
 - 海南市
 language: ja
+spatial_coverage:
+- '302023'
 licenses:
 - CC-BY-4.0
 contributors:

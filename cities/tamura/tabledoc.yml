@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 田村市
 language: ja
+spatial_coverage:
+- '072117'
 licenses:
 - CC-BY-4.0
 contributors:

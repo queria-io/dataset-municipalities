@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 羽生市
 language: ja
+spatial_coverage:
+- '112160'
 licenses:
 - CC-BY-4.0
 contributors:

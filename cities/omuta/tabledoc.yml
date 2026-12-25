@@ -30,6 +30,8 @@ topics:
 - 福岡県
 - 大牟田市
 language: ja
+spatial_coverage:
+- '402028'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

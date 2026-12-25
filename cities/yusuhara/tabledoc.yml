@@ -18,6 +18,8 @@ topics:
 - 高知県
 - 檮原町
 language: ja
+spatial_coverage:
+- '394050'
 licenses:
 - CC-BY-4.0
 contributors:

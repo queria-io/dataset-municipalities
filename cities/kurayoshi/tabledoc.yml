@@ -22,6 +22,8 @@ topics:
 - 鳥取県
 - 倉吉市
 language: ja
+spatial_coverage:
+- '312037'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

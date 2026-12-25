@@ -22,6 +22,8 @@ topics:
 - 茨城県
 - ひたちなか市
 language: ja
+spatial_coverage:
+- 082210
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

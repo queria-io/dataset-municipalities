@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 横瀬町
 language: ja
+spatial_coverage:
+- '113611'
 licenses:
 - CC-BY-4.0
 contributors:

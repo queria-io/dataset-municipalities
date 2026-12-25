@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 笠間市
 language: ja
+spatial_coverage:
+- 082163
 licenses:
 - CC-BY-4.0
 contributors:

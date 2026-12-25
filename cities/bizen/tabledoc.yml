@@ -22,6 +22,8 @@ topics:
 - 岡山県
 - 備前市
 language: ja
+spatial_coverage:
+- '332119'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

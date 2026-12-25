@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 若狭町
 language: ja
+spatial_coverage:
+- '185019'
 licenses:
 - CC-BY-4.0
 contributors:

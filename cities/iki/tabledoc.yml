@@ -18,6 +18,8 @@ topics:
 - 長崎県
 - 壱岐市
 language: ja
+spatial_coverage:
+- '422100'
 licenses:
 - CC-BY-4.0
 contributors:

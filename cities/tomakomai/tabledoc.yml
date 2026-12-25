@@ -26,6 +26,8 @@ topics:
 - 北海道
 - 苫小牧市
 language: ja
+spatial_coverage:
+- '012131'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

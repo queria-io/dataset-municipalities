@@ -22,6 +22,8 @@ topics:
 - 宮崎県
 - 都農町
 language: ja
+spatial_coverage:
+- '454061'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

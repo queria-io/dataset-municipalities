@@ -22,6 +22,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town from the resident register, from the end of March 2012, at the point nearest to January 1 of each year and at the latest point. The sources are "Population by Town", "Population by Town (past end of March)" and "Resident Register Population" of the Utsunomiya City Open Data Catalog, used under [CC BY](https://opendefinition.org/licenses/cc-by/) and processed by Queria.

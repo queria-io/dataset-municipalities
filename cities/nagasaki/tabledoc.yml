@@ -26,6 +26,8 @@ topics:
 - 長崎県
 - 長崎市
 language: ja
+spatial_coverage:
+- '422011'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

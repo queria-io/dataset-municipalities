@@ -17,6 +17,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by town and chome (resident register) at the end of December of each year from 2001 and at the latest month end of the latest year. Up to 2008 it has town rows, and from 2009 it also has the total rows of the city, wards, main wards, and branch offices. The population by age group is in 5-year groups up to 2011 and in 1-year groups from 2012. The source is "Population based on the Basic Resident Register (by town and age)" of Kobe City, used under the Kobe City website terms of use (commercial use allowed, compatible with CC BY 4.0) and processed by Queria.

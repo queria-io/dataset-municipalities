@@ -22,6 +22,8 @@ topics:
 - 香川県
 - 善通寺市
 language: ja
+spatial_coverage:
+- '372048'
 licenses:
 - CC-BY-4.0
 contributors:

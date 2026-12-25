@@ -22,6 +22,8 @@ topics:
 - 熊本県
 - 玉名市
 language: ja
+spatial_coverage:
+- '432067'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

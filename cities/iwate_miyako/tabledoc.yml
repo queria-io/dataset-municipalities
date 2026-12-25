@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 宮古市
 language: ja
+spatial_coverage:
+- '032026'
 licenses:
 - CC-BY-4.0
 contributors:

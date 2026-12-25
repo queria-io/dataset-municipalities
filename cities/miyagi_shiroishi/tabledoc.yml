@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 白石市
 language: ja
+spatial_coverage:
+- '042064'
 licenses:
 - CC-BY-4.0
 contributors:

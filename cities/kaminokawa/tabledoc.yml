@@ -18,6 +18,8 @@ topics:
 - 栃木県
 - 上三川町
 language: ja
+spatial_coverage:
+- 093017
 licenses:
 - CC-BY-4.0
 contributors:

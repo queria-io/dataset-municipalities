@@ -26,6 +26,8 @@ topics:
 - 北海道
 - 幕別町
 language: ja
+spatial_coverage:
+- 016438
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

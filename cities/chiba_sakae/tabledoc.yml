@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 栄町
 language: ja
+spatial_coverage:
+- '123293'
 licenses:
 - CC-BY-4.0
 contributors:

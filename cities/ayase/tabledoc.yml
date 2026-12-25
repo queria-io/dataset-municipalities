@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 綾瀬市
 language: ja
+spatial_coverage:
+- '142182'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 玖珠町
 language: ja
+spatial_coverage:
+- '444626'
 licenses:
 - CC-BY-4.0
 contributors:

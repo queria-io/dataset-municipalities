@@ -22,6 +22,8 @@ topics:
 - 長野県
 - 須坂市
 language: ja
+spatial_coverage:
+- '202070'
 licenses:
 - CC-BY-4.0
 contributors:

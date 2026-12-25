@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 岡山県
 language: ja
+spatial_coverage:
+- '330001'
 licenses:
 - CC-BY-4.0
 contributors:

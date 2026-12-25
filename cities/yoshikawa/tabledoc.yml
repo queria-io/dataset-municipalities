@@ -22,6 +22,8 @@ topics:
 - 埼玉県
 - 吉川市
 language: ja
+spatial_coverage:
+- '112437'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

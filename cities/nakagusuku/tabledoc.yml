@@ -18,6 +18,8 @@ topics:
 - 沖縄県
 - 中城村
 language: ja
+spatial_coverage:
+- '473286'
 licenses:
 - CC-BY-4.0
 contributors:

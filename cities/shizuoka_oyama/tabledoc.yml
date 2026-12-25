@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 小山町
 language: ja
+spatial_coverage:
+- '223441'
 licenses:
 - CC-BY-4.0
 contributors:

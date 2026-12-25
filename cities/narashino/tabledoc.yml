@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 習志野市
 language: ja
+spatial_coverage:
+- '122165'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 蓮田市
 language: ja
+spatial_coverage:
+- '112381'
 licenses:
 - CC-BY-4.0
 contributors:

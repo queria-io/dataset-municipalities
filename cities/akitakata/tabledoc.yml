@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 安芸高田市
 language: ja
+spatial_coverage:
+- '342149'
 licenses:
 - CC-BY-4.0
 contributors:

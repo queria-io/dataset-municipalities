@@ -18,6 +18,8 @@ topics:
 - 大分県
 - 豊後高田市
 language: ja
+spatial_coverage:
+- '442097'
 licenses:
 - CC-BY-4.0
 contributors:

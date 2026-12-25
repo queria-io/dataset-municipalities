@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 南小国町
 language: ja
+spatial_coverage:
+- '434230'
 licenses:
 - CC-BY-4.0
 contributors:

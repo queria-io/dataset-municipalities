@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 更別村
 language: ja
+spatial_coverage:
+- 016390
 licenses:
 - CC-BY-4.0
 contributors:

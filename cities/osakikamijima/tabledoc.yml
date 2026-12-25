@@ -18,6 +18,8 @@ topics:
 - 広島県
 - 大崎上島町
 language: ja
+spatial_coverage:
+- '344311'
 licenses:
 - CC-BY-4.0
 contributors:

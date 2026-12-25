@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - 牛久市
 language: ja
+spatial_coverage:
+- 082198
 licenses:
 - CC-BY-4.0
 contributors:

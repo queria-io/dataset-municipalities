@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 相良村
 language: ja
+spatial_coverage:
+- '435104'
 licenses:
 - CC-BY-4.0
 contributors:

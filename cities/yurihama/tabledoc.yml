@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 湯梨浜町
 language: ja
+spatial_coverage:
+- '313700'
 licenses:
 - CC-BY-4.0
 contributors:

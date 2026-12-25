@@ -22,6 +22,8 @@ topics:
 - 徳島県
 - 三好市
 language: ja
+spatial_coverage:
+- '362085'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

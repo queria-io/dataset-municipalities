@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 葛飾区
 language: ja
+spatial_coverage:
+- '131229'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 茨城県
 - つくばみらい市
 language: ja
+spatial_coverage:
+- 082350
 licenses:
 - CC-BY-4.0
 contributors:

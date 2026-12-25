@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 荒尾市
 language: ja
+spatial_coverage:
+- '432041'
 licenses:
 - CC-BY-4.0
 contributors:

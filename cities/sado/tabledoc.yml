@@ -18,6 +18,8 @@ topics:
 - 新潟県
 - 佐渡市
 language: ja
+spatial_coverage:
+- '152242'
 licenses:
 - CC-BY-4.0
 contributors:

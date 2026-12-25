@@ -18,6 +18,8 @@ topics:
 - 埼玉県
 - 蕨市
 language: ja
+spatial_coverage:
+- '112232'
 licenses:
 - CC-BY-4.0
 contributors:

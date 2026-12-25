@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 大山町
 language: ja
+spatial_coverage:
+- '313866'
 licenses:
 - CC-BY-4.0
 contributors:

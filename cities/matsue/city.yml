@@ -15,6 +15,8 @@ licenses:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex by town, and the population by town and five-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are the tables of households and population by town and of population by town and five-year age group in the Matsue City statistics database, used under the Creative Commons Attribution 2.1 Japan license (CC BY 2.1 JP) and processed by Queria.

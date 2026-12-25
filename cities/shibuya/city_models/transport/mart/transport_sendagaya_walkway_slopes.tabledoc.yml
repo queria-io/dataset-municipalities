@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 千駄ヶ谷駅周辺の歩行路と勾配
+title:
+  ja: 千駄ヶ谷駅周辺の歩行路と勾配
+  en: Walking paths and slopes around Sendagaya Station
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「千駄ヶ谷駅周辺の歩行路と勾配」です。列の title は区が付けた列名です。
 sources:
 - arcgis

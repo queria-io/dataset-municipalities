@@ -22,6 +22,8 @@ topics:
 - 静岡県
 - 長泉町
 language: ja
+spatial_coverage:
+- '223425'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

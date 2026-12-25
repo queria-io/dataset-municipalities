@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 座間市
 language: ja
+spatial_coverage:
+- '142166'
 licenses:
 - CC-BY-4.0
 contributors:

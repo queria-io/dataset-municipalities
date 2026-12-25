@@ -18,6 +18,8 @@ topics:
 - 青森県
 - 八戸市
 language: ja
+spatial_coverage:
+- 022039
 licenses:
 - CC-BY-4.0
 contributors:

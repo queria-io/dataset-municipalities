@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 守口市
 language: ja
+spatial_coverage:
+- '272094'
 licenses:
 - CC-BY-4.0
 contributors:

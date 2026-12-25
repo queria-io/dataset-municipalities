@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 流山市
 language: ja
+spatial_coverage:
+- '122203'
 licenses:
 - CC-BY-4.0
 contributors:

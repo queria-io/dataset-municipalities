@@ -18,6 +18,8 @@ topics:
 - 宮城県
 - 角田市
 language: ja
+spatial_coverage:
+- 042081
 licenses:
 - CC-BY-4.0
 contributors:

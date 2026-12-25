@@ -18,6 +18,8 @@ topics:
 - 石川県
 - 能美市
 language: ja
+spatial_coverage:
+- '172111'
 licenses:
 - CC-BY-4.0
 contributors:

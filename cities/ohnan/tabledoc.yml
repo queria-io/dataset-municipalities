@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 邑南町
 language: ja
+spatial_coverage:
+- '324493'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 三重県
 - 四日市市
 language: ja
+spatial_coverage:
+- '242021'
 licenses:
 - CC-BY-4.0
 contributors:

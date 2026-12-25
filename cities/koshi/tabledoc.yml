@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 合志市
 language: ja
+spatial_coverage:
+- '432164'
 licenses:
 - CC-BY-4.0
 contributors:

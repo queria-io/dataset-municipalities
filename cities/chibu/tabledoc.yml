@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 知夫村
 language: ja
+spatial_coverage:
+- '325279'
 licenses:
 - CC-BY-4.0
 contributors:

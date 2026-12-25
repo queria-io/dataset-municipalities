@@ -18,6 +18,8 @@ topics:
 - 秋田県
 - 横手市
 language: ja
+spatial_coverage:
+- '052035'
 licenses:
 - CC-BY-4.0
 contributors:

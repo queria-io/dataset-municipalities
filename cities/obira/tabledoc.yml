@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 小平町
 language: ja
+spatial_coverage:
+- 014826
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 岐阜県
 - 高山市
 language: ja
+spatial_coverage:
+- '212032'
 licenses:
 - CC-BY-4.0
 contributors:

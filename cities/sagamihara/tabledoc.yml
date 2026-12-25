@@ -22,6 +22,8 @@ topics:
 - 神奈川県
 - 相模原市
 language: ja
+spatial_coverage:
+- '141500'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

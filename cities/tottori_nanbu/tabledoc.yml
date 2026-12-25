@@ -18,6 +18,8 @@ topics:
 - 鳥取県
 - 南部町
 language: ja
+spatial_coverage:
+- '313891'
 licenses:
 - CC-BY-4.0
 contributors:

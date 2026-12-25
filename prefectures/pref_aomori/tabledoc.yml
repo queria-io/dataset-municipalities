@@ -17,6 +17,8 @@ topics:
 - オープンデータ
 - 青森県
 language: ja
+spatial_coverage:
+- '020001'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 新潟県
 - 妙高市
 language: ja
+spatial_coverage:
+- '152170'
 licenses:
 - CC-BY-4.0
 contributors:

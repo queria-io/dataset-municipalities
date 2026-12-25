@@ -56,5 +56,7 @@ topics:
   - 公開状況
   - 市区町村
 language: ja
+spatial_coverage:
+- JP
 licenses:
   - CC-BY-4.0

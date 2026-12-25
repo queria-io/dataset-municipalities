@@ -18,6 +18,8 @@ topics:
 - 富山県
 - 小矢部市
 language: ja
+spatial_coverage:
+- '162094'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 宮崎県
 - えびの市
 language: ja
+spatial_coverage:
+- '452092'
 licenses:
 - CC-BY-4.0
 contributors:

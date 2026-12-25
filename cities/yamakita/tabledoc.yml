@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 山北町
 language: ja
+spatial_coverage:
+- '143642'
 licenses:
 - CC-BY-4.0
 contributors:

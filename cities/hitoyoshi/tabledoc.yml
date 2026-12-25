@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 人吉市
 language: ja
+spatial_coverage:
+- '432032'
 licenses:
 - CC-BY-4.0
 contributors:

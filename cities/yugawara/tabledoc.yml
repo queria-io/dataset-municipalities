@@ -22,6 +22,8 @@ topics:
 - 神奈川県
 - 湯河原町
 language: ja
+spatial_coverage:
+- '143847'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

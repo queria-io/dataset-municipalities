@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 広野町
 language: ja
+spatial_coverage:
+- 075418
 licenses:
 - CC-BY-4.0
 contributors:

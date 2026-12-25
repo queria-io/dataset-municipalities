@@ -22,6 +22,8 @@ topics:
 - 新潟県
 - 南魚沼市
 language: ja
+spatial_coverage:
+- '152269'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

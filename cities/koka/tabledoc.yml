@@ -26,6 +26,8 @@ topics:
 - 滋賀県
 - 甲賀市
 language: ja
+spatial_coverage:
+- '252093'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

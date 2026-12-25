@@ -18,6 +18,8 @@ topics:
 - 熊本県
 - 宇城市
 language: ja
+spatial_coverage:
+- '432130'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -18,6 +18,8 @@ topics:
 - 長野県
 - 上田市
 language: ja
+spatial_coverage:
+- '202037'
 licenses:
 - CC-BY-4.0
 contributors:

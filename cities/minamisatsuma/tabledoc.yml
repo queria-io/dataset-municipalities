@@ -22,6 +22,8 @@ topics:
 - 鹿児島県
 - 南さつま市
 language: ja
+spatial_coverage:
+- '462209'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 避難所・避難場所・一時集合場所一覧
+title:
+  ja: 避難所・避難場所・一時集合場所一覧
+  en: Evacuation shelters, evacuation areas and temporary assembly points
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「避難所・避難場所・一時集合場所一覧」です。列の title は区が付けた列名です。
 sources:
 - arcgis

@@ -30,6 +30,8 @@ topics:
 - 東京都
 - 板橋区
 language: ja
+spatial_coverage:
+- '131199'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

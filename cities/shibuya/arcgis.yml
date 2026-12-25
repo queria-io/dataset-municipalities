@@ -5,40 +5,41 @@
 org: UtdeFTavkHfI94t2
 tables:
   population:
-    by_town_quarterly: {title: 渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）, items: [3860ac613dfb4fddaa8f81c8828d4274]}
-    quarterly: {title: 渋谷区の人口（四半期ごと）, items: [56a99dc2aa64413d92610e00d8ba98ba]}
-    by_town: {title: 渋谷区の人口（町丁目別）, items: [5a7c5de295124a1da2a0d978549e962c]}
-    by_age_group: {title: 渋谷区の人口（年齢生産区分別）, items: [5753932a2a18441dbbc7008cf7ac100d]}
-    by_10_year_age: {title: 渋谷区の人口（10歳階級別）, items: [cffce26ea1ef4d119813d3bc3b2ceed2]}
-    households_by_town_quarterly: {title: 渋谷区の世帯数（町丁目・住民種別・四半期ごと）, items: [1ec45d0cdd304b239d34d730bf6ce3bb]}
-    households_by_town: {title: 渋谷区の世帯数（町丁目・四半期ごと）, items: [a3eb76b760c74002a7eeaa4ed1d1976f]}
-    distribution_map: {title: 人口分布（町丁目の地図）, items: [1bc683d469e54af1a77c7c52e866a16a], same: [d03b0f46b9d144218e838f5f74673025, 13ff7b513923489c90401288acbbccfc]}
-    by_age_map: {title: 年齢別人口（町丁目の地図）, items: [91807329a9f149588cc30c96f4d4d4a6], same: [52700af0b2304f75903eff9ff48e86cc, be55e88e90784be4bd68e528df107716]}
-    working_age_population_map: {title: 国勢調査 生産年齢人口（町丁目の地図）, items: [12f13570eb724e1899d2591b5cbb6667]}
-    daytime_population_census_2015: {title: 平成27年国勢調査 昼間人口・夜間人口（町丁目の地図）, items: [eb339c0eca5142b58e57623b3813cdef], same: [baae281282d64e1da94ada0cefea93c1]}
+    by_town_quarterly: {title: 渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）, title_en: "Population of Shibuya City by town and chome, resident type, age group and sex (quarterly)", items: [3860ac613dfb4fddaa8f81c8828d4274]}
+    quarterly: {title: 渋谷区の人口（四半期ごと）, title_en: "Population of Shibuya City (quarterly)", items: [56a99dc2aa64413d92610e00d8ba98ba]}
+    by_town: {title: 渋谷区の人口（町丁目別）, title_en: "Population of Shibuya City by town and chome", items: [5a7c5de295124a1da2a0d978549e962c]}
+    by_age_group: {title: 渋谷区の人口（年齢生産区分別）, title_en: "Population of Shibuya City by broad age group", items: [5753932a2a18441dbbc7008cf7ac100d]}
+    by_10_year_age: {title: 渋谷区の人口（10歳階級別）, title_en: "Population of Shibuya City by 10-year age group", items: [cffce26ea1ef4d119813d3bc3b2ceed2]}
+    households_by_town_quarterly: {title: 渋谷区の世帯数（町丁目・住民種別・四半期ごと）, title_en: "Households in Shibuya City by town and chome and resident type (quarterly)", items: [1ec45d0cdd304b239d34d730bf6ce3bb]}
+    households_by_town: {title: 渋谷区の世帯数（町丁目・四半期ごと）, title_en: "Households in Shibuya City by town and chome (quarterly)", items: [a3eb76b760c74002a7eeaa4ed1d1976f]}
+    distribution_map: {title: 人口分布（町丁目の地図）, title_en: "Population distribution (map by town and chome)", items: [1bc683d469e54af1a77c7c52e866a16a], same: [d03b0f46b9d144218e838f5f74673025, 13ff7b513923489c90401288acbbccfc]}
+    by_age_map: {title: 年齢別人口（町丁目の地図）, title_en: "Population by age (map by town and chome)", items: [91807329a9f149588cc30c96f4d4d4a6], same: [52700af0b2304f75903eff9ff48e86cc, be55e88e90784be4bd68e528df107716]}
+    working_age_population_map: {title: 国勢調査 生産年齢人口（町丁目の地図）, title_en: "Population Census: working-age population (map by town and chome)", items: [12f13570eb724e1899d2591b5cbb6667]}
+    daytime_population_census_2015: {title: 平成27年国勢調査 昼間人口・夜間人口（町丁目の地図）, title_en: "2015 Population Census: daytime and nighttime population (map by town and chome)", items: [eb339c0eca5142b58e57623b3813cdef], same: [baae281282d64e1da94ada0cefea93c1]}
   people_flow:
-    staying_population_by_sex: {title: Location Analyzer による滞在人口（性別）, items: [4ea66bd8bec444fab1e2afbeb72e52df]}
-    staying_population_by_age: {title: Location Analyzer による滞在人口（年代別）, items: [8cde42f2013941d08665424331be221e]}
-    staying_population_by_attribute: {title: Location Analyzer による滞在人口（属性別）, items: [ed587c1134334e259c8cbcefaaf29b2a]}
-    passing_population_by_sex: {title: Location Analyzer による通行人口（性別）, items: [ed98b7cf800042279c10a4d6c33b51c1]}
-    passing_population_by_age: {title: Location Analyzer による通行人口（年代別）, items: [bcaecf7e95524341990eb710f4b259c1]}
-    passing_population_by_attribute: {title: Location Analyzer による通行人口（属性別）, items: [e0747cc11bec4076b3fbbb5adaf8a667]}
-    facility_visitors: {title: 主な公共施設の入場者数, items: [4bfc9585255b449c8f23ad38d01041e3]}
-    facility_people_counter_monthly: {title: 主な施設利用概況（人数カウンター、月ごとの公開分）, items: [dc61553cba6342dcb839fccccc8c7089, ab6a5b21b6524c2480b2865a4f568098, bd7f582855994db39e6c629bcd0a30fa, 8308e559700548fab823f09dbf991333, 4545f3386abf456dbe3638b94840c2f2, 78cfd3e9f5f042ee879b4d1dee0960c3, 7903717d36d14eaab9fc52c93b2bf6c5, 742e91b53f154eca8b790dfa1a2e90dc, 8b6e580da8e54ce59753c44eb2cc32dd, 1717ce97dffc4595a35f541875c294f9, 451f18c5d4904269ae7d475d7b2bf490, 196d3ca3080849adbd8ccf6dffa83e67, 9e5c4d94da9b42cca5cdd06b33da9650, 027d4f9dfa804e929b776a6e909a5371, ce304ce927cd4257b6663e19c728c620, 467987faefa549deadfc92d4ccdce483, 04d005ef9b3a4b4b883de7c6941ef1d4, 5d08e98c092a4553b60f6b4a6fa2faf8, 2bd2462d7fe44ca584865399f3db68e0, 4253c1b2de944f42b0768d47d08c8331, 458e21e7fada4468be73641e73823936, 0cf57b5fc8e14419bdac9c5ad5a57761, 9bd60bd015b8400cbc31d7545e05a094, d8a4b1e2291d447cb93deb3ef87b8185, bdec1be413774781bcdcdf9b8dd55f55]}
+    staying_population_by_sex: {title: Location Analyzer による滞在人口（性別）, title_en: "Staying population by sex (Location Analyzer)", items: [4ea66bd8bec444fab1e2afbeb72e52df]}
+    staying_population_by_age: {title: Location Analyzer による滞在人口（年代別）, title_en: "Staying population by age group (Location Analyzer)", items: [8cde42f2013941d08665424331be221e]}
+    staying_population_by_attribute: {title: Location Analyzer による滞在人口（属性別）, title_en: "Staying population by attribute (Location Analyzer)", items: [ed587c1134334e259c8cbcefaaf29b2a]}
+    passing_population_by_sex: {title: Location Analyzer による通行人口（性別）, title_en: "Passing population by sex (Location Analyzer)", items: [ed98b7cf800042279c10a4d6c33b51c1]}
+    passing_population_by_age: {title: Location Analyzer による通行人口（年代別）, title_en: "Passing population by age group (Location Analyzer)", items: [bcaecf7e95524341990eb710f4b259c1]}
+    passing_population_by_attribute: {title: Location Analyzer による通行人口（属性別）, title_en: "Passing population by attribute (Location Analyzer)", items: [e0747cc11bec4076b3fbbb5adaf8a667]}
+    facility_visitors: {title: 主な公共施設の入場者数, title_en: "Visitors to major public facilities", items: [4bfc9585255b449c8f23ad38d01041e3]}
+    facility_people_counter_monthly: {title: 主な施設利用概況（人数カウンター、月ごとの公開分）, title_en: "Use of major facilities (people counters, monthly releases)", items: [dc61553cba6342dcb839fccccc8c7089, ab6a5b21b6524c2480b2865a4f568098, bd7f582855994db39e6c629bcd0a30fa, 8308e559700548fab823f09dbf991333, 4545f3386abf456dbe3638b94840c2f2, 78cfd3e9f5f042ee879b4d1dee0960c3, 7903717d36d14eaab9fc52c93b2bf6c5, 742e91b53f154eca8b790dfa1a2e90dc, 8b6e580da8e54ce59753c44eb2cc32dd, 1717ce97dffc4595a35f541875c294f9, 451f18c5d4904269ae7d475d7b2bf490, 196d3ca3080849adbd8ccf6dffa83e67, 9e5c4d94da9b42cca5cdd06b33da9650, 027d4f9dfa804e929b776a6e909a5371, ce304ce927cd4257b6663e19c728c620, 467987faefa549deadfc92d4ccdce483, 04d005ef9b3a4b4b883de7c6941ef1d4, 5d08e98c092a4553b60f6b4a6fa2faf8, 2bd2462d7fe44ca584865399f3db68e0, 4253c1b2de944f42b0768d47d08c8331, 458e21e7fada4468be73641e73823936, 0cf57b5fc8e14419bdac9c5ad5a57761, 9bd60bd015b8400cbc31d7545e05a094, d8a4b1e2291d447cb93deb3ef87b8185, bdec1be413774781bcdcdf9b8dd55f55]}
   health:
-    hospitals: {title: 病院一覧, items: [c05d8e2632a042f6bd1de22ca168d208]}
-    clinics: {title: 診療所、歯科診療所一覧, items: [e1c950091b504fd0a94f7b04e6d904e1]}
-    pharmacies: {title: 薬局一覧, items: [654f6eccaf7142b19d424dd8e318b450]}
-    drug_stores: {title: 店舗販売業, items: [011dd5e9ce424ac8b7aa6a9a70a50eef]}
-    midwifery_homes: {title: 助産所一覧, items: [5d6783311bfe4d31a37679ef1112df61]}
-    treatment_facilities: {title: 施術所（あん摩・はり・きゅう、柔道整復）一覧, items: [05da8a93f34642cc923016cf620761cb]}
-    dental_laboratories: {title: 歯科技工所一覧, items: [5e10f6455eec494182ba838cf3ba7fb4]}
-    medical_device_sellers: {title: 高度管理医療機器販売業・貸与業一覧, items: [4edf0a53795e435f84594e416a21886e]}
-    medical_institution_counts: {title: 医療機関等の数, items: [4fe540c4fd7841b2bcae364eecf1c7e4]}
-    cancer_screening_rates: {title: がん検診受診率, items: [6990c7e93c304ed9a254e0164f34e7fe]}
-    home_care_consultations: {title: 在宅医療相談窓口相談件数, items: [f3fb2d69d49043ae933e92240daadf33]}
+    hospitals: {title: 病院一覧, title_en: "Hospitals", items: [c05d8e2632a042f6bd1de22ca168d208]}
+    clinics: {title: 診療所、歯科診療所一覧, title_en: "Clinics and dental clinics", items: [e1c950091b504fd0a94f7b04e6d904e1]}
+    pharmacies: {title: 薬局一覧, title_en: "Pharmacies", items: [654f6eccaf7142b19d424dd8e318b450]}
+    drug_stores: {title: 店舗販売業, title_en: "Store-based drug sellers", items: [011dd5e9ce424ac8b7aa6a9a70a50eef]}
+    midwifery_homes: {title: 助産所一覧, title_en: "Maternity homes", items: [5d6783311bfe4d31a37679ef1112df61]}
+    treatment_facilities: {title: 施術所（あん摩・はり・きゅう、柔道整復）一覧, title_en: "Massage, acupuncture, moxibustion and judo therapy clinics", items: [05da8a93f34642cc923016cf620761cb]}
+    dental_laboratories: {title: 歯科技工所一覧, title_en: "Dental laboratories", items: [5e10f6455eec494182ba838cf3ba7fb4]}
+    medical_device_sellers: {title: 高度管理医療機器販売業・貸与業一覧, title_en: "Sellers and lessors of specially controlled medical devices", items: [4edf0a53795e435f84594e416a21886e]}
+    medical_institution_counts: {title: 医療機関等の数, title_en: "Number of medical institutions", items: [4fe540c4fd7841b2bcae364eecf1c7e4]}
+    cancer_screening_rates: {title: がん検診受診率, title_en: "Cancer screening rates", items: [6990c7e93c304ed9a254e0164f34e7fe]}
+    home_care_consultations: {title: 在宅医療相談窓口相談件数, title_en: "Consultations at the home medical care desk", items: [f3fb2d69d49043ae933e92240daadf33]}
     survey_2022:
       title: 令和4年度 渋谷区健康づくり区民意識調査 集計表
+      title_en: "Shibuya City health promotion survey, fiscal 2022: summary tables"
       items: [e31923c52f77402ca75fadfac9c40be5]
       columns:
         問1_性別: q1_sex
@@ -47,111 +48,111 @@ tables:
         問6_身長_体重_身長_5cm刻み_切り捨て__: q6_height_cm
         問6_身長_体重_体重_5kg刻み_切り捨て__: q6_weight_kg
         問25__お酒の量_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_: q25_amount
-    survey_2022_choices: {title: 令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧, items: [c56d1dc3211548499e352eca01611019]}
-    nhi_insured_persons: {title: 国民健康保険 被保険者数, items: [e1e259651bdd4c519a99ba941e1aab82]}
-    nhi_medical_costs_by_disease: {title: 国民健康保険 疾病別医療費, items: [baaef1addba441f998dee3c562bfec35]}
-    nhi_deaths_by_cause: {title: 国民健康保険 主な死因別にみた死亡数, items: [8c8449c4ae59407798b1441572b08a0d]}
-    nhi_checkup_rates: {title: 国民健康保険 健診受診率, items: [db4a3bdb71a84c808c96eac002609579]}
-    nhi_specific_checkup_status: {title: 国民健康保険 特定健康診査の受診状況, items: [31c9cb98222e471ea18a9abcfe7f72e0]}
-    nhi_specific_checkup_questions: {title: 国民健康保険 特定健康診査の設問, items: [cf93ccf9f1584b1383b98b5e3d9ca8dc]}
-    nhi_specific_checkup_answers: {title: 国民健康保険 特定健康診査の回答集計, items: [c8b4a859110e4ab7b61993d201b8cfb5]}
-    nhi_wellness_indicators: {title: 国民健康保険 ウェルネス推進の指標, items: [a2850ef9bc0e47b1accb823ccccc2d60]}
-    elderly_insured_persons: {title: 後期高齢者医療保険 被保険者数, items: [b7cec77c350d4f6a8bc3151f5c8733bc]}
-    elderly_medical_costs_per_person: {title: 後期高齢者医療保険 被保険者一人あたりの医療費, items: [3c16ad170fe04f1a845135a42d4f4f7c]}
-    elderly_medical_costs_by_disease: {title: 後期高齢者医療保険 疾病別医療費, items: [2ed8beb3998f43688d587364dfe399a7]}
-    elderly_deaths_by_cause: {title: 後期高齢者医療保険 主な死因別にみた死亡数, items: [0c88566e0bf14966bd6d2229450beb6f]}
-    elderly_checkup_questionnaire: {title: 後期高齢者医療保険 健診質問票回答結果, items: [988e515e5534411db2bd8609f46e6834]}
+    survey_2022_choices: {title: 令和4年度 渋谷区健康づくり区民意識調査 回答選択肢一覧, title_en: "Shibuya City health promotion survey, fiscal 2022: answer choices", items: [c56d1dc3211548499e352eca01611019]}
+    nhi_insured_persons: {title: 国民健康保険 被保険者数, title_en: "National Health Insurance: insured persons", items: [e1e259651bdd4c519a99ba941e1aab82]}
+    nhi_medical_costs_by_disease: {title: 国民健康保険 疾病別医療費, title_en: "National Health Insurance: medical expenses by disease", items: [baaef1addba441f998dee3c562bfec35]}
+    nhi_deaths_by_cause: {title: 国民健康保険 主な死因別にみた死亡数, title_en: "National Health Insurance: deaths by leading cause", items: [8c8449c4ae59407798b1441572b08a0d]}
+    nhi_checkup_rates: {title: 国民健康保険 健診受診率, title_en: "National Health Insurance: health checkup participation rate", items: [db4a3bdb71a84c808c96eac002609579]}
+    nhi_specific_checkup_status: {title: 国民健康保険 特定健康診査の受診状況, title_en: "National Health Insurance: specific health checkup attendance", items: [31c9cb98222e471ea18a9abcfe7f72e0]}
+    nhi_specific_checkup_questions: {title: 国民健康保険 特定健康診査の設問, title_en: "National Health Insurance: specific health checkup questions", items: [cf93ccf9f1584b1383b98b5e3d9ca8dc]}
+    nhi_specific_checkup_answers: {title: 国民健康保険 特定健康診査の回答集計, title_en: "National Health Insurance: specific health checkup answers", items: [c8b4a859110e4ab7b61993d201b8cfb5]}
+    nhi_wellness_indicators: {title: 国民健康保険 ウェルネス推進の指標, title_en: "National Health Insurance: wellness promotion indicators", items: [a2850ef9bc0e47b1accb823ccccc2d60]}
+    elderly_insured_persons: {title: 後期高齢者医療保険 被保険者数, title_en: "Medical insurance for people aged 75 and over: insured persons", items: [b7cec77c350d4f6a8bc3151f5c8733bc]}
+    elderly_medical_costs_per_person: {title: 後期高齢者医療保険 被保険者一人あたりの医療費, title_en: "Medical insurance for people aged 75 and over: medical expenses per insured person", items: [3c16ad170fe04f1a845135a42d4f4f7c]}
+    elderly_medical_costs_by_disease: {title: 後期高齢者医療保険 疾病別医療費, title_en: "Medical insurance for people aged 75 and over: medical expenses by disease", items: [2ed8beb3998f43688d587364dfe399a7]}
+    elderly_deaths_by_cause: {title: 後期高齢者医療保険 主な死因別にみた死亡数, title_en: "Medical insurance for people aged 75 and over: deaths by leading cause", items: [0c88566e0bf14966bd6d2229450beb6f]}
+    elderly_checkup_questionnaire: {title: 後期高齢者医療保険 健診質問票回答結果, title_en: "Medical insurance for people aged 75 and over: health checkup questionnaire results", items: [988e515e5534411db2bd8609f46e6834]}
   welfare:
-    long_term_care_insured_persons: {title: 介護保険 被保険者数の概要, items: [91d354a0bf9d499ea0284bb07e9c5500]}
-    long_term_care_insured_by_income: {title: 介護保険 納付方法別・所得段階別の被保険者数, items: [37e933a90ace4c48b080e4bf4d34de8a]}
-    long_term_care_certified_persons: {title: 介護保険 要介護・要支援認定者数, items: [952b8d574a1643039b524c2fbc356ba4]}
-    long_term_care_benefits_by_service: {title: 介護保険 介護給付・予防給付のサービス別実績額, items: [46db85d3c56943efbec8a42dde6cce99]}
-    elderly_barber_coupon_shops: {title: 高齢者理容・美容利用券サービスの対象店舗, items: [f35f91485de949219bdb4d7184ce2e8a]}
-    visiting_barber_shops: {title: 渋谷区内の出張・車いす対応の理美容室, items: [3ad7a1bb2c10419bb94b08142915c30f]}
-    single_parent_allowance_recipients: {title: ひとり親家庭等手当の受給者数, items: [0d50447ab67e45d790bfa0d11dc0e4ea]}
-    child_medical_subsidy_recipients: {title: 子ども医療費助成の受給者数, items: [f8c62696383e40f796e4b3b87566f10d]}
-    childbirth_grants: {title: ハッピーマザー出産助成金支給件数・支給額, items: [7c8252fe651e48a7a29c22aebf80ca58]}
+    long_term_care_insured_persons: {title: 介護保険 被保険者数の概要, title_en: "Long-term care insurance: overview of insured persons", items: [91d354a0bf9d499ea0284bb07e9c5500]}
+    long_term_care_insured_by_income: {title: 介護保険 納付方法別・所得段階別の被保険者数, title_en: "Long-term care insurance: insured persons by payment method and income level", items: [37e933a90ace4c48b080e4bf4d34de8a]}
+    long_term_care_certified_persons: {title: 介護保険 要介護・要支援認定者数, title_en: "Long-term care insurance: persons certified as needing care or support", items: [952b8d574a1643039b524c2fbc356ba4]}
+    long_term_care_benefits_by_service: {title: 介護保険 介護給付・予防給付のサービス別実績額, title_en: "Long-term care insurance: care and preventive benefits paid by service", items: [46db85d3c56943efbec8a42dde6cce99]}
+    elderly_barber_coupon_shops: {title: 高齢者理容・美容利用券サービスの対象店舗, title_en: "Shops accepting haircut and beauty vouchers for older residents", items: [f35f91485de949219bdb4d7184ce2e8a]}
+    visiting_barber_shops: {title: 渋谷区内の出張・車いす対応の理美容室, title_en: "Hair and beauty salons in Shibuya City with home visits or wheelchair access", items: [3ad7a1bb2c10419bb94b08142915c30f]}
+    single_parent_allowance_recipients: {title: ひとり親家庭等手当の受給者数, title_en: "Recipients of single-parent family allowances", items: [0d50447ab67e45d790bfa0d11dc0e4ea]}
+    child_medical_subsidy_recipients: {title: 子ども医療費助成の受給者数, title_en: "Recipients of the children's medical expense subsidy", items: [f8c62696383e40f796e4b3b87566f10d]}
+    childbirth_grants: {title: ハッピーマザー出産助成金支給件数・支給額, title_en: "Happy Mother childbirth grants: number and amount paid", items: [7c8252fe651e48a7a29c22aebf80ca58]}
   childcare:
-    nursery_facilities: {title: 保育施設一覧, items: [bb99d37082724b8a8caf16879fa0c980]}
-    facilities: {title: 子育て関連施設一覧＆ひろば, items: [452e85ac40a545478c8d1cec54a171b3]}
-    facility_users: {title: 子育て関連施設の利用状況, items: [b58e72bd300d4cd28f114eb41872e326]}
-    waitlisted_children: {title: 待機児童数, items: [12e4c0d2941f4f409c84384cacc23101]}
-    neuvola_usage: {title: ネウボラ利用状況, items: [f5669378e9114eeaad30e6c35b1b80fe]}
-    neuvola_survey: {title: ネウボラアンケート, items: [c2dc7270564a49a5a461957c3bebe637]}
-    parenting_consultation_by_mother_employment: {title: 子育てに関する相談先（母親の就業状況別）, items: [6aa05a234355408b82ea60f36cdb856b]}
+    nursery_facilities: {title: 保育施設一覧, title_en: "Childcare facilities", items: [bb99d37082724b8a8caf16879fa0c980]}
+    facilities: {title: 子育て関連施設一覧＆ひろば, title_en: "Child-rearing facilities and drop-in playrooms", items: [452e85ac40a545478c8d1cec54a171b3]}
+    facility_users: {title: 子育て関連施設の利用状況, title_en: "Use of child-rearing facilities", items: [b58e72bd300d4cd28f114eb41872e326]}
+    waitlisted_children: {title: 待機児童数, title_en: "Children on childcare waiting lists", items: [12e4c0d2941f4f409c84384cacc23101]}
+    neuvola_usage: {title: ネウボラ利用状況, title_en: "Use of the Neuvola family support service", items: [f5669378e9114eeaad30e6c35b1b80fe]}
+    neuvola_survey: {title: ネウボラアンケート, title_en: "Neuvola family support service questionnaire", items: [c2dc7270564a49a5a461957c3bebe637]}
+    parenting_consultation_by_mother_employment: {title: 子育てに関する相談先（母親の就業状況別）, title_en: "Where parents seek advice on child rearing (by mother's employment status)", items: [6aa05a234355408b82ea60f36cdb856b]}
   disaster_prevention:
-    evacuation_sites: {title: 避難所・避難場所・一時集合場所一覧, items: [95b3c58f32524641a5998fe41992467e]}
-    evacuation_areas: {title: 避難場所エリア, items: [040d1ad99f89461e84265a9b682c957d]}
-    stranded_commuter_facilities: {title: 帰宅困難者受入施設一覧, items: [37ab70d3e49a4277b2ff39e7cb3351d1]}
-    aeds: {title: AED設置場所一覧, items: [d8c72e8e9fbb45abbc3113902b511a91]}
-    fire_extinguishers: {title: 消火器の設置場所一覧, items: [26be9dd36f1a4d349023bcd5d99a3b01]}
-    emergency_radios: {title: 防災無線の設置場所一覧, items: [498de492d8a147c9be70ab792906528a]}
-    cooling_shelters: {title: クーリングシェルター, items: [dc14d7c82cc94aacad40663fbfdaa577]}
-    cool_share_spots: {title: クールシェアスポット, items: [0d485d99e77441508728878c0220480d]}
+    evacuation_sites: {title: 避難所・避難場所・一時集合場所一覧, title_en: "Evacuation shelters, evacuation areas and temporary assembly points", items: [95b3c58f32524641a5998fe41992467e]}
+    evacuation_areas: {title: 避難場所エリア, title_en: "Evacuation area boundaries", items: [040d1ad99f89461e84265a9b682c957d]}
+    stranded_commuter_facilities: {title: 帰宅困難者受入施設一覧, title_en: "Facilities accepting people unable to return home", items: [37ab70d3e49a4277b2ff39e7cb3351d1]}
+    aeds: {title: AED設置場所一覧, title_en: "AED locations", items: [d8c72e8e9fbb45abbc3113902b511a91]}
+    fire_extinguishers: {title: 消火器の設置場所一覧, title_en: "Fire extinguisher locations", items: [26be9dd36f1a4d349023bcd5d99a3b01]}
+    emergency_radios: {title: 防災無線の設置場所一覧, title_en: "Disaster prevention radio locations", items: [498de492d8a147c9be70ab792906528a]}
+    cooling_shelters: {title: クーリングシェルター, title_en: "Cooling shelters", items: [dc14d7c82cc94aacad40663fbfdaa577]}
+    cool_share_spots: {title: クールシェアスポット, title_en: "Cool share spots", items: [0d485d99e77441508728878c0220480d]}
   environment:
-    garbage_collection: {title: ごみ収集量, items: [c98fc548777740c7bfd75a2b99602c0e]}
-    recyclables_collection: {title: 資源回収量, items: [b93c865de0234799b018045439fd876b]}
-    garbage_sorting: {title: ごみの分別方法一覧, items: [ad768fb1a8674334a7dd17884f002975]}
-    dioxin_levels: {title: ダイオキシン類濃度, items: [2fbdb238399d4253ab42154b3d65a1d5]}
-    littering_penalties: {title: ポイ捨て過料処分の実績, items: [038f962f3b624d80af82bdadf0d52b56]}
-    smoking_guidance: {title: 分煙対策 指導と過料処分の活動実績, items: [c4550fb966f34335abbc28207f638980]}
+    garbage_collection: {title: ごみ収集量, title_en: "Amount of garbage collected", items: [c98fc548777740c7bfd75a2b99602c0e]}
+    recyclables_collection: {title: 資源回収量, title_en: "Amount of recyclables collected", items: [b93c865de0234799b018045439fd876b]}
+    garbage_sorting: {title: ごみの分別方法一覧, title_en: "How to sort garbage", items: [ad768fb1a8674334a7dd17884f002975]}
+    dioxin_levels: {title: ダイオキシン類濃度, title_en: "Dioxin concentrations", items: [2fbdb238399d4253ab42154b3d65a1d5]}
+    littering_penalties: {title: ポイ捨て過料処分の実績, title_en: "Fines for littering", items: [038f962f3b624d80af82bdadf0d52b56]}
+    smoking_guidance: {title: 分煙対策 指導と過料処分の活動実績, title_en: "Smoking rules: guidance and fines", items: [c4550fb966f34335abbc28207f638980]}
   public_safety:
-    criminal_offenses: {title: 渋谷区で発生した刑法犯数, items: [467ce7dbe26a4ada99a51987ca9d6d9b]}
-    patrol_guidance: {title: 渋谷区安全安心パトロールの指導実績, items: [d05b539c36624e888ef362ca4fe37241]}
-    patrol_publicity: {title: 渋谷区安全安心パトロールの広報実績, items: [d3f2937584ef4e02ae784bda7106795c]}
+    criminal_offenses: {title: 渋谷区で発生した刑法犯数, title_en: "Penal Code offenses in Shibuya City", items: [467ce7dbe26a4ada99a51987ca9d6d9b]}
+    patrol_guidance: {title: 渋谷区安全安心パトロールの指導実績, title_en: "Shibuya City safety patrol: guidance given", items: [d05b539c36624e888ef362ca4fe37241]}
+    patrol_publicity: {title: 渋谷区安全安心パトロールの広報実績, title_en: "Shibuya City safety patrol: public awareness activities", items: [d3f2937584ef4e02ae784bda7106795c]}
   transport:
-    community_bus_passengers: {title: ハチ公バスの利用者数（路線別）, items: [ea2af643548e4b29b2d1ed00f868e61a]}
-    community_bus_passengers_by_stop: {title: ハチ公バスの利用者数, items: [ac2321f345784a6d903e4cfff96b6338]}
-    community_bus_routes: {title: ハチ公バス路線, items: [81da5b4b99234055bdb5c51a4f68061f]}
-    toei_bus_routes: {title: 都バス路線, items: [bd0dee3f53b943fb9cc5e4f4b83b1cc2]}
-    bus_routes: {title: 渋谷周辺バス路線, items: [bfbc9d83f99e461abddbe7e4c68ad62f]}
-    bus_stops: {title: 渋谷周辺バス停, items: [89f22bc92b314f9fbe154496e479b6d0]}
-    sendagaya_walkway_slopes: {title: 千駄ヶ谷駅周辺の歩行路と勾配, items: [6878d61682a24a95a85530853e1e2864], same: [95af17c5322a4b2bbea51f534e7dbaa9]}
-    south_shibuya_walkway_slopes: {title: 渋谷南部の歩行路と勾配, items: [ce881de390844f138b7f92813fa1211b], same: [beb60e20bd2d43aaae632949f3a0dd00]}
-    bicycle_lanes: {title: 自転車走行空間マップ, items: [58b39360c71b4a968d33fbd4afc1e5fe]}
-    bicycle_parking: {title: 自転車・自動二輪車等駐車場一覧, items: [f8b44e7c0bd540bbacb16fe41455aa97]}
-    bicycle_parking_usage_ncd: {title: 駐輪場の入出庫台数記録（NCD運営の駐輪場）, items: [36bb097526d1414e9fd061dfec7dff6d]}
-    bicycle_parking_usage_saika: {title: 駐輪場の入出庫台数記録（サイカパーキング運営の駐輪場）, items: [769575f70c5a4619b19475e04dfd91e9]}
-    abandoned_bicycle_removals: {title: 放置自転車の撤去活動実績, items: [bebfd54592514f12a216e930f9c3f5e7]}
-    abandoned_bicycle_storage_parking: {title: 放置自転車集積場と駐輪場の対応表, items: [b07ab4dd1c7f4269b9829fa719a6d9ac]}
-    car_parking: {title: 公共の自動車駐車場一覧, items: [a7fc7817d7044654b98130fab8deea41]}
+    community_bus_passengers: {title: ハチ公バスの利用者数（路線別）, title_en: "Hachiko Bus passengers by route", items: [ea2af643548e4b29b2d1ed00f868e61a]}
+    community_bus_passengers_by_stop: {title: ハチ公バスの利用者数, title_en: "Hachiko Bus passengers", items: [ac2321f345784a6d903e4cfff96b6338]}
+    community_bus_routes: {title: ハチ公バス路線, title_en: "Hachiko Bus routes", items: [81da5b4b99234055bdb5c51a4f68061f]}
+    toei_bus_routes: {title: 都バス路線, title_en: "Toei Bus routes", items: [bd0dee3f53b943fb9cc5e4f4b83b1cc2]}
+    bus_routes: {title: 渋谷周辺バス路線, title_en: "Bus routes around Shibuya", items: [bfbc9d83f99e461abddbe7e4c68ad62f]}
+    bus_stops: {title: 渋谷周辺バス停, title_en: "Bus stops around Shibuya", items: [89f22bc92b314f9fbe154496e479b6d0]}
+    sendagaya_walkway_slopes: {title: 千駄ヶ谷駅周辺の歩行路と勾配, title_en: "Walking paths and slopes around Sendagaya Station", items: [6878d61682a24a95a85530853e1e2864], same: [95af17c5322a4b2bbea51f534e7dbaa9]}
+    south_shibuya_walkway_slopes: {title: 渋谷南部の歩行路と勾配, title_en: "Walking paths and slopes in southern Shibuya", items: [ce881de390844f138b7f92813fa1211b], same: [beb60e20bd2d43aaae632949f3a0dd00]}
+    bicycle_lanes: {title: 自転車走行空間マップ, title_en: "Bicycle lane map", items: [58b39360c71b4a968d33fbd4afc1e5fe]}
+    bicycle_parking: {title: 自転車・自動二輪車等駐車場一覧, title_en: "Parking lots for bicycles and motorcycles", items: [f8b44e7c0bd540bbacb16fe41455aa97]}
+    bicycle_parking_usage_ncd: {title: 駐輪場の入出庫台数記録（NCD運営の駐輪場）, title_en: "Bicycle parking entries and exits (lots operated by NCD)", items: [36bb097526d1414e9fd061dfec7dff6d]}
+    bicycle_parking_usage_saika: {title: 駐輪場の入出庫台数記録（サイカパーキング運営の駐輪場）, title_en: "Bicycle parking entries and exits (lots operated by Saika Parking)", items: [769575f70c5a4619b19475e04dfd91e9]}
+    abandoned_bicycle_removals: {title: 放置自転車の撤去活動実績, title_en: "Abandoned bicycle removals", items: [bebfd54592514f12a216e930f9c3f5e7]}
+    abandoned_bicycle_storage_parking: {title: 放置自転車集積場と駐輪場の対応表, title_en: "Abandoned bicycle storage sites and the corresponding parking lots", items: [b07ab4dd1c7f4269b9829fa719a6d9ac]}
+    car_parking: {title: 公共の自動車駐車場一覧, title_en: "Public car parking lots", items: [a7fc7817d7044654b98130fab8deea41]}
   facilities:
-    offices_and_facilities: {title: 渋谷区の施設・事業所, items: [7b6a2843c05a44038c8970652270ac42]}
-    facility_activities: {title: 渋谷区の公共施設利用可能種目, items: [372dcb0e75814484952d5158fbc7f83a]}
-    parks: {title: 公園一覧, items: [992a844b724d43f3a5fd39b30bce5d5c]}
-    public_toilets: {title: 公衆トイレ一覧, items: [648215e717374187a1c6d9ce3a7d7a10]}
-    public_wifi: {title: 公衆無線LANアクセスポイント一覧, items: [296fb2b133554763a31c4bf071ecb958]}
-    cultural_properties: {title: 文化財一覧, items: [2672fb55ea4b419199fc3149124c2073]}
-    shopping_streets: {title: 商店会一覧, items: [ba71df3a109d421c8d433a7436992c09]}
-    food_business_licenses: {title: 食品等営業許可・届出一覧, items: [e68f41ebfa5f4ea490ca9af701d44e02]}
+    offices_and_facilities: {title: 渋谷区の施設・事業所, title_en: "Facilities and offices in Shibuya City", items: [7b6a2843c05a44038c8970652270ac42]}
+    facility_activities: {title: 渋谷区の公共施設利用可能種目, title_en: "Activities available at Shibuya City public facilities", items: [372dcb0e75814484952d5158fbc7f83a]}
+    parks: {title: 公園一覧, title_en: "Parks", items: [992a844b724d43f3a5fd39b30bce5d5c]}
+    public_toilets: {title: 公衆トイレ一覧, title_en: "Public toilets", items: [648215e717374187a1c6d9ce3a7d7a10]}
+    public_wifi: {title: 公衆無線LANアクセスポイント一覧, title_en: "Public wireless LAN access points", items: [296fb2b133554763a31c4bf071ecb958]}
+    cultural_properties: {title: 文化財一覧, title_en: "Cultural properties", items: [2672fb55ea4b419199fc3149124c2073]}
+    shopping_streets: {title: 商店会一覧, title_en: "Shopping street associations", items: [ba71df3a109d421c8d433a7436992c09]}
+    food_business_licenses: {title: 食品等営業許可・届出一覧, title_en: "Food business permits and notifications", items: [e68f41ebfa5f4ea490ca9af701d44e02]}
   finance:
-    expenditure_by_policy: {title: 政策別の歳出決算額, items: [466bce6c8bb848eab38e9f479da32019]}
-    public_property: {title: 公有財産現在高, items: [6fb2cc77612b4435bcbede199fca7897]}
+    expenditure_by_policy: {title: 政策別の歳出決算額, title_en: "Settled expenditure by policy", items: [466bce6c8bb848eab38e9f479da32019]}
+    public_property: {title: 公有財産現在高, title_en: "Public property holdings", items: [6fb2cc77612b4435bcbede199fca7897]}
   resident_survey:
-    survey_2018: {title: 平成30年度 区民意識調査 ローデータ（自由回答あり）, items: [1b486f90e6de451c9bc9eac42be6f415]}
-    survey_2018_no_free_text: {title: 平成30年度 区民意識調査 ローデータ（自由回答なし）, items: [67d751d562424aae9aec43896d2c41be]}
-    survey_2018_binary: {title: 平成30年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [a1db0b0902be40ceb4ac91177121be72]}
-    survey_2018_codes: {title: 平成30年度 区民意識調査 コード表, items: [bae9c875daa940b1b3976b6b823349fd]}
-    survey_2019: {title: 令和元年度 区民意識調査 ローデータ（自由回答あり）, items: [c5633205d8634871b3aa2d26c0b508ef]}
-    survey_2019_no_free_text: {title: 令和元年度 区民意識調査 ローデータ（自由回答なし）, items: [62b430e4cfa444b98203357aab63c9cb]}
-    survey_2019_binary: {title: 令和元年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [bd70cd8eb4f2480fa4bf416ca2edd59f]}
-    survey_2019_codes: {title: 令和元年度 区民意識調査 コード表, items: [fab4e6560dfa4011b2a377fece0ddc9d]}
-    survey_2020: {title: 令和2年度 区民意識調査 ローデータ（自由回答あり）, items: [fa453c0c1abb42fc87ef3756b08b8468]}
-    survey_2020_no_free_text: {title: 令和2年度 区民意識調査 ローデータ（自由回答なし）, items: [efec6d8f94fe4e5a96a8573c1fc16edd]}
-    survey_2020_binary: {title: 令和2年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [209f1a25fbd34629a9ebe78b97c62e13]}
-    survey_2020_codes: {title: 令和2年度 区民意識調査 コード表, items: [16e7a243b4e444e188095b8bb0333f9e]}
-    survey_2021: {title: 令和3年度 区民意識調査 ローデータ（自由回答あり）, items: [95c19889e79b473f95aecdf831a8fd5a]}
-    survey_2021_no_free_text: {title: 令和3年度 区民意識調査 ローデータ（自由回答なし）, items: [90a60b94668a4b63840e4815bc0d80a8]}
-    survey_2021_codes: {title: 令和3年度 区民意識調査 コード表, items: [489c27a8513f4e93929dd8ae8655abed]}
-    survey_2022_binary: {title: 令和4年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [3fbae7e1a91b4ed8a3799c0c5dc223cd]}
-    survey_2022_codes: {title: 令和4年度 区民意識調査 コード表, items: [b5c89e69006448dda3f0e845eb345103]}
-    survey_2023_binary: {title: 令和5年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [743d19086895403db457a22dedd0f309]}
-    survey_2023_codes: {title: 令和5年度 区民意識調査 コード表, items: [b1a2925355da44e88b26acfcb1e28d74]}
-    survey_2024_binary: {title: 令和6年度 区民意識調査 ローデータ（自由回答なし・01形式）, items: [271a8a34765149b19f4a9cdf29faf0d9]}
-    survey_2024_codes: {title: 令和6年度 区民意識調査 コード表, items: [52fec8fdcb97494f969ddb4c7510b53b]}
+    survey_2018: {title: 平成30年度 区民意識調査 ローデータ（自由回答あり）, title_en: "Resident awareness survey, fiscal 2018: raw data (with free-text answers)", items: [1b486f90e6de451c9bc9eac42be6f415]}
+    survey_2018_no_free_text: {title: 平成30年度 区民意識調査 ローデータ（自由回答なし）, title_en: "Resident awareness survey, fiscal 2018: raw data (without free-text answers)", items: [67d751d562424aae9aec43896d2c41be]}
+    survey_2018_binary: {title: 平成30年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2018: raw data (without free-text answers, 0/1 format)", items: [a1db0b0902be40ceb4ac91177121be72]}
+    survey_2018_codes: {title: 平成30年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2018: code table", items: [bae9c875daa940b1b3976b6b823349fd]}
+    survey_2019: {title: 令和元年度 区民意識調査 ローデータ（自由回答あり）, title_en: "Resident awareness survey, fiscal 2019: raw data (with free-text answers)", items: [c5633205d8634871b3aa2d26c0b508ef]}
+    survey_2019_no_free_text: {title: 令和元年度 区民意識調査 ローデータ（自由回答なし）, title_en: "Resident awareness survey, fiscal 2019: raw data (without free-text answers)", items: [62b430e4cfa444b98203357aab63c9cb]}
+    survey_2019_binary: {title: 令和元年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2019: raw data (without free-text answers, 0/1 format)", items: [bd70cd8eb4f2480fa4bf416ca2edd59f]}
+    survey_2019_codes: {title: 令和元年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2019: code table", items: [fab4e6560dfa4011b2a377fece0ddc9d]}
+    survey_2020: {title: 令和2年度 区民意識調査 ローデータ（自由回答あり）, title_en: "Resident awareness survey, fiscal 2020: raw data (with free-text answers)", items: [fa453c0c1abb42fc87ef3756b08b8468]}
+    survey_2020_no_free_text: {title: 令和2年度 区民意識調査 ローデータ（自由回答なし）, title_en: "Resident awareness survey, fiscal 2020: raw data (without free-text answers)", items: [efec6d8f94fe4e5a96a8573c1fc16edd]}
+    survey_2020_binary: {title: 令和2年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2020: raw data (without free-text answers, 0/1 format)", items: [209f1a25fbd34629a9ebe78b97c62e13]}
+    survey_2020_codes: {title: 令和2年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2020: code table", items: [16e7a243b4e444e188095b8bb0333f9e]}
+    survey_2021: {title: 令和3年度 区民意識調査 ローデータ（自由回答あり）, title_en: "Resident awareness survey, fiscal 2021: raw data (with free-text answers)", items: [95c19889e79b473f95aecdf831a8fd5a]}
+    survey_2021_no_free_text: {title: 令和3年度 区民意識調査 ローデータ（自由回答なし）, title_en: "Resident awareness survey, fiscal 2021: raw data (without free-text answers)", items: [90a60b94668a4b63840e4815bc0d80a8]}
+    survey_2021_codes: {title: 令和3年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2021: code table", items: [489c27a8513f4e93929dd8ae8655abed]}
+    survey_2022_binary: {title: 令和4年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2022: raw data (without free-text answers, 0/1 format)", items: [3fbae7e1a91b4ed8a3799c0c5dc223cd]}
+    survey_2022_codes: {title: 令和4年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2022: code table", items: [b5c89e69006448dda3f0e845eb345103]}
+    survey_2023_binary: {title: 令和5年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2023: raw data (without free-text answers, 0/1 format)", items: [743d19086895403db457a22dedd0f309]}
+    survey_2023_codes: {title: 令和5年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2023: code table", items: [b1a2925355da44e88b26acfcb1e28d74]}
+    survey_2024_binary: {title: 令和6年度 区民意識調査 ローデータ（自由回答なし・01形式）, title_en: "Resident awareness survey, fiscal 2024: raw data (without free-text answers, 0/1 format)", items: [271a8a34765149b19f4a9cdf29faf0d9]}
+    survey_2024_codes: {title: 令和6年度 区民意識調査 コード表, title_en: "Resident awareness survey, fiscal 2024: code table", items: [52fec8fdcb97494f969ddb4c7510b53b]}
   catalog:
-    open_data_list: {title: オープンデータ一覧, items: [43bb84c58887432d8296a7a927a5012b]}
-    open_data_links: {title: オープンデータ関連リンク集, items: [0b70fc92e7b74b7ebdde386a531c4c13]}
+    open_data_list: {title: オープンデータ一覧, title_en: "List of open data", items: [43bb84c58887432d8296a7a927a5012b]}
+    open_data_links: {title: オープンデータ関連リンク集, title_en: "Links related to open data", items: [0b70fc92e7b74b7ebdde386a531c4c13]}
 # 取り込まないレイヤー（理由つき）
 skip:
   5c0be7b1fcfd49e985178de889248935: 現地調査の入力フォーム（テスト）。件数を返さない

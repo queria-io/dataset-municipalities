@@ -22,6 +22,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex, and the population by five-year age group, of each chome or koaza from the resident register, at the point nearest to January 1 of each year and at the latest point. The sources are the population tables by address and by address and five-year age group of the Aomori City open data, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

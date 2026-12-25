@@ -18,6 +18,8 @@ topics:
 - 福井県
 - 勝山市
 language: ja
+spatial_coverage:
+- '182061'
 licenses:
 - CC-BY-4.0
 contributors:

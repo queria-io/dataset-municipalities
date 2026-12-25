@@ -24,6 +24,8 @@ topics:
 - 和歌山県
 - 美浜町
 language: ja
+spatial_coverage:
+- '303810'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

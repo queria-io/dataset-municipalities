@@ -18,6 +18,8 @@ topics:
 - 兵庫県
 - 豊岡市
 language: ja
+spatial_coverage:
+- '282090'
 licenses:
 - CC-BY-4.0
 contributors:

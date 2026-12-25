@@ -18,6 +18,8 @@ topics:
 - 神奈川県
 - 逗子市
 language: ja
+spatial_coverage:
+- '142085'
 licenses:
 - CC-BY-4.0
 contributors:

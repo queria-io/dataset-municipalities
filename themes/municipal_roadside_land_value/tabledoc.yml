@@ -19,6 +19,8 @@ topics:
 - オープンデータ
 - 固定資産税路線価
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

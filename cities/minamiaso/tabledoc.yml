@@ -22,6 +22,8 @@ topics:
 - 熊本県
 - 南阿蘇村
 language: ja
+spatial_coverage:
+- '434337'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

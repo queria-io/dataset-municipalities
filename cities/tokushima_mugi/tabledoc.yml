@@ -18,6 +18,8 @@ topics:
 - 徳島県
 - 牟岐町
 language: ja
+spatial_coverage:
+- '363839'
 licenses:
 - CC-BY-4.0
 contributors:

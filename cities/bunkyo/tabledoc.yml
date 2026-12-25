@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 文京区
 language: ja
+spatial_coverage:
+- '131059'
 licenses:
 - CC-BY-4.0
 contributors:

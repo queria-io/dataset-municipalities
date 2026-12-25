@@ -22,6 +22,8 @@ topics:
 - 大阪府
 - 池田市
 language: ja
+spatial_coverage:
+- '272043'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 葛城市
 language: ja
+spatial_coverage:
+- '292117'
 licenses:
 - CC-BY-4.0
 contributors:

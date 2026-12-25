@@ -22,6 +22,8 @@ topics:
 - 群馬県
 - 沼田市
 language: ja
+spatial_coverage:
+- '102067'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

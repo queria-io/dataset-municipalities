@@ -18,6 +18,8 @@ topics:
 - 奈良県
 - 黒滝村
 language: ja
+spatial_coverage:
+- '294446'
 licenses:
 - CC-BY-4.0
 contributors:

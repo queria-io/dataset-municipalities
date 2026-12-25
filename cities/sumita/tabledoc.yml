@@ -18,6 +18,8 @@ topics:
 - 岩手県
 - 住田町
 language: ja
+spatial_coverage:
+- '034410'
 licenses:
 - CC-BY-4.0
 contributors:

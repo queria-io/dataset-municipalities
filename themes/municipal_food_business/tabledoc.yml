@@ -21,6 +21,8 @@ topics:
 - オープンデータ
 - 食品等営業許可・届出一覧
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 schemas:

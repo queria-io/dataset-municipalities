@@ -18,6 +18,8 @@ topics:
 - 栃木県
 - 佐野市
 language: ja
+spatial_coverage:
+- 092045
 licenses:
 - CC-BY-4.0
 contributors:

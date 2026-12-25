@@ -18,6 +18,8 @@ topics:
 - 愛媛県
 - 東温市
 language: ja
+spatial_coverage:
+- '382159'
 licenses:
 - CC-BY-4.0
 contributors:

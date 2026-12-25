@@ -26,6 +26,8 @@ topics:
 - 東京都
 - 町田市
 language: ja
+spatial_coverage:
+- '132098'
 licenses:
 - CC-BY-4.0
 contributors:

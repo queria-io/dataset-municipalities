@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 奥多摩町
 language: ja
+spatial_coverage:
+- '133086'
 licenses:
 - CC-BY-4.0
 contributors:

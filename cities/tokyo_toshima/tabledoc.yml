@@ -18,6 +18,8 @@ topics:
 - 東京都
 - 利島村
 language: ja
+spatial_coverage:
+- '133621'
 licenses:
 - CC-BY-4.0
 contributors:

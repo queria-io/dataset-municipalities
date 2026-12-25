@@ -26,6 +26,8 @@ topics:
 - 愛媛県
 - 上島町
 language: ja
+spatial_coverage:
+- '383562'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

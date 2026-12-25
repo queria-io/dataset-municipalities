@@ -26,6 +26,8 @@ topics:
 - 鹿児島県
 - 薩摩川内市
 language: ja
+spatial_coverage:
+- '462152'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

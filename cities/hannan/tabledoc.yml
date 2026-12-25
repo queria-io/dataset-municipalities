@@ -18,6 +18,8 @@ topics:
 - 大阪府
 - 阪南市
 language: ja
+spatial_coverage:
+- '272329'
 licenses:
 - CC-BY-4.0
 contributors:

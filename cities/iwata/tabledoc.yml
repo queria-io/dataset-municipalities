@@ -22,6 +22,8 @@ topics:
 - 静岡県
 - 磐田市
 language: ja
+spatial_coverage:
+- '222119'
 licenses:
 - CC-BY-4.0
 contributors:

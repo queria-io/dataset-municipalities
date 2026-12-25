@@ -22,6 +22,8 @@ topics:
 - 静岡県
 - 下田市
 language: ja
+spatial_coverage:
+- '222194'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

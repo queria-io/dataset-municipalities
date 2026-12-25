@@ -22,6 +22,8 @@ topics:
 - 岐阜県
 - 笠松町
 language: ja
+spatial_coverage:
+- '213039'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

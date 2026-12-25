@@ -18,6 +18,8 @@ topics:
 - 京都府
 - 京丹波町
 language: ja
+spatial_coverage:
+- '264075'
 licenses:
 - CC-BY-4.0
 contributors:

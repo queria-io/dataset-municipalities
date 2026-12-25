@@ -18,6 +18,8 @@ topics:
 - 香川県
 - 小豆島町
 language: ja
+spatial_coverage:
+- '373249'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -22,6 +22,8 @@ topics:
 - 徳島県
 - 板野町
 language: ja
+spatial_coverage:
+- '364045'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

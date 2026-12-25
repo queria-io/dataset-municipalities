@@ -18,6 +18,8 @@ topics:
 - 岐阜県
 - 美濃加茂市
 language: ja
+spatial_coverage:
+- '212113'
 licenses:
 - CC-BY-4.0
 contributors:

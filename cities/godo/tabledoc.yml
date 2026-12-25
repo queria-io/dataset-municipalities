@@ -18,6 +18,8 @@ topics:
 - 岐阜県
 - 神戸町
 language: ja
+spatial_coverage:
+- '213811'
 licenses:
 - CC-BY-4.0
 contributors:

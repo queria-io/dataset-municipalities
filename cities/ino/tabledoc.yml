@@ -18,6 +18,8 @@ topics:
 - 高知県
 - いの町
 language: ja
+spatial_coverage:
+- '393860'
 licenses:
 - CC-BY-4.0
 contributors:

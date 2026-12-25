@@ -26,6 +26,8 @@ topics:
 - 奈良県
 - 広陵町
 language: ja
+spatial_coverage:
+- '294268'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

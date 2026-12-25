@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 二本松市
 language: ja
+spatial_coverage:
+- 072109
 licenses:
 - CC-BY-4.0
 contributors:

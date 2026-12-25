@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 子育て関連施設一覧＆ひろば
+title:
+  ja: 子育て関連施設一覧＆ひろば
+  en: Child-rearing facilities and drop-in playrooms
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「子育て関連施設一覧＆ひろば」です。列の title は区が付けた列名です。
 sources:
 - arcgis

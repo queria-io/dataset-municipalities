@@ -18,6 +18,8 @@ topics:
 - 東京都
 - あきる野市
 language: ja
+spatial_coverage:
+- '132284'
 licenses:
 - CC-BY-4.0
 contributors:

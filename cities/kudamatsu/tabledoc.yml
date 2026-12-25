@@ -18,6 +18,8 @@ topics:
 - 山口県
 - 下松市
 language: ja
+spatial_coverage:
+- '352071'
 licenses:
 - CC-BY-4.0
 contributors:

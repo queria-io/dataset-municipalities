@@ -18,6 +18,8 @@ topics:
 - 福井県
 - あわら市
 language: ja
+spatial_coverage:
+- '182087'
 licenses:
 - CC-BY-4.0
 contributors:

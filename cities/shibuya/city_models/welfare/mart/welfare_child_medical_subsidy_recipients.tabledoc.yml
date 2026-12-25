@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 子ども医療費助成の受給者数
+title:
+  ja: 子ども医療費助成の受給者数
+  en: Recipients of the children's medical expense subsidy
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「子ども医療費助成の受給者数」です。列の title は区が付けた列名です。
 sources:
 - arcgis

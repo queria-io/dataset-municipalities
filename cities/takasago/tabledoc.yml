@@ -22,6 +22,8 @@ topics:
 - 兵庫県
 - 高砂市
 language: ja
+spatial_coverage:
+- '282162'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

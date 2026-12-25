@@ -18,6 +18,8 @@ topics:
 - 千葉県
 - 浦安市
 language: ja
+spatial_coverage:
+- '122271'
 licenses:
 - CC-BY-4.0
 contributors:

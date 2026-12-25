@@ -22,6 +22,8 @@ topics:
 - 京都府
 - 木津川市
 language: ja
+spatial_coverage:
+- '262145'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

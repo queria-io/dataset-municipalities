@@ -18,6 +18,8 @@ topics:
 - 富山県
 - 舟橋村
 language: ja
+spatial_coverage:
+- '163210'
 licenses:
 - CC-BY-4.0
 contributors:

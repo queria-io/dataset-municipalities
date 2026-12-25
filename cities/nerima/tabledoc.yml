@@ -36,6 +36,8 @@ topics:
 - 避難
 - GIS
 language: ja
+spatial_coverage:
+- '131202'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -79,11 +81,17 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: population
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 - name: disaster_prevention
-  title: 防災設備
+  title:
+    ja: 防災設備
+    en: Disaster prevention facilities
 - name: meta
-  title: 取り込み記録
+  title:
+    ja: 取り込み記録
+    en: Import log
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。

@@ -19,6 +19,8 @@ topics:
 - オープンデータ
 - 町丁・地区別の人口と世帯数
 language: ja
+spatial_coverage:
+- JP
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

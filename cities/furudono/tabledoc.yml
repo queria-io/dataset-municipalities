@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 古殿町
 language: ja
+spatial_coverage:
+- '075051'
 licenses:
 - CC-BY-4.0
 contributors:

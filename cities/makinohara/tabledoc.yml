@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 牧之原市
 language: ja
+spatial_coverage:
+- '222267'
 licenses:
 - CC-BY-4.0
 contributors:

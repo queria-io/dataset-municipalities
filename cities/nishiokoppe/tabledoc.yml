@@ -18,6 +18,8 @@ topics:
 - 北海道
 - 西興部村
 language: ja
+spatial_coverage:
+- 015628
 licenses:
 - CC-BY-4.0
 contributors:

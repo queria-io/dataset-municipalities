@@ -18,6 +18,8 @@ topics:
 - 山梨県
 - 上野原市
 language: ja
+spatial_coverage:
+- '192121'
 licenses:
 - CC-BY-4.0
 contributors:

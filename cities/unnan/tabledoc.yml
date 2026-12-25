@@ -18,6 +18,8 @@ topics:
 - 島根県
 - 雲南市
 language: ja
+spatial_coverage:
+- '322091'
 licenses:
 - CC-BY-4.0
 contributors:

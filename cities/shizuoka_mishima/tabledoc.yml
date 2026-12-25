@@ -18,6 +18,8 @@ topics:
 - 静岡県
 - 三島市
 language: ja
+spatial_coverage:
+- '222062'
 licenses:
 - CC-BY-4.0
 contributors:

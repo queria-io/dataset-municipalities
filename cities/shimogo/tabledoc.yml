@@ -18,6 +18,8 @@ topics:
 - 福島県
 - 下郷町
 language: ja
+spatial_coverage:
+- 073628
 licenses:
 - CC-BY-4.0
 contributors:
