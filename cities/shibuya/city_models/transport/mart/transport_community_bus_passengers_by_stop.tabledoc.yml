@@ -9,6 +9,7 @@ primary_key:
 columns:
 - name: local_government_code
   title: 全国地方公共団体コード
+  entity: city
 - name: year
   title: 年
 - name: fiscal_year

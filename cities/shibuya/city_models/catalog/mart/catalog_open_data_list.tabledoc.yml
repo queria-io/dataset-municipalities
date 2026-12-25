@@ -11,6 +11,7 @@ columns:
   title: ファイル_ID
 - name: local_government_code
   title: 全国地方公共団体コード
+  entity: city
 - name: dataset_title
   title: データセット_タイトル
 - name: dataset_summary

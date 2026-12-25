@@ -257,6 +257,7 @@ def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
         "primary_key": key if any(c["name"] == "object_id" for c in columns) else None,
         "columns": [
             {"name": c["name"], "title": "形" if c["name"] == "geometry" else c["source"]}
+            | ({"entity": "city"} if c["name"] == "local_government_code" else {})
             for c in columns
         ] + [{"name": "arcgis_item_id", "title": "ArcGIS のアイテム ID",
               "description": "https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ"}],

@@ -19,6 +19,7 @@ topics:
 - 地番参考図
 columns:
 - name: 全国地方公共団体コード
+  entity: city
 - name: 町字
 - name: 地番
 - name: 形状

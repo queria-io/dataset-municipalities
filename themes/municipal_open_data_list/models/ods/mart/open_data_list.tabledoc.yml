@@ -19,6 +19,7 @@ topics:
 columns:
 - name: データセット_ID
 - name: 全国地方公共団体コード
+  entity: city
 - name: 地方公共団体名
 - name: データセット_タイトル
 - name: データセット_サブタイトル
