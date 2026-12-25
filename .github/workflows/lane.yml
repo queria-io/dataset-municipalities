@@ -40,6 +40,9 @@ jobs:
       concurrency_group: queria-catalog-write-${{ inputs.lane }}
       # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
       changed_directories: true
+      # 品質の指摘と、それが指す元の行。公開元のファイルが良くなると行が減る
+      allow_shrink: >-
+        checks.issue checks.original_rows checks.readability checks.readability_rule checks.readability_violation
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       # つくば市（cities/tsukuba）の住所を Queria の geocoder で座標にする
