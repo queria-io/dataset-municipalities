@@ -1,0 +1,11 @@
+no,name,requirement,format,description
+1,local_government_code,必須,文字列,全国地方公共団体コード（6桁）
+2,fiscal_year,必須,整数,固定資産税路線価の年度（西暦）
+3,price_survey_date,必須,日付（YYYY-MM-DD）,価格調査基準日。基準年度の前年の1月1日
+4,adjustment_date,任意,日付（YYYY-MM-DD）,価格に反映されている時点修正の基準日。空欄は、時点修正前の価格か、配布資料から修正の有無を確認できない価格
+5,road_number,任意,文字列,原典の路線番号。原典に無い配布元は空欄
+6,line_id,任意,文字列,原典が線ごとに付けた識別子。原典に無い配布元は空欄
+7,price,必須,整数,固定資産税路線価（1㎡あたりの円）
+8,is_land_readjustment,必須,真偽値,土地区画整理事業の区域を対象にした別図の線であること
+9,geometry,必須,文字列（WKT、世界測地系の経度・緯度）,道路区間の線
+10,source_license,必須,文字列,配布データの利用条件

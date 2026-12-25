@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 固定資産税路線価（全国集約）
+  en: Fixed Asset Tax Roadside Land Values (nationwide collection)
+description:
+  ja: |-
+    自治体が固定資産税の土地の評価のために道路区間ごとに付けた、1㎡あたりの価格（固定資産税路線価）です。価格は価格調査基準日（price_survey_date）の地価公示価格の7割を目安に決められます。adjustment_date がある行は、その日までに地価が下がった区間の価格が下げられています。地価が上がった区間の価格は、価格調査基準日の水準のままです。自治体ごとに、公開されている最新の年度のファイルを収録します。
+
+    対象市区町村の公開表をまとめたものです。
+  en: |-
+    Prices per square meter that municipalities assign to each road section to assess land for the fixed asset tax (roadside land values). A price is set at about 70% of the official land price as of the price survey date (price_survey_date). In rows with an adjustment_date, the prices of sections where land prices fell by that date have been lowered. Prices of sections where land prices rose stay at the level of the price survey date. Each municipality contributes its latest published fiscal year.
+
+    This table combines the public tables of the participating municipalities.
+topics:
+- 固定資産税
+- 路線価
+- 地価
+- 固定資産税路線価
+columns:
+- name: local_government_code
+  description: 全国地方公共団体コード（6桁）
+- name: fiscal_year
+  description: 固定資産税路線価の年度（西暦）
+- name: price_survey_date
+  description: 価格調査基準日。基準年度の前年の1月1日
+- name: adjustment_date
+  description: 価格に反映されている時点修正の基準日。空欄は、時点修正前の価格か、配布資料から修正の有無を確認できない価格
+- name: road_number
+  description: 原典の路線番号。原典に無い配布元は空欄
+- name: line_id
+  description: 原典が線ごとに付けた識別子。原典に無い配布元は空欄
+- name: price
+  description: 固定資産税路線価（1㎡あたりの円）
+- name: is_land_readjustment
+  description: 土地区画整理事業の区域を対象にした別図の線であること
+- name: geometry
+  description: 道路区間の線
+- name: source_license
+  description: 配布データの利用条件
+- name: source_url
+  description: 元のファイルの URL
+- name: corrections
+  description: この行で Queria が直した箇所のラベルのコード

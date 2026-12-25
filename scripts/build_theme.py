@@ -140,6 +140,13 @@ def item_queries(con: duckdb.DuckDBPyConnection, cities: list[str], item: dict, 
     return queries
 
 
+# By item: the condition every row of a publisher meets, and the column that names its snapshot
+SCOPED_CHECKS = {
+    "town_population": ("reference_date IS NOT NULL AND population >= 0 AND households >= 0", "reference_date"),
+    "roadside_land_value": ("price > 0 AND price_survey_date IS NOT NULL AND geometry LIKE '%LINESTRING (%'", "fiscal_year"),
+}
+
+
 def scoped_queries(con, item, targets) -> list[str]:
     """The snapshot of each publisher, complete or refused. One not built since it was registered is left out."""
     table = registry.table(item)
@@ -155,9 +162,10 @@ def scoped_queries(con, item, targets) -> list[str]:
                            " AND table_name = ?", [dataset, table]).fetchone()[0]:
             log.warning("%s: %s is registered but not published yet", dataset, table)
             continue
+        complete, snapshot = SCOPED_CHECKS[item["id"]]
         total, valid, dates = con.execute(
-            f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ? AND reference_date IS NOT NULL"
-            f" AND population >= 0 AND households >= 0 AND source_url IS NOT NULL), count(DISTINCT reference_date)"
+            f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ? AND {complete}"
+            f" AND source_url IS NOT NULL), count(DISTINCT {snapshot})"
             f" FROM {published_table}",
             [code],
         ).fetchone()

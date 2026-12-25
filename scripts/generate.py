@@ -120,7 +120,8 @@ def item_models(item: dict) -> None:
         ),
         "topics": [*topics(item), item["name"]],
         "columns": [
-            *({"name": c["name"]} for c in item["columns"]),
+            *({"name": c["name"]} | ({"description": c["description"]} if item.get("column_descriptions") else {})
+              for c in item["columns"]),
             {"name": "source_url", "description": "元のファイルの URL"},
             {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],

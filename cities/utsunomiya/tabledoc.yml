@@ -17,6 +17,8 @@ description:
 
     「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
 
+    「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
+
     宇都宮市が[CC BY](https://opendefinition.org/licenses/cc-by/)で公開する[地籍図データ（2026年1月1日時点）](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101)を Queria が加工したものです。 全7地区の筆界に町名コードで大字名を付け、本番・枝番・小枝番を地番にまとめました。 数字で地番を表せる筆を収録し、形状をJGD2011平面直角座標系第IX系から経緯度に変換しました。 輪郭と面積を保てる自己接触は補正し、補正した行にラベルを付けました。 市が固定資産税の賦課資料として作成した地番配置の参考図です。[宇都宮市の利用規約](https://data.city.utsunomiya.tochigi.jp/terms/)
   en: |-
     The stats schema has the number of households and the population by sex of each town from the resident register, from the end of March 2012, at the point nearest to January 1 of each year and at the latest point. The sources are "Population by Town", "Population by Town (past end of March)" and "Resident Register Population" of the Utsunomiya City Open Data Catalog, used under [CC BY](https://opendefinition.org/licenses/cc-by/) and processed by Queria.
@@ -30,6 +32,8 @@ description:
     Source: Utsunomiya City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 
     The dataset also includes Population and households by town or district. Each row records its source file and license.
+
+    The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 
     Queria processed the [cadastral map as of January 1, 2026](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101) published by Utsunomiya City under [CC BY](https://opendefinition.org/licenses/cc-by/). Queria added town names by town code and combined the main, branch and sub-branch lot numbers for all seven sections. Parcels with numeric lot numbers are included, and coordinates were converted from JGD2011 Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude. Queria labeled self-touching rings that were corrected while preserving their boundaries and areas. The city prepared the map as a reference for assessing property tax. [City terms of use](https://data.city.utsunomiya.tochigi.jp/terms/)
 topics:

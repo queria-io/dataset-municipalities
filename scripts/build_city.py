@@ -44,6 +44,7 @@ from municipalities import (
     operation_signals,
     ownership,
     rejected_sources,
+    roadside_land_value,
     parcel,
     private_home,
     published,
@@ -248,6 +249,18 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             data = read.download(entry.get("download_url", entry["url"]), entry["format"])
             observations.stage("normalize")
             result = land_number_crosswalk.records(entry, data, names)
+            rows.extend(row | {"_source_url": entry["url"]} for row in result.rows)
+        return listed_source(entries[0]), judge.Result([], names, rows)
+    if item.get("kind") == "roadside_land_value":
+        entries = [entry for entry in item["sources"] if entry["lg_code"] == m["lg_code"]]
+        rows = []
+        for index, entry in enumerate(entries):
+            if index:
+                time.sleep(2)
+            observations.stage("download", entry["url"])
+            data = read.download(entry["url"], entry["format"])
+            observations.stage("normalize")
+            result = roadside_land_value.records(entry, data, names)
             rows.extend(row | {"_source_url": entry["url"]} for row in result.rows)
         return listed_source(entries[0]), judge.Result([], names, rows)
     listed = {s["lg_code"]: s for s in item.get("sources", [])}
@@ -679,7 +692,7 @@ def collect(dataset: str, m: dict, *, checks: dict[str, observations.Check] | No
                         check.configure(entry)
                 source, result = judge_item(m, item, today, files)
                 # Resolve metadata after all admission and publisher checks.
-                if not check.publisher_mismatch and item.get("kind") not in ("land_number_crosswalk", "town_population"):
+                if not check.publisher_mismatch and item.get("kind") not in ("land_number_crosswalk", "town_population", "roadside_land_value"):
                     source = license_lookup.enrich(source)
                 check.finish(source, result, searched=bool(m.get("portal")), item=item)
                 if checks is not None:

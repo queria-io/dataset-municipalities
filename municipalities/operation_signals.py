@@ -47,7 +47,7 @@ def check(item, state, issues, *, counts=None, corrections=None, error="", stage
         result["OP-07"] = result["OP-19"] = 0
         if item == "chiban":
             result["OP-15"] = int(any(issues.get(label) for label in GEOMETRY))
-        elif item != "land_number_crosswalk":
+        elif item not in ("land_number_crosswalk", "roadside_land_value"):
             for key, label in (("OP-09", "rows_before_header"), ("OP-12", "example_row")):
                 result[key] = counts.get(label) or issues.get(label, 0)
             result["OP-10"] = int(bool(issues.get("missing_column") or issues.get("other_format")))
