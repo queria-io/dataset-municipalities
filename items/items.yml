@@ -8811,7 +8811,7 @@
   excludes: []
   row_name: 介護サービス事業所名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
-  aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項}
+  aliases: {市区町村コード: 全国地方公共団体コード, 名称: 介護サービス事業所名称, 名称_カナ: 介護サービス事業所名称_カナ, 名称_英語: 介護サービス事業所名称_英字, 団体名: 法人の名称, 利用可能日時特記事項: 利用可能曜日特記事項, 都道府県コード又は市町村コード: 全国地方公共団体コード, 事業所名: 介護サービス事業所名称, 事業所名カナ: 介護サービス事業所名称_カナ, サービスの種類: 実施サービス}
   sources:
     - {"lg_code": "084433", "title": "介護サービス事業所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1896", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15293", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-06-19"}
     - {"lg_code": "083020", "title": "介護サービス事業所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1835", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14898", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
@@ -8873,7 +8873,7 @@
   excludes: []
   row_name: 名称
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
-  aliases: {市区町村コード: 全国地方公共団体コード, 団体名: 法人の名称, 利用可能曜日: 診療曜日, 開始時間: 診療開始時間, 終了時間: 診療終了時間, 利用可能日時特記事項: 診療日時特記事項}
+  aliases: {市区町村コード: 全国地方公共団体コード, 団体名: 法人の名称, 利用可能曜日: 診療曜日, 開始時間: 診療開始時間, 終了時間: 診療終了時間, 利用可能日時特記事項: 診療日時特記事項, 所在地: 所在地_連結表記, 市町村: 所在地_市区町村, 現存・休止: 状況}
   sources:
     - {"lg_code": "204129", "title": "病院（令和4年4月1日時点）", "page_url": "https://sena-opendata.jp/dataset/detail/11", "url": "https://sena-opendata.jp/uploads/dataset/552.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "row_filter": {"column": "自治体名", "value": "売木村"}, "aliases": {"施設名称": "名称", "所在地": "所在地_連結表記", "No": "ID"}}
     - {"lg_code": "084433", "title": "医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1892", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15302", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-07-01"}
