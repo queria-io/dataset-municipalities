@@ -379,7 +379,14 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 
 ## 入札・プロポーザル・補助金の巡回
 
-`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で、毎月 28 日と、巡回のコードを変えたときに動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）、`notices.crawls`（1 行が 1 市区町村）、`notices.sources`（見に行くページの一覧。1 行が 1 市区町村の 1 種類の 1 ページ）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+
+| 実行 | 時期 | 内容 |
+|---|---|---|
+| 全体の巡回 | 毎月 28 日、巡回のコードを変えたとき、手動 | 公式サイトを巡回して全部の表を作り直す。一覧のページを `sources` に書く |
+| 毎週の確認（`SYNC_MODE=watch`） | 毎週月曜 | 公開中の `sources` のページだけを開き、前に無かった件を `notices` に足す。新しいリンクは 1 市区町村あたり 30 ページまで開いて日付を読む |
+
+`sources` には、どの市区町村にも 4 つの種類の行があります。一覧のページが見つかっていない種類は `url` が空で、`status` に理由が入ります。`notices` の `first_seen_at` は初めて集めた日、`crawled_at` は最後にページに載っていた日です。どちらの実行も、公開中の表から `first_seen_at` を引き継ぎます。手元で試すときは `NOTICES_CODES="132128 082201" SYNC_MODE=watch` のように団体コードを絞ります。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う
