@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 項目に該当するファイル
+  en: Files matching each item
+description:
+  ja: 自治体と項目ごとに、catalog_datasets と catalog_files の中で項目に該当したファイルの一覧です。データセット名（ホームページではページ名とリンクの周りの文）に項目の語が含まれるか、ファイル名が自治体標準オープンデータセットの命名規則に沿っている場合に該当とします。配布元を個別に確認して登録した項目は、登録したファイルを載せます。1 行が 1 つのファイルです。ファイルの中身は読んでいません。中身を読んで判定した結果は sources と issues にあります。
+  en: The files in catalog_datasets and catalog_files that match each item, by local government. A file matches when the dataset title (on a website, the page title and the text around the link) contains one of the item's words, or when the file follows the naming rule of the standard open datasets. Items whose source was checked and registered have the registered file. Each row is one file. The contents are not read; the results of reading them are in sources and issues.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: item
+    title: 項目
+  - name: dataset_title
+    title: データセット名
+  - name: dataset_page_url
+    title: カタログのデータセットのページ
+  - name: name
+    title: ファイルの名前
+  - name: url
+    title: ファイルのURL
+    description: カタログがファイルの URL を一覧で公開していないデータセットでは空です。
+  - name: format
+    title: ファイル形式
+  - name: modified
+    title: カタログ上の更新日
+  - name: host
+    title: カタログのホスト名
+  - name: matched_by
+    title: 該当した理由
+    description: title はデータセット名、file_name は標準のファイル名、registered は個別に登録したファイルです。
+  - name: selected
+    title: 選んだファイル
+    description: 自治体と項目ごとに 1 つだけ true です。形式と更新日をもとに選びます。自治体のカタログとして登録したサイトのファイルを優先します。

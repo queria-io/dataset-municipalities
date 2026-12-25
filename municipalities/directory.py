@@ -5,13 +5,14 @@ import json
 import logging
 import os
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import astuple, fields
 from datetime import date
 from pathlib import Path
 
 import duckdb
 
-from municipalities import discovery, registered_sites, registry, site_survey
+from municipalities import discovery, item_files, registered_sites, registry, site_survey
 from municipalities.catalog import HARP, SITE, Package, Resource
 from municipalities.registered_sites import AgencyList, http_url
 from municipalities.site_survey import Site
@@ -220,6 +221,17 @@ def refresh_listed(
     }
 
 
+def write_rows(con: duckdb.DuckDBPyConnection, build: Path, table: str, columns: dict[str, str],
+               rows: Iterable[tuple]) -> None:
+    """Create a table with the rows, through a file: inserting a hundred thousand one by one takes minutes."""
+    lines = build / f"{table}.jsonl"
+    with lines.open("w", encoding="utf-8") as out:
+        out.writelines(json.dumps(dict(zip(columns, row)), ensure_ascii=False) + "\n" for row in rows)
+    con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_json(?, columns = ?, format = 'newline_delimited')",
+                [str(lines), columns])
+    lines.unlink()
+
+
 def copy_directory(
     con: duckdb.DuckDBPyConnection, build: Path, names: list[dict], *, checks_date: str | None = None,
 ) -> None:
@@ -284,15 +296,12 @@ def copy_directory(
     measured = [(code, numbers, date) for code, (numbers, date) in combined.items() if code in code_set]
     if measured:
         con.executemany("INSERT INTO catalog_item_discovery VALUES (?, ?, ?)", measured)
+    listed = {table: [row for row in rows if row[0] in code_set] for table, rows in listed.items()}
     for table, columns in LISTED_COLUMNS.items():
-        # Through a file: inserting a hundred thousand rows one by one takes minutes
-        rows = build / f"{table}.jsonl"
-        with rows.open("w", encoding="utf-8") as out:
-            out.writelines(json.dumps(dict(zip(columns, row)), ensure_ascii=False) + "\n"
-                           for row in listed[table] if row[0] in code_set)
-        con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_json(?, columns = ?, format = 'newline_delimited')",
-                    [str(rows), columns])
-        rows.unlink()
+        write_rows(con, build, table, columns, listed[table])
+    write_rows(con, build, "item_files", item_files.COLUMNS, item_files.rows(
+        listed["catalog_datasets"], listed["catalog_files"], registry.items(catalog_only=True),
+        item_files.catalog_hosts((row.url, row.kind) for row in surveyed)))
 
     con.executemany("INSERT INTO directory_reference VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     list(directory_rows(names, registered, surveyed)))
@@ -311,6 +320,6 @@ def copy_directory(
     con.execute("CREATE TABLE directory_metadata AS SELECT ?::JSON AS metadata", [
         json.dumps(metadata, ensure_ascii=False),
     ])
-    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", *LISTED_COLUMNS,
+    for table in ("directory_reference", "catalog_items", "catalog_item_discovery", *LISTED_COLUMNS, "item_files",
                   "directory_metadata", "publication_sites", "registered_catalogs"):
         con.execute(f"COPY {table} TO '{build}/{table}.parquet' (FORMAT parquet)")
