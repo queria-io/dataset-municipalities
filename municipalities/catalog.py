@@ -168,6 +168,7 @@ def kind(portal: str) -> str:
     return "dataeye" if host.endswith(".dataeye.jp") or host in DATAEYE_HOSTS else "ckan"
 
 
+@functools.lru_cache(maxsize=1 << 18)
 def normalize(text: str) -> str:
     return unicodedata.normalize("NFKC", text or "")
 
@@ -470,6 +471,7 @@ def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
     return portal_license.harp_publisher(title), labels
 
 
+@functools.lru_cache(maxsize=1 << 19)
 def _file_stem(url: str) -> str:
     path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
     return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
