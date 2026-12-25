@@ -2,6 +2,8 @@ import json
 import subprocess
 import sys
 
+from scripts import groups
+
 
 def _groups(out: dict) -> list[str]:
     return [b["group"] for lane in json.loads(out["lanes"]) for b in json.loads(lane["batches"])]
@@ -139,3 +141,14 @@ def test_the_lane_does_not_depend_on_which_directories_are_built():
     some = json.loads(_plan({"DIRECTORIES": "cities/otsu cities/abashiri"})["lanes"])
     assert {lane["lane"]: json.loads(lane["batches"])[0]["group"] for lane in some} == {
         lane_of["cities/otsu"]: "cities/otsu", lane_of["cities/abashiri"]: "cities/abashiri"}
+
+
+def test_cities_with_a_file_registered_from_a_local_catalog():
+    items = '''
+    - {"lg_code": "112186", "page_url": "https://a.example/datasets/1", "url": "https://a.example/resource/1"}
+    - lg_code: '122319'
+      page_url: https://b.example/datasets/2
+      url: https://a.example/resource/2
+    - {lg_code: '131016', page_url: https://a.example/datasets/3, url: https://b.example/3.csv}
+'''
+    assert groups.registered_from({"https://a.example"}, items) == {"112186", "122319"}

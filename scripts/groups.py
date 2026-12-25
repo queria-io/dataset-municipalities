@@ -5,8 +5,8 @@ after another, and the lanes at the same time. A municipality is built in the la
 the municipalities registered to its catalog are, so a shared catalog is read by one lane, and a
 dataset is always built in the same lane.
 
-A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities are
-listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
+A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities, and
+the cities with a file registered from it in items/items.yml, are listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
 workflow of their own are omitted from both outputs.
 
 With DIRECTORIES set (a manual run), only those directories are built. With CHANGED_BASE set
@@ -22,6 +22,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -42,9 +43,24 @@ REGIONS = [("01", "hokkaido"), ("07", "tohoku"), ("14", "kanto"), ("23", "chubu"
            ("35", "chugoku"), ("39", "shikoku"), ("47", "kyushu")]
 
 
+def registered_from(portals: set[str], items: str) -> set[str]:
+    """The lg_code of the entries of items.yml whose url is on one of the portals. Read line by line,
+    as the workflow runs this script without installing a YAML parser."""
+    codes, code = set(), ""
+    for line in items.splitlines():
+        if found := re.search(r"""\blg_code"?: *["']?(\d{6})""", line):
+            code = found[1]
+        url = re.search(r"""\burl"?: *["']?([^"', ]+)""", line)
+        if url and any(url[1].startswith(f"{portal}/") for portal in portals):
+            codes.add(code)
+    return codes
+
+
 def local_cities() -> set[str]:
     local = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == "local"}
     codes = {m["lg_code"] for m in read_registrations(ROOT) if m["portal"] in local}
+    # Cities of another catalog with a file registered from one of these
+    codes |= registered_from(local, (ROOT / "items/items.yml").read_text(encoding="utf-8"))
     return {n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv")) if n["lg_code"] in codes}
 
 

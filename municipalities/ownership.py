@@ -120,7 +120,9 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return code in ids and len(ids) == 1
         if names:
             return None
-        places = name_codes(first(locations), pref) or _codes(first(location_ids))
+        # A prefecture in the municipality's column (cells shifted by one) does not name another municipality
+        places = {c for c in name_codes(first(locations), pref) or _codes(first(location_ids))
+                  if not registry.is_prefecture(c)}
         if places:
             return code in places and len(places) == 1
         return None

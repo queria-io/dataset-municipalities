@@ -19,6 +19,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
@@ -710,13 +711,15 @@ def _preference(item: dict, package: Package) -> int:
     return next((i for i, p in enumerate(prefer) if p in normalize(package.title)), len(prefer))
 
 
-def _resource(package: Package, formats: tuple[str, ...] = READABLE) -> Resource | None:
+def _resource(package: Package, formats: tuple[str, ...] = READABLE, partial: Sequence[str] = ()) -> Resource | None:
     readable = [r for r in package.resources if r.format in formats]
     if not readable:
         return None
     # The newest file of the package; on the same day, in the order of formats
     first = sorted(readable, key=lambda r: formats.index(r.format))
-    return sorted(first, key=lambda r: r.modified, reverse=True)[0]
+    newest = sorted(first, key=lambda r: r.modified, reverse=True)
+    # A file of the whole list before a file of a part of it (item's partial), however new the part is
+    return min(newest, key=lambda r: any(word in r.name for word in partial))
 
 
 def _slug(item: dict) -> str:
@@ -775,7 +778,7 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     anyway = tuple(sorted({r.format for p in candidates for r in p.resources} - set(formats)))
     passes = (formats, anyway) if "formats" in item else (formats, DOCUMENT)
     for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
-        resource = _resource(package, wanted)
+        resource = _resource(package, wanted, item.get("partial", ()))
         if resource:
             terms = resource.license_terms + package.license_terms
             # Keep the existing parcel admission check independent of audit metadata.

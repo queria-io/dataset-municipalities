@@ -102,6 +102,11 @@ def test_education_location_and_prefectural_rows():
     assert ownership.select_rows("394246", [["全国地方公共団体コード"], ["390003"]], 0, {}) == []
 
 
+def test_a_prefecture_in_the_municipality_column_is_not_another_municipality():
+    rows = [["教育機関_学校名", "教育機関_学校所在地_市区町村"], ["阿山小学校", "三重県"]]
+    assert ownership.select_rows("242161", rows, 0, {}) == rows
+
+
 def test_same_name_across_prefectures_must_match_within_a_regional_table():
     rows = [["地方公共団体名", "全国地方公共団体コード"],
             ["府中市", "132063"], ["府中市", "342084"], ["府中市", ""]]
