@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：香南市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    香南市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する[令和8年地番参考図](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html)の筆を Queria が加工しました。 原典149,967形状のうち数字の地番がある116,761件から、大字がない27件と無効な形状235件を除いた116,499行を収録します。 大字コードの先頭で合併前の町村を見分け、町字名の前に付けました。平面直角座標系第IV系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Konan City, Kochi, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Konan City, Kochi (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed the parcels of [Konan City's 2026 parcel reference map](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 149,967 shapes, 116,761 have a numeric lot number. 27 without a town name and 235 with invalid geometry were omitted, leaving 116,499 rows. The name of the former municipality, identified by the first digit of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

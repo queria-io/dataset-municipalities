@@ -1491,3 +1491,64 @@ def test_source_geometry_validation_rejects_ring_that_appears_valid_after_roundi
                           layout | {"require_valid_source_geometry": True})
     assert not result.rows
     assert [(issue.label, issue.count) for issue in result.issues] == [("parcel_geometry_invalid", 1)]
+
+
+def test_fixed_width_code_splits_town_and_lot_components_and_keeps_listed_kinds():
+    records = [["00100020010000"], ["00100020010005"], ["00100030000001"], ["04703500090000"]]
+    layout = {
+        "fixed_width_code": {"column": "EL", "parts": {"字": 3, "本番": 4, "枝番": 3, "孫番": 2, "曾番": 1, "合番": 1},
+                             "keep": {"合番": ["0", "5"]}},
+        "town_code": "字", "town_code_width": 3, "towns": {"001": "桜井", "047": "初瀬"},
+        "chiban": ["本番", "枝番", "孫番", "曾番"], "chiban_zero_padding": True,
+    }
+    result = parcel.judge(ITEM, shp_zip(["EL"], records), "ZIP", "292061", layout=layout)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("桜井", "2-1"), ("桜井", "2-1"), ("初瀬", "350-9")]
+
+
+def test_fixed_width_code_rejects_a_code_of_another_length():
+    layout = {"fixed_width_code": {"column": "EL", "parts": {"字": 3, "本番": 4}}, "town_code": "字",
+              "towns": {"001": "桜井"}, "chiban": ["本番"]}
+    with pytest.raises(ValueError, match="fixed-width code"):
+        parcel.judge(ITEM, shp_zip(["EL"], [["00100020"]]), "ZIP", "292061", layout=layout)
+
+
+def test_town_code_prefix_names_the_former_municipality_before_the_town():
+    records = [["1001", "3"], ["30104", "3-2"], ["30000", "5"], ["99999", "7"]]
+    layout = {
+        "town_code": "AZACD", "chiban": ["TXTCD"],
+        "towns": {"1001": "字草木沢", "30104": "沼倉耕英東", "30000": "字名不明", "99999": "不明地区"},
+        "town_code_prefixes": {"[0-9]{4}": "花山", "3[0-9]{4}": "栗駒"},
+        "town_name_replacements": {"字名不明": ""}, "skip_unmapped_town": True,
+    }
+    result = parcel.judge(ITEM, shp_zip(["AZACD", "TXTCD"], records), "ZIP", "042137", layout=layout)
+    assert [(r["町字"], r["地番"]) for r in result.rows] == [("花山字草木沢", "3"), ("栗駒沼倉耕英東", "3-2")]
+    assert [(i.label, i.count) for i in result.issues if i.label == "parcel_town_unmapped"] == [
+        ("parcel_town_unmapped", 2)]
+
+
+def test_shapefile_components_published_as_separate_zips_are_unpacked(monkeypatch):
+    from municipalities import read
+
+    def zipped(name: str, content: bytes) -> bytes:
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as archive:
+            archive.writestr(name, content)
+        return data.getvalue()
+
+    files = {f"https://example.test/{ext}.zip": zipped(f"parcel.{ext}", ext.encode()) for ext in ("shp", "dbf", "shx")}
+    checksums = {ext: hashlib.sha256(files[f"https://example.test/{ext}.zip"]).hexdigest() for ext in ("shp", "dbf", "shx")}
+    monkeypatch.setattr(read, "download", lambda url, format="": files[url])
+    monkeypatch.setattr(read.time, "sleep", lambda seconds: None)
+    bundle = read.download_shapefile("https://example.test/shp.zip",
+                                     {ext: f"https://example.test/{ext}.zip" for ext in ("dbf", "shx")},
+                                     checksums, allow_without_prj=True)
+    with zipfile.ZipFile(io.BytesIO(bundle)) as archive:
+        assert {name: archive.read(name) for name in archive.namelist()} == {
+            "parcel.shp": b"shp", "parcel.dbf": b"dbf", "parcel.shx": b"shx"}
+
+    files["https://example.test/dbf.zip"] = zipped("other.txt", b"x")
+    checksums["dbf"] = hashlib.sha256(files["https://example.test/dbf.zip"]).hexdigest()
+    with pytest.raises(ValueError, match="Expected one .dbf file"):
+        read.download_shapefile("https://example.test/shp.zip",
+                                {ext: f"https://example.test/{ext}.zip" for ext in ("dbf", "shx")},
+                                checksums, allow_without_prj=True)

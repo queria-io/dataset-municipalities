@@ -79,8 +79,19 @@ def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: di
             data = download(url, "SHP" if extension == "shp" else "")
             if hashlib.sha256(data).hexdigest() != checksum:
                 raise ValueError(f"Shapefile component checksum changed: {url}")
+            if zipfile.is_zipfile(io.BytesIO(data)):
+                data = _zipped_component(data, extension, url)
             archive.writestr(f"parcel.{extension}", data)
     return bundle.getvalue()
+
+
+def _zipped_component(data: bytes, extension: str, url: str) -> bytes:
+    """The single file with the expected extension from a component published as its own ZIP."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        members = [m for m in archive.infolist() if not m.is_dir()]
+        if len(members) != 1 or not members[0].filename.lower().endswith(f".{extension}"):
+            raise ValueError(f"Expected one .{extension} file in the Shapefile component: {url}")
+        return archive.read(members[0])
 
 
 def _decode(data: bytes) -> tuple[str, str]:

@@ -4170,6 +4170,38 @@
       河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。
       2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。
       平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+    https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html: >-
+      桜井市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html)を Queria が加工しました。
+      筆ポリゴン129,761件の所在地コードを同梱の説明書の構成で字・本番・枝番・孫番・曾番に分け、同梱の大字コード表で町字名を付けました。
+      合併地（658件）と地上権（842件）の区画を除いた128,261行を収録します。分割地は同じ地番の行として残しています。
+      平面直角座標系第VI系から経緯度へ変換しました。 [桜井市オープンデータ](https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html)
+    https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html: >-
+      香南市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する[令和8年地番参考図](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html)の筆を Queria が加工しました。
+      原典149,967形状のうち数字の地番がある116,761件から、大字がない27件と無効な形状235件を除いた116,499行を収録します。
+      大字コードの先頭で合併前の町村を見分け、町字名の前に付けました。平面直角座標系第IV系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
+      半田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html)を Queria が加工しました。
+      筆界112,841件から町名と番地がない57件を除いた112,784行を収録します。町名と丁目をつないで町字とし、番地と枝番を地番にしました。
+      平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+    https://www.city.owariasahi.lg.jp/page/46064.html: >-
+      尾張旭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://www.city.owariasahi.lg.jp/page/46064.html)を Queria が加工しました。
+      一筆地58,618件のうち数字の地番がある58,153件から、無効な形状106件を除いた58,047行を収録します。
+      座標を1 mm単位に丸め、平面直角座標系第VII系から経緯度へ変換しました。 [尾張旭市オープンデータ](https://www.city.owariasahi.lg.jp/page/2899.html)
+    https://www.city.kashiba.lg.jp/soshiki/5/31946.html: >-
+      香芝市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2025年1月1日時点の[市内地番図](https://www.city.kashiba.lg.jp/soshiki/5/31946.html)の筆界線を Queria が加工しました。
+      61,819区画のうち地番がある58,387件から、形状のない1件と、筆界線と大字界で大字名が異なる2件を除いた58,384行を収録します。
+      平面直角座標系第VI系から経緯度へ変換しました。 [香芝市オープンデータ利用規約](https://www.city.kashiba.lg.jp/soshiki/5/6398.html)
+    https://www.vill.yamanakako.lg.jp/Info/647: >-
+      山中湖村が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://www.vill.yamanakako.lg.jp/Info/647)を Queria が加工しました。
+      一筆筆界の5レイヤー27,080形状のうち、数字の地番がある25,520行を収録します。同梱の大字コード表と小字コード表から町字名を付けました。
+      原典に座標系の定義がないため、法務省の登記所備付地図に由来する地番の代表点と照合し、平面直角座標系第VIII系として経緯度へ変換しました。
+    https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html: >-
+      鹿角市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2024年12月時点の[地番参考図](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html)を Queria が加工しました。
+      139,636区画のうち数字の地番がある129,378行を収録します。大字と小字を「字」でつないで町字としました。座標は原典の経緯度（世界測地系）です。
+    https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html: >-
+      栗原市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html)（© 栗原市オープンデータより）を Queria が加工しました。
+      筆界380,374区画のうち数字の地番がある359,123件から、字が分からない4件を除いた359,119行を収録します。
+      字界の名称に、町字コードの先頭で見分けた合併前の町村名を付けて町字としました。平面直角座標系第X系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
     https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html: >-
       川西市が[クリエイティブ・コモンズ表示2.1日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する
       2026年1月1日時点の[固定資産（土地）地番参考図](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html)を Queria が加工しました。
@@ -4498,6 +4530,38 @@
       Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved.
       Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+    https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html: >-
+      Queria processed [Sakurai City's parcel map](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      The location code of each of the 129,761 parcel polygons was split into the town code and the lot number components as described in the bundled guide, and town names come from the bundled code table.
+      Merged lots (658) and superficies areas (842) were omitted, leaving 128,261 rows. Pieces of a divided lot are kept as rows with the same lot number.
+      Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
+    https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html: >-
+      Queria processed the parcels of [Konan City's 2026 parcel reference map](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of 149,967 shapes, 116,761 have a numeric lot number. 27 without a town name and 235 with invalid geometry were omitted, leaving 116,499 rows.
+      The name of the former municipality, identified by the first digit of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
+      Queria processed [Handa City's parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      57 of the 112,841 parcels have no town name or lot number and were omitted, leaving 112,784 rows. The town and chome were joined into the town name, and the lot and branch numbers into the lot number.
+      Coordinates were converted from Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+    https://www.city.owariasahi.lg.jp/page/46064.html: >-
+      Queria processed [Owariasahi City's parcel reference map](https://www.city.owariasahi.lg.jp/page/46064.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of 58,618 parcels, 58,153 have a numeric lot number. 106 with invalid geometry were omitted, leaving 58,047 rows.
+      Coordinates were rounded to 1 mm and converted from Japan Plane Rectangular CS VII to longitude and latitude.
+    https://www.city.kashiba.lg.jp/soshiki/5/31946.html: >-
+      Queria processed the parcel boundaries of [Kashiba City's parcel map](https://www.city.kashiba.lg.jp/soshiki/5/31946.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of 61,819 parcels, 58,387 have a lot number. One without a shape and two whose town name differs between the parcel layer and the town boundary layer were omitted, leaving 58,384 rows.
+      Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
+    https://www.vill.yamanakako.lg.jp/Info/647: >-
+      Queria processed [Yamanakako Village's parcel reference map](https://www.vill.yamanakako.lg.jp/Info/647) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of the 27,080 shapes in the five parcel layers, the 25,520 with a numeric lot number are included. Town names come from the bundled oaza and koaza code tables.
+      The files carry no coordinate system definition. Coordinates were checked against representative points of lots from the Ministry of Justice registry maps and converted from Japan Plane Rectangular CS VIII to longitude and latitude.
+    https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html: >-
+      Queria processed [Kazuno City's parcel reference map](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html) as of December 2024, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of 139,636 parcels, the 129,378 with a numeric lot number are included. The oaza and koaza were joined with 「字」 into the town name. Coordinates are the published longitude and latitude.
+    https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html: >-
+      Queria processed [Kurihara City's parcel map](https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html) as of January 1, 2026 (© Kurihara City Open Data), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      Of 380,374 parcels, 359,123 have a numeric lot number. Four in areas without a known town name were omitted, leaving 359,119 rows.
+      The name of the former municipality, identified by the first digits of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS X to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
     https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html: >-
       Queria processed the [property-tax parcel reference map](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html) as of January 1, 2026, published by Kawanishi City under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/).
       Town names come from the accompanying oaza layer, joined by the publisher's oaza code. Numeric lot numbers were retained.
@@ -4862,6 +4926,93 @@
       license: CC BY 4.0
       crs: EPSG:2448
       modified: '2026-01-01'
+    - lg_code: '392111'
+      url: https://www.city.kochi-konan.lg.jp/material/files/group/1/R8_chibansankouzu_hitsu.zip
+      format: ZIP
+      title: 香南市 令和8年地番参考図（筆）
+      page_url: https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html
+      license: CC BY 4.0
+    - lg_code: '232262'
+      url: https://www.city.owariasahi.lg.jp/uploaded/attachment/41041.zip
+      format: ZIP
+      title: 尾張旭市 地番参考図（2026年1月1日時点）
+      page_url: https://www.city.owariasahi.lg.jp/page/46064.html
+      license: CC BY 4.0
+      crs: EPSG:6675
+      modified: '2026-01-01'
+    - lg_code: '232050'
+      url: https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/004/329/20260101chibanzu.zip
+      format: ZIP
+      title: 半田市 地番図（2026年1月1日時点）
+      page_url: https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html
+      license: CC BY 4.0
+      modified: '2026-01-01'
+    - lg_code: '292109'
+      url: https://www.city.kashiba.lg.jp/uploaded/attachment/28582.zip
+      format: ZIP
+      title: 香芝市 地番参考図 筆界線
+      page_url: https://www.city.kashiba.lg.jp/soshiki/5/31946.html
+      license: CC BY 4.0
+    - lg_code: '052094'
+      url: https://www.city.kazuno.lg.jp/material/files/group/1/chiban-sankouzu_shp202412.zip
+      format: SHP
+      title: 鹿角市 地番参考図（2024年12月時点）
+      page_url: https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html
+      license: CC BY 4.0
+      crs: EPSG:4326
+      modified: '2024-12-01'
+      shapefile_sidecars:
+        dbf: https://www.city.kazuno.lg.jp/material/files/group/1/chiban-sankouzu_dbf202412.zip
+        shx: https://www.city.kazuno.lg.jp/material/files/group/1/chiban-sankouzu_shx202412.zip
+      shapefile_checksums:
+        shp: ef4c3189ba89cb2c0e6bd39b569ec059b6878430f73a2579c86aa796e70620c7
+        dbf: ee680aaa3b4bf3fa0a25dfe8af4360ca2ab8dac24a4318210287ed69624e26e5
+        shx: 1b55dc4b343c3c851cbf76eeec2bf533638abffdb29cf7d9b33e98d01213be6e
+    - lg_code: '292061'
+      url: https://www.city.sakurai.lg.jp/material/files/group/39/shp_data_R8.zip
+      format: ZIP
+      title: 桜井市 地番図（2026年1月1日時点）
+      page_url: https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html
+      license: CC BY 4.0
+      modified: '2026-01-01'
+    - lg_code: '042137'
+      url: https://www.kuriharacity.jp/w067/020/060/010/042137_chibanzu_2026.11.1.zip
+      format: ZIP
+      title: 栗原市 地番図（2026年1月1日時点）
+      page_url: https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html
+      license: CC BY 4.0
+      crs: EPSG:6678
+      modified: '2026-11-01'
+    - lg_code: '194255'
+      url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+      format: ZIP
+      title: 山中湖村 地番参考図（2026年1月1日時点）
+      page_url: https://www.vill.yamanakako.lg.jp/Info/647
+      license: CC BY 4.0
+      crs: EPSG:6676
+      modified: '2026-01-01'
+      # 筆界は区域ごとの 5 レイヤーに分かれている
+      parts:
+        - url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+          sha256: afd48020d5ed137567c30902d67bc1fc6165c3138e8957d6e3eea3ab7cf24248
+          invalid_parcels: []
+          layout: {layer: 大字山中(一筆筆界)}
+        - url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+          sha256: afd48020d5ed137567c30902d67bc1fc6165c3138e8957d6e3eea3ab7cf24248
+          invalid_parcels: []
+          layout: {layer: 大字山中地籍調査地区(一筆筆界)}
+        - url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+          sha256: afd48020d5ed137567c30902d67bc1fc6165c3138e8957d6e3eea3ab7cf24248
+          invalid_parcels: []
+          layout: {layer: 大字平野(一筆筆界)}
+        - url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+          sha256: afd48020d5ed137567c30902d67bc1fc6165c3138e8957d6e3eea3ab7cf24248
+          invalid_parcels: []
+          layout: {layer: 大字平野地籍調査地区(一筆筆界)}
+        - url: https://www.vill.yamanakako.lg.jp/div/jouhou/dload/Opendata/od_mapdate_shp2.zip
+          sha256: afd48020d5ed137567c30902d67bc1fc6165c3138e8957d6e3eea3ab7cf24248
+          invalid_parcels: []
+          layout: {layer: 富士急管理区域(一筆筆界)}
     - lg_code: '282171'
       url: https://www.city.kawanishi.hyogo.jp/_res/projects/default_project/_page_/001/016/648/R8TOCHIP.zip
       format: ZIP
@@ -5718,6 +5869,116 @@
         # 河内長野市の2025年版に同梱の大字CD.xlsx（OOAZACD）
         # https://www.city.kawachinagano.lg.jp/uploaded/attachment/48785.zip
         file: kawachinagano-town-codes.csv
+        format: CSV
+        code: code
+        name: name
+    - lg_code: '392111'
+      layer: 筆
+      town_code: 大字コード
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      # 大字の名称は合併前の町村の中の大字だけを表す。大字コードの先頭で旧町村を見分けて前に付ける。赤岡町は大字を置かない
+      town_code_prefixes:
+        '10001': ''
+        '1[0-9]{4}': 赤岡町
+        '2[0-9]{4}': 香我美町
+        '3[0-9]{4}': 野市町
+        '4[0-9]{4}': 夜須町
+        '5[0-9]{4}': 吉川町
+      town_name_replacements: {赤岡: 赤岡町}
+      towns:
+        format: ZIP
+        layer: 筆
+        code: 大字コード
+        name: 大字
+      repair_self_touching_rings: true
+      skip_unmapped_town: true
+      skip_invalid_geometry: true
+      wkt_precision: 10
+    - lg_code: '232050'
+      layer: R8_1_1筆界
+      town_code: [町名, 丁目]
+      town_separator: ''
+      chiban: [番地, 枝番, 小枝]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_unmapped_town: true
+      repair_self_touching_rings: true
+      wkt_precision: 10
+    - lg_code: '292109'
+      layer: 筆界線
+      town_code: 大字名称
+      chiban: [地番, 枝番, 小枝番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      skip_invalid_geometry: true
+      # 筆界線は「畠山」、大字界は「畠田」と書く大字コード 063 の 2 筆
+      town_name_replacements: {畠山: ''}
+      skip_unmapped_town: true
+      repair_self_touching_rings: true
+      wkt_precision: 10
+    - lg_code: '052094'
+      town_code: [大字, 小字]
+      town_separator: 字
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
+    - lg_code: '292061'
+      layer: fude_pol
+      # 所在地コード EL（14桁）は同梱の「データ説明.xlsx」の構成で分ける。合番 1（合併地）と 6（地上権）は 1 筆の区画ではないので除く
+      fixed_width_code:
+        column: EL
+        parts: {字: 3, 本番: 4, 枝番: 3, 孫番: 2, 曾番: 1, 合番: 1}
+        keep: {合番: ['0', '2', '3', '4', '5', '9']}
+      town_code: 字
+      town_code_width: 3
+      chiban: [本番, 枝番, 孫番, 曾番]
+      chiban_zero_padding: true
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns:
+        member: データ説明.xlsx
+        format: XLSX
+        sheet: 大字コード
+        code: コード
+        name: 大字
+    - lg_code: '042137'
+      layer: 筆界
+      town_code: AZACD
+      chiban: [TXTCD]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      # 字界の名称は旧町村の中の字だけを表す。町字コードの先頭（花山は4桁）で旧町村を見分けて前に付ける
+      town_code_prefixes:
+        '[0-9]{4}': 花山
+        '1[0-9]{4}': 築館
+        '2[0-9]{4}': 若柳
+        '3[0-9]{4}': 栗駒
+        '4[0-9]{4}': 高清水
+        '5[0-9]{4}': 一迫
+        '6[0-9]{4}': 瀬峰
+        '7[0-9]{4}': 鶯沢
+        '8[0-9]{4}': 金成
+        '9[0-9]{4}': 志波姫
+      # 字が分からない区画の名称
+      town_name_replacements: {字名不明: '', 築館字不明: '', 若柳字不明: '', 高清水字不明: '', 一迫字不明: '', 鴬沢字不明: '', 金成字不明: '', 志波姫字不明: ''}
+      skip_unmapped_town: true
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns:
+        format: ZIP
+        layer: 字界
+        code: AZACD
+        name: TXTCD
+    - lg_code: '194255'
+      town_code: [大字CD, 小字CD]
+      compound_town_code_widths: [5, 5]
+      chiban: [地番]
+      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
+      repair_self_touching_rings: true
+      wkt_precision: 10
+      towns:
+        # 同梱の大字コード表・小字コード表（PDF）の転記
+        file: yamanakako-town-codes.csv
         format: CSV
         code: code
         name: name
