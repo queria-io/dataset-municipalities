@@ -117,6 +117,28 @@ def test_the_publishers_own_code_settles_the_row(code, rows):
     assert ownership.select_rows(code, rows, 0, {}) == rows
 
 
+def test_the_town_column_settles_a_row_whose_code_is_the_prefectures():
+    rows = [["都道府県コード又は市区町村コード", "都道府県名", "振興局", "市町村", "名称"],
+            ["10006", "北海道", "空知総合振興局", "秩父別町", "秩父別町立診療所"]]
+    assert ownership.select_rows("014346", rows, 0, {}) == rows
+    assert ownership.select_rows("014338", rows, 0, {}) == []
+
+
+@pytest.mark.parametrize("item_id,header,row", [
+    ("care_service", "サービスの種類,都道府県コード又は市町村コード,都道府県名,市区町村名,事業所名,事業所名カナ,住所,緯度,経度,電話番号",
+     "訪問介護,14346,北海道,秩父別町,施設,シセツ,町内,43.7,141.9,0000"),
+    ("hospital", "都道府県コード又は市区町村コード,都道府県名,市町村,名称,名称_カナ,医療機関の種類,所在地,緯度,経度,電話番号",
+     "10006,北海道,秩父別町,施設,シセツ,診療所,町内,43.7,141.9,0000"),
+])
+def test_older_column_names_of_care_and_hospital_lists_are_read(monkeypatch, item_id, header, row):
+    item = next(i for i in build_city.load_items() if i["id"] == item_id)
+    item["sources"] = [{"lg_code": "014346", "url": "https://example.jp/list.csv", "format": "CSV",
+                        "page_url": "https://example.jp/list"}]
+    monkeypatch.setattr(build_city.read, "download", lambda *args: f"{header}\n{row}\n".encode())
+    _, result = build_city.judge_item({"lg_code": "014346"}, item, date.today())
+    assert [(r["全国地方公共団体コード"], r["所在地_連結表記"]) for r in result.rows] == [("014346", "町内")]
+
+
 def test_same_name_across_prefectures_must_match_within_a_regional_table():
     rows = [["地方公共団体名", "全国地方公共団体コード"],
             ["府中市", "132063"], ["府中市", "342084"], ["府中市", ""]]

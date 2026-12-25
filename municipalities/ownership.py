@@ -98,7 +98,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     publishers = indices("地方公共団体名", "情報の管理主体_地方公共団体名")
     identifiers = indices("全国地方公共団体コード", "情報の管理主体_全国地方公共団体コード",
                           "都道府県コード又は市区町村コード", "市区町村コード", "市町村コード", "団体コード")
-    legacy = indices("市区町村名", "市町村名")
+    legacy = indices("市区町村名", "市町村名", "市町村")
     locations = indices("所在地_市区町村", "学校所在地_市区町村名", "教育機関_学校所在地_市区町村",
                         "施設所在地_市区町村", "市区町村")
     location_ids = indices("所在地_全国地方公共団体コード", "学校所在地_全国地方公共団体コード")
