@@ -107,6 +107,16 @@ def test_a_prefecture_in_the_municipality_column_is_not_another_municipality():
     assert ownership.select_rows("242161", rows, 0, {}) == rows
 
 
+@pytest.mark.parametrize("code,rows", [
+    # The name column holds the prefecture
+    ("262072", [["全国地方公共団体コード", "地方公共団体名", "所在地_市区町村"], ["262072", "京都府", "城陽市"]]),
+    # The name column holds a slip for another municipality
+    ("402231", [["都道府県コード又は市区町村コード", "市区町村名"], ["402231", "福岡市"]]),
+])
+def test_the_publishers_own_code_settles_the_row(code, rows):
+    assert ownership.select_rows(code, rows, 0, {}) == rows
+
+
 def test_same_name_across_prefectures_must_match_within_a_regional_table():
     rows = [["地方公共団体名", "全国地方公共団体コード"],
             ["府中市", "132063"], ["府中市", "342084"], ["府中市", ""]]
