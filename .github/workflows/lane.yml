@@ -40,6 +40,8 @@ jobs:
       concurrency_group: queria-catalog-write-${{ inputs.lane }}
       # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
       changed_directories: true
+      # 新しく足した市区町村のデータセットは、ビルドの前に公開で作る
+      create_dataset: public
       # 品質の指摘と、それが指す元の行。公開元のファイルが良くなると行が減る
       allow_shrink: >-
         checks.issue checks.original_rows checks.readability checks.readability_rule checks.readability_violation
