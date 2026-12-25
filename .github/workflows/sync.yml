@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       directories:
-        description: 作るディレクトリ（空白区切り、例 cities/tsukuba）。空なら全部
+        description: 作るディレクトリ（空白区切り、例 cities/tsukuba）。空なら全部。coverage なら掲載サイトとデータセットの一覧を確認し直して集計だけを作る
         required: false
         type: string
         default: ""
@@ -93,7 +93,7 @@ jobs:
     with:
       directory: coverage
       changed_directories: true
-      mode: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.directories == '')) && 'refresh-discovery' || '' }}
+      mode: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && contains(fromJSON('["", "coverage"]'), inputs.directories))) && 'refresh-discovery' || '' }}
       # 掲載サイトの確認に約 25 分、全団体のデータセットを読むのに約 30 分かかり、その後に集計する
       timeout_minutes: 180
     secrets:
