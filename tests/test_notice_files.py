@@ -1,4 +1,5 @@
 import http.server
+import importlib.util
 import threading
 from pathlib import Path
 
@@ -115,3 +116,17 @@ def test_the_description_files_are_yaml(folder):
     assert len(files) > 1
     for file in files:
         assert isinstance(yaml.safe_load(file.read_text(encoding="utf-8")), dict), file
+
+
+def test_the_governments_are_cut_into_batches_by_the_number_of_files():
+    path = Path(__file__).resolve().parent.parent / "scripts" / "build_notice_files.py"
+    spec = importlib.util.spec_from_file_location("build_notice_files", path)
+    build = importlib.util.module_from_spec(spec)
+    files = {"a": [{}], "b": [{}, {}], "c": [{}], "d": [{}, {}, {}], "e": [{}]}
+    units = {code: "v" for code in files}
+    try:
+        spec.loader.exec_module(build)
+    except ModuleNotFoundError:
+        pytest.skip("shared is not cloned")
+    assert build.batches(units, files, 3) == [{"a": "v", "b": "v"}, {"c": "v", "d": "v"}, {"e": "v"}]
+    assert build.batches(units, files, 100) == [units]
