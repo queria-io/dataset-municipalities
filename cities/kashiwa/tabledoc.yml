@@ -5,23 +5,15 @@ title:
   en: Open data of Kashiwa City
 description:
   ja: |-
+    千葉県柏市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
+
     stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、2016 年 3 月末から、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は柏市の「住民基本台帳人口（大字町丁・男女別）」と「住民基本台帳人口（大字町丁・年齢(5歳階級)・男女別）」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
-
-    千葉県柏市が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。対象はAED設置箇所一覧・指定緊急避難場所一覧・地域・年齢別人口・地番参考図・公共施設一覧・文化財一覧・子育て施設一覧・オープンデータ一覧・公衆無線LANアクセスポイント一覧・介護サービス事業所一覧・医療機関一覧・観光施設一覧・イベント一覧・公衆トイレ一覧・消防水利施設一覧・食品等営業許可・届出一覧・学校給食献立情報・小中学校通学区域情報・支援制度（給付金）情報・教育機関一覧・公営駐輪場一覧・投票所一覧・ゴミの分別方法一覧です。
-
-    checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
-
-    notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：柏市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
+    Open data published by Kashiwa City, Chiba Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
     The stats schema has the number of households and the population by sex by town, and the population by town and five-year age group, from the resident register since the end of March 2016, at the point nearest to January 1 of each year and at the latest point. The sources are "Resident Register Population by Town and Sex" and "Resident Register Population by Town, Five-Year Age Group and Sex" of Kashiwa City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
-
-    A dataset of the Standard Open Dataset for Local Governments published by Kashiwa City, Chiba Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
-
-    The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
-
-    The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Kashiwa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
@@ -62,6 +54,12 @@ schemas:
 - name: stats
   title: 世帯と人口
 - name: checks
+  description:
+    ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
+    en: The result of comparing each published file with the specification (the stage and the differences from the specification). The stage is decided by the published file, not by the rows after Queria's corrections.
   hidden: true
 - name: notices
+  description:
+    ja: 公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページです（全国分は municipal_notices）。
+    en: The bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
   hidden: true
