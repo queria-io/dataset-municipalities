@@ -167,6 +167,18 @@ def test_ckan_title_requires_exact_municipality_organization():
 
 
 
+def test_a_department_is_its_municipality():
+    names = {"三原市": "342041", "三原": "000000", "広島市": "341002"}
+    assert [discovery.publisher_code(names, publisher) for publisher in (
+        "広島県三原市", "三原市教育委員会", "三原市 保健福祉部", "広島県", "広島広域都市圏", "")] == [
+        "342041", "342041", "342041", None, None, None]
+
+
+def test_shirasagi_catalogues_are_listed_by_a_word_every_dataset_has():
+    # Without q they answer only the datasets with a colon in their text
+    assert all("?q=" in endpoint for _, endpoint, kind, _ in discovery.PORTALS if kind == "shirasagi")
+
+
 def test_measurement_uses_current_portal_after_migration():
     previous = [{"url": "https://odcs.bodik.jp/012131/"}]
     new_catalog = {"url": "https://www.harp.lg.jp/opendata/"}
