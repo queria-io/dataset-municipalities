@@ -3,7 +3,7 @@ import threading
 
 import pytest
 
-from municipalities import site
+from municipalities import notice_files, site
 from municipalities.notice_files import is_file, latest, retrieve, version
 
 FILE = {"local_government_code": "011002", "kind": "tender_result", "url": "https://example.jp/a.pdf",
@@ -95,12 +95,12 @@ def test_save_writes_the_file_under_its_hash_and_asks_with_the_etag(tmp_path, mo
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         url = f"http://127.0.0.1:{server.server_port}/r6/kekka.pdf"
-        got = site.save(url, tmp_path)
+        got = notice_files.save(url, tmp_path)
         assert got["status"] == "open" and got["bytes"] == 15 and got["etag"] == '"v1"'
         assert got["path"] == tmp_path / f"{got['sha256']}.pdf"
         assert got["path"].read_bytes() == b"%PDF-1.4 result"
-        assert site.save(url, tmp_path, etag='"v1"') == {"status": "not_modified"}
-        assert site.save(url, tmp_path, limit=5) == {"status": "too_large"}
+        assert notice_files.save(url, tmp_path, etag='"v1"') == {"status": "not_modified"}
+        assert notice_files.save(url, tmp_path, limit=5) == {"status": "too_large"}
         assert [p.name for p in tmp_path.iterdir()] == [got["path"].name]
     finally:
         server.shutdown()

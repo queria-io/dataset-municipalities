@@ -405,7 +405,7 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 
 ## 入札結果のファイル
 
-`scripts/build_notice_files.py` は、`municipal_notices` の `notices.notices` にある入札結果のうち、URL がファイル（`.pdf`・`.xlsx`・`.xls`・`.csv`・`.docx`・`.doc`・`.zip`）のものを取得し、`municipal_notice_files` に残します。ファイルの本体は FDL のアセット（`data/assets/<sha256>.<拡張子>`）、`files.files` は 1 行が 1 つの URL から取得した 1 つの中身で、元の URL・取得した日時・SHA-256 を持ちます。このデータセットは公開しません。再配布の可否が都道府県・市区町村ごとに違うためです。
+`scripts/build_notice_files.py` は、`municipal_notices` の `notices.notices` にある入札結果のうち、URL がファイル（`.pdf`・`.xlsx`・`.xls`・`.csv`・`.docx`・`.doc`・`.zip`）のものを取得し、`municipal_notice_files` に残します。ファイルの本体は FDL のアセット（`data/assets/<sha256>.<拡張子>`）、`files.files` は 1 行が 1 つの URL から取得した 1 つの中身で、元の URL・取得した日時・SHA-256 を持ちます。このデータセットは非公開です。
 
 - 取得の単位は都道府県・市区町村（`shared/ingest.py`）。新しい URL がある都道府県・市区町村はその回に取得し、ほかは月が変わって最初の回に確かめ直す
 - 取得したことのある URL は、前回の `ETag` と `Last-Modified` を付けて要求する。中身が前回と同じなら行を足さない。中身が変わったら行を足し、前のファイルも残す

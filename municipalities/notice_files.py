@@ -6,6 +6,11 @@ added only when the content differs from that row. Rows are never removed."""
 
 import hashlib
 import logging
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -29,7 +34,48 @@ COLUMNS = {
 
 
 def is_file(url: str) -> bool:
-    return Path(site.urllib.parse.urlparse(url).path).suffix.lower() in SUFFIXES
+    return Path(urllib.parse.urlparse(url).path).suffix.lower() in SUFFIXES
+
+
+def save(url: str, folder: Path, *, etag: str = "", last_modified: str = "", limit: int = 100_000_000) -> dict:
+    """Download a file into folder as <sha256><the suffix of the URL> and return what was received.
+
+    status: open, or not_modified (the server answered 304 to etag or last_modified), too_large
+    (over limit bytes; nothing is kept), or a status of site.page(). The other keys (sha256, bytes,
+    media_type, etag, last_modified, path) are filled only when the status is open."""
+    h = site._host(url)
+    with h.lock:
+        if not h.allows(url):
+            return {"status": "refused"}
+        time.sleep(max(0.0, h.last + site.WAIT - time.monotonic()))
+        conditions = {"If-None-Match": etag, "If-Modified-Since": last_modified}
+        headers = {"User-Agent": site.USER_AGENT, **{k: v for k, v in conditions.items() if v}}
+        folder.mkdir(parents=True, exist_ok=True)
+        partial = folder / f".{threading.get_ident()}.partial"
+        try:
+            with site.open_url(urllib.request.Request(url, headers=headers), timeout=60) as r, partial.open("wb") as f:
+                digest, size = hashlib.sha256(), 0
+                while block := r.read(1 << 20):
+                    size += len(block)
+                    if size > limit:
+                        return {"status": "too_large"}
+                    digest.update(block)
+                    f.write(block)
+                suffix = Path(urllib.parse.urlparse(url).path).suffix.lower()
+                path = folder / f"{digest.hexdigest()}{suffix}"
+                partial.replace(path)
+                return {
+                    "status": "open", "sha256": digest.hexdigest(), "bytes": size, "path": path,
+                    "media_type": r.headers.get_content_type(),
+                    "etag": r.headers.get("ETag") or "", "last_modified": r.headers.get("Last-Modified") or "",
+                }
+        except urllib.error.HTTPError as error:
+            return {"status": "not_modified" if error.code == 304 else site._status(error)}
+        except Exception as error:
+            return {"status": site._status(error)}
+        finally:
+            partial.unlink(missing_ok=True)
+            h.last = time.monotonic()
 
 
 def version(urls: list[str], month: str) -> str:
@@ -43,7 +89,7 @@ def latest(rows: list[dict]) -> dict[str, dict]:
 
 
 def retrieve(
-    wanted: list[dict], previous: list[dict], assets: Path, *, save: Callable[..., dict] = site.save,
+    wanted: list[dict], previous: list[dict], assets: Path, *, save: Callable[..., dict] = save,
     now: Callable[[], str] = lambda: datetime.now(UTC).isoformat(timespec="seconds"),
 ) -> list[dict]:
     """The rows of a government after asking for every wanted file: the previous rows and the new contents.

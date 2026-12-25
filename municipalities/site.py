@@ -6,7 +6,6 @@ request at a time each. The wait is spent only on the network: callers cache wha
 """
 
 import codecs
-import hashlib
 import html
 import re
 import socket
@@ -19,7 +18,6 @@ import urllib.request
 import urllib.robotparser
 from collections.abc import Callable
 from functools import cache
-from pathlib import Path
 
 import certifi
 
@@ -191,47 +189,6 @@ def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False, o
                 observations.request_failure(url, error)
             return b""
         finally:
-            h.last = time.monotonic()
-
-
-def save(url: str, folder: Path, *, etag: str = "", last_modified: str = "", limit: int = 100_000_000) -> dict:
-    """Download a file into folder as <sha256><the suffix of the URL> and return what was received.
-
-    status: open, or not_modified (the server answered 304 to etag or last_modified), too_large
-    (over limit bytes; nothing is kept), or a status of page(). The other keys (sha256, bytes,
-    media_type, etag, last_modified, path) are filled only when the status is open."""
-    h = _host(url)
-    with h.lock:
-        if not h.allows(url):
-            return {"status": "refused"}
-        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
-        conditions = {"If-None-Match": etag, "If-Modified-Since": last_modified}
-        headers = {"User-Agent": USER_AGENT, **{k: v for k, v in conditions.items() if v}}
-        folder.mkdir(parents=True, exist_ok=True)
-        partial = folder / f".{threading.get_ident()}.partial"
-        try:
-            with open_url(urllib.request.Request(url, headers=headers), timeout=60) as r, partial.open("wb") as f:
-                digest, size = hashlib.sha256(), 0
-                while block := r.read(1 << 20):
-                    size += len(block)
-                    if size > limit:
-                        return {"status": "too_large"}
-                    digest.update(block)
-                    f.write(block)
-                suffix = Path(urllib.parse.urlparse(url).path).suffix.lower()
-                path = folder / f"{digest.hexdigest()}{suffix}"
-                partial.replace(path)
-                return {
-                    "status": "open", "sha256": digest.hexdigest(), "bytes": size, "path": path,
-                    "media_type": r.headers.get_content_type(),
-                    "etag": r.headers.get("ETag") or "", "last_modified": r.headers.get("Last-Modified") or "",
-                }
-        except urllib.error.HTTPError as error:
-            return {"status": "not_modified" if error.code == 304 else _status(error)}
-        except Exception as error:
-            return {"status": _status(error)}
-        finally:
-            partial.unlink(missing_ok=True)
             h.last = time.monotonic()
 
 
