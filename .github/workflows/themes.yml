@@ -55,5 +55,7 @@ jobs:
       # 2026-12-13 の実測で 1 テーマ 15〜30 分 (municipal_aed が 29 分)
       timeout_minutes: 60
       concurrency_group: queria-catalog-write-${{ matrix.theme }}
+      # 新しく足したテーマのデータセットは、ビルドの前に公開で作る
+      create_dataset: public
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
