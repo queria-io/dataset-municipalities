@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: source
+    database: municipal_notice_files
+    schema: _source
+    tables:
+      - name: files

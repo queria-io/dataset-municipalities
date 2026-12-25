@@ -1,0 +1,106 @@
+import http.server
+import threading
+
+import pytest
+
+from municipalities import notice_files, site
+from municipalities.notice_files import is_file, latest, retrieve, version
+
+FILE = {"local_government_code": "011002", "kind": "tender_result", "url": "https://example.jp/a.pdf",
+        "title": "入札結果", "page_url": "https://example.jp/results.html"}
+
+
+def got(sha256: str, status: str = "open") -> dict:
+    return {"status": status, "sha256": sha256, "bytes": 3, "media_type": "application/pdf",
+            "etag": '"1"', "last_modified": ""}
+
+
+def saver(*answers: dict):
+    queue, asked = list(answers), []
+
+    def save(url, folder, *, etag="", last_modified=""):
+        asked.append((url, etag, last_modified))
+        return queue.pop(0)
+
+    return save, asked
+
+
+def test_only_files_are_kept():
+    assert is_file("https://example.jp/r6/kekka.PDF")
+    assert is_file("https://example.jp/a.xlsx?x=1")
+    assert not is_file("https://example.jp/results.html")
+    assert not is_file("https://example.jp/results/")
+
+
+def test_the_version_changes_with_the_urls_and_the_month():
+    assert version(["b", "a"], "2026-12") == version(["a", "b"], "2026-12")
+    assert version(["a"], "2026-12") != version(["a", "b"], "2026-12")
+    assert version(["a"], "2026-12") != version(["a"], "2027-01")
+
+
+def test_a_new_file_adds_a_row(tmp_path):
+    save, asked = saver(got("s1"))
+    rows = retrieve([FILE], [], tmp_path, save=save, now=lambda: "2026-12-25T00:00:00+00:00")
+    assert rows == [{**FILE, "sha256": "s1", "bytes": 3, "media_type": "application/pdf", "etag": '"1"',
+                     "last_modified": "", "retrieved_at": "2026-12-25T00:00:00+00:00"}]
+    assert asked == [(FILE["url"], "", "")]
+
+
+def test_the_same_content_adds_nothing_and_a_changed_content_keeps_both(tmp_path):
+    first = retrieve([FILE], [], tmp_path, save=saver(got("s1"))[0], now=lambda: "2026-12-25T00:00:00+00:00")
+    save, asked = saver(got("", "not_modified"))
+    assert retrieve([FILE], first, tmp_path, save=save) == first
+    assert asked == [(FILE["url"], '"1"', "")]
+    assert retrieve([FILE], first, tmp_path, save=saver(got("s1"))[0]) == first
+    changed = retrieve([FILE], first, tmp_path, save=saver(got("s2"))[0], now=lambda: "2027-01-25T00:00:00+00:00")
+    assert [r["sha256"] for r in changed] == ["s1", "s2"]
+    assert latest(changed)[FILE["url"]]["sha256"] == "s2"
+
+
+def test_rows_of_files_no_longer_listed_or_no_longer_there_stay(tmp_path):
+    first = retrieve([FILE], [], tmp_path, save=saver(got("s1"))[0])
+    assert retrieve([], first, tmp_path, save=saver()[0]) == first
+    assert retrieve([FILE], first, tmp_path, save=saver({"status": "not_found"})[0]) == first
+
+
+def test_a_site_that_does_not_answer_is_left_for_the_next_run(tmp_path):
+    files = [{**FILE, "url": f"https://example.jp/{i}.pdf"} for i in range(4)]
+    answers = [got("s1"), {"status": "no_response"}, {"status": "no_response"}, {"status": "error"}]
+    with pytest.raises(RuntimeError):
+        retrieve(files, [], tmp_path, save=saver(*answers)[0])
+    assert len(retrieve(files, [], tmp_path, save=saver(got("s1"), got("s2"), {"status": "no_response"}, got("s3"))[0])) == 3
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/robots.txt":
+            self.send_error(404)
+        elif self.headers.get("If-None-Match") == '"v1"':
+            self.send_response(304)
+            self.end_headers()
+        else:
+            self.send_response(200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header("ETag", '"v1"')
+            self.end_headers()
+            self.wfile.write(b"%PDF-1.4 result")
+
+    def log_message(self, *args):
+        pass
+
+
+def test_save_writes_the_file_under_its_hash_and_asks_with_the_etag(tmp_path, monkeypatch):
+    monkeypatch.setattr(site, "WAIT", 0)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/r6/kekka.pdf"
+        got = notice_files.save(url, tmp_path)
+        assert got["status"] == "open" and got["bytes"] == 15 and got["etag"] == '"v1"'
+        assert got["path"] == tmp_path / f"{got['sha256']}.pdf"
+        assert got["path"].read_bytes() == b"%PDF-1.4 result"
+        assert notice_files.save(url, tmp_path, etag='"v1"') == {"status": "not_modified"}
+        assert notice_files.save(url, tmp_path, limit=5) == {"status": "too_large"}
+        assert [p.name for p in tmp_path.iterdir()] == [got["path"].name]
+    finally:
+        server.shutdown()
