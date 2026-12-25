@@ -109,7 +109,9 @@ def still_collected(row: list) -> bool:
 def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
     """Crawl every website. first_seen_at and found_at stay as published for what was already known.
 
-    A published list page the crawl did not reach is kept with its notices (with_known)."""
+    A published list page the crawl did not reach is kept with its notices (with_known). A municipality
+    whose crawl found no notice (the site did not open, or answered with another page) keeps its
+    published notices and sources; its row in crawls says what happened."""
     columns = list(NOTICE_COLUMNS)
     code, kind, url, page_url, seen_at, first = (
         columns.index(c) for c in ("lg_code", "kind", "url", "page_url", "crawled_at", "first_seen_at")
@@ -119,28 +121,38 @@ def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
         r[first] = r[first] or r[seen_at]
     first_seen = {(r[kind], r[url]): r[first] for r in old_notices}
     listed: dict[tuple[str, str, str], list[list]] = {}
+    notices_of: dict[str, list[list]] = {}
     for r in old_notices:
         listed.setdefault((r[code], r[kind], r[page_url]), []).append(r)
+        notices_of.setdefault(r[code], []).append(r)
     old_pages: dict[str, list[list]] = {}
     for r in published("sources", SOURCE_COLUMNS):
         old_pages.setdefault(r[0], []).append(r)
     dates = {(r[1], r[2]): r[6:8] for rows in old_pages.values() for r in rows if r[2]}
     targets = sites()
     notices, crawls, issues, pages = [], [], [], []
+    kept: set[str] = set()
     with ThreadPoolExecutor(30) as pool:
         for i, c in enumerate(pool.map(lambda s: crawl(*s), targets), 1):
             notices += [[*astuple(n), today, first_seen.get((n.kind, n.url), today)] for n in c.notices]
             issues += [[*astuple(i), today] for i in c.issues]
             found = sources(c.lg_code, c.notices, c.error)
-            reached = {(s.kind, s.url) for s in found}
-            for s in with_known(found, [Source(*r[:6]) for r in old_pages.get(c.lg_code, [])]):
-                known = (s.kind, s.url) not in reached
-                found_at, checked_at = dates.get((s.kind, s.url), [today, today])
-                pages.append([*astuple(s), found_at if s.url else "", checked_at if known else today])
-                if known:
-                    got = {(n.kind, n.url) for n in c.notices}
-                    notices += [r for r in listed.get((s.lg_code, s.kind, s.url), [])
-                                if r[url] != s.url and (r[kind], r[url]) not in got]
+            if not c.notices and c.lg_code in notices_of:
+                kept.add(c.lg_code)
+                notices += notices_of[c.lg_code]
+                pages += old_pages.get(c.lg_code) or [
+                    [*astuple(s), dates.get((s.kind, s.url), [today])[0] if s.url else "", today] for s in found
+                ]
+            else:
+                reached = {(s.kind, s.url) for s in found}
+                for s in with_known(found, [Source(*r[:6]) for r in old_pages.get(c.lg_code, [])]):
+                    known = (s.kind, s.url) not in reached
+                    found_at, checked_at = dates.get((s.kind, s.url), [today, today])
+                    pages.append([*astuple(s), found_at if s.url else "", checked_at if known else today])
+                    if known:
+                        got = {(n.kind, n.url) for n in c.notices}
+                        notices += [r for r in listed.get((s.lg_code, s.kind, s.url), [])
+                                    if r[url] != s.url and (r[kind], r[url]) not in got]
             s = c.summary()
             crawls.append([s[k] for k in CRAWL_COLUMNS[:-1]] + [today])
             if i % 50 == 0:
@@ -148,7 +160,7 @@ def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
     log.info("%d notices from %d municipalities", len(notices), len(targets))
     # A published notice the crawl did not find stays, with the day it was last seen: the page limit
     # hides some from one crawl, and one taken off the website is still read with the next year's
-    crawled = {r[code] for r in crawls}
+    crawled = {r[code] for r in crawls} - kept
     found = {(r[kind], r[url]) for r in notices}
     notices += [r for r in old_notices if r[code] in crawled and (r[kind], r[url]) not in found and still_collected(r)]
     return notices, crawls, issues, pages
