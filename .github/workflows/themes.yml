@@ -38,7 +38,7 @@ jobs:
   # テーマごとに 1 つの job にする。1 つの job で全テーマを順に回すと、1 テーマ 15〜30 分かかるので
   # 120 分の打ち切りまでに 6 テーマほどしか届かず、後ろのテーマ (municipal_evacuation_space など) が
   # いつまでも公開されなかった (run 49080202032)。job ごとに打ち切りまでの時間が数えられる。
-  # カタログへの push は shared の sync.yml が concurrency group で直列にするので、ここも 1 つずつ流す
+  # テーマごとに別のデータセットに書くので 4 つずつ同時に作る。同じテーマの job どうしだけを直列にする
   themes:
     needs: plan
     permissions:
@@ -46,7 +46,7 @@ jobs:
       id-token: write
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 4
       matrix:
         theme: ${{ fromJson(needs.plan.outputs.themes) }}
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
@@ -54,5 +54,6 @@ jobs:
       directory: ${{ matrix.theme }}
       # 2026-12-13 の実測で 1 テーマ 15〜30 分 (municipal_aed が 29 分)
       timeout_minutes: 60
+      concurrency_group: queria-catalog-write-${{ matrix.theme }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
