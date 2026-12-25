@@ -148,7 +148,7 @@ SCOPED_CHECKS = {
 
 
 def scoped_queries(con, item, targets) -> list[str]:
-    """Require a complete snapshot from each publisher before replacing the national table."""
+    """The snapshot of each publisher, complete or refused. One not built since it was registered is left out."""
     table = registry.table(item)
     by_code = {target["lg_code"]: target["dataset"] for target in targets}
     queries = []
@@ -158,6 +158,10 @@ def scoped_queries(con, item, targets) -> list[str]:
         if not attach(con, dataset):
             raise ValueError(f"{dataset}: cannot read {table}")
         published_table = f"{dataset}.ods.{table}"
+        if not con.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name = ? AND schema_name = 'ods'"
+                           " AND table_name = ?", [dataset, table]).fetchone()[0]:
+            log.warning("%s: %s is registered but not published yet", dataset, table)
+            continue
         complete, snapshot = SCOPED_CHECKS[item["kind"]]
         total, valid, dates = con.execute(
             f"SELECT count(*), count(*) FILTER (WHERE local_government_code = ? AND {complete}"
@@ -169,7 +173,7 @@ def scoped_queries(con, item, targets) -> list[str]:
             raise ValueError(f"{dataset}: invalid or missing {table} snapshot")
         queries.append(f"SELECT * FROM {published_table}")
     if not queries:
-        raise ValueError(f"{item['id']}: no publishers configured")
+        raise ValueError(f"{item['id']}: no publisher has the table")
     return queries
 
 

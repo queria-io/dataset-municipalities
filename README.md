@@ -142,7 +142,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 10 件ずつの組にして作り、最後に open_data_coverage を作ります。1 組の制限時間は 180 分です。組は地方ごとの 8 つの列に分け、列の中は 1 組ずつ、列どうしは同時に作ります（`.github/workflows/lane.yml`）。複数の地方の団体が使うカタログ（BODIK など）の団体は、そのカタログの団体が最も多い地方の列にまとめます。1 つのカタログを読む列は 1 つなので、同時に作っても 1 つのカタログへのアクセスの間隔は変わりません。個別に登録した配布先（`items/items.yml` の `sources`）は列の分け方に使わないので、一部のサイトは 2 つの列から読むことがあります。テーマのデータセットは別のワークフロー（`.github/workflows/themes.yml`）で、毎週月曜と、テーマの作り方を変えたときに、公開済みの市区町村のデータセットから作ります。push の Apply は次の push が来ると最後まで進まないので、テーマを分けて毎週作ることで、市区町村の公開版の更新が 1 週間以内に全国のテーブルに届きます。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 10 件ずつの組にして作り、最後に open_data_coverage を作ります。1 組の制限時間は 180 分です。組は地方ごとの 8 つの列に分け、列の中は 1 組ずつ、列どうしは同時に作ります（`.github/workflows/lane.yml`）。複数の地方の団体が使うカタログ（BODIK など）の団体は、そのカタログの団体が最も多い地方の列にまとめます。1 つのカタログを読む列は 1 つなので、同時に作っても 1 つのカタログへのアクセスの間隔は変わりません。個別に登録した配布先（`items/items.yml` の `sources`）は列の分け方に使わないので、一部のサイトは 2 つの列から読むことがあります。テーマのデータセットは別のワークフロー（`.github/workflows/themes.yml`）で、毎週月曜と、テーマの作り方を変えたときに、公開済みの市区町村のデータセットから作ります。push の Apply は次の push が来ると最後まで進まないので、テーマを分けて毎週作ることで、市区町村の公開版の更新が 1 週間以内に全国のテーブルに届きます。登録したファイルと市区町村の表が公開中のデータセットに反映されているかは、毎週水曜に `scripts/check_published.py`（`.github/workflows/published.yml`）が確認し、反映されていないものがあれば失敗にして通知します。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
 
 市区町村の時間切れから再開するには、共通の Apply が `city_steps` 入力に対応した後で、Actions のリポジトリ変数 `MUNICIPAL_TIMEOUT_RECOVERY` を `enabled` にします。変数を削除すると、以降の実行で再開しません。
 
@@ -379,7 +379,14 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 
 ## 入札・プロポーザル・補助金の巡回
 
-`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）と `notices.crawls`（1 行が 1 市区町村）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で、毎月 28 日と、巡回のコードを変えたときに動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+`scripts/build_notices.py` は市区町村の公式サイトを巡回し、入札公告・入札結果・プロポーザル・補助金と助成のページを `municipal_notices` の `notices.notices`（1 行が 1 件）、`notices.crawls`（1 行が 1 市区町村）、`notices.sources`（見に行くページの一覧。1 行が 1 市区町村の 1 種類の 1 ページ）に書きます。巡回は Apply とは別のワークフロー（`.github/workflows/notices.yml`）で動きます。各市区町村のデータセットは、その時点の municipal_notices から自分の行を `notices.notice` に写します（列は `local_government_code`）。`scripts/notices.py` は同じ巡回を手元で試し、CSV に書きます。
+
+| 実行 | 時期 | 内容 |
+|---|---|---|
+| 全体の巡回 | 毎月 28 日、巡回のコードを変えたとき、手動 | 公式サイトを巡回して全部の表を作り直す。一覧のページを `sources` に書く |
+| 毎週の確認（`SYNC_MODE=watch`） | 毎週月曜 | 公開中の `sources` のページだけを開き、前に無かった件を `notices` に足す。新しいリンクは 1 市区町村あたり 30 ページまで開いて日付を読む |
+
+`sources` には、どの市区町村にも 4 つの種類の行があります。一覧のページが見つかっていない種類は `url` が空で、`status` に理由が入ります。`notices` の `first_seen_at` は初めて集めた日、`crawled_at` は最後にページに載っていた日です。どちらの実行も、公開中の表から `first_seen_at` を引き継ぎます。手元で試すときは `NOTICES_CODES="132128 082201" SYNC_MODE=watch` のように団体コードを絞ります。
 
 - トップページと「くらし」「事業者」「市政」などの分類のページから、入札・契約・補助・助成などの語を含むリンクを入口にする
 - 入口が見つからないときは、トップページがリンクする第 1 階層のディレクトリのページ、次に sitemap.xml で URL に nyusatsu・keiyaku・hojo などを含むものを入口にする。ディレクトリごとのサイトマップを持つサイトは、その子のサイトマップの URL をディレクトリとして使う

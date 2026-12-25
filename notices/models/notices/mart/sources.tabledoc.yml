@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 見に行くページの一覧
+  en: Pages to watch
+description:
+  ja: |-
+    入札公告・入札結果・プロポーザル・補助金と助成の一覧が載っているページを、市区町村と種類ごとにまとめた表です。1 行が、1 つの市区町村の 1 つの種類の 1 ページです。毎週このページだけを開き、前の週に無かった件を `notices` テーブルに追加します。
+
+    どの市区町村にも 4 つの種類の行があります。一覧のページが見つかっていない種類は、`url` が空の行が 1 つあり、`status` に理由が入ります。ページの一覧は、毎月の公式サイト全体の巡回で作り直します。
+
+    出典：各市区町村の公式サイト。Queria が巡回して集めたものです。
+  en: |-
+    The pages that list bid notices, bid results, proposals, and subsidies and grants, by municipality and type. Each row is one page for one type in one municipality. Only these pages are opened every week, and the items that were not there the week before are added to the `notices` table.
+
+    Every municipality has rows for all four types. A type with no known list page has one row with an empty `url` and the reason in `status`. The list of pages is rebuilt by the monthly crawl of the whole official websites.
+
+    Source: Official websites of municipalities. Collected by Queria's crawler.
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: kind
+    title: 種類
+    description: tender_notice（入札公告）、tender_result（入札結果）、proposal（プロポーザル・公募）、subsidy（補助金・助成）
+  - name: url
+    title: ページの URL
+    description: 一覧のページ。見つかっていない種類は空
+  - name: title
+    title: ページの題名
+  - name: notices
+    title: 載っていた件数
+    description: 最後に確認したとき、このページにあったこの種類の件数
+  - name: status
+    title: 確認の結果
+    description: ok（開けて、件が載っていた）、no_notices（開けたが、この種類の件が無かった）、not_opened（開けなかった）。url が空の行は、no_list_page（一覧のページが見つかっていない）、top_page_not_opened（トップページが開けない）、no_section_found（入札・補助金のページが見つからない）
+  - name: found_at
+    title: 一覧に加えた日
+    description: このページを初めて一覧に加えた日。url が空の行は空
+  - name: checked_at
+    title: 最後に確認した日

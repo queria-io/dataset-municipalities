@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：鹿角市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    鹿角市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2024年12月時点の[地番参考図](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html)を Queria が加工しました。 139,636区画のうち数字の地番がある129,378行を収録します。大字と小字を「字」でつないで町字としました。座標は原典の経緯度（世界測地系）です。
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Kazuno City, Akita Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Kazuno City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Kazuno City's parcel reference map](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html) as of December 2024, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 139,636 parcels, the 129,378 with a numeric lot number are included. The oaza and koaza were joined with 「字」 into the town name. Coordinates are the published longitude and latitude.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

@@ -19,6 +19,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from municipalities.site import anchors, get, get_bytes, host, origin, sitemap, text
+from municipalities.site import page as open_page
 
 MAX_PAGES = 300
 MAX_DEPTH = 4
@@ -135,12 +136,14 @@ def is_list(links: list[tuple[str, str]]) -> bool:
     return sum(1 for _, t in links if kind_of(t)[0] in COLLECTED) >= 5
 
 
-def notices(lg_code: str, url: str, page: str) -> list[Notice]:
-    """The notices on one page: the page itself, and the links when it is a list."""
+def notices(lg_code: str, url: str, page: str, *, listing: bool | None = None) -> list[Notice]:
+    """The notices on one page: the page itself, and the links when it is a list.
+
+    listing=True reads a page already known as a list, even when it now has fewer links."""
     title, crumb = page_title(page), breadcrumb(page)
     body = text(page)
     links = anchors(url, page)
-    listing = is_list(links)
+    listing = is_list(links) if listing is None else listing
     kind, rule = kind_of(title)
     own = [] if kind not in COLLECTED else [Notice(
         lg_code, kind, "list" if listing else "item", title, url, url, crumb,
@@ -271,11 +274,95 @@ def crawl(lg_code: str, top: str) -> Crawl:
     return Crawl(lg_code, top, fetched, round(time.monotonic() - started), error, unique, issues)
 
 
-# The columns of the tables built from the crawl, in order; crawled_at is the day of the crawl
+@dataclass(frozen=True)
+class Source:
+    """A list page to watch for one kind of notice, or the reason a municipality has none."""
+    lg_code: str
+    kind: str
+    url: str  # empty when no list page is known for the kind
+    title: str
+    notices: int
+    status: str  # ok; no_notices: opened but no notice of the kind; not_opened; without a URL, why none is known
+
+
+def sources(lg_code: str, found: list[Notice], error: str = "") -> list[Source]:
+    """The list pages of a crawl by kind, and one row without a URL for each kind that has none.
+
+    A list page is a source for the kinds of its links, not for the kind of its own title."""
+    titles = {n.url: n.title for n in found if n.page_type == "list"}
+    pages: dict[tuple[str, str], list[Notice]] = {}
+    for n in found:
+        if n.page_type not in ("item", "list"):
+            pages.setdefault((n.kind, n.page_url), []).append(n)
+    listed = [
+        Source(lg_code, kind, url, titles.get(url) or rows[0].breadcrumb.split(" > ")[-1], len(rows), "ok")
+        for (kind, url), rows in pages.items()
+    ]
+    missing = sorted(COLLECTED - {s.kind for s in listed})
+    return listed + [Source(lg_code, kind, "", "", 0, error.replace(" ", "_") or "no_list_page") for kind in missing]
+
+
+MAX_NEW_PAGES = 30
+
+
+@dataclass(frozen=True)
+class Watch:
+    lg_code: str
+    seen: list[Notice]  # every notice on the watched pages
+    new: list[Notice]  # the ones not known before, with their own pages when they open
+    sources: list[Source]
+    issues: list[Issue]
+
+
+def watch(lg_code: str, pages: list[Source], known: set[tuple[str, str]]) -> Watch:
+    """Read the known list pages of a municipality again and return the notices not known before.
+
+    known holds (kind, url) of the notices already collected. A new link is opened once to read
+    its own page, which replaces the link when it is a notice of the same kind (it carries the
+    dates), MAX_NEW_PAGES pages per municipality."""
+    seen: list[Notice] = []
+    opened: dict[str, bool] = {}
+    for url in dict.fromkeys(s.url for s in pages):
+        status, final, body = open_page(url, html_only=True)
+        opened[url] = status == "open"
+        if opened[url]:
+            seen += [replace(n, page_url=url, url=url if n.url == final else n.url)
+                     for n in notices(lg_code, final, body, listing=True)]
+    seen = list({(n.kind, n.url): n for n in seen}.values())
+    counts: dict[tuple[str, str], int] = {}
+    for n in seen:
+        if n.page_type != "list":
+            counts[n.kind, n.page_url] = counts.get((n.kind, n.page_url), 0) + 1
+    checked = [
+        replace(s, notices=counts.get((s.kind, s.url), 0),
+                status="not_opened" if not opened[s.url] else "ok" if counts.get((s.kind, s.url)) else "no_notices")
+        for s in pages
+    ]
+    fresh = [n for n in seen if (n.kind, n.url) not in known]
+    new, issues = [], []
+    links = [n for n in fresh if n.page_type == "link" and not SKIP.search(n.url)][:MAX_NEW_PAGES]
+    pdfs = [n for n in fresh if n.page_type == "pdf"][:MAX_PDFS]
+    for n in links:
+        final, body = get(n.url, html_only=True)
+        own = [m for m in notices(lg_code, final, body) if m.url == final] if body and host(final) == host(n.url) else []
+        new += [m for m in own if (m.kind, m.url) not in known]
+        if own:
+            issues += bad_dates(lg_code, final, text(body))
+    titled_pdfs = {n.url: titled(n) for n in pdfs}
+    new = [titled_pdfs.get(n.url, n) for n in fresh] + new
+    return Watch(lg_code, seen, list({(n.kind, n.url): n for n in new}.values()), checked, list(dict.fromkeys(issues)))
+
+
+# The columns of the tables built from the crawl, in order. crawled_at is the day the row was last
+# seen on its page, first_seen_at the day it was first collected
 NOTICE_COLUMNS = {
     "lg_code": "VARCHAR", "kind": "VARCHAR", "page_type": "VARCHAR", "title": "VARCHAR", "url": "VARCHAR",
     "page_url": "VARCHAR", "breadcrumb": "VARCHAR", "published": "DATE", "deadline": "DATE",
-    "rule": "VARCHAR", "crawled_at": "DATE",
+    "rule": "VARCHAR", "crawled_at": "DATE", "first_seen_at": "DATE",
+}
+SOURCE_COLUMNS = {
+    "lg_code": "VARCHAR", "kind": "VARCHAR", "url": "VARCHAR", "title": "VARCHAR", "notices": "INTEGER",
+    "status": "VARCHAR", "found_at": "DATE", "checked_at": "DATE",
 }
 CRAWL_COLUMNS = ["lg_code", "top", "pages", "seconds", "error", "notices", "crawled_at"]
 CRAWL_TYPES = {"lg_code": "VARCHAR", "top": "VARCHAR", "pages": "INTEGER", "seconds": "INTEGER",
@@ -301,7 +388,8 @@ ISSUE_TYPES = {"lg_code": "VARCHAR", "page_url": "VARCHAR", "problem": "VARCHAR"
                "crawled_at": "DATE"}
 
 
-def write_tables(build: Path, notices: list[list], crawls: list[list], issues: list[list]) -> None:
+def write_tables(build: Path, notices: list[list], crawls: list[list], issues: list[list], sources: list[list]) -> None:
     write_parquet(build / "notice.parquet", NOTICE_COLUMNS, notices)
+    write_parquet(build / "source.parquet", SOURCE_COLUMNS, sources)
     write_parquet(build / "crawl.parquet", CRAWL_TYPES, crawls)
     write_parquet(build / "issue.parquet", ISSUE_TYPES, issues)
