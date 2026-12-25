@@ -4173,14 +4173,6 @@
       香南市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する[令和8年地番参考図](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html)の筆を Queria が加工しました。
       原典149,967形状のうち数字の地番がある116,761件から、大字がない27件と無効な形状235件を除いた116,499行を収録します。
       大字コードの先頭で合併前の町村を見分け、町字名の前に付けました。平面直角座標系第IV系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
-    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
-      半田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html)を Queria が加工しました。
-      筆界112,841件から町名と番地がない57件を除いた112,784行を収録します。町名と丁目をつないで町字とし、番地と枝番を地番にしました。
-      平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
-    https://www.city.owariasahi.lg.jp/page/46064.html: >-
-      尾張旭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://www.city.owariasahi.lg.jp/page/46064.html)を Queria が加工しました。
-      一筆地58,618件のうち数字の地番がある58,153件から、無効な形状106件を除いた58,047行を収録します。
-      座標を1 mm単位に丸め、平面直角座標系第VII系から経緯度へ変換しました。 [尾張旭市オープンデータ](https://www.city.owariasahi.lg.jp/page/2899.html)
     https://www.city.kashiba.lg.jp/soshiki/5/31946.html: >-
       香芝市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2025年1月1日時点の[市内地番図](https://www.city.kashiba.lg.jp/soshiki/5/31946.html)の筆界線を Queria が加工しました。
       61,819区画のうち地番がある58,387件から、形状のない1件と、筆界線と大字界で大字名が異なる2件を除いた58,384行を収録します。
@@ -4533,14 +4525,6 @@
       Queria processed the parcels of [Konan City's 2026 parcel reference map](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Of 149,967 shapes, 116,761 have a numeric lot number. 27 without a town name and 235 with invalid geometry were omitted, leaving 116,499 rows.
       The name of the former municipality, identified by the first digit of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
-    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
-      Queria processed [Handa City's parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-      57 of the 112,841 parcels have no town name or lot number and were omitted, leaving 112,784 rows. The town and chome were joined into the town name, and the lot and branch numbers into the lot number.
-      Coordinates were converted from Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
-    https://www.city.owariasahi.lg.jp/page/46064.html: >-
-      Queria processed [Owariasahi City's parcel reference map](https://www.city.owariasahi.lg.jp/page/46064.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-      Of 58,618 parcels, 58,153 have a numeric lot number. 106 with invalid geometry were omitted, leaving 58,047 rows.
-      Coordinates were rounded to 1 mm and converted from Japan Plane Rectangular CS VII to longitude and latitude.
     https://www.city.kashiba.lg.jp/soshiki/5/31946.html: >-
       Queria processed the parcel boundaries of [Kashiba City's parcel map](https://www.city.kashiba.lg.jp/soshiki/5/31946.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       Of 61,819 parcels, 58,387 have a lot number. One without a shape and two whose town name differs between the parcel layer and the town boundary layer were omitted, leaving 58,384 rows.
@@ -4926,21 +4910,6 @@
       title: 香南市 令和8年地番参考図（筆）
       page_url: https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html
       license: CC BY 4.0
-    - lg_code: '232262'
-      url: https://www.city.owariasahi.lg.jp/uploaded/attachment/41041.zip
-      format: ZIP
-      title: 尾張旭市 地番参考図（2026年1月1日時点）
-      page_url: https://www.city.owariasahi.lg.jp/page/46064.html
-      license: CC BY 4.0
-      crs: EPSG:6675
-      modified: '2026-01-01'
-    - lg_code: '232050'
-      url: https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/004/329/20260101chibanzu.zip
-      format: ZIP
-      title: 半田市 地番図（2026年1月1日時点）
-      page_url: https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html
-      license: CC BY 4.0
-      modified: '2026-01-01'
     - lg_code: '292109'
       url: https://www.city.kashiba.lg.jp/uploaded/attachment/28582.zip
       format: ZIP
@@ -5889,15 +5858,6 @@
       skip_unmapped_town: true
       skip_invalid_geometry: true
       wkt_precision: 10
-    - lg_code: '232050'
-      layer: R8_1_1筆界
-      town_code: [町名, 丁目]
-      town_separator: ''
-      chiban: [番地, 枝番, 小枝]
-      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
-      skip_unmapped_town: true
-      repair_self_touching_rings: true
-      wkt_precision: 10
     - lg_code: '292109'
       layer: 筆界線
       town_code: 大字名称
@@ -5989,16 +5949,6 @@
         layer: OOAZA
         code: ATR1
         name: NAME
-    - lg_code: '232262'
-      layer: 土地.筆界.一筆地
-      shapefile_batch_size: 1000
-      shapefile_zero_width_text_fields: [小字, 合番, 曾孫番]
-      town_code: 所在
-      chiban: [表示地番]
-      parcel_number_pattern: '[0-9]+(?:-[0-9]+)*'
-      source_coordinate_grid: 0.001
-      require_valid_source_geometry: true
-      wkt_precision: 10
     - lg_code: '232114'
       layer: Tochi
       shapefile_batch_size: 10000
