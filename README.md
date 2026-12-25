@@ -142,7 +142,7 @@ git clone https://github.com/queria-io/dataset-shared.git shared
 uv run pytest
 ```
 
-Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 10 件ずつの組にして作り、最後に open_data_coverage を作ります。1 組の制限時間は 180 分です。組は地方ごとの 8 つの列に分け、列の中は 1 組ずつ、列どうしは同時に作ります（`.github/workflows/lane.yml`）。複数の地方の団体が使うカタログ（BODIK など）の団体は、そのカタログの団体が最も多い地方の列にまとめます。1 つのカタログを読む列は 1 つなので、同時に作っても 1 つのカタログへのアクセスの間隔は変わりません。個別に登録した配布先（`items/items.yml` の `sources`）は列の分け方に使わないので、一部のサイトは 2 つの列から読むことがあります。テーマのデータセットは別のワークフロー（`.github/workflows/themes.yml`）で、毎週月曜と、テーマの作り方を変えたときに、公開済みの市区町村のデータセットから作ります。push の Apply は次の push が来ると最後まで進まないので、テーマを分けて毎週作ることで、市区町村の公開版の更新が 1 週間以内に全国のテーブルに届きます。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
+Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、都道府県・市区町村のデータセットを 10 件ずつの組にして作り、最後に open_data_coverage を作ります。1 組の制限時間は 180 分です。組は地方ごとの 8 つの列に分け、列の中は 1 組ずつ、列どうしは同時に作ります（`.github/workflows/lane.yml`）。複数の地方の団体が使うカタログ（BODIK など）の団体は、そのカタログの団体が最も多い地方の列にまとめます。1 つのカタログを読む列は 1 つなので、同時に作っても 1 つのカタログへのアクセスの間隔は変わりません。個別に登録した配布先（`items/items.yml` の `sources`）は列の分け方に使わないので、一部のサイトは 2 つの列から読むことがあります。テーマのデータセットは別のワークフロー（`.github/workflows/themes.yml`）で、毎週月曜と、テーマの作り方を変えたときに、公開済みの市区町村のデータセットから作ります。push の Apply は次の push が来ると最後まで進まないので、テーマを分けて毎週作ることで、市区町村の公開版の更新が 1 週間以内に全国のテーブルに届きます。登録したファイルと市区町村の表が公開中のデータセットに反映されているかは、毎週水曜に `scripts/check_published.py`（`.github/workflows/published.yml`）が確認し、反映されていないものがあれば失敗にして通知します。open_data_coverage の `municipality` は全国の都道府県・市区町村を持ち（`level` が `prefecture` か `municipality`）、`coverages` は全自治体×全項目の状況を持ちます。
 
 市区町村の時間切れから再開するには、共通の Apply が `city_steps` 入力に対応した後で、Actions のリポジトリ変数 `MUNICIPAL_TIMEOUT_RECOVERY` を `enabled` にします。変数を削除すると、以降の実行で再開しません。
 
