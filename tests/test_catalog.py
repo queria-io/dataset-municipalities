@@ -135,6 +135,14 @@ def test_dataeye_uses_the_first_valid_catalog_date(monkeypatch):
     assert catalog.dataeye_dataset("https://catalog.example.jp", "1").modified == "2026-01-05"
 
 
+def test_dataeye_reads_the_date_beside_a_header_cell(monkeypatch):
+    page = """<title>AED | Data catalog</title>
+        <tr><th scope="row">公開日</th> <td>2017年2月22日</td></tr>
+        <tr><th scope="row">最終更新日</th> <td>2024年2月27日</td></tr>"""
+    monkeypatch.setattr(catalog, "_fetch", lambda url: page.encode())
+    assert catalog.dataeye_dataset("https://catalog.example.jp", "1").modified == "2024-02-27"
+
+
 def test_excel_by_signature():
     import io
     import openpyxl
