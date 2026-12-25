@@ -4,17 +4,17 @@ title:
   en: Pages of bids, proposals, and subsidies
 description:
   ja: |-
-    市区町村の公式サイトを巡回して集めた、入札公告・入札結果・プロポーザル・補助金と助成のページとリンクです。1 行が 1 件です。
+    都道府県・市区町村の公式サイトを巡回して集めた、入札公告・入札結果・プロポーザル・補助金と助成のページとリンクです。1 行が 1 件です。
 
-    種類は、ページの題名かリンクの文字を `rule` 列のキーワードで判定しています。要綱・様式・申請書などは含めません。題名だけで判定しているため、別の種類が混ざることがあります。申し込みや入札の前に、`url` のページで市区町村の公式の情報を確認してください。
+    種類は、ページの題名かリンクの文字を `rule` 列のキーワードで判定しています。要綱・様式・申請書などは含めません。題名だけで判定しているため、別の種類が混ざることがあります。申し込みや入札の前に、`url` のページで都道府県・市区町村の公式の情報を確認してください。
 
-    出典：各市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
+    出典：各都道府県・市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
   en: |-
-    The pages and links of bid notices, bid results, proposals, and subsidies and grants collected by crawling the official websites of municipalities. Each row is one item.
+    The pages and links of bid notices, bid results, proposals, and subsidies and grants collected by crawling the official websites of prefectures and municipalities. Each row is one item.
 
-    The type is determined by the keywords in the `rule` column, applied to the title of the page or the text of the link. Guidelines, forms, and application documents are not included. Because the type is determined from the title only, items of other types may be mixed in. Before you apply or bid, check the official information of the municipality on the page at `url`.
+    The type is determined by the keywords in the `rule` column, applied to the title of the page or the text of the link. Guidelines, forms, and application documents are not included. Because the type is determined from the title only, items of other types may be mixed in. Before you apply or bid, check the official information of the prefecture or municipality on the page at `url`.
 
-    Source: Official websites of municipalities (the URL of each row is in the `url` column). Collected by Queria's crawler.
+    Source: Official websites of prefectures and municipalities (the URL of each row is in the `url` column). Collected by Queria's crawler.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -31,6 +31,7 @@ columns:
     title: URL
   - name: page_url
     title: 見つけたページの URL
+    description: link と pdf の行は、そのリンクがあった一覧のページ。item の行は、その件のページにリンクしていた入札・補助金のページ（入口から直接開いたページは url と同じ）
   - name: breadcrumb
     title: パンくず
     description: 見つけたページのパンくずリスト
@@ -45,7 +46,7 @@ columns:
     description: 種類を決めたキーワード（種類:キーワード）
   - name: crawled_at
     title: 最後に見つけた日
-    description: 毎月の巡回か毎週の確認で、この件が最後にページに載っていた日
+    description: 毎月の巡回か毎週の確認で、この件が最後にページに載っていた日。サイトから消えた件も残すので、古い日付の件は今は載っていないことがある
   - name: first_seen_at
     title: 初めて見つけた日
-    description: この件を初めて集めた日。新着はこの列で絞り込む。2026-12-24 より前から載っていた件は 2026-12-24
+    description: この件を初めて集めた日。新着はこの列で絞り込む。2026-12-24 より前から載っていた件は 2026-12-24。毎月の巡回の日には、前からサイトにあって初めて届いた件も入る
