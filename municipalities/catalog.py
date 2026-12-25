@@ -261,7 +261,7 @@ def dataeye_dataset(portal: str, dataset_id: str) -> Package:
     page = _fetch(f"{portal}/datasets/{dataset_id}").decode("utf-8", errors="replace")
     title = _text(re.search(r"<title>(.*?)\|", page, re.S)[1])
     org = re.search(r'datasets\?organization_id=(\d+)">([^<]*)<', page)
-    dates = [re.search(rf"{label}</td>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
+    dates = [re.search(rf"{label}</t[dh]>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
     parsed_dates = (_japanese_date(match[1]) for match in dates if match)
     modified = next(filter(None, parsed_dates), "")
     resources = [

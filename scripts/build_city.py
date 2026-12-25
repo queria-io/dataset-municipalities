@@ -29,6 +29,7 @@ from dbt.cli.main import dbtRunner
 
 from municipalities import (
     catalog,
+    file_dates,
     gsi_evacuation,
     hokkaido_hospital,
     hokkaido_tables,
@@ -270,7 +271,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if "care_addresses" in entry:
         source = hokkaido_tables.care_source(entry["page_url"])
     else:
-        source = listed_source(entry) if entry else find(m, item)
+        source = file_dates.enrich(m["lg_code"], listed_source(entry)) if entry else find(m, item)
     if (item["id"] == "hospital" and m["lg_code"] in item.get("hokkaido_directory", ())
             and (source is None or source.page_url == hokkaido_hospital.PAGE)):
         return hokkaido_hospital.build(m, item, load_aliases() | item.get("aliases", {}), today)

@@ -37,6 +37,7 @@
 | `scripts/groups.py` | Apply が作る市区町村を地方ごとの列と 10 件ずつの組に分け、themes.yml が作るテーマのデータセットを並べる。`runner=local` のカタログの市区町村と、国内で個別に定期実行するデータセットは外す |
 | `scripts/names.py` | `official_sites` のデータセットの自治体と公式サイトのドメインから、データセットの名前を決めて `names.csv` を書く。引数は不要 |
 | `scripts/targets.py` | `portals.csv` のカタログで項目が 1 つ以上見つかる市区町村を `municipalities.csv` に追加する。カタログに無い市区町村は、`catalogs.csv` の自前の HP のオープンデータのページ（`site`）から探す。`--prefectures` を付けると都道府県だけを追加し、都道府県が複数のカタログにあるときは項目が最も多く見つかるカタログを使う |
+| `municipalities/file_dates.py` | `items/items.yml` に更新日なしで登録したファイルの更新日。公開中の `coverage.catalog_files` を URL で引き、無ければ dataeye のカタログはデータセットのページから読む |
 | `municipalities/site.py` | 自治体のサイトの読み方。robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。`site_survey.py`・自前の HP のカタログの読み手（`catalog.py` の `site`）・入札などの巡回が使う。同じページを何度も読む処理は呼び手がキャッシュし、待ち時間はネットワークに出るときだけかかる |
 | `municipalities/site_survey.py` | オープンデータの掲載サイトの毎月の確認。デジタル庁の一覧と訂正、前回までに見つけた URL を開き、リンク先のカタログも記録する。どれも開けない団体は、公式サイトのトップページ、その分類のページ、よくあるパス、サイトマップの順に探す |
 | `municipalities/notices.py` | 公式サイトの入札・プロポーザル・補助金のページを集める巡回と、キーワードの規則による分類 |
