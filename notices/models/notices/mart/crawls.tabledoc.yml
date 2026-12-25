@@ -19,7 +19,8 @@ columns:
     title: かかった秒数
   - name: error
     title: 集まらなかった理由
-    description: 「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない）、no section found（入札・補助金のページが見つからない）
+    description: >-
+      「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない）、no section found（入札・補助金のページが見つからない）
   - name: notices
     title: 集まった件数
   - name: crawled_at

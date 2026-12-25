@@ -1,7 +1,9 @@
 import http.server
 import threading
+from pathlib import Path
 
 import pytest
+import yaml
 
 from municipalities import notice_files, site
 from municipalities.notice_files import is_file, latest, retrieve, version
@@ -104,3 +106,12 @@ def test_save_writes_the_file_under_its_hash_and_asks_with_the_etag(tmp_path, mo
         assert [p.name for p in tmp_path.iterdir()] == [got["path"].name]
     finally:
         server.shutdown()
+
+
+@pytest.mark.parametrize("folder", ["notices", "notice_files"])
+def test_the_description_files_are_yaml(folder):
+    root = Path(__file__).resolve().parent.parent / folder
+    files = [root / "tabledoc.yml", *root.rglob("*.tabledoc.yml")]
+    assert len(files) > 1
+    for file in files:
+        assert isinstance(yaml.safe_load(file.read_text(encoding="utf-8")), dict), file

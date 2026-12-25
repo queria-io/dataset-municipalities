@@ -8,6 +8,11 @@ Run by shared/scripts/build-fdl.sh in notice_files/ (its main.py runs this).
    request every two seconds per website, and write the new contents to data/assets/ (municipalities/notice_files.py)
 3. Replace the rows of the government in _source.files (shared/ingest.py) and build the table with dbt
 
+The rows and their files are published together, by the commit at the end of the build: the fetched
+governments are not saved to the apply branch on the way. A row of _source.files that is not in the
+published files.files has no file in the dataset (a build that stopped before its commit), so it is
+dropped and its government is asked again.
+
 A run stops asking after NOTICE_FILES_MAX_MINUTES and leaves the remaining governments for the next run.
 NOTICES_CODES (space separated local government codes) limits the run, for a local trial.
 """
@@ -70,25 +75,41 @@ def kept(con) -> dict[str, list[dict]]:
     return {code: [dict(zip(COLUMNS, r)) for r in group] for code, group in groupby(rows, key=lambda r: r[0])}
 
 
+def published(con) -> set[tuple[str, str]]:
+    """The URL and SHA-256 of the rows of files.files, whose files are in the dataset."""
+    try:
+        return set(con.execute("SELECT url, sha256 FROM municipal_notice_files.files.files").fetchall())
+    except duckdb.CatalogException:
+        return set()
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     files = wanted()
     if not files:
         raise SystemExit("no files of bid results in municipal_notices")
     month = date.today().isoformat()[:7]
-    # Governments with fewer files first: ingest takes the results in this order, so one with
-    # thousands of files at the head would hold back the others
-    units = {code: version([f["url"] for f in rows], month)
-             for code, rows in sorted(files.items(), key=lambda item: len(item[1]))}
     with working_catalog("municipal_notice_files") as con:
-        previous = kept(con)
+        rows, files_in_dataset = kept(con), published(con)
+        previous = {code: [r for r in group if (r["url"], r["sha256"]) in files_in_dataset] for code, group in rows.items()}
+        without_file = {code for code, group in rows.items() if len(previous[code]) < len(group)}
+        if without_file:
+            log.info("%d governments have rows in _source.files with no file in the dataset: they are asked again",
+                     len(without_file))
+        # Governments with fewer files first: ingest takes the results in this order, so one with
+        # thousands of files at the head would hold back the others
+        units = {code: None if code in without_file else version([f["url"] for f in wanted_files], month)
+                 for code, wanted_files in sorted(files.items(), key=lambda item: len(item[1]))}
 
         def fetch(code: str, out: Path) -> None:
-            rows = retrieve(files[code], previous.get(code, []), ASSETS)
-            if rows:
-                write_parquet(out / "rows.parquet", COLUMNS, [[r[c] for c in COLUMNS] for r in rows])
+            fetched = retrieve(files[code], previous.get(code, []), ASSETS)
+            if fetched:
+                write_parquet(out / "rows.parquet", COLUMNS, [[r[c] for c in COLUMNS] for r in fetched])
 
-        result = ingest(TABLE, units, fetch, max_minutes=MAX_MINUTES, workers=WORKERS, con=con)
+        result = ingest(
+            TABLE, units, fetch, max_minutes=MAX_MINUTES, workers=WORKERS, save_minutes=None,
+            min_rows=0 if without_file else 0.5, con=con,
+        )
     log.info("%d governments with %d files: %d asked, %d not answering, %d left for the next run",
              len(units), sum(map(len, files.values())), len(result.loaded), len(result.failed), len(result.remaining))
     if not dbtRunner().invoke(["build"]).success:
