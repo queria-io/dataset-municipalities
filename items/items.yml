@@ -9206,6 +9206,7 @@
   exclude:
     - {lg_code: '082201', reason: CC BY-ND（改変禁止）, title: つくば市立小学校、中学校、義務教育学校、幼稚園一覧, page_url: 'https://www.city.tsukuba.lg.jp/1005656/1012715.html'}
   sources:
+    - {"lg_code": "112101", "title": "【加須市】教育機関一覧（中学校） 中学校一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2205", "url": "https://opendata.pref.saitama.lg.jp/resource_download/6629", "format": "CSV", "license": "pdl"}
     - {"lg_code": "352071", "title": "【下松市】教育機関一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_educational_institution", "url": "https://yamaguchi-opendata.jp/ckan/dataset/065b5868-91c7-42ce-aa52-9b4c2afb99fd/resource/60b8e78e-1a09-4775-a814-28a77978451f/download/352071_educational_institution.csv", "format": "CSV", "license": "cc-by", "modified": "2026-10-07"}
     - {"lg_code": "292061", "title": "教育機関一覧", "page_url": "https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html", "url": "https://www.city.sakurai.lg.jp/material/files/group/40/292061_educational_institution.csv", "format": "CSV", "license": "CC-BY-4.0"}
 
