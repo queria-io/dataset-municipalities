@@ -9287,7 +9287,7 @@
   source_note: >-
     [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
-    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・松阪市・彦根市、CC BY 2.1 日本は小樽市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市と静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市、PDL 1.0は広島県オープンデータカタログの府中市・三原市です。
+    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市、CC BY 2.1 日本は小樽市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市と静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市、PDL 1.0は広島県オープンデータカタログの府中市・三原市です。
     複数の月が入ったファイルは最新の月の行だけを、表が左右に並んだファイルは並べ替えて読みました。
     市原市と大分市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を足しました。
   source_note_en: >-
@@ -9295,7 +9295,7 @@
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
     Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
-    The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Matsusaka and Hikone. CC BY 2.1 Japan: Otaru. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, and Fukuroi, Gotemba, Kikugawa and Izunokuni on Shizuoka's open data site. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog.
+    The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka and Hikone. CC BY 2.1 Japan: Otaru. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, and Fukuroi, Gotemba, Kikugawa and Izunokuni on Shizuoka's open data site. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog.
     Where a file holds several months, only the rows of the latest month are kept, and files with tables placed side by side were read table by table.
     Rows with the same name were added together for Ichihara and Oita, and rows with the same town code for Matsusaka.
   sources:
@@ -9839,6 +9839,19 @@
       format: XLSX
       fields: {area_name: 名称, population: 計, households: 世帯数}
       population_parts: [男, 女]
+    - lg_code: '162051'
+      title: 氷見市 地区別世帯数及び人口の推移
+      page_url: https://data.bodik.jp/dataset/162051_tokei
+      file_url: https://data.bodik.jp/dataset/212ab662-6ad3-4c15-bd51-7eb58c0bcdf9/resource/8903754d-bbb1-4b2f-bd2e-8e9690d02451/download/14.xls
+      license: CC-BY-4.0
+      format: XLS
+      date_from_body: true
+      body_date_pattern: '各年(?P<month>\d+)月(?P<day>\d+)日現在.*令和(?P<year>\d+)年'
+      reiwa: true
+      header_rows: 4
+      groups: [[16, 17, 18, 19]]
+      fields: {area_name: [0, 1], population: 3, households: 2}
+      total_row: 合計
     - lg_code: '242047'
       title: 松阪市 町別人口
       page_url: https://data.bodik.jp/dataset/242047_population-by-address-area
