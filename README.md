@@ -29,6 +29,7 @@
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
 | `observation_codes.yml` | 取得の記録のコードと意味、原因の区分 |
 | `notices/` | municipal_notices のビルド、モデル、説明。`scripts/build_notices.py` が official_sites の公式サイトを巡回する |
+| `notice_files/` | municipal_notice_files のビルド、モデル、説明。`scripts/build_notice_files.py` が municipal_notices の入札結果のファイルを取得する |
 | `scripts/build_city.py` | 市区町村のデータセットを作る（`cities/<データセット>/main.py` が呼ぶ） |
 | `scripts/build_theme.py` | テーマのデータセットを作る（`themes/<データセット>/main.py` が呼ぶ）。全市区町村のデータセットの `ods.<項目>` を集める |
 | `scripts/generate.py` | `municipalities.csv`・`names.csv` と `items/` から `models/ods`・`cities/`・`themes/` を書く |
@@ -401,6 +402,21 @@ open_data_coverage は、`coverage` スキーマに `coverages`（自治体×項
 - robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。1 市区町村あたり 300 ページまで
 - 408 が返ったページは、2 秒おいて 2 回まで開き直す（間隔にかかわらず一部の要求に 408 を返すサイトがある）
 
+
+## 入札結果のファイル
+
+`scripts/build_notice_files.py` は、`municipal_notices` の `notices.notices` にある入札結果のうち、URL がファイル（`.pdf`・`.xlsx`・`.xls`・`.csv`・`.docx`・`.doc`・`.zip`）のものを取得し、`municipal_notice_files` に残します。ファイルの本体は FDL のアセット（`data/assets/<sha256>.<拡張子>`）、`files.files` は 1 行が 1 つの URL から取得した 1 つの中身で、元の URL・取得した日時・SHA-256 を持ちます。このデータセットは公開しません。再配布の可否が都道府県・市区町村ごとに違うためです。
+
+- 取得の単位は都道府県・市区町村（`shared/ingest.py`）。新しい URL がある都道府県・市区町村はその回に取得し、ほかは月が変わって最初の回に確かめ直す
+- 取得したことのある URL は、前回の `ETag` と `Last-Modified` を付けて要求する。中身が前回と同じなら行を足さない。中身が変わったら行を足し、前のファイルも残す
+- `notices` から無くなった URL と、サイトから無くなったファイルの行は消さない
+- robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求する。robots.txt が禁じる URL と、100MB を超えるファイルは取得しない
+- 半分を超えるファイルに応答が無い都道府県・市区町村は、その回は入れ替えず、次の回に取得する
+- `NOTICE_FILES_MAX_MINUTES`（既定 240）分を過ぎたら、残りの都道府県・市区町村を次の回に回す
+
+```bash
+cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh   # 指定した都道府県・市区町村だけ
+```
 
 ## 町丁・地区別の人口と世帯数
 

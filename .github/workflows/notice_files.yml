@@ -1,0 +1,37 @@
+name: Apply notice files
+
+# municipal_notices の入札結果のファイル (PDF・Excel など) を取得し、municipal_notice_files (notice_files/) に残す。
+# 新しい URL がある都道府県・市区町村と、月が変わって最初の回の全部の都道府県・市区町村のファイルを取得する。
+# 毎週月曜の一覧のページの確認 (notices.yml) の翌日に動く。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - notice_files/**
+      - municipalities/notice_files.py
+      - scripts/build_notice_files.py
+      - .github/workflows/notice_files.yml
+  schedule:
+    # 毎週火曜 06:00 JST
+    - cron: "0 21 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: notice-files
+  cancel-in-progress: false
+
+jobs:
+  notice-files:
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      directory: notice_files
+      timeout_minutes: 360
+      # 取得したファイルは fdl push まで手元に置く。初回は全部のファイルを置く
+      free_disk: true
+      concurrency_group: queria-catalog-write-notice-files
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

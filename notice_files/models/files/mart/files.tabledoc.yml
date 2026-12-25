@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Retrieved files
+description:
+  ja: |-
+    公式サイトから取得した入札結果のファイルの一覧です。1 行が、1 つの URL から取得した 1 つの中身です。同じ URL の中身が変わると、行が増えます。
+
+    ファイルの本体は、`sha256` 列が指すアセットです。`title`・`page_url`・`kind` は、取得したときの municipal_notices の `notices` テーブルの値です。
+  en: |-
+    The files of bid results retrieved from the official websites. Each row is one content retrieved from one URL. A row is added when the content at the same URL changes.
+
+    The file itself is the asset named by the `sha256` column. `title`, `page_url` and `kind` are the values in the `notices` table of municipal_notices at the time of retrieval.
+primary_key: [url, retrieved_at]
+columns:
+  - name: local_government_code
+    title: 全国地方公共団体コード
+    entity: city
+  - name: kind
+    title: 種類
+    description: tender_result（入札結果）
+  - name: url
+    title: ファイルの URL
+  - name: title
+    title: 題名
+    description: リンクの文字か、PDF から読んだ題名
+  - name: page_url
+    title: 載っていたページの URL
+  - name: sha256
+    title: ファイルの SHA-256
+    description: ファイルの本体を指す
+    asset: true
+  - name: bytes
+    title: サイズ（バイト）
+  - name: media_type
+    title: メディアタイプ
+    description: サーバーが返した Content-Type
+  - name: retrieved_at
+    title: 取得した日時
+  - name: etag
+    title: ETag
+    description: サーバーが返した ETag。次に確かめ直すときに使う
+  - name: last_modified
+    title: Last-Modified
+    description: サーバーが返した Last-Modified
