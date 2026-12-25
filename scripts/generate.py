@@ -53,6 +53,19 @@ def items() -> list[dict]:
     ]
 
 
+# What every standard-format table says after its summary: one caveat per bullet.
+CAVEATS = (
+    "\n\n- Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。"
+    "ラベルの意味は open_data_coverage の label テーブルにあります\n"
+    "- 元のファイルが定義書の形式から大きく外れているときは、行がありません"
+)
+CAVEATS_EN = (
+    "\n\n- The corrections that Queria made are recorded for each row in the corrections column as label codes. "
+    "The meaning of each label is in the label table of open_data_coverage\n"
+    "- When the original file differs greatly from the format of the specification, the table has no rows"
+)
+
+
 def basis(item: dict) -> str:
     """How the rows are made uniform: the national definition, or the item's own columns."""
     return item.get("basis", "デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一し")
@@ -110,13 +123,8 @@ def item_models(item: dict) -> None:
         "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
         "title": lang(f"{item['name']}（標準形式）", f"{item['name_en']} (standard format)"),
         "description": lang(
-            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。Queria が直した箇所は、行ごとに corrections の列にラベルのコードで記録しています。"
-            "ラベルの意味は open_data_coverage の label テーブルにあります。\n\n"
-            "元のファイルが定義書の形式から大きく外れているときは、行がありません。",
-            f"This table has the \"{item['name_en']}\" published by municipalities, {basis_en(item)}. "
-            "The corrections that Queria made are recorded for each row in the corrections column as label codes. "
-            "The meaning of each label is in the label table of open_data_coverage.\n\n"
-            "When the original file differs greatly from the format of the specification, the table has no rows.",
+            f"自治体が公開した「{item['name']}」を、{basis(item)}たものです。" + CAVEATS,
+            f"This table has the \"{item['name_en']}\" published by municipalities, {basis_en(item)}." + CAVEATS_EN,
         ),
         "topics": [*topics(item), item["name"]],
         "columns": [
@@ -151,9 +159,9 @@ def item_models(item: dict) -> None:
         "title": lang(f"{item['name']}（標準形式、全国の自治体）", f"{item['name_en']} (standard format, all municipalities)"),
         "description": lang(
             doc["description"]["ja"].replace("自治体が公開した", "各自治体が公開した")
-            + "\n\n全国の都道府県・市区町村の行をまとめたテーブルです。",
+            .replace(CAVEATS, "全国の都道府県・市区町村の行をまとめています。" + CAVEATS),
             doc["description"]["en"].replace("published by municipalities", "published by each municipality")
-            + "\n\nThis table combines the rows of all prefectures and municipalities across Japan.",
+            .replace(CAVEATS_EN, " It combines the rows of all prefectures and municipalities across Japan." + CAVEATS_EN),
         ),
     }
     if item.get("sources_only"):
@@ -347,52 +355,55 @@ def name_en(m: dict) -> str:
 
 def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
-    standard_items = [item for item in all_items if not item.get("sources_only")]
     scoped_items = [item for item in all_items if item.get("sources_only") and registry.applies(item, m["lg_code"])]
-    item_names = [item["name"] for item in standard_items]
-    item_names_en = [item["name_en"] for item in standard_items]
     base = ROOT / registry.directory(m) / name
     own = yaml.safe_load((base / "city.yml").read_text()) if (base / "city.yml").exists() else {}
     project(base, name, ["ods", "checks", "notices"], standard_tables=["ods.*", *own.get("standard_tables", [])],
             scoped_items=[item["id"] for item in scoped_items])
     prefecture = registry.is_prefecture(m["lg_code"])
     place = m["name"] if prefecture else m["prefecture"] + m["name"]
-    notices = (
-        "notices スキーマは市区町村のデータセットと同じ形の表で、都道府県の公式サイトはまだ巡回していないため行がありません。"
-        if prefecture else
-        "notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます"
-        "（全国分は municipal_notices）。"
-    )
     place_en = name_en(m) if prefecture else f"{name_en(m)}, {prefecture_en(m['prefecture'])}"
     if not prefecture and ", " in name_en(m):
         place_en = f"{name_en(m)}"
-    notices_en = (
-        "The notices schema has the same shape as that of the municipality datasets, but has no rows because the websites of prefectures are not crawled yet."
-        if prefecture else
-        "The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website "
-        "(the nationwide data is in municipal_notices)."
+    # What the hidden schemas hold is said on the schemas, not in the dataset description.
+    hidden = {
+        "checks": lang(
+            "公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。"
+            "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。",
+            "The result of comparing each published file with the specification (the stage and the differences from the specification). "
+            "The stage is decided by the published file, not by the rows after Queria's corrections.",
+        ),
+        "notices": lang(
+            "市区町村のデータセットと同じ形のテーブルです。都道府県の公式サイトはまだ巡回していないため、行がありません。",
+            "The same tables as in the municipality datasets. They have no rows because the websites of prefectures are not crawled yet.",
+        ) if prefecture else lang(
+            "公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページです（全国分は municipal_notices）。",
+            "The bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website "
+            "(the nationwide data is in municipal_notices).",
+        ),
+    }
+    # The summary comes first and the paragraph on the source last. What a municipality
+    # adds (city.yml, its scoped items) goes between them.
+    summary = lang(
+        f"{place}が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。",
+        f"Open data published by {place_en}. It has the items of the Standard Open Dataset for Local Governments, "
+        "arranged with the column names and order of the specification.",
     )
+    credit = lang(
+        f"出典：{m['name']}（各ファイルの URL は checks.source に{'' if prefecture else '、巡回したページの URL は notices.notice に'}あります）。"
+        "Queria が加工したものです。",
+        f"Source: {name_en(m)} (the URL of each file is in checks.source{'' if prefecture else ', and the URL of each crawled page is in notices.notice'}). "
+        "Processed by Queria.",
+    )
+    middle = {
+        "ja": [own["description"].strip()] if "description" in own else [],
+        "en": [own["description_en"].strip()] if "description" in own else [],
+    }
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
         "title": lang(f"{m['name']}のオープンデータ", f"Open data of {name_en(m)}"),
-        "description": lang(
-            f"{place}が公開している自治体標準オープンデータセットを、定義書の列名・並びに統一したデータセットです。"
-            f"対象は{'・'.join(item_names)}です。\n\n"
-            "checks スキーマには、公開されたファイルを定義書と照らした結果（段階と定義書との違い）を持ちます。"
-            "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。\n\n"
-            f"{notices}\n\n"
-            f"出典：{m['name']}（各ファイルの URL は checks.source に{'' if prefecture else '、巡回したページの URL は notices.notice に'}あります）。"
-            "Queria が加工したものです。",
-            f"A dataset of the Standard Open Dataset for Local Governments published by {place_en}, "
-            "arranged with the column names and order of the specification. "
-            f"It covers the {', '.join(item_names_en[:-1])}, and the {item_names_en[-1]}.\n\n"
-            "The checks schema has the result of comparing each published file with the specification (the stage and the differences from the specification). "
-            "The stage is decided by the published file, not by the rows after Queria's corrections.\n\n"
-            f"{notices_en}\n\n"
-            f"Source: {name_en(m)} (the URL of each file is in checks.source{'' if prefecture else ', and the URL of each crawled page is in notices.notice'}). "
-            "Processed by Queria.",
-        ),
+        "description": summary,
         "topics": ["自治体標準オープンデータセット", "オープンデータ", *dict.fromkeys([m["prefecture"], m["name"]])],
         "language": "ja",
         "licenses": ["CC-BY-4.0"],
@@ -400,10 +411,11 @@ def city(m: dict, all_items: list[dict]) -> None:
     }
     for item in scoped_items:
         source = next(source for source in item["sources"] if source["lg_code"] == m["lg_code"])
-        doc["description"]["ja"] += f"\n\n「{item['name']}」も収録します。元のファイルと利用条件は各行に記録します。"
-        doc["description"]["en"] += f"\n\nThe dataset also includes {item['name_en']}. Each row records its source file and license."
+        middle["ja"].append(f"「{item['name']}」も収録します。元のファイルと利用条件は各行に記録します。")
+        middle["en"].append(f"The dataset also includes {item['name_en']}. Each row records its source file and license.")
         if (license := source.get("license")) in item.get("licenses", []) and license not in doc["licenses"]:
             doc["licenses"].append(license)
+    doc["description"] = {k: "\n\n".join([summary[k], *middle[k], credit[k]]) for k in ("ja", "en")}
     for item in all_items:
         sources = item.get("sources", [])
         city_pages = {source.get("page_url") for source in sources if source["lg_code"] == m["lg_code"]}
@@ -416,23 +428,17 @@ def city(m: dict, all_items: list[dict]) -> None:
     # カードの絵。市区町村の形を scripts/covers.py が描く
     if (base / "cover.png").exists():
         doc["image"] = "cover.png"
-    own = base / "city.yml"
-    if own.exists():
-        # The municipality's own description goes first; lists are added to, other keys set
-        data = yaml.safe_load(own.read_text())
-        for key, value in data.items():
-            if key in ("description_en", "standard_tables"):
-                continue
-            if key == "description":
-                doc[key] = lang(value.strip() + "\n\n" + doc[key]["ja"],
-                                data["description_en"].strip() + "\n\n" + doc[key]["en"])
-            elif isinstance(value, list):
-                doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
-            else:
-                doc[key] = value
+    for key, value in own.items():
+        # The municipality's own description is already in place; lists are added to, other keys set
+        if key in ("description", "description_en", "standard_tables"):
+            continue
+        if isinstance(value, list):
+            doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
+        else:
+            doc[key] = value
     schemas = {"ods": ods_schema()} | {schema["name"]: schema for schema in doc.get("schemas", [])}
     for name_to_hide in ("checks", "notices"):
-        schemas.setdefault(name_to_hide, {"name": name_to_hide})["hidden"] = True
+        schemas.setdefault(name_to_hide, {"name": name_to_hide, "description": hidden[name_to_hide]})["hidden"] = True
     doc["schemas"] = list(schemas.values())
     write(base / "tabledoc.yml", dump(doc))
     fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
