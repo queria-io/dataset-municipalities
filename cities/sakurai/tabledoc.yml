@@ -12,6 +12,8 @@ description:
     notices スキーマには、公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページを持ちます（全国分は municipal_notices）。
 
     出典：桜井市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
+
+    桜井市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html)を Queria が加工しました。 筆ポリゴン129,761件の所在地コードを同梱の説明書の構成で字・本番・枝番・孫番・曾番に分け、同梱の大字コード表で町字名を付けました。 合併地（658件）と地上権（842件）の区画を除いた128,261行を収録します。分割地は同じ地番の行として残しています。 平面直角座標系第VI系から経緯度へ変換しました。 [桜井市オープンデータ](https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html)
   en: |-
     A dataset of the Standard Open Dataset for Local Governments published by Sakurai City, Nara Prefecture, arranged with the column names and order of the specification. It covers the AED Location List, Designated Emergency Evacuation Site List, Population by Area and Age, Parcel Number Reference Map, Public Facility List, Cultural Property List, Child-Care Facility List, Open Data List, Public Wireless LAN Access Point List, Long-Term Care Service Provider List, Medical Institution List, Tourist Facility List, Event List, Public Toilet List, Firefighting Water Source List, Food Business License and Notification List, School Lunch Menu Information, Elementary and Junior High School District Information, Support System (Benefit) Information, Educational Institution List, Municipal Bicycle Parking List, Polling Place List, and the Garbage Separation Method List.
 
@@ -20,6 +22,8 @@ description:
     The notices schema has the bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
 
     Source: Sakurai City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
+
+    Queria processed [Sakurai City's parcel map](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The location code of each of the 129,761 parcel polygons was split into the town code and the lot number components as described in the bundled guide, and town names come from the bundled code table. Merged lots (658) and superficies areas (842) were omitted, leaving 128,261 rows. Pieces of a divided lot are kept as rows with the same lot number. Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ

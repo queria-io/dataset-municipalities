@@ -1,5 +1,25 @@
 # 地番参考図の出典と利用条件
 
+河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。 2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。 平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
+桜井市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html)を Queria が加工しました。 筆ポリゴン129,761件の所在地コードを同梱の説明書の構成で字・本番・枝番・孫番・曾番に分け、同梱の大字コード表で町字名を付けました。 合併地（658件）と地上権（842件）の区画を除いた128,261行を収録します。分割地は同じ地番の行として残しています。 平面直角座標系第VI系から経緯度へ変換しました。 [桜井市オープンデータ](https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html)
+
+香南市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する[令和8年地番参考図](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html)の筆を Queria が加工しました。 原典149,967形状のうち数字の地番がある116,761件から、大字がない27件と無効な形状235件を除いた116,499行を収録します。 大字コードの先頭で合併前の町村を見分け、町字名の前に付けました。平面直角座標系第IV系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
+半田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html)を Queria が加工しました。 筆界112,841件から町名と番地がない57件を除いた112,784行を収録します。町名と丁目をつないで町字とし、番地と枝番を地番にしました。 平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
+尾張旭市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://www.city.owariasahi.lg.jp/page/46064.html)を Queria が加工しました。 一筆地58,618件のうち数字の地番がある58,153件から、無効な形状106件を除いた58,047行を収録します。 座標を1 mm単位に丸め、平面直角座標系第VII系から経緯度へ変換しました。 [尾張旭市オープンデータ](https://www.city.owariasahi.lg.jp/page/2899.html)
+
+香芝市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2025年1月1日時点の[市内地番図](https://www.city.kashiba.lg.jp/soshiki/5/31946.html)の筆界線を Queria が加工しました。 61,819区画のうち地番がある58,387件から、形状のない1件と、筆界線と大字界で大字名が異なる2件を除いた58,384行を収録します。 平面直角座標系第VI系から経緯度へ変換しました。 [香芝市オープンデータ利用規約](https://www.city.kashiba.lg.jp/soshiki/5/6398.html)
+
+山中湖村が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://www.vill.yamanakako.lg.jp/Info/647)を Queria が加工しました。 一筆筆界の5レイヤー27,080形状のうち、数字の地番がある25,520行を収録します。同梱の大字コード表と小字コード表から町字名を付けました。 原典に座標系の定義がないため、法務省の登記所備付地図に由来する地番の代表点と照合し、平面直角座標系第VIII系として経緯度へ変換しました。
+
+鹿角市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2024年12月時点の[地番参考図](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html)を Queria が加工しました。 139,636区画のうち数字の地番がある129,378行を収録します。大字と小字を「字」でつないで町字としました。座標は原典の経緯度（世界測地系）です。
+
+栗原市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html)（© 栗原市オープンデータより）を Queria が加工しました。 筆界380,374区画のうち数字の地番がある359,123件から、字が分からない4件を除いた359,119行を収録します。 字界の名称に、町字コードの先頭で見分けた合併前の町村名を付けて町字としました。平面直角座標系第X系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
+
+川西市が[クリエイティブ・コモンズ表示2.1日本](https://creativecommons.org/licenses/by/2.1/jp/)で公開する 2026年1月1日時点の[固定資産（土地）地番参考図](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html)を Queria が加工しました。 筆界と大字・地番を大字コードで照合し、数字の地番を収録しました。旧日本測地系の平面直角座標第V系から経緯度へ変換しました。 地番の配置を示す参考図で、権利、境界、面積の証明や申請には使用できません。 [市の利用条件](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/index.html)
+
 豊田市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番参考図](https://data.bodik.jp/dataset/232114_chibanzu)を Queria が加工しました。 原典の町字名と数字地番を使用し、道路・水路や合併地などの記号付きの表示を対象外にしました。 [定義書](https://data.bodik.jp/dataset/2c7014cd-d82a-4fc5-834d-a59af74fc121/resource/10aa5d99-a0c2-4fb2-a411-478c4b40ec61/download/2026.xls)の測地成果2011に従い、平面直角座標系第VII系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
 
 岬町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する令和8年度の[地番参考図](https://data.bodik.jp/dataset/273660_chibann08)を Queria が加工しました。 同梱の大字界とラベルで照合した大字コード表から町字を付け、原典の地番を使用しました。座標を経緯度に変換し、境界と面積を保てる自己接触を補正しました。 [利用規約](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
@@ -141,6 +161,26 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed [Sakurai City's parcel map](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The location code of each of the 129,761 parcel polygons was split into the town code and the lot number components as described in the bundled guide, and town names come from the bundled code table. Merged lots (658) and superficies areas (842) were omitted, leaving 128,261 rows. Pieces of a divided lot are kept as rows with the same lot number. Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
+
+Queria processed the parcels of [Konan City's 2026 parcel reference map](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 149,967 shapes, 116,761 have a numeric lot number. 27 without a town name and 235 with invalid geometry were omitted, leaving 116,499 rows. The name of the former municipality, identified by the first digit of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed [Handa City's parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 57 of the 112,841 parcels have no town name or lot number and were omitted, leaving 112,784 rows. The town and chome were joined into the town name, and the lot and branch numbers into the lot number. Coordinates were converted from Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed [Owariasahi City's parcel reference map](https://www.city.owariasahi.lg.jp/page/46064.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 58,618 parcels, 58,153 have a numeric lot number. 106 with invalid geometry were omitted, leaving 58,047 rows. Coordinates were rounded to 1 mm and converted from Japan Plane Rectangular CS VII to longitude and latitude.
+
+Queria processed the parcel boundaries of [Kashiba City's parcel map](https://www.city.kashiba.lg.jp/soshiki/5/31946.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 61,819 parcels, 58,387 have a lot number. One without a shape and two whose town name differs between the parcel layer and the town boundary layer were omitted, leaving 58,384 rows. Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
+
+Queria processed [Yamanakako Village's parcel reference map](https://www.vill.yamanakako.lg.jp/Info/647) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of the 27,080 shapes in the five parcel layers, the 25,520 with a numeric lot number are included. Town names come from the bundled oaza and koaza code tables. The files carry no coordinate system definition. Coordinates were checked against representative points of lots from the Ministry of Justice registry maps and converted from Japan Plane Rectangular CS VIII to longitude and latitude.
+
+Queria processed [Kazuno City's parcel reference map](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html) as of December 2024, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 139,636 parcels, the 129,378 with a numeric lot number are included. The oaza and koaza were joined with 「字」 into the town name. Coordinates are the published longitude and latitude.
+
+Queria processed [Kurihara City's parcel map](https://www.kuriharacity.jp/w067/020/060/010/PAGE000000000000007180.html) as of January 1, 2026 (© Kurihara City Open Data), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 380,374 parcels, 359,123 have a numeric lot number. Four in areas without a known town name were omitted, leaving 359,119 rows. The name of the former municipality, identified by the first digits of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS X to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
+
+Queria processed the [property-tax parcel reference map](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html) as of January 1, 2026, published by Kawanishi City under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the accompanying oaza layer, joined by the publisher's oaza code. Numeric lot numbers were retained. Coordinates were converted from the Tokyo datum, Japan Plane Rectangular CS V, to longitude and latitude. The map shows the approximate arrangement of lot numbers and cannot serve as evidence of rights, boundaries or areas or support applications.
 
 Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 

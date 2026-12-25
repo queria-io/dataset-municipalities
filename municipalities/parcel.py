@@ -8,6 +8,7 @@ columns of the town and the 地番. Shapes are returned as WKT in longitude and 
 import csv
 import hashlib
 import io
+import itertools
 import json
 import math
 import re
@@ -247,6 +248,8 @@ def _to_wgs84(geometries: list[dict | None], crs: str, layout: dict) -> tuple[li
     from shapely.geometry import shape
 
     shapes = [shape(g) if g and g.get("coordinates") else None for g in geometries]
+    if grid_size := layout.get("source_coordinate_grid"):
+        shapes = shapely.set_precision(shapes, grid_size, mode="pointwise")
     source = pyproj.CRS.from_user_input(crs)
     target = pyproj.CRS.from_epsg(4326)
     transform = (None if source.equals(target, ignore_axis_order=True)
@@ -996,7 +999,11 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_from_chiban splits a town name immediately followed by a numeric parcel number.
     A source with self-touching rings can set repair_self_touching_rings in its layout.
     require_valid_source_geometry excludes unrepaired invalid inputs even if projection makes them valid.
-    shapefile_batch_size limits memory for a single explicitly named polygon Shapefile."""
+    shapefile_batch_size limits memory for a single explicitly named polygon Shapefile.
+    town_code_prefixes prepends a name chosen by a pattern on the town code, such as a former municipality.
+    fixed_width_code splits one code column into named parts by width and keeps the rows whose parts match `keep`.
+    shapefile_zero_width_text_fields lists empty DBF descriptors to remove in batch mode.
+    source_coordinate_grid rounds vertices in the source CRS before validation and projection."""
     layout = layout or {}
     geometry_options = {"skip_invalid_geometry": True} if layout.get("skip_invalid_geometry") else {}
     names = [c["name"] for c in item["columns"]]
@@ -1023,7 +1030,12 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
             layers = _layers(data, format, Path(tmp), layout.get("layer", ""), **geometry_options)
     # The layer of the parcels: has a 地番 column and polygons (not the points of the labels),
     # and the most features among those
-    has_chiban = (lambda f: set(layout["chiban"]) <= set(f)) if "chiban" in layout else (lambda f: _column(f, CHIBAN))
+    if split := layout.get("fixed_width_code"):
+        has_chiban = lambda f: split["column"] in f  # noqa: E731
+    elif "chiban" in layout:
+        has_chiban = lambda f: set(layout["chiban"]) <= set(f)  # noqa: E731
+    else:
+        has_chiban = lambda f: _column(f, CHIBAN)  # noqa: E731
     usable = [(fields, rows, prj) for fields, rows, prj in layers if has_chiban(fields)]
     usable = [layer for layer in usable if _polygons(layer[1])] or usable
     if not usable:
@@ -1031,6 +1043,27 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
         return Result([issue], names, [])
     selected = max(usable, key=lambda layer: len(layer[1]))
     return _judge_records(names, data, publisher, crs, layout, selected)
+
+
+def _remove_zero_width_dbf_fields(path: Path, names: list[str]) -> None:
+    """Remove named, empty descriptors from an extracted DBF, keeping all record bytes."""
+    data = path.read_bytes()
+    header_size, record_size = struct.unpack_from("<HH", data, 8)
+    if not 33 <= header_size <= len(data) or (header_size - 33) % 32 or data[header_size - 1] != 13:
+        raise ValueError("Unexpected DBF header")
+    keep = []
+    for offset in range(32, header_size - 1, 32):
+        field = data[offset:offset + 32]
+        if field[11] == ord("C") and field[16] == 0:
+            name = field[:11].split(b"\0", 1)[0]
+            if any(name == expected.encode("cp932") or name == expected.encode("utf-8") for expected in names):
+                continue
+        keep.append(field)
+    if (header_size - 33) // 32 - len(keep) != len(names) or 1 + sum(field[16] for field in keep) != record_size:
+        raise ValueError("Unexpected empty fields or record size in DBF")
+    header = bytearray(data[:32])
+    struct.pack_into("<H", header, 8, 33 + 32 * len(keep))
+    path.write_bytes(bytes(header) + b"".join(keep) + data[header_size - 1:])
 
 
 def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher: str, crs: str,
@@ -1046,6 +1079,8 @@ def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher:
     if len(paths) != 1 or paths[0].suffix.lower() != ".shp":
         raise ValueError(f"Expected one polygon Shapefile for {layer!r}")
     path = paths[0]
+    if empty_fields := layout.get("shapefile_zero_width_text_fields"):
+        _remove_zero_width_dbf_fields(path.with_suffix(".dbf"), empty_fields)
     projection = _shapefile_projection(path)
     if not (projection or crs):
         raise ValueError("Shapefile batching requires a declared coordinate system")
@@ -1082,9 +1117,30 @@ def _judge_shapefile_batches(data: bytes, format: str, workdir: Path, publisher:
                 raise
 
 
+def _split_fixed_width_code(fields: list[str], rows: list, split: dict) -> tuple[list[str], list]:
+    """Append the named fixed-width parts of one code column, keeping the rows whose parts match `keep`."""
+    index = fields.index(split["column"])
+    names, widths = list(split["parts"]), list(split["parts"].values())
+    offsets = list(itertools.accumulate(widths, initial=0))
+    keep = {names.index(name): frozenset(values) for name, values in split.get("keep", {}).items()}
+
+    def parts(record: list) -> list[str]:
+        code = _text(record[index])
+        if len(code) != offsets[-1] or not code.isdecimal():
+            raise ValueError(f"Unexpected fixed-width code: {code!r}")
+        return [code[start:end] for start, end in itertools.pairwise(offsets)]
+
+    split_rows = [([*record, *parts(record)], geometry) for record, geometry in rows]
+    kept = [(record, geometry) for record, geometry in split_rows
+            if all(record[len(fields) + i] in values for i, values in keep.items())]
+    return [*fields, *names], kept
+
+
 def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layout: dict,
                    layer: tuple[list[str], list, str]) -> Result:
     fields, rows, prj = layer
+    if split := layout.get("fixed_width_code"):
+        fields, rows = _split_fixed_width_code(fields, rows, split)
     town = layout.get("town_code") or _column(fields, TOWN)
     town_columns = [town] if isinstance(town, str) else town or []
     if not all(column in fields for column in town_columns):
@@ -1124,6 +1180,8 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     town_separator = layout.get("town_separator")
     town_chome_without_separator = layout.get("town_chome_without_separator", False)
     town_name_replacements = layout.get("town_name_replacements", {})
+    town_code_prefixes = [(re.compile(pattern), prefix)
+                          for pattern, prefix in layout.get("town_code_prefixes", {}).items()]
     non_parcel_prefixes = tuple(layout.get("non_parcel_prefixes", ()))
     non_parcel_pattern = re.compile(layout["non_parcel_pattern"]) if "non_parcel_pattern" in layout else None
     parcel_number_pattern = re.compile(layout["parcel_number_pattern"]) if "parcel_number_pattern" in layout else None
@@ -1219,6 +1277,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
         if name in town_name_replacements:
             name = town_name_replacements[name]
             fixes.append("parcel_town_name_normalized")
+        if name and town_code_prefixes:
+            code = _text(record[i_town[0]])
+            name = next((prefix + name for pattern, prefix in town_code_prefixes if pattern.fullmatch(code)), "")
         if not name and fallback_index is not None:
             name = fallback["names"].get(_text(record[fallback_index]), "")
             if name:
