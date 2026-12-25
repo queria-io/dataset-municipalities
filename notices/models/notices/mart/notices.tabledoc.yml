@@ -44,4 +44,8 @@ columns:
     title: 判定した規則
     description: 種類を決めたキーワード（種類:キーワード）
   - name: crawled_at
-    title: 巡回した日
+    title: 最後に見つけた日
+    description: 毎月の巡回か毎週の確認で、この件が最後にページに載っていた日
+  - name: first_seen_at
+    title: 初めて見つけた日
+    description: この件を初めて集めた日。新着はこの列で絞り込む。2026-12-24 より前から載っていた件は 2026-12-24
