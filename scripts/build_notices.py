@@ -99,20 +99,37 @@ def published(table: str, columns: dict[str, str] | list[str]) -> list[list]:
             for r in rows if not CODES or r[0] in CODES]
 
 
+def by_municipality(rows: list[list]) -> dict[str, list[list]]:
+    """Rows by the local government code in their first column."""
+    grouped: dict[str, list[list]] = {}
+    for r in rows:
+        grouped.setdefault(r[0], []).append(r)
+    return grouped
+
+
 def full(today: str) -> tuple[list[list], list[list], list[list], list[list]]:
-    """Crawl every website. first_seen_at and found_at stay as published for what was already known."""
+    """Crawl every website. first_seen_at and found_at stay as published for what was already known.
+
+    A municipality whose crawl found no notice (the site did not open, or answered with another
+    page) keeps its published notices and sources; its row in crawls says what happened."""
     columns = list(NOTICE_COLUMNS)
     kind, url, seen_at, first = (columns.index(c) for c in ("kind", "url", "crawled_at", "first_seen_at"))
-    first_seen = {(r[kind], r[url]): r[first] or r[seen_at] for r in published("notices", NOTICE_COLUMNS)}
-    found_at = {(r[1], r[2]): r[6] for r in published("sources", SOURCE_COLUMNS) if r[2]}
+    known, watched = published("notices", NOTICE_COLUMNS), published("sources", SOURCE_COLUMNS)
+    first_seen = {(r[kind], r[url]): r[first] or r[seen_at] for r in known}
+    found_at = {(r[1], r[2]): r[6] for r in watched if r[2]}
+    known_of, watched_of = by_municipality(known), by_municipality(watched)
     targets = sites()
     notices, crawls, issues, pages = [], [], [], []
     with ThreadPoolExecutor(30) as pool:
         for i, c in enumerate(pool.map(lambda s: crawl(*s), targets), 1):
+            kept = [] if c.notices else known_of.get(c.lg_code, [])
+            notices += [[*r[:first], r[first] or r[seen_at]] for r in kept]
             notices += [[*astuple(n), today, first_seen.get((n.kind, n.url), today)] for n in c.notices]
             issues += [[*astuple(i), today] for i in c.issues]
-            pages += [[*astuple(s), found_at.get((s.kind, s.url), today) if s.url else "", today]
-                      for s in sources(c.lg_code, c.notices, c.error)]
+            pages += kept and watched_of.get(c.lg_code) or [
+                [*astuple(s), found_at.get((s.kind, s.url), today) if s.url else "", today]
+                for s in sources(c.lg_code, c.notices, c.error)
+            ]
             s = c.summary()
             crawls.append([s[k] for k in CRAWL_COLUMNS[:-1]] + [today])
             if i % 50 == 0:
