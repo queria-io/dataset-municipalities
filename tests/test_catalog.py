@@ -2,6 +2,7 @@ import io
 import json
 import threading
 import urllib.error
+from dataclasses import replace
 from http.client import HTTPResponse, IncompleteRead
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -109,6 +110,15 @@ def test_the_newest_csv_is_chosen():
         catalog.Resource("pdf", "d", "PDF", "2026-02-01"),
     ])
     assert catalog._resource(package).name == "same day"
+
+
+def test_the_whole_list_is_chosen_before_a_newer_partial_one():
+    every = catalog.Resource("食品等営業許可一覧（全許可）", "a", "CSV", "2026-11-19")
+    monthly = catalog.Resource("食品等営業許可一覧（新規許可）", "b", "CSV", "2026-12-20")
+    older = catalog.Resource("食品等営業許可一覧（新規許可）10月分", "c", "CSV", "2026-11-19")
+    package = catalog.Package("1", "食品等営業許可一覧", "", "", "", [every, monthly, older])
+    assert catalog._resource(package, partial=["新規"]) == every
+    assert catalog._resource(replace(package, resources=[older, monthly]), partial=["新規"]) == monthly
 
 
 def test_points_get_latitude_and_longitude():
