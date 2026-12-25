@@ -64,7 +64,8 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
                 )))
-            elif "file_link" not in entry and (day := reference_date(urlsplit(url).path, entry["date_pattern"], entry)):
+            elif "file_link" not in entry and (day := reference_date(
+                    title if entry.get("date_from_title") else urlsplit(url).path, entry["date_pattern"], entry)):
                 snapshots.append(Snapshot(day, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
@@ -280,7 +281,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     if "total_row" not in entry:
         return [header, *details]
     sums = [sum(int(row[column]) for row in details) for column in (4, 5)]
-    if len(totals) != 1 or [str(value) for value in sums] != totals[0]:
+    # A file split into pages repeats the same total on several pages.
+    if {tuple(total) for total in totals} != {tuple(str(value) for value in sums)}:
         raise ValueError(f"District counts do not reconcile to the published total: {snapshot.source.url}")
     return [header, *details]
 
