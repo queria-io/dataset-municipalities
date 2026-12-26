@@ -10092,7 +10092,8 @@
       keyword: 人口と世帯数
       license: CC-BY-4.0
       catalog_licenses: [cc-by-40-intl, cc-by-4.0]
-      date_pattern: 'r(?P<year>\d+)\.(?P<month>\d+)\.(?P<day>\d+)'
+      date_from_url: true
+      date_pattern: '/r0?(?P<year>1\d|\d)\.?(?P<month>\d{2})[^/]*$'
       reiwa: true
       fields: {area_name: 行政区名, population: 地区総人口, households: 地区世帯数}
       population_parts: [男性人口, 女性人口]

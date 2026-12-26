@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: town_population
+  - name: stats_town_population
     access: public
     columns:
       - name: year

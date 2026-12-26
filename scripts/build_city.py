@@ -485,7 +485,9 @@ def find(m: dict, item: dict) -> catalog.Source | None:
     packages = (catalog.packages(m["portal"], m["portal_organization"], item) if together else
                 [p for p in catalog.packages(m["portal"], "", item) if p.organization in orgs])
     offered = [p for p in packages if p.resources]
-    scoped = [p for p in offered if not orgs[0] or not p.organization or p.organization in orgs]
+    # DataEye's search takes the organization with its departments, which have their own ids
+    departments = len(orgs) == 1 and catalog.kind(m["portal"]) == "dataeye"
+    scoped = [p for p in offered if departments or not orgs[0] or not p.organization or p.organization in orgs]
     packages = catalog.owned_by(m["lg_code"], scoped)
     if not packages and "ods_no" in item and catalog.kind(m["portal"]) not in ("site", "harp"):
         # Some publishers reuse a template file name. The rows must independently
