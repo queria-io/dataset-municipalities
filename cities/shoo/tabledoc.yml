@@ -7,9 +7,13 @@ description:
   ja: |-
     岡山県勝央町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：勝央町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Shoo Town, Okayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Shoo Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:

@@ -7,11 +7,15 @@ description:
   ja: |-
     秋田県鹿角市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：鹿角市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
     鹿角市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2024年12月時点の[地番参考図](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html)を Queria が加工しました。 139,636区画のうち数字の地番がある129,378行を収録します。大字と小字を「字」でつないで町字としました。座標は原典の経緯度（世界測地系）です。
   en: |-
     Open data published by Kazuno City, Akita Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Kazuno City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 

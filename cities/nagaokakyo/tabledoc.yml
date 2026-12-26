@@ -7,11 +7,15 @@ description:
   ja: |-
     京都府長岡京市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：長岡京市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
     地番参考図は、長岡京市の[地番参考図（2026年1月1日時点）](https://www.city.nagaokakyo.lg.jp/0000012991.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆面に市の字コード表から町字名を付け、道路や水路などの地番以外の区画と町字名を特定できない区画を除いて、座標を経緯度に変換しています。 市の仕様書によると、原典には市外のデータも一部含まれます。
   en: |-
     Open data published by Nagaokakyo City, Kyoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Nagaokakyo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 

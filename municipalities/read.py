@@ -139,6 +139,16 @@ def _xlsx(data: bytes, sheet_name: str) -> list[list[str]]:
         workbook.close()
 
 
+def sheet_names(data: bytes) -> list[str]:
+    import openpyxl
+
+    workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True)
+    try:
+        return workbook.sheetnames
+    finally:
+        workbook.close()
+
+
 def _geojson(data: bytes) -> list[list[str]]:
     """The features' properties as rows. A point's coordinates become 緯度 and 経度 when the
     properties do not already have them."""
