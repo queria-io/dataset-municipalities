@@ -4410,6 +4410,7 @@
       [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016)
       （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。
       列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+      地番は GIS 表示用の列を使い、本番が省かれているときは検索用の列から本番を補っています。検索用の列にも本番が無い筆は、枝番だけで収録しています。
     https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map: >-
       福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の
       [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を Queria が加工したものです。
@@ -4777,6 +4778,7 @@
       published by the Bureau of Taxation, Tokyo Metropolitan Government
       ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria.
       Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
+      Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number.
     https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu: >-
       Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu),
       published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -7162,25 +7164,29 @@
     - {lg_code: '012343', town_code: Aza, chiban: [Chiban, Edaban],
        towns: {url: 'https://www.harp.lg.jp/opendata/dataset/2061/resource/7114/%E5%A4%A7%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89%E8%A1%A8.xlsx',
                format: XLSX, sheet: 大字コード, code: 所在地番1, name: 大字名称}}
-    - {lg_code: '131024', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131032', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131041', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131067', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131075', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131083', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131091', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131105', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131113', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131121', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131130', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131148', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131156', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131164', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131172', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131199', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131202', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131211', wkt_precision: 10, repair_self_touching_rings: true}
-    - {lg_code: '131229', wkt_precision: 10, repair_self_touching_rings: true}
+    - {lg_code: '131016', chiban_main_number: 検索地番}
+    - {lg_code: '131024', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131032', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131041', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131059', chiban_main_number: 検索地番}
+    - {lg_code: '131067', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131075', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131083', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131091', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131105', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131113', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131121', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131130', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131148', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131156', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131164', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131172', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131181', chiban_main_number: 検索地番}
+    - {lg_code: '131199', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131202', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131211', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131229', wkt_precision: 10, repair_self_touching_rings: true, chiban_main_number: 検索地番}
+    - {lg_code: '131237', chiban_main_number: 検索地番}
     - {lg_code: '085642', layer: 筆界, town_code: 大字名,
        wkt_precision: 10, repair_self_touching_rings: true}
     - {lg_code: '082228', layer: 固定資産筆, point_layer: 固定資産地番,
