@@ -193,10 +193,11 @@ def published_row(url, day, first="", page="https://a.jp/list", title="入札結
 
 def test_earlier_versions_bring_back_only_the_notices_the_published_one_lacks():
     build = build_notices()
-    current = [published_row("https://a.jp/1", "2026-12-25", "2026-12-24")]
+    current = [published_row("https://a.jp/1", "2026-12-25", "2026-12-25")]
     earlier = [published_row("https://a.jp/1", "2026-12-24"), published_row("https://a.jp/2", "2026-12-24"),
                published_row("https://a.jp/2", "2026-12-10"), published_row("https://a.jp/3", "2026-12-10", title="お知らせ")]
-    rows = build.restored(current, earlier)
+    notices, rows = build.restored(current, earlier)
+    assert [(r[-2], r[-1]) for r in notices] == [("2026-12-25", "2026-12-24")]
     assert [(r[4], r[-2], r[-1]) for r in rows] == [("https://a.jp/2", "2026-12-24", "2026-12-10")]
 
     empty = ["012343", "tender_result", "", "", 0, "top_page_not_opened", "", "2026-12-25"]

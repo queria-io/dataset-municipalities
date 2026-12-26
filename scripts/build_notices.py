@@ -15,7 +15,8 @@ A watch runs as a full crawl while no sources are published.
 
 A rebuild (SYNC_MODE=rebuild, on a push) opens no website: it writes the published rows again with the models
 of today. "rebuild <version> <version>..." also brings back the notices those earlier versions of
-municipal_notices hold and the published one does not, and the list pages they were on.
+municipal_notices hold and the published one does not, and the list pages they were on, and moves
+first_seen_at back to the first day a notice is in them.
 
 A crawl and a watch keep the day a notice was first collected (first_seen_at) from the published table, and the
 published notices they did not find, then write build/*.parquet and build the tables with dbt.
@@ -188,18 +189,19 @@ def weekly(today: str, pages: list[list]) -> tuple[list[list], list[list], list[
     return list(notices.values()), published("crawls", CRAWL_COLUMNS), unique_issues, checked
 
 
-def restored(notices: list[list], earlier: list[list]) -> list[list]:
-    """The rows of earlier versions (the newest version first) that notices lacks, each notice once."""
+def restored(notices: list[list], earlier: list[list]) -> tuple[list[list], list[list]]:
+    """notices with first_seen_at moved back to the first day in the earlier versions, and the rows of the
+    earlier versions (the newest version first) that notices lacks, each notice once."""
     columns = list(NOTICE_COLUMNS)
     kind, url, seen_at, first = (columns.index(c) for c in ("kind", "url", "crawled_at", "first_seen_at"))
+    days: dict[tuple[str, str], str] = {}
+    for r in [*notices, *earlier]:
+        day = r[first] or r[seen_at]
+        days[r[kind], r[url]] = min(days.get((r[kind], r[url]), day), day)
     known = {(r[kind], r[url]) for r in notices}
-    rows: dict[tuple[str, str], list] = {}
-    for r in earlier:
-        if (r[kind], r[url]) not in known and still_collected(r):
-            day = r[first] or r[seen_at]
-            row = rows.setdefault((r[kind], r[url]), [*r[:first], day, *r[first + 1:]])
-            row[first] = min(row[first], day)
-    return list(rows.values())
+    lost = {(r[kind], r[url]): r for r in reversed(earlier) if (r[kind], r[url]) not in known and still_collected(r)}
+    dated = [[[*r[:first], days[r[kind], r[url]]] for r in rows] for rows in (notices, lost.values())]
+    return dated[0], dated[1]
 
 
 def with_restored(pages: list[list], rows: list[list]) -> list[list]:
@@ -222,14 +224,10 @@ def with_restored(pages: list[list], rows: list[list]) -> list[list]:
 
 def rebuild(versions: list[str]) -> tuple[list[list], list[list], list[list], list[list]]:
     """The published tables, with the notices only the earlier versions hold."""
-    seen_at = list(NOTICE_COLUMNS).index("crawled_at")
-    notices = published("notices", NOTICE_COLUMNS)
-    for r in notices:
-        r[-1] = r[-1] or r[seen_at]
     # A version ID starts with its time
     earlier = [r for v in sorted(versions, reverse=True)
                for r in published("notices", NOTICE_COLUMNS, f"{NOTICES_CATALOG.rsplit('/', 1)[0]}/versions/{v}/metadata.db")]
-    rows = restored(notices, earlier)
+    notices, rows = restored(published("notices", NOTICE_COLUMNS), earlier)
     log.info("%d published notices, %d brought back from %d earlier versions", len(notices), len(rows), len(versions))
     return (notices + rows, published("crawls", CRAWL_COLUMNS), published("issues", ISSUE_TYPES),
             with_restored(published("sources", SOURCE_COLUMNS), rows))
