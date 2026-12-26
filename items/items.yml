@@ -9884,6 +9884,7 @@
       population_parts: [男(人口), 女(人口)]
       blank_zero: true
       total_row: 総数
+      skip_rows: '凡例・注釈・資料.*'
     - lg_code: '122068'
       title: 木更津市 町名別住民基本台帳人口
       page_url: https://opendata.pref.chiba.lg.jp/datasets/4093
@@ -9895,6 +9896,8 @@
       fields: {area_name: 町名, population: 総合計, households: 世帯合計}
       blank_rows: true
       total_row: '合\s*計'
+      # The rows below the header give the type and the context of each column.
+      skip_rows: string|Assertion
     - lg_code: '122122'
       title: 佐倉市 男女別行政区別人口統計表
       page_url: https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm
