@@ -30,28 +30,62 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の平均
+      en: Reference year (Western calendar). Values are averages for January to December
   - name: category
-    title: 分類
-    description: 原典の〔〕の見出し。15 歳以上人口は「就業状態」に入れている
+    title:
+      ja: 分類
+      en: Classification
+    description:
+      ja: 原典の〔〕の見出し。15 歳以上人口は「就業状態」に入れている
+      en: Heading in 〔〕 in the original source. Population aged 15 and over is placed under "就業状態" (labor force status)
   - name: item
-    title: 区分
-    description: 原典の見出しを「／」で連結したもの。上位の区分を含む
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 原典の見出しを「／」で連結したもの。上位の区分を含む
+      en: Headings of the original source joined with "／". Includes higher-level categories
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: unit
-    title: 単位
-    description: 千人または %
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 千人または %
+      en: 千人 (thousand persons) or %
   - name: value
-    title: 実数
+    title:
+      ja: 実数
+      en: Actual value
   - name: previous_year_value
-    title: 前年
-    description: その年の表に載る前年の値。基準人口の切り替えや産業分類の改定があった年は、前年の表の実数と違う
+    title:
+      ja: 前年
+      en: Previous year
+    description:
+      ja: その年の表に載る前年の値。基準人口の切り替えや産業分類の改定があった年は、前年の表の実数と違う
+      en: Previous year's value as shown in that year's table. In years when the benchmark population was switched or the industry classification was revised, it differs from the actual figure in the previous year's table
   - name: change
-    title: 対前年増減数
-    description: 千人。率の区分はポイント
+    title:
+      ja: 対前年増減数
+      en: Year-over-year change in number
+    description:
+      ja: 千人。率の区分はポイント
+      en: Thousand persons. Points for rate categories
   - name: change_rate
-    title: 対前年増減率
-    description: ％。率の区分には無い
+    title:
+      ja: 対前年増減率
+      en: Year-over-year rate of change
+    description:
+      ja: ％。率の区分には無い
+      en: ％. Not available for rate categories

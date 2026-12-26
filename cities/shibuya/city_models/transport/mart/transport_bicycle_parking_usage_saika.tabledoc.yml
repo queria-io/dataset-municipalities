@@ -8,21 +8,39 @@ primary_key:
 - object_id
 columns:
 - name: fiscal_year
-  title: 年度
+  title:
+    ja: 年度
+    en: Fiscal year
 - name: data_month
-  title: データ年月
+  title:
+    ja: データ年月
+    en: Data year and month
 - name: parking_name
-  title: 駐車場名称
+  title:
+    ja: 駐車場名称
+    en: Parking facility name
 - name: vehicle_type
-  title: 車両区分
+  title:
+    ja: 車両区分
+    en: Vehicle category
 - name: value_type
-  title: 値区分
+  title:
+    ja: 値区分
+    en: Value category
 - name: value
-  title: 値
+  title:
+    ja: 値
+    en: Value
 - name: operator
-  title: 運営会社
+  title:
+    ja: 運営会社
+    en: Operating company
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

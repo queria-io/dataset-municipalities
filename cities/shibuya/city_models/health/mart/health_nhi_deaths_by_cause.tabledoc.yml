@@ -8,15 +8,27 @@ primary_key:
 - object_id
 columns:
 - name: year
-  title: 年
+  title:
+    ja: 年
+    en: Year
 - name: target
-  title: 対象
+  title:
+    ja: 対象
+    en: Target
 - name: cause_of_death
-  title: 死因
+  title:
+    ja: 死因
+    en: Cause of death
 - name: deaths
-  title: 死亡数
+  title:
+    ja: 死亡数
+    en: Number of deaths
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

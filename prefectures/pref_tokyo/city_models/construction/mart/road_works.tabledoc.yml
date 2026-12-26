@@ -30,71 +30,151 @@ sources:
   - t000014
 columns:
   - name: period
-    title: 公表の期間
-    description: 一覧の期間の始まりの月（YYYY-MM）。リソース名の「2026年12月～2027年1月」の始まり
+    title:
+      ja: 公表の期間
+      en: Publication period
+    description:
+      ja: 一覧の期間の始まりの月（YYYY-MM）。リソース名の「2026年12月～2027年1月」の始まり
+      en: Starting month of the list period (YYYY-MM). The start of "2026年12月～2027年1月" in the resource name
   - name: line_number
-    title: 行番号
-    description: 原本の CSV の行番号（見出しが 1 行目）
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: 原本の CSV の行番号（見出しが 1 行目）
+      en: Line number in the original CSV (the header is line 1)
   - name: road_name
-    title: 道路名
+    title:
+      ja: 道路名
+      en: Road name
   - name: operator_name
-    title: 事業者名
-    description: 工事をする事業者（東京電力・東京都水道局など）
+    title:
+      ja: 事業者名
+      en: Operator name
+    description:
+      ja: 工事をする事業者（東京電力・東京都水道局など）
+      en: Operator carrying out the construction (東京電力, 東京都水道局, etc.)
   - name: direction
-    title: 方向
-    description: 原典のまま（上・下・上下・内・外・内外・上中下など）
+    title:
+      ja: 方向
+      en: Direction
+    description:
+      ja: 原典のまま（上・下・上下・内・外・内外・上中下など）
+      en: As in the source (上, 下, 上下, 内, 外, 内外, 上中下, etc.)
   - name: start_address
-    title: 起点の住所
-    description: 区名から始まる住所（原典のまま）
+    title:
+      ja: 起点の住所
+      en: Start point address
+    description:
+      ja: 区名から始まる住所（原典のまま）
+      en: Address beginning with the ward name (as in the source)
   - name: end_address
-    title: 終点の住所
+    title:
+      ja: 終点の住所
+      en: End point address
   - name: start_latitude
-    title: 起点の緯度
-    description: 起点の住所をアドレス・ベース・レジストリで照合した緯度
+    title:
+      ja: 起点の緯度
+      en: Start point latitude
+    description:
+      ja: 起点の住所をアドレス・ベース・レジストリで照合した緯度
+      en: Latitude obtained by matching the start point address against the Address Base Registry
   - name: start_longitude
-    title: 起点の経度
+    title:
+      ja: 起点の経度
+      en: Start point longitude
   - name: start_geo_level
-    title: 起点の座標の粒度
-    description: 細かい順に residential_detail・residential_block・machiaza_detail・machiaza
+    title:
+      ja: 起点の座標の粒度
+      en: Granularity of the start point coordinates
+    description:
+      ja: 細かい順に residential_detail・residential_block・machiaza_detail・machiaza
+      en: 'From finest: residential_detail, residential_block, machiaza_detail, machiaza'
   - name: end_latitude
-    title: 終点の緯度
+    title:
+      ja: 終点の緯度
+      en: End point latitude
   - name: end_longitude
-    title: 終点の経度
+    title:
+      ja: 終点の経度
+      en: End point longitude
   - name: end_geo_level
-    title: 終点の座標の粒度
+    title:
+      ja: 終点の座標の粒度
+      en: Granularity of the end point coordinates
   - name: lane_restriction
-    title: 車線の制限
-    description: 原典の「制限車線数/現車線数」（全角の数字と斜線は半角にした）。「規制なし」は制限しない
+    title:
+      ja: 車線の制限
+      en: Lane restriction
+    description:
+      ja: 原典の「制限車線数/現車線数」（全角の数字と斜線は半角にした）。「規制なし」は制限しない
+      en: '"制限車線数/現車線数" (restricted lanes/current lanes) in the source (full-width digits and slashes converted to half-width). "規制なし" (no restriction) means no restriction'
   - name: restricted_lanes
-    title: 制限する車線数
-    description: 「規制なし」は 0
+    title:
+      ja: 制限する車線数
+      en: Number of restricted lanes
+    description:
+      ja: 「規制なし」は 0
+      en: 0 for "規制なし" (no restriction)
   - name: lanes
-    title: 今の車線数
+    title:
+      ja: 今の車線数
+      en: Current number of lanes
   - name: work_type
-    title: 工事の内容
-    description: 電気工事・水道工事・道路工事など
+    title:
+      ja: 工事の内容
+      en: Work content
+    description:
+      ja: 電気工事・水道工事・道路工事など
+      en: Electrical work, water supply work, road work, etc.
   - name: purpose
-    title: 工事の目的
+    title:
+      ja: 工事の目的
+      en: Purpose of construction
   - name: start_month
-    title: 工事の開始月
-    description: 月の初日の日付。原典の年が下 2 桁のときは 2000 年代として読んだ
+    title:
+      ja: 工事の開始月
+      en: Construction start month
+    description:
+      ja: 月の初日の日付。原典の年が下 2 桁のときは 2000 年代として読んだ
+      en: Date of the first day of the month. When the year in the source is its last 2 digits, it was read as in the 2000s
   - name: end_month
-    title: 工事の終了月
-    description: 月の初日の日付
+    title:
+      ja: 工事の終了月
+      en: Construction end month
+    description:
+      ja: 月の初日の日付
+      en: Date of the first day of the month
   - name: start_time_1
-    title: 作業の開始時刻
+    title:
+      ja: 作業の開始時刻
+      en: Work start time
   - name: end_time_1
-    title: 作業の終了時刻
+    title:
+      ja: 作業の終了時刻
+      en: Work end time
   - name: start_time_2
-    title: 作業の開始時刻（2 つ目）
+    title:
+      ja: 作業の開始時刻（2 つ目）
+      en: Work start time (second)
   - name: end_time_2
-    title: 作業の終了時刻（2 つ目）
+    title:
+      ja: 作業の終了時刻（2 つ目）
+      en: Work end time (second)
   - name: source_url
-    title: 出典 URL
-    description: 行を取った CSV の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: 行を取った CSV の URL
+      en: URL of the CSV the row was taken from
   - name: source_sha256
-    title: 原本
-    description: 行を取った CSV の sha256。source_files の sha256
+    title:
+      ja: 原本
+      en: Original document
+    description:
+      ja: 行を取った CSV の sha256。source_files の sha256
+      en: sha256 of the CSV the row was taken from. sha256 in source_files
 primary_key:
   - period
   - line_number

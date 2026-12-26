@@ -8,147 +8,291 @@ primary_key:
 - object_id
 columns:
 - name: facility_name
-  title: 施設名
+  title:
+    ja: 施設名
+    en: Facility name
 - name: room_name
-  title: 部屋名
+  title:
+    ja: 部屋名
+    en: Room name
 - name: meeting
-  title: 会議_会合_研修
+  title:
+    ja: 会議_会合_研修
+    en: Meetings, gatherings, and training
 - name: lecture
-  title: 講習_学習
+  title:
+    ja: 講習_学習
+    en: Classes and study
 - name: performance_ceremony
-  title: 公演_式典
+  title:
+    ja: 公演_式典
+    en: Performances and ceremonies
 - name: convention_briefing
-  title: 大会_説明会
+  title:
+    ja: 大会_説明会
+    en: Conventions and briefings
 - name: concert_recital
-  title: 演奏会_発表会
+  title:
+    ja: 演奏会_発表会
+    en: Concerts and recitals
 - name: dressing_room
-  title: 楽屋
+  title:
+    ja: 楽屋
+    en: Dressing room
 - name: exhibition
-  title: 展示
+  title:
+    ja: 展示
+    en: Exhibitions
 - name: flower_arrangement
-  title: 華道
+  title:
+    ja: 華道
+    en: Flower arrangement (kado)
 - name: tea_ceremony
-  title: 茶道
+  title:
+    ja: 茶道
+    en: Tea ceremony
 - name: dance_general
-  title: 舞踊一般
+  title:
+    ja: 舞踊一般
+    en: Dance in general (buyo)
 - name: traditional_performing_arts
-  title: 伝統芸能
+  title:
+    ja: 伝統芸能
+    en: Traditional performing arts
 - name: instrumental_music
-  title: 器楽
+  title:
+    ja: 器楽
+    en: Instrumental music
 - name: taiko
-  title: 太鼓
+  title:
+    ja: 太鼓
+    en: Taiko drumming
 - name: band_practice
-  title: バンド_練習_
+  title:
+    ja: バンド_練習_
+    en: Band (practice)
 - name: practice_room_personal_use
-  title: 練習室の個人利用
+  title:
+    ja: 練習室の個人利用
+    en: Individual use of practice rooms
 - name: vocal_chorus
-  title: 声楽_コーラス
+  title:
+    ja: 声楽_コーラス
+    en: Vocal music and chorus
 - name: karaoke
-  title: カラオケ
+  title:
+    ja: カラオケ
+    en: Karaoke
 - name: folk_songs
-  title: 小唄_民謡等
+  title:
+    ja: 小唄_民謡等
+    en: Kouta, folk songs, etc.
 - name: shigin
-  title: 詩吟
+  title:
+    ja: 詩吟
+    en: Shigin (recitation of Chinese poetry)
 - name: literature_reading
-  title: 文芸_朗読
+  title:
+    ja: 文芸_朗読
+    en: Literary arts and reading aloud
 - name: indoor_entertainment
-  title: 室内娯楽
+  title:
+    ja: 室内娯楽
+    en: Indoor entertainment
 - name: fine_arts
-  title: 美術
+  title:
+    ja: 美術
+    en: Fine arts
 - name: cooking
-  title: 料理
+  title:
+    ja: 料理
+    en: Cooking
 - name: ceramics
-  title: 陶芸
+  title:
+    ja: 陶芸
+    en: Ceramics
 - name: handicrafts
-  title: 手工芸
+  title:
+    ja: 手工芸
+    en: Handicrafts
 - name: entertainment_arts
-  title: 演芸
+  title:
+    ja: 演芸
+    en: Entertainment performances (engei)
 - name: film
-  title: 映画
+  title:
+    ja: 映画
+    en: Film
 - name: indoor_recreation
-  title: 室内レクレーション
+  title:
+    ja: 室内レクレーション
+    en: Indoor recreation
 - name: go
-  title: 囲碁
+  title:
+    ja: 囲碁
+    en: Go
 - name: shogi
-  title: 将棋
+  title:
+    ja: 将棋
+    en: Shogi
 - name: mahjong
-  title: 麻雀
+  title:
+    ja: 麻雀
+    en: Mahjong
 - name: haiku
-  title: 俳句
+  title:
+    ja: 俳句
+    en: Haiku
 - name: calligraphy
-  title: 書道
+  title:
+    ja: 書道
+    en: Calligraphy
 - name: ring_toss
-  title: 輪投げ
+  title:
+    ja: 輪投げ
+    en: Ring toss
 - name: qigong
-  title: 気功
+  title:
+    ja: 気功
+    en: Qigong
 - name: opera
-  title: 歌劇
+  title:
+    ja: 歌劇
+    en: Opera
 - name: theater
-  title: 演劇
+  title:
+    ja: 演劇
+    en: Theater
 - name: video_recording
-  title: 動画収録_公開収録
+  title:
+    ja: 動画収録_公開収録
+    en: Video recording and public recording
 - name: basketball
-  title: バスケットボール
+  title:
+    ja: バスケットボール
+    en: Basketball
 - name: volleyball
-  title: バレーボール
+  title:
+    ja: バレーボール
+    en: Volleyball
 - name: badminton
-  title: バドミントン
+  title:
+    ja: バドミントン
+    en: Badminton
 - name: table_tennis
-  title: 卓球
+  title:
+    ja: 卓球
+    en: Table tennis
 - name: soccer
-  title: サッカー
+  title:
+    ja: サッカー
+    en: Soccer
 - name: futsal
-  title: フットサル
+  title:
+    ja: フットサル
+    en: Futsal
 - name: futsal_outdoor
-  title: フットサル_屋外_
+  title:
+    ja: フットサル_屋外_
+    en: Futsal (outdoor)
 - name: tennis
-  title: 硬式テニス
+  title:
+    ja: 硬式テニス
+    en: Tennis (hard ball)
 - name: soft_tennis
-  title: ソフトテニス
+  title:
+    ja: ソフトテニス
+    en: Soft tennis
 - name: gateball
-  title: ゲートボール
+  title:
+    ja: ゲートボール
+    en: Gateball
 - name: rubber_ball_baseball
-  title: 軟式野球
+  title:
+    ja: 軟式野球
+    en: Rubber-ball baseball
 - name: softball
-  title: ソフトボール
+  title:
+    ja: ソフトボール
+    en: Softball
 - name: youth_baseball
-  title: 少年野球
+  title:
+    ja: 少年野球
+    en: Youth baseball
 - name: gymnastics_fitness
-  title: 体操_フィットネス
+  title:
+    ja: 体操_フィットネス
+    en: Gymnastics and fitness
 - name: stretching
-  title: ストレッチ
+  title:
+    ja: ストレッチ
+    en: Stretching
 - name: aerobics
-  title: エアロビクス
+  title:
+    ja: エアロビクス
+    en: Aerobics
 - name: ballroom_dance
-  title: 社交ダンス
+  title:
+    ja: 社交ダンス
+    en: Ballroom dance
 - name: ballet
-  title: バレエ
+  title:
+    ja: バレエ
+    en: Ballet
 - name: other_dance
-  title: その他ダンス
+  title:
+    ja: その他ダンス
+    en: Other dance
 - name: kendo
-  title: 剣道
+  title:
+    ja: 剣道
+    en: Kendo
 - name: judo
-  title: 柔道
+  title:
+    ja: 柔道
+    en: Judo
 - name: archery
-  title: 弓道_アーチェリー
+  title:
+    ja: 弓道_アーチェリー
+    en: Kyudo (Japanese archery) and archery
 - name: tai_chi
-  title: 太極拳
+  title:
+    ja: 太極拳
+    en: Tai chi
 - name: yoga
-  title: ヨガ
+  title:
+    ja: ヨガ
+    en: Yoga
 - name: other_martial_arts
-  title: その他武道
+  title:
+    ja: その他武道
+    en: Other martial arts
 - name: sports_blowgun
-  title: スポーツ吹き矢
+  title:
+    ja: スポーツ吹き矢
+    en: Sports blowgun
 - name: boccia
-  title: ボッチャ
+  title:
+    ja: ボッチャ
+    en: Boccia
 - name: pickleball
-  title: ピックルボール
+  title:
+    ja: ピックルボール
+    en: Pickleball
 - name: other_field_use
-  title: その他運動場利用
+  title:
+    ja: その他運動場利用
+    en: Other athletic field use
 - name: ward_programs
-  title: 区事業
+  title:
+    ja: 区事業
+    en: Ward programs
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

@@ -31,38 +31,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。2013 年は 1 月末と 12 月末、以降は 12 月末（最新の時点が 12 月末でない年は、その時点も）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。2013 年は 1 月末と 12 月末、以降は 12 月末（最新の時点が 12 月末でない年は、その時点も）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+      en: Year of as_of_date (Western calendar). The end of January and the end of December for 2013, then the end of December (also the latest time point in a year where it is not the end of December). To narrow to one time point per year, select by as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月末現在。2013 年は 1 月 31 日と 12 月 31 日、以降は各年の 12 月末と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末現在。2013 年は 1 月 31 日と 12 月 31 日、以降は各年の 12 月末と、最新の時点）
+      en: Reference date of the count (as of the end of the month in the source. January 31 and December 31 for 2013, then the end of December of each year and the latest time point)
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から。総計の行が 1）。町丁は原典の並びの順
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から。総計の行が 1）。町丁は原典の並びの順
+      en: Order of the row within that time point (from 1. The grand total row is 1). Block areas follow the order in the source
   - name: city_code
-    title: 市区町村コード
-    description: 吹田市の全国地方公共団体コードの上5桁（27205）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 吹田市の全国地方公共団体コードの上5桁（27205）
+      en: First 5 digits of the local government code of Suita City (27205)
   - name: city_and_county
-    title: 市区町村
-    description: 吹田市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 吹田市
+      en: 吹田市 (Suita City)
   - name: row_type
-    title: 行の区分
-    description: 市（総計）/ 町丁。総計の行と町丁の行を足すと二重になる
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（総計）/ 町丁。総計の行と町丁の行を足すと二重になる
+      en: 市 (city, grand total) / 町丁 (block area). Adding the grand total row to the block area rows double-counts
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目は番号を含む。寿町1丁目）。総計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目は番号を含む。寿町1丁目）。総計の行は NULL
+      en: Block area name (the chome includes its number, e.g. 寿町1丁目). NULL for the grand total row
   - name: household_total
-    title: 世帯数
-    description: 世帯数（世帯）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数（世帯）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+      en: Number of households (households). Suppressed block areas are 0 and are included in the value of an adjacent block area
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿された町丁は 0 で、隣の町丁の値に含まれる
+      en: Total of males and females (persons). Suppressed block areas are 0 and are included in the value of an adjacent block area
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿された町丁は 0
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿された町丁は 0
+      en: Male population (persons). Suppressed block areas are 0
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿された町丁は 0
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿された町丁は 0
+      en: Female population (persons). Suppressed block areas are 0
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

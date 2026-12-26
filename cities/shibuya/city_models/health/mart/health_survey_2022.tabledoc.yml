@@ -8,149 +8,295 @@ primary_key:
 - object_id
 columns:
 - name: item
-  title: 項目
+  title:
+    ja: 項目
+    en: Item
 - name: q1_sex
-  title: 問1_性別
+  title:
+    ja: 問1_性別
+    en: 'Q1: sex'
 - name: q2_age
-  title: 問2_年齢
+  title:
+    ja: 問2_年齢
+    en: 'Q2: age'
 - name: q2_age_group
-  title: 問2_年齢_
+  title:
+    ja: 問2_年齢_
+    en: 'Q2: age'
 - name: q_residential_area
-  title: 問_居住地域
+  title:
+    ja: 問_居住地域
+    en: 'Question: area of residence'
 - name: q4
-  title: 問4_世帯の構成___は１つだけ_
+  title:
+    ja: 問4_世帯の構成___は１つだけ_
+    en: 'Q4: household composition (select only one)'
 - name: q4_other
-  title: 問4_世帯の構成_その他_
+  title:
+    ja: 問4_世帯の構成_その他_
+    en: 'Q4: household composition (other)'
 - name: q5
-  title: 問5_職業___は１つだけ_
+  title:
+    ja: 問5_職業___は１つだけ_
+    en: 'Q5: occupation (select only one)'
 - name: q5_other
-  title: 問5_職業_その他_
+  title:
+    ja: 問5_職業_その他_
+    en: 'Q5: occupation (other)'
 - name: q6_height_cm
-  title: 問6_身長_体重_身長_5cm刻み_切り捨て__
+  title:
+    ja: 問6_身長_体重_身長_5cm刻み_切り捨て__
+    en: 'Q6: height and weight (height, in 5cm increments, rounded down)'
 - name: q6_weight_kg
-  title: 問6_身長_体重_体重_5kg刻み_切り捨て__
+  title:
+    ja: 問6_身長_体重_体重_5kg刻み_切り捨て__
+    en: 'Q6: height and weight (weight, in 5kg increments, rounded down)'
 - name: q7
-  title: 問7_あなたは自分のことを健康だと思いますか___は１つだけ_
+  title:
+    ja: 問7_あなたは自分のことを健康だと思いますか___は１つだけ_
+    en: 'Q7: Do you consider yourself healthy? (select only one)'
 - name: q8
-  title: 問8_あなたが健康のために行っていることは_次のうちどれですか__あてはまるものすべてに__
+  title:
+    ja: 問8_あなたが健康のために行っていることは_次のうちどれですか__あてはまるものすべてに__
+    en: 'Q8: Which of the following do you do for your health? (select all that apply)'
 - name: q9
-  title: 問9_ご自身の健康のために_改善する必要があると思われるものは次のどれですか__あてはまるものすべてに__
+  title:
+    ja: 問9_ご自身の健康のために_改善する必要があると思われるものは次のどれですか__あてはまるものすべてに__
+    en: 'Q9: Which of the following do you think you need to improve for your own health? (select all that apply)'
 - name: q10
-  title: 問10_かかりつけ医がありますか___は1つだけ_
+  title:
+    ja: 問10_かかりつけ医がありますか___は1つだけ_
+    en: 'Q10: Do you have a family doctor? (select only one)'
 - name: q11
-  title: 問11_かかりつけ歯科医がありますか___は1つだけ_
+  title:
+    ja: 問11_かかりつけ歯科医がありますか___は1つだけ_
+    en: 'Q11: Do you have a family dentist? (select only one)'
 - name: q12
-  title: 問12_かかりつけ薬剤師_薬局がありますか___は1つだけ_
+  title:
+    ja: 問12_かかりつけ薬剤師_薬局がありますか___は1つだけ_
+    en: 'Q12: Do you have a family pharmacist or pharmacy? (select only one)'
 - name: q13
-  title: 問13_日常生活において_屋内も含めて１日平均何分歩いていますか___は1つだけ_
+  title:
+    ja: 問13_日常生活において_屋内も含めて１日平均何分歩いていますか___は1つだけ_
+    en: 'Q13: In daily life, how many minutes a day on average do you walk, including indoors? (select only one)'
 - name: q14
-  title: 問14_日ごろから体を動かしたり外出するように意識していますか___は1つだけ_
+  title:
+    ja: 問14_日ごろから体を動かしたり外出するように意識していますか___は1つだけ_
+    en: 'Q14: Do you make a conscious effort to move your body or go out in daily life? (select only one)'
 - name: q15
-  title: 問15_この1年間に運動やスポーツを実施した日数_または頻度_はどのくらいですか___は1つだけ_
+  title:
+    ja: 問15_この1年間に運動やスポーツを実施した日数_または頻度_はどのくらいですか___は1つだけ_
+    en: 'Q15: How many days (or how often) have you exercised or played sports in the past 1 year? (select only one)'
 - name: q16
-  title: 問16_この1年間に運動やスポーツを実施した日数のうち_汗をかく運動を30分以上実施した日のみに限ると_日数_または頻度_はどのくらいになりますか___は1つだけ_
+  title:
+    ja: 問16_この1年間に運動やスポーツを実施した日数のうち_汗をかく運動を30分以上実施した日のみに限ると_日数_または頻度_はどのくらいになりますか___は1つだけ_
+    en: 'Q16: Of the days you exercised or played sports in the past 1 year, counting only days with 30 minutes or more of exercise that made you sweat, how many days (or how often) was it? (select only one)'
 - name: q17
-  title: 問17__シブヤウォーキングマップ_を知っていますか___は1つだけ_
+  title:
+    ja: 問17__シブヤウォーキングマップ_を知っていますか___は1つだけ_
+    en: 'Q17: Do you know the "Shibuya Walking Map"? (select only one)'
 - name: q18
-  title: 問18__ロコモティブシンドローム_という言葉を知っていますか___は1つだけ_
+  title:
+    ja: 問18__ロコモティブシンドローム_という言葉を知っていますか___は1つだけ_
+    en: 'Q18: Do you know the term "locomotive syndrome"? (select only one)'
 - name: q19
-  title: 問19__フレイル_という言葉を知っていますか___は1つだけ_
+  title:
+    ja: 問19__フレイル_という言葉を知っていますか___は1つだけ_
+    en: 'Q19: Do you know the term "frailty"? (select only one)'
 - name: q20
-  title: 問20_あなたは現在_たばこを吸っていますか___は１つだけ_
+  title:
+    ja: 問20_あなたは現在_たばこを吸っていますか___は１つだけ_
+    en: 'Q20: Do you currently smoke tobacco? (select only one)'
 - name: q21
-  title: 問21_たばこをやめたい_減らしたいと思いますか___は１つだけ_
+  title:
+    ja: 問21_たばこをやめたい_減らしたいと思いますか___は１つだけ_
+    en: 'Q21: Do you want to quit or cut down on tobacco? (select only one)'
 - name: q22
-  title: 問22_喫煙による健康影響について知っているものはどれですか__あてはまるものすべてに__
+  title:
+    ja: 問22_喫煙による健康影響について知っているものはどれですか__あてはまるものすべてに__
+    en: 'Q22: Which health effects of smoking do you know about? (select all that apply)'
 - name: q23
-  title: 問23__COPD_慢性閉塞性肺疾患__を知っていますか___は１つだけ_
+  title:
+    ja: 問23__COPD_慢性閉塞性肺疾患__を知っていますか___は１つだけ_
+    en: 'Q23: Do you know about COPD (chronic obstructive pulmonary disease)? (select only one)'
 - name: q24_a
-  title: 問24__ア_家庭_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+  title:
+    ja: 問24__ア_家庭_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+    en: 'Q24 (a, home): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_b
-  title: 問24__イ_職場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+  title:
+    ja: 問24__イ_職場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+    en: 'Q24 (b, workplace): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_c
-  title: 問24__ウ_学校_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+  title:
+    ja: 問24__ウ_学校_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+    en: 'Q24 (c, school): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_d
-  title: 問24__エ_飲食店_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん
+  title:
+    ja: 問24__エ_飲食店_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん
+    en: 'Q24 (d, restaurants and bars): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_e
-  title: 問24__オ_遊技場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん
+  title:
+    ja: 問24__オ_遊技場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん
+    en: 'Q24 (e, amusement facilities): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_f
-  title: 問24__カ_行政機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選
+  title:
+    ja: 問24__カ_行政機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選
+    en: 'Q24 (f, government offices): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_g
-  title: 問24__キ_医療機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選
+  title:
+    ja: 問24__キ_医療機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選
+    en: 'Q24 (g, medical institutions): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_h
-  title: 問24__ク_公共交通機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１
+  title:
+    ja: 問24__ク_公共交通機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１
+    en: 'Q24 (h, public transportation): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, 1 applicable number'
 - name: q24_i
-  title: 問24__ケ_路上_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+  title:
+    ja: 問24__ケ_路上_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_
+    en: 'Q24 (i, on the street): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
 - name: q24_j
-  title: 問24__コ_子どもの利用する屋外の空間_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あて
+  title:
+    ja: 問24__コ_子どもの利用する屋外の空間_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あて
+    en: 'Q24 (j, outdoor spaces used by children): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j'
 - name: q25
-  title: 問25_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_
+  title:
+    ja: 問25_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_
+    en: 'Q25: How often and how much do you drink alcohol? (select only one)'
 - name: q25_amount
-  title: 問25__お酒の量_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_
+  title:
+    ja: 問25__お酒の量_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_
+    en: 'Q25 (amount of alcohol): How often and how much do you drink alcohol? (select only one)'
 - name: q26
-  title: 問26_お酒の量を減らしたいと思いますか___は1つだけ_
+  title:
+    ja: 問26_お酒の量を減らしたいと思いますか___は1つだけ_
+    en: 'Q26: Do you want to reduce the amount of alcohol you drink? (select only one)'
 - name: q27
-  title: 問27_お酒の飲みすぎによる健康影響について_知っているものはどれですか__あてはまるものすべてに__
+  title:
+    ja: 問27_お酒の飲みすぎによる健康影響について_知っているものはどれですか__あてはまるものすべてに__
+    en: 'Q27: Which health effects of excessive drinking do you know about? (select all that apply)'
 - name: q28
-  title: 問28_睡眠による休養は十分にとれていますか___は１つだけ_
+  title:
+    ja: 問28_睡眠による休養は十分にとれていますか___は１つだけ_
+    en: 'Q28: Do you get enough rest from sleep? (select only one)'
 - name: q29
-  title: 問29_日頃ストレスを感じることがありますか___は１つだけ_
+  title:
+    ja: 問29_日頃ストレスを感じることがありますか___は１つだけ_
+    en: 'Q29: Do you feel stress in daily life? (select only one)'
 - name: q30
-  title: 問30_ストレスを解消するために行っていることはありますか___は1つだけ_
+  title:
+    ja: 問30_ストレスを解消するために行っていることはありますか___は1つだけ_
+    en: 'Q30: Is there anything you do to relieve stress? (select only one)'
 - name: q31
-  title: 問31_ストレス解消するためにできそうなことは_次のうちどれですか__あてはまるものすべてに__
+  title:
+    ja: 問31_ストレス解消するためにできそうなことは_次のうちどれですか__あてはまるものすべてに__
+    en: 'Q31: Which of the following do you think you could do to relieve stress? (select all that apply)'
 - name: q31_other
-  title: 問31_ストレス解消するためにできそうなことは_次のうちどれですか__その他_
+  title:
+    ja: 問31_ストレス解消するためにできそうなことは_次のうちどれですか__その他_
+    en: 'Q31: Which of the following do you think you could do to relieve stress? (other)'
 - name: q32
-  title: 問32_悩みやストレスを相談できる相手がいますか___は1つだけ_
+  title:
+    ja: 問32_悩みやストレスを相談できる相手がいますか___は1つだけ_
+    en: 'Q32: Do you have someone you can consult about worries or stress? (select only one)'
 - name: q33
-  title: 問33_あなたが_心の問題_ストレスやうつ病など_について相談できる場所_窓口として知っているのはどれですか__あてはまるものすべてに__
+  title:
+    ja: 問33_あなたが_心の問題_ストレスやうつ病など_について相談できる場所_窓口として知っているのはどれですか__あてはまるものすべてに__
+    en: 'Q33: Which places or contact points do you know where you can consult about mental health problems (stress, depression, etc.)? (select all that apply)'
 - name: q34
-  title: 問34_歯や口の状態について満足していますか___は1つだけ_
+  title:
+    ja: 問34_歯や口の状態について満足していますか___は1つだけ_
+    en: 'Q34: Are you satisfied with the condition of your teeth and mouth? (select only one)'
 - name: q35
-  title: 問35_定期的に歯科健診やクリーニング等を受けていますか___は1つだけ_
+  title:
+    ja: 問35_定期的に歯科健診やクリーニング等を受けていますか___は1つだけ_
+    en: 'Q35: Do you regularly have dental checkups, cleaning, etc.? (select only one)'
 - name: q36
-  title: 問36_歯と口の健康に関してお聞きします__あてはまるものすべてに__
+  title:
+    ja: 問36_歯と口の健康に関してお聞きします__あてはまるものすべてに__
+    en: 'Q36: Questions about dental and oral health (select all that apply)'
 - name: q37
-  title: 問37_早期発見_早期治療すれば_がん_は治る確率が高いと思いますか___は１つだけ_
+  title:
+    ja: 問37_早期発見_早期治療すれば_がん_は治る確率が高いと思いますか___は１つだけ_
+    en: 'Q37: Do you think cancer has a high probability of being cured if detected and treated early? (select only one)'
 - name: q38
-  title: 問38__がん_になっても治療しながら働くことは可能であると思いますか___は１つだけ_
+  title:
+    ja: 問38__がん_になっても治療しながら働くことは可能であると思いますか___は１つだけ_
+    en: 'Q38: Do you think it is possible to keep working while receiving treatment if you get cancer? (select only one)'
 - name: q39
-  title: 問39_朝食を食べますか__は１つだけ_
+  title:
+    ja: 問39_朝食を食べますか__は１つだけ_
+    en: 'Q39: Do you eat breakfast? (select only one)'
 - name: q40
-  title: 問40_食事で気をつけていることはありますか__あてはまるものすべてに__
+  title:
+    ja: 問40_食事で気をつけていることはありますか__あてはまるものすべてに__
+    en: 'Q40: Is there anything you pay attention to in your diet? (select all that apply)'
 - name: q41
-  title: 問41_ふだん一日でどれくらいの量の野菜をとっていますか___は１つだけ_
+  title:
+    ja: 問41_ふだん一日でどれくらいの量の野菜をとっていますか___は１つだけ_
+    en: 'Q41: How much vegetables do you usually eat in a day? (select only one)'
 - name: q42
-  title: 問42__食育_という言葉を知っていますか___は１つだけ_
+  title:
+    ja: 問42__食育_という言葉を知っていますか___は１つだけ_
+    en: 'Q42: Do you know the term "shokuiku" (food education)? (select only one)'
 - name: q43
-  title: 問43_食品を購入する際や外食の際_栄養成分表示を参考にしていますか___は1つだけ_
+  title:
+    ja: 問43_食品を購入する際や外食の際_栄養成分表示を参考にしていますか___は1つだけ_
+    en: 'Q43: Do you refer to nutrition labels when buying food or eating out? (select only one)'
 - name: q44
-  title: 問44_あなたは_最近1年間に健診を受診しましたか___は1つだけ_
+  title:
+    ja: 問44_あなたは_最近1年間に健診を受診しましたか___は1つだけ_
+    en: 'Q44: Have you had a health checkup in the past 1 year? (select only one)'
 - name: q45
-  title: 問45_どこで受けましたか__あてはまるものすべてに__
+  title:
+    ja: 問45_どこで受けましたか__あてはまるものすべてに__
+    en: 'Q45: Where did you have it? (select all that apply)'
 - name: q46
-  title: 問46_受けなかった理由は何ですか__あてはまるものすべてに__
+  title:
+    ja: 問46_受けなかった理由は何ですか__あてはまるものすべてに__
+    en: 'Q46: What was the reason you did not have it? (select all that apply)'
 - name: q47
-  title: 問47_あなたは_最近１年間にがん検診を受けましたか___は1つだけ_
+  title:
+    ja: 問47_あなたは_最近１年間にがん検診を受けましたか___は1つだけ_
+    en: 'Q47: Have you had a cancer screening in the past 1 year? (select only one)'
 - name: q48
-  title: 問48_どこで受けましたか___は1つだけ_
+  title:
+    ja: 問48_どこで受けましたか___は1つだけ_
+    en: 'Q48: Where did you have it? (select only one)'
 - name: q49
-  title: 問49_何を受けましたか__あてはまるものすべてに__
+  title:
+    ja: 問49_何を受けましたか__あてはまるものすべてに__
+    en: 'Q49: What did you have? (select all that apply)'
 - name: q50
-  title: 問50_受けなかった理由は何ですか__あてはまるものすべてに__
+  title:
+    ja: 問50_受けなかった理由は何ですか__あてはまるものすべてに__
+    en: 'Q50: What was the reason you did not have it? (select all that apply)'
 - name: q51
-  title: 問51_地域のサークル_スポーツ_レクリエーションなどに参加していますか___は1つだけ_
+  title:
+    ja: 問51_地域のサークル_スポーツ_レクリエーションなどに参加していますか___は1つだけ_
+    en: 'Q51: Do you participate in local clubs, sports, recreation, etc.? (select only one)'
 - name: q52
-  title: 問52_あなたが参加している会やグループは何ですか__あてはまるものすべてに__
+  title:
+    ja: 問52_あなたが参加している会やグループは何ですか__あてはまるものすべてに__
+    en: 'Q52: What are the clubs or groups you participate in? (select all that apply)'
 - name: q53
-  title: 問53_渋谷区が実施している健康事業_区の体育館やプールでの運動事業_講演会や健康講座_健康はつらつ事業など_に参加したことがありますか___は１つだけ_
+  title:
+    ja: 問53_渋谷区が実施している健康事業_区の体育館やプールでの運動事業_講演会や健康講座_健康はつらつ事業など_に参加したことがありますか___は１つだけ_
+    en: 'Q53: Have you ever participated in health programs run by Shibuya City (exercise programs at ward gymnasiums and pools, lectures and health classes, the Kenko Hatsuratsu program, etc.)? (select only one)'
 - name: q54
-  title: 問54_また参加したいと思いますか___は1つだけ_
+  title:
+    ja: 問54_また参加したいと思いますか___は1つだけ_
+    en: 'Q54: Would you like to participate again? (select only one)'
 - name: q55
-  title: 問55_参加しなかった理由は何ですか__あてはまるものすべてに__
+  title:
+    ja: 問55_参加しなかった理由は何ですか__あてはまるものすべてに__
+    en: 'Q55: What was the reason you did not participate? (select all that apply)'
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

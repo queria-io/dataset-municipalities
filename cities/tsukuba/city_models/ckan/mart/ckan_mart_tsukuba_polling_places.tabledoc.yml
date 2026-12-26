@@ -10,29 +10,61 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/m027_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: voting_district_number
-    title: 投票区番号
-    description: テーブル内で一意。百の位が地区（1=筑波、2=大穂、3=豊里、4=谷田部、5=桜、6=茎崎）
+    title:
+      ja: 投票区番号
+      en: Voting district number
+    description:
+      ja: テーブル内で一意。百の位が地区（1=筑波、2=大穂、3=豊里、4=谷田部、5=桜、6=茎崎）
+      en: Unique within the table. The hundreds digit is the district (1=Tsukuba, 2=Oho, 3=Toyosato, 4=Yatabe, 5=Sakura, 6=Kukizaki)
   - name: name
-    title: 名称
-    description: 投票所の名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 投票所の名称
+      en: Name of the polling station
   - name: full_address
-    title: 所在地
-    description: 元データは市内の番地だけなので、「茨城県つくば市」を前に付けている
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 元データは市内の番地だけなので、「茨城県つくば市」を前に付けている
+      en: The source data has only the address within the city, so "茨城県つくば市" (Tsukuba City, Ibaraki Prefecture) is added in front
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: polling_place_type
-    title: 投票所区分
-    description: 投票所 で固定。期日前投票所は元データに無い
+    title:
+      ja: 投票所区分
+      en: Polling station category
+    description:
+      ja: 投票所 で固定。期日前投票所は元データに無い
+      en: Fixed as "投票所" (polling station). Early voting stations are not in the source data
   - name: voting_district
-    title: 投票区名
+    title:
+      ja: 投票区名
+      en: Voting district name
   - name: target_areas
-    title: 対象地区
-    description: その投票所で投票する地区。元データのセル内の改行を残している
+    title:
+      ja: 対象地区
+      en: Target district
+    description:
+      ja: その投票所で投票する地区。元データのセル内の改行を残している
+      en: Districts that vote at the polling station. Line breaks within the source data cell are retained
   - name: region
-    title: 地区
-    description: 元データのシート名（筑波地区・大穂地区など）
+    title:
+      ja: 地区
+      en: District
+    description:
+      ja: 元データのシート名（筑波地区・大穂地区など）
+      en: Sheet name in the source data ("筑波地区" (Tsukuba area), "大穂地区" (Oho area), etc.)

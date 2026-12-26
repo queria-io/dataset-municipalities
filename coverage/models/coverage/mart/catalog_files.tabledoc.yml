@@ -7,28 +7,58 @@ description:
   en: The files of the datasets in catalog_datasets. Each row is one file of one dataset. The files are not opened; the values are those written in the catalogue or on the page of the local government. Datasets of catalogues that do not list the file URLs are not included.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: ファイルを公開している自治体
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: ファイルを公開している自治体
+      en: Municipality publishing the file
     entity: city
   - name: dataset_title
-    title: データセット名
+    title:
+      ja: データセット名
+      en: Dataset name
   - name: dataset_page_url
-    title: カタログのデータセットのページ
-    description: catalog_datasets の page_url と同じ値です。
+    title:
+      ja: カタログのデータセットのページ
+      en: Dataset page in the catalog
+    description:
+      ja: catalog_datasets の page_url と同じ値です。
+      en: Same value as page_url in catalog_datasets
   - name: name
-    title: ファイルの名前
-    description: カタログに登録された名前です。自治体のページでは、リンクの周りの文です。
+    title:
+      ja: ファイルの名前
+      en: File name
+    description:
+      ja: カタログに登録された名前です。自治体のページでは、リンクの周りの文です。
+      en: Name registered in the catalog. For municipal pages, the text around the link
   - name: url
-    title: ファイルのURL
+    title:
+      ja: ファイルのURL
+      en: File URL
   - name: format
-    title: ファイル形式
+    title:
+      ja: ファイル形式
+      en: File format
   - name: modified
-    title: カタログ上のファイルの更新日
+    title:
+      ja: カタログ上のファイルの更新日
+      en: File update date in the catalog
   - name: license
-    title: ライセンス
-    description: カタログの項目に書かれているとおりの表記です。項目が無いカタログと自治体のページでは空です。空でも、サイト全体の利用規約が適用されることがあります。
+    title:
+      ja: ライセンス
+      en: License
+    description:
+      ja: カタログの項目に書かれているとおりの表記です。項目が無いカタログと自治体のページでは空です。空でも、サイト全体の利用規約が適用されることがあります。
+      en: Wording exactly as written in the catalog field. Empty for catalogs without the field and for municipal pages. Even if empty, the site-wide terms of use may apply
   - name: license_given_for
-    title: ライセンスの対象
-    description: file はファイルごとの項目、dataset はデータセットの項目から読んだものです。
+    title:
+      ja: ライセンスの対象
+      en: Subject of the license
+    description:
+      ja: file はファイルごとの項目、dataset はデータセットの項目から読んだものです。
+      en: file means read from a per-file field, and dataset means read from a dataset field
   - name: host
-    title: カタログのホスト名
+    title:
+      ja: カタログのホスト名
+      en: Catalog hostname

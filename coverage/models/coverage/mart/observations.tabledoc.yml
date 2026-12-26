@@ -41,81 +41,135 @@ description:
     A file that was not found is not necessarily unpublished. Only the builds of the Apply workflow, which archives its records, are included.
 columns:
   - name: check_id
-    title: 確認の ID
+    title:
+      ja: 確認の ID
+      en: Check ID
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: observed_at
-    title: 確認日時
+    title:
+      ja: 確認日時
+      en: Date and time confirmed
   - name: is_latest
-    title: 最新の確認か
+    title:
+      ja: 最新の確認か
+      en: Whether it is the latest check
     description:
       ja: 同じ自治体と項目のうち、最も新しい確認なら true
       en: true for the newest check of the municipality and item
   - name: discovery
-    title: 探索の結果
+    title:
+      ja: 探索の結果
+      en: Discovery result
   - name: download
-    title: 取得の結果
+    title:
+      ja: 取得の結果
+      en: Retrieval result
   - name: shaping
-    title: 整形の結果
+    title:
+      ja: 整形の結果
+      en: Shaping result
   - name: quality
-    title: 照合の結果
+    title:
+      ja: 照合の結果
+      en: Matching result
   - name: reason
-    title: 途中で終わった理由
+    title:
+      ja: 途中で終わった理由
+      en: Reason for ending partway
     description:
       ja: observation_codes の reason、labels のラベル、HTTP の応答（HTTP_404 など）、例外の名前のいずれか。最後まで進んだ確認と、見つからなかった確認では空
       en: A reason in observation_codes, a label in labels, an HTTP response (such as HTTP_404) or the name of an exception. Empty when the check completed or no file was found
   - name: cause
-    title: 原因の区分
+    title:
+      ja: 原因の区分
+      en: Cause category
     description:
       ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）。reason がある行だけ
       en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell). Only where reason is present
   - name: failed_requests
-    title: 失敗した通信の回数
+    title:
+      ja: 失敗した通信の回数
+      en: Number of failed requests
     description:
       ja: 再試行を含む。確認が成功していても 0 とは限らない
       en: Includes retries. Not always 0 when the check succeeded
   - name: url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
     description:
       ja: url_sha256 が sources のファイルと一致するときだけ。以前のファイルなどでは空
       en: Only when url_sha256 matches a file in sources. Empty for earlier files and the like
   - name: url_sha256
-    title: URL の SHA-256
+    title:
+      ja: URL の SHA-256
+      en: SHA-256 of the URL
   - name: rows
-    title: 整形後の行数
+    title:
+      ja: 整形後の行数
+      en: Number of rows after shaping
     description:
       ja: 取得できなかった確認では空
       en: Empty when the file was not downloaded
   - name: license
-    title: ライセンス
+    title:
+      ja: ライセンス
+      en: License
     description:
       ja: 確認できた記載。空は、記載がないことを意味しない
       en: As found. Empty does not mean that there is none
   - name: license_source
-    title: ライセンスを確認した場所
+    title:
+      ja: ライセンスを確認した場所
+      en: Where the license was checked
   - name: license_link
-    title: 利用条件のリンクの状態
+    title:
+      ja: 利用条件のリンクの状態
+      en: Status of the terms of use link
   - name: ids_compared
-    title: 前回と照合した行数
+    title:
+      ja: 前回と照合した行数
+      en: Number of rows matched against the previous run
     description:
       ja: 前回のテーブルと照合できなかった確認では空。ids_ で始まるほかの列も同じ
       en: Empty when the check could not be compared with the last table. The same for the other ids_ columns
   - name: ids_changed
-    title: ID が変わった行数
+    title:
+      ja: ID が変わった行数
+      en: Number of rows whose ID changed
   - name: ids_format_only
-    title: ID の表記だけが変わった行数
+    title:
+      ja: ID の表記だけが変わった行数
+      en: Number of rows where only the ID notation changed
   - name: ids_renumbered
-    title: 連番が振り直された可能性のある行数
+    title:
+      ja: 連番が振り直された可能性のある行数
+      en: Number of rows whose sequential numbers may have been reassigned
   - name: ids_unresolved
-    title: 振り直しを判定できなかった行数
+    title:
+      ja: 振り直しを判定できなかった行数
+      en: Number of rows where reassignment could not be determined
   - name: elapsed_ms
-    title: 経過時間（ミリ秒）
+    title:
+      ja: 経過時間（ミリ秒）
+      en: Elapsed time (milliseconds)
   - name: run_id
-    title: 実行の ID
+    title:
+      ja: 実行の ID
+      en: Run ID
   - name: attempt
-    title: 実行の試行番号
+    title:
+      ja: 実行の試行番号
+      en: Run attempt number
   - name: revision
-    title: 実行したコードのコミット
+    title:
+      ja: 実行したコードのコミット
+      en: Commit of the executed code

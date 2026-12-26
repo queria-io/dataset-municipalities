@@ -16,38 +16,72 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/k006_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
-    description: 市が付けた番号。テーブル内で一意
+    description:
+      ja: 市が付けた番号。テーブル内で一意
+      en: Number assigned by the city. Unique within the table
   - name: name
-    title: 名称
-    description: 設置場所の名称
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 設置場所の名称
+      en: Name of the installation place
   - name: name_kana
-    title: 名称（カナ）
+    title:
+      ja: 名称（カナ）
+      en: Name (kana)
   - name: name_en
-    title: 名称（英語）
+    title:
+      ja: 名称（英語）
+      en: Name (English)
   - name: full_address
-    title: 所在地
-    description: 市が公開した表記のまま。都道府県から書いていない行がある
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 市が公開した表記のまま。都道府県から書いていない行がある
+      en: As published by the city. Some rows are not written starting from the prefecture
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: building_name
-    title: 建物名等（方書）
+    title:
+      ja: 建物名等（方書）
+      en: Building name, etc. (address supplement)
   - name: installer
-    title: 設置者
+    title:
+      ja: 設置者
+      en: Installer
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: phone_extension
-    title: 内線番号
+    title:
+      ja: 内線番号
+      en: Extension number
   - name: ssid
     title: SSID
   - name: coverage_area
-    title: 提供エリア
+    title:
+      ja: 提供エリア
+      en: Service area
   - name: website_url
-    title: Web サイトの URL
+    title:
+      ja: Web サイトの URL
+      en: Website URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks

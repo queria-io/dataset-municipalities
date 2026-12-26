@@ -1,0 +1,561 @@
+# 区が付けた列名（ArcGIS のフィールド名）の英訳。列の title の英語に使う。無いものは日本語だけになる。
+URL_施設1: 'URL: facility 1'
+URL_施設2: 'URL: facility 2'
+ごみ収集量_ton: Waste collected (tons)
+ごみ種類: Type of litter
+その他ダンス: Other dance
+その他武道: Other martial arts
+その他運動場利用: Other athletic field use
+アイテム名: Item name
+アクセス方法: Access method
+エアロビクス: Aerobics
+エリア: Area
+オストメイト設置トイレ有無: Availability of toilets with ostomate facilities
+カラオケ: Karaoke
+ゲートボール: Gateball
+コミュニティバス名: Community bus name
+サッカー: Soccer
+サービスの種類: Type of service
+ストレッチ: Stretching
+スポーツ吹き矢: Sports blowgun
+ソフトテニス: Soft tennis
+ソフトボール: Softball
+タグ: Tag
+データセット_URL: 'Dataset: URL'
+データセット_キーワード: 'Dataset: keywords'
+データセット_タイトル: 'Dataset: title'
+データセット_分類_渋谷カテゴリ: 'Dataset: classification, Shibuya category'
+データセット_分類_自治体標準ODS: 'Dataset: classification, municipal standard open data set (ODS)'
+データセット_対象期間: 'Dataset: period covered'
+データセット_更新頻度: 'Dataset: update frequency'
+データセット_最終更新日: 'Dataset: last updated date'
+データセット_最終更新日時: 'Dataset: last updated date and time'
+データセット_概要: 'Dataset: summary'
+データセットタイトル: Dataset title
+データ分類: Data classification
+データ区分: Data category
+データ年: Data year
+データ年月: Data year and month
+データ日: Data date
+データ月: Data month
+データ種別: Data type
+トイレ有無: Toilet availability
+バスケットボール: Basketball
+バドミントン: Badminton
+バレエ: Ballet
+バレーボール: Volleyball
+バンド_練習_: Band (practice)
+ピックルボール: Pickleball
+ファイル_API対応有無: 'File: API availability'
+ファイル_ID: 'File: ID'
+ファイル_ダウンロードURL: 'File: download URL'
+ファイル_ライセンス: 'File: license'
+ファイル_形式: 'File: format'
+フットサル: Futsal
+フットサル_屋外_: Futsal (outdoor)
+ボッチャ: Boccia
+ヨガ: Yoga
+ルート: Route
+レコード種別: Record type
+一時保育利用対象: Eligibility for temporary childcare
+一時保育利用日時: Days and hours of temporary childcare
+一時保育制度: Temporary childcare program
+一般病床数: Number of general beds
+世帯数_合計: 'Number of households: total'
+世帯数_外国: 'Number of households: foreign'
+世帯数_日本: 'Number of households: Japanese'
+世帯数_複国: 'Number of households: mixed nationality'
+主な事業等: Main projects, etc.
+乳幼児用設備設置トイレ有無: Availability of toilets with facilities for infants
+事業所名: Establishment name
+人口_0_14歳_: Population (ages 0-14)
+人口_15_64歳_: Population (ages 15-64)
+人口_65歳以上_: Population (ages 65 and over)
+人口_その他の性別: 'Population: other sex'
+人口_合計: 'Population: total'
+人口_女性: 'Population: female'
+人口_男性: 'Population: male'
+人数_の合計: Number of persons (total)
+人数または回数: Number of persons or times
+人数又は台数: Number of persons or vehicles
+会計区分: Account category
+会計年度_和暦: Fiscal year (Japanese era)
+会計年度_西暦: Fiscal year (Western calendar)
+会議_会合_研修: Meetings, gatherings, and training
+伝統芸能: Traditional performing arts
+住所: Address
+住所_マップ: Address for map
+住所_方書: 'Address: building name and room'
+住民種別: Resident type
+体操_フィットネス: Gymnastics and fitness
+価格_円_: Value (yen)
+俳句: Haiku
+値: Value
+値区分: Value category
+健診受診者数: Number of health checkup examinees
+健診対象者: Persons eligible for health checkup
+備考: Remarks
+入館: Entries
+入館数: Number of entries
+全国地方公共団体コード: Local government code
+公演_式典: Performances and ceremonies
+公開元: Publisher
+出張: Home visit
+分別区分: Sorting category
+分類: Classification
+刑法犯数: Number of penal code offenses
+刑法犯種別: Type of penal code offense
+初回許可日: Date of first permit
+利用可能日時特記事項: Special notes on available dates and times
+利用可能時間: Available hours
+利用可能時間特記事項: Notes on available hours
+利用可能曜日: Available days of the week
+利用場所: Place of use
+利用料金_原付: Fee for mopeds
+利用料金_自動二輪: Fee for motorcycles
+利用料金_自転車: Fee for bicycles
+利用終了時間: Closing time
+利用者数: Number of users
+利用開始時間: Opening time
+剣道: Kendo
+動画収録_公開収録: Video recording and public recording
+区事業: Ward programs
+区分: Category
+医薬品区分: Drug category
+卓球: Table tennis
+単位: Unit
+収容台数_原付_一時利用: Moped capacity (temporary use)
+収容台数_原付_定期: Moped capacity (season pass)
+収容台数_自動二輪_一時利用: Motorcycle capacity (temporary use)
+収容台数_自動二輪_定期: Motorcycle capacity (season pass)
+収容台数_自転車_一時利用: Bicycle capacity (temporary use)
+収容台数_自転車_定期: Bicycle capacity (season pass)
+収容定員_0歳児: 'Capacity: age 0'
+収容定員_1歳児: 'Capacity: age 1'
+収容定員_2歳児: 'Capacity: age 2'
+収容定員_3歳児: 'Capacity: age 3'
+収容定員_4歳児: 'Capacity: age 4'
+収容定員_5歳児: 'Capacity: age 5'
+収容定員_合計: 'Capacity: total'
+受入可能人数: Number of persons that can be accommodated
+受入可能人数_備考: 'Number of persons that can be accommodated: notes'
+受入年齢: Accepted ages
+受給者数: Number of recipients
+受診率___: Screening rate
+名称: Name
+名称_カナ: 'Name: kana'
+名称_英字: 'Name: alphabetic'
+名称_通称: 'Name: common name'
+品目: Item
+品目_頭文字: 'Item: initial character'
+員数_単位_: Quantity (unit)
+員数_数_: Quantity (number)
+問10_かかりつけ医がありますか___は1つだけ_: 'Q10: Do you have a family doctor? (select only one)'
+問11_かかりつけ歯科医がありますか___は1つだけ_: 'Q11: Do you have a family dentist? (select only one)'
+問12_かかりつけ薬剤師_薬局がありますか___は1つだけ_: 'Q12: Do you have a family pharmacist or pharmacy? (select only one)'
+問13_日常生活において_屋内も含めて１日平均何分歩いていますか___は1つだけ_: 'Q13: In daily life, how many minutes a day on average do you walk, including indoors? (select only one)'
+問14_日ごろから体を動かしたり外出するように意識していますか___は1つだけ_: 'Q14: Do you make a conscious effort to move your body or go out in daily life? (select only one)'
+問15_この1年間に運動やスポーツを実施した日数_または頻度_はどのくらいですか___は1つだけ_: 'Q15: How many days (or how often) have you exercised or played sports in the past 1 year? (select only one)'
+問16_この1年間に運動やスポーツを実施した日数のうち_汗をかく運動を30分以上実施した日のみに限ると_日数_または頻度_はどのくらいになりますか___は1つだけ_: 'Q16: Of the days you exercised or played sports in the past 1 year, counting only days with 30 minutes or more of exercise that made you sweat, how many days (or how often) was it? (select only one)'
+問17__シブヤウォーキングマップ_を知っていますか___は1つだけ_: 'Q17: Do you know the "Shibuya Walking Map"? (select only one)'
+問18__ロコモティブシンドローム_という言葉を知っていますか___は1つだけ_: 'Q18: Do you know the term "locomotive syndrome"? (select only one)'
+問19__フレイル_という言葉を知っていますか___は1つだけ_: 'Q19: Do you know the term "frailty"? (select only one)'
+問1_性別: 'Q1: sex'
+問20_あなたは現在_たばこを吸っていますか___は１つだけ_: 'Q20: Do you currently smoke tobacco? (select only one)'
+問21_たばこをやめたい_減らしたいと思いますか___は１つだけ_: 'Q21: Do you want to quit or cut down on tobacco? (select only one)'
+問22_喫煙による健康影響について知っているものはどれですか__あてはまるものすべてに__: 'Q22: Which health effects of smoking do you know about? (select all that apply)'
+問23__COPD_慢性閉塞性肺疾患__を知っていますか___は１つだけ_: 'Q23: Do you know about COPD (chronic obstructive pulmonary disease)? (select only one)'
+問24__ア_家庭_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_: 'Q24 (a, home): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__イ_職場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_: 'Q24 (b, workplace): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__ウ_学校_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_: 'Q24 (c, school): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__エ_飲食店_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん: 'Q24 (d, restaurants and bars): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__オ_遊技場_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選ん: 'Q24 (e, amusement facilities): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__カ_行政機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選: 'Q24 (f, government offices): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__キ_医療機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選: 'Q24 (g, medical institutions): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__ク_公共交通機関_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１: 'Q24 (h, public transportation): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, 1 applicable number'
+問24__ケ_路上_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あてはまる番号を１つ選んで_: 'Q24 (i, on the street): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j, select one applicable number'
+問24__コ_子どもの利用する屋外の空間_あなたはこの1か月間に_望まずに自分以外の人が吸っていたたばこの煙を吸う機会_受動喫煙_がありましたか_次のアからコのすべての場所について_あて: 'Q24 (j, outdoor spaces used by children): In the past 1 month, did you have any occasion to unwillingly inhale smoke from tobacco smoked by others (passive smoking)? For all of the places a to j'
+問25__お酒の量_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_: 'Q25 (amount of alcohol): How often and how much do you drink alcohol? (select only one)'
+問25_あなたは_お酒をどのくらいの頻度でどのくらいの量を飲みますか___は１つだけ_: 'Q25: How often and how much do you drink alcohol? (select only one)'
+問26_お酒の量を減らしたいと思いますか___は1つだけ_: 'Q26: Do you want to reduce the amount of alcohol you drink? (select only one)'
+問27_お酒の飲みすぎによる健康影響について_知っているものはどれですか__あてはまるものすべてに__: 'Q27: Which health effects of excessive drinking do you know about? (select all that apply)'
+問28_睡眠による休養は十分にとれていますか___は１つだけ_: 'Q28: Do you get enough rest from sleep? (select only one)'
+問29_日頃ストレスを感じることがありますか___は１つだけ_: 'Q29: Do you feel stress in daily life? (select only one)'
+問2_年齢: 'Q2: age'
+問2_年齢_: 'Q2: age'
+問30_ストレスを解消するために行っていることはありますか___は1つだけ_: 'Q30: Is there anything you do to relieve stress? (select only one)'
+問31_ストレス解消するためにできそうなことは_次のうちどれですか__あてはまるものすべてに__: 'Q31: Which of the following do you think you could do to relieve stress? (select all that apply)'
+問31_ストレス解消するためにできそうなことは_次のうちどれですか__その他_: 'Q31: Which of the following do you think you could do to relieve stress? (other)'
+問32_悩みやストレスを相談できる相手がいますか___は1つだけ_: 'Q32: Do you have someone you can consult about worries or stress? (select only one)'
+問33_あなたが_心の問題_ストレスやうつ病など_について相談できる場所_窓口として知っているのはどれですか__あてはまるものすべてに__: 'Q33: Which places or contact points do you know where you can consult about mental health problems (stress, depression, etc.)? (select all that apply)'
+問34_歯や口の状態について満足していますか___は1つだけ_: 'Q34: Are you satisfied with the condition of your teeth and mouth? (select only one)'
+問35_定期的に歯科健診やクリーニング等を受けていますか___は1つだけ_: 'Q35: Do you regularly have dental checkups, cleaning, etc.? (select only one)'
+問36_歯と口の健康に関してお聞きします__あてはまるものすべてに__: 'Q36: Questions about dental and oral health (select all that apply)'
+問37_早期発見_早期治療すれば_がん_は治る確率が高いと思いますか___は１つだけ_: 'Q37: Do you think cancer has a high probability of being cured if detected and treated early? (select only one)'
+問38__がん_になっても治療しながら働くことは可能であると思いますか___は１つだけ_: 'Q38: Do you think it is possible to keep working while receiving treatment if you get cancer? (select only one)'
+問39_朝食を食べますか__は１つだけ_: 'Q39: Do you eat breakfast? (select only one)'
+問40_食事で気をつけていることはありますか__あてはまるものすべてに__: 'Q40: Is there anything you pay attention to in your diet? (select all that apply)'
+問41_ふだん一日でどれくらいの量の野菜をとっていますか___は１つだけ_: 'Q41: How much vegetables do you usually eat in a day? (select only one)'
+問42__食育_という言葉を知っていますか___は１つだけ_: 'Q42: Do you know the term "shokuiku" (food education)? (select only one)'
+問43_食品を購入する際や外食の際_栄養成分表示を参考にしていますか___は1つだけ_: 'Q43: Do you refer to nutrition labels when buying food or eating out? (select only one)'
+問44_あなたは_最近1年間に健診を受診しましたか___は1つだけ_: 'Q44: Have you had a health checkup in the past 1 year? (select only one)'
+問45_どこで受けましたか__あてはまるものすべてに__: 'Q45: Where did you have it? (select all that apply)'
+問46_受けなかった理由は何ですか__あてはまるものすべてに__: 'Q46: What was the reason you did not have it? (select all that apply)'
+問47_あなたは_最近１年間にがん検診を受けましたか___は1つだけ_: 'Q47: Have you had a cancer screening in the past 1 year? (select only one)'
+問48_どこで受けましたか___は1つだけ_: 'Q48: Where did you have it? (select only one)'
+問49_何を受けましたか__あてはまるものすべてに__: 'Q49: What did you have? (select all that apply)'
+問4_世帯の構成___は１つだけ_: 'Q4: household composition (select only one)'
+問4_世帯の構成_その他_: 'Q4: household composition (other)'
+問50_受けなかった理由は何ですか__あてはまるものすべてに__: 'Q50: What was the reason you did not have it? (select all that apply)'
+問51_地域のサークル_スポーツ_レクリエーションなどに参加していますか___は1つだけ_: 'Q51: Do you participate in local clubs, sports, recreation, etc.? (select only one)'
+問52_あなたが参加している会やグループは何ですか__あてはまるものすべてに__: 'Q52: What are the clubs or groups you participate in? (select all that apply)'
+問53_渋谷区が実施している健康事業_区の体育館やプールでの運動事業_講演会や健康講座_健康はつらつ事業など_に参加したことがありますか___は１つだけ_: 'Q53: Have you ever participated in health programs run by Shibuya City (exercise programs at ward gymnasiums and pools, lectures and health classes, the Kenko Hatsuratsu program, etc.)? (select only one)'
+問54_また参加したいと思いますか___は1つだけ_: 'Q54: Would you like to participate again? (select only one)'
+問55_参加しなかった理由は何ですか__あてはまるものすべてに__: 'Q55: What was the reason you did not participate? (select all that apply)'
+問5_職業___は１つだけ_: 'Q5: occupation (select only one)'
+問5_職業_その他_: 'Q5: occupation (other)'
+問6_身長_体重_体重_5kg刻み_切り捨て__: 'Q6: height and weight (weight, in 5kg increments, rounded down)'
+問6_身長_体重_身長_5cm刻み_切り捨て__: 'Q6: height and weight (height, in 5cm increments, rounded down)'
+問7_あなたは自分のことを健康だと思いますか___は１つだけ_: 'Q7: Do you consider yourself healthy? (select only one)'
+問8_あなたが健康のために行っていることは_次のうちどれですか__あてはまるものすべてに__: 'Q8: Which of the following do you do for your health? (select all that apply)'
+問9_ご自身の健康のために_改善する必要があると思われるものは次のどれですか__あてはまるものすべてに__: 'Q9: Which of the following do you think you need to improve for your own health? (select all that apply)'
+問_居住地域: 'Question: area of residence'
+営業の種類もしくは営業の形態: Type or form of business
+営業ステータス: Business status
+営業終了時間: Closing time
+営業開始時間: Opening time
+器楽: Instrumental music
+回収方法: Collection method
+回答: Answer
+回答数: Number of answers
+回答番号: Answer number
+回答者数_女性: 'Number of respondents: female'
+回答者数_男性: 'Number of respondents: male'
+回答者数_総計: 'Number of respondents: overall total'
+回答者数あるいは回答割合___: Number of respondents or response rate
+団体名: Organization name
+囲碁: Go
+国籍: Nationality
+地区: District
+地区名: District name
+地域名: Area name
+地方公共団体名: Local government name
+場所名称: Place name
+場所種別: Site type
+声楽_コーラス: Vocal music and chorus
+多機能トイレ数: Number of multipurpose toilets
+夜間人口: Nighttime population
+大会_説明会: Conventions and briefings
+太極拳: Tai chi
+太鼓: Taiko drumming
+女性トイレ_総数: 'Female toilets: total'
+女性トイレ数_和式: 'Number of female toilets: Japanese style'
+女性トイレ数_洋式: 'Number of female toilets: Western style'
+学齢期: School age
+室内レクレーション: Indoor recreation
+室内娯楽: Indoor entertainment
+対象: Target
+対象となる町丁目: Covered block areas (chome)
+対象となる町会_自治会: Covered neighborhood associations and residents' associations
+将棋: Shogi
+小唄_民謡等: Kouta, folk songs, etc.
+少年野球: Youth baseball
+展示: Exhibitions
+属性: Attribute
+市区町村: Municipality
+市区町村コード: Municipality code
+平均滞留人数: Average number of persons staying
+平均滞留時間: Average length of stay
+年: Year
+年代: Age group
+年度: Fiscal year
+年度_西暦: Fiscal year (Western calendar)
+年月: Year and month
+年齢: Age
+年齢_10歳階級: 'Age: 10-year class'
+年齢_3区分: 'Age: 3 categories'
+年齢層: Age bracket
+年齢幅: Age range
+店名: Shop name
+廃業日: Business closure date
+延長: Length
+延長保育終了時間: Extended childcare end time
+延長保育開始時間: Extended childcare start time
+建物名等_方書_: Building name etc. (room number)
+弓道_アーチェリー: Kyudo (Japanese archery) and archery
+性別: Sex
+所在地_スポット: 'Location: spot'
+所在地_全国地方公共団体コード: 'Address: local government code'
+所在地_市区町村: 'Address: municipality'
+所在地_市区町村名: 'Location: municipality name'
+所在地_町会: 'Location: neighborhood association'
+所在地_町字: 'Address: town or aza'
+所在地_番地以下: 'Address: street number and below'
+所在地_管轄警察署: 'Location: police station with jurisdiction'
+所在地_記号: 'Location: symbol'
+所在地_設置区分: 'Location: installation category'
+所在地_連結表記: 'Location: full address'
+所在地_都道府県: 'Address: prefecture'
+所在地_都道府県名: 'Location: prefecture name'
+所有者等: Owner or other right holder
+所管: Department in charge
+手口: Modus operandi
+手工芸: Handicrafts
+指定年度: Fiscal year of designation
+指定避難所との重複: Overlap with designated evacuation shelters
+指導員_啓発員: Instructor or awareness officer
+支給件数: Number of payments
+支給金額: Payment amount
+政策: Policy
+政策分野_渋谷区長期基本計画: 'Policy area: Shibuya City Long-Term Basic Plan'
+政策分野コード_渋谷区長期基本計画: 'Policy area code: Shibuya City Long-Term Basic Plan'
+数量: Quantity
+整備年: Year built
+整備形: Lane type
+文化財分類: Cultural property classification
+文化財指定日: Cultural property designation date
+文芸_朗読: Literary arts and reading aloud
+料理: Cooking
+料金: Fee
+料金備考: Fee remarks
+料金種別: Fee type
+方書: Address supplement
+施策コード: Measure code
+施策分類: Measure category
+施設コード: Facility code
+施設休止日: Facility suspension date
+施設分類: Facility category
+施設名: Facility name
+施設名_データ: Facility name (data)
+施設名称: Facility name
+施設名称_カナ: 'Facility name: kana'
+施設名称_外字包含フラグ: 'Facility name: external character (gaiji) flag'
+施設名称_英字: 'Facility name: alphabetic'
+施設小枝: Facility lot number sub-branch
+施設廃止日: Facility closure date
+施設所在地: Facility address
+施設所在地_全国地方公共団体コード: 'Facility location: Local government code'
+施設所在地_市区町村: 'Facility location: municipality'
+施設所在地_方書: 'Facility location: building name and room'
+施設所在地_町字: 'Facility location: town and aza'
+施設所在地_番地: 'Facility location: lot number'
+施設所在地_連結表記: 'Facility location: full address'
+施設所在地_都道府県: 'Facility location: prefecture'
+施設方書: Facility building name and room
+施設枝番: Facility lot number branch
+施設状態: Facility status
+施設町: Facility town
+施設番地: Facility lot number
+施設郵便番号: Facility postal code
+施設開設日: Facility opening date
+施設電話番号: Facility phone number
+日: Days
+日付: Date
+日時: Date and time
+映画: Film
+昼夜間人口比: Daytime-to-nighttime population ratio
+昼間人口: Daytime population
+時刻: Time
+時刻2: Time 2
+時刻_FROM: 'Time: from'
+時刻_TO: 'Time: to'
+時間帯: Time of day
+曜日: Day of week
+書道: Calligraphy
+最大医療資源傷病名: Disease using the most medical resources
+最大滞留人数: Maximum number of persons staying
+最大滞留時刻: Time of maximum occupancy
+月: Month
+柔道: Judo
+業態: Business type
+業態休止日: Business category suspension date
+業態廃止日: Business category closure date
+業態状態: Business category status
+楽屋: Dressing room
+概要: Summary
+概要_英語: 'Summary: English'
+標高: Elevation
+歌劇: Opera
+死亡数: Number of deaths
+死因: Cause of death
+気功: Qigong
+決算額_円: Settled amount (yen)
+決算額_千円: Settled amount (thousand yen)
+法人住所_外字包含フラグ: 'Corporate address: external character (gaiji) flag'
+法人住所_方書: 'Corporate address: building name and room'
+法人住所_連結表記: 'Corporate address: full address'
+法人名: Corporation name
+法人名_外字包含フラグ: 'Corporation name: external character (gaiji) flag'
+法人番号: Corporate number
+法人電話番号: Corporate phone number
+注意点: Cautions
+測定カテゴリ分類: Measurement category
+測定値: Measured value
+測定地点: Measurement point
+滞留: Staying
+滞留数: Number of persons staying
+演劇: Theater
+演奏会_発表会: Concerts and recitals
+演芸: Entertainment performances (engei)
+災害種別_内水氾濫: Disaster type, inland flooding
+災害種別_地震: Disaster type, earthquake
+災害種別_大規模な火事: Disaster type, large-scale fire
+災害種別_崖崩れ_土石流及び地滑り: 'Disaster type: slope failure, debris flow, and landslide'
+災害種別_津波: Disaster type, tsunami
+災害種別_洪水: Disaster type, flood
+災害種別_火山現象: Disaster type, volcanic phenomena
+災害種別_高潮: Disaster type, storm surge
+申請区分: Application category
+男女共用トイレ_総数: 'Unisex toilets: total'
+男女共用トイレ数_和式: 'Number of unisex toilets: Japanese style'
+男女共用トイレ数_洋式: 'Number of unisex toilets: Western style'
+男性トイレ_総数: 'Male toilets: total'
+男性トイレ数_和式: 'Number of male toilets: Japanese style'
+男性トイレ数_小便器: 'Number of male toilets: urinals'
+男性トイレ数_洋式: 'Number of male toilets: Western style'
+町丁目: Block area (chome)
+町丁目コード: Block area (chome) code
+画像URL: Image URL
+画像_ライセンス: 'Image: license'
+番号: Number
+病床総数: Total beds
+療養病床数: Number of long-term care beds
+硬式テニス: Tennis (hard ball)
+社交ダンス: Ballroom dance
+種別: Type
+種別_中性: 'Type: neutral'
+種別_加圧: 'Type: cartridge-operated'
+種別_粉末: 'Type: powder'
+種別_蓄圧: 'Type: stored-pressure'
+種類: Kind
+管理者の資格要件: Qualification requirements for manager
+管理者氏名: Manager name
+管轄: Jurisdiction
+精神病床数: Number of psychiatric beds
+終了時間: End time
+終日営業有無: Open 24 hours
+経度: Longitude
+結核病床数: Number of tuberculosis beds
+総相談件数: Total number of consultations
+緯度: Latitude
+練習室の個人利用: Individual use of practice rooms
+美術: Fine arts
+舞踊一般: Dance in general (buyo)
+茶道: Tea ceremony
+華道: Flower arrangement (kado)
+薬剤師数: Number of pharmacists
+表組時のアイテムの質問文: Item question text in grid format
+被保険者一人あたりの医療費_円_: Medical costs per insured person (yen)
+被保険者数: Number of insured persons
+製造年: Year manufactured
+親子区分: Parent/child station category
+親水施設有無: Water play facility availability
+設問: Question
+設問文: Question text
+設置事業者: Installing operator
+設置位置: Installation position
+設置場所: Installation location
+設置年: Year installed
+許可あるいは届出: Permit or notification
+許可条件: Permit conditions
+許可決定日: Date of permit decision
+許可満了日: Permit expiry date
+許可番号: Permit number
+許可開始日: Permit start date
+許可開始日もしくは届出受理日: Permit start date or notification acceptance date
+診療科目名称: Medical department name
+詩吟: Shigin (recitation of Chinese poetry)
+該当率____女性: 'Applicable rate: female'
+該当率____男性: 'Applicable rate: male'
+該当率____総計: 'Applicable rate: overall total'
+説明: Description
+説明_英語: 'Description: English'
+講習_学習: Classes and study
+資源回収量_kg: Recyclables collected (kg)
+資源種類: Type of recyclable
+質問ID: Question ID
+質問ID_選択肢ID: Question ID and choice ID
+質問内容_選択肢内容: Question content and choice content
+質問文: Question text
+質問番号: Question number
+質問票項目: Questionnaire item
+身障者用トイレ有無: Accessible toilet availability
+車両区分: Vehicle category
+車椅子使用者用トイレの数: Number of wheelchair-accessible toilets
+車椅子使用者用トイレ有無: Availability of wheelchair-accessible toilets
+車ｲｽ: Wheelchair
+軟式野球: Rubber-ball baseball
+輪投げ: Ring toss
+退館: Exits
+退館数: Number of exits
+通報: Reports to authorities
+運営主体: Operating entity
+運営会社: Operating company
+運営者法人格: Legal form of operator
+選択率___: Selection rate
+選択肢: Choice
+選択肢1: Choice 1
+選択肢10: Choice 10
+選択肢11: Choice 11
+選択肢12: Choice 12
+選択肢13: Choice 13
+選択肢14: Choice 14
+選択肢15: Choice 15
+選択肢16: Choice 16
+選択肢17: Choice 17
+選択肢18: Choice 18
+選択肢19: Choice 19
+選択肢2: Choice 2
+選択肢20: Choice 20
+選択肢21: Choice 21
+選択肢22: Choice 22
+選択肢23: Choice 23
+選択肢24: Choice 24
+選択肢25: Choice 25
+選択肢26: Choice 26
+選択肢27: Choice 27
+選択肢28: Choice 28
+選択肢29: Choice 29
+選択肢3: Choice 3
+選択肢30: Choice 30
+選択肢31: Choice 31
+選択肢32: Choice 32
+選択肢33: Choice 33
+選択肢4: Choice 4
+選択肢5: Choice 5
+選択肢6: Choice 6
+選択肢7: Choice 7
+選択肢8: Choice 8
+選択肢9: Choice 9
+選択肢ID: Choice ID
+選択肢番号: Choice number
+避難場所名: Evacuation area name
+避難場所番: Evacuation area number
+部屋名: Room name
+郵便番号: Postal code
+都道府県: Prefecture
+開始時間: Start time
+開設届出日: Date of opening notification
+開設届出番号: Opening notification number
+開設期間_備考: 'Opening period: notes'
+開設終了日: Opening period end date
+開設者住所: Founder address
+開設者名称: Founder name
+開設者名称_情報公開用_: Founder name (for public disclosure)
+開設者名称情報公開用: Founder name for public disclosure
+開設許可日: Date of opening permit
+開設許可番号: Opening permit number
+開設開始日: Opening period start date
+陶芸: Ceramics
+集積所名: Storage yard name
+集計単位: Aggregation unit
+集計方法: Aggregation method
+電話: Phone
+電話_Original_: Phone (original)
+電話番号: Phone number
+電話番号_オリジナル: Phone number (original)
+面積: Area
+面積_平方メートル_: Area (square meters)
+項目: Item
+駐車場名称: Parking facility name
+麻雀: Mahjong

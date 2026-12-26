@@ -18,28 +18,56 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/n007_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの支援系水利番号（「茎栓001」など）。防火水槽に同じ番号の行が1組ある
+    description:
+      ja: 元データの支援系水利番号（「茎栓001」など）。防火水槽に同じ番号の行が1組ある
+      en: Support water supply facility number in the source data ("茎栓001" etc.). There is one pair of rows with the same number for fire cisterns
   - name: facility_type
-    title: 種別
-    description: 消火栓 / 防火水槽
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 消火栓 / 防火水槽
+      en: '"消火栓" (fire hydrant) / "防火水槽" (fire cistern)'
     dimension: categorical
   - name: latitude
-    title: 緯度
-    description: 日本の範囲に入らない値は NULL にしている
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 日本の範囲に入らない値は NULL にしている
+      en: Values outside the range of Japan are set to NULL
   - name: longitude
-    title: 経度
-    description: 日本の範囲に入らない値は NULL にしている
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 日本の範囲に入らない値は NULL にしている
+      en: Values outside the range of Japan are set to NULL
   - name: diameter
-    title: 口径
-    description: 消火栓の管径（ミリメートル）。防火水槽は NULL
+    title:
+      ja: 口径
+      en: Diameter
+    description:
+      ja: 消火栓の管径（ミリメートル）。防火水槽は NULL
+      en: Pipe diameter of the fire hydrant (mm). NULL for fire cisterns
   - name: capacity
-    title: 容量
-    description: 防火水槽の容量。単位は元データに書かれていない。消火栓は NULL
+    title:
+      ja: 容量
+      en: Capacity
+    description:
+      ja: 防火水槽の容量。単位は元データに書かれていない。消火栓は NULL
+      en: Capacity of the fire cistern. The unit is not written in the source data. NULL for fire hydrants
   - name: fire_station
-    title: 管轄署所
+    title:
+      ja: 管轄署所
+      en: Jurisdictional office or station
   - name: ownership
-    title: 公私別区分
+    title:
+      ja: 公私別区分
+      en: Public/private category

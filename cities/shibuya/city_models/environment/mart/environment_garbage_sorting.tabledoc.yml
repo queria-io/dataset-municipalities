@@ -8,28 +8,50 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: row_number
   title: 'No'
 - name: item_initial
-  title: 品目_頭文字
+  title:
+    ja: 品目_頭文字
+    en: 'Item: initial character'
 - name: item
-  title: 品目
+  title:
+    ja: 品目
+    en: Item
 - name: sorting_category
-  title: 分別区分
+  title:
+    ja: 分別区分
+    en: Sorting category
 - name: notes_for_disposal
-  title: 注意点
+  title:
+    ja: 注意点
+    en: Cautions
 - name: fee_type
-  title: 料金種別
+  title:
+    ja: 料金種別
+    en: Fee type
 - name: fee
-  title: 料金
+  title:
+    ja: 料金
+    en: Fee
 - name: fee_notes
-  title: 料金備考
+  title:
+    ja: 料金備考
+    en: Fee remarks
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

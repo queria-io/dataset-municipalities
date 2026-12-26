@@ -9,19 +9,33 @@ description:
     The crawl result for each prefecture or municipality. Each row is one prefecture or municipality. A prefecture or municipality with 0 collected items is one whose top page could not be opened or whose bid and subsidy pages were not found.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: top
-    title: 公式サイトの URL
+    title:
+      ja: 公式サイトの URL
+      en: Official website URL
   - name: pages
-    title: 開いたページ数
+    title:
+      ja: 開いたページ数
+      en: Number of pages opened
   - name: seconds
-    title: かかった秒数
+    title:
+      ja: かかった秒数
+      en: Seconds taken
   - name: error
-    title: 集まらなかった理由
+    title:
+      ja: 集まらなかった理由
+      en: Reason nothing was collected
     description: >-
       「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない）、no section found（入札・補助金のページが見つからない）
   - name: notices
-    title: 集まった件数
+    title:
+      ja: 集まった件数
+      en: Number of notices collected
   - name: crawled_at
-    title: 巡回した日
+    title:
+      ja: 巡回した日
+      en: Crawl date

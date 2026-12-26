@@ -15,35 +15,55 @@ description:
     - operation: a point about publication and updates. The meaning of code is in observation_codes. count is the number of candidates to review, and 0 means none were found in what was examined. A point without a row was not examined. Ordinary updates and intended suppression can be candidates
 columns:
   - name: check_id
-    title: 確認の ID
+    title:
+      ja: 確認の ID
+      en: Check ID
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: observed_at
-    title: 確認日時
+    title:
+      ja: 確認日時
+      en: Date and time confirmed
   - name: is_latest
-    title: 最新の確認か
+    title:
+      ja: 最新の確認か
+      en: Whether it is the latest check
     description:
       ja: 同じ自治体と項目のうち、最も新しい確認なら true
       en: true for the newest check of the municipality and item
   - name: kind
-    title: 種類
+    title:
+      ja: 種類
+      en: Kind
     description:
       ja: label（定義書との違い）か operation（公開と更新の確認項目）
       en: label (a difference from the specification) or operation (publication and updates)
   - name: code
-    title: コード
+    title:
+      ja: コード
+      en: Code
   - name: cause
-    title: 原因の区分
+    title:
+      ja: 原因の区分
+      en: Cause category
     description:
       ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）
       en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell)
   - name: count
-    title: 件数
+    title:
+      ja: 件数
+      en: Count
   - name: corrected
-    title: 補正した数
+    title:
+      ja: 補正した数
+      en: Number of corrections
     description:
       ja: kind が label の行だけ
       en: Only for label

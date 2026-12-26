@@ -8,31 +8,59 @@ primary_key:
 - object_id
 columns:
 - name: division
-  title: 区分
+  title:
+    ja: 区分
+    en: Category
 - name: jurisdiction
-  title: 管轄
+  title:
+    ja: 管轄
+    en: Jurisdiction
 - name: date
-  title: 日付
+  title:
+    ja: 日付
+    en: Date
 - name: time_slot
-  title: 時間帯
+  title:
+    ja: 時間帯
+    en: Time of day
 - name: day_of_week
-  title: 曜日
+  title:
+    ja: 曜日
+    en: Day of week
 - name: prefecture
-  title: 都道府県
+  title:
+    ja: 都道府県
+    en: Prefecture
 - name: city
-  title: 市区町村
+  title:
+    ja: 市区町村
+    en: Municipality
 - name: full_address
-  title: 住所
+  title:
+    ja: 住所
+    en: Address
 - name: type
-  title: 種別
+  title:
+    ja: 種別
+    en: Type
 - name: reports
-  title: 通報
+  title:
+    ja: 通報
+    en: Reports to authorities
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: count
-  title: 人数又は台数
+  title:
+    ja: 人数又は台数
+    en: Number of persons or vehicles
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

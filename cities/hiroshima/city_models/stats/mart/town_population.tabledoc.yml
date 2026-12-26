@@ -34,38 +34,86 @@ sources:
   - ward-population
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月末。2005 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末。2005 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+      en: 'Reference date of the count (month-end in the source: end of January and end of December in 2005, then end of December of each year, and the latest date)'
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁目の行が原典の順に続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁目の行が原典の順に続く
+      en: Order of the row within that reference date (starting at 1). Each ward total row is followed, in source order, by the chome-level block area rows of that ward
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+      en: First 5 digits of the local government code of the ward (中区 (Naka Ward) 34101 to 佐伯区 (Saeki Ward) 34108)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁目
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁目
+      en: 区 (ward total) / 町丁目 (chome-level block area)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（丁目を含む。江波二本松一丁目）。区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（丁目を含む。江波二本松一丁目）。区の合計の行は NULL
+      en: Name of the chome-level block area (including chome; 江波二本松一丁目). NULL for ward total rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数。秘匿（x）は NULL
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数。秘匿（x）は NULL
+      en: Number of households. NULL for suppressed values (x)
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿（x）は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿（x）は NULL
+      en: Total of males and females (persons). NULL for suppressed values (x)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿（x）は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿（x）は NULL
+      en: Male population (persons). NULL for suppressed values (x)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿（x）は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿（x）は NULL
+      en: Female population (persons). NULL for suppressed values (x)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL。区の合計の行は 2010 年から区役所・出張所別の CSV、町丁目の行はその時点の町丁目別のファイル
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL。区の合計の行は 2010 年から区役所・出張所別の CSV、町丁目の行はその時点の町丁目別のファイル
+      en: URL of the file that contains the values of the row. For ward total rows, CSV files by ward office and branch office from 2010; for chome-level block area rows, the file by chome-level block area for that reference date

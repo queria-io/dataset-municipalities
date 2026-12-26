@@ -8,15 +8,27 @@ primary_key:
 - object_id
 columns:
 - name: question
-  title: 設問
+  title:
+    ja: 設問
+    en: Question
 - name: answer
-  title: 回答
+  title:
+    ja: 回答
+    en: Answer
 - name: age_group
-  title: 年齢層
+  title:
+    ja: 年齢層
+    en: Age bracket
 - name: selection_rate_percent
-  title: 選択率___
+  title:
+    ja: 選択率___
+    en: Selection rate
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

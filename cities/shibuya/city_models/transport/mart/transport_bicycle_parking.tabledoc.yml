@@ -8,76 +8,144 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: row_number
   title: 'No'
 - name: name
-  title: 名称
+  title:
+    ja: 名称
+    en: Name
 - name: name_kana
-  title: 名称_カナ
+  title:
+    ja: 名称_カナ
+    en: 'Name: kana'
 - name: name_en
-  title: 名称_英字
+  title:
+    ja: 名称_英字
+    en: 'Name: alphabetic'
 - name: type
-  title: 種別
+  title:
+    ja: 種別
+    en: Type
 - name: full_address
-  title: 所在地_連結表記
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
 - name: prefecture
-  title: 所在地_都道府県
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
 - name: city
-  title: 所在地_市区町村
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
 - name: street_address
-  title: 所在地_町字
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
 - name: city_block
-  title: 所在地_番地以下
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
 - name: building_name
-  title: 建物名等_方書_
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: elevation
-  title: 標高
+  title:
+    ja: 標高
+    en: Elevation
 - name: bicycle_capacity_temporary
-  title: 収容台数_自転車_一時利用
+  title:
+    ja: 収容台数_自転車_一時利用
+    en: Bicycle capacity (temporary use)
 - name: bicycle_capacity_regular
-  title: 収容台数_自転車_定期
+  title:
+    ja: 収容台数_自転車_定期
+    en: Bicycle capacity (season pass)
 - name: motorcycle_capacity_temporary
-  title: 収容台数_自動二輪_一時利用
+  title:
+    ja: 収容台数_自動二輪_一時利用
+    en: Motorcycle capacity (temporary use)
 - name: motorcycle_capacity_regular
-  title: 収容台数_自動二輪_定期
+  title:
+    ja: 収容台数_自動二輪_定期
+    en: Motorcycle capacity (season pass)
 - name: moped_capacity_temporary
-  title: 収容台数_原付_一時利用
+  title:
+    ja: 収容台数_原付_一時利用
+    en: Moped capacity (temporary use)
 - name: moped_capacity_regular
-  title: 収容台数_原付_定期
+  title:
+    ja: 収容台数_原付_定期
+    en: Moped capacity (season pass)
 - name: fee_bicycle
-  title: 利用料金_自転車
+  title:
+    ja: 利用料金_自転車
+    en: Fee for bicycles
 - name: fee_motorcycle
-  title: 利用料金_自動二輪
+  title:
+    ja: 利用料金_自動二輪
+    en: Fee for motorcycles
 - name: fee_moped
-  title: 利用料金_原付
+  title:
+    ja: 利用料金_原付
+    en: Fee for mopeds
 - name: operator
-  title: 運営会社
+  title:
+    ja: 運営会社
+    en: Operating company
 - name: phone_number
-  title: 電話番号
+  title:
+    ja: 電話番号
+    en: Phone number
 - name: open_24_hours
-  title: 終日営業有無
+  title:
+    ja: 終日営業有無
+    en: Open 24 hours
 - name: opening_time
-  title: 営業開始時間
+  title:
+    ja: 営業開始時間
+    en: Opening time
 - name: closing_time
-  title: 営業終了時間
+  title:
+    ja: 営業終了時間
+    en: Closing time
 - name: url
   title: URL
 - name: image_url
-  title: 画像URL
+  title:
+    ja: 画像URL
+    en: Image URL
 - name: image_license
-  title: 画像_ライセンス
+  title:
+    ja: 画像_ライセンス
+    en: 'Image: license'
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

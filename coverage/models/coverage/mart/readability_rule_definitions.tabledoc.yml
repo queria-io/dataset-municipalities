@@ -9,10 +9,18 @@ description:
     The rules of the Digital Agency's machine readability rules for administrative data. Each row is one rule. The names and texts are the original Japanese ones that come with harunobu (https://github.com/digital-go-jp/machine_readability_rule).
 columns:
   - name: rule_id
-    title: ルールの番号
+    title:
+      ja: ルールの番号
+      en: Rule number
   - name: level
-    title: レベル
+    title:
+      ja: レベル
+      en: Level
   - name: name
-    title: ルールの名前
+    title:
+      ja: ルールの名前
+      en: Rule name
   - name: description
-    title: ルールの本文
+    title:
+      ja: ルールの本文
+      en: Rule text

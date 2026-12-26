@@ -9,19 +9,29 @@ description:
     The first 50 rows of each table file (CSV or Excel) judged against the specification in the datasets of the prefectures and municipalities, as they were read. Each row is one row of the file, including the rows before the header and the header itself. The aligned rows are in the dataset of each item (such as municipal_aed).
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: url
-    title: 判定したファイルの URL
+    title:
+      ja: 判定したファイルの URL
+      en: URL of the assessed file
   - name: row_number
-    title: ファイルの行の番号
+    title:
+      ja: ファイルの行の番号
+      en: Row number in the file
     description:
       ja: 1 から数えます
       en: Counted from 1
   - name: cells
-    title: セルの値
+    title:
+      ja: セルの値
+      en: Cell values
     description:
       ja: 左の列から順に、読んだままの文字列
       en: The values from the leftmost column, as the strings that were read

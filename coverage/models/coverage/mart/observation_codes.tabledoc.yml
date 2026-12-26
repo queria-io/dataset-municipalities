@@ -9,18 +9,28 @@ description:
     The meaning of the codes in reason of observations, setting of preprocessing and operation of findings. Each row is one code. The labels of differences from the specification are in labels. HTTP responses and the names of exceptions are not listed.
 columns:
   - name: kind
-    title: コードの種類
+    title:
+      ja: コードの種類
+      en: Code type
     description:
       ja: reason、setting、operation のいずれか
       en: reason, setting or operation
   - name: code
-    title: コード
+    title:
+      ja: コード
+      en: Code
   - name: cause
-    title: 原因の区分
+    title:
+      ja: 原因の区分
+      en: Cause category
     description:
       ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）
       en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell)
   - name: text
-    title: 意味
+    title:
+      ja: 意味
+      en: Meaning
   - name: text_en
-    title: 意味（英語）
+    title:
+      ja: 意味（英語）
+      en: Meaning (English)

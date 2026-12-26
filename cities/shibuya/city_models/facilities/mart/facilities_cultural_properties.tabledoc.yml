@@ -8,82 +8,156 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: row_number
   title: 'No'
 - name: name
-  title: 名称
+  title:
+    ja: 名称
+    en: Name
 - name: name_kana
-  title: 名称_カナ
+  title:
+    ja: 名称_カナ
+    en: 'Name: kana'
 - name: alternate_name
-  title: 名称_通称
+  title:
+    ja: 名称_通称
+    en: 'Name: common name'
 - name: name_en
-  title: 名称_英字
+  title:
+    ja: 名称_英字
+    en: 'Name: alphabetic'
 - name: cultural_property_category
-  title: 文化財分類
+  title:
+    ja: 文化財分類
+    en: Cultural property classification
 - name: kind
-  title: 種類
+  title:
+    ja: 種類
+    en: Kind
 - name: place_name
-  title: 場所名称
+  title:
+    ja: 場所名称
+    en: Place name
 - name: address_local_government_code
-  title: 所在地_全国地方公共団体コード
+  title:
+    ja: 所在地_全国地方公共団体コード
+    en: 'Address: local government code'
 - name: full_address
-  title: 所在地_連結表記
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
 - name: prefecture
-  title: 所在地_都道府県
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
 - name: city
-  title: 所在地_市区町村
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
 - name: street_address
-  title: 所在地_町字
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
 - name: city_block
-  title: 所在地_番地以下
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
 - name: building_name
-  title: 建物名等_方書_
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: phone_number
-  title: 電話番号
+  title:
+    ja: 電話番号
+    en: Phone number
 - name: quantity
-  title: 員数_数_
+  title:
+    ja: 員数_数_
+    en: Quantity (number)
 - name: quantity_unit
-  title: 員数_単位_
+  title:
+    ja: 員数_単位_
+    en: Quantity (unit)
 - name: legal_entity_number
-  title: 法人番号
+  title:
+    ja: 法人番号
+    en: Corporate number
 - name: owner
-  title: 所有者等
+  title:
+    ja: 所有者等
+    en: Owner or other right holder
 - name: designated_on
-  title: 文化財指定日
+  title:
+    ja: 文化財指定日
+    en: Cultural property designation date
 - name: available_days
-  title: 利用可能曜日
+  title:
+    ja: 利用可能曜日
+    en: Available days of the week
 - name: start_time
-  title: 開始時間
+  title:
+    ja: 開始時間
+    en: Start time
 - name: end_time
-  title: 終了時間
+  title:
+    ja: 終了時間
+    en: End time
 - name: availability_notes
-  title: 利用可能日時特記事項
+  title:
+    ja: 利用可能日時特記事項
+    en: Special notes on available dates and times
 - name: image_url
-  title: 画像URL
+  title:
+    ja: 画像URL
+    en: Image URL
 - name: image_license
-  title: 画像_ライセンス
+  title:
+    ja: 画像_ライセンス
+    en: 'Image: license'
 - name: summary
-  title: 概要
+  title:
+    ja: 概要
+    en: Summary
 - name: summary_en
-  title: 概要_英語
+  title:
+    ja: 概要_英語
+    en: 'Summary: English'
 - name: description_text
-  title: 説明
+  title:
+    ja: 説明
+    en: Description
 - name: description_text_en
-  title: 説明_英語
+  title:
+    ja: 説明_英語
+    en: 'Description: English'
 - name: url
   title: URL
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

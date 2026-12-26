@@ -25,64 +25,142 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+      en: 5人以上 (5 or more employees) / 30人以上 (30 or more employees). 5人以上 includes establishments with 30 or more employees
   - name: industry_code
-    title: 産業符号
-    description: 原典の産業符号。TL は調査産業計、英字 1 字は大分類
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字 1 字は大分類
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major industry division
   - name: industry_name
-    title: 産業
+    title:
+      ja: 産業
+      en: Industry
   - name: employees_start
-    title: 前月末労働者数
-    description: 前月末の常用労働者数の推計（人）。年平均の行は各月の平均
+    title:
+      ja: 前月末労働者数
+      en: Employees at end of previous month
+    description:
+      ja: 前月末の常用労働者数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of regular employees at the end of the previous month (persons). Annual average rows are the average of the months
   - name: employees_start_male
-    title: 前月末労働者数（男）
-    description: 人
+    title:
+      ja: 前月末労働者数（男）
+      en: Employees at end of previous month (male)
+    description:
+      ja: 人
+      en: persons
   - name: employees_start_female
-    title: 前月末労働者数（女）
-    description: 人
+    title:
+      ja: 前月末労働者数（女）
+      en: Employees at end of previous month (female)
+    description:
+      ja: 人
+      en: persons
   - name: employees_added
-    title: 増加労働者数
-    description: 本月中に採用・転入などで増えた常用労働者数（人）。年平均の行は各月の平均
+    title:
+      ja: 増加労働者数
+      en: Employees added
+    description:
+      ja: 本月中に採用・転入などで増えた常用労働者数（人）。年平均の行は各月の平均
+      en: Number of regular employees added during the month through hiring, transfers in, etc. (persons). Annual average rows are the average of the months
   - name: employees_added_male
-    title: 増加労働者数（男）
-    description: 人
+    title:
+      ja: 増加労働者数（男）
+      en: Employees added (male)
+    description:
+      ja: 人
+      en: persons
   - name: employees_added_female
-    title: 増加労働者数（女）
-    description: 人
+    title:
+      ja: 増加労働者数（女）
+      en: Employees added (female)
+    description:
+      ja: 人
+      en: persons
   - name: employees_removed
-    title: 減少労働者数
-    description: 本月中に退職・転出などで減った常用労働者数（人）。年平均の行は各月の平均
+    title:
+      ja: 減少労働者数
+      en: Employees separated
+    description:
+      ja: 本月中に退職・転出などで減った常用労働者数（人）。年平均の行は各月の平均
+      en: Number of regular employees removed during the month through separations, transfers out, etc. (persons). Annual average rows are the average of the months
   - name: employees_removed_male
-    title: 減少労働者数（男）
-    description: 人
+    title:
+      ja: 減少労働者数（男）
+      en: Employees separated (male)
+    description:
+      ja: 人
+      en: persons
   - name: employees_removed_female
-    title: 減少労働者数（女）
-    description: 人
+    title:
+      ja: 減少労働者数（女）
+      en: Employees separated (female)
+    description:
+      ja: 人
+      en: persons
   - name: employees
-    title: 本月末労働者数
-    description: 本月末の常用労働者数の推計（人）。年平均の行は各月の平均
+    title:
+      ja: 本月末労働者数
+      en: Employees at end of current month
+    description:
+      ja: 本月末の常用労働者数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of regular employees at the end of the month (persons). Annual average rows are the average of the months
   - name: employees_male
-    title: 本月末労働者数（男）
-    description: 人
+    title:
+      ja: 本月末労働者数（男）
+      en: Employees at end of current month (male)
+    description:
+      ja: 人
+      en: persons
   - name: employees_female
-    title: 本月末労働者数（女）
-    description: 人
+    title:
+      ja: 本月末労働者数（女）
+      en: Employees at end of current month (female)
+    description:
+      ja: 人
+      en: persons
   - name: part_time_ratio
-    title: パートタイム労働者比率
-    description: 本月末の常用労働者に占めるパートタイム労働者の割合（％）
+    title:
+      ja: パートタイム労働者比率
+      en: Ratio of part-time workers
+    description:
+      ja: 本月末の常用労働者に占めるパートタイム労働者の割合（％）
+      en: Share of part-time workers among regular employees at the end of the month (％)
   - name: part_time_ratio_male
-    title: パートタイム労働者比率（男）
+    title:
+      ja: パートタイム労働者比率（男）
+      en: Ratio of part-time workers (male)
     description: ％
   - name: part_time_ratio_female
-    title: パートタイム労働者比率（女）
+    title:
+      ja: パートタイム労働者比率（女）
+      en: Ratio of part-time workers (female)
     description: ％

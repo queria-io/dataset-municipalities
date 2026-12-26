@@ -37,38 +37,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+      en: Year (Western calendar) of the reference date (`as_of_date`). Not necessarily the year of the date closest to January 1 (for 1989〜1998 it is the date at the end of September of the previous year). When the latest date is the end of September, there are two reference dates in the same year
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+      en: 'Reference date of the count (date in the source: September 30 through 1999, March 31 from 2000, plus the latest date)'
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁の行が原典の順に続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁の行が原典の順に続く
+      en: Order of the row within that reference date (starting at 1). Each ward total row is followed, in source order, by the block area rows of that ward
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+      en: First 5 digits of the local government code of the ward (門司区 (Moji Ward) 40101, 若松区 (Wakamatsu Ward) 40103, 戸畑区 (Tobata Ward) 40105, 小倉北区 (Kokurakita Ward) 40106, 小倉南区 (Kokuraminami Ward) 40107, 八幡東区 (Yahatahigashi Ward) 40108, 八幡西区 (Yahatanishi Ward) 40109)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁
+      en: 区 (ward total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+      en: Name of the block area (including chome; 旧門司一丁目). NULL for ward total rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数。1989 年 9 月末と 1990 年 9 月末の区の合計の行は NULL
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数。1989 年 9 月末と 1990 年 9 月末の区の合計の行は NULL
+      en: Number of households. NULL for ward total rows at the end of September 1989 and the end of September 1990
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL（区ごとのファイル）。1989 年 9 月末と 1990 年 9 月末の区の合計の行は「各月年齢・区・男女別」のファイル
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL（区ごとのファイル）。1989 年 9 月末と 1990 年 9 月末の区の合計の行は「各月年齢・区・男女別」のファイル
+      en: URL of the file that contains the values of the row (a file for each ward). For ward total rows at the end of September 1989 and the end of September 1990, the file of "各月年齢・区・男女別" (monthly figures by age, ward, and sex)

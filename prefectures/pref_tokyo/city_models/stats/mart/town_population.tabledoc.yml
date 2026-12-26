@@ -28,36 +28,78 @@ sources:
   - jy-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年1月1日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年1月1日）
+      en: Reference date of the count (January 1 of each year)
   - name: row_order
-    title: 行番号
-    description: その年の原典の CSV での行の順番（1 から）
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その年の原典の CSV での行の順番（1 から）
+      en: Order of the row in that year's source CSV (from 1)
   - name: city_code
-    title: 市区町村コード
-    description: 全国地方公共団体コードの上5桁。島部の集計行は 13350。原典の地域コードは年によって行とずれているので、区市町村の名前から付け直している
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 全国地方公共団体コードの上5桁。島部の集計行は 13350。原典の地域コードは年によって行とずれているので、区市町村の名前から付け直している
+      en: First 5 digits of the local government code. 13350 for island aggregate rows. The area codes in the source are misaligned with rows in some years, so codes are reassigned from the ward or municipality names
     entity: city
   - name: city_and_county
-    title: 区市町村
-    description: 行が属する区市町村。合併前の年は秋川市・五日市町・田無市・保谷市を含む
+    title:
+      ja: 区市町村
+      en: Ward or municipality
+    description:
+      ja: 行が属する区市町村。合併前の年は秋川市・五日市町・田無市・保谷市を含む
+      en: Ward or municipality the row belongs to. Years before mergers include 秋川市, 五日市町, 田無市, and 保谷市
   - name: row_type
-    title: 行の区分
-    description: 区市町村（区市町村の総数）/ 地域区分（島部の総数）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区市町村（区市町村の総数）/ 地域区分（島部の総数）/ 町丁
+      en: 区市町村 (ward or municipality total) / 地域区分 (island total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（原典のまま）。総数の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（原典のまま）。総数の行は NULL
+      en: Block area name (as in the source). NULL for total rows
   - name: household_total
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。原典が「-」の町丁は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。原典が「-」の町丁は NULL
+      en: Total of males and females (persons). NULL for block areas that are "-" in the source
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: source_url
-    title: 出典 URL
-    description: その年の第5表の CSV の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その年の第5表の CSV の URL
+      en: URL of the CSV of Table 5 for that year

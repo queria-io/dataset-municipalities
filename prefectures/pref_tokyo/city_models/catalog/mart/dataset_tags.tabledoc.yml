@@ -16,7 +16,13 @@ sources:
   - catalog
 columns:
   - name: package_id
-    title: データセットID
-    description: datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: datasets との結合キー
+      en: Join key to datasets
   - name: tag
-    title: タグ
+    title:
+      ja: タグ
+      en: Tag

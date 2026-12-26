@@ -39,22 +39,48 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: quarter
-    title: 四半期
-    description: 1 は 1〜3 月、2 は 4〜6 月、3 は 7〜9 月、4 は 10〜12 月
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: 1 は 1〜3 月、2 は 4〜6 月、3 は 7〜9 月、4 は 10〜12 月
+      en: 1 is January-March, 2 is April-June, 3 is July-September, and 4 is October-December
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: item
-    title: 区分
-    description: 原典の見出しを「／」で連結したもの。上位の区分を含む
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 原典の見出しを「／」で連結したもの。上位の区分を含む
+      en: Headings of the original source joined with "／". Includes higher-level categories
   - name: value
-    title: 人数（千人）
+    title:
+      ja: 人数（千人）
+      en: Number of persons (thousands)
   - name: report_year
-    title: 表の年
-    description: 値を取った「東京の労働力」の四半期平均の表の年
+    title:
+      ja: 表の年
+      en: Year of the table
+    description:
+      ja: 値を取った「東京の労働力」の四半期平均の表の年
+      en: Year of the quarterly average table of "東京の労働力" from which the value was taken
   - name: report_quarter
-    title: 表の四半期
-    description: 値を取った表の四半期（1〜4）
+    title:
+      ja: 表の四半期
+      en: Quarter of the table
+    description:
+      ja: 値を取った表の四半期（1〜4）
+      en: Quarter (1-4) of the table from which the value was taken

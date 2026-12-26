@@ -19,30 +19,48 @@ description:
     rows is the number of affected rows in the corrected table, without the rows removed. It is empty for settings and for replacing personal names (private_home).
 columns:
   - name: check_id
-    title: 確認の ID
+    title:
+      ja: 確認の ID
+      en: Check ID
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: observed_at
-    title: 確認日時
+    title:
+      ja: 確認日時
+      en: Date and time confirmed
   - name: is_latest
-    title: 最新の確認か
+    title:
+      ja: 最新の確認か
+      en: Whether it is the latest check
     description:
       ja: 同じ自治体と項目のうち、最も新しい確認なら true
       en: true for the newest check of the municipality and item
   - name: kind
-    title: 前処理の種類
+    title:
+      ja: 前処理の種類
+      en: Preprocessing type
     description:
       ja: setting（読み方の指定）か correction（補正）
       en: setting (how to read the file) or correction
   - name: code
-    title: 前処理のコード
+    title:
+      ja: 前処理のコード
+      en: Preprocessing code
   - name: cause
-    title: 原因の区分
+    title:
+      ja: 原因の区分
+      en: Cause category
     description:
       ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）
       en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell)
   - name: rows
-    title: 該当した行数
+    title:
+      ja: 該当した行数
+      en: Number of applicable rows

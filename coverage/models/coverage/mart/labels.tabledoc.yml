@@ -13,20 +13,32 @@ description:
     requirement is which of the four requirements of organized open data it corresponds to (unit of records, uniformity of items, common codes, and version). The stage calculation excludes version differences and national key corrections. Of the remaining differences, common-code differences separate stages 2 and 3. Other differences place the file at stage 1.
 columns:
   - name: label
-    title: ラベルのコード
+    title:
+      ja: ラベルのコード
+      en: Label code
   - name: text
-    title: 文言
+    title:
+      ja: 文言
+      en: Message
   - name: fix
-    title: 直し方
+    title:
+      ja: 直し方
+      en: How to fix
     description:
       ja: 自治体がファイルをどう直せばこの違いが無くなるか。{column} には列名が入ります
       en: How the municipality can change the file so that the difference goes away. {column} is filled with the column name
   - name: fixable
-    title: Queria が直せるか
+    title:
+      ja: Queria が直せるか
+      en: Whether Queria can fix it
   - name: requirement
-    title: 4 要件のどれか
+    title:
+      ja: 4 要件のどれか
+      en: Which of the 4 requirements
   - name: effect
-    title: 状況への効き方
+    title:
+      ja: 状況への効き方
+      en: Effect on the status
     description:
       ja: document は非構造化、different は必須項目不足、aligned は表記の相違にします。unread は Queria が中身を読んでいないので、取得前にして目印に出します。flag は状況を変えずに目印に出し、none は目印にも出しません
       en: document makes the status published as a document, different published as a table with different columns, and aligned published as a table usable once aligned. unread means Queria did not read the content, so the status is listed in a catalog and the label is shown as a mark. flag is shown as a mark without changing the status, and none is not shown

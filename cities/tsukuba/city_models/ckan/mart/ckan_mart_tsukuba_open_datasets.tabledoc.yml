@@ -10,35 +10,65 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/m009_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: dataset_id
     title: 'NO'
-    description: 元データでは空欄
+    description:
+      ja: 元データでは空欄
+      en: Blank in the source data
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: title
-    title: データ名称
+    title:
+      ja: データ名称
+      en: Data name
   - name: description
-    title: データ概要
+    title:
+      ja: データ概要
+      en: Data overview
   - name: file_format
-    title: データ形式
+    title:
+      ja: データ形式
+      en: Data format
   - name: category
-    title: 分類
+    title:
+      ja: 分類
+      en: Classification
     dimension: categorical
   - name: update_frequency
-    title: 更新頻度
+    title:
+      ja: 更新頻度
+      en: Update frequency
   - name: dataset_url
-    title: データセットの URL
+    title:
+      ja: データセットの URL
+      en: Dataset URL
   - name: api_available
-    title: API対応有無
+    title:
+      ja: API対応有無
+      en: API support
   - name: license
-    title: ライセンス
+    title:
+      ja: ライセンス
+      en: License
   - name: published_date
-    title: 登録日
+    title:
+      ja: 登録日
+      en: Registration date
   - name: last_modified_date
-    title: 最終更新日
+    title:
+      ja: 最終更新日
+      en: Last update date
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks

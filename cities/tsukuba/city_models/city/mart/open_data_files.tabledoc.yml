@@ -15,18 +15,38 @@ description:
     - Files that could not be retrieved have an empty source_sha256 and the reason in error
 columns:
   - name: page_url
-    title: 掲載ページの URL
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
   - name: file_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: link_text
-    title: リンクの文字
-    description: "ページのリンクの文字（例「表題 (Excelファイル: 19.2KB)」）"
+    title:
+      ja: リンクの文字
+      en: Link text
+    description:
+      ja: "ページのリンクの文字（例「表題 (Excelファイル: 19.2KB)」）"
+      en: 'Link text on the page (e.g., "表題 (Excelファイル: 19.2KB)" (title (Excel file: 19.2KB)))'
   - name: file_format
-    title: 形式
-    description: ファイルの URL の拡張子（小文字）
+    title:
+      ja: 形式
+      en: Format
+    description:
+      ja: ファイルの URL の拡張子（小文字）
+      en: Extension in the file URL (lowercase)
   - name: source_sha256
-    title: ファイルの SHA-256
-    description: source_files の sha256
+    title:
+      ja: ファイルの SHA-256
+      en: File SHA-256
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: error
-    title: 取得の失敗
-    description: 取得できなかったときの理由
+    title:
+      ja: 取得の失敗
+      en: Retrieval failure
+    description:
+      ja: 取得できなかったときの理由
+      en: Reason when it could not be obtained

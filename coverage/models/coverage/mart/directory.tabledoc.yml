@@ -7,31 +7,59 @@ description:
   en: Lists where every Japanese local government publishes its open data and its registration details in the Digital Agency directory.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: name
-    title: 自治体名
+    title:
+      ja: 自治体名
+      en: Local government name
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: level
-    title: 自治体の種類
+    title:
+      ja: 自治体の種類
+      en: Type of local government
   - name: registered_name
-    title: 一覧に登録された名称
+    title:
+      ja: 一覧に登録された名称
+      en: Name registered in the list
   - name: portal_page_url
-    title: 一覧に登録されたオープンデータの案内ページ
+    title:
+      ja: 一覧に登録されたオープンデータの案内ページ
+      en: Open data guide page registered in the list
   - name: sites
-    title: オープンデータの掲載サイト
+    title:
+      ja: オープンデータの掲載サイト
+      en: Open data publication sites
   - name: api
-    title: APIの有無に関する登録
+    title:
+      ja: APIの有無に関する登録
+      en: Registration on API availability
   - name: license
-    title: 利用条件に関する登録
+    title:
+      ja: 利用条件に関する登録
+      en: Registration on terms of use
   - name: first_registered_at
-    title: 取組開始日
+    title:
+      ja: 取組開始日
+      en: Start date of the initiative
   - name: updated_at
-    title: 一覧の登録情報の最終更新日
+    title:
+      ja: 一覧の登録情報の最終更新日
+      en: Last update date of the registered information in the list
   - name: categories
-    title: 公開データの分類に関する登録
+    title:
+      ja: 公開データの分類に関する登録
+      en: Registration on categories of published data
   - name: dead_site_count
-    title: 到達できなかった登録URLの数
+    title:
+      ja: 到達できなかった登録URLの数
+      en: Number of registered URLs that could not be reached
   - name: listed
-    title: デジタル庁の一覧に登録されているか
+    title:
+      ja: デジタル庁の一覧に登録されているか
+      en: Whether listed in the Digital Agency list

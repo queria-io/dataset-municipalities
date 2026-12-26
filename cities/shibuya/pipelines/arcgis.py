@@ -244,7 +244,16 @@ from {{{{ ref('stg_{schema}_{table}') }}}}
 """
 
 
+def titles_en() -> dict:
+    return yaml.safe_load((HERE / "arcgis_titles_en.yml").read_text())
+
+
+def title(source: str, titles: dict) -> str | dict:
+    return {"ja": source, "en": titles[source]} if source in titles else source
+
+
 def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
+    titles = titles_en()
     items = spec["items"]
     key = ["arcgis_item_id", "object_id"] if len(items) > 1 else ["object_id"]
     return {
@@ -256,11 +265,12 @@ def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
         "sources": ["arcgis"],
         "primary_key": key if any(c["name"] == "object_id" for c in columns) else None,
         "columns": [
-            {"name": c["name"], "title": "形" if c["name"] == "geometry" else c["source"]}
+            {"name": c["name"], "title": {"ja": "形", "en": "Shape"} if c["name"] == "geometry" else title(c["source"], titles)}
             | ({"entity": "city"} if c["name"] == "local_government_code" else {})
             for c in columns
-        ] + [{"name": "arcgis_item_id", "title": "ArcGIS のアイテム ID",
-              "description": "https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ"}],
+        ] + [{"name": "arcgis_item_id", "title": {"ja": "ArcGIS のアイテム ID", "en": "ArcGIS item ID"},
+              "description": {"ja": "https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ",
+                              "en": "https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer"}}],
     }
 
 

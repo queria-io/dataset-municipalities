@@ -7,15 +7,29 @@ description:
   en: Issues found in the content of crawled pages. Each row records one issue, with the page URL and the text where the issue was found.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: page_url
-    title: ページの URL
+    title:
+      ja: ページの URL
+      en: Page URL
   - name: problem
-    title: 問題の種類
-    description: date_not_on_calendar（「更新日」「提出期限」などの日付が暦に無い。13 月や 2 月 30 日など）
+    title:
+      ja: 問題の種類
+      en: Problem type
+    description:
+      ja: date_not_on_calendar（「更新日」「提出期限」などの日付が暦に無い。13 月や 2 月 30 日など）
+      en: date_not_on_calendar (a date such as "更新日" (update date) or "提出期限" (submission deadline) does not exist on the calendar, such as month 13 or February 30)
   - name: value
-    title: ページの記載
-    description: 問題の箇所の文字列をそのまま入れています。
+    title:
+      ja: ページの記載
+      en: Text on the page
+    description:
+      ja: 問題の箇所の文字列をそのまま入れています。
+      en: The string at the problem location, as is
   - name: crawled_at
-    title: 巡回した日
+    title:
+      ja: 巡回した日
+      en: Crawl date

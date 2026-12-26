@@ -8,4 +8,6 @@ description:
 hidden: true
 columns:
   - name: snapshot
-    title: 集計のJSON
+    title:
+      ja: 集計のJSON
+      en: JSON of aggregates

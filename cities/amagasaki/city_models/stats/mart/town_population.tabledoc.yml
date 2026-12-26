@@ -36,38 +36,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: 集計時点（`as_of_date`）の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点（`as_of_date`）の年（西暦）
+      en: Year (Western calendar) of the reference date (`as_of_date`)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の日付。毎年 3 月 31 日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の日付。毎年 3 月 31 日）
+      en: Reference date of the count (date in the source; March 31 of each year)
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）。全市の合計の行の次に、地区の合計の行とその地区の町丁の行が原典の順に続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）。全市の合計の行の次に、地区の合計の行とその地区の町丁の行が原典の順に続く
+      en: Order of the row within that reference date (starting at 1). The citywide total row is followed, in source order, by each district total row and the block area rows of that district
   - name: city_code
-    title: 市区町村コード
-    description: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+      en: First 5 digits of the local government code of Amagasaki City (28202). Same in all rows
   - name: city_and_county
-    title: 市区町村名
-    description: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+      en: 尼崎市 (Amagasaki City). Same in all rows (districts are not administrative wards, so district names are held in `street_address`)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+      en: 市 (citywide total) / 地区 (district total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目を含む。東本町1丁目）。複数の地区に出る町丁は「（立花地区）」のように地区の名前を付ける。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。東本町1丁目）。複数の地区に出る町丁は「（立花地区）」のように地区の名前を付ける。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+      en: Name of the block area (including chome; 東本町1丁目). Block areas that appear in more than one district carry the district name, as in "（立花地区）". District total rows have the district name (中央地区), and the citywide total row is NULL
   - name: household_total
-    title: 世帯数
-    description: 世帯数。秘匿された町丁は NULL
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数。秘匿された町丁は NULL
+      en: Number of households. NULL for suppressed block areas
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿された町丁は NULL
+      en: Total of males and females (persons). NULL for suppressed block areas
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿された町丁は NULL
+      en: Male population (persons). NULL for suppressed block areas
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿された町丁は NULL
+      en: Female population (persons). NULL for suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL（時点ごとの Excel）
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL（時点ごとの Excel）
+      en: URL of the file that contains the values of the row (an Excel file for each reference date)

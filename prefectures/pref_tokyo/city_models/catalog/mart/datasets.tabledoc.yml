@@ -16,38 +16,82 @@ sources:
   - catalog
 columns:
   - name: package_id
-    title: データセットID
-    description: CKAN の内部 UUID。resources などとの結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: CKAN の内部 UUID。resources などとの結合キー
+      en: Internal CKAN UUID. Join key to resources and other tables
   - name: dataset_code
-    title: データセットコード
-    description: カタログ上の識別名（例 t132071d3100000006）。先頭が組織コード
+    title:
+      ja: データセットコード
+      en: Dataset code
+    description:
+      ja: カタログ上の識別名（例 t132071d3100000006）。先頭が組織コード
+      en: Identifier name in the catalog (e.g., t132071d3100000006). Begins with the organization code
   - name: title
-    title: タイトル
+    title:
+      ja: タイトル
+      en: Title
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: organization_code
-    title: 提供組織コード
-    description: organizations との結合キー（例 t000003 = 東京都総務局）
+    title:
+      ja: 提供組織コード
+      en: Providing organization code
+    description:
+      ja: organizations との結合キー（例 t000003 = 東京都総務局）
+      en: Join key to organizations (e.g., t000003 = Bureau of General Affairs, Tokyo Metropolitan Government)
   - name: organization_title
-    title: 提供組織名
+    title:
+      ja: 提供組織名
+      en: Providing organization name
   - name: license_id
-    title: ライセンスID
-    description: ほぼ全件が CC-BY-4.0
+    title:
+      ja: ライセンスID
+      en: License ID
+    description:
+      ja: ほぼ全件が CC-BY-4.0
+      en: CC-BY-4.0 for almost all records
   - name: license_title
-    title: ライセンス名
+    title:
+      ja: ライセンス名
+      en: License name
   - name: maintainer
-    title: 管理者
-    description: データを管理する部署名
+    title:
+      ja: 管理者
+      en: Maintainer
+    description:
+      ja: データを管理する部署名
+      en: Name of the department that manages the data
   - name: update_frequency
-    title: 更新頻度
-    description: 元データの自由記述（「年１回」「随時」「月次」等。未記載は NULL）
+    title:
+      ja: 更新頻度
+      en: Update frequency
+    description:
+      ja: 元データの自由記述（「年１回」「随時」「月次」等。未記載は NULL）
+      en: Free text from the source data ("年１回" (once a year), "随時" (as needed), "月次" (monthly), etc. NULL if not stated)
   - name: num_resources
-    title: リソース数
+    title:
+      ja: リソース数
+      en: Number of resources
   - name: metadata_created
-    title: メタデータ作成日時
+    title:
+      ja: メタデータ作成日時
+      en: Metadata creation date and time
   - name: metadata_modified
-    title: メタデータ更新日時
-    description: データセットの更新検知に使える最終更新日時
+    title:
+      ja: メタデータ更新日時
+      en: Metadata modification date and time
+    description:
+      ja: データセットの更新検知に使える最終更新日時
+      en: Last modification date and time, usable for detecting dataset updates
   - name: portal_url
-    title: ポータルURL
-    description: カタログサイトのデータセットページ URL
+    title:
+      ja: ポータルURL
+      en: Portal URL
+    description:
+      ja: カタログサイトのデータセットページ URL
+      en: URL of the dataset page on the catalog site

@@ -32,38 +32,84 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年1月1日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年1月1日）
+      en: Reference date of the count (January 1 of each year)
   - name: row_order
-    title: 行番号
-    description: その年の原典での行の順番（1 から）。区の合計の行の次に、学区の合計の行、その学区の町丁目の行と、町丁目の直後にその下の丁目・字の行が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その年の原典での行の順番（1 から）。区の合計の行の次に、学区の合計の行、その学区の町丁目の行と、町丁目の直後にその下の丁目・字の行が続く
+      en: Order of the row in the source for that year (starting at 1). Each ward total row is followed by each school district total row and the chome-level block area rows of that school district, with the rows of the chome and aza under a chome-level block area following immediately after it
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（千種区 23101 から天白区 23116）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（千種区 23101 から天白区 23116）
+      en: First 5 digits of the local government code of the ward (千種区 (Chikusa Ward) 23101 to 天白区 (Tenpaku Ward) 23116)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 学区（学区の合計）/ 町丁目 / 丁目・字（町丁目の下の丁目・字・下記以外の行）
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 学区（学区の合計）/ 町丁目 / 丁目・字（町丁目の下の丁目・字・下記以外の行）
+      en: 区 (ward total) / 学区 (school district total) / 町丁目 (chome-level block area) / 丁目・字 (rows for chome, aza, and 下記以外 (other than those listed below) under a chome-level block area)
   - name: school_district
-    title: 学区
-    description: 行が属する学区の名前。区の合計の行は NULL
+    title:
+      ja: 学区
+      en: School district
+    description:
+      ja: 行が属する学区の名前。区の合計の行は NULL
+      en: Name of the school district to which the row belongs. NULL for ward total rows
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（原典のまま）。丁目・字の行は親の町丁目の名前に子の名前をつなげた値（南ケ丘１丁目、鍋屋上野町字東脇、赤塚町下記以外）。区・学区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（原典のまま）。丁目・字の行は親の町丁目の名前に子の名前をつなげた値（南ケ丘１丁目、鍋屋上野町字東脇、赤塚町下記以外）。区・学区の合計の行は NULL
+      en: Name of the chome-level block area (as in the source). For 丁目・字 rows, the name of the parent chome-level block area joined with the child name (南ケ丘１丁目, 鍋屋上野町字東脇, 赤塚町下記以外). NULL for ward and school district total rows
   - name: household_total
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。公簿人口
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。公簿人口
+      en: Total of males and females (persons). Registered population (公簿人口)
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: source_url
-    title: 出典 URL
-    description: その年の1月1日現在の Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その年の1月1日現在の Excel の URL
+      en: URL of the Excel file as of January 1 of that year

@@ -24,62 +24,122 @@ sources:
     url: https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの No.。テーブル内で一意
+    description:
+      ja: 元データの No.。テーブル内で一意
+      en: No. in the source data. Unique within the table
   - name: name
-    title: 事業所名
+    title:
+      ja: 事業所名
+      en: Establishment name
   - name: service_code
-    title: サービスコード
+    title:
+      ja: サービスコード
+      en: Service code
     dimension: categorical
   - name: service_type
-    title: サービス種類
+    title:
+      ja: サービス種類
+      en: Service type
     dimension: categorical
   - name: full_address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: fax_number
-    title: FAX番号
+    title:
+      ja: FAX番号
+      en: FAX number
   - name: corporate_name
-    title: 法人名
+    title:
+      ja: 法人名
+      en: Corporation name
   - name: business_number
-    title: 介護保険事業所番号
-    description: 10桁。元データで先頭の 0 が落ちている番号は 0 を補っている
+    title:
+      ja: 介護保険事業所番号
+      en: Long-term care insurance establishment number
+    description:
+      ja: 10桁。元データで先頭の 0 が落ちている番号は 0 を補っている
+      en: 10 digits. Numbers whose leading 0 was dropped in the source data are padded with 0
   - name: capacity
-    title: 定員
+    title:
+      ja: 定員
+      en: Capacity
   - name: has_preventive_care
-    title: 介護予防
-    description: 元データで 〇 の行が true
+    title:
+      ja: 介護予防
+      en: Long-term care prevention
+    description:
+      ja: 元データで 〇 の行が true
+      en: true for rows marked "〇" in the source data
   - name: has_comprehensive_service
-    title: 総合事業
-    description: 元データで 〇 の行が true
+    title:
+      ja: 総合事業
+      en: Comprehensive service
+    description:
+      ja: 元データで 〇 の行が true
+      en: true for rows marked "〇" in the source data
   - name: service_area
-    title: 圏域
+    title:
+      ja: 圏域
+      en: Area (sphere)
   - name: designated_date
-    title: 指定年月日
+    title:
+      ja: 指定年月日
+      en: Designation date
   - name: deemed_category
-    title: みなし区分
+    title:
+      ja: みなし区分
+      en: Deemed classification
     dimension: categorical
   - name: latitude
-    title: 緯度
-    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+      en: Not in the city's list. Obtained from the location with the Queria geocoder (https://geocoder.queria.io)
   - name: longitude
-    title: 経度
-    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+      en: Not in the city's list. Obtained from the location with the Queria geocoder (https://geocoder.queria.io)
   - name: geocoding_level
-    title: 緯度経度の細かさ
-    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    title:
+      ja: 緯度経度の細かさ
+      en: Granularity of latitude and longitude
+    description:
+      ja: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+      en: What the latitude and longitude represent. parcel is the lot number, rsdtdsp_blk is the residence indication block, parcel_parent is the parent lot number, machiaza and machiaza_detail are the town block, city is the representative point of the city (the address could not be matched)
     dimension: categorical
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を作ったファイル。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を作ったファイル。source_files の sha256 に当たります
+      en: File that produced this row. Corresponds to sha256 in source_files

@@ -9,8 +9,14 @@ description:
     The items of the Standard Open Dataset for Local Governments that are checked. Each row is one item.
 columns:
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: ods_no
-    title: デジタル庁の一覧での番号
+    title:
+      ja: デジタル庁の一覧での番号
+      en: Number in the Digital Agency list
   - name: name
-    title: 項目名
+    title:
+      ja: 項目名
+      en: Item name

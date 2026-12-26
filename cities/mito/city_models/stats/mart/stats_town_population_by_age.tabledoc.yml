@@ -30,44 +30,100 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）
+      en: Year (Western calendar) of as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（月の 1 日）。各年の 1 月 1 日に最も近い時点と、最新の時点
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（月の 1 日）。各年の 1 月 1 日に最も近い時点と、最新の時点
+      en: Reference date of the count (day 1 of a month). The date closest to January 1 of each year, and the latest date
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）。全市の行が 1、町丁は原典の順。同じ町丁の総数と年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）。全市の行が 1、町丁は原典の順。同じ町丁の総数と年齢の行は同じ番号
+      en: Order of the row within that reference date (starting at 1). The citywide row is 1, and block areas are in source order. The 総数 and age rows of the same block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 水戸市の全国地方公共団体コードの上5桁（08201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 水戸市の全国地方公共団体コードの上5桁（08201）
+      en: First 5 digits of the local government code of Mito City (08201)
   - name: city_and_county
-    title: 市区町村
-    description: 水戸市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 水戸市
+      en: 水戸市 (Mito City)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 町丁
+      en: 市 (citywide total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前。全市の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前。全市の行は NULL
+      en: Name of the block area. NULL for citywide rows
   - name: age_group
-    title: 年齢
-    description: 総数 / 0歳 から 99歳 / 100歳以上
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 総数 / 0歳 から 99歳 / 100歳以上
+      en: 総数 (total) / 0歳 to 99歳 / 100歳以上 (100 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と 100歳以上 は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と 100歳以上 は NULL
+      en: Upper age limit (years of age). NULL for 総数 and 100歳以上
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: source_url
-    title: 出典 URL
-    description: その行の人口を載せている Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の人口を載せている Excel の URL
+      en: URL of the Excel file that contains the population of the row

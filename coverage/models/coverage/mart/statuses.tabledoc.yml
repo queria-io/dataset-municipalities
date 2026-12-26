@@ -13,19 +13,33 @@ description:
     A status is decided from the result of comparing the published file with the specification in the municipality's dataset (the labels of differences) and from the dataset titles found in the catalog survey. It is not decided from the rows after Queria fixed them. How a label decides the status is in effect of labels.
 columns:
   - name: status
-    title: 状況のコード
+    title:
+      ja: 状況のコード
+      en: Status code
   - name: position
-    title: 順番
+    title:
+      ja: 順番
+      en: Sequence
   - name: axis
-    title: 軸
+    title:
+      ja: 軸
+      en: Axis
     description:
       ja: readability（機械判読性）か standard（標準への準拠）
       en: readability (how it is published and whether a machine can read it) or standard (fit to the standard)
   - name: text
-    title: 文言
+    title:
+      ja: 文言
+      en: Message
   - name: text_en
-    title: 文言（英語）
+    title:
+      ja: 文言（英語）
+      en: Wording (English)
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: description_en
-    title: 説明（英語）
+    title:
+      ja: 説明（英語）
+      en: Description (English)

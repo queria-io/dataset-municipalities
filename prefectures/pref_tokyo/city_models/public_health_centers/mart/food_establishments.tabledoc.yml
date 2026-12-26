@@ -26,50 +26,108 @@ sources:
   - shokuhineigyokyokadaicho
 columns:
   - name: source_as_of
-    title: 台帳の時点
-    description: 配布ページが示す「○年○月○日現在」
+    title:
+      ja: 台帳の時点
+      en: Register as of date
+    description:
+      ja: 配布ページが示す「○年○月○日現在」
+      en: The "as of" date ("○年○月○日現在") shown on the distribution page
   - name: permit_type
-    title: 区分
-    description: 許可 または 届出。食品衛生法の改正で、2021年6月以降に届出だけで足りる業種がある
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 許可 または 届出。食品衛生法の改正で、2021年6月以降に届出だけで足りる業種がある
+      en: 許可 (permit) or 届出 (notification). Under the amendment of the Food Sanitation Act, from June 2021 there are business types for which a notification alone is sufficient
   - name: name
-    title: 屋号
+    title:
+      ja: 屋号
+      en: Trade name
   - name: address
-    title: 営業所所在地
+    title:
+      ja: 営業所所在地
+      en: Business premises address
   - name: business_type
-    title: 営業の種類
-    description: 飲食店営業(一般飲食店)・菓子製造業(パン製造業) のように、業種と細分を括弧で併記する
+    title:
+      ja: 営業の種類
+      en: Type of business
+    description:
+      ja: 飲食店営業(一般飲食店)・菓子製造業(パン製造業) のように、業種と細分を括弧で併記する
+      en: Business type with its subdivision in parentheses, as in 飲食店営業(一般飲食店) or 菓子製造業(パン製造業)
   - name: application_type
-    title: 申請区分
-    description: 新規 / 継続 など。届出の行は空
+    title:
+      ja: 申請区分
+      en: Application category
+    description:
+      ja: 新規 / 継続 など。届出の行は空
+      en: 新規 (new) / 継続 (renewal), etc. Empty for notification rows
   - name: phone_number
-    title: 営業所電話番号
+    title:
+      ja: 営業所電話番号
+      en: Business premises phone number
   - name: permit_date
-    title: 許可日
-    description: 許可は初回許可日、届出は届出年月日
+    title:
+      ja: 許可日
+      en: Permit date
+    description:
+      ja: 許可は初回許可日、届出は届出年月日
+      en: First permit date for permits, and notification date for notifications
   - name: operator_name
-    title: 営業者氏名
+    title:
+      ja: 営業者氏名
+      en: Business operator name
   - name: operator_address
-    title: 営業者住所
+    title:
+      ja: 営業者住所
+      en: Business operator address
   - name: operator_phone_number
-    title: 営業者電話番号
+    title:
+      ja: 営業者電話番号
+      en: Business operator phone number
   - name: representative_name
-    title: 法人代表者氏名
+    title:
+      ja: 法人代表者氏名
+      en: Corporate representative name
   - name: city_code
-    title: 市区町村コード
-    description: 所在地から求めた 5 桁の市区町村コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 所在地から求めた 5 桁の市区町村コード
+      en: 5-digit Municipality code derived from the address
     entity: city
   - name: geo_latitude
-    title: 緯度
-    description: 所在地から求めた十進度（JGD2011）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 所在地から求めた十進度（JGD2011）
+      en: Decimal degrees derived from the address (JGD2011)
   - name: geo_longitude
-    title: 経度
-    description: 所在地から求めた十進度（JGD2011）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 所在地から求めた十進度（JGD2011）
+      en: Decimal degrees derived from the address (JGD2011)
   - name: geo_source
-    title: 座標の由来
-    description: abr（所在地から求めた）または空
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: abr（所在地から求めた）または空
+      en: abr (derived from the address) or empty
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_lat / geo_lon の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_lat / geo_lon の POINT。座標が無い行は NULL
+      en: POINT of geo_lat / geo_lon. NULL for rows without coordinates

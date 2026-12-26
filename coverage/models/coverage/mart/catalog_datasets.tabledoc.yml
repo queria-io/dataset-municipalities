@@ -7,16 +7,30 @@ description:
   en: The datasets local governments list in their catalogues, whether or not they are standard open datasets. Each row is one dataset. For a local government that publishes files on its website without a catalogue, each file on the open data page is one dataset, and so is each page linked from it that is about open data or has CSV or Excel files. A local government that lists the same data on several websites has rows for each of them (see host). A local government with no rows was not read or has no known catalogue.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: title
-    title: データセット名
+    title:
+      ja: データセット名
+      en: Dataset name
   - name: page_url
-    title: カタログのデータセットのページ
+    title:
+      ja: カタログのデータセットのページ
+      en: Dataset page in the catalog
   - name: formats
-    title: ファイル形式
-    description: データセットに付いているファイルの形式（CSV、PDF など）の一覧です。
+    title:
+      ja: ファイル形式
+      en: File format
+    description:
+      ja: データセットに付いているファイルの形式（CSV、PDF など）の一覧です。
+      en: List of the formats of the files attached to the dataset (CSV, PDF, etc.)
   - name: modified
-    title: カタログ上の更新日
+    title:
+      ja: カタログ上の更新日
+      en: Update date in the catalog
   - name: host
-    title: カタログのホスト名
+    title:
+      ja: カタログのホスト名
+      en: Catalog hostname

@@ -23,50 +23,114 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+      en: 5〜29人 (5-29 employees) / 30〜99人 (30-99) / 100〜499人 (100-499) / 500人以上 (500 or more). The classes do not overlap
   - name: days_worked
-    title: 出勤日数
-    description: 1 人平均の月間出勤日数（日）。1 時間でも就業すれば 1 日
+    title:
+      ja: 出勤日数
+      en: Days worked
+    description:
+      ja: 1 人平均の月間出勤日数（日）。1 時間でも就業すれば 1 日
+      en: Average monthly days worked per person (days). Working even 1 hour counts as 1 day
   - name: days_worked_male
-    title: 出勤日数（男）
-    description: 日
+    title:
+      ja: 出勤日数（男）
+      en: Days worked (male)
+    description:
+      ja: 日
+      en: Days
   - name: days_worked_female
-    title: 出勤日数（女）
-    description: 日
+    title:
+      ja: 出勤日数（女）
+      en: Days worked (female)
+    description:
+      ja: 日
+      en: Days
   - name: total_hours
-    title: 総実労働時間
-    description: 常用労働者1人平均の月間総実労働時間（時間）。所定内労働時間と所定外労働時間の合計
+    title:
+      ja: 総実労働時間
+      en: Total hours worked
+    description:
+      ja: 常用労働者1人平均の月間総実労働時間（時間）。所定内労働時間と所定外労働時間の合計
+      en: Average monthly total actual hours worked per regular employee (hours). Sum of scheduled hours worked and non-scheduled hours worked
   - name: total_hours_male
-    title: 総実労働時間（男）
-    description: 時間
+    title:
+      ja: 総実労働時間（男）
+      en: Total hours worked (male)
+    description:
+      ja: 時間
+      en: Time
   - name: total_hours_female
-    title: 総実労働時間（女）
-    description: 時間
+    title:
+      ja: 総実労働時間（女）
+      en: Total hours worked (female)
+    description:
+      ja: 時間
+      en: Time
   - name: scheduled_hours
-    title: 所定内労働時間
-    description: 事業所の就業規則で定められた正規の始業時刻と終業時刻の間の実労働時間（時間）
+    title:
+      ja: 所定内労働時間
+      en: Scheduled hours worked
+    description:
+      ja: 事業所の就業規則で定められた正規の始業時刻と終業時刻の間の実労働時間（時間）
+      en: Actual hours worked between the regular starting and closing times set by the establishment's work rules (hours)
   - name: scheduled_hours_male
-    title: 所定内労働時間（男）
-    description: 時間
+    title:
+      ja: 所定内労働時間（男）
+      en: Scheduled hours worked (male)
+    description:
+      ja: 時間
+      en: Time
   - name: scheduled_hours_female
-    title: 所定内労働時間（女）
-    description: 時間
+    title:
+      ja: 所定内労働時間（女）
+      en: Scheduled hours worked (female)
+    description:
+      ja: 時間
+      en: Time
   - name: overtime_hours
-    title: 所定外労働時間
-    description: 早出・残業・臨時の呼出・休日出勤などの実労働時間（時間）
+    title:
+      ja: 所定外労働時間
+      en: Non-scheduled hours worked
+    description:
+      ja: 早出・残業・臨時の呼出・休日出勤などの実労働時間（時間）
+      en: Actual hours worked in early arrival, overtime, temporary call-outs, holiday work, etc. (hours)
   - name: overtime_hours_male
-    title: 所定外労働時間（男）
-    description: 時間
+    title:
+      ja: 所定外労働時間（男）
+      en: Non-scheduled hours worked (male)
+    description:
+      ja: 時間
+      en: Time
   - name: overtime_hours_female
-    title: 所定外労働時間（女）
-    description: 時間
+    title:
+      ja: 所定外労働時間（女）
+      en: Non-scheduled hours worked (female)
+    description:
+      ja: 時間
+      en: Time
