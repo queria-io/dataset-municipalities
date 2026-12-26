@@ -12,8 +12,8 @@ The rows and their files are saved together. After every NOTICE_FILES_SAVE_FILES
 rows fetched so far are committed with their files and pushed to the apply branch, so a build that fails
 later does not ask the websites for them again. sha256 of _source.files is declared an asset column: fdl
 push refuses rows whose files are not in the dataset. When the cloned version does not declare it, its
-rows were pushed without their files: those not in the published files.files are dropped and their
-governments are asked again.
+rows were pushed without their files: those not in the published files.files are deleted before anything
+is asked for, and their governments are asked again. One row without its file would make every push fail.
 
 A run stops asking after NOTICE_FILES_MAX_MINUTES and leaves the remaining governments for the next run.
 NOTICES_CODES (space separated local government codes) limits the run, for a local trial.
@@ -95,6 +95,37 @@ def published(con) -> set[tuple[str, str]]:
         return set()
 
 
+def drop_rows_without_files(con, rows: dict[str, list[dict]], with_file: set[tuple[str, str]]) -> dict[str, list[dict]]:
+    """Delete the rows whose files are not in the dataset and return the rows left, by local government code.
+
+    The version of their governments is cleared, so that they are asked again, in the next run too when
+    they do not answer in this one."""
+    left = {code: [r for r in group if (r["url"], r["sha256"]) in with_file] for code, group in rows.items()}
+    units = {code: group for code, group in left.items() if len(group) < len(rows[code])}
+    if not units:
+        return left
+    lost = [(code, r["url"], r["sha256"]) for code in units for r in rows[code] if (r["url"], r["sha256"]) not in with_file]
+    con.execute("BEGIN")
+    try:
+        con.execute(
+            f"DELETE FROM {TABLE} USING (SELECT unnest(?::VARCHAR[]) AS code, unnest(?::VARCHAR[]) AS url, "
+            "unnest(?::VARCHAR[]) AS sha256) l "
+            "WHERE local_government_code = l.code AND files.url = l.url AND files.sha256 = l.sha256",
+            [list(column) for column in zip(*lost)],
+        )
+        con.execute(
+            f"UPDATE {CATALOG}._source._units SET version = NULL, rows = l.rows "
+            "FROM (SELECT unnest(?::VARCHAR[]) AS unit, unnest(?::BIGINT[]) AS rows) l WHERE _units.unit = l.unit",
+            [list(units), [len(group) for group in units.values()]],
+        )
+        con.execute("COMMIT")
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    log.info("deleted %d rows of %d governments with no file in the dataset: they are asked again", len(lost), len(units))
+    return left
+
+
 def exists(con) -> bool:
     try:
         con.execute(f"SELECT 1 FROM {TABLE} LIMIT 0")
@@ -163,17 +194,12 @@ def main() -> None:
     month = date.today().isoformat()[:7]
     trusted = pushed_with_files()
     with working_catalog(CATALOG) as con:
-        rows = kept(con)
-        with_file = None if trusted else published(con)
-    previous = {code: [r for r in group if with_file is None or (r["url"], r["sha256"]) in with_file]
-                for code, group in rows.items()}
-    without_file = {code for code, group in rows.items() if len(previous[code]) < len(group)}
-    if without_file:
-        log.info("%d governments have rows in _source.files with no file in the dataset: they are asked again",
-                 len(without_file))
+        previous = kept(con)
+        if not trusted:
+            previous = drop_rows_without_files(con, previous, published(con))
     # Governments with fewer files first: ingest takes the results in this order, so one with
     # thousands of files at the head would hold back the others
-    units = {code: None if code in without_file else version([f["url"] for f in wanted_files], month)
+    units = {code: version([f["url"] for f in wanted_files], month)
              for code, wanted_files in sorted(files.items(), key=lambda item: len(item[1]))}
 
     def fetch(code: str, out: Path) -> None:
@@ -191,7 +217,7 @@ def main() -> None:
         with working_catalog(CATALOG) as con:
             # ingest saves rows only, without their files, so its saves are off; failures are counted over all batches
             result = ingest(TABLE, batch, fetch, max_minutes=minutes, workers=WORKERS, save_minutes=None,
-                            max_failed=1, min_rows=0 if without_file else 0.5, con=con)
+                            max_failed=1, con=con)
             has_rows = exists(con)
         loaded, failed, remaining = loaded + result.loaded, failed + result.failed, remaining + result.remaining
         if len(failed) > MAX_FAILED * len(units):

@@ -1,5 +1,6 @@
 import http.server
 import importlib.util
+import shutil
 import threading
 from pathlib import Path
 
@@ -118,15 +119,52 @@ def test_the_description_files_are_yaml(folder):
         assert isinstance(yaml.safe_load(file.read_text(encoding="utf-8")), dict), file
 
 
-def test_the_governments_are_cut_into_batches_by_the_number_of_files():
+@pytest.fixture
+def build():
     path = Path(__file__).resolve().parent.parent / "scripts" / "build_notice_files.py"
     spec = importlib.util.spec_from_file_location("build_notice_files", path)
-    build = importlib.util.module_from_spec(spec)
-    files = {"a": [{}], "b": [{}, {}], "c": [{}], "d": [{}, {}, {}], "e": [{}]}
-    units = {code: "v" for code in files}
+    module = importlib.util.module_from_spec(spec)
     try:
-        spec.loader.exec_module(build)
+        spec.loader.exec_module(module)
     except ModuleNotFoundError:
         pytest.skip("shared is not cloned")
+    return module
+
+
+def test_the_governments_are_cut_into_batches_by_the_number_of_files(build):
+    files = {"a": [{}], "b": [{}, {}], "c": [{}], "d": [{}, {}, {}], "e": [{}]}
+    units = {code: "v" for code in files}
     assert build.batches(units, files, 3) == [{"a": "v", "b": "v"}, {"c": "v", "d": "v"}, {"e": "v"}]
     assert build.batches(units, files, 100) == [units]
+
+
+def test_rows_without_files_are_deleted_even_when_their_government_does_not_answer(build, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("FDL_WORKING", raising=False)
+    contents = {"a": ["a1"], "b": ["b1", "b2"], "c": ["c1"]}
+
+    def rows(code):
+        return [{**FILE, "local_government_code": code, "url": f"https://example.jp/{s}.pdf", "sha256": s, "bytes": 3,
+                 "media_type": "application/pdf", "etag": "", "last_modified": "", "retrieved_at": "2026-12-25"}
+                for s in contents[code]]
+
+    def write(code, out):
+        build.write_parquet(out / "rows.parquet", build.COLUMNS, [[r[c] for c in build.COLUMNS] for r in rows(code)])
+
+    def no_answer(code, out):
+        raise RuntimeError("no answer")
+
+    units = {code: "v" for code in contents}
+    with build.working_catalog(build.CATALOG) as con:
+        build.ingest(build.TABLE, units, write, sample=len(units), con=con)
+        shutil.rmtree("data/ingest")  # the next run starts without the files of this one
+        with_file = {("https://example.jp/a1.pdf", "a1"), ("https://example.jp/b1.pdf", "b1")}
+        left = build.drop_rows_without_files(con, build.kept(con), with_file)
+        assert {code: [r["sha256"] for r in group] for code, group in left.items()} == {"a": ["a1"], "b": ["b1"], "c": []}
+        recorded = f"SELECT unit, version, rows FROM {build.CATALOG}._source._units ORDER BY unit"
+        assert con.execute(recorded).fetchall() == [("a", "v", 1), ("b", None, 1), ("c", None, 0)]
+
+        asked = build.ingest(build.TABLE, units, no_answer, max_failed=1, con=con)
+        assert (asked.unchanged, asked.failed) == (["a"], ["b", "c"])
+        assert con.execute(f"SELECT sha256 FROM {build.TABLE} ORDER BY ALL").fetchall() == [("a1",), ("b1",)]
+        assert build.ingest(build.TABLE, units, no_answer, max_failed=1, con=con).failed == ["b", "c"]
