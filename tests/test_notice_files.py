@@ -3,6 +3,7 @@ import importlib.util
 import threading
 from pathlib import Path
 
+import duckdb
 import pytest
 import yaml
 
@@ -118,15 +119,40 @@ def test_the_description_files_are_yaml(folder):
         assert isinstance(yaml.safe_load(file.read_text(encoding="utf-8")), dict), file
 
 
-def test_the_governments_are_cut_into_batches_by_the_number_of_files():
+@pytest.fixture
+def build():
     path = Path(__file__).resolve().parent.parent / "scripts" / "build_notice_files.py"
     spec = importlib.util.spec_from_file_location("build_notice_files", path)
-    build = importlib.util.module_from_spec(spec)
-    files = {"a": [{}], "b": [{}, {}], "c": [{}], "d": [{}, {}, {}], "e": [{}]}
-    units = {code: "v" for code in files}
+    module = importlib.util.module_from_spec(spec)
     try:
-        spec.loader.exec_module(build)
+        spec.loader.exec_module(module)
     except ModuleNotFoundError:
         pytest.skip("shared is not cloned")
+    return module
+
+
+def test_the_governments_are_cut_into_batches_by_the_number_of_files(build):
+    files = {"a": [{}], "b": [{}, {}], "c": [{}], "d": [{}, {}, {}], "e": [{}]}
+    units = {code: "v" for code in files}
     assert build.batches(units, files, 3) == [{"a": "v", "b": "v"}, {"c": "v", "d": "v"}, {"e": "v"}]
     assert build.batches(units, files, 100) == [units]
+
+
+def test_rows_whose_files_are_not_in_the_dataset_are_dropped_and_their_governments_are_asked_again(build):
+    con = duckdb.connect()
+    con.execute(f"ATTACH ':memory:' AS {build.CATALOG}")
+    build.drop_without_file(con)  # the first run has no table yet
+    con.execute(f"CREATE SCHEMA {build.CATALOG}._source")
+    con.execute(f"CREATE SCHEMA {build.CATALOG}.files")
+    con.execute(f"CREATE TABLE {build.TABLE} ({', '.join(f'{c} VARCHAR' for c in build.COLUMNS)})")
+    for code, sha256 in [("a", "a1"), ("b", "b1"), ("b", "b2"), ("c", "c1")]:
+        con.execute(f"INSERT INTO {build.TABLE} (local_government_code, url, sha256) VALUES (?, ?, ?)",
+                    [code, f"https://example.jp/{sha256}.pdf", sha256])
+    con.execute(f"CREATE TABLE {build.CATALOG}._source._units AS SELECT unnest(['a', 'b', 'c']) AS unit")
+    con.execute(f"CREATE TABLE {build.CATALOG}.files.files AS SELECT url, sha256 FROM {build.TABLE} "
+                "WHERE sha256 IN ('a1', 'b1')")
+
+    build.drop_without_file(con)
+
+    assert con.execute(f"SELECT sha256 FROM {build.TABLE} ORDER BY ALL").fetchall() == [("a1",), ("b1",)]
+    assert con.execute(f"SELECT unit FROM {build.CATALOG}._source._units").fetchall() == [("a",)]
