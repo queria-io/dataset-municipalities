@@ -16,13 +16,25 @@ sources:
   - catalog
 columns:
   - name: organization_code
-    title: 組織コード
+    title:
+      ja: 組織コード
+      en: Organization code
   - name: title
-    title: 組織名
+    title:
+      ja: 組織名
+      en: Organization name
   - name: organization_type
-    title: 組織種別
-    description: 都庁各局 / 特別区 / 市 / 町村
+    title:
+      ja: 組織種別
+      en: Organization type
+    description:
+      ja: 都庁各局 / 特別区 / 市 / 町村
+      en: 都庁各局 (Tokyo Metropolitan Government bureaus) / 特別区 (special wards) / 市 (cities) / 町村 (towns and villages)
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: dataset_count
-    title: データセット数
+    title:
+      ja: データセット数
+      en: Number of datasets

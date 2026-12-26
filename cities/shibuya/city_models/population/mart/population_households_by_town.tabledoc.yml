@@ -8,24 +8,44 @@ primary_key:
 - object_id
 columns:
 - name: data_month
-  title: データ年月
+  title:
+    ja: データ年月
+    en: Data year and month
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: prefecture
-  title: 都道府県
+  title:
+    ja: 都道府県
+    en: Prefecture
 - name: city
-  title: 市区町村
+  title:
+    ja: 市区町村
+    en: Municipality
 - name: chome_name
-  title: 町丁目
+  title:
+    ja: 町丁目
+    en: Block area (chome)
 - name: chome_code
-  title: 町丁目コード
+  title:
+    ja: 町丁目コード
+    en: Block area (chome) code
 - name: households_total
-  title: 世帯数_合計
+  title:
+    ja: 世帯数_合計
+    en: 'Number of households: total'
 - name: households_japanese
-  title: 世帯数_日本
+  title:
+    ja: 世帯数_日本
+    en: 'Number of households: Japanese'
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

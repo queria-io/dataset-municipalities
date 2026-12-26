@@ -20,28 +20,58 @@ sources:
   - catalog
 columns:
   - name: resource_id
-    title: リソースID
+    title:
+      ja: リソースID
+      en: Resource ID
   - name: package_id
-    title: データセットID
-    description: datasets との結合キー
+    title:
+      ja: データセットID
+      en: Dataset ID
+    description:
+      ja: datasets との結合キー
+      en: Join key to datasets
   - name: name
-    title: リソース名
+    title:
+      ja: リソース名
+      en: Resource name
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: format
-    title: フォーマット
-    description: CSV / XLS / XLSX / PDF / GeoJSON 等
+    title:
+      ja: フォーマット
+      en: Format
+    description:
+      ja: CSV / XLS / XLSX / PDF / GeoJSON 等
+      en: CSV / XLS / XLSX / PDF / GeoJSON, etc
   - name: url
-    title: ダウンロードURL
+    title:
+      ja: ダウンロードURL
+      en: Download URL
   - name: mimetype
-    title: MIMEタイプ
+    title:
+      ja: MIMEタイプ
+      en: MIME type
   - name: size_bytes
-    title: サイズ
-    description: バイト数（未記載は NULL）
+    title:
+      ja: サイズ
+      en: Size
+    description:
+      ja: バイト数（未記載は NULL）
+      en: Number of bytes (NULL if not stated)
   - name: created
-    title: 作成日時
+    title:
+      ja: 作成日時
+      en: Creation date and time
   - name: last_modified
-    title: 最終更新日時
+    title:
+      ja: 最終更新日時
+      en: Last modified date and time
   - name: resource_position
-    title: 表示順
-    description: データセット内での表示順（0始まり）
+    title:
+      ja: 表示順
+      en: Display order
+    description:
+      ja: データセット内での表示順（0始まり）
+      en: Display order within the dataset (starting from 0)

@@ -34,38 +34,86 @@ sources:
   - copyright
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。時点は 1 月 1 日に最も近い日付を選ぶので、1999 年以前と 2001〜2015 年は 1 月 1 日以外の日付（例 1989-10-01 の year は 1989）。最新の時点は 1 月 1 日の時点と同じ year になることがある
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。時点は 1 月 1 日に最も近い日付を選ぶので、1999 年以前と 2001〜2015 年は 1 月 1 日以外の日付（例 1989-10-01 の year は 1989）。最新の時点は 1 月 1 日の時点と同じ year になることがある
+      en: Year of as_of_date (Western calendar). The date closest to January 1 is selected as the reference date, so up to 1999 and in 2001-2015 it is a date other than January 1 (e.g., the year for 1989-10-01 is 1989). The latest reference date may have the same year as the January 1 reference date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+      en: Reference date ("○年○月○日現在" in the source, meaning as of that date). The date closest to January 1 of each year, and the latest date
   - name: row_order
-    title: 行番号
-    description: その集計時点での行の順番（1 から）。市の合計の行、区の合計の行、その区の町丁目と字の行（大字計の行の次にその小字の行）の順
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での行の順番（1 から）。市の合計の行、区の合計の行、その区の町丁目と字の行（大字計の行の次にその小字の行）の順
+      en: Order of the row as of that reference date (starting from 1). The order is the city total row, the ward total row, then the block area (chome) and aza rows of that ward (each oaza total row is followed by its koaza rows)
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100。町丁目と字の行は属する区のコード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100。町丁目と字の行は属する区のコード
+      en: First 5 digits of the Local government code of the ward (青葉区 04101, 宮城野区 04102, 若林区 04103, 太白区 04104, 泉区 04105). City total rows have 04100 for 仙台市. Block area (chome) and aza rows have the code of the ward they belong to
   - name: city_and_county
-    title: 市区名
-    description: 行が属する区の名前。市の合計の行は仙台市
+    title:
+      ja: 市区名
+      en: City or ward name
+    description:
+      ja: 行が属する区の名前。市の合計の行は仙台市
+      en: Name of the ward the row belongs to. 仙台市 in city total rows
   - name: row_type
-    title: 行の区分
-    description: 市 / 区 / 町丁目 / 字
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市 / 区 / 町丁目 / 字
+      en: 市 (city) / 区 (ward) / 町丁目 (block area (chome)) / 字 (aza)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（区の名前は含まない。全角の数字は半角、空白は除く）。字の行は大字の名前に字を付けた原典の名前（例 岩切字余目南）。市と区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（区の名前は含まない。全角の数字は半角、空白は除く）。字の行は大字の名前に字を付けた原典の名前（例 岩切字余目南）。市と区の合計の行は NULL
+      en: Name of the block area (chome) (without the ward name; full-width digits converted to half-width, spaces removed). Aza rows have the source name, which is the oaza name followed by the aza (e.g., 岩切字余目南). NULL in city and ward total rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。外国人住民を含む。2009 年 4 月 1 日までは秘匿の町丁目が NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。外国人住民を含む。2009 年 4 月 1 日までは秘匿の町丁目が NULL
+      en: Sum of males and females (persons). Includes foreign residents. NULL for suppressed block areas (chome) up to April 1, 2009
   - name: population_male
-    title: 人口（男）
-    description: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+      en: NULL for suppressed block areas (chome) up to April 1, 2009
   - name: population_female
-    title: 人口（女）
-    description: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 2009 年 4 月 1 日までは秘匿の町丁目が NULL
+      en: NULL for suppressed block areas (chome) up to April 1, 2009
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだ Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだ Excel の URL
+      en: URL of the Excel file from which the values of the row were imported

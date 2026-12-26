@@ -25,17 +25,37 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の平均
+      en: Reference year (Western calendar). Values are averages for January to December
   - name: area
-    title: 地域
-    description: 東京都・南関東・全国
+    title:
+      ja: 地域
+      en: Area
+    description:
+      ja: 東京都・南関東・全国
+      en: 東京都 (Tokyo), 南関東 (Southern Kanto), 全国 (nationwide)
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: unemployment_rate
-    title: 完全失業率
-    description: ％。労働力人口に占める完全失業者の割合
+    title:
+      ja: 完全失業率
+      en: Unemployment rate
+    description:
+      ja: ％。労働力人口に占める完全失業者の割合
+      en: ％. Share of unemployed persons in the labor force
   - name: report_year
-    title: 表の年
-    description: 値を取った「東京の労働力」の年平均の表の年
+    title:
+      ja: 表の年
+      en: Year of the table
+    description:
+      ja: 値を取った「東京の労働力」の年平均の表の年
+      en: Year of the annual average table of "東京の労働力" from which the value was taken

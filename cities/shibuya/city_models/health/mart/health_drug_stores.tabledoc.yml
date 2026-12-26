@@ -8,68 +8,130 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: city_and_county
-  title: 地方公共団体名
+  title:
+    ja: 地方公共団体名
+    en: Local government name
 - name: row_number
   title: 'No'
 - name: business_type
-  title: 業態
+  title:
+    ja: 業態
+    en: Business type
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: postal_code
-  title: 施設郵便番号
+  title:
+    ja: 施設郵便番号
+    en: Facility postal code
 - name: full_address
-  title: 施設所在地_連結表記
+  title:
+    ja: 施設所在地_連結表記
+    en: 'Facility location: full address'
 - name: prefecture
-  title: 施設所在地_都道府県
+  title:
+    ja: 施設所在地_都道府県
+    en: 'Facility location: prefecture'
 - name: city
-  title: 施設所在地_市区町村
+  title:
+    ja: 施設所在地_市区町村
+    en: 'Facility location: municipality'
 - name: full_address_2
-  title: 施設所在地
+  title:
+    ja: 施設所在地
+    en: Facility address
 - name: building_name
-  title: 施設方書
+  title:
+    ja: 施設方書
+    en: Facility building name and room
 - name: street_address
-  title: 施設町
+  title:
+    ja: 施設町
+    en: Facility town
 - name: city_block
-  title: 施設番地
+  title:
+    ja: 施設番地
+    en: Facility lot number
 - name: city_block_branch
-  title: 施設枝番
+  title:
+    ja: 施設枝番
+    en: Facility lot number branch
 - name: city_block_sub_branch
-  title: 施設小枝
+  title:
+    ja: 施設小枝
+    en: Facility lot number sub-branch
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: phone_number
-  title: 施設電話番号
+  title:
+    ja: 施設電話番号
+    en: Facility phone number
 - name: founder_name_public
-  title: 開設者名称_情報公開用_
+  title:
+    ja: 開設者名称_情報公開用_
+    en: Founder name (for public disclosure)
 - name: business_status
-  title: 業態状態
+  title:
+    ja: 業態状態
+    en: Business category status
 - name: permit_start_date
-  title: 許可開始日
+  title:
+    ja: 許可開始日
+    en: Permit start date
 - name: permit_number
-  title: 許可番号
+  title:
+    ja: 許可番号
+    en: Permit number
 - name: first_permit_date
-  title: 初回許可日
+  title:
+    ja: 初回許可日
+    en: Date of first permit
 - name: business_closed_on
-  title: 業態廃止日
+  title:
+    ja: 業態廃止日
+    en: Business category closure date
 - name: business_suspended_on
-  title: 業態休止日
+  title:
+    ja: 業態休止日
+    en: Business category suspension date
 - name: drug_category
-  title: 医薬品区分
+  title:
+    ja: 医薬品区分
+    en: Drug category
 - name: manager_name
-  title: 管理者氏名
+  title:
+    ja: 管理者氏名
+    en: Manager name
 - name: manager_qualification
-  title: 管理者の資格要件
+  title:
+    ja: 管理者の資格要件
+    en: Qualification requirements for manager
 - name: pharmacists
-  title: 薬剤師数
+  title:
+    ja: 薬剤師数
+    en: Number of pharmacists
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

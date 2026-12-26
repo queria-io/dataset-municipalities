@@ -28,49 +28,111 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。冬季賞与はこの年の 11 月から翌年 1 月までの支給分
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。冬季賞与はこの年の 11 月から翌年 1 月までの支給分
+      en: Reference year (Western calendar). The winter bonus covers payments from November of this year through January of the following year
   - name: establishment_size
-    title: 事業所規模
-    description: 30人以上のみ
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 30人以上のみ
+      en: 30人以上 (30 or more employees) only
   - name: industry_code
-    title: 産業符号
-    description: 原典の産業符号。TL は調査産業計、英字 1 字は大分類
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字 1 字は大分類
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major industry division
   - name: industry_name
-    title: 産業
+    title:
+      ja: 産業
+      en: Industry
   - name: summer_bonus
-    title: 夏季賞与 1 人平均支給額
-    description: 賞与を支給した事業所の常用労働者 1 人あたりの平均支給額（円）
+    title:
+      ja: 夏季賞与 1 人平均支給額
+      en: 'Summer bonus: average payment per person'
+    description:
+      ja: 賞与を支給した事業所の常用労働者 1 人あたりの平均支給額（円）
+      en: Average amount paid per regular employee at establishments that paid a bonus (yen)
   - name: summer_bonus_change_rate
-    title: 夏季賞与 1 人平均支給額 前年比
-    description: ％。原典の公表値
+    title:
+      ja: 夏季賞与 1 人平均支給額 前年比
+      en: 'Summer bonus: year-over-year change in average payment per person'
+    description:
+      ja: ％。原典の公表値
+      en: ％. Published value from the original source
   - name: summer_paying_establishment_ratio
-    title: 夏季賞与 支給事業所数割合
-    description: 賞与を支給した事業所数を全事業所数で割った値（％）
+    title:
+      ja: 夏季賞与 支給事業所数割合
+      en: 'Summer bonus: share of establishments paying'
+    description:
+      ja: 賞与を支給した事業所数を全事業所数で割った値（％）
+      en: Number of establishments that paid a bonus divided by the number of all establishments (％)
   - name: summer_receiving_employee_ratio
-    title: 夏季賞与 支給労働者数割合
-    description: 賞与を支給した事業所の常用労働者数を全事業所の常用労働者数で割った値（％）
+    title:
+      ja: 夏季賞与 支給労働者数割合
+      en: 'Summer bonus: share of employees receiving'
+    description:
+      ja: 賞与を支給した事業所の常用労働者数を全事業所の常用労働者数で割った値（％）
+      en: Number of regular employees at establishments that paid a bonus divided by the number of regular employees at all establishments (％)
   - name: summer_bonus_months
-    title: 夏季賞与 平均支給月数
-    description: 支給した事業所ごとの賞与の所定内給与に対する割合を単純平均した値（か月）
+    title:
+      ja: 夏季賞与 平均支給月数
+      en: 'Summer bonus: average months of pay'
+    description:
+      ja: 支給した事業所ごとの賞与の所定内給与に対する割合を単純平均した値（か月）
+      en: Simple average, across establishments that paid, of the ratio of the bonus to scheduled cash earnings (months)
   - name: summer_bonus_months_change
-    title: 夏季賞与 平均支給月数 前年差
-    description: か月。原典の公表値
+    title:
+      ja: 夏季賞与 平均支給月数 前年差
+      en: 'Summer bonus: year-over-year difference in average months of pay'
+    description:
+      ja: か月。原典の公表値
+      en: Months. Published value from the original source
   - name: winter_bonus
-    title: 冬季賞与 1 人平均支給額
-    description: 賞与を支給した事業所の常用労働者 1 人あたりの平均支給額（円）
+    title:
+      ja: 冬季賞与 1 人平均支給額
+      en: 'Winter bonus: average payment per person'
+    description:
+      ja: 賞与を支給した事業所の常用労働者 1 人あたりの平均支給額（円）
+      en: Average amount paid per regular employee at establishments that paid a bonus (yen)
   - name: winter_bonus_change_rate
-    title: 冬季賞与 1 人平均支給額 前年比
-    description: ％。原典の公表値
+    title:
+      ja: 冬季賞与 1 人平均支給額 前年比
+      en: 'Winter bonus: year-over-year change in average payment per person'
+    description:
+      ja: ％。原典の公表値
+      en: ％. Published value from the original source
   - name: winter_paying_establishment_ratio
-    title: 冬季賞与 支給事業所数割合
-    description: 賞与を支給した事業所数を全事業所数で割った値（％）
+    title:
+      ja: 冬季賞与 支給事業所数割合
+      en: 'Winter bonus: share of establishments paying'
+    description:
+      ja: 賞与を支給した事業所数を全事業所数で割った値（％）
+      en: Number of establishments that paid a bonus divided by the number of all establishments (％)
   - name: winter_receiving_employee_ratio
-    title: 冬季賞与 支給労働者数割合
-    description: 賞与を支給した事業所の常用労働者数を全事業所の常用労働者数で割った値（％）
+    title:
+      ja: 冬季賞与 支給労働者数割合
+      en: 'Winter bonus: share of employees receiving'
+    description:
+      ja: 賞与を支給した事業所の常用労働者数を全事業所の常用労働者数で割った値（％）
+      en: Number of regular employees at establishments that paid a bonus divided by the number of regular employees at all establishments (％)
   - name: winter_bonus_months
-    title: 冬季賞与 平均支給月数
-    description: 支給した事業所ごとの賞与の所定内給与に対する割合を単純平均した値（か月）
+    title:
+      ja: 冬季賞与 平均支給月数
+      en: 'Winter bonus: average months of pay'
+    description:
+      ja: 支給した事業所ごとの賞与の所定内給与に対する割合を単純平均した値（か月）
+      en: Simple average, across establishments that paid, of the ratio of the bonus to scheduled cash earnings (months)
   - name: winter_bonus_months_change
-    title: 冬季賞与 平均支給月数 前年差
-    description: か月。原典の公表値
+    title:
+      ja: 冬季賞与 平均支給月数 前年差
+      en: 'Winter bonus: year-over-year difference in average months of pay'
+    description:
+      ja: か月。原典の公表値
+      en: Months. Published value from the original source

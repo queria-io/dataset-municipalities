@@ -27,44 +27,74 @@ description:
     - 3: Matches the specification, and the common codes are also filled in
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: name
-    title: 自治体名
+    title:
+      ja: 自治体名
+      en: Local government name
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: level
-    title: 自治体の種類
-    description: 都道府県は prefecture、市区町村は municipality
+    title:
+      ja: 自治体の種類
+      en: Type of local government
+    description:
+      ja: 都道府県は prefecture、市区町村は municipality
+      en: prefecture for prefectures, municipality for municipalities
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: status
-    title: 状況
+    title:
+      ja: 状況
+      en: Status
     description:
       ja: statuses の axis が readability の status のどれか
       en: One of status in statuses whose axis is readability
   - name: conformance
-    title: 標準への準拠
+    title:
+      ja: 標準への準拠
+      en: Conformance to the standard
     description:
       ja: statuses の axis が standard の status のどれか。表のファイルが無い組は空
       en: One of status in statuses whose axis is standard. Empty for a pair without a table file
   - name: marks
-    title: 目印
+    title:
+      ja: 目印
+      en: Marks
     description:
       ja: 状況を変えずに示すラベルのコード（labels の effect が unread か flag のもの）
       en: Codes of labels shown without changing the status (labels whose effect is unread or flag)
   - name: stage
-    title: 段階
+    title:
+      ja: 段階
+      en: Stage
   - name: stale
-    title: 最終更新から 1 年以上たっているか
+    title:
+      ja: 最終更新から 1 年以上たっているか
+      en: Whether 1 year or more has passed since the last update
   - name: url
-    title: 判定したファイルの URL
+    title:
+      ja: 判定したファイルの URL
+      en: URL of the assessed file
   - name: modified
-    title: ファイルの最終更新日
+    title:
+      ja: ファイルの最終更新日
+      en: Last update date of the file
   - name: rows
-    title: 直したあとの行数
+    title:
+      ja: 直したあとの行数
+      en: Number of rows after correction
   - name: checked
-    title: 判定済み
+    title:
+      ja: 判定済み
+      en: Assessed
     description:
       ja: この自治体と項目に判定結果があるか
       en: Whether this municipality and item have a check result

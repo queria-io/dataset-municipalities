@@ -28,81 +28,167 @@ sources:
     url: https://www.city.tsukuba.lg.jp/kosodate/kosodate/shien/1001133.html
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: source_dataset
-    title: 元の一覧
-    description: 市の HP のページ ID（1005842=認可保育所等一覧、1005665=私立幼稚園・認定こども園一覧、1012715=市立学校の一覧の幼稚園のシート、1001133=地域子育て支援拠点）
+    title:
+      ja: 元の一覧
+      en: Source list
+    description:
+      ja: 市の HP のページ ID（1005842=認可保育所等一覧、1005665=私立幼稚園・認定こども園一覧、1012715=市立学校の一覧の幼稚園のシート、1001133=地域子育て支援拠点）
+      en: Page ID on the city website (1005842=list of licensed nursery centers, etc., 1005665=list of private kindergartens and certified centers for early childhood education and care, 1012715=kindergarten sheet of the list of municipal schools, 1001133=regional child-rearing support centers)
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称（カナ）
+    title:
+      ja: 名称（カナ）
+      en: Name (kana)
   - name: ownership
-    title: 区分
-    description: 公立 / 民間
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 公立 / 民間
+      en: Public / private
     dimension: categorical
   - name: facility_type
-    title: 種別
-    description: 元の一覧の書き方（保育所・小規模保育事業所・幼稚園・認定こども園・地域子育て支援拠点）
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 元の一覧の書き方（保育所・小規模保育事業所・幼稚園・認定こども園・地域子育て支援拠点）
+      en: Wording of the original list ("保育所" (nursery center), "小規模保育事業所" (small-scale childcare establishment), "幼稚園" (kindergarten), "認定こども園" (certified center for early childhood education and care), "地域子育て支援拠点" (community child-rearing support base))
     dimension: categorical
   - name: full_address
-    title: 所在地
-    description: 元データは「つくば市」から書かれているので、「茨城県」を前に付けている
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 元データは「つくば市」から書かれているので、「茨城県」を前に付けている
+      en: The source data is written starting from "つくば市" (Tsukuba City), so "茨城県" (Ibaraki Prefecture) is added in front
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: building_name
-    title: 建物名等（方書）
+    title:
+      ja: 建物名等（方書）
+      en: Building name, etc. (address supplement)
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: access
-    title: アクセス方法
+    title:
+      ja: アクセス方法
+      en: Access method
   - name: capacity
-    title: 定員
+    title:
+      ja: 定員
+      en: Capacity
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: fax_number
-    title: FAX番号
+    title:
+      ja: FAX番号
+      en: FAX number
   - name: corporate_name
-    title: 団体名
+    title:
+      ja: 団体名
+      en: Organization name
   - name: legal_entity_number
-    title: 法人番号
+    title:
+      ja: 法人番号
+      en: Corporate number
     entity: legal_entity
   - name: authorized_date
-    title: 認可等年月日
+    title:
+      ja: 認可等年月日
+      en: Date of approval etc.
   - name: age_range
-    title: 受入年齢
-    description: 認可保育所等一覧の保育年齢、私立幼稚園等一覧の対象児
+    title:
+      ja: 受入年齢
+      en: Accepted ages
+    description:
+      ja: 認可保育所等一覧の保育年齢、私立幼稚園等一覧の対象児
+      en: Childcare ages in the list of licensed daycare centers etc., and eligible children in the list of private kindergartens etc.
   - name: school_bus
-    title: 送迎バス
+    title:
+      ja: 送迎バス
+      en: Shuttle bus
   - name: available_days
-    title: 利用可能曜日
-    description: 地域子育て支援拠点は実施日
+    title:
+      ja: 利用可能曜日
+      en: Available days of the week
+    description:
+      ja: 地域子育て支援拠点は実施日
+      en: For regional child-rearing support centers, the days of operation
   - name: start_time
-    title: 開始時間
-    description: 平日の開園時刻（HH:MM）。地域子育て支援拠点は実施時間が1区間のときだけ入れている
+    title:
+      ja: 開始時間
+      en: Start time
+    description:
+      ja: 平日の開園時刻（HH:MM）。地域子育て支援拠点は実施時間が1区間のときだけ入れている
+      en: Weekday opening time (HH:MM). For regional child-rearing support centers, entered only when the operating hours are a single interval
   - name: end_time
-    title: 終了時間
-    description: 平日の閉園時刻（HH:MM）
+    title:
+      ja: 終了時間
+      en: End time
+    description:
+      ja: 平日の閉園時刻（HH:MM）
+      en: Weekday closing time (HH:MM)
   - name: available_notes
-    title: 利用可能日時特記事項
-    description: 地域子育て支援拠点は実施時間をそのまま入れている
+    title:
+      ja: 利用可能日時特記事項
+      en: Special notes on available dates and times
+    description:
+      ja: 地域子育て支援拠点は実施時間をそのまま入れている
+      en: For regional child-rearing support centers, the operating hours are entered as is
   - name: saturday_start_time
-    title: 開園（土曜日）
+    title:
+      ja: 開園（土曜日）
+      en: Opening time (Saturday)
   - name: saturday_end_time
-    title: 閉園（土曜日）
+    title:
+      ja: 閉園（土曜日）
+      en: Closing time (Saturday)
   - name: temporary_care
-    title: 一時預かりの有無
+    title:
+      ja: 一時預かりの有無
+      en: Availability of temporary childcare
   - name: attendance_area
-    title: 通園区域
-    description: 市立幼稚園のみ
+    title:
+      ja: 通園区域
+      en: Kindergarten attendance zone
+    description:
+      ja: 市立幼稚園のみ
+      en: Municipal kindergartens only
   - name: website_url
-    title: Web サイトの URL
+    title:
+      ja: Web サイトの URL
+      en: Website URL
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を作ったファイル。source_files の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を作ったファイル。source_files の sha256 に当たります
+      en: File that produced this row. Corresponds to sha256 in source_files

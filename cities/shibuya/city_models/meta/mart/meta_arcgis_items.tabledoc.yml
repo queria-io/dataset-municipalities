@@ -10,25 +10,49 @@ sources:
 primary_key: [item_id]
 columns:
   - name: item_id
-    title: アイテム ID
+    title:
+      ja: アイテム ID
+      en: Item ID
   - name: title
-    title: タイトル
+    title:
+      ja: タイトル
+      en: Title
   - name: item_type
-    title: 種類
-    description: ArcGIS のアイテムの種類（Feature Service・PDF など）
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: ArcGIS のアイテムの種類（Feature Service・PDF など）
+      en: Type of ArcGIS item (Feature Service, PDF, etc.)
   - name: schema_name
-    title: スキーマ
+    title:
+      ja: スキーマ
+      en: Schema
   - name: table_name
-    title: テーブル
+    title:
+      ja: テーブル
+      en: Table
   - name: view_of
-    title: 同じ中身のアイテム
+    title:
+      ja: 同じ中身のアイテム
+      en: Item with the same content
   - name: skip_reason
-    title: 取り込まない理由
+    title:
+      ja: 取り込まない理由
+      en: Reason for not importing
   - name: service_url
-    title: サービスの URL
+    title:
+      ja: サービスの URL
+      en: Service URL
   - name: item_url
-    title: アイテムのページ
+    title:
+      ja: アイテムのページ
+      en: Item page
   - name: modified_at
-    title: 更新日時
+    title:
+      ja: 更新日時
+      en: Update date and time
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

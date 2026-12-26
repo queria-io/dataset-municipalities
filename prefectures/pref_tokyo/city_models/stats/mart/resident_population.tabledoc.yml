@@ -23,51 +23,113 @@ sources:
   - t000003
 columns:
   - name: year_month
-    title: 年月
-    description: 対象年月（YYYY-MM）
+    title:
+      ja: 年月
+      en: Year and month
+    description:
+      ja: 対象年月（YYYY-MM）
+      en: Reference year and month (YYYY-MM)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各月1日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各月1日）
+      en: Reference date of the count (1st day of each month)
   - name: area_code
-    title: 地域コード
-    description: 全国地方公共団体コードの上5桁。集計行は都が付す地域コード（総数13000・区部13100など）
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 全国地方公共団体コードの上5桁。集計行は都が付す地域コード（総数13000・区部13100など）
+      en: First 5 digits of the Local government code. Aggregate rows use area codes assigned by the Tokyo Metropolitan Government (総数 (total) 13000, 区部 (ward area) 13100, etc.)
     entity: city
   - name: area_name
-    title: 地域
+    title:
+      ja: 地域
+      en: Area
   - name: area_type
-    title: 地域区分
-    description: 総数 / 地域区分（区部・市部・町村部・郡部・島部）/ 支庁 / 区市町村。地域コードから導出
+    title:
+      ja: 地域区分
+      en: Area classification
+    description:
+      ja: 総数 / 地域区分（区部・市部・町村部・郡部・島部）/ 支庁 / 区市町村。地域コードから導出
+      en: '総数 (total) / 地域区分 (area division: 区部 wards, 市部 cities, 町村部 towns and villages, 郡部 districts, 島部 islands) / 支庁 (subprefecture) / 区市町村 (ward or municipality). Derived from the area code'
   - name: population_total
-    title: 人口総数
-    description: 日本人と外国人の合計（人）
+    title:
+      ja: 人口総数
+      en: Total population
+    description:
+      ja: 日本人と外国人の合計（人）
+      en: Total of Japanese and foreign residents (persons)
   - name: population_change
-    title: 前月差
-    description: 前月の人口総数との増減（人）。原典が '-' の月は NULL
+    title:
+      ja: 前月差
+      en: Change from previous month
+    description:
+      ja: 前月の人口総数との増減（人）。原典が '-' の月は NULL
+      en: Change from the previous month's total population (persons). NULL for months where the original source has '-'
   - name: japanese_total
-    title: 日本人人口
-    description: 住民基本台帳に記録された日本人の人口（人）
+    title:
+      ja: 日本人人口
+      en: Japanese population
+    description:
+      ja: 住民基本台帳に記録された日本人の人口（人）
+      en: Japanese population recorded in the Basic Resident Register (persons)
   - name: japanese_male
-    title: 日本人人口（男）
+    title:
+      ja: 日本人人口（男）
+      en: Japanese population (male)
   - name: japanese_female
-    title: 日本人人口（女）
+    title:
+      ja: 日本人人口（女）
+      en: Japanese population (female)
   - name: foreign_total
-    title: 外国人人口
-    description: 2012年7月分までは外国人登録者数、2012年8月分以降は住民基本台帳上の人口（人）
+    title:
+      ja: 外国人人口
+      en: Foreign population
+    description:
+      ja: 2012年7月分までは外国人登録者数、2012年8月分以降は住民基本台帳上の人口（人）
+      en: Number of registered foreigners through July 2012, and population on the Basic Resident Register from August 2012 (persons)
   - name: foreign_male
-    title: 外国人人口（男）
-    description: 2012年9月分以降のみ。それ以前は原典に無く NULL
+    title:
+      ja: 外国人人口（男）
+      en: Foreign population (male)
+    description:
+      ja: 2012年9月分以降のみ。それ以前は原典に無く NULL
+      en: From September 2012 only. Earlier periods are not in the original source and are NULL
   - name: foreign_female
-    title: 外国人人口（女）
-    description: 2012年9月分以降のみ。それ以前は原典に無く NULL
+    title:
+      ja: 外国人人口（女）
+      en: Foreign population (female)
+    description:
+      ja: 2012年9月分以降のみ。それ以前は原典に無く NULL
+      en: From September 2012 only. Earlier periods are not in the original source and are NULL
   - name: household_total
-    title: 世帯数
-    description: 住民基本台帳上の世帯数。2012年7月分までは外国人世帯を含まない
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 住民基本台帳上の世帯数。2012年7月分までは外国人世帯を含まない
+      en: Number of households on the Basic Resident Register. Does not include foreign households through July 2012
   - name: household_japanese_only
-    title: 日本人のみの世帯数
-    description: 2012年9月分以降のみ。それ以前は原典に無く NULL
+    title:
+      ja: 日本人のみの世帯数
+      en: Number of Japanese-only households
+    description:
+      ja: 2012年9月分以降のみ。それ以前は原典に無く NULL
+      en: From September 2012 only. Earlier periods are not in the original source and are NULL
   - name: household_foreign_only
-    title: 外国人のみの世帯数
-    description: 2012年9月分以降のみ。それ以前は原典に無く NULL
+    title:
+      ja: 外国人のみの世帯数
+      en: Number of foreign-only households
+    description:
+      ja: 2012年9月分以降のみ。それ以前は原典に無く NULL
+      en: From September 2012 only. Earlier periods are not in the original source and are NULL
   - name: household_mixed
-    title: 複数国籍世帯数
-    description: 日本人と外国人が同居する世帯数。2012年9月分以降のみ
+    title:
+      ja: 複数国籍世帯数
+      en: Number of multiple-nationality households
+    description:
+      ja: 日本人と外国人が同居する世帯数。2012年9月分以降のみ
+      en: Number of households where Japanese and foreign residents live together. From September 2012 only

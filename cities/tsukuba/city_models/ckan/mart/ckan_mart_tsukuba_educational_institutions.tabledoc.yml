@@ -13,30 +13,60 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/l010_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: school_type
-    title: 学校種
-    description: 定義書の学校種コード（A1=幼稚園、B1=小学校、C1=中学校、C2=義務教育学校）
+    title:
+      ja: 学校種
+      en: School type
+    description:
+      ja: 定義書の学校種コード（A1=幼稚園、B1=小学校、C1=中学校、C2=義務教育学校）
+      en: School type code in the definition document (A1=kindergarten, B1=elementary school, C1=junior high school, C2=compulsory education school)
     dimension: categorical
   - name: school_type_name
-    title: 学校種（名称）
-    description: 元データのシート名
+    title:
+      ja: 学校種（名称）
+      en: School type (name)
+    description:
+      ja: 元データのシート名
+      en: Sheet name in the source data
     dimension: categorical
   - name: name
-    title: 学校名
+    title:
+      ja: 学校名
+      en: School name
   - name: full_address
-    title: 所在地
-    description: 元データは「つくば市」から書かれているので、「茨城県」を前に付けている
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 元データは「つくば市」から書かれているので、「茨城県」を前に付けている
+      en: The source data is written starting from "つくば市" (Tsukuba City), so "茨城県" (Ibaraki Prefecture) is added in front
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: town
-    title: 町字
-    description: 所在地の市のあとから最初の算用数字の手前まで
+    title:
+      ja: 町字
+      en: Machiaza (town section)
+    description:
+      ja: 所在地の市のあとから最初の算用数字の手前まで
+      en: From after the city in the address up to just before the first Arabic numeral
   - name: street_number
-    title: 番地以下
+    title:
+      ja: 番地以下
+      en: Block number and below
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: school_district
-    title: 通学区域
-    description: 幼稚園は通園区域
+    title:
+      ja: 通学区域
+      en: School attendance zone
+    description:
+      ja: 幼稚園は通園区域
+      en: For kindergartens, the attendance zone

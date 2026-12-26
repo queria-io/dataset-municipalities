@@ -17,67 +17,133 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/j008_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの No.。工区をまとめたあとはテーブル内で一意
+    description:
+      ja: 元データの No.。工区をまとめたあとはテーブル内で一意
+      en: No. in the source data. Unique within the table after work zones are combined
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: sections
-    title: 区画・工区
-    description: 「;」区切り
+    title:
+      ja: 区画・工区
+      en: District or construction section
+    description:
+      ja: 「;」区切り
+      en: Separated by ";"
   - name: nearest_station
-    title: 最寄りの TX 駅
+    title:
+      ja: 最寄りの TX 駅
+      en: Nearest TX station
   - name: full_address
-    title: 所在地
-    description: 工区で所在地が違うものは「;」区切り。足りない「茨城県」「つくば市」を前に付けている
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 工区で所在地が違うものは「;」区切り。足りない「茨城県」「つくば市」を前に付けている
+      en: Construction districts with different locations are separated by ";". Missing "茨城県" (Ibaraki Prefecture) and "つくば市" (Tsukuba City) are added at the front
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: parking_category
-    title: 駐車区分
-    description: 一時 / 定期 / 一時・定期
+    title:
+      ja: 駐車区分
+      en: Parking category
+    description:
+      ja: 一時 / 定期 / 一時・定期
+      en: '"一時" (temporary) / "定期" (periodic) / "一時・定期" (temporary and periodic)'
     dimension: categorical
   - name: hours_weekday
-    title: 利用時間（平日）
+    title:
+      ja: 利用時間（平日）
+      en: Hours of use (weekdays)
   - name: hours_holiday
-    title: 利用時間（土日祝日・12/29〜12/31・1/2〜1/3）
+    title:
+      ja: 利用時間（土日祝日・12/29〜12/31・1/2〜1/3）
+      en: Hours of use (Saturdays, Sundays, holidays, 12/29-12/31, 1/2-1/3)
   - name: hours_new_year
-    title: 利用時間（元旦）
+    title:
+      ja: 利用時間（元旦）
+      en: Hours of use (New Year's Day)
   - name: vehicles_regular
-    title: 駐車可能な車両（定期）
+    title:
+      ja: 駐車可能な車両（定期）
+      en: Vehicles allowed to park (pass holders)
   - name: vehicles_temporary
-    title: 駐車可能な車両（一時）
+    title:
+      ja: 駐車可能な車両（一時）
+      en: Vehicles allowed to park (temporary)
   - name: fee_regular_bicycle
-    title: 料金（定期・自転車）
+    title:
+      ja: 料金（定期・自転車）
+      en: Fee (periodic pass, bicycle)
   - name: fee_regular_moped
-    title: 料金（定期・原付）
+    title:
+      ja: 料金（定期・原付）
+      en: Fee (periodic pass, motorized bicycle)
   - name: fee_regular_motorcycle
-    title: 料金（定期・自動二輪車）
+    title:
+      ja: 料金（定期・自動二輪車）
+      en: Fee (periodic pass, motorcycle)
   - name: fee_temporary_bicycle
-    title: 料金（一時・自転車）
+    title:
+      ja: 料金（一時・自転車）
+      en: Fee (temporary, bicycle)
   - name: fee_temporary_moped
-    title: 料金（一時・原付）
+    title:
+      ja: 料金（一時・原付）
+      en: Fee (temporary, motorized bicycle)
   - name: fee_temporary_motorcycle
-    title: 料金（一時・自動二輪車）
+    title:
+      ja: 料金（一時・自動二輪車）
+      en: Fee (temporary, motorcycle)
   - name: capacity_regular_bicycle
-    title: 台数（定期・自転車）
+    title:
+      ja: 台数（定期・自転車）
+      en: Number of vehicles (season pass, bicycles)
   - name: capacity_regular_moped
-    title: 台数（定期・原付）
+    title:
+      ja: 台数（定期・原付）
+      en: Number of vehicles (season pass, mopeds)
   - name: capacity_regular_motorcycle
-    title: 台数（定期・自動二輪車）
+    title:
+      ja: 台数（定期・自動二輪車）
+      en: Number of vehicles (season pass, motorcycles)
   - name: capacity_temporary_bicycle
-    title: 台数（一時・自転車）
+    title:
+      ja: 台数（一時・自転車）
+      en: Number of vehicles (temporary, bicycles)
   - name: capacity_temporary_moped
-    title: 台数（一時・原付）
+    title:
+      ja: 台数（一時・原付）
+      en: Number of vehicles (temporary, mopeds)
   - name: capacity_temporary_motorcycle
-    title: 台数（一時・自動二輪車）
+    title:
+      ja: 台数（一時・自動二輪車）
+      en: Number of vehicles (temporary, motorcycles)
   - name: capacity
-    title: 台数（合計）
-    description: 定期・一時、自転車・原付・自動二輪車の台数の合計
+    title:
+      ja: 台数（合計）
+      en: Number of vehicles (total)
+    description:
+      ja: 定期・一時、自転車・原付・自動二輪車の台数の合計
+      en: Total number of bicycles, mopeds, and motorcycles, regular and temporary
   - name: fee_type
-    title: 料金種別
-    description: 料金のどれかに金額があれば 有料、金額が無く 無料 とだけあれば 無料
+    title:
+      ja: 料金種別
+      en: Fee type
+    description:
+      ja: 料金のどれかに金額があれば 有料、金額が無く 無料 とだけあれば 無料
+      en: '"有料" (paid) if any fee has an amount; "無料" (free) if there is no amount and only "無料" (free)'
     dimension: categorical

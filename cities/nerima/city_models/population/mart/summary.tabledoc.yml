@@ -24,21 +24,45 @@ sources:
   - soukatuhyou
 columns:
   - name: survey_month
-    title: 調査年月
-    description: 各月1日時点
+    title:
+      ja: 調査年月
+      en: Survey year and month
+    description:
+      ja: 各月1日時点
+      en: As of day 1 of each month
   - name: item
-    title: 統計項目
-    description: 世帯数 / 総人口 / 日本人の人口 / 外国人の人口
+    title:
+      ja: 統計項目
+      en: Statistical item
+    description:
+      ja: 世帯数 / 総人口 / 日本人の人口 / 外国人の人口
+      en: 世帯数 (number of households) / 総人口 (total population) / 日本人の人口 (Japanese population) / 外国人の人口 (foreign population)
   - name: category
-    title: 区分
-    description: 男 / 女 / 計。世帯数の行は NULL
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 男 / 女 / 計。世帯数の行は NULL
+      en: 男 (male) / 女 (female) / 計 (total). NULL for household count rows
   - name: value
-    title: 数値
+    title:
+      ja: 数値
+      en: Value
   - name: unit
-    title: 単位
-    description: 世帯 または 人
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 世帯 または 人
+      en: 世帯 (households) or 人 (persons)
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
   - name: source_page
-    title: 公開ページ
-    description: 練馬区サイト上の、このデータの公開ページ
+    title:
+      ja: 公開ページ
+      en: Public page
+    description:
+      ja: 練馬区サイト上の、このデータの公開ページ
+      en: Public page of this data on the Nerima City website

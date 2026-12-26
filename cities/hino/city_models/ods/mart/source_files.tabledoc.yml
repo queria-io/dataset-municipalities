@@ -20,32 +20,70 @@ sources:
   - opendata
 columns:
   - name: dataset_id
-    title: 種別ID
-    description: ODS のデータセット種別（aed 等）
+    title:
+      ja: 種別ID
+      en: Type ID
+    description:
+      ja: ODS のデータセット種別（aed 等）
+      en: ODS dataset type (such as aed)
   - name: dataset_title
-    title: 種別名
-    description: 日野市の公開ページ上の名称
+    title:
+      ja: 種別名
+      en: Type name
+    description:
+      ja: 日野市の公開ページ上の名称
+      en: Name on the Hino City public page
   - name: as_of
-    title: データ時点
-    description: 日野市が公開ページに掲げている値
+    title:
+      ja: データ時点
+      en: Data as of date
+    description:
+      ja: 日野市が公開ページに掲げている値
+      en: Value that Hino City shows on the public page
   - name: status
-    title: 取得結果
-    description: ok／failed（取得失敗）／skipped（様式不一致）／degraded（住所と座標を補えなかった）
+    title:
+      ja: 取得結果
+      en: Retrieval result
+    description:
+      ja: ok／failed（取得失敗）／skipped（様式不一致）／degraded（住所と座標を補えなかった）
+      en: ok / failed (retrieval failed) / skipped (format mismatch) / degraded (addresses and coordinates could not be filled in)
   - name: reason
-    title: 理由
-    description: failed / skipped / degraded の理由
+    title:
+      ja: 理由
+      en: Reason
+    description:
+      ja: failed / skipped / degraded の理由
+      en: Reason for failed / skipped / degraded
   - name: encoding
-    title: 文字コード
-    description: 判定に使ったエンコーディング
+    title:
+      ja: 文字コード
+      en: Character encoding
+    description:
+      ja: 判定に使ったエンコーディング
+      en: Encoding used for detection
   - name: row_count
-    title: 行数
-    description: 正規化後の行数
+    title:
+      ja: 行数
+      en: Row count
+    description:
+      ja: 正規化後の行数
+      en: Number of rows after normalization
   - name: facility_joined
-    title: 施設結合行数
-    description: 施設情報ファイルと結合できた行数。結合しない種別は NULL
+    title:
+      ja: 施設結合行数
+      en: Number of facility-joined rows
+    description:
+      ja: 施設情報ファイルと結合できた行数。結合しない種別は NULL
+      en: Number of rows that could be joined with the facility information file. NULL for types that are not joined
   - name: url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
   - name: page
-    title: 公開ページ
+    title:
+      ja: 公開ページ
+      en: Public page
   - name: retrieved_at
-    title: 取得日時
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

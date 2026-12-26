@@ -35,35 +35,77 @@ sources:
   - population-age-xls
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点。月末（2001 年 4 月から 2023 年 12 月）または 9 月末
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点。月末（2001 年 4 月から 2023 年 12 月）または 9 月末
+      en: Reference date of the count. Month-end (April 2001 to December 2023) or end of September
   - name: row_order
-    title: 行番号
-    description: その集計時点での原典の行の順番（1 から）。月末の値は区ごとに、区の合計の行の次にその区の町丁の行が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での原典の行の順番（1 から）。月末の値は区ごとに、区の合計の行の次にその区の町丁の行が続く
+      en: Order of the row in the source for that reference date (starting at 1). For month-end values, each ward total row is followed by the block area rows of that ward, ward by ward
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、西区 40135、城南区 40136、早良区 40137）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、西区 40135、城南区 40136、早良区 40137）
+      en: First 5 digits of the local government code of the ward (東区 (Higashi Ward) 40131, 博多区 (Hakata Ward) 40132, 中央区 (Chuo Ward) 40133, 南区 (Minami Ward) 40134, 西区 (Nishi Ward) 40135, 城南区 (Jonan Ward) 40136, 早良区 (Sawara Ward) 40137)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁（公称町）
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁（公称町）
+      en: 区 (ward total) / 町丁 (official block area)
   - name: street_address
-    title: 町丁
-    description: 公称町の名前（原典のまま。区の名前は含まない）。区の合計の行は NULL。人口の少ない町丁をまとめた行は「・」でつなぐ
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 公称町の名前（原典のまま。区の名前は含まない）。区の合計の行は NULL。人口の少ない町丁をまとめた行は「・」でつなぐ
+      en: Name of the official block area (as in the source; ward name not included). NULL for ward total rows. Rows that combine block areas with small populations join the names with "・"
   - name: household_total
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。日本人の住民基本台帳
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。日本人の住民基本台帳
+      en: Total of males and females (persons). Basic Resident Register of Japanese nationals
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだファイル（Excel または CSV）の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだファイル（Excel または CSV）の URL
+      en: URL of the file (Excel or CSV) from which the values of the row were imported

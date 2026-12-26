@@ -9,41 +9,77 @@ primary_key:
 - object_id
 columns:
 - name: recorded_at
-  title: 日時
+  title:
+    ja: 日時
+    en: Date and time
 - name: date
-  title: 日付
+  title:
+    ja: 日付
+    en: Date
 - name: time
-  title: 時刻
+  title:
+    ja: 時刻
+    en: Time
 - name: time_2
-  title: 時刻2
+  title:
+    ja: 時刻2
+    en: Time 2
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: entries
-  title: 入館数
+  title:
+    ja: 入館数
+    en: Number of entries
 - name: exits
-  title: 退館数
+  title:
+    ja: 退館数
+    en: Number of exits
 - name: occupancy
-  title: 滞留数
+  title:
+    ja: 滞留数
+    en: Number of persons staying
 - name: average_occupancy
-  title: 平均滞留人数
+  title:
+    ja: 平均滞留人数
+    en: Average number of persons staying
 - name: average_stay_minutes
-  title: 平均滞留時間
+  title:
+    ja: 平均滞留時間
+    en: Average length of stay
 - name: max_occupancy
-  title: 最大滞留人数
+  title:
+    ja: 最大滞留人数
+    en: Maximum number of persons staying
 - name: max_occupancy_time
-  title: 最大滞留時刻
+  title:
+    ja: 最大滞留時刻
+    en: Time of maximum occupancy
 - name: facility_code
-  title: 施設コード
+  title:
+    ja: 施設コード
+    en: Facility code
 - name: object_id
   title: ObjectId
 - name: entries_2
-  title: 入館
+  title:
+    ja: 入館
+    en: Entries
 - name: exits_2
-  title: 退館
+  title:
+    ja: 退館
+    en: Exits
 - name: occupancy_2
-  title: 滞留
+  title:
+    ja: 滞留
+    en: Staying
 - name: object_id_2
   title: ObjectId2
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

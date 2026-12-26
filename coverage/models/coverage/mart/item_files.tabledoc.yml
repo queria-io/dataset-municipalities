@@ -7,28 +7,56 @@ description:
   en: The files in catalog_datasets and catalog_files that match each item, by local government. A file matches when the dataset title (on a website, the page title and the text around the link) contains one of the item's words, or when the file follows the naming rule of the standard open datasets. Items whose source was checked and registered have the registered file. Each row is one file. The contents are not read; the results of reading them are in sources and issues.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: dataset_title
-    title: データセット名
+    title:
+      ja: データセット名
+      en: Dataset name
   - name: dataset_page_url
-    title: カタログのデータセットのページ
+    title:
+      ja: カタログのデータセットのページ
+      en: Dataset page in the catalog
   - name: name
-    title: ファイルの名前
+    title:
+      ja: ファイルの名前
+      en: File name
   - name: url
-    title: ファイルのURL
-    description: カタログがファイルの URL を一覧で公開していないデータセットでは空です。
+    title:
+      ja: ファイルのURL
+      en: File URL
+    description:
+      ja: カタログがファイルの URL を一覧で公開していないデータセットでは空です。
+      en: Empty for datasets whose file URL the catalog does not publish in its list
   - name: format
-    title: ファイル形式
+    title:
+      ja: ファイル形式
+      en: File format
   - name: modified
-    title: カタログ上の更新日
+    title:
+      ja: カタログ上の更新日
+      en: Update date in the catalog
   - name: host
-    title: カタログのホスト名
+    title:
+      ja: カタログのホスト名
+      en: Catalog hostname
   - name: matched_by
-    title: 該当した理由
-    description: title はデータセット名、file_name は標準のファイル名、registered は個別に登録したファイルです。
+    title:
+      ja: 該当した理由
+      en: Reason for the match
+    description:
+      ja: title はデータセット名、file_name は標準のファイル名、registered は個別に登録したファイルです。
+      en: title means the dataset name, file_name means the standard file name, and registered means an individually registered file
   - name: selected
-    title: 選んだファイル
-    description: 自治体と項目ごとに 1 つだけ true です。形式と更新日をもとに選びます。自治体のカタログとして登録したサイトのファイルを優先します。
+    title:
+      ja: 選んだファイル
+      en: Selected file
+    description:
+      ja: 自治体と項目ごとに 1 つだけ true です。形式と更新日をもとに選びます。自治体のカタログとして登録したサイトのファイルを優先します。
+      en: Only one is true per municipality and item. Selected based on format and update date. Files on sites registered as the municipality's catalog take priority

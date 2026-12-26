@@ -10,33 +10,65 @@ sources:
     url: https://t1070170.dupf.jp/ckan/dataset/j009_001
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: facility_id
     title: ID
-    description: 元データの No.
+    description:
+      ja: 元データの No.
+      en: No. in the source data
   - name: name
-    title: 名称
-    description: 元データの見出しは「駐輪場名称」
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 元データの見出しは「駐輪場名称」
+      en: The heading in the source data is "駐輪場名称" (bicycle parking lot name)
   - name: nearest_station
-    title: 最寄りの TX 駅
+    title:
+      ja: 最寄りの TX 駅
+      en: Nearest TX station
   - name: full_address
-    title: 所在地
-    description: 「茨城県」を前に付けている
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 「茨城県」を前に付けている
+      en: '"茨城県" (Ibaraki Prefecture) is prefixed'
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: parking_category
-    title: 駐車区分
+    title:
+      ja: 駐車区分
+      en: Parking category
   - name: available_notes
-    title: 利用時間
+    title:
+      ja: 利用時間
+      en: Hours of use
   - name: vehicles
-    title: 駐車可能な車両
+    title:
+      ja: 駐車可能な車両
+      en: Vehicles allowed to park
   - name: fee_details
-    title: 料金
+    title:
+      ja: 料金
+      en: Fee
   - name: capacity
-    title: 供用台数
-    description: 車種を分けない合計
+    title:
+      ja: 供用台数
+      en: Number of vehicles or docks in service
+    description:
+      ja: 車種を分けない合計
+      en: Total without distinguishing vehicle type
   - name: notes
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks

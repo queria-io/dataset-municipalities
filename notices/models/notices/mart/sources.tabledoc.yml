@@ -17,24 +17,50 @@ description:
     Source: Official websites of prefectures and municipalities. Collected by Queria's crawler.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: kind
-    title: 種類
-    description: tender_notice（入札公告）、tender_result（入札結果）、proposal（プロポーザル・公募）、subsidy（補助金・助成）
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: tender_notice（入札公告）、tender_result（入札結果）、proposal（プロポーザル・公募）、subsidy（補助金・助成）
+      en: tender_notice (tender announcement), tender_result (bid result), proposal (proposal or open call), subsidy (subsidies and grants)
   - name: url
-    title: ページの URL
-    description: 一覧のページ。見つかっていない種類は空
+    title:
+      ja: ページの URL
+      en: Page URL
+    description:
+      ja: 一覧のページ。見つかっていない種類は空
+      en: List page. Empty for types not found
   - name: title
-    title: ページの題名
+    title:
+      ja: ページの題名
+      en: Page title
   - name: notices
-    title: 載っていた件数
-    description: 最後に確認したとき、このページにあったこの種類の件数
+    title:
+      ja: 載っていた件数
+      en: Number of notices listed
+    description:
+      ja: 最後に確認したとき、このページにあったこの種類の件数
+      en: Number of notices of this type on the page at the last check
   - name: status
-    title: 確認の結果
-    description: ok（開けて、件が載っていた）、no_notices（開けたが、この種類の件が無かった）、not_opened（開けなかった）。url が空の行は、no_list_page（一覧のページが見つかっていない）、top_page_not_opened（トップページが開けない）、no_section_found（入札・補助金のページが見つからない）
+    title:
+      ja: 確認の結果
+      en: Check result
+    description:
+      ja: ok（開けて、件が載っていた）、no_notices（開けたが、この種類の件が無かった）、not_opened（開けなかった）。url が空の行は、no_list_page（一覧のページが見つかっていない）、top_page_not_opened（トップページが開けない）、no_section_found（入札・補助金のページが見つからない）
+      en: ok (opened and notices were listed), no_notices (opened but had no notices of this type), not_opened (could not be opened). Rows with an empty url are no_list_page (list page not found), top_page_not_opened (the top page could not be opened), or no_section_found (no tender or subsidy page found)
   - name: found_at
-    title: 一覧に加えた日
-    description: このページを初めて一覧に加えた日。url が空の行は空
+    title:
+      ja: 一覧に加えた日
+      en: Date added to the list
+    description:
+      ja: このページを初めて一覧に加えた日。url が空の行は空
+      en: Date this page was first added to the list. Empty for rows with an empty url
   - name: checked_at
-    title: 最後に確認した日
+    title:
+      ja: 最後に確認した日
+      en: Date last checked

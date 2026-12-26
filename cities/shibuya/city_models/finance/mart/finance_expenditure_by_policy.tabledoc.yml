@@ -8,32 +8,60 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: fiscal_year
-  title: 会計年度_西暦
+  title:
+    ja: 会計年度_西暦
+    en: Fiscal year (Western calendar)
 - name: fiscal_year_japanese
-  title: 会計年度_和暦
+  title:
+    ja: 会計年度_和暦
+    en: Fiscal year (Japanese era)
 - name: policy_area_code
-  title: 政策分野コード_渋谷区長期基本計画
+  title:
+    ja: 政策分野コード_渋谷区長期基本計画
+    en: 'Policy area code: Shibuya City Long-Term Basic Plan'
 - name: policy_area
-  title: 政策分野_渋谷区長期基本計画
+  title:
+    ja: 政策分野_渋谷区長期基本計画
+    en: 'Policy area: Shibuya City Long-Term Basic Plan'
 - name: measure_code
-  title: 施策コード
+  title:
+    ja: 施策コード
+    en: Measure code
 - name: policy
-  title: 政策
+  title:
+    ja: 政策
+    en: Policy
 - name: measure_category
-  title: 施策分類
+  title:
+    ja: 施策分類
+    en: Measure category
 - name: account_type
-  title: 会計区分
+  title:
+    ja: 会計区分
+    en: Account category
 - name: settled_amount_thousand_yen
-  title: 決算額_千円
+  title:
+    ja: 決算額_千円
+    en: Settled amount (thousand yen)
 - name: settled_amount_yen
-  title: 決算額_円
+  title:
+    ja: 決算額_円
+    en: Settled amount (yen)
 - name: main_projects
-  title: 主な事業等
+  title:
+    ja: 主な事業等
+    en: Main projects, etc.
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

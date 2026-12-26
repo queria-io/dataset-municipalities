@@ -8,23 +8,39 @@ topics:
 sources: [city]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: area_code
-    title: 地域を識別するコード
+    title:
+      ja: 地域を識別するコード
+      en: Code identifying the area
   - name: local_government_name
-    title: 地方公共団体の名称
+    title:
+      ja: 地方公共団体の名称
+      en: Name of local government
   - name: reference_date
-    title: データの調査年月日
+    title:
+      ja: データの調査年月日
+      en: Data survey date
   - name: area_name
-    title: 地域の名称
+    title:
+      ja: 地域の名称
+      en: Area name
   - name: sex
-    title: 性別
+    title:
+      ja: 性別
+      en: Sex
     description: male/female
     dimension: categorical
   - name: age_group
-    title: 年齢層
+    title:
+      ja: 年齢層
+      en: Age bracket
     description: 0-4, 5-9, ..., 85+
     dimension: categorical
   - name: population
-    title: 該当性別・年齢層の人口
+    title:
+      ja: 該当性別・年齢層の人口
+      en: Population of the relevant sex and age group

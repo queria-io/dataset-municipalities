@@ -8,25 +8,47 @@ primary_key:
 - object_id
 columns:
 - name: year
-  title: 年
+  title:
+    ja: 年
+    en: Year
 - name: month
-  title: 月
+  title:
+    ja: 月
+    en: Month
 - name: day
-  title: 日
+  title:
+    ja: 日
+    en: Days
 - name: day_of_week
-  title: 曜日
+  title:
+    ja: 曜日
+    en: Day of week
 - name: area_name
-  title: エリア
+  title:
+    ja: エリア
+    en: Area
 - name: age_group
-  title: 年代
+  title:
+    ja: 年代
+    en: Age group
 - name: nationality
-  title: 国籍
+  title:
+    ja: 国籍
+    en: Nationality
 - name: time_slot
-  title: 時間帯
+  title:
+    ja: 時間帯
+    en: Time of day
 - name: garbage_type
-  title: ごみ種類
+  title:
+    ja: ごみ種類
+    en: Type of litter
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

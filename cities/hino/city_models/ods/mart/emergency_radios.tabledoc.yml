@@ -22,79 +22,165 @@ sources:
 - '1026912'
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
-  description: 非推奨。local_government_code を使う
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 非推奨。local_government_code を使う
+    en: Deprecated. Use local_government_code
   dimension: categorical
 - name: facility_id
-  title: 施設ID
-  description: 併走する施設情報ファイルとの結合キー
+  title:
+    ja: 施設ID
+    en: Facility ID
+  description:
+    ja: 併走する施設情報ファイルとの結合キー
+    en: Join key with the accompanying facility information file
 - name: equipment_id
-  title: 設備ID
+  title:
+    ja: 設備ID
+    en: Equipment ID
 - name: radio_id
-  title: 防災行政無線ID
+  title:
+    ja: 防災行政無線ID
+    en: Disaster prevention radio ID
 - name: name
-  title: 名称
-  description: 設置されている施設の名称
+  title:
+    ja: 名称
+    en: Name
+  description:
+    ja: 設置されている施設の名称
+    en: Name of the facility where it is installed
 - name: name_kana
-  title: 名称カナ
+  title:
+    ja: 名称カナ
+    en: Name kana
 - name: name_en
-  title: 名称英字
+  title:
+    ja: 名称英字
+    en: Name in Latin characters
 - name: full_address
-  title: 所在地
-  description: 非推奨。full_address を使う
+  title:
+    ja: 所在地
+    en: Location
+  description:
+    ja: 非推奨。full_address を使う
+    en: Deprecated. Use full_address
   dimension: categorical
 - name: prefecture
-  title: 都道府県
+  title:
+    ja: 都道府県
+    en: Prefecture
 - name: city
-  title: 市区町村
+  title:
+    ja: 市区町村
+    en: Municipality
 - name: town
-  title: 町字
+  title:
+    ja: 町字
+    en: Machiaza (town section)
 - name: street_number
-  title: 番地以下
+  title:
+    ja: 番地以下
+    en: Block number and below
 - name: building_name
-  title: 建物名等
+  title:
+    ja: 建物名等
+    en: Building name, etc.
 - name: postal_code
-  title: 郵便番号
+  title:
+    ja: 郵便番号
+    en: Postal code
   entity: postal_code
 - name: phone_number
-  title: 電話番号
+  title:
+    ja: 電話番号
+    en: Phone number
 - name: latitude
-  title: 緯度
-  description: 非推奨。latitude を使う
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: 非推奨。latitude を使う
+    en: Deprecated. Use latitude
   dimension: categorical
 - name: longitude
-  title: 経度
-  description: 非推奨。longitude を使う
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: 非推奨。longitude を使う
+    en: Deprecated. Use longitude
   dimension: categorical
 - name: geo_latitude
-  title: 緯度（地図表示用）
-  description: 地図表示用の緯度（Queria が付与）。由来は geo_source
+  title:
+    ja: 緯度（地図表示用）
+    en: Latitude (for map display)
+  description:
+    ja: 地図表示用の緯度（Queria が付与）。由来は geo_source
+    en: Latitude for map display (added by Queria). See geo_source for its origin
 - name: geo_longitude
-  title: 経度（地図表示用）
-  description: Queria が付与。geo_lat と対になる経度
+  title:
+    ja: 経度（地図表示用）
+    en: Longitude (for map display)
+  description:
+    ja: Queria が付与。geo_lat と対になる経度
+    en: Assigned by Queria. Longitude paired with geo_lat
 - name: geo_source
-  title: 座標の由来
-  description: source=原典のまま、source_swapped=緯度と経度を入れ替えた値、NULL=座標なし
+  title:
+    ja: 座標の由来
+    en: Origin of coordinates
+  description:
+    ja: source=原典のまま、source_swapped=緯度と経度を入れ替えた値、NULL=座標なし
+    en: source=as in the source, source_swapped=value with latitude and longitude swapped, NULL=no coordinates
 - name: geo_level
-  title: 座標の粒度
-  description: 原典由来のため source 固定
+  title:
+    ja: 座標の粒度
+    en: Granularity of coordinates
+  description:
+    ja: 原典由来のため source 固定
+    en: Fixed to source because it comes from the source data
 - name: geometry
-  title: ジオメトリ
-  description: Queria が付与。geo_lat / geo_lon から作った POINT。座標が無い行は NULL
+  title:
+    ja: ジオメトリ
+    en: Geometry
+  description:
+    ja: Queria が付与。geo_lat / geo_lon から作った POINT。座標が無い行は NULL
+    en: Added by Queria. POINT created from geo_lat / geo_lon. NULL for rows without coordinates
 - name: district
-  title: 地区名
+  title:
+    ja: 地区名
+    en: District name
 - name: description
-  title: 説明
+  title:
+    ja: 説明
+    en: Description
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: extras
-  title: 追加列
-  description: 標準列にマッピングできなかった元データの列（JSON）
+  title:
+    ja: 追加列
+    en: Additional columns
+  description:
+    ja: 標準列にマッピングできなかった元データの列（JSON）
+    en: Source data columns that could not be mapped to standard columns (JSON)
 - name: as_of
-  title: データ時点
-  description: 日野市が公開ページに掲げている値。取得日ではない
+  title:
+    ja: データ時点
+    en: Data as of date
+  description:
+    ja: 日野市が公開ページに掲げている値。取得日ではない
+    en: Value that Hino City shows on the public page. Not the retrieval date
 - name: source_url
-  title: 取得元URL
+  title:
+    ja: 取得元URL
+    en: Source URL
 - name: source_page
-  title: 公開ページ
-  description: 日野市サイト上の、このデータの公開ページ
+  title:
+    ja: 公開ページ
+    en: Public page
+  description:
+    ja: 日野市サイト上の、このデータの公開ページ
+    en: Public page of this data on the Hino City website

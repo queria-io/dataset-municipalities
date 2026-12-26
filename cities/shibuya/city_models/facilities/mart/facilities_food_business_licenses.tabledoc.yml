@@ -8,86 +8,166 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: city_and_county
-  title: 地方公共団体名
+  title:
+    ja: 地方公共団体名
+    en: Local government name
 - name: row_number
   title: 'No'
 - name: permit_number
-  title: 許可番号
+  title:
+    ja: 許可番号
+    en: Permit number
 - name: business_status
-  title: 営業ステータス
+  title:
+    ja: 営業ステータス
+    en: Business status
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: facility_name_kana
-  title: 施設名称_カナ
+  title:
+    ja: 施設名称_カナ
+    en: 'Facility name: kana'
 - name: facility_name_en
-  title: 施設名称_英字
+  title:
+    ja: 施設名称_英字
+    en: 'Facility name: alphabetic'
 - name: facility_name_has_gaiji
-  title: 施設名称_外字包含フラグ
+  title:
+    ja: 施設名称_外字包含フラグ
+    en: 'Facility name: external character (gaiji) flag'
 - name: full_address
-  title: 施設所在地_連結表記
+  title:
+    ja: 施設所在地_連結表記
+    en: 'Facility location: full address'
 - name: address_local_government_code
-  title: 施設所在地_全国地方公共団体コード
+  title:
+    ja: 施設所在地_全国地方公共団体コード
+    en: 'Facility location: Local government code'
 - name: prefecture
-  title: 施設所在地_都道府県
+  title:
+    ja: 施設所在地_都道府県
+    en: 'Facility location: prefecture'
 - name: city
-  title: 施設所在地_市区町村
+  title:
+    ja: 施設所在地_市区町村
+    en: 'Facility location: municipality'
 - name: street_address
-  title: 施設所在地_町字
+  title:
+    ja: 施設所在地_町字
+    en: 'Facility location: town and aza'
 - name: city_block
-  title: 施設所在地_番地
+  title:
+    ja: 施設所在地_番地
+    en: 'Facility location: lot number'
 - name: building_name
-  title: 施設所在地_方書
+  title:
+    ja: 施設所在地_方書
+    en: 'Facility location: building name and room'
 - name: postal_code
-  title: 施設郵便番号
+  title:
+    ja: 施設郵便番号
+    en: Facility postal code
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: phone_number
-  title: 施設電話番号
+  title:
+    ja: 施設電話番号
+    en: Facility phone number
 - name: business_kind
-  title: 営業の種類もしくは営業の形態
+  title:
+    ja: 営業の種類もしくは営業の形態
+    en: Type or form of business
 - name: business_type
-  title: 業態
+  title:
+    ja: 業態
+    en: Business type
 - name: permit_conditions
-  title: 許可条件
+  title:
+    ja: 許可条件
+    en: Permit conditions
 - name: operator_legal_form
-  title: 運営者法人格
+  title:
+    ja: 運営者法人格
+    en: Legal form of operator
 - name: legal_entity_name
-  title: 法人名
+  title:
+    ja: 法人名
+    en: Corporation name
 - name: legal_entity_name_has_gaiji
-  title: 法人名_外字包含フラグ
+  title:
+    ja: 法人名_外字包含フラグ
+    en: 'Corporation name: external character (gaiji) flag'
 - name: legal_entity_number
-  title: 法人番号
+  title:
+    ja: 法人番号
+    en: Corporate number
 - name: legal_entity_address
-  title: 法人住所_連結表記
+  title:
+    ja: 法人住所_連結表記
+    en: 'Corporate address: full address'
 - name: legal_entity_building_name
-  title: 法人住所_方書
+  title:
+    ja: 法人住所_方書
+    en: 'Corporate address: building name and room'
 - name: legal_entity_phone_number
-  title: 法人電話番号
+  title:
+    ja: 法人電話番号
+    en: Corporate phone number
 - name: legal_entity_address_has_gaiji
-  title: 法人住所_外字包含フラグ
+  title:
+    ja: 法人住所_外字包含フラグ
+    en: 'Corporate address: external character (gaiji) flag'
 - name: application_type
-  title: 申請区分
+  title:
+    ja: 申請区分
+    en: Application category
 - name: permit_or_notification
-  title: 許可あるいは届出
+  title:
+    ja: 許可あるいは届出
+    en: Permit or notification
 - name: first_permit_date
-  title: 初回許可日
+  title:
+    ja: 初回許可日
+    en: Date of first permit
 - name: permit_decided_on
-  title: 許可決定日
+  title:
+    ja: 許可決定日
+    en: Date of permit decision
 - name: permit_started_on
-  title: 許可開始日もしくは届出受理日
+  title:
+    ja: 許可開始日もしくは届出受理日
+    en: Permit start date or notification acceptance date
 - name: permit_expires_on
-  title: 許可満了日
+  title:
+    ja: 許可満了日
+    en: Permit expiry date
 - name: closed_on
-  title: 廃業日
+  title:
+    ja: 廃業日
+    en: Business closure date
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

@@ -8,19 +8,35 @@ primary_key:
 - object_id
 columns:
 - name: data_date
-  title: データ日
+  title:
+    ja: データ日
+    en: Data date
 - name: division
-  title: 区分
+  title:
+    ja: 区分
+    en: Category
 - name: value_yen
-  title: 価格_円_
+  title:
+    ja: 価格_円_
+    en: Value (yen)
 - name: quantity
-  title: 数量
+  title:
+    ja: 数量
+    en: Quantity
 - name: unit
-  title: 単位
+  title:
+    ja: 単位
+    en: Unit
 - name: notes
-  title: 備考
+  title:
+    ja: 備考
+    en: Remarks
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

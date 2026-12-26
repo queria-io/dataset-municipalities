@@ -31,44 +31,100 @@ sources:
   - town-population-past
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）
+      en: Year (Western calendar) of as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月の 1 日現在）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月の 1 日現在）
+      en: Reference date of the count (as of day 1 of the month in the source)
   - name: row_order
-    title: 行番号
-    description: 町丁の順番。town_population に同じ日付がある時点では、その町丁の row_order と同じ。同じ町丁の総数と年齢階級の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: 町丁の順番。town_population に同じ日付がある時点では、その町丁の row_order と同じ。同じ町丁の総数と年齢階級の行は同じ番号
+      en: Order of the block area. For reference dates where town_population has the same date, it matches the row_order of that block area. The 総数 and age group rows of the same block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 福井市の全国地方公共団体コードの上5桁（18201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 福井市の全国地方公共団体コードの上5桁（18201）
+      en: First 5 digits of the local government code of Fukui City (18201)
   - name: city_and_county
-    title: 市区町村
-    description: 福井市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 福井市
+      en: 福井市 (Fukui City)
   - name: row_type
-    title: 行の区分
-    description: 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 町丁
+      en: Block area
   - name: street_address
-    title: 町丁
-    description: 町丁の名前
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前
+      en: Name of the block area
   - name: age_group
-    title: 年齢
-    description: 総数 / 0～4歳 から 95～99歳 / 100歳以上
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 総数 / 0～4歳 から 95～99歳 / 100歳以上
+      en: 総数 (total) / 0～4歳 to 95～99歳 / 100歳以上 (100 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と 100歳以上は NULL
+      en: Upper age limit (years of age). NULL for 総数 and 100歳以上
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿された町丁は NULL
+      en: Total of males and females (persons). NULL for suppressed block areas
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿された町丁は NULL
+      en: Male population (persons). NULL for suppressed block areas
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿された町丁は NULL
+      en: Female population (persons). NULL for suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

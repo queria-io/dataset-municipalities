@@ -26,54 +26,116 @@ sources:
   - shokuhineigyokyokadaicho
 columns:
   - name: source_as_of
-    title: 台帳の時点
-    description: 配布ページが示す「○年○月○日現在」
+    title:
+      ja: 台帳の時点
+      en: Register as of date
+    description:
+      ja: 配布ページが示す「○年○月○日現在」
+      en: The "as of" date ("○年○月○日現在") shown on the distribution page
   - name: facility_type
-    title: 施設の種別
-    description: 理容所 / 美容所 / 旅館 / クリーニング所
+    title:
+      ja: 施設の種別
+      en: Facility type
+    description:
+      ja: 理容所 / 美容所 / 旅館 / クリーニング所
+      en: 理容所 (barber shop) / 美容所 (beauty salon) / 旅館 (inn) / クリーニング所 (dry cleaner)
   - name: permit_number
-    title: 確認番号
-    description: 理容所・美容所・クリーニング所は確認番号、旅館は許可番号
+    title:
+      ja: 確認番号
+      en: Confirmation number
+    description:
+      ja: 理容所・美容所・クリーニング所は確認番号、旅館は許可番号
+      en: Confirmation number for barber shops, beauty salons, and dry cleaners, and permit number for inns
   - name: business_form
-    title: 営業形態
-    description: クリーニング所は一般・取次所など、旅館は旅館・ホテル営業など。理容所・美容所は空
+    title:
+      ja: 営業形態
+      en: Business format
+    description:
+      ja: クリーニング所は一般・取次所など、旅館は旅館・ホテル営業など。理容所・美容所は空
+      en: For dry cleaners, 一般 (general), 取次所 (collection point), etc.; for inns, 旅館・ホテル営業 (inn and hotel business), etc. Empty for barber shops and beauty salons
   - name: name
-    title: 施設名称
+    title:
+      ja: 施設名称
+      en: Facility name
   - name: address
-    title: 施設所在地
+    title:
+      ja: 施設所在地
+      en: Facility address
   - name: building
-    title: 施設ビル名
+    title:
+      ja: 施設ビル名
+      en: Facility building name
   - name: phone_number
-    title: 施設電話番号
+    title:
+      ja: 施設電話番号
+      en: Facility phone number
   - name: permit_date
-    title: 確認日
-    description: 理容所・美容所・クリーニング所は確認年月日、旅館は許可年月日
+    title:
+      ja: 確認日
+      en: Confirmation date
+    description:
+      ja: 理容所・美容所・クリーニング所は確認年月日、旅館は許可年月日
+      en: Confirmation date for barber shops, beauty salons, and dry cleaners, and permit date for inns
   - name: operator_name
-    title: 営業者氏名
+    title:
+      ja: 営業者氏名
+      en: Business operator name
   - name: operator_address
-    title: 営業者住所
+    title:
+      ja: 営業者住所
+      en: Business operator address
   - name: operator_building
-    title: 営業者ビル名
+    title:
+      ja: 営業者ビル名
+      en: Business operator building name
   - name: operator_phone_number
-    title: 営業者電話番号
+    title:
+      ja: 営業者電話番号
+      en: Business operator phone number
   - name: representative_name
-    title: 法人代表者氏名
+    title:
+      ja: 法人代表者氏名
+      en: Corporate representative name
   - name: city_code
-    title: 市区町村コード
-    description: 所在地から求めた 5 桁の市区町村コード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 所在地から求めた 5 桁の市区町村コード
+      en: 5-digit Municipality code derived from the address
     entity: city
   - name: geo_latitude
-    title: 緯度
-    description: 所在地から求めた十進度（JGD2011）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 所在地から求めた十進度（JGD2011）
+      en: Decimal degrees derived from the address (JGD2011)
   - name: geo_longitude
-    title: 経度
-    description: 所在地から求めた十進度（JGD2011）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 所在地から求めた十進度（JGD2011）
+      en: Decimal degrees derived from the address (JGD2011)
   - name: geo_source
-    title: 座標の由来
-    description: abr（所在地から求めた）または空
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: abr（所在地から求めた）または空
+      en: abr (derived from the address) or empty
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_lat / geo_lon の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_lat / geo_lon の POINT。座標が無い行は NULL
+      en: POINT of geo_lat / geo_lon. NULL for rows without coordinates

@@ -22,76 +22,148 @@ sources:
     url: https://www.city.tsukuba.lg.jp/material/files/group/4/202412hinannbasyo.csv
 columns:
   - name: shelter_id
-    title: 避難場所ID
+    title:
+      ja: 避難場所ID
+      en: Evacuation site ID
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: name_kana
-    title: 名称（カナ）
+    title:
+      ja: 名称（カナ）
+      en: Name (kana)
   - name: name_en
-    title: 名称（英字）
+    title:
+      ja: 名称（英字）
+      en: Name (alphabetic)
   - name: city
-    title: 市区町村
+    title:
+      ja: 市区町村
+      en: Municipality
   - name: town
-    title: 町字
+    title:
+      ja: 町字
+      en: Machiaza (town section)
   - name: city_block
-    title: 番地以下
+    title:
+      ja: 番地以下
+      en: Block number and below
   - name: building_name
-    title: 建物名等（方書）
+    title:
+      ja: 建物名等（方書）
+      en: Building name, etc. (address supplement)
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: elevation
-    title: 標高
+    title:
+      ja: 標高
+      en: Elevation
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: phone_extension
-    title: 内線番号
+    title:
+      ja: 内線番号
+      en: Extension number
   - name: email
-    title: 連絡先メールアドレス
+    title:
+      ja: 連絡先メールアドレス
+      en: Contact email address
   - name: form_url
-    title: 連絡先FormURL
+    title:
+      ja: 連絡先FormURL
+      en: Contact form URL
   - name: contact_note
-    title: 連絡先備考
+    title:
+      ja: 連絡先備考
+      en: Contact remarks
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: local_government_name
-    title: 地方公共団体名
+    title:
+      ja: 地方公共団体名
+      en: Local government name
   - name: is_flood_shelter
-    title: 災害種別_洪水
+    title:
+      ja: 災害種別_洪水
+      en: Disaster type, flood
   - name: is_landslide_shelter
-    title: 災害種別_崖崩れ・土石流・地滑り
+    title:
+      ja: 災害種別_崖崩れ・土石流・地滑り
+      en: Disaster type, cliff collapse, debris flow and landslide
   - name: is_storm_surge_shelter
-    title: 災害種別_高潮
+    title:
+      ja: 災害種別_高潮
+      en: Disaster type, storm surge
   - name: is_earthquake_shelter
-    title: 災害種別_地震
+    title:
+      ja: 災害種別_地震
+      en: Disaster type, earthquake
   - name: is_tsunami_shelter
-    title: 災害種別_津波
+    title:
+      ja: 災害種別_津波
+      en: Disaster type, tsunami
   - name: is_large_fire_shelter
-    title: 災害種別_大規模な火事
+    title:
+      ja: 災害種別_大規模な火事
+      en: Disaster type, large-scale fire
   - name: is_inland_flooding_shelter
-    title: 災害種別_内水氾濫
+    title:
+      ja: 災害種別_内水氾濫
+      en: Disaster type, inland flooding
   - name: is_volcanic_shelter
-    title: 災害種別_火山現象
+    title:
+      ja: 災害種別_火山現象
+      en: Disaster type, volcanic phenomena
   - name: duplicated_with_shelter
-    title: 指定避難所との重複
+    title:
+      ja: 指定避難所との重複
+      en: Overlap with designated evacuation shelters
   - name: capacity
-    title: 想定収容人数
+    title:
+      ja: 想定収容人数
+      en: Assumed capacity
   - name: target_areas
-    title: 対象となる町会・自治会
+    title:
+      ja: 対象となる町会・自治会
+      en: Covered neighborhood and residents' associations
   - name: source_url
-    title: 出典ページの URL
+    title:
+      ja: 出典ページの URL
+      en: URL of the source page
   - name: image_url
-    title: 画像URL
+    title:
+      ja: 画像URL
+      en: Image URL
   - name: image_license
-    title: 画像ライセンス
+    title:
+      ja: 画像ライセンス
+      en: Image license
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: full_address
-    title: 所在地（連結表記）
+    title:
+      ja: 所在地（連結表記）
+      en: Location (concatenated form)
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture

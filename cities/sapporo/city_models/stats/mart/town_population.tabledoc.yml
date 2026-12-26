@@ -32,35 +32,77 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（毎年 1・4・7・10 月の 1 日。2003 年 7 月より前は 4 月と 10 月、1998 年は 10 月だけ）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（毎年 1・4・7・10 月の 1 日。2003 年 7 月より前は 4 月と 10 月、1998 年は 10 月だけ）
+      en: Reference date of the count (day 1 of January, April, July, and October (1, 4, 7, 10) of each year. April and October before July 2003, and only October in 1998)
   - name: row_order
-    title: 行番号
-    description: その時点の原典での行の順番（1 から）。区ごとに町丁目と町の小計の行が並び、区の合計の行がその区の最後、市の合計の行が全体の最後にある
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の原典での行の順番（1 から）。区ごとに町丁目と町の小計の行が並び、区の合計の行がその区の最後、市の合計の行が全体の最後にある
+      en: Order of the row in the source for that reference date (starting at 1). For each ward, rows of chome-level block areas and town subtotals are listed, with the ward total row last in that ward and the city total row last overall
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+      en: First 5 digits of the local government code of the ward (中央区 (Chuo Ward) 01101 to 清田区 (Kiyota Ward) 01110). City total rows have 01100 of Sapporo City
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前。市の合計の行は札幌市
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前。市の合計の行は札幌市
+      en: Name of the ward to which the row belongs. 札幌市 (Sapporo City) for city total rows
   - name: row_type
-    title: 行の区分
-    description: 市（市の合計）/ 区（区の合計）/ 区小計 / 町小計（条丁目の和）/ 町丁目
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（市の合計）/ 区（区の合計）/ 区小計 / 町小計（条丁目の和）/ 町丁目
+      en: 市 (city total) / 区 (ward total) / 区小計 (ward subtotal) / 町小計 (town subtotal; sum of jo-chome) / 町丁目 (chome-level block area)
   - name: street_address
-    title: 町丁目
-    description: 町丁目と町の小計の名前（全角の数字・括弧を半角にし、空白を除いた形）。区の小計の行は出張所の範囲（「篠路出張所を除く北区計」など）。市・区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目と町の小計の名前（全角の数字・括弧を半角にし、空白を除いた形）。区の小計の行は出張所の範囲（「篠路出張所を除く北区計」など）。市・区の合計の行は NULL
+      en: Name of the chome-level block area or town subtotal (full-width digits and parentheses converted to half-width, and spaces removed). Ward subtotal rows have the branch office coverage (such as "篠路出張所を除く北区計"). NULL for city and ward total rows
   - name: household_total
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。住民基本台帳人口
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。住民基本台帳人口
+      en: Total of males and females (persons). Basic Resident Register population
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: source_url
-    title: 出典 URL
-    description: その時点の CSV の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その時点の CSV の URL
+      en: URL of the CSV for that point in time

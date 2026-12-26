@@ -7,24 +7,48 @@ description:
   en: The monthly checks of the pages and catalogues where local governments publish open data. Each row is one URL of one local government. The URLs in the Digital Agency directory and those found before are opened, and the catalogues they link to are recorded. When none of them opens, the open data page is searched for from the official website. For a catalogue shared by several local governments, the status is that of the catalogue's front page.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: url
-    title: 掲載サイトのURL
+    title:
+      ja: 掲載サイトのURL
+      en: Publication site URL
   - name: title
-    title: ページの題名
+    title:
+      ja: ページの題名
+      en: Page title
   - name: kind
-    title: 掲載サイトの種類
-    description: ckan・dataeye・shirasagi・arcgis はカタログ、site は自治体のウェブサイトのページ、other はそのほかのページです。一度も開けていない URL では空です。
+    title:
+      ja: 掲載サイトの種類
+      en: Publication site type
+    description:
+      ja: ckan・dataeye・shirasagi・arcgis はカタログ、site は自治体のウェブサイトのページ、other はそのほかのページです。一度も開けていない URL では空です。
+      en: ckan, dataeye, shirasagi, and arcgis are catalogs, site is a page on the municipality's website, and other is any other page. Empty for URLs never successfully opened
   - name: found_from
-    title: 見つけた元
-    description: list はデジタル庁の一覧とその訂正、top・section・path・sitemap は公式サイトのトップページ・分類のページ・よくあるパス・サイトマップです。ほかのページのリンクから見つけたときは、そのページの URL です。
+    title:
+      ja: 見つけた元
+      en: Where it was found
+    description:
+      ja: list はデジタル庁の一覧とその訂正、top・section・path・sitemap は公式サイトのトップページ・分類のページ・よくあるパス・サイトマップです。ほかのページのリンクから見つけたときは、そのページの URL です。
+      en: list means the Digital Agency list and its corrections, and top, section, path, and sitemap mean the official site's top page, category pages, common paths, and sitemap. When found from a link on another page, the URL of that page
   - name: status
-    title: 前回の確認の結果
-    description: open は開けた、not_found はページかホストが無い、refused は robots.txt かサーバーが接続を断った、error はサーバーのエラー、no_response は応答が無いことを示します。
+    title:
+      ja: 前回の確認の結果
+      en: Result of the previous check
+    description:
+      ja: open は開けた、not_found はページかホストが無い、refused は robots.txt かサーバーが接続を断った、error はサーバーのエラー、no_response は応答が無いことを示します。
+      en: open means it opened, not_found means the page or host does not exist, refused means robots.txt or the server refused the connection, error means a server error, and no_response means no response
   - name: first_found_on
-    title: 最初に見つけた日
+    title:
+      ja: 最初に見つけた日
+      en: Date first found
   - name: last_opened_on
-    title: 最後に開けた日
+    title:
+      ja: 最後に開けた日
+      en: Date last opened
   - name: last_checked_on
-    title: 最後に確認した日
+    title:
+      ja: 最後に確認した日
+      en: Date last checked

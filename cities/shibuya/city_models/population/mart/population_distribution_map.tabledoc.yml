@@ -8,17 +8,31 @@ primary_key:
 - object_id
 columns:
 - name: chome_name
-  title: 町丁目
+  title:
+    ja: 町丁目
+    en: Block area (chome)
 - name: population_0_14
-  title: 人口_0_14歳_
+  title:
+    ja: 人口_0_14歳_
+    en: Population (ages 0-14)
 - name: population_15_64
-  title: 人口_15_64歳_
+  title:
+    ja: 人口_15_64歳_
+    en: Population (ages 15-64)
 - name: population_65_and_over
-  title: 人口_65歳以上_
+  title:
+    ja: 人口_65歳以上_
+    en: Population (ages 65 and over)
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

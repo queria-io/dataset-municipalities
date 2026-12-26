@@ -34,38 +34,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点（`as_of_date`）の年（西暦）。1 月 1 日に最も近い時点の年とは限らない（1989〜1998 年は前年 9 月末の時点）。最新の時点が 9 月末のときは、同じ年に 2 時点
+      en: Year (Western calendar) of the reference date (`as_of_date`). Not necessarily the year of the date closest to January 1 (for 1989〜1998 it is the date at the end of September of the previous year). When the latest date is the end of September, there are two reference dates in the same year
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の日付。1999 年までは 9 月 30 日、2000 年からは 3 月 31 日、これに最新の時点）
+      en: 'Reference date of the count (date in the source: September 30 through 1999, March 31 from 2000, plus the latest date)'
   - name: row_order
-    title: 行番号
-    description: その時点の区の合計の行または町丁の順番（1 から）。同じ行の年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の区の合計の行または町丁の順番（1 から）。同じ行の年齢の行は同じ番号
+      en: Order of the ward total row or block area within that reference date (starting at 1). Age rows of the same row share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（門司区 40101、若松区 40103、戸畑区 40105、小倉北区 40106、小倉南区 40107、八幡東区 40108、八幡西区 40109）
+      en: First 5 digits of the local government code of the ward (門司区 (Moji Ward) 40101, 若松区 (Wakamatsu Ward) 40103, 戸畑区 (Tobata Ward) 40105, 小倉北区 (Kokurakita Ward) 40106, 小倉南区 (Kokuraminami Ward) 40107, 八幡東区 (Yahatahigashi Ward) 40108, 八幡西区 (Yahatanishi Ward) 40109)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁
+      en: 区 (ward total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。旧門司一丁目）。区の合計の行は NULL
+      en: Name of the block area (including chome; 旧門司一丁目). NULL for ward total rows
   - name: age_group
-    title: 年齢階級
-    description: 総数 / 0～4歳 から 80～84歳 の 5 歳階級（全角の「～」）/ 85歳以上 / 年齢不詳
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数 / 0～4歳 から 80～84歳 の 5 歳階級（全角の「～」）/ 85歳以上 / 年齢不詳
+      en: 総数 (total) / 5-year age groups from 0～4歳 to 80～84歳 (with the full-width "～") / 85歳以上 (85 and over) / 年齢不詳 (age unknown)
   - name: age_from
-    title: 年齢（下限）
-    description: 年齢階級の下限（歳）。総数と年齢不詳は NULL
+    title:
+      ja: 年齢（下限）
+      en: Age (lower limit)
+    description:
+      ja: 年齢階級の下限（歳）。総数と年齢不詳は NULL
+      en: Lower limit of the age group (years of age). NULL for 総数 and 年齢不詳
   - name: age_to
-    title: 年齢（上限）
-    description: 年齢階級の上限（歳）。85歳以上、総数、年齢不詳は NULL
+    title:
+      ja: 年齢（上限）
+      en: Age (upper limit)
+    description:
+      ja: 年齢階級の上限（歳）。85歳以上、総数、年齢不詳は NULL
+      en: Upper limit of the age group (years of age). NULL for 85歳以上, 総数, and 年齢不詳
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿された町丁の年齢階級（0～4歳 から 85歳以上）は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿された町丁の年齢階級（0～4歳 から 85歳以上）は NULL
+      en: Total of males and females (persons). NULL for age groups (0～4歳 to 85歳以上) of suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL（区ごとのファイル）
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL（区ごとのファイル）
+      en: URL of the file that contains the values of the row (a file for each ward)

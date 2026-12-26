@@ -7,27 +7,53 @@ description:
   en: The entries of the Digital Agency's list of local governments working on open data. Each row is one local government. The list is downloaded every month and replaced with the latest one. Corrections confirmed by Queria are not applied here; the corrected websites are in directory.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: name
-    title: 一覧に登録された名称
+    title:
+      ja: 一覧に登録された名称
+      en: Name registered in the list
   - name: portal_page_url
-    title: オープンデータの案内ページのURL
+    title:
+      ja: オープンデータの案内ページのURL
+      en: URL of the open data guide page
   - name: sites
-    title: オープンデータの掲載サイト
-    description: URL と名称の組。名称の登録が無いときは URL のホスト名
+    title:
+      ja: オープンデータの掲載サイト
+      en: Open data publication sites
+    description:
+      ja: URL と名称の組。名称の登録が無いときは URL のホスト名
+      en: Pairs of URL and name. The URL hostname when no name is registered
   - name: api
-    title: APIの有無
-    description: yes は有、no は無、unknown は対応予定か登録なし
+    title:
+      ja: APIの有無
+      en: API availability
+    description:
+      ja: yes は有、no は無、unknown は対応予定か登録なし
+      en: yes means available, no means not available, and unknown means planned or not registered
   - name: license
-    title: ライセンス
+    title:
+      ja: ライセンス
+      en: License
   - name: first_registered_on
-    title: 初回登録日
+    title:
+      ja: 初回登録日
+      en: First registration date
   - name: updated_on
-    title: 更新日
+    title:
+      ja: 更新日
+      en: Update date
   - name: categories
-    title: 主な分類
+    title:
+      ja: 主な分類
+      en: Main categories
   - name: listed_as_of
-    title: 一覧の時点
+    title:
+      ja: 一覧の時点
+      en: As-of time of the list
   - name: source_url
-    title: ダウンロードしたファイルのURL
+    title:
+      ja: ダウンロードしたファイルのURL
+      en: URL of the downloaded file

@@ -8,21 +8,39 @@ primary_key:
 - object_id
 columns:
 - name: facility_code
-  title: 施設コード
+  title:
+    ja: 施設コード
+    en: Facility code
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: date
-  title: 日付
+  title:
+    ja: 日付
+    en: Date
 - name: time_from
-  title: 時刻_FROM
+  title:
+    ja: 時刻_FROM
+    en: 'Time: from'
 - name: time_to
-  title: 時刻_TO
+  title:
+    ja: 時刻_TO
+    en: 'Time: to'
 - name: entries
-  title: 入館数
+  title:
+    ja: 入館数
+    en: Number of entries
 - name: exits
-  title: 退館数
+  title:
+    ja: 退館数
+    en: Number of exits
 - name: object_id
   title: ObjectId
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

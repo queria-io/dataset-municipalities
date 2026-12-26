@@ -9,30 +9,48 @@ description:
     Whether each file judged in the datasets of the prefectures and municipalities meets each of the Digital Agency's machine readability rules for administrative data, checked with harunobu. Each row is one rule of one file. For a file with several sheets or tables, passed is true when the rule is met in every table it ran on.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: url
-    title: 採点したファイルの URL
+    title:
+      ja: 採点したファイルの URL
+      en: URL of the scored file
   - name: rule_id
-    title: ルールの番号
+    title:
+      ja: ルールの番号
+      en: Rule number
     description:
       ja: L1-01 などの、ルールの一覧の ID。名前と本文は readability_rule_definitions にあります
       en: The rule's ID in the list of rules, such as L1-01. Its name and text are in readability_rule_definitions
   - name: level
-    title: レベル
+    title:
+      ja: レベル
+      en: Level
   - name: run
-    title: 実行できたか
+    title:
+      ja: 実行できたか
+      en: Whether it could be run
   - name: passed
-    title: 満たしたか
+    title:
+      ja: 満たしたか
+      en: Whether passed
     description:
       ja: 実行できなかったルールでは false
       en: False for a rule that did not run
   - name: severity
-    title: 重大度
+    title:
+      ja: 重大度
+      en: Severity
     description:
       ja: fatal（満たさないとレベルが 0 点）、critical、major、minor
       en: fatal (the level scores 0 when it is not met), critical, major or minor
   - name: violations
-    title: 満たさない箇所の数
+    title:
+      ja: 満たさない箇所の数
+      en: Number of violations

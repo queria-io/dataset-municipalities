@@ -8,58 +8,110 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: city_and_county
-  title: 地方公共団体名
+  title:
+    ja: 地方公共団体名
+    en: Local government name
 - name: row_number
   title: 'No'
 - name: facility_category
-  title: 施設分類
+  title:
+    ja: 施設分類
+    en: Facility category
 - name: facility_status
-  title: 施設状態
+  title:
+    ja: 施設状態
+    en: Facility status
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: postal_code
-  title: 施設郵便番号
+  title:
+    ja: 施設郵便番号
+    en: Facility postal code
 - name: full_address
-  title: 施設所在地_連結表記
+  title:
+    ja: 施設所在地_連結表記
+    en: 'Facility location: full address'
 - name: prefecture
-  title: 施設所在地_都道府県
+  title:
+    ja: 施設所在地_都道府県
+    en: 'Facility location: prefecture'
 - name: city
-  title: 施設所在地_市区町村
+  title:
+    ja: 施設所在地_市区町村
+    en: 'Facility location: municipality'
 - name: street_address
-  title: 施設所在地_町字
+  title:
+    ja: 施設所在地_町字
+    en: 'Facility location: town and aza'
 - name: city_block
-  title: 施設番地
+  title:
+    ja: 施設番地
+    en: Facility lot number
 - name: city_block_branch
-  title: 施設枝番
+  title:
+    ja: 施設枝番
+    en: Facility lot number branch
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: phone_number
-  title: 施設電話番号
+  title:
+    ja: 施設電話番号
+    en: Facility phone number
 - name: founder_name
-  title: 開設者名称
+  title:
+    ja: 開設者名称
+    en: Founder name
 - name: founder_address
-  title: 開設者住所
+  title:
+    ja: 開設者住所
+    en: Founder address
 - name: medical_departments
-  title: 診療科目名称
+  title:
+    ja: 診療科目名称
+    en: Medical department name
 - name: general_beds
-  title: 一般病床数
+  title:
+    ja: 一般病床数
+    en: Number of general beds
 - name: long_term_care_beds
-  title: 療養病床数
+  title:
+    ja: 療養病床数
+    en: Number of long-term care beds
 - name: psychiatric_beds
-  title: 精神病床数
+  title:
+    ja: 精神病床数
+    en: Number of psychiatric beds
 - name: tuberculosis_beds
-  title: 結核病床数
+  title:
+    ja: 結核病床数
+    en: Number of tuberculosis beds
 - name: total_beds
-  title: 病床総数
+  title:
+    ja: 病床総数
+    en: Total beds
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer

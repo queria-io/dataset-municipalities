@@ -29,44 +29,100 @@ sources:
   - open-data-catalog
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）
+      en: Year (Western calendar) of as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（毎年の 3 月末）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（毎年の 3 月末）
+      en: Reference date of the count (end of March of each year)
   - name: row_order
-    title: 行番号
-    description: その時点の市・町丁の順番（1 から）。同じ市・町丁の年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の市・町丁の順番（1 から）。同じ市・町丁の年齢の行は同じ番号
+      en: Order of the city or block area within that reference date (starting at 1). Age rows of the same city or block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 甲府市の全国地方公共団体コードの上5桁（19201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 甲府市の全国地方公共団体コードの上5桁（19201）
+      en: First 5 digits of the local government code of Kofu City (19201)
   - name: city_and_county
-    title: 市区町村
-    description: 甲府市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 甲府市
+      en: 甲府市 (Kofu City)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 町丁
+      en: 市 (citywide total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前。全市の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前。全市の行は NULL
+      en: Name of the block area. NULL for citywide rows
   - name: age_group
-    title: 年齢
-    description: 総数 / 0歳 から 99歳 / 100歳以上
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 総数 / 0歳 から 99歳 / 100歳以上
+      en: 総数 (total) / 0歳 to 99歳 / 100歳以上 (100 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と 100歳以上は NULL
+      en: Upper age limit (years of age). NULL for 総数 and 100歳以上
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。男か女が NULL の行は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。男か女が NULL の行は NULL
+      en: Total of males and females (persons). NULL for rows where male or female is NULL
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。年齢の和が町丁別人口と合わない町の年齢の行は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。年齢の和が町丁別人口と合わない町の年齢の行は NULL
+      en: Male population (persons). NULL in age rows of towns where the sum over ages does not match the population by block area
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。年齢の和が町丁別人口と合わない町の年齢の行は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。年齢の和が町丁別人口と合わない町の年齢の行は NULL
+      en: Female population (persons). NULL in age rows of towns where the sum over ages does not match the population by block area
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL。町丁の行は町別の年齢のファイル。全市の行は、町別のファイルに全市の表が無いときは全市の年齢男女別人口のファイル
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL。町丁の行は町別の年齢のファイル。全市の行は、町別のファイルに全市の表が無いときは全市の年齢男女別人口のファイル
+      en: URL of the file that contains the values of the row. Block area rows use the age file by town. Citywide rows use the file of citywide population by age and sex when the file by town has no citywide table

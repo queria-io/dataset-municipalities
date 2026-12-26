@@ -7,12 +7,22 @@ description:
   en: The 31 standard items and the keywords used to count datasets by catalogue title.
 columns:
   - name: ods_no
-    title: 自治体標準オープンデータセットの項目番号
+    title:
+      ja: 自治体標準オープンデータセットの項目番号
+      en: Item number in the Municipal Standard Open Dataset
   - name: name
-    title: 項目名
+    title:
+      ja: 項目名
+      en: Item name
   - name: book
-    title: データ項目定義書の記号
+    title:
+      ja: データ項目定義書の記号
+      en: Code of the data item definition document
   - name: keywords
-    title: 照合するキーワード
+    title:
+      ja: 照合するキーワード
+      en: Matching keywords
   - name: excludes
-    title: 除外するキーワード
+    title:
+      ja: 除外するキーワード
+      en: Excluded keywords

@@ -8,50 +8,94 @@ primary_key:
 - object_id
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: city
 - name: source_id
   title: ID
 - name: facility_name
-  title: 施設名称
+  title:
+    ja: 施設名称
+    en: Facility name
 - name: facility_name_kana
-  title: 施設名称_カナ
+  title:
+    ja: 施設名称_カナ
+    en: 'Facility name: kana'
 - name: full_address
-  title: 所在地_連結表記
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
 - name: prefecture
-  title: 所在地_都道府県
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
 - name: city
-  title: 所在地_市区町村
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
 - name: street_address
-  title: 所在地_町字
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
 - name: city_block
-  title: 所在地_番地以下
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
 - name: building_name
-  title: 建物名等_方書_
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
 - name: latitude
-  title: 緯度
+  title:
+    ja: 緯度
+    en: Latitude
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: open_from
-  title: 開設開始日
+  title:
+    ja: 開設開始日
+    en: Opening period start date
 - name: open_until
-  title: 開設終了日
+  title:
+    ja: 開設終了日
+    en: Opening period end date
 - name: open_period_notes
-  title: 開設期間_備考
+  title:
+    ja: 開設期間_備考
+    en: 'Opening period: notes'
 - name: available_hours
-  title: 利用可能時間
+  title:
+    ja: 利用可能時間
+    en: Available hours
 - name: usage_place
-  title: 利用場所
+  title:
+    ja: 利用場所
+    en: Place of use
 - name: url_facility_1
-  title: URL_施設1
+  title:
+    ja: URL_施設1
+    en: 'URL: facility 1'
 - name: url_facility_2
-  title: URL_施設2
+  title:
+    ja: URL_施設2
+    en: 'URL: facility 2'
 - name: department
-  title: 所管
+  title:
+    ja: 所管
+    en: Department in charge
 - name: object_id
   title: ObjectId
 - name: geometry
-  title: 形
+  title:
+    ja: 形
+    en: Shape
 - name: arcgis_item_id
-  title: ArcGIS のアイテム ID
-  description: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source layer
