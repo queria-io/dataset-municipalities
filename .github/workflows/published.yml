@@ -1,0 +1,33 @@
+name: Check published
+
+# 登録したファイルが市区町村のデータセットに、市区町村の表が全国の表に反映されているかを確認する。
+# Apply と Apply themes が終わっている水曜に、公開済みのデータセットだけを読んで調べる。
+
+on:
+  schedule:
+    # 毎週水曜 06:00 JST
+    - cron: "0 21 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run python scripts/check_published.py
+      - name: Notify Discord
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          [ -n "$WEBHOOK" ] || exit 0
+          curl -s -H "Content-Type: application/json" \
+            -d "{\"content\": \"公開に反映されていないデータがあります: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" \
+            "$WEBHOOK"

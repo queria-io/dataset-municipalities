@@ -4,9 +4,9 @@ title:
   en: Crawl results
 description:
   ja: |-
-    市区町村ごとの巡回の結果です。1 行が 1 つの市区町村です。集まった件数が 0 の市区町村は、トップページが開けなかったか、入札・補助金のページが見つからなかったものです。
+    都道府県・市区町村ごとの巡回の結果です。1 行が 1 つの都道府県・市区町村です。集まった件数が 0 の都道府県・市区町村は、トップページが開けなかったか、入札・補助金のページが見つからなかったものです。
   en: |-
-    The crawl result for each municipality. Each row is one municipality. A municipality with 0 collected items is one whose top page could not be opened or whose bid and subsidy pages were not found.
+    The crawl result for each prefecture or municipality. Each row is one prefecture or municipality. A prefecture or municipality with 0 collected items is one whose top page could not be opened or whose bid and subsidy pages were not found.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -19,7 +19,8 @@ columns:
     title: かかった秒数
   - name: error
     title: 集まらなかった理由
-    description: top page not opened（トップページが開けない）、no section found（入札・補助金のページが見つからない）
+    description: >-
+      「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない、empty＝中身が空）、no section found（入札・補助金のページが見つからない）
   - name: notices
     title: 集まった件数
   - name: crawled_at

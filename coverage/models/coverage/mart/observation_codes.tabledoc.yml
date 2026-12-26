@@ -1,0 +1,26 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得の記録のコード
+  en: Codes of the checks
+description:
+  ja: |-
+    observations の reason、preprocessing の setting、findings の operation に使うコードの意味です。1 行が 1 つのコードです。定義書との違いのラベルの意味は labels にあります。HTTP の応答と例外の名前は収録していません。
+  en: |-
+    The meaning of the codes in reason of observations, setting of preprocessing and operation of findings. Each row is one code. The labels of differences from the specification are in labels. HTTP responses and the names of exceptions are not listed.
+columns:
+  - name: kind
+    title: コードの種類
+    description:
+      ja: reason、setting、operation のいずれか
+      en: reason, setting or operation
+  - name: code
+    title: コード
+  - name: cause
+    title: 原因の区分
+    description:
+      ja: source_file（公開されたファイルや掲載の内容）、queria（Queria の登録や処理）、undetermined（記録だけからは判定できない）
+      en: source_file (the published file or listing), queria (Queria's registration or processing) or undetermined (the record alone cannot tell)
+  - name: text
+    title: 意味
+  - name: text_en
+    title: 意味（英語）

@@ -3,8 +3,8 @@ title:
   ja: カタログに載っているデータセット
   en: Datasets listed in catalogues
 description:
-  ja: 自治体がカタログに載せているデータセットの一覧です。自治体標準オープンデータセットかどうかを問わず、カタログに載っているものをすべて含みます。1 行が 1 つのデータセットです。カタログを持たずホームページにファイルを置いている自治体は、オープンデータのページから辿れる、ファイルのあるページを 1 つのデータセットとし、オープンデータのページに直接置かれたファイルは 1 つずつ数えます。行がない自治体は、カタログを読めていないか、カタログが見つかっていません。
-  en: The datasets local governments list in their catalogues, whether or not they are standard open datasets. Each row is one dataset. For a local government that publishes files on its website without a catalogue, each page with files reached from the open data page is one dataset, and each file on the open data page itself is one. A local government with no rows was not read or has no known catalogue.
+  ja: 自治体がカタログに載せているデータセットの一覧です。自治体標準オープンデータセットかどうかを問わず、カタログに載っているものをすべて含みます。1 行が 1 つのデータセットです。カタログを持たずホームページにファイルを置いている自治体は、オープンデータのページに置かれたファイルを 1 つずつ、そこからリンクされたオープンデータのページと CSV・Excel のあるページを 1 ページずつ、1 つのデータセットとします。複数のサイトに同じデータを載せている自治体では、サイトごとに行があります（host で区別できます）。行がない自治体は、カタログを読めていないか、カタログが見つかっていません。
+  en: The datasets local governments list in their catalogues, whether or not they are standard open datasets. Each row is one dataset. For a local government that publishes files on its website without a catalogue, each file on the open data page is one dataset, and so is each page linked from it that is about open data or has CSV or Excel files. A local government that lists the same data on several websites has rows for each of them (see host). A local government with no rows was not read or has no known catalogue.
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

@@ -7,6 +7,7 @@ CI はここで置いたスナップショットを展開して、配布元か�
     mise exec node@22.22.0 -- uv run python scripts/refresh_abr_snapshot.py            # 作るだけ
     mise exec node@22.22.0 -- uv run python scripts/refresh_abr_snapshot.py --upload   # 作って置く
 
+--upload には、バケットを持つ Cloudflare のアカウント ID を環境変数 CLOUDFLARE_ACCOUNT_ID に入れておく。
 置いたあと pipelines/geocode.py の ABR_SNAPSHOT_DATE を出力された日付に書き換えて PR にする。
 同じ名前で上書きすると CDN が古い中身を返し続けるので、名前には作った日付を入れる。
 アップロードは Cloudflare の公式 CLI（cf）で行う。cf はリクエストを30秒で打ち切るので、
@@ -33,8 +34,6 @@ from pipelines.geocode import (  # noqa: E402
 )
 
 BUCKET = "queria-assets"
-#: FLOPS のアカウント。cf はアカウントを2つ持つ環境で非対話だと止まるので明示する
-CLOUDFLARE_ACCOUNT_ID = "57c6a116efc637fc3f21d0affea15508"
 
 
 def main() -> None:
@@ -42,6 +41,8 @@ def main() -> None:
     parser.add_argument("--upload", action="store_true", help="assets.queria.io に置く")
     parser.add_argument("--out", default="data/abr-snapshot", help="書き出し先のディレクトリ")
     args = parser.parse_args()
+    if args.upload:
+        cf_env()  # 取得に時間がかかるので、足りない設定は取りに行く前に知らせる
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     stamp = date.today().strftime("%Y%m%d")
@@ -71,6 +72,13 @@ def main() -> None:
     print(f'pipelines/geocode.py の ABR_SNAPSHOT_DATE を "{stamp}" にする')
 
 
+def cf_env() -> dict[str, str]:
+    # cf はアカウントを2つ持つ環境で非対話だと止まるので、バケットを持つアカウントを環境変数で渡す
+    if not os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        raise SystemExit("CLOUDFLARE_ACCOUNT_ID が無い（assets.queria.io のバケットを持つ Cloudflare のアカウント ID）")
+    return dict(os.environ)
+
+
 def put(key: str, path: Path, content_type: str) -> None:
     subprocess.run(
         [
@@ -80,7 +88,7 @@ def put(key: str, path: Path, content_type: str) -> None:
             "--content-type", content_type,
         ],
         check=True,
-        env={**os.environ, "CLOUDFLARE_ACCOUNT_ID": CLOUDFLARE_ACCOUNT_ID},
+        env=cf_env(),
     )
 
 

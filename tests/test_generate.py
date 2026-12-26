@@ -21,6 +21,11 @@ def test_generated_municipal_schema_visibility(tmp_path, monkeypatch, directory,
     generate.city(municipality, [{"id": "aed", "name": "AED", "name_en": "AED"}])
 
     doc = yaml.safe_load((base / "tabledoc.yml").read_text())
+    # 隠すスキーマの説明はスキーマに書く。city.yml が同じ名前のスキーマを書いたときは、その内容を使う
+    notices = doc["schemas"][-1].pop("description")
+    assert set(notices) == {"ja", "en"}
+    assert "checks スキーマ" not in doc["description"]["ja"]
+    assert doc["description"]["ja"].split("\n\n")[-1].startswith("出典：")
     assert doc["schemas"] == [
         {"name": "ods", "title": {"ja": "自治体標準オープンデータセット", "en": "Standard Open Dataset for Local Governments"}},
         {"name": "population", "title": "人口"},

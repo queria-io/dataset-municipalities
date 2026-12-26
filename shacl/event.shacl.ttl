@@ -1,0 +1,114 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ods: <https://example.org/ods/event#> .
+
+ods:Shape a sh:NodeShape ;
+  sh:name "イベント一覧" ;
+  sh:targetClass ods:Record ;
+  sh:property [ sh:path <https://example.org/ods/event#全国地方公共団体コード> ; sh:name "全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
+    [ sh:path <https://example.org/ods/event#法人番号> ; sh:name "法人番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]{13}$" ] ,
+    [ sh:path <https://example.org/ods/event#ID> ; sh:name "ID" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
+    [ sh:path <https://example.org/ods/event#地方公共団体名> ; sh:name "地方公共団体名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#イベント名> ; sh:name "イベント名" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#言語コード> ; sh:name "言語コード" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/event#イベント通称> ; sh:name "イベント通称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#サブタイトル> ; sh:name "サブタイトル" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#イベント名_カナ> ; sh:name "イベント名_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
+    [ sh:path <https://example.org/ods/event#イベント名_英語> ; sh:name "イベント名_英語" ; sh:maxCount 1 ; sh:pattern "^[!-~]+$" ] ,
+    [ sh:path <https://example.org/ods/event#コンテンツURL> ; sh:name "コンテンツURL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/event#状態> ; sh:name "状態" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#キーワード> ; sh:name "キーワード" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#タグ> ; sh:name "タグ" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#対象となる産業> ; sh:name "対象となる産業" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#開催パターン> ; sh:name "開催パターン" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#開始日> ; sh:name "開始日" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#終了日> ; sh:name "終了日" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#開始時間> ; sh:name "開始時間" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/event#終了時間> ; sh:name "終了時間" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/event#開始日時特記事項> ; sh:name "開始日時特記事項" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所要時間> ; sh:name "所要時間" ; sh:maxCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/event#掲載開始日> ; sh:name "掲載開始日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#掲載終了日> ; sh:name "掲載終了日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#概要> ; sh:name "概要" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#説明> ; sh:name "説明" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#サブイベント> ; sh:name "サブイベント" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#イベント種類> ; sh:name "イベント種類" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#料金(基本)> ; sh:name "料金(基本)" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/event#料金(詳細)> ; sh:name "料金(詳細)" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#連絡先名称> ; sh:name "連絡先名称" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#連絡先電話番号> ; sh:name "連絡先電話番号" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/event#連絡先内線番号> ; sh:name "連絡先内線番号" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/event#主催者> ; sh:name "主催者" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#共催団体> ; sh:name "共催団体" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#関連組織> ; sh:name "関連組織" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#対象者> ; sh:name "対象者" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#対象者備考> ; sh:name "対象者備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#場所名称> ; sh:name "場所名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#集合（受付）場所> ; sh:name "集合（受付）場所" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_全国地方公共団体コード> ; sh:name "所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]{6}$" ] ,
+    [ sh:path <https://example.org/ods/event#町字ID> ; sh:name "町字ID" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_連結表記> ; sh:name "所在地_連結表記" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_都道府県> ; sh:name "所在地_都道府県" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_市区町村> ; sh:name "所在地_市区町村" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_町字> ; sh:name "所在地_町字" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#所在地_番地以下> ; sh:name "所在地_番地以下" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#建物名等(方書)> ; sh:name "建物名等(方書)" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#緯度> ; sh:name "緯度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/event#経度> ; sh:name "経度" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/event#アクセス方法> ; sh:name "アクセス方法" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#駐車場情報> ; sh:name "駐車場情報" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#駐車場料金> ; sh:name "駐車場料金" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#駐輪場情報> ; sh:name "駐輪場情報" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#Web開催> ; sh:name "Web開催" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#Web開催URL> ; sh:name "Web開催URL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/event#ツール・環境> ; sh:name "ツール・環境" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#定員> ; sh:name "定員" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/event#定員備考> ; sh:name "定員備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#料金種別> ; sh:name "料金種別" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#決済種別> ; sh:name "決済種別" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#外国語対応> ; sh:name "外国語対応" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#外国語対応備考> ; sh:name "外国語対応備考" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#開催条件> ; sh:name "開催条件" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#参加申込終了日> ; sh:name "参加申込終了日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#参加申込終了時間> ; sh:name "参加申込終了時間" ; sh:maxCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/event#参加申込方法> ; sh:name "参加申込方法" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#申込開始日> ; sh:name "申込開始日" ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/event#申込開始時刻> ; sh:name "申込開始時刻" ; sh:maxCount 1 ; sh:pattern "^([01][0-9]|2[0-3]):[0-5][0-9]$" ] ,
+    [ sh:path <https://example.org/ods/event#申込URL> ; sh:name "申込URL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/event#URL> ; sh:name "URL" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/event#授乳室> ; sh:name "授乳室" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#おむつ替えコーナー> ; sh:name "おむつ替えコーナー" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#飲食可否> ; sh:name "飲食可否" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#ベビーカー貸出> ; sh:name "ベビーカー貸出" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#ベビーカー利用> ; sh:name "ベビーカー利用" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#画像> ; sh:name "画像" ; sh:maxCount 1 ; sh:pattern "^https?://\\S+$" ] ,
+    [ sh:path <https://example.org/ods/event#画像_ライセンス> ; sh:name "画像_ライセンス" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/event#備考> ; sh:name "備考" ; sh:maxCount 1 ] .
+
+ods:Prefixes sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+ods:CheckDigit1 a sh:NodeShape ;
+  sh:target [ a sh:SPARQLTarget ; sh:prefixes ods:Prefixes ; sh:select """
+SELECT ?this WHERE {
+  ?this <https://example.org/ods/event#全国地方公共団体コード> ?value .
+  FILTER(REGEX(?value, \"^[0-9]{6}$\"))
+  BIND(6 * xsd:integer(SUBSTR(?value, 1, 1)) + 5 * xsd:integer(SUBSTR(?value, 2, 1))
+     + 4 * xsd:integer(SUBSTR(?value, 3, 1)) + 3 * xsd:integer(SUBSTR(?value, 4, 1))
+     + 2 * xsd:integer(SUBSTR(?value, 5, 1)) AS ?sum)
+  BIND(11 - ?sum + 11 * xsd:integer(FLOOR(?sum / 11)) AS ?check)
+  FILTER(xsd:integer(SUBSTR(?value, 6, 1)) != ?check - 10 * xsd:integer(FLOOR(?check / 10)))
+}""" ] ;
+  sh:property [ sh:path <https://example.org/ods/event#全国地方公共団体コード> ; sh:maxCount 0 ; sh:message "検査数字が合いません" ] .
+
+ods:CheckDigit2 a sh:NodeShape ;
+  sh:target [ a sh:SPARQLTarget ; sh:prefixes ods:Prefixes ; sh:select """
+SELECT ?this WHERE {
+  ?this <https://example.org/ods/event#所在地_全国地方公共団体コード> ?value .
+  FILTER(REGEX(?value, \"^[0-9]{6}$\"))
+  BIND(6 * xsd:integer(SUBSTR(?value, 1, 1)) + 5 * xsd:integer(SUBSTR(?value, 2, 1))
+     + 4 * xsd:integer(SUBSTR(?value, 3, 1)) + 3 * xsd:integer(SUBSTR(?value, 4, 1))
+     + 2 * xsd:integer(SUBSTR(?value, 5, 1)) AS ?sum)
+  BIND(11 - ?sum + 11 * xsd:integer(FLOOR(?sum / 11)) AS ?check)
+  FILTER(xsd:integer(SUBSTR(?value, 6, 1)) != ?check - 10 * xsd:integer(FLOOR(?check / 10)))
+}""" ] ;
+  sh:property [ sh:path <https://example.org/ods/event#所在地_全国地方公共団体コード> ; sh:maxCount 0 ; sh:message "検査数字が合いません" ] .

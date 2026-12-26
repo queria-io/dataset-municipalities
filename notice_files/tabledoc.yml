@@ -1,0 +1,27 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: municipal_notice_files
+title:
+  ja: 自治体の入札結果のファイル（全国）
+  en: Files of bid results of local governments (nationwide)
+description:
+  ja: |-
+    全国の都道府県・市区町村の公式サイトに載っている入札結果のファイル（PDF・Excel など）を、取得したままの形で残すデータセットです。ファイルの本体はアセットにあり、`files` テーブルが元の URL・取得した日時・ファイルの SHA-256 を持ちます。
+
+    対象のファイルは municipal_notices の `notices` テーブルから選びます。新しく見つかった URL は見つかった回に取得し、取得したことのある URL は月に 1 回確かめ直します。同じ URL の中身が変わったときは、前のファイルも残します。サイトから無くなったファイルも残します。
+
+    各サイトの robots.txt に従い、同じサイトへは 2 秒に 1 回だけ要求します。
+
+    出典：各都道府県・市区町村の公式サイト（行ごとの URL は files テーブルの url 列にあります）。
+  en: |-
+    A dataset that keeps the files of bid results (PDF, Excel and others) on the official websites of prefectures and municipalities across Japan, as they were retrieved. The files are assets, and the `files` table has the original URL, the time of retrieval, and the SHA-256 of each file.
+
+    The files are chosen from the `notices` table of municipal_notices. A new URL is retrieved in the run that finds it, and a URL retrieved before is checked again once a month. When the content at a URL changes, the earlier file stays. Files removed from the websites stay too.
+
+    The crawler follows the robots.txt of each site and makes at most one request every 2 seconds to the same site.
+
+    Source: Official websites of prefectures and municipalities (the URL of each row is in the url column of the files table).
+topics:
+- 入札
+- 都道府県
+- 市区町村
+language: ja

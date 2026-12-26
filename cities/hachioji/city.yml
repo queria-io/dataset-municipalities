@@ -1,0 +1,25 @@
+# 八王子市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は八王子市の「町丁別世帯数及び人口」と「町丁別年齢別人口」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by town and five-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town" and "Population by Town and Age" of Hachioji City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+topics:
+- 人口
+- 世帯
+- 住民基本台帳
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 住民基本台帳 町丁別世帯数及び人口（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/hachiouji/jinko/004/index.html
+- id: town-population-by-age
+  title: 住民基本台帳 町丁別年齢別人口（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/hachiouji/jinko/005/index.html
+- id: open-data-catalog
+  title: 人口関連オープンデータ一覧（八王子市）
+  url: https://www.city.hachioji.tokyo.jp/contents/open/002/p005866.html
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口

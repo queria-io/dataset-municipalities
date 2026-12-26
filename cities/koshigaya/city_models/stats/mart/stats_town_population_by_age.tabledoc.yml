@@ -1,0 +1,71 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    越谷市の町丁ごとの 5 歳階級別・男女別人口（住民基本台帳）です。各年の 1 月 1 日に最も近い時点と最新の時点の値です。1 行が 1 時点の 1 町丁の、総数または 1 つの年齢の区分で、行ごとに出典のファイルの URL を持ちます。外国人住民を含みます。
+
+    - 年齢の区分は `0-4歳` から `80-84歳` の 5 歳階級と `85歳以上` です
+    - `row_type` は `町丁` だけです。市の値は町丁の行を足します。`age_group = '総数'` の行と年齢の区分の行を足すと二重になります
+    - 町丁の総数は、同じ時点の `town_population` の町丁の値と一致します
+    - 町丁の名前の「ヶ」と「ケ」などの表記は原典のままです
+  en: |-
+    The population by five-year age group and sex of each town of Koshigaya City (resident register), at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file. Foreign residents are included.
+
+    - The age groups are five-year groups `0-4歳` to `80-84歳` and `85歳以上`
+    - `row_type` is `町丁` only. Add the town rows to get the city value. Adding the `総数` row and the age rows counts twice
+    - The town totals equal the town values of `town_population` at the same point.
+    - Spellings such as 「ヶ」 and 「ケ」 in town names are as in the source
+topics:
+  - 埼玉県
+  - 越谷市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日に最も近い時点と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁の順番（1 から）。同じ町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 越谷市の全国地方公共団体コードの上5桁（11222）
+  - name: city_and_county
+    title: 市区町村
+    description: 越谷市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前
+  - name: age_group
+    title: 年齢の区分
+    description: 総数 / 0歳〜99歳・100歳以上（町丁別・年齢別人口）/ 0-4歳〜80-84歳・85歳以上（地域・年齢別人口）
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と上限の無い区分は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

@@ -1,0 +1,53 @@
+name: Apply lane
+
+# 1 つの列の市区町村を、10 件ずつの組にして 1 組ずつ作る。sync.yml が列ごとに呼ぶ。
+
+on:
+  workflow_call:
+    inputs:
+      lane:
+        description: 列の名前（地方）
+        required: true
+        type: string
+      batches:
+        description: 組の一覧（scripts/groups.py が書く JSON）
+        required: true
+        type: string
+    secrets:
+      DISCORD_WEBHOOK_URL:
+        required: false
+      QUERIA_API_KEY:
+        required: false
+
+jobs:
+  city:
+    name: city-${{ matrix.key }}
+    # 入札・プロポーザル・補助金は notices.yml が作った municipal_notices から自分の行を写す
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJson(inputs.batches) }}
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    # 共通の Apply が city_steps 入力に対応した後で、時間切れからの再開を有効にする。
+    with:
+      directory: ${{ matrix.group }}
+      # 市区町村ごとの dbt の設定と説明を書く
+      prepare: uv run python scripts/generate.py
+      timeout_minutes: 180
+      # 別の実行の同じ列の組とも重ねない
+      concurrency_group: queria-catalog-write-${{ inputs.lane }}
+      # 後の push の実行は別の市区町村を作るので、このディレクトリが変わったときだけそちらに任せる
+      changed_directories: true
+      # 新しく足した市区町村のデータセットは、ビルドの前に公開で作る
+      create_dataset: public
+      # 品質の指摘と、それが指す元の行。公開元のファイルが良くなると行が減る
+      allow_shrink: >-
+        checks.issue checks.original_rows checks.readability checks.readability_rule checks.readability_violation
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      # つくば市（cities/tsukuba）の住所を Queria の geocoder で座標にする
+      QUERIA_API_KEY: ${{ secrets.QUERIA_API_KEY }}

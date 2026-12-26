@@ -5,6 +5,7 @@ Three kinds of catalog, told apart by the portal's URL:
 - dataeye (*.dataeye.jp and DATAEYE_HOSTS): the organization is the catalog's organization_id
 - ArcGIS Hub (https://hub.arcgis.com, or one municipality's Hub site): the organization is the orgId
 - SHIRASAGI (SHIRASAGI_HOSTS): the organization is the dataset's author (the municipality's name)
+- HARP (https://www.harp.lg.jp/opendata, the Hokkaido portal): the organization is the municipality's name
 - site (site+<URL>): the open data page on a municipality's own website, and the pages below it
 Each gives packages with their files; choosing the package and the file is the same for all.
 """
@@ -18,14 +19,16 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timezone
 from http.client import IncompleteRead
 
-from municipalities import site
+from municipalities import observations, ownership, portal_license, site
 
 USER_AGENT = "queria-build (+https://queria.io)"
 ARCGIS = "https://hub.arcgis.com"
+HARP = "https://www.harp.lg.jp/opendata"
 # dataeye catalogs on their own domains
 DATAEYE_HOSTS = {"opendata.pref.saitama.lg.jp", "opendata.pref.chiba.lg.jp", "shimane-opendata.jp", "www.okayama-opendata.jp"}
 # SHIRASAGI (prefectures' shared catalogs)
@@ -53,7 +56,9 @@ class Source:
     format: str
     modified: str  # ISO date of the resource (or its package)
     page_url: str
-    license: str  # the catalog's license id of the package
+    license: str
+    license_origin: str = "configured"
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +68,7 @@ class Resource:
     format: str
     modified: str
     license: str = ""
+    license_terms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -76,9 +82,23 @@ class Package:
     # Who published it: the id find() filters by, and the name a municipality is matched by
     organization: str = ""
     organization_name: str = ""
+    license_origin: str = "site"
+    license_terms: tuple[str, ...] = ()
 
 
-# A catalog that refuses a client sending many requests answers 403 or 429 for a while
+def _terms(record):
+    # Preserve each field for the audit, including disagreements between title, ID and URL.
+    nested = record.get("license")
+    fields = [record.get(key) for key in ("license_id", "license_title", "license_name", "license", "license_url")]
+    if isinstance(nested, dict):
+        fields.extend(nested.get(key) for key in ("name", "title", "url", "id"))
+    return tuple(dict.fromkeys(value.strip() for value in fields if isinstance(value, str) and value.strip()))
+
+
+# Seconds after the previous request to a host
+PAUSE = 2.0
+_last: dict[str, float] = {}
+# A 403 is an answer, so it is not asked again. A catalog may refuse a client that sent many requests
 RETRY_WAITS = (30, 60, 120, 240)
 # Hosts that did not answer through every retry. Their other files are tried once, without waiting
 _silent_hosts: set[str] = set()
@@ -90,6 +110,16 @@ def _reached(req: urllib.request.Request) -> str:
 
 
 def _fetch(url: str) -> bytes:
+    host = site.host(url)
+    if (rest := _last.get(host, -PAUSE) + PAUSE - time.monotonic()) > 0:
+        time.sleep(rest)
+    try:
+        return _attempts(url)
+    finally:
+        _last[host] = time.monotonic()
+
+
+def _attempts(url: str) -> bytes:
     for wait in RETRY_WAITS + (None,):
         # A new request each time: urllib counts the redirects on the request, and takes the fifth
         # try of a redirected URL for a redirect loop
@@ -98,15 +128,18 @@ def _fetch(url: str) -> bytes:
             with site.open_url(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if wait is None or e.code not in (403, 429, 500, 502, 503, 504):
+            observations.request_failure(url, e)
+            if wait is None or e.code not in (429, 500, 502, 503, 504):
                 raise
             time.sleep(wait)
-        except IncompleteRead:
+        except IncompleteRead as e:
+            observations.request_failure(url, e)
             # Interrupted mid-response
             if wait is None:
                 raise
             time.sleep(wait)
-        except OSError:
+        except OSError as e:
+            observations.request_failure(url, e)
             # Connection reset, timed out or closed without a response
             reached = _reached(req)
             if wait is None or reached in _silent_hosts:
@@ -127,6 +160,8 @@ def kind(portal: str) -> str:
     if portal.startswith(SITE):
         return "site"
     host = urllib.parse.urlparse(portal).netloc
+    if portal == HARP:
+        return "harp"
     if host == "hub.arcgis.com" or host.endswith(".arcgis.com"):
         return "arcgis"
     if host in SHIRASAGI_HOSTS:
@@ -134,6 +169,7 @@ def kind(portal: str) -> str:
     return "dataeye" if host.endswith(".dataeye.jp") or host in DATAEYE_HOSTS else "ckan"
 
 
+@functools.lru_cache(maxsize=1 << 18)
 def normalize(text: str) -> str:
     return unicodedata.normalize("NFKC", text or "")
 
@@ -141,36 +177,44 @@ def normalize(text: str) -> str:
 # CKAN
 
 
-def search(
-    portal: str, organization: str, keyword: str, start: int = 0, plain: bool = False, field: str = "title"
-) -> list[dict]:
-    rows = 1000
-    q = urllib.parse.urlencode(
-        {
-            # Some catalogs rewrite q into a query of their own and refuse a field in it (409);
-            # those are searched by the keyword alone. The titles are matched afterwards anyway
-            "q": keyword if plain else f'{field}:"{keyword}"' if field == "title" else f"{field}:*{keyword}*",
-            # A catalog of one municipality has no organization to filter by
-            **({"fq": f'organization:"{organization}"'} if organization else {}),
-            "rows": rows,
-            "start": start,
-        }
-    )
-    try:
+@functools.cache
+def _ckan(portal: str, organization: str) -> tuple[Package, ...]:
+    """Every package of the organizations (separated by "|"), or of the whole catalog without one. Listed once, and the
+    items are matched to the list: a search for each item's words would send dozens of requests."""
+    names = " OR ".join(f'"{name}"' for name in organization.split("|"))
+    rows: list[dict] = []
+    while True:
+        # Some catalogs refuse a q they did not expect (409), so none is sent
+        q = urllib.parse.urlencode({
+            **({"fq": f"organization:({names})"} if organization else {}),
+            "sort": "metadata_modified desc, name asc", "rows": 1000, "start": len(rows),
+        })
         result = _get(f"{portal}/api/3/action/package_search?{q}")["result"]
-    except urllib.error.HTTPError as e:
-        if e.code != 409 or plain:
-            raise
-        return search(portal, organization, keyword, start, plain=True, field=field)
-    rest = search(portal, organization, keyword, start + rows, plain, field) if result["count"] > start + rows else []
-    return result["results"] + rest
+        rows += result["results"]
+        if not result["results"] or len(rows) >= result["count"]:
+            return tuple(ckan_packages(portal, rows))
 
 
-def _ckan(portal: str, organization: str, keyword: str, field: str = "title") -> list[Package]:
-    return _ckan_packages(portal, search(portal, organization, keyword, field=field))
+def refuses(portal: str, error: Exception) -> bool:
+    """Whether a file was refused (403) because its catalog now refuses this client altogether."""
+    if getattr(error, "code", None) != 403 or site.host(portal) != site.host(getattr(error, "url", "") or ""):
+        return False
+    try:
+        _fetch(f"{portal}/api/3/action/package_search?rows=0" if kind(portal) == "ckan" else portal.removeprefix(SITE))
+    except urllib.error.HTTPError as answer:
+        return answer.code == 403
+    except OSError:
+        pass
+    return False
 
 
-def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
+def _extension(name: str) -> str:
+    """The format a file's name says, for a catalog that leaves the format empty."""
+    m = ANY_FILE.search(name)
+    return m[1] if m else ""
+
+
+def ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
     return [
         Package(
             id=p["id"],
@@ -178,11 +222,14 @@ def _ckan_packages(portal: str, rows: list[dict]) -> list[Package]:
             modified=p["metadata_modified"][:10],
             page_url=f"{portal}/dataset/{p['name']}",
             license=p.get("license_id") or "",
+            license_origin="catalog",
+            license_terms=_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
-                    url=r["url"],
-                    format=(r.get("format") or "").upper(),
+                    license_terms=_terms(r),
+                    url=r.get("url") or "",
+                    format=(r.get("format") or _extension(r.get("name") or r.get("url") or "")).upper(),
                     modified=(r.get("last_modified") or r.get("created") or p["metadata_modified"])[:10],
                 )
                 for r in p["resources"]
@@ -215,7 +262,7 @@ def dataeye_dataset(portal: str, dataset_id: str) -> Package:
     page = _fetch(f"{portal}/datasets/{dataset_id}").decode("utf-8", errors="replace")
     title = _text(re.search(r"<title>(.*?)\|", page, re.S)[1])
     org = re.search(r'datasets\?organization_id=(\d+)">([^<]*)<', page)
-    dates = [re.search(rf"{label}</td>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
+    dates = [re.search(rf"{label}</t[dh]>\s*<td>([^<]*)", page) for label in ("最終更新日", "リリース日", "公開日")]
     parsed_dates = (_japanese_date(match[1]) for match in dates if match)
     modified = next(filter(None, parsed_dates), "")
     resources = [
@@ -268,7 +315,7 @@ def shirasagi_search(portal: str, keyword: str) -> list[dict]:
 
 
 def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str = "") -> list[Package]:
-    return _shirasagi_packages([
+    return shirasagi_packages([
         p for p in shirasagi_search(portal, keyword)
         if (
             str((p.get("user") or {}).get("id") or "") == publisher_id if publisher_id
@@ -277,7 +324,13 @@ def _shirasagi(portal: str, organization: str, keyword: str, publisher_id: str =
     ])
 
 
-def _shirasagi_packages(rows) -> list[Package]:
+def _shirasagi_terms(record):
+    # Older APIs use a Japanese label with a parenthesized CC abbreviation.
+    return tuple(term if term.startswith(("https://", "http://")) else portal_license.label(term) or term
+                 for term in _terms(record))
+
+
+def shirasagi_packages(rows) -> list[Package]:
     return [
         Package(
             id=str(p["id"]),
@@ -285,13 +338,16 @@ def _shirasagi_packages(rows) -> list[Package]:
             modified=(p.get("updated") or "")[:10],
             page_url=p["url"],
             license="",
+            license_origin="catalog",
+            license_terms=_shirasagi_terms(p),
             resources=[
                 Resource(
                     name=r.get("name") or "",
+                    license_terms=_shirasagi_terms(r),
                     url=r.get("url") or r.get("download_url"),
                     format=(r.get("format") or "").upper(),
                     modified=(r.get("updated") or "")[:10],
-                    license=(r.get("license") or {}).get("name", ""),
+                    license=(r["license"].get("name") or "") if isinstance(r.get("license"), dict) else "",
                 )
                 for r in p.get("resources") or []
                 if r.get("url") or r.get("download_url")
@@ -335,6 +391,12 @@ def _arcgis_resource(p: dict) -> Resource | None:
     return None
 
 
+def _arcgis_terms(record):
+    # licenseInfo can be HTML. Only retain the normalized license from this field.
+    extra = tuple(t for k in ("licenseInfo", "licenseUrl") if (t := portal_license.arcgis_label(record.get(k))))
+    return _terms(record) + extra
+
+
 def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
     return [
         Package(
@@ -343,6 +405,8 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
             modified=_arcgis_date(p.get("modified")),
             page_url=f"https://www.arcgis.com/home/item.html?id={p['id']}",
             license=p.get("license") or "",
+            license_origin="catalog",
+            license_terms=_arcgis_terms(p),
             resources=[r] if (r := _arcgis_resource(p)) else [],
             organization=p.get("orgId") or "",
             organization_name=p.get("source") or "",
@@ -358,42 +422,81 @@ def _arcgis(portal: str, organization: str, keyword: str) -> list[Package]:
 FILE = re.compile(r"\.(csv|xlsx|xls)(\?.*)?$", re.I)
 
 
-@functools.cache
 def _page(url: str) -> tuple[str, list[tuple[str, str]]]:
+    page = _cached_page(url)[:2]
+    if page == ("", []):
+        observations.page_unavailable()
+    return page
+
+
+@functools.lru_cache(maxsize=96)
+def harp_html(url):
+    return site.get(url, html_only=True, same_origin=True)
+
+
+@functools.cache
+def _cached_page(url: str) -> tuple[str, list[tuple[str, str]], dict[str, str], list[tuple[str, str]]]:
     """The page's title and its links, each with the text of the row, item or paragraph around it
-    (a table often names the data in one cell and links it from another)."""
+    (a table often names the data in one cell and links it from another), the labels of its files,
+    and the links again, each with its own text."""
     # Read once per build (cached), following robots.txt and the wait between requests to the
     # website; a cached page spends no wait
-    page = site.get(url)[1]
-    if not page:
-        return "", []
+    harp = portal_license.harp_source(url)
+    end, page = harp_html(url) if harp else site.get(url)
+    if not page or (harp and not portal_license.harp_page(end)):
+        return "", [], {}, []
+    if harp:
+        url = end  # A resource's source-url can redirect to the original dataset.
+    labels = portal_license.icon_labels(url, page) if harp else {}
     title = re.search(r"<title[^>]*>(.*?)</title>", page, re.I | re.S)
     links = [
-        (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block))
+        (urllib.parse.urljoin(url, html.unescape(h.strip())).split("#")[0], _text(block), _text(text))
         for block in re.split(r"(?=<(?:tr|li|p|dt|h[1-6])[\s>])", page, flags=re.I)
-        for h, _ in site.ANCHOR.findall(block)
+        for h, text in site.ANCHOR.findall(block)
     ]
-    return _text(title[1]) if title else "", [(u, t) for u, t in links if u.startswith("http")]
+    links = [link for link in links if link[0].startswith("http")]
+    return (_text(title[1]) if title else "", [(u, around) for u, around, _ in links], labels,
+            [(u, own) for u, _, own in links])
 
 
+def _anchors(url: str) -> list[tuple[str, str]]:
+    """The page's links, each with its own text only."""
+    return _cached_page(url)[3]
+
+
+def harp_metadata(url: str) -> tuple[str, dict[str, str]]:
+    """Publisher and file labels from the same Hokkaido page as the download links."""
+    if not portal_license.harp_source(url):
+        return "", {}
+    title, _, labels, _ = _cached_page(url)
+    return portal_license.harp_publisher(title), labels
+
+
+@functools.lru_cache(maxsize=1 << 19)
 def _file_stem(url: str) -> str:
     path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
     return path.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()
 
 
-# A file whose name starts with a local government code: <code>_<item>.csv, as the standard datasets name it
-OWNER = re.compile(r"^(\d{6})_")
-
-
-def owned_by(lg_code: str, packages: list[Package]) -> list[Package]:
-    """The packages without the files named with another local government's code. A shared portal
-    (the Hokkaido one) links other municipalities' datasets from each page, and a crawl reaches them."""
-    def ours(r: Resource) -> bool:
-        owner = OWNER.match(_file_stem(r.url))
-        return not owner or owner[1] == lg_code
-
-    kept = (replace(p, resources=[r for r in p.resources if ours(r)]) for p in packages)
-    return [p for p in kept if p.resources]
+def owned_by(lg_code: str, packages: list[Package], *, verify_rows: bool = False) -> list[Package]:
+    """Filter each resource before choosing the best version, even on shared portals."""
+    kept = []
+    for package in packages:
+        if not (ownership.matches_label(lg_code, package.organization_name)
+                and ownership.matches_label(lg_code, package.title)
+                and ownership.matches_file(lg_code, package.page_url)):
+            continue
+        resources = [
+            r for r in package.resources
+            if ownership.matches_label(lg_code, r.name) and (
+                (ownership.matches_file(lg_code, r.url) and ownership.matches_file(lg_code, r.name))
+                or (verify_rows and r.format in READABLE and not ownership.names_neighbour(lg_code, r.url)
+                    and not ownership.names_neighbour(lg_code, r.name))
+            )
+        ]
+        if resources:
+            kept.append(replace(package, resources=resources))
+    return kept
 
 
 def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
@@ -413,11 +516,23 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     title, links = _page(top)
     first = [(top, title, links)] + [(u, *_page(u)) for u in follow(links, lambda u: u.startswith(base))]
     second = [(u, *_page(u)) for _, _, page_links in first for u in follow(page_links, lambda u: False)]
+
+    def package(page, page_title, url, text):
+        # Shared regional search results also link to neighbouring towns.
+        publisher = token = ""
+        if portal_license.harp_source(page):
+            publisher, labels = harp_metadata(page)
+            if publisher == "北海道":  # Region-wide files are checked at row level.
+                publisher = ""
+            token = labels.get(portal_license.resource_key(url), "")
+        modified = _japanese_date(text)
+        resource = Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(), modified,
+                            license_terms=(token,) if token else ())
+        return Package(id=url, title=f"{page_title} {text}", modified=modified, page_url=page, license="",
+                       resources=[resource], organization_name=publisher, license_origin="catalog" if token else "site")
+
     return list({
-        # The date written next to the link, when there is one
-        url: Package(id=url, title=f"{page_title} {text}", modified=_japanese_date(text), page_url=page, license="",
-                     resources=[Resource(text[:80] or url.rsplit("/", 1)[-1], url, FILE.search(url)[1].upper(),
-                                         _japanese_date(text))])
+        url: package(page, page_title, url, text)
         for page, page_title, page_links in first + second
         for url, text in page_links
         if FILE.search(url) and (
@@ -426,11 +541,54 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     }.values())
 
 
+# HARP: SHIRASAGI's API, read with one search for the municipality's name. robots.txt asks for a
+# minute between requests, so the pages of the datasets are not read
+
+
+@functools.cache
+def _harp(municipality: str) -> tuple[Package, ...]:
+    """The datasets of the municipality, and those of the prefecture that name it (the shelters of a
+    region). The publisher of the prefecture's is left empty: whose the rows are is checked in the file."""
+    q = urllib.parse.urlencode({"q": municipality, "rows": 500})
+    result = _get(f"{HARP}/api/package_search?{q}")["result"]
+    if result["count"] > len(result["results"]):
+        raise ValueError(f"{municipality}: more datasets than one request returns")
+    found = []
+    for row in result["results"]:
+        publishers = {part for group in row.get("groups") or [] for part in group["name"].split("/")[1:]}
+        if municipality not in publishers and "北海道" not in publishers:
+            continue
+        # The address on the portal, not that of the copy (/fs/...), which changes with each upload
+        files = [r | {"url": r.get("download_url")} for r in row.get("resources") or []]
+        [package] = shirasagi_packages([row | {"resources": files}])
+        found.append(replace(package, organization="",
+                             organization_name=municipality if municipality in publishers else ""))
+    return tuple(found)
+
+
+def _harp_files(municipality: str, keyword: str, slug: str) -> list[Package]:
+    """Each file the keyword or the standard file name names, as a package of its own."""
+    return [
+        replace(p, id=r.url, title=f"{p.title} {r.name}", modified=r.modified, resources=[r])
+        for p in _harp(municipality)
+        # Of files updated on one day the first is chosen, so the formats go in the order of _resource
+        for r in sorted(p.resources, key=lambda r: READABLE.index(r.format) if r.format in READABLE else len(READABLE))
+        if FILE.search(r.url) and (
+            normalize(keyword) in normalize(f"{p.title} {r.name}") or (slug and _file_stem(r.url).endswith(f"_{slug}")))
+    ]
+
+
 # Every dataset a municipality lists, whatever it is about
 
 
 # Any file a person can download, PDF included: a website's open data page has no list of datasets
 ANY_FILE = re.compile(r"\.(csv|xlsx|xls|pdf|docx|doc|zip|json|geojson|xml|txt|kml|shp)(\?.*)?$", re.I)
+# On a website, XML, JSON and TXT are the feeds and settings of the page itself (RSS, sitemap, robots.txt)
+FEED = {"xml", "json", "txt"}
+OPEN_DATA = re.compile(r"オープンデータ|open[-_ ]?data", re.I)
+# The conditions of use of the data, which are not data
+TERMS = re.compile(r"利用規約|利用ルール")
+INDEX = re.compile(r"/(?:index\.\w+)?$", re.I)
 
 
 def dataeye_list(portal: str, organization: str) -> list[Package]:
@@ -454,47 +612,66 @@ def dataeye_list(portal: str, organization: str) -> list[Package]:
 @functools.cache
 def _shirasagi_all(portal: str) -> tuple[dict, ...]:
     # One SHIRASAGI catalog holds many municipalities: read it once and keep each one's datasets
-    return tuple(shirasagi_search(portal, ""))
+    # "." is in the names of the files; an empty search finds only the datasets with a colon in their text
+    return tuple(shirasagi_search(portal, "."))
+
+
+def _files(links: list[tuple[str, str]]) -> dict[str, str]:
+    """The data files among the links of a website's page, with the text around each."""
+    return {
+        u: t for u, t in links
+        if (m := ANY_FILE.search(u)) and m[1].lower() not in FEED and not TERMS.search(normalize(t))
+    }
+
+
+def _menu(url: str) -> set[str]:
+    """The links of the pages above a page: its website's top page and the folders it is in. What a
+    page shares with them is the website's menu, not what the page is about."""
+    parts = urllib.parse.urlsplit(url)
+    folders = parts.path.split("/")[:-1]
+    above = [f"{parts.scheme}://{parts.netloc}{'/'.join(folders[:n])}/" for n in range(1, len(folders) + 1)]
+    return {link for page in above if page != INDEX.sub("/", url) for link, _ in _anchors(page)}
 
 
 def _site_all(portal: str) -> list[Package]:
-    """The open data pages of a municipality's website: each page below the open data page (or
-    named open data) with files is one dataset, and each file on the open data page itself is one."""
+    """The open data pages of a municipality's website. Each file on the open data page itself is one
+    dataset. So is each of these pages with files:
+    - one named open data, or in the open data page's own folder (/opendata/), and those below it
+    - one with a CSV or Excel file that the open data page links to outside the website's menu
+    Pages of one address and title that differ in the query (a list sorted in several ways) are one."""
     top = portal.removeprefix(SITE)
     host = urllib.parse.urlparse(top).netloc
-    base = top.rsplit("/", 1)[0] + "/"
+    # The website's top page is an index too, but not a folder of open data
+    folder = INDEX.sub("/", top) if INDEX.search(top) and urllib.parse.urlparse(INDEX.sub("", top)).path else ""
 
-    def below(links: list[tuple[str, str]]) -> list[str]:
-        return [
-            u for u, t in links
-            if urllib.parse.urlparse(u).netloc == host and not ANY_FILE.search(u)
-            and (u.startswith(base) or "オープンデータ" in normalize(t))
-        ]
+    def linked(page: str) -> dict[str, str]:
+        return {u: t for u, t in _anchors(page)
+                if urllib.parse.urlparse(u).netloc == host and u != top and not ANY_FILE.search(u)}
 
-    title, links = _page(top)
+    def named(links: dict[str, str]) -> list[str]:
+        return [u for u, t in links.items()
+                if (folder and u.startswith(folder)) or OPEN_DATA.search(normalize(t) + u)]
+
+    _, links = _page(top)
     if not links:
         # site.get answers nothing on a refusal or an error: not read, rather than no datasets
         raise OSError(f"{top}: the open data page could not be read")
-    first = list(dict.fromkeys(u for u in below(links) if u != top))[:100]
-    pages = {u: _page(u) for u in first}
-    second = list(dict.fromkeys(u for _, page_links in pages.values() for u in below(page_links)
-                                if u != top and u not in pages))[:200]
-    pages.update((u, _page(u)) for u in second)
+    first = named(linked(top))[:100]
+    second = list(dict.fromkeys(u for page in first for u in named(linked(page)) if u not in first))[:200]
+    about = [u for u in linked(top) if u not in {*_menu(top), *first, *second}][:100]
+    found = {u: _files(_page(u)[1]) for u in [*first, *second, *about]}
 
-    def files(page_links: list[tuple[str, str]]) -> dict[str, str]:
-        return {u: t for u, t in page_links if ANY_FILE.search(u)}
+    def package(page: str, title: str, files: dict[str, str], modified: str = "") -> Package:
+        return Package(id=next(iter(files)) if page == top else page, title=title, modified=modified, page_url=page, license="",
+                       resources=[Resource(t[:200], f, ANY_FILE.search(f)[1].upper(), "") for f, t in files.items()])
 
-    on_top = [
-        Package(id=u, title=t[:200] or u.rsplit("/", 1)[-1], modified=_japanese_date(t), page_url=top, license="",
-                resources=[Resource("", u, ANY_FILE.search(u)[1].upper(), "")])
-        for u, t in files(links).items()
-    ]
-    return on_top + [
-        Package(id=u, title=page_title, modified="", page_url=u, license="",
-                resources=[Resource("", f, ANY_FILE.search(f)[1].upper(), "") for f in found])
-        for u, (page_title, page_links) in pages.items()
-        if (found := files(page_links))
-    ]
+    merged: dict[tuple[str, str], tuple[str, dict[str, str]]] = {}
+    for u, files in found.items():
+        if files and (u not in about or any(FILE.search(f) for f in files)):
+            merged.setdefault((u.split("?")[0], _page(u)[0]), (u, {}))[1].update(files)
+    return [
+        package(top, t[:200] or u.rsplit("/", 1)[-1], {u: t}, _japanese_date(t)) for u, t in _files(links).items()
+    ] + [package(u, title, files) for (_, title), (u, files) in merged.items()]
 
 
 def listing(portal: str, organization: str) -> list[Package]:
@@ -506,13 +683,14 @@ def listing(portal: str, organization: str) -> list[Package]:
     orgs = organization.split("|") if organization else [""]
     if source_kind == "shirasagi":
         rows = [p for p in _shirasagi_all(portal) if not organization or p.get("author") in orgs]
-        return _shirasagi_packages(rows)
+        return shirasagi_packages(rows)
     found = {}
     for org in orgs:
         packages = {
-            "ckan": lambda: _ckan_packages(portal, search(portal, org, "*:*", plain=True)),
+            "ckan": lambda: _ckan(portal, org),
             "dataeye": lambda: dataeye_list(portal, org),
             "arcgis": lambda: _arcgis(portal, org, ""),
+            "harp": lambda: [p for p in _harp(org) if p.organization_name],
         }[source_kind]()
         found.update((p.id, p) for p in packages)
     return list(found.values())
@@ -533,13 +711,15 @@ def _preference(item: dict, package: Package) -> int:
     return next((i for i, p in enumerate(prefer) if p in normalize(package.title)), len(prefer))
 
 
-def _resource(package: Package, formats: tuple[str, ...] = READABLE) -> Resource | None:
+def _resource(package: Package, formats: tuple[str, ...] = READABLE, partial: Sequence[str] = ()) -> Resource | None:
     readable = [r for r in package.resources if r.format in formats]
     if not readable:
         return None
     # The newest file of the package; on the same day, in the order of formats
     first = sorted(readable, key=lambda r: formats.index(r.format))
-    return sorted(first, key=lambda r: r.modified, reverse=True)[0]
+    newest = sorted(first, key=lambda r: r.modified, reverse=True)
+    # A file of the whole list before a file of a part of it (item's partial), however new the part is
+    return min(newest, key=lambda r: any(word in r.name for word in partial))
 
 
 def _slug(item: dict) -> str:
@@ -563,19 +743,22 @@ def packages(portal: str, organization: str, item: dict) -> list[Package]:
     source_kind = kind(portal)
     slug = _slug(item)
     by_kind = {
-        "ckan": lambda k: _ckan(portal, organization, k),
+        # Among packages of the same day, the one whose title says little else than the word comes first
+        "ckan": lambda k: sorted((p for p in _ckan(portal, organization) if normalize(k) in normalize(p.title)),
+                                 key=lambda p: len(p.title)),
         "dataeye": lambda k: _dataeye(portal, organization, k, item),
         "arcgis": lambda k: _arcgis(portal, organization, k),
         "shirasagi": lambda k: _shirasagi(portal, organization, k, item.get("shirasagi_publisher_id", "")),
         "site": lambda k: _site(portal, k, slug),
+        "harp": lambda k: _harp_files(organization, k, slug),
     }[source_kind]
     titled = {
         p.id: p for k in item["keywords"] for p in by_kind(k)
-        if _matches(item, p.title) or (source_kind == "site" and _named(item, p))
+        if _matches(item, p.title) or (source_kind in ("site", "harp") and _named(item, p))
     }
     # A file named as the standard datasets name it, whatever the title of its package
     found = [_named(item, p) for p in (
-        _ckan(portal, organization, slug, field="res_url") if slug and source_kind == "ckan" else []
+        _ckan(portal, organization) if slug and source_kind == "ckan" else []
     )]
     named = {p.id: p for p in found if p and p.id not in titled}
     return list((titled | named).values())
@@ -595,8 +778,11 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
     anyway = tuple(sorted({r.format for p in candidates for r in p.resources} - set(formats)))
     passes = (formats, anyway) if "formats" in item else (formats, DOCUMENT)
     for package, wanted in ((p, w) for w in passes for p in sorted(newest, key=lambda p: _preference(item, p))):
-        resource = _resource(package, wanted)
+        resource = _resource(package, wanted, item.get("partial", ()))
         if resource:
+            terms = resource.license_terms + package.license_terms
+            # Keep the existing parcel admission check independent of audit metadata.
+            license_id = package.license if item.get("kind") == "parcel_map" else next(iter(terms), package.license)
             return Source(
                 package_title=package.title,
                 resource_name=resource.name,
@@ -604,6 +790,8 @@ def choose(item: dict, candidates: list[Package]) -> Source | None:
                 format=resource.format,
                 modified=resource.modified or package.modified,
                 page_url=package.page_url,
-                license=package.license,
+                license=license_id,
+                license_origin=package.license_origin,
+                license_terms=terms,
             )
     return None

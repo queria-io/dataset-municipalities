@@ -10,12 +10,16 @@ description:
     どの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。
 
     出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。
+
+    このデータベースは以下のデータを改変して利用しています。役所情報、福島県、クリエイティブ・コモンズ・ライセンス 表示 2.1 日本（http://creativecommons.org/licenses/by/2.1/jp/）。[帰還支援アプリの配布資料](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html)は2017年2月6日更新で、現在の施設状況と異なる場合があります。
   en: |-
     A dataset that combines the "Public Facility List" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's "Standard Open Dataset for Local Governments", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).
 
     Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
+
+    Adapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.
 topics:
 - 自治体標準オープンデータセット
 - オープンデータ
@@ -23,6 +27,12 @@ topics:
 language: ja
 licenses:
 - CC-BY-4.0
+- CC-BY-2.1-JP
+- attribution_required: true
+  commercial_use: true
+  id: JP-PDL-1.0
+  title: 公共データ利用規約（第1.0版）
+  url: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
 schemas:
 - name: ods
   title:

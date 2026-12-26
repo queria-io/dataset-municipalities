@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from urllib.parse import urlsplit
 
-from municipalities import catalog, judge, read, site
+from municipalities import catalog, judge, observations, ownership, read, site
 
 
 @dataclass(frozen=True)
@@ -64,7 +64,8 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
                 )))
-            elif "file_link" not in entry and (day := reference_date(urlsplit(url).path, entry["date_pattern"], entry)):
+            elif "file_link" not in entry and (day := reference_date(
+                    title if entry.get("date_from_title") else urlsplit(url).path, entry["date_pattern"], entry)):
                 snapshots.append(Snapshot(day, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
@@ -77,7 +78,7 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
     packages = catalog.packages(entry["portal"], entry["organization"], item)
     snapshots = []
-    for package in packages:
+    for package in catalog.owned_by(entry["lg_code"], packages):
         for resource in package.resources:
             if resource.format not in entry.get("resource_formats", ["CSV"]) or site.origin(resource.url) != site.origin(entry["portal"]):
                 continue
@@ -86,6 +87,7 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
                 snapshots.append(Snapshot(day, catalog.Source(
                     package.title, resource.name, resource.url, resource.format, resource.modified,
                     package.page_url, resource.license or package.license,
+                    license_origin=package.license_origin, license_terms=resource.license_terms + package.license_terms,
                 )))
     return snapshots
 
@@ -201,6 +203,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     if "total_row" not in entry and "population_parts" not in entry and not isinstance(fields["population"], list):
         raise ValueError(f"Population entry {entry['lg_code']} has neither a total row nor population parts")
     head, columns = locate(entry, rows, snapshot.source.url)
+    if ownership.select_rows(entry["lg_code"], rows, head, {}) is not rows:
+        raise ValueError("Population file contains records for another municipality")
     if pattern := entry.get("body_date_pattern"):
         preamble = " ".join(cell for row in rows[:head] for cell in row)
         body_entry = entry | {"reiwa": entry.get("body_reiwa", entry.get("reiwa"))}
@@ -277,19 +281,23 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     if "total_row" not in entry:
         return [header, *details]
     sums = [sum(int(row[column]) for row in details) for column in (4, 5)]
-    if len(totals) != 1 or [str(value) for value in sums] != totals[0]:
+    # A file split into pages repeats the same total on several pages.
+    if {tuple(total) for total in totals} != {tuple(str(value) for value in sums)}:
         raise ValueError(f"District counts do not reconcile to the published total: {snapshot.source.url}")
     return [header, *details]
 
 
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
     selected = latest(entry, today)
+    observations.stage("download", selected.source.url)
     data = site.get_bytes(selected.source.url, same_origin=True)
+    observations.stage("parse")
     if entry.get("latest_period"):
         selected = replace(selected, reference_date=file_period(entry, data))
     if entry.get("date_from_body"):
         selected = replace(selected, reference_date=body_date(entry, data))
     rows = snapshot_rows(entry, selected, data)
+    observations.stage("normalize")
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")

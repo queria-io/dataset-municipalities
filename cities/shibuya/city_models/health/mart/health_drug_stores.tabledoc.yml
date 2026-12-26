@@ -9,6 +9,7 @@ primary_key:
 columns:
 - name: local_government_code
   title: 全国地方公共団体コード
+  entity: city
 - name: city_and_county
   title: 地方公共団体名
 - name: row_number

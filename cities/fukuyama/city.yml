@@ -1,0 +1,21 @@
+# 福山市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁・大字別の世帯数と男女別人口、町丁・大字別の 5 歳階級別の年齢別人口を、各年の 3 月末の時点で持ちます。2023 年より前の時点は、3 月 31 日現在か 4 月 1 日現在かを確認できていません。出典は福山市オープンデータの「町別人口」で、クリエイティブ・コモンズ 表示（CC BY、版の記載なし）に従い、Queria が加工して作成しました。
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 町丁
+sources:
+- id: town-population
+  title: 町別人口（福山市オープンデータ）
+  url: https://data.city.fukuyama.hiroshima.jp/dataset/population_town
+- id: terms-of-use
+  title: 福山市オープンデータカタログサイト利用規約
+  url: https://data.city.fukuyama.hiroshima.jp/terms
+update_frequency: yearly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex by town (cho, chome and oaza), and the population by town and five-year age group, at the end of March of each year. For points before 2023, it is not confirmed whether the values are as of March 31 or April 1. The source is "Population by Town" of the Fukuyama City open data, used under Creative Commons Attribution (CC BY, no version stated) and processed by Queria.

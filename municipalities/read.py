@@ -10,8 +10,9 @@ import urllib.parse
 import zipfile
 from dataclasses import dataclass
 
-from municipalities import gsi_evacuation, site
+from municipalities import gsi_evacuation, html_table, site
 from municipalities.catalog import _fetch
+from municipalities import observations
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,13 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+@observations.track_download
 def download(url: str, format: str = "") -> bytes:
+    if format == "HTML":
+        data = site.get_bytes(url, same_origin=True)
+        if not data:
+            raise OSError(f"Unable to read HTML table: {url}")
+        return data
     if format == "GEOJSON" and "/FeatureServer" in url and "/query" not in url:
         return _feature_service(url)
     if prefix := gsi_evacuation.municipality_prefix(url):
@@ -72,8 +79,19 @@ def download_shapefile(shp_url: str, sidecar_urls: dict[str, str], checksums: di
             data = download(url, "SHP" if extension == "shp" else "")
             if hashlib.sha256(data).hexdigest() != checksum:
                 raise ValueError(f"Shapefile component checksum changed: {url}")
+            if zipfile.is_zipfile(io.BytesIO(data)):
+                data = _zipped_component(data, extension, url)
             archive.writestr(f"parcel.{extension}", data)
     return bundle.getvalue()
+
+
+def _zipped_component(data: bytes, extension: str, url: str) -> bytes:
+    """The single file with the expected extension from a component published as its own ZIP."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        members = [m for m in archive.infolist() if not m.is_dir()]
+        if len(members) != 1 or not members[0].filename.lower().endswith(f".{extension}"):
+            raise ValueError(f"Expected one .{extension} file in the Shapefile component: {url}")
+        return archive.read(members[0])
 
 
 def _decode(data: bytes) -> tuple[str, str]:
@@ -142,7 +160,10 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
-def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> Table:
+def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
+         html_header: list[str] | None = None, delimiter: str = ",") -> Table:
+    if format == "HTML":
+        return Table(html_table.rows(site.decode(data, None), html_header or []), "")
     if format == "GEOJSON":
         return Table(_geojson(data), "")
     # A catalog's format can name the other Excel format, so the file's own signature decides
@@ -151,4 +172,4 @@ def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"') -> 
     if format in ("XLS", "XLSX"):
         return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
-    return Table([row for row in csv.reader(io.StringIO(text), quotechar=quotechar)], encoding)
+    return Table([row for row in csv.reader(io.StringIO(text, newline=""), quotechar=quotechar, delimiter=delimiter)], encoding)

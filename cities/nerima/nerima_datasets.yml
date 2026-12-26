@@ -29,7 +29,7 @@ population:
     title: 世帯と人口（総括表）
     page: tokei_kusei/soukatuhyou.html
     shape: summary
-    file_pattern: '\d{6}-\d{6}soukatu\.csv'
+    file_pattern: '131202_soukatu\.csv'
     archive_pattern: '(\d{4})soukatu\.zip'
     monthly_pattern: '(\d{6})soukatu\.csv'
 
@@ -37,7 +37,7 @@ population:
     title: 世帯と人口（町丁目別）
     page: tokei_kusei/chouchoubetu.html
     shape: by_town
-    file_pattern: '\d{6}-\d{6}chouchoubetu\.csv'
+    file_pattern: '131202_chouchoubetu\.csv'
     archive_pattern: '(\d{4})chouchoubetu\.zip'
     monthly_pattern: '(\d{6})chouchoubetu\.csv'
 
@@ -45,7 +45,7 @@ population:
     title: 世帯と人口（年齢別）
     page: tokei_kusei/nenreibetu.html
     shape: by_age
-    file_pattern: '131202_nenreibetu_\d{6}-\d{6}\.csv'
+    file_pattern: '131202_nenreibetu\.csv'
     archive_pattern: '(\d{4})nenreibetu\.zip'
     monthly_pattern: '(\d{6})nenreibetu\.csv'
 

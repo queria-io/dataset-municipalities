@@ -1,0 +1,28 @@
+# 下関市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+description: |-
+  stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の男女別人口を、各年の 1 月 1 日に近い時点と最新の時点で持ちます。出典は下関市の「年齢5歳階級別人口（町名別）」「人口と世帯数（町名別）」「年齢別人口（全市）」で、山口県オープンデータカタログサイトに下関市がクリエイティブ・コモンズ 表示（CC BY）で登録しているページの Excel を、Queria が加工して作成しました。世帯数は 2018 年より前の時点にはありません。人口は外国人住民を含みます（市の「地区別の人口と世帯数」は、外国人人口を内数と注記しています。2015〜2016 年の時点は、原典の注記では未確認です）。
+topics:
+- 人口
+- 世帯
+- 年齢別人口
+- 住民基本台帳
+- 町丁
+sources:
+- id: town-population-by-age
+  title: 年齢5歳階級別人口 最新データ（町名別 登録人口）（下関市）
+  url: https://www.city.shimonoseki.lg.jp/soshiki/134/1191.html
+- id: town-households
+  title: 人口と世帯数 最新データ（全市・地区別・町名別 登録人口）（下関市）
+  url: https://www.city.shimonoseki.lg.jp/soshiki/134/1189.html
+- id: city-population-by-age
+  title: 年齢別人口（全市・地区別 登録人口）（下関市）
+  url: https://www.city.shimonoseki.lg.jp/soshiki/134/1188.html
+- id: open-data-catalog
+  title: 下関市（山口県オープンデータカタログサイト）
+  url: https://yamaguchi-opendata.jp/ckan/organization/35201
+update_frequency: monthly
+schemas:
+- name: stats
+  title: 世帯と人口
+description_en: >-
+  The stats schema has the number of households and the population by sex by town, and the population by town, sex and five-year age group, at the point near January 1 of each year and at the latest point. The sources are the Excel files of the pages of Shimonoseki City for the population by five-year age group by town, the population and households by town, and the city population by age, which the city registers in the Yamaguchi Prefecture Open Data Catalog under Creative Commons Attribution (CC BY), processed by Queria. There are no household counts at points before 2018. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.

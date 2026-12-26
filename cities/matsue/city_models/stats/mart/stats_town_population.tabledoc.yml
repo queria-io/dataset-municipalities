@@ -1,0 +1,67 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別の世帯数と人口
+  en: Households and population by town
+description:
+  ja: |-
+    松江市の「町丁別世帯数・人口調表」です。住民基本台帳による町丁ごとの世帯数と男女別人口で、各年の 1 月 1 日に最も近い月末と最新の時点の値です。1 行が 1 時点の、市の合計・地域の計・町丁のいずれかの 1 行で、行ごとに出典のファイルの URL を持ちます。外国人住民は、2012 年 7 月 9 日より後の値に含みます。それより前の値は含みません。
+
+    - `row_type` は `市`（全市の合計）、`地域`（橋北・橋南と旧町村ごとの計）、`町丁` の 3 種類です。市の行は `street_address` が NULL です
+    - 町丁の和が地域の行と、地域の行の和が市の行と一致します。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます
+    - 2011 年 8 月 1 日に編入した東出雲町の区域は、編入より後の時点にあります。それより前の時点の市の合計にも含みません
+    - 原典は人口が 0 の町丁を載せる時点と載せない時点があります。行が無い町丁は、前後の時点で 0 人のことがあります
+    - 町丁の名前は、空白を除き、数字を半角にそろえています
+  en: |-
+    The table of households and population by town in the Matsue City statistics database. It has the number of households and the population by sex of each town from the Basic Resident Register, at the point nearest to January 1 of each year (a month end) and at the latest point. Each row is the city total, an area total or one town at one point in time, with the URL of the source file. Foreign residents are included in values after July 9, 2012. Earlier values do not include them.
+
+    - `row_type` is `市` (city total), `地域` (total of 橋北, 橋南 or a former town or village) or `町丁` (town). The city row has a NULL `street_address`
+    - The sum of the towns equals the area row, and the sum of the areas equals the city row. Adding rows of different types counts the same people more than once, so choose one type
+    - The area of Higashiizumo town, merged on August 1, 2011, is in the points after the merger. The city totals of earlier points do not include it
+    - The source lists towns with no residents at some points and omits them at others
+    - Spaces are removed and digits are half-width in names
+topics:
+  - 島根県
+  - 松江市
+  - 人口
+  - 世帯
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点）
+  - name: row_order
+    title: 行番号
+    description: その時点の行の順番（1 から）。市の行の次に、地域の行とその地域の町丁の行が原典の順に続く
+  - name: city_code
+    title: 市区町村コード
+    description: 松江市の全国地方公共団体コードの上5桁（32201）
+  - name: city_and_county
+    title: 市区町村
+    description: 松江市
+  - name: row_type
+    title: 行の区分
+    description: 市（全市の合計）/ 地域（橋北・橋南と旧町村の計）/ 町丁
+  - name: street_address
+    title: 町丁・地域
+    description: 町丁・地域の名前。市の行は NULL。空白を除き数字を半角にそろえた名前
+  - name: household_total
+    title: 世帯数
+    description: 世帯数
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL

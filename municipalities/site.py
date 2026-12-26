@@ -8,6 +8,7 @@ request at a time each. The wait is spent only on the network: callers cache wha
 import codecs
 import html
 import re
+import socket
 import ssl
 import threading
 import time
@@ -20,8 +21,12 @@ from functools import cache
 
 import certifi
 
+from municipalities import observations
+
 USER_AGENT = "queria-build (+https://queria.io)"
 WAIT = 2.0
+# A page answered with 408 is asked again this many times, WAIT seconds apart
+TIMEOUT_RETRIES = 2
 # A link with a fragment counts; a link to a fragment of the same page does not
 ANCHOR = re.compile(r"<a\s[^>]*href=[\"']([^\"'#][^\"']*)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 
@@ -120,6 +125,14 @@ def _host(url: str) -> _Host:
         return _hosts.setdefault(key, _Host(key))
 
 
+def crawl_delay(url: str) -> float:
+    """The seconds robots.txt asks to leave between two requests, or 0."""
+    h = _host(url)
+    with h.lock:
+        h.allows(url)
+        return float(h.robots.crawl_delay(USER_AGENT) or 0)
+
+
 def decode(raw: bytes, charset: str | None) -> str:
     """Bytes as text by the charset the response names, or its meta tag.
 
@@ -138,50 +151,111 @@ def decode(raw: bytes, charset: str | None) -> str:
     return raw.decode(alias or "utf-8", errors="replace")
 
 
-def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False) -> bytes:
+@cache
+def license_status(url: str) -> str:
+    """Only called for allowlisted license links. Never count a probe as a failed download."""
+    h = _host(url)
+    with h.lock:
+        if not h.allows(url):
+            return "unchecked"
+        time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with open_url(req, timeout=5, same_origin=True) as response:
+                return "ok" if response.status == 200 else "unknown"
+        except urllib.error.HTTPError as error:
+            return str(error.code) if error.code in (404, 410) else "unknown"
+        except Exception:
+            return "unknown"
+        finally:
+            h.last = time.monotonic()
+
+
+def get_bytes(url: str, limit: int = 10_000_000, *, same_origin: bool = False, optional: bool = False) -> bytes:
     """The body as bytes (a PDF); empty under the same conditions as get()."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
+            if not optional:
+                observations.request_failure(url, "robots_denied")
             return b""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with open_url(req, timeout=60, same_origin=same_origin) as r:
                 return r.read(limit)
-        except Exception:
+        except Exception as error:
+            if not optional:
+                observations.request_failure(url, error)
             return b""
         finally:
             h.last = time.monotonic()
 
 
-def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False) -> tuple[str, str]:
-    """The final URL and the text; empty when robots.txt disallows it, it is not opened,
-    or html_only and it is not HTML."""
+def _status(error: Exception) -> str:
+    if isinstance(error, urllib.error.HTTPError):
+        return {404: "not_found", 410: "not_found", 401: "refused", 403: "refused"}.get(error.code, "error")
+    reason = getattr(error, "reason", error)
+    if isinstance(reason, socket.gaierror) and reason.errno == socket.EAI_NONAME:
+        return "not_found"
+    return "no_response"
+
+
+def page(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False,
+         optional: bool = False) -> tuple[str, str, str]:
+    """The status, the final URL and the text; both empty unless the status is open.
+
+    not_found: 404, 410 or a host name that does not exist. refused: robots.txt, 401 or 403.
+    error: another HTTP error. no_response: no answer. skipped: html_only and it is not HTML."""
     h = _host(url)
     with h.lock:
         if not h.allows(url):
-            return "", ""
+            if not optional:
+                observations.request_failure(url, "robots_denied")
+            return "refused", "", ""
         time.sleep(max(0.0, h.last + WAIT - time.monotonic()))
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with open_url(req, timeout=30, same_origin=same_origin) as r:
-                if html_only and "html" not in r.headers.get("content-type", ""):
-                    return "", ""
-                return r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
-        except Exception:
-            return "", ""
+            for attempt in range(TIMEOUT_RETRIES + 1):
+                try:
+                    with open_url(req, timeout=30, same_origin=same_origin) as r:
+                        if html_only and "html" not in r.headers.get("content-type", ""):
+                            return "skipped", "", ""
+                        return "open", r.geturl(), decode(r.read(limit), r.headers.get_content_charset())
+                except urllib.error.HTTPError as error:
+                    # Some sites answer 408 to a share of requests whatever the interval; the next one opens
+                    if error.code != 408 or attempt == TIMEOUT_RETRIES:
+                        raise
+                    time.sleep(WAIT)
+        except Exception as error:
+            if not optional:
+                observations.request_failure(url, error)
+            return _status(error), "", ""
         finally:
             h.last = time.monotonic()
+
+
+def get(url: str, html_only: bool = False, limit: int = 5_000_000, *, same_origin: bool = False, optional: bool = False) -> tuple[str, str]:
+    """The final URL and the text; empty when robots.txt disallows it, it is not opened,
+    or html_only and it is not HTML."""
+    return page(url, html_only, limit, same_origin=same_origin, optional=optional)[1:]
 
 
 def text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def join(base: str, href: str) -> str:
+    """The link as an absolute URL, or empty when it is not a URL (a full-width # after //)."""
+    try:
+        return urllib.parse.urljoin(base, html.unescape(href.strip()))
+    except ValueError:
+        return ""
+
+
 def anchors(base: str, page: str) -> list[tuple[str, str]]:
     """The links of a page with their text, absolute and without fragments."""
-    links = [(urllib.parse.urljoin(base, html.unescape(h.strip())), text(t)) for h, t in ANCHOR.findall(page)]
+    links = [(join(base, h), text(t)) for h, t in ANCHOR.findall(page)]
     return [(u.split("#")[0], t) for u, t in links if u.startswith("http")]
 
 

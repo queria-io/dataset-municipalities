@@ -29,9 +29,11 @@ status_items as (
 ),
 status_municipalities as (
     select local_government_code as lg_code, map_from_entries(list((item, status) order by item)) as items,
-           map_from_entries(list((item, conformance) order by item) filter (where conformance is not null)) as conformance
-    from {{ ref('coverages') }}
-    where level = 'municipality'
+           map_from_entries(list((item, conformance) order by item) filter (where conformance is not null)) as conformance,
+           any_value(m.checked_on) as "checkedOn"
+    from {{ ref('coverages') }} as c
+    join {{ ref('municipalities') }} as m using (local_government_code)
+    where c.level = 'municipality'
     group by local_government_code
 )
 select cast(to_json(struct_pack(

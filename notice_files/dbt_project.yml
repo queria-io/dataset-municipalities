@@ -1,0 +1,17 @@
+name: "municipal_notice_files"
+version: "1.0.0"
+profile: "municipal_notice_files"
+model-paths: ["models"]
+macro-paths: ["../shared/macros"]
+clean-targets: ["target", "dbt_packages"]
+vars:
+  public_names: true
+models:
+  municipal_notice_files:
+    +database: municipal_notice_files
+    +materialized: table
+    files:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -11,7 +11,7 @@
 | `stats` | 東京都総務局統計部の住民基本台帳による世帯と人口、町丁別の世帯数と人口、外国人人口、毎月勤労統計調査、東京の労働力、都民のくらしむき |
 | `industry` | 東京都総務局統計部の第3次産業活動指数（月次） |
 
-`fetch.py` が `pipelines/` で元のファイルを `data/` に取得し、`city_models/` がテーブルにします。保健所台帳の住所は abr-geocoder（Node 22）で座標にするので、ビルドは `.github/workflows/pref-tokyo.yml` で毎週、市区町村の組とは別に行います。ABR のスナップショットの作り直しは `scripts/refresh_abr_snapshot.py`（日本から実行）です。
+`fetch.py` が `pipelines/` で元のファイルを `data/` に取得し、`city_models/` がテーブルにします。保健所台帳の住所は abr-geocoder（Node 22）で座標にするので、ビルドは `.github/workflows/pref-tokyo.yml` で毎週、市区町村の組とは別に行います。ABR のスナップショットの作り直しは `scripts/refresh_abr_snapshot.py`（日本から実行）です。`--upload` を付けるときは、環境変数 `CLOUDFLARE_ACCOUNT_ID` に assets.queria.io のバケットを持つアカウントの ID を設定しておきます。
 
 ## 位置の列
 

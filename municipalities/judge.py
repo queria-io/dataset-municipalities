@@ -6,8 +6,11 @@ result: fixing never changes the stage the file is judged at.
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
+
+from municipalities import shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
@@ -16,6 +19,7 @@ NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
 STALE_DAYS = 365
+VALUE_LABELS = {"empty": "empty_value", "format": "value_format"}
 
 
 @dataclass(frozen=True)
@@ -42,9 +46,11 @@ def _score(row: list[str], names: set[str]) -> int:
     return sum(normalize(c) in names for c in row)
 
 
-def find_header(rows: list[list[str]], columns: list[dict]) -> int:
+def find_header(rows: list[list[str]], columns: list[dict], aliases=None) -> int:
     """The row among the first 20 that holds the most of the definition's column names."""
     names = {normalize(c["name"]) for c in columns}
+    if aliases:
+        names.update(normalize(k) for k, v in aliases.items() if normalize(v) in names)
     scores = [_score(r, names) for r in rows[:20]]
     return max(range(len(scores)), key=lambda i: (scores[i], -i)) if scores else 0
 
@@ -99,15 +105,19 @@ def _float(value: str) -> float | None:
         return None
 
 
-def _swapped(lat: str, lng: str) -> bool:
+def _in_japan_bounds(lat: str, lng: str) -> bool:
     a, b = _float(lat), _float(lng)
-    return a is not None and b is not None and 122 <= a <= 154 and 20 <= b <= 46
+    return a is not None and b is not None and 20 <= a <= 46 and 122 <= b <= 154
+
+
+def _swapped(lat: str, lng: str) -> bool:
+    return _in_japan_bounds(lng, lat)
 
 
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
-          publisher: str, modified: str, today: date) -> Result:
+          publisher: str, modified: str, today: date, *, inspect_inventory=None) -> Result:
     names = [c["name"] for c in columns]
-    header_at = find_header(rows, columns)
+    header_at = find_header(rows, columns, aliases if item.get("id") == "open_data_list" else None)
     header = rows[header_at] if rows else []
     found = map_columns(header, columns, aliases)
     stale = (
@@ -151,7 +161,25 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if len(unique) < len(kept):
         issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
 
+    # A legacy inventory may have valid license information even if it cannot be
+    # published as the current standard. Inspect only deduplicated source rows.
+    if inspect_inventory and item.get("id") == "open_data_list" and unique:
+        keys = list(found)
+        if "データセット_URL" in found and normalize(header[found["データセット_URL"]]) == "URL":
+            keys.append("URL")
+        inspect_inventory(keys, unique)
+
     fixed = [dict(r, _fixes=[]) for r in unique]
+
+    # The definition's rules for each value (shacl/), on columns the other labels do not already cover
+    checked = [c for c in columns if c["name"] in found and "全国地方公共団体コード" not in c["name"]
+               and not c["format"].startswith(("日付", "数値"))]
+    values = [f for f in shacl.findings(item, checked, fixed) if f.kind != "empty" or f.column not in ("緯度", "経度")]
+    counts = Counter((VALUE_LABELS[f.kind], f.column, f.fix is not None) for f in values)
+    issues += [Issue(label, column=col, count=n, fixed=fix) for (label, col, fix), n in counts.items()]
+    for f in [f for f in values if f.fix is not None]:
+        fixed[f.row][f.column] = f.fix
+        fixed[f.row]["_fixes"].append("value_format")
 
     # An identifier column left out of the file; only the publisher's own code can be filled in
     for col in [c for c in item["identifiers"] if c in names and c not in found]:
@@ -213,7 +241,20 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     issues += stale
 
-    complete = not any(i.label == "missing_column" for i in issues)
+    missing = set(required) - found.keys()
+    complete = not missing
+    # Keep the address absent (and its missing_column issue) for reviewed
+    # polling-place layouts that publish the exact site as coordinates.
+    if item.get("id") == "polling_place" and item.get("polling_coordinates") and missing == {"連結表記"}:
+        fixed = [r for r in fixed if r["名称"].strip() and _in_japan_bounds(r.get("緯度", ""), r.get("経度", ""))]
+        complete = True
+    # Earlier inventory formats list datasets without file metadata. Preserve
+    # the source's missing-column checks; never copy dataset IDs or dates into file fields.
+    if item.get("id") == "open_data_list" and missing and missing <= {
+        "ファイル_ID", "ファイル_タイトル", "ファイル_最終更新日"
+    }:
+        fixed = [r for r in fixed if r.get("データセット_ID", "").strip() and r.get("データセット_タイトル", "").strip()]
+        complete = True
     return Result(issues, names, [{n: r.get(n, "") for n in names} | {"_fixes": r["_fixes"]}
                                    for r in fixed] if complete else [])
 

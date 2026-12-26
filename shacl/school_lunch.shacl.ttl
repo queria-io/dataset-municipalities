@@ -1,0 +1,56 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ods: <https://example.org/ods/school_lunch#> .
+
+ods:Shape a sh:NodeShape ;
+  sh:name "学校給食献立情報" ;
+  sh:targetClass ods:Record ;
+  sh:property [ sh:path <https://example.org/ods/school_lunch#情報の管理主体_全国地方公共団体コード> ; sh:name "情報の管理主体_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校ID> ; sh:name "学校ID" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[!-~]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校コード> ; sh:name "学校コード" ; sh:maxCount 1 ; sh:pattern "^[ -~]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校所在地_都道府県名> ; sh:name "学校所在地_都道府県名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校所在地_郡名> ; sh:name "学校所在地_郡名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校所在地_市区町村名> ; sh:name "学校所在地_市区町村名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校所在地_行政区名> ; sh:name "学校所在地_行政区名" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校所在地_全国地方公共団体コード> ; sh:name "学校所在地_全国地方公共団体コード" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校名称> ; sh:name "学校名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#学校名称_カナ> ; sh:name "学校名称_カナ" ; sh:maxCount 1 ; sh:pattern "^[^ｦ-ﾟぁ-ゖ㐀-鿿]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#対象学年> ; sh:name "対象学年" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#レコードID> ; sh:name "レコードID" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#提供年月日> ; sh:name "提供年月日" ; sh:maxCount 1 ; sh:minCount 1 ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#献立ID> ; sh:name "献立ID" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#料理ID> ; sh:name "料理ID" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#料理名称> ; sh:name "料理名称" ; sh:maxCount 1 ; sh:minCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#同一料理内通し番号> ; sh:name "同一料理内通し番号" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食品ID> ; sh:name "食品ID" ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食品名称（成分表）> ; sh:name "食品名称（成分表）" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食品名称（独自）> ; sh:name "食品名称（独自）" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食品群（6群）> ; sh:name "食品群（6群）" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食品群（3群）> ; sh:name "食品群（3群）" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#分量> ; sh:name "分量" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#エネルギー> ; sh:name "エネルギー" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#たんぱく質> ; sh:name "たんぱく質" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#たんぱく質エネルギー比> ; sh:name "たんぱく質エネルギー比" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#脂質> ; sh:name "脂質" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#脂質エネルギー比> ; sh:name "脂質エネルギー比" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食塩相当量> ; sh:name "食塩相当量" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#カルシウム> ; sh:name "カルシウム" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#マグネシウム> ; sh:name "マグネシウム" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#鉄> ; sh:name "鉄" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンA_ug> ; sh:name "ビタミンA_ug" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンA_ugRAE> ; sh:name "ビタミンA_ugRAE" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンA_IU> ; sh:name "ビタミンA_IU" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンB1> ; sh:name "ビタミンB1" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンB2> ; sh:name "ビタミンB2" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#ビタミンC> ; sh:name "ビタミンC" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#食物繊維> ; sh:name "食物繊維" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#亜鉛> ; sh:name "亜鉛" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#炭水化物> ; sh:name "炭水化物" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#糖質量> ; sh:name "糖質量" ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+)?$" ] ,
+    [ sh:path <https://example.org/ods/school_lunch#アレルゲン情報公開・非公開> ; sh:name "アレルゲン情報公開・非公開" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#アレルゲン品目> ; sh:name "アレルゲン品目" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#調理方法（料理単位）> ; sh:name "調理方法（料理単位）" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#調理方法（食材単位）> ; sh:name "調理方法（食材単位）" ; sh:maxCount 1 ] ,
+    [ sh:path <https://example.org/ods/school_lunch#備考> ; sh:name "備考" ; sh:maxCount 1 ] .
+
+ods:Prefixes sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .

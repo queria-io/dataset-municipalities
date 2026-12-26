@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    金沢市の住民基本台帳による町丁別の 5 歳階級別の人口です。各年の 1 月 1 日と最新の時点の値で、1 行が 1 時点の 1 町丁の、総数または 1 つの年齢階級です。行ごとに出典のファイルの URL を持ちます。出典は金沢市「町丁別・５歳ごと人口・世帯数」（CC BY）で、Queria が加工しました。
+
+    - `age_group` は `総数`、`0～4歳` から `80～84歳`、`85歳以上` です。年齢ごとの人口を足すときは `総数` の行を除きます
+    - 原典が「X」とした値（秘匿）は NULL です。秘匿した町丁の人数は、合算先の町丁の行に含まれます。2013 年と 2014 年の一部の町丁は、総数があり年齢階級だけが NULL です
+    - 全市の行はありません。年齢階級が秘匿された町丁があるので、町丁の行の和が全市の値より小さい時点があります
+    - 総数の行は、同じ時点の町丁別の世帯数と人口（`town_population`）の男女の人口と一致します。2013 年 1 月 1 日は例外で、太陽が丘第9工区の行が無くその人数がもりの里2丁目にあり、高池町の総数が NULL です
+    - 京町と観音町3丁目は、同じ名前の行が 2 つある時点があります。名前で集計するときは 2 行を足します
+    - 原典の世帯数の列は取り込みません
+  en: |-
+    The population of each town of Kanazawa City by five-year age group from the resident register, at January 1 of each year and at the latest point. Each row is the total or one age group of one town at one point in time, with the URL of the source file. The source is "Population and Households by Town and Five-Year Age" of Kanazawa City (CC BY), processed by Queria.
+
+    - `age_group` is `総数` (total), `0～4歳` to `80～84歳`, and `85歳以上`. Exclude the `総数` rows when adding the age groups
+    - Values marked "X" (suppressed) in the source are NULL. The counts of suppressed towns are included in the rows of the towns they are merged into. Some towns in 2013 and 2014 have a total but NULL age groups
+    - There are no city total rows. Because the age groups of some towns are suppressed, the sum of the town rows is smaller than the city value at some points
+    - The total rows equal the male and female population of households and population by town (`town_population`) at the same point. January 1, 2013 is an exception: there is no row for 太陽が丘第9工区, whose people are in もりの里2丁目, and the total of 高池町 is NULL
+    - 京町 and 観音町3丁目 have two rows of the same name at some points. Add the two rows when aggregating by name
+    - The household column of the source is not imported
+topics:
+  - 石川県
+  - 金沢市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population-by-age
+  - terms-of-use
+columns:
+  - name: year
+    title: 年
+    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+  - name: as_of_date
+    title: 現在日
+    description: 集計時点（各年の 1 月 1 日と、最新の時点。原典の調査年月日の翌日）
+  - name: row_order
+    title: 行番号
+    description: その時点の町丁の順番（1 から。原典の順）。同じ町丁の年齢の行は同じ番号
+  - name: city_code
+    title: 市区町村コード
+    description: 金沢市の全国地方公共団体コードの上5桁（17201）
+  - name: city_and_county
+    title: 市区町村
+    description: 金沢市
+  - name: row_type
+    title: 行の区分
+    description: 町丁
+  - name: street_address
+    title: 町丁
+    description: 町丁の名前。数字を半角にそろえた名前
+  - name: age_group
+    title: 年齢階級
+    description: 総数 / 0～4歳 から 80～84歳（5 歳階級。「～」は全角） / 85歳以上
+  - name: age_from
+    title: 年齢の下限
+    description: 年齢の下限（歳）。総数は NULL
+  - name: age_to
+    title: 年齢の上限
+    description: 年齢の上限（歳）。総数と 85歳以上は NULL
+  - name: population_total
+    title: 人口
+    description: 男女の合計（人）。秘匿された値は NULL
+  - name: population_male
+    title: 人口（男）
+    description: 男の人口（人）。秘匿された値は NULL
+  - name: population_female
+    title: 人口（女）
+    description: 女の人口（人）。秘匿された値は NULL
+  - name: source_url
+    title: 出典 URL
+    description: その行の値を載せているファイルの URL
