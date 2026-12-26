@@ -137,9 +137,10 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
         if names:
             return None
         places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
-        if places:
-            return code in places and len(places) == 1
-        return None
+        if places and code not in places:
+            return False
+        # A town name that other prefectures also have does not say whose row it is
+        return True if len(places) == 1 else None
 
     body = rows[header_at + 1:]
     choices = [belongs(row) for row in body]
