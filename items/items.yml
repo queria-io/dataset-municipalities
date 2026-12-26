@@ -9890,6 +9890,7 @@
       page_url: https://opendata.pref.chiba.lg.jp/datasets/4093
       license: CC BY（千葉県オープンデータ）
       file_url: https://opendata.pref.chiba.lg.jp/resource_download/57164
+      redirects: true
       format: XLS
       latest_period: true
       row_date: 基準日
