@@ -180,6 +180,8 @@ Actions の「Verify municipal inputs」で「Run workflow」を選びます。�
 
 `items/items.yml` に登録した地番図の配布ファイルを取得・処理できない場合や、処理結果が 0 件の場合は、その自治体のビルドを停止します。公開済みの地番図は、次にビルドと公開が成功するまで参照できます。
 
+配布元がファイルを取り下げた場合や、区画の形状を含まないファイルに替えた場合は、`sources` の該当する配布元に `keep_published: true` を付けます。ビルドはファイルを取得せず、公開中の `ods.parcel_numbers` から同じ `url` の行を引き継ぎます。引き継ぐ行が無ければビルドを停止します。
+
 地番参考図の公式配布元と原典の利用条件は、[自治体別の提供元一覧](themes/municipal_chiban/README.md#自治体別の提供元と利用条件) で自治体コードから確認できます。
 
 自治体一覧やカタログ情報だけを更新する場合は、`coverage/` で `COVERAGE_REUSE_PUBLISHED_CHECKS=1 ../shared/scripts/build-fdl.sh` を実行します。直前のバージョンから判定結果と日付を引き継ぎます。引き継げる判定表が無いとビルドは停止します。

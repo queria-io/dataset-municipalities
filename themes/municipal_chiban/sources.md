@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+奈井江町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開した2025年1月1日時点の[地番図](https://www.harp.lg.jp/opendata/dataset/2277.html)を Queria が加工しました。 2026年12月に配布ファイルが地番の点だけのデータに替わったため、替わる前に収録した区画の形状を引き続き収録しています。
+
 河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。 2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。 平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
 
 桜井市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html)を Queria が加工しました。 筆ポリゴン129,761件の所在地コードを同梱の説明書の構成で字・本番・枝番・孫番・曾番に分け、同梱の大字コード表で町字名を付けました。 合併地（658件）と地上権（842件）の区画を除いた128,261行を収録します。分割地は同じ地番の行として残しています。 平面直角座標系第VI系から経緯度へ変換しました。 [桜井市オープンデータ](https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html)
@@ -157,6 +159,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
 
 Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 

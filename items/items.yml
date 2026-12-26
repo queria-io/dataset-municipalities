@@ -4160,6 +4160,9 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.harp.lg.jp/opendata/dataset/2277.html: >-
+      奈井江町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開した2025年1月1日時点の[地番図](https://www.harp.lg.jp/opendata/dataset/2277.html)を Queria が加工しました。
+      2026年12月に配布ファイルが地番の点だけのデータに替わったため、替わる前に収録した区画の形状を引き続き収録しています。
     https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html: >-
       河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。
       2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。
@@ -4512,6 +4515,9 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.harp.lg.jp/opendata/dataset/2277.html: >-
+      Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+      In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
     https://www.city.kawachinagano.lg.jp/soshiki/25/3461.html: >-
       Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved.
@@ -5695,7 +5701,9 @@
     - {lg_code: '131229', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/katsushika.zip, format: ZIP, title: 東京都23区 地番参考データ（葛飾区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '131237', url: https://data.storage.data.metro.tokyo.lg.jp/syuzei/edogawa.zip, format: ZIP, title: 東京都23区 地番参考データ（江戸川区）, page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016, license: CC BY 4.0}
     - {lg_code: '132136', url: 'https://www.opendata.metro.tokyo.lg.jp/higashimurayama/Tochi_poly.zip', format: ZIP, title: 地形図（筆界）, page_url: 'https://catalog.data.metro.tokyo.lg.jp/dataset/t132136d0000000005', license: CC BY 4.0}
-    - {lg_code: '014249', url: 'https://www.harp.lg.jp/opendata/dataset/2277/resource/9722/%E5%9C%B0%E7%95%AA%E3%83%87%E3%83%BC%E3%82%BFR7.1.1.zip', format: ZIP, title: 奈井江町 地番図, page_url: 'https://www.harp.lg.jp/opendata/dataset/2277.html', license: CC BY 4.0}
+    # 2026年12月17日に配布ファイルが点だけの R8.1.1 に替わったので、公開中の区画を引き継ぐ
+    - {lg_code: '014249', url: 'https://www.harp.lg.jp/opendata/dataset/2277/resource/9722/%E5%9C%B0%E7%95%AA%E3%83%87%E3%83%BC%E3%82%BFR7.1.1.zip', format: ZIP, title: 奈井江町 地番図, page_url: 'https://www.harp.lg.jp/opendata/dataset/2277.html', license: CC BY 4.0,
+       modified: '2025-01-01', keep_published: true}
     - lg_code: '012131'
       url: 'https://www.harp.lg.jp/opendata/dataset/2084/resource/8702/012131_fudekai_polygon.zip'
       format: ZIP
