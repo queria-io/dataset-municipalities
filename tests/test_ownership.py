@@ -124,6 +124,20 @@ def test_the_town_column_settles_a_row_whose_code_is_the_prefectures():
     assert ownership.select_rows("014338", rows, 0, {}) == []
 
 
+def test_a_blank_publisher_is_read_from_the_town_column():
+    rows = [["全国地方公共団体コード", "地方公共団体名", "都道府県コード又は市区町村コード", "都道府県名", "市区町村名"],
+            ["", "", "430005", "熊本県", "多良木町"]]
+    assert ownership.select_rows("435058", rows, 0, {}) == rows
+    assert ownership.select_rows("435015", rows, 0, {}) == []
+
+
+def test_the_definitions_example_publisher_names_nobody():
+    rows = [["全国地方公共団体コード", "地方公共団体名", "名称"], ["011002", "北海道札幌市", "施設"]]
+    assert ownership.select_rows("465305", rows, 0, {}) == rows
+    # In Hokkaido they may be Sapporo's own rows
+    assert ownership.select_rows("012025", rows, 0, {}) == []
+
+
 @pytest.mark.parametrize("item_id,header,row", [
     ("care_service", "サービスの種類,都道府県コード又は市町村コード,都道府県名,市区町村名,事業所名,事業所名カナ,住所,緯度,経度,電話番号",
      "訪問介護,14346,北海道,秩父別町,施設,シセツ,町内,43.7,141.9,0000"),
