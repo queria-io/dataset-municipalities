@@ -7,6 +7,8 @@ description:
   ja: |-
     東京都杉並区が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
 
     出典：杉並区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
@@ -14,6 +16,8 @@ description:
     東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
   en: |-
     Open data published by Suginami Ward, Tokyo Metropolis. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 

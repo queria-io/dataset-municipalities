@@ -427,7 +427,7 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 ## 町丁・地区別の人口と世帯数
 
-台東区、函館市、日進市、小松島市が公表した住民基本台帳の人口・世帯数を、各自治体の `ods.town_population` に収録します。全国版のデータセットは `municipal_town_population` で、同じテーブル名です。
+自治体が町丁・地区別に公表した住民基本台帳の人口・世帯数を、各自治体の `ods.town_population` に収録します（`municipalities/town_population.py`）。対象の自治体と配布元、表の読み方は `items/items.yml` の `sources` に書きます。全国版のデータセットは `municipal_town_population` で、同じテーブル名です。
 
 東京都23区、町田市、宇都宮市、豊田市、貝塚市、加古川市、福山市が公開した固定資産税路線価の線を、各自治体の `ods.roadside_land_values` に収録します（`municipalities/roadside_land_value.py`）。全国分をまとめたデータセットは `municipal_roadside_land_value` で、同じテーブル名です。価格は1㎡あたりの円、線は経緯度の WKT です。年度・価格調査基準日・時点修正の基準日はファイルに無いので、配布ページと定義書で確かめた値を `items/items.yml` の `sources` に書きます。配布ファイルが変わったときに読み方を確かめ直すため、`sha256` と `expected_rows` が合わないファイルではビルドを止めます。自治体を追加するときは、線のレイヤー（`member`）、価格の列（`price`）と単位（`price_scale`）、座標系（`crs`）を `sources` に書きます。旧日本測地系のファイルは、国土地理院の TKY2JGD.par からその市の範囲を取り出した `items/<市>-tky2jgd.par` を `tky2jgd_parameters` に書き、`municipalities/tky2jgd.py` で世界測地系に変換します。
 

@@ -1,8 +1,11 @@
 """Latest municipality population and household snapshot at the published reference date."""
 
+import csv
+import io
 import re
 import unicodedata
 from calendar import monthrange
+from collections import Counter
 from dataclasses import dataclass, replace
 from datetime import date
 from urllib.parse import urlsplit
@@ -22,7 +25,7 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
         return None
     parts = match.groupdict()
     year = int(parts["year"]) + (2018 if entry.get("reiwa") else entry.get("year_offset", 0))
-    month = int(parts.get("month") or 1)
+    month = int(parts.get("month") or entry.get("month", 1))
     day = int(parts["day"]) if parts.get("day") else 1
     if entry.get("month_end"):
         day = monthrange(year, month)[1]
@@ -47,12 +50,19 @@ def page_links(url: str) -> list[tuple[str, str]]:
 
 
 def listing_pages(entry: dict) -> list[str]:
-    """The page listing the files, or the two latest yearly pages linked from it."""
-    if "annual_link" not in entry:
-        return [entry["page_url"]]
-    years = {url: int(match["year"]) for url, title in page_links(entry["page_url"])
-             if (match := re.search(entry["annual_link"], catalog.normalize(title)))}
-    return sorted(years, key=years.get, reverse=True)[:2]
+    """The page listing the files, or the two latest yearly or monthly pages linked from it.
+
+    With several patterns the links are followed one step for each. A pattern is matched
+    against the link text and then the path."""
+    pages = [entry["page_url"]]
+    for pattern in cells(entry.get("annual_link", [])):
+        periods = {}
+        for url, title in (link for page in pages for link in page_links(page)):
+            match = re.search(pattern, catalog.normalize(title)) or re.search(pattern, urlsplit(url).path)
+            if match:
+                periods[url] = (int(match["year"]), int(match.groupdict().get("month") or 0))
+        pages = sorted(periods, key=periods.get, reverse=True)[:2]
+    return pages
 
 
 def website_snapshots(entry: dict) -> list[Snapshot]:
@@ -80,7 +90,8 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
     snapshots = []
     for package in catalog.owned_by(entry["lg_code"], packages):
         for resource in package.resources:
-            if resource.format not in entry.get("resource_formats", ["CSV"]) or site.origin(resource.url) != site.origin(entry["portal"]):
+            if (resource.format not in entry.get("resource_formats", ["CSV"])
+                    or site.origin(resource.url) != site.origin(entry["portal"])):
                 continue
             label = package.title if entry.get("date_from_title") else resource.name
             if day := reference_date(label, entry["date_pattern"], entry):
@@ -94,7 +105,7 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
 
 def latest(entry: dict, today: date) -> Snapshot:
     if "file_url" in entry:
-        return Snapshot(today, catalog.Source(entry["title"], entry["title"], entry["file_url"], entry.get("format", "CSV"), "",
+        return Snapshot(entry.get("file_date", today), catalog.Source(entry["title"], entry["title"], entry["file_url"], entry.get("format", "CSV"), "",
                                               entry["page_url"], entry["license"]))
     candidates = catalog_snapshots(entry) if "portal" in entry else website_snapshots(entry)
     available = [snapshot for snapshot in candidates if snapshot.reference_date <= today]
@@ -120,7 +131,62 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
-    return read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
+    if "sheets" in entry:
+        return sheet_rows(entry, data)
+    rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
+    if "transposed" in entry:
+        return latest_rows_as_columns(entry, rows)
+    if "measure" in entry:
+        return latest_column(entry, rows)
+    return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def sheet_rows(entry: dict, data: bytes) -> list[list[str]]:
+    """The sheets whose name matches as one table, each row after its sheet name and the header rows once."""
+    names = [name for name in read.sheet_names(data) if re.fullmatch(entry["sheets"], name)]
+    tables = [[[name, *row] for row in read.read(data, "XLSX", sheet=name).rows] for name in names]
+    keep = entry["header_rows"]
+    return [*tables[0][:keep], *(row for table in tables for row in table[keep:] if any(cell.strip() for cell in row[1:]))]
+
+
+def latest_rows_as_columns(entry: dict, rows: list[list[str]]) -> list[list[str]]:
+    """A table with a column for each area and rows for each measure of each year, turned at the newest year.
+
+    `transposed` is the column of the measure; the first two columns are the year."""
+    measure = entry["transposed"]
+    newest = max((row[0] for row in rows[1:] if row[0].strip()), key=lambda text: int(re.sub(r"\D", "", text)))
+    latest_rows = [row for row in rows[1:] if row[0] == newest]
+    # An area is written with its chome first: "1丁目/旭町".
+    areas = ["".join(reversed(cell.split("/"))) for cell in rows[0]]
+    return [[newest], [rows[0][measure], *(row[measure] for row in latest_rows)],
+            *([areas[i], *(row[i] for row in latest_rows)] for i in range(measure + 1, len(rows[0])))]
+
+
+def latest_column(entry: dict, rows: list[list[str]]) -> list[list[str]]:
+    """A table with a column for each date and a row for each measure, as one row an area at the newest date."""
+    name, measure = (rows[1].index(entry[key]) for key in ("area", "measure"))
+    days = {i: day for i, cell in enumerate(rows[1]) if i > measure and (day := row_date(cell))}
+    newest = max(days, key=days.get)
+    measures = list(dict.fromkeys(row[measure] for row in rows[2:] if row[measure]))
+    areas = []
+    for row in rows[2:]:
+        # The same area can come twice in a row, so a measure seen again starts the next one.
+        if not areas or areas[-1][0] != row[name] or row[measure] in areas[-1][1]:
+            areas.append((row[name], {}))
+        areas[-1][1][row[measure]] = row[newest]
+    return [[rows[1][newest]], [entry["area"], *measures],
+            *([area, *(values.get(m, "") for m in measures)] for area, values in areas)]
+
+
+def latest_block(entry: dict, rows: list[list[str]]) -> list[list[str]]:
+    """The first column and the last block of columns that has counts, for a table with a block for each month."""
+    width = entry["period_blocks"]
+    starts = range(1, max(map(len, rows)), width)
+    blocks = [[[row[0], *row[start:start + width]] for row in rows] for start in starts]
+    filled = [block for block in blocks if any(re.fullmatch(r"[0-9,]+", cell) for row in block for cell in row[1:])]
+    if not filled:
+        raise ValueError(f"No month with counts for {entry['lg_code']}")
+    return filled[-1]
 
 
 def named_columns(entry: dict) -> list[str]:
@@ -175,22 +241,39 @@ def file_period(entry: dict, data: bytes) -> date:
     return max(days)
 
 
+def date_text(entry: dict, rows: list[list[str]], head: int) -> str:
+    """The text above the table, or after its header when the date is a note below it."""
+    return " ".join(cell for row in (rows[head + 1:] if entry.get("date_below") else rows[:head]) for cell in row)
+
+
 def body_date(entry: dict, data: bytes) -> date:
-    """The reference date written above the table of a file that has no date in its name."""
+    """The reference date written above or below the table of a file that has no date in its name."""
     rows = read_rows(entry, data)
     head, _ = locate(entry, rows, entry.get("file_url", ""))
-    preamble = " ".join(cell for row in rows[:head] for cell in row)
     body_entry = entry | {"reiwa": entry.get("body_reiwa", entry.get("reiwa"))}
-    if (day := reference_date(preamble, entry["body_date_pattern"], body_entry)) is None:
-        raise ValueError(f"No reference date above the table of {entry.get('file_url')}")
+    if (day := reference_date(date_text(entry, rows, head), entry["body_date_pattern"], body_entry)) is None:
+        raise ValueError(f"No reference date around the table of {entry.get('file_url')}")
     return day
 
 
 def expand_groups(entry: dict, rows: list[list[str]]) -> list[list[str]]:
-    """Rows that place several tables side by side, one row for each table of a row."""
+    """Tables placed side by side, one after another."""
     keep = entry.get("header_rows", 0)
-    wide = [[row[i] if i < len(row) else "" for i in group] for row in rows[keep:] for group in entry["groups"]]
+    wide = [[row[i] if i < len(row) else "" for i in group] for group in entry["groups"] for row in rows[keep:]]
     return [*rows[:keep], *(row for row in wide if any(cell.strip() for cell in row))]
+
+
+INNER = re.compile(r"[0-9一二三四五六七八九十]+丁目|大?字")
+
+
+def without_subtotals(details: list[list[str]]) -> list[list[str]]:
+    """The rows whose counts are not the sum of the rows with a longer name, such as a town listed above its chome."""
+    kept: list[list[str]] = []
+    for row in sorted(details, key=lambda row: len(row[2]), reverse=True):
+        inner = [r for r in kept if r[2].startswith(row[2]) and INNER.match(judge.normalize(r[2][len(row[2]):]))]
+        if not (inner and all(sum(int(r[i]) for r in inner) == int(row[i]) for i in (4, 5))):
+            kept.append(row)
+    return [row for row in details if row in kept]
 
 
 def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str]]:
@@ -206,9 +289,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     if ownership.select_rows(entry["lg_code"], rows, head, {}) is not rows:
         raise ValueError("Population file contains records for another municipality")
     if pattern := entry.get("body_date_pattern"):
-        preamble = " ".join(cell for row in rows[:head] for cell in row)
         body_entry = entry | {"reiwa": entry.get("body_reiwa", entry.get("reiwa"))}
-        if reference_date(preamble, pattern, body_entry) != snapshot.reference_date:
+        if reference_date(date_text(entry, rows, head), pattern, body_entry) != snapshot.reference_date:
             raise ValueError(f"Population CSV reference date differs from listing: {snapshot.source.url}")
 
     index = {key: [column(spec, columns) for spec in cells(value)] for key, value in fields.items()}
@@ -219,6 +301,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     details = []
     codes = set()
     totals = []
+    above = ""
+    seen: list[str] = []
     for row in rows[head + 1:]:
         if not any(cell.strip() for cell in row):
             continue
@@ -231,7 +315,17 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         if (entry.get("latest_period") and date_columns is not None
                 and period_of(entry, row, date_columns) not in (None, snapshot.reference_date)):
             continue
-        name = "".join(row[i].strip() for i in index["area_name"])
+        names = [row[i].strip() for i in index["area_name"]]
+        if entry.get("fill_names") and any(names):
+            # The first part is written once, on the first of its rows.
+            above = names[0] = names[0] or above
+        if (section := names[0]) in entry.get("sections", []) and section not in seen:
+            # A row with the counts of a section comes before the rows of its areas.
+            seen.append(section)
+            continue
+        if seen:
+            names = [seen[-1], *names] if names[0] and not re.fullmatch(entry["total_row"], names[0]) else names
+        name = entry.get("name_separator", "").join(names)
         if entry.get("squash_spaces"):
             name = re.sub(r"\s+", "", name)
         area_code = row[index["source_area_code"][0]].strip() if "source_area_code" in index else ""
@@ -242,7 +336,11 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
                 raise ValueError(f"Unreadable area name {name}: {snapshot.source.url}")
             name, area_code = match["name"], match.groupdict().get("code") or area_code
         key_name = judge.normalize(name)
+        if entry.get("blank_rows") and not any(row[i].strip() for key in ("population", "households") for i in index[key]):
+            continue
         counts = [count_text(row, index[key], entry) for key in ("population", "households")]
+        if "households_counted_twice" in index and all(counts):
+            counts[1] = str(int(counts[1]) - int(count_text(row, index["households_counted_twice"], entry)))
         if "total_row" in entry and re.fullmatch(entry["total_row"], key_name) and all(counts):
             totals.append(counts)
             if entry.get("first_block"):
@@ -267,6 +365,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
                 raise ValueError(f"Unmapped private-use characters in area {area_code}: {snapshot.source.url}")
             name = replacement
         key = area_code or judge.normalize(name)
+        if entry.get("repeated_rows") and key in codes and [name, area_code, *counts] in [d[2:6] for d in details]:
+            continue
         if entry.get("merge_names") and key in codes:
             merged = next(d for d in details if (d[3] or judge.normalize(d[2])) == key)
             merged[4], merged[5] = (str(int(a) + int(b)) for a, b in zip(merged[4:6], counts))
@@ -276,6 +376,13 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         codes.add(key)
         details.append([entry["lg_code"], snapshot.reference_date.isoformat(), name, area_code,
                         *counts, snapshot.source.license])
+    if entry.get("repeats_with_code"):
+        # Different areas with one name are told apart by the code of the source.
+        count = Counter(judge.normalize(row[2]) for row in details)
+        for row in details:
+            row[2] += f"（{row[3]}）" if count[judge.normalize(row[2])] > 1 else ""
+    if entry.get("subtotals"):
+        details = without_subtotals(details)
     if not details:
         raise ValueError(f"Population CSV has no district rows: {snapshot.source.url}")
     if "total_row" not in entry:
@@ -287,10 +394,29 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
     return [header, *details]
 
 
+def join_companion(entry: dict, selected: Snapshot, data: bytes, today: date) -> bytes:
+    """The file with the columns of a second file of the same date, for populations and households kept apart."""
+    second = latest(entry | {"date_pattern": entry["companion"]["date_pattern"]}, today)
+    if second.reference_date != selected.reference_date:
+        raise ValueError(f"The files of {entry['lg_code']} have different dates")
+    keys = entry["companion"]["keys"]
+    joined = {tuple(row[:keys]): row[keys:]
+              for row in read_rows(entry, site.get_bytes(second.source.url, same_origin=not entry.get("redirects")))}
+    rows = read_rows(entry, data)
+    head = entry["header_rows"]
+    if {tuple(row[:keys]) for row in rows[head:]} != {key for key in joined if key[0] in {r[0] for r in rows[head:]}}:
+        raise ValueError(f"The files of {entry['lg_code']} list different areas")
+    out = io.StringIO()
+    csv.writer(out).writerows([*rows[:head], *([*row, *joined[tuple(row[:keys])]] for row in rows[head:])])
+    return out.getvalue().encode()
+
+
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
     selected = latest(entry, today)
     observations.stage("download", selected.source.url)
-    data = site.get_bytes(selected.source.url, same_origin=True)
+    data = site.get_bytes(selected.source.url, same_origin=not entry.get("redirects"))
+    if "companion" in entry:
+        data = join_companion(entry, selected, data, today)
     observations.stage("parse")
     if entry.get("latest_period"):
         selected = replace(selected, reference_date=file_period(entry, data))
