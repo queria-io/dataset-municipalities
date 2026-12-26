@@ -9245,17 +9245,21 @@
   source_note: >-
     [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
-    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市、CC BY 2.1 日本は小樽市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市と静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市、PDL 1.0は広島県オープンデータカタログの府中市・三原市です。
+    次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
+    新宿区・大田区・杉並区・立川市・東村山市は、[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）の町丁別の表を使用します。
     複数の月が入ったファイルは最新の月の行だけを、表が左右に並んだファイルは並べ替えて読みました。
-    市原市と大分市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を足しました。
+    市原市・大分市・名古屋市・長岡京市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を合計しました。鹿角市と富山市は地区名を先頭に付け、島田市は同じ名前の行政区に行政区コードを付けました。佐倉市の世帯数は、日本人と外国人の両方に数えられた世帯を1世帯として計算しました。
+    真岡市のファイルには基準日の記載が無いため、市が公表した同じ数値の表の2026年4月1日を基準日としました。太宰府市のファイルの各行には2022年12月31日とありますが、数値は市が公表した2023年12月31日の人口・世帯数と一致するため、2023年12月31日を基準日としました。
   source_note_en: >-
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
     Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
-    The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka and Hikone. CC BY 2.1 Japan: Otaru. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, and Fukuroi, Gotemba, Kikugawa and Izunokuni on Shizuoka's open data site. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog.
+    The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
+    Shinjuku, Ota, Suginami, Tachikawa and Higashimurayama use the table by town in Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
     Where a file holds several months, only the rows of the latest month are kept, and files with tables placed side by side were read table by table.
-    Rows with the same name were added together for Ichihara and Oita, and rows with the same town code for Matsusaka.
+    Rows with the same name were added together for Ichihara, Oita, Nagoya and Nagaokakyo, and rows with the same town code for Matsusaka. Area names in Kazuno and Toyama start with their district, and districts of Shimada that share a name carry their district code. In Sakura, households counted as both Japanese and foreign are counted once.
+    The file of Moka has no reference date, so the date of the city's table with the same counts, April 1, 2026, is used. The rows of Dazaifu's file say December 31, 2022, but the counts match those the city published for December 31, 2023, so that date is used.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -9843,6 +9847,307 @@
       body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在'
       fields: {area_name: 町名, population: 合計, households: 世帯数}
       total_row: 合計
+    - lg_code: '052094'
+      title: 鹿角市 地区別人口・世帯数
+      page_url: https://data.bodik.jp/dataset/052094_p_6041_6041
+      license: CC-BY-4.0
+      file_url: https://data.bodik.jp/dataset/210bd9b9-7a8c-4a2a-b145-0c56fc511b39/resource/7243f944-4bdc-469c-b329-6032268cee58/download/od60412025032505400.csv
+      date_from_body: true
+      body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在'
+      reiwa: true
+      fields: {area_name: 地区, population: 人口, households: 世帯数}
+      sections: [花輪, 尾去沢, 十和田, 大湯, 八幡平]
+      name_separator: ' '
+      total_row: 合計
+    - lg_code: '092096'
+      title: 真岡市 町名別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/092096_p_2575_2575
+      license: CC-BY-2.1-JP
+      file_url: https://data.bodik.jp/dataset/663e1dc6-b056-4b5a-a919-1f0331000ed8/resource/a2322e46-e5d2-47d0-ba4b-3e59a8660b93/download/od25752026072903900.csv
+      # The file has no date: its counts are those of the city's table of this date.
+      file_date: 2026-04-01
+      fields: {area_name: 住所行政区名, population: 人口計, households: 世帯計}
+      population_parts: [外国人, 日本人]
+      total_row: '.*合\s*計.*'
+      skip_rows: '.*小\s*計.*'
+    - lg_code: '122041'
+      title: 船橋市 町丁別人口・世帯数（船橋市統計書）
+      page_url: https://data.bodik.jp/dataset/122041_stats_b-1
+      license: CC-BY-4.0
+      file_url: https://data.bodik.jp/dataset/73868b3e-fcf8-4617-90a3-0727abeb9946/resource/56b68b68-1644-4eed-b7f8-820e3a4c05f0/download/b-1-2.csv
+      transposed: 2
+      date_from_body: true
+      # The yearbook counts on October 1.
+      body_date_pattern: '(?P<year>\d{4})年'
+      month: 10
+      fields: {area_name: 人口・世帯数, population: 総数(人口), households: 世帯数}
+      population_parts: [男(人口), 女(人口)]
+      blank_zero: true
+      total_row: 総数
+      skip_rows: '凡例・注釈・資料.*'
+    - lg_code: '122068'
+      title: 木更津市 町名別住民基本台帳人口
+      page_url: https://opendata.pref.chiba.lg.jp/datasets/4093
+      license: CC BY（千葉県オープンデータ）
+      file_url: https://opendata.pref.chiba.lg.jp/resource_download/57164
+      format: XLS
+      latest_period: true
+      row_date: 基準日
+      fields: {area_name: 町名, population: 総合計, households: 世帯合計}
+      blank_rows: true
+      total_row: '合\s*計'
+      # The rows below the header give the type and the context of each column.
+      skip_rows: string|Assertion
+    - lg_code: '122122'
+      title: 佐倉市 男女別行政区別人口統計表
+      page_url: https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm
+      license: CC BY 4.0互換（佐倉市オープンデータ利用規約）
+      annual_link: '/(?P<year>[2-9]\d)(?P<month>\d{2})jinko/top\.htm$'
+      date_pattern: '/(?P<year>\d{2})(?P<month>\d{2})jinko/tikuall\.xlsx$'
+      year_offset: 2000
+      month_end: true
+      body_date_pattern: '令和\s*(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      body_reiwa: true
+      format: XLSX
+      header_rows: 4
+      fields: {area_name: 1, population: [9, 10], households: [2, 3], households_counted_twice: 4}
+      population_parts: [5, 6, 7, 8]
+      total_row: ''
+    - lg_code: '122165'
+      title: 習志野市 住民基本台帳人口（町丁目別）
+      page_url: https://www.city.narashino.lg.jp/soshiki/somu/gyomu/tokei/jinko/juki/index.html
+      license: CC-BY-2.1-JP
+      annual_link: ['^令和(?P<year>\d+)年$', '^令和(?P<year>\d+)年(?P<month>\d+)月']
+      date_pattern: '/R(?P<year>\d{2})(?P<month>\d{2})_zyuki\.xls$'
+      reiwa: true
+      month_end: true
+      format: XLS
+      header_rows: 2
+      groups: [[0, 1, 2, 3, 4, 5], [7, 8, 9, 10, 11, 12]]
+      fields: {area_name: [0, 1], population: 3, households: 2}
+      population_parts: [4, 5]
+      fill_names: true
+      first_block: true
+      total_row: 総計
+      skip_rows: '.*計'
+    - lg_code: '122203'
+      title: 流山市 町丁字別・男女別人口
+      page_url: https://www.city.nagareyama.chiba.jp/information/1008422/1008423/1008454.html
+      license: CC-BY-4.0
+      date_from_title: true
+      date_pattern: '^令和(?P<year>\d+)年度'
+      reiwa: true
+      format: XLS
+      sheet: 今年度
+      period_blocks: 9
+      date_from_body: true
+      body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在'
+      header_rows: 3
+      fields: {area_name: 0, population: 6, households: 1}
+      population_parts: [4, 5]
+      total_row: 総数
+    - lg_code: '131041'
+      title: 新宿区 住民基本台帳による世帯と人口（町丁別）
+      page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
+      license: CC-BY-4.0
+      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
+      year_offset: 2000
+      where: {地域コード: '13104'}
+      fields: {area_name: 町丁別地域, population: 人口／総数(人), households: 世帯数(世帯)}
+      population_parts: [人口／男(人), 人口／女(人)]
+      blank_zero: true
+      skip_short_rows: true
+      total_row: 新宿区総数
+    - lg_code: '131113'
+      title: 大田区 住民基本台帳による世帯と人口（町丁別）
+      page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
+      license: CC-BY-4.0
+      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
+      year_offset: 2000
+      where: {地域コード: '13111'}
+      fields: {area_name: 町丁別地域, population: 人口／総数(人), households: 世帯数(世帯)}
+      population_parts: [人口／男(人), 人口／女(人)]
+      blank_zero: true
+      skip_short_rows: true
+      total_row: 大田区総数
+    - lg_code: '131156'
+      title: 杉並区 住民基本台帳による世帯と人口（町丁別）
+      page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
+      license: CC-BY-4.0
+      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
+      year_offset: 2000
+      where: {地域コード: '13115'}
+      fields: {area_name: 町丁別地域, population: 人口／総数(人), households: 世帯数(世帯)}
+      population_parts: [人口／男(人), 人口／女(人)]
+      blank_zero: true
+      skip_short_rows: true
+      total_row: 杉並区総数
+    - lg_code: '131202'
+      title: 練馬区 世帯と人口（町丁目別）
+      page_url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/tokei_kusei/chouchoubetu.html
+      license: CC-BY-4.0
+      file_url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/tokei_kusei/chouchoubetu.files/131202_chouchoubetu.csv
+      latest_period: true
+      row_date: 調査年月
+      fields: {area_name: 町丁目, population: '計[人]', households: '世帯数[世帯]'}
+      population_parts: ['人口（男）[人]', '人口（女）[人]']
+      subtotals: true
+      total_row: 総数
+    - lg_code: '132021'
+      title: 立川市 住民基本台帳による世帯と人口（町丁別）
+      page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
+      license: CC-BY-4.0
+      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
+      year_offset: 2000
+      where: {地域コード: '13202'}
+      fields: {area_name: 町丁別地域, population: 人口／総数(人), households: 世帯数(世帯)}
+      population_parts: [人口／男(人), 人口／女(人)]
+      blank_zero: true
+      skip_short_rows: true
+      total_row: 立川市総数
+    - lg_code: '132063'
+      title: 府中市（東京都） 町丁別世帯数及び男女別人口
+      page_url: https://www.city.fuchu.tokyo.jp/gyosei/toke/jyukijinko/jinko.html
+      license: CC BY（府中市オープンデータ）
+      file_url: https://www.city.fuchu.tokyo.jp/gyosei/toke/jyukijinko/jinko.files/fuc25b07brl01basic_resident_ledger.csv
+      area: 町名
+      measure: 種別
+      date_from_body: true
+      body_date_pattern: '(?P<year>\d{4})/(?P<month>\d+)/(?P<day>\d+)'
+      fields: {area_name: 町名, population: 総数 計, households: 総数 世帯}
+      population_parts: [総数 男, 総数 女]
+      repeated_rows: true
+      subtotals: true
+      total_row: ''
+    - lg_code: '132136'
+      title: 東村山市 住民基本台帳による世帯と人口（町丁別）
+      page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
+      license: CC-BY-4.0
+      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
+      year_offset: 2000
+      where: {地域コード: '13213'}
+      fields: {area_name: 町丁別地域, population: 人口／総数(人), households: 世帯数(世帯)}
+      population_parts: [人口／男(人), 人口／女(人)]
+      blank_zero: true
+      skip_short_rows: true
+      total_row: 東村山市総数
+    - lg_code: '162019'
+      title: 富山市 町丁別人口・世帯集計表
+      page_url: https://opdt.city.toyama.lg.jp/dataset/shukei2026
+      portal: https://opdt.city.toyama.lg.jp
+      organization: ''
+      keyword: 富山市町丁別人口・世帯集計表
+      license: CC BY（富山市オープンデータ）
+      catalog_licenses: [cc-by]
+      resource_formats: [XLSX]
+      date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月末'
+      reiwa: true
+      month_end: true
+      body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月末'
+      header_rows: 3
+      fields: {area_name: [1, 2], population: 6, households: 3}
+      population_parts: [4, 5]
+      fill_names: true
+      name_separator: ' '
+      skip_rows: '.*\*.*計\*|.*地域計'
+    - lg_code: '222097'
+      title: 島田市 行政区別人口
+      page_url: https://opendata.pref.shizuoka.jp/dataset/11108.html
+      license: CC BY（静岡県オープンデータ）
+      date_pattern: '/R(?P<year>\d)(?P<month>\d{2})(?P<day>\d{2})gyouseikubetu\.csv$'
+      reiwa: true
+      date_below: true
+      body_date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在'
+      header_rows: 1
+      name_split: '(?P<code>\d+):(?P<name>.+)'
+      area_names: {"23100": 葛籠}
+      repeats_with_code: true
+      fields: {area_name: 0, population: 5, households: 7}
+      population_parts: [1, 3]
+      skip_rows: '令和.*現在|※.*'
+    - lg_code: '231002'
+      title: 名古屋市 町・丁目（大字）別、年齢別公簿人口
+      page_url: https://www.city.nagoya.jp/shisei/toukei/1003703/1003706/1003739/1045212.html
+      license: CC-BY-4.0
+      date_pattern: '/cc0010f_(?P<year>\d{2})(?P<month>\d{2})\.xlsx$'
+      year_offset: 2000
+      format: XLSX
+      sheets: 全市|.*区
+      header_rows: 5
+      fields: {area_name: [0, 2], population: 4, households: 3}
+      population_parts: [5, 6]
+      merge_names: true
+      total_row: 全市
+      skip_rows: '[^区]+区(字.*)?'
+    - lg_code: '262099'
+      title: 長岡京市 行政区別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/262099_r20401jinnkou
+      portal: https://data.bodik.jp
+      organization: '262099'
+      keyword: 人口と世帯数
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl, cc-by-4.0]
+      date_pattern: 'r(?P<year>\d+)\.(?P<month>\d+)\.(?P<day>\d+)'
+      reiwa: true
+      fields: {area_name: 行政区名, population: 地区総人口, households: 地区世帯数}
+      population_parts: [男性人口, 女性人口]
+      merge_names: true
+      total_row: 合計
+    - lg_code: '312029'
+      title: 米子市 町丁別男女別人口世帯数（住民基本台帳）
+      page_url: https://odp-pref-tottori.tori-info.co.jp/dataset/1723.html
+      license: CC BY（鳥取県オープンデータ）
+      file_url: https://odp-pref-tottori.tori-info.co.jp/fs/5/4/1/3/5/2/_/2022_________________________.xlsx
+      format: XLSX
+      sheet: 2023年3月31日現在
+      reiwa: true
+      date_from_body: true
+      date_below: true
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      fields: {area_name: 町名, population: 合計, households: 世帯数}
+      population_parts: [男, 女]
+      total_row: 合計
+      skip_rows: '※.*'
+    - lg_code: '336220'
+      title: 勝央町 指定区別人口調
+      page_url: https://www.okayama-opendata.jp/datasets/6975
+      portal: https://www.okayama-opendata.jp
+      organization: '6'
+      redirects: true
+      keyword: 勝央町_大字別人口集計
+      license: PDL 1.0（おかやまオープンデータカタログ）
+      date_pattern: '指定区別人口調_人口_(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})分'
+      companion: {date_pattern: '指定区別人口調_世帯_(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})分', keys: 3}
+      header_rows: 3
+      fields: {area_name: 2, population: 9, households: 13}
+      population_parts: [3, 4, 6, 7]
+      total_row: ''
+    - lg_code: '336661'
+      title: 美咲町 大字別人口
+      page_url: https://www.okayama-opendata.jp/datasets/780
+      portal: https://www.okayama-opendata.jp
+      organization: '9'
+      redirects: true
+      keyword: 美咲町_大字別人口
+      license: PDL 1.0（おかやまオープンデータカタログ）
+      date_pattern: '(?P<year>\d{4})年(?P<month>\d+)月(?P<day>\d+)日時点'
+      fields: {area_name: 表題, population: 全住民計, households: 全住民世帯}
+      population_parts: [全住民男, 全住民女]
+    - lg_code: '402214'
+      title: 太宰府市 人口統計（公称町別）
+      page_url: https://data.bodik.jp/dataset/402214_jinkoutoukei_toshikencommonformat
+      license: CC-BY-4.0
+      file_url: https://data.bodik.jp/dataset/e53213e1-5ff6-4c6d-98ce-c2392b7a8f2f/resource/b5e6833c-9b3e-43f5-9d89-26ef880cf68f/download/402214_jinkoutoukei_machi_toshikencommonformat.csv
+      # The rows say December 31, 2022, but the counts are those the city published for this date.
+      file_date: 2023-12-31
+      fields: {area_name: 地域名, population: 総人口, households: 世帯数}
+      population_parts: [男性, 女性]
+      total_row: ''
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表

@@ -1,5 +1,7 @@
+import io
 from datetime import date
 
+import openpyxl
 import pytest
 
 from municipalities import catalog, town_population
@@ -117,7 +119,7 @@ def test_snapshot_rows_read_tables_side_by_side_and_dash_as_zero():
     }
     data = "町丁名,世帯数,総数,男,女,町丁名,世帯数,総数,男,女\n柿園,2,5,2,3,浅牟田,-,-,-,-\n古町,1,3,1,2,合計,3,8,3,5\n"
     rows = town_population.snapshot_rows(entry, snapshot(date(2026, 10, 1)), data.encode())
-    assert [row[2:6] for row in rows[1:]] == [["柿園", "", "5", "2"], ["浅牟田", "", "0", "0"], ["古町", "", "3", "1"]]
+    assert [row[2:6] for row in rows[1:]] == [["柿園", "", "5", "2"], ["古町", "", "3", "1"], ["浅牟田", "", "0", "0"]]
 
 
 def test_website_snapshots_read_the_date_from_the_link_text(monkeypatch):
@@ -143,3 +145,113 @@ def test_snapshot_rows_accept_the_same_total_on_every_page():
         town_population.snapshot_rows(entry, snapshot, (data + "全地区合計,8,5\n").encode())
     with pytest.raises(ValueError, match="published total"):
         town_population.snapshot_rows(entry, snapshot, data.replace("全地区合計", "小糸地区計").encode())
+
+
+def rows_of(entry, data, day=date(2026, 12, 1)):
+    source = catalog.Source("町丁別人口", "", "file.csv", "CSV", "", "", "CC-BY-4.0")
+    return [row[2:6] for row in town_population.snapshot_rows(entry, town_population.Snapshot(day, source), data)[1:]]
+
+
+def workbook(sheets):
+    book = openpyxl.Workbook()
+    book.remove(book.active)
+    for name, rows in sheets.items():
+        sheet = book.create_sheet(name)
+        for row in rows:
+            sheet.append(row)
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+def test_listing_pages_follow_one_pattern_for_each_step(monkeypatch):
+    links = {
+        "top": [("y7", "令和7年"), ("y8", "令和8年"), ("other", "お知らせ")],
+        "y8": [("m10", "令和8年10月末"), ("m11", "令和8年11月末")],
+        "y7": [("m12", "令和7年12月末")],
+    }
+    monkeypatch.setattr(town_population, "page_links", links.get)
+    entry = {"page_url": "top", "annual_link": [r"^令和(?P<year>\d+)年$", r"^令和(?P<year>\d+)年(?P<month>\d+)月"]}
+    assert town_population.listing_pages(entry) == ["m11", "m10"]
+
+
+def test_snapshot_rows_read_a_sheet_for_each_ward_and_merge_repeated_names():
+    head = [["人口"], ["町名", "", "世帯数", "総数", "男", "女"]]
+    data = workbook({
+        "全市": [*head, ["全市", "", 6, 12, 6, 6]],
+        "北区": [*head, ["北区", "", 5, 10, 5, 5], ["", "本町", 3, 6, 3, 3], ["", " 字東", 1, 2, 1, 1], ["", "本町", 2, 4, 2, 2]],
+        "南区": [*head, ["南区", "", 1, 2, 1, 1], ["", "本町", 1, 2, 1, 1]],
+        "注": [["説明"]],
+    })
+    entry = {"lg_code": "231002", "format": "XLSX", "sheets": "全市|.*区", "header_rows": 2, "merge_names": True,
+             "fields": {"area_name": [0, 2], "population": 4, "households": 3}, "population_parts": [5, 6],
+             "total_row": "全市", "skip_rows": "[^区]+区(字.*)?"}
+    assert rows_of(entry, data) == [["北区本町", "", "10", "5"], ["南区本町", "", "2", "1"]]
+
+
+def test_snapshot_rows_read_the_newest_date_column_and_month_block():
+    columns = {"lg_code": "132063", "area": "町名", "measure": "種別", "subtotals": True,
+               "fields": {"area_name": "町名", "population": "計", "households": "世帯"}, "total_row": ""}
+    data = ("title\nNo,町名,種別,2026/11/1,2026/12/1\n1,緑町,世帯,1,2\n1,緑町,計,3,5\n2,緑町1丁目,世帯,1,2\n2,緑町1丁目,計,3,5\n"
+            "3,緑町北,世帯,1,1\n3,緑町北,計,1,1\n4,,世帯,2,3\n4,,計,4,6\n")
+    assert rows_of(columns, data.encode()) == [["緑町1丁目", "", "5", "2"], ["緑町北", "", "1", "1"]]
+    blocks = {"lg_code": "122203", "period_blocks": 2, "header_rows": 1, "total_row": "総数",
+              "fields": {"area_name": 0, "population": 2, "households": 1}}
+    data = "町名,世帯,人口,世帯,人口,世帯,人口\n総数,1,2,2,3,,\n加,1,2,2,3,,\n"
+    assert rows_of(blocks, data.encode()) == [["加", "", "3", "2"]]
+
+
+def test_snapshot_rows_turn_a_table_with_areas_as_columns():
+    entry = {"lg_code": "122041", "transposed": 2, "body_date_pattern": r"(?P<year>\d{4})年", "month": 10, "blank_zero": True,
+             "fields": {"area_name": "人口・世帯数", "population": "総数(人口)", "households": "世帯数"}, "total_row": "総数"}
+    data = ("西暦,和暦,人口・世帯数,総数,1丁目/旭町,東町\n2024年,令和6年,総数(人口),9,9,-\n2024年,令和6年,世帯数,4,4,-\n"
+            "2025年,令和7年,総数(人口),5,5,-\n2025年,令和7年,世帯数,2,2,-\n").encode()
+    assert town_population.body_date(entry, data) == date(2025, 10, 1)
+    assert rows_of(entry, data, date(2025, 10, 1)) == [["旭町1丁目", "", "5", "2"], ["東町", "", "0", "0"]]
+
+
+def test_snapshot_rows_name_areas_after_their_section():
+    entry = {"lg_code": "052094", "header_rows": 1, "fields": {"area_name": 0, "population": 2, "households": 1},
+             "sections": ["花輪", "大湯"], "name_separator": " ", "total_row": "合計"}
+    data = "地区,世帯数,人口\n花輪,3,6\n上野,1,2\n花輪,2,4\n大湯,1,1\n上野,1,1\n合計,4,7\n"
+    assert [row[0] for row in rows_of(entry, data.encode())] == ["花輪 上野", "花輪 花輪", "大湯 上野"]
+    filled = {"lg_code": "162019", "header_rows": 1, "fields": {"area_name": [0, 1], "population": 3, "households": 2},
+              "population_parts": [3], "fill_names": True, "name_separator": " ", "skip_rows": r".*計\*"}
+    data = "地区,町名,世帯数,人口\n総曲輪,桜町,1,2\n,本町,1,3\n,＊総曲輪計＊,2,5\n月岡,本町,1,1\n"
+    assert [row[0] for row in rows_of(filled, data.encode())] == ["総曲輪 桜町", "総曲輪 本町", "月岡 本町"]
+
+
+def test_snapshot_rows_tell_repeated_names_apart_by_code_and_subtract_mixed_households():
+    entry = {"lg_code": "222097", "header_rows": 1, "name_split": r"(?P<code>\d+):(?P<name>.+)", "repeats_with_code": True,
+             "fields": {"area_name": 0, "population": 1, "households": [2, 3], "households_counted_twice": 4},
+             "total_row": "合計", "skip_rows": "※.*"}
+    data = "行政区,人口,日本人世帯,外国人世帯,混合\n1:切山,5,2,1,1\n2:切山,1,1,0,0\n3:南,1,1,0,0\n※注,,,,\n"
+    entry |= {"population_parts": [1]}
+    del entry["total_row"]
+    assert rows_of(entry, data.encode()) == [["切山（1）", "1", "5", "2"], ["切山（2）", "2", "1", "1"], ["南", "3", "1", "1"]]
+
+
+def test_snapshot_rows_skip_blank_and_repeated_rows():
+    entry = {"lg_code": "122068", "header_rows": 1, "fields": {"area_name": 0, "population": 1, "households": 2},
+             "total_row": "計", "blank_rows": True, "repeated_rows": True}
+    data = "町名,人口,世帯\n新田,2,1\n港,,\n新田,2,1\n計,2,1\n"
+    assert rows_of(entry, data.encode()) == [["新田", "", "2", "1"]]
+
+
+def test_join_companion_adds_the_households_file_of_the_same_date(monkeypatch):
+    entry = {"lg_code": "336220", "header_rows": 1, "date_pattern": "人口", "companion": {"date_pattern": "世帯", "keys": 1}}
+    selected = snapshot(date(2026, 12, 1))
+    monkeypatch.setattr(town_population, "latest", lambda *_: selected)
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *_, **__: "地区,世帯\n原,1\n".encode())
+    joined = town_population.join_companion(entry, selected, "地区,人口\n原,2\n".encode(), date(2026, 12, 26))
+    assert joined.decode().splitlines()[1] == "原,2,1"
+    with pytest.raises(ValueError, match="different areas"):
+        town_population.join_companion(entry, selected, "地区,人口\n森,2\n".encode(), date(2026, 12, 26))
+    monkeypatch.setattr(town_population, "latest", lambda *_: snapshot(date(2026, 11, 1)))
+    with pytest.raises(ValueError, match="different dates"):
+        town_population.join_companion(entry, selected, b"", date(2026, 12, 26))
+
+
+def test_latest_uses_the_date_registered_for_a_file_without_one():
+    entry = {"title": "町名別人口", "page_url": "", "license": "", "file_url": "file.csv", "file_date": date(2026, 4, 1)}
+    assert town_population.latest(entry, date(2026, 12, 26)).reference_date == date(2026, 4, 1)

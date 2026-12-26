@@ -9,6 +9,8 @@ description:
 
     population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、disaster_prevention スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を持ちます。出典は練馬区オープンデータサイト（CC BY 4.0）です。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
 
     出典：練馬区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
@@ -18,6 +20,8 @@ description:
     Open data published by Nerima Ward, Tokyo Metropolis. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The population schema has the monthly numbers of households and population from the resident register (summary table, by town and block, and by age, from April 2016), and the disaster_prevention schema has the lists of evacuation bases, homecoming support stations, emergency water supply stations, and disaster wells. The source is the Nerima Ward Open Data Site (CC BY 4.0).
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 
