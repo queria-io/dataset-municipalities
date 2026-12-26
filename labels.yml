@@ -103,6 +103,12 @@
   fixable: false
   requirement: 項目の統一
   effect: flag
+- code: parcel_main_number_filled
+  text: 枝番だけで書かれた「{column}」に、原典の別の列から本番を {count} 件補いました
+  fix: 「{column}」に、本番から枝番までを省かずに入れる
+  fixable: true
+  requirement: 項目の統一
+  effect: aligned
 - code: parcel_town_filled
   text: 過去の地番図で地番と形状が一致する筆の「{column}」を {count} 件補いました
   fix: すべての筆に「{column}」を入れる
