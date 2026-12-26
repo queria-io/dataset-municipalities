@@ -22,8 +22,8 @@
 | `labels.yml` | 定義書との違いのラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
-| `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
-| `prefectures/<データセット>/` | 都道府県ごとの dbt の設定と説明。中身は市区町村と同じ形で、`scripts/generate.py` が書く |
+| `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` がビルドの前に書く。Git には見本として久留米市・練馬区・大津市・大阪府の分だけを置く。手で書くファイル（次の行）とカードの絵は全市区町村の分を置く |
+| `prefectures/<データセット>/` | 都道府県ごとの dbt の設定と説明。中身も書き方も市区町村と同じ |
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く。渋谷区（`cities/shibuya`）は ArcGIS Hub の全レイヤーを持ち、`arcgis.yml`（レイヤーと取り込む先のテーブル）と `arcgis_columns.yml`（列の英語名）から `pipelines/arcgis.py` の `models()` が `city_models/` を書く |
 | `themes/<データセット>/` | テーマのデータセットの dbt の設定、モデル、説明。`scripts/generate.py` が `items/items.yml` の `dataset` から書く |
 | `coverage/` | open_data_coverage のビルド、モデル、説明 |
@@ -139,6 +139,7 @@ AED設置箇所・指定緊急避難場所・消防水利で、名称・所在�
 ```bash
 uv sync
 git clone https://github.com/queria-io/dataset-shared.git shared
+uv run python scripts/generate.py                        # cities/・prefectures/ の設定と説明を書く
 (cd cities/otsu && ../../shared/scripts/build-fdl.sh)   # 大津市のデータセット
 (cd coverage && ../shared/scripts/build-fdl.sh)          # open_data_coverage
 uv run pytest
@@ -157,7 +158,7 @@ Sync（`.github/workflows/sync.yml`）は毎月 2 日と main への push で、
 
 Prepare は補正後のデータ、原文行のプレビューを含む検査結果、入札などの中間テーブルを 1 つの zip にまとめ、成果物 `prepared-<データセット名>` として保存します。中身は公開しているデータと同じなので暗号化しません。入札などの読み取りに失敗した場合は保存しません。保存期間は1日で、配布ファイルそのものは作業後に破棄します。
 
-公開担当者は元の Apply が終了した後、最新の main の新しいチェックアウトで、上記の手順どおり shared を用意し、gh で認証します。次のコマンドは検証だけを行います。`RUN_ID` は元の Apply の実行番号（URL の `/actions/runs/` に続く数字）です。
+公開担当者は元の Apply が終了した後、最新の main の新しいチェックアウトで、上記の手順どおり shared を用意して `uv run python scripts/generate.py` を実行し、gh で認証します。次のコマンドは検証だけを行います。`RUN_ID` は元の Apply の実行番号（URL の `/actions/runs/` に続く数字）です。
 
 ```sh
 uv run --frozen python scripts/reuse_city.py cities/bibai "$RUN_ID"

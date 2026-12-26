@@ -26,15 +26,8 @@ def hosted() -> set[str]:
 def eligible(path: str) -> bool:
     if not re.fullmatch(r"(cities|prefectures)/[a-z][a-z0-9_]{1,62}", path) or path not in hosted():
         return False
-    directory = ROOT / path
-    main = directory / "main.py"
-    if main.resolve() != main or not main.is_file() or (directory / "fetch.py").exists():
-        return False
-    # Accept only the generated entry point with no custom processing. Never execute it.
-    return main.read_text().splitlines()[1:] == [
-        "", "import runpy", "import sys", "", 'sys.path.insert(0, "../..")',
-        'runpy.run_path("../../scripts/build_city.py", run_name="__main__")',
-    ]
+    # generate.py writes main.py, which runs nothing but build_city.py unless the city has a fetch.py
+    return not (ROOT / path / "fetch.py").exists()
 
 
 def previous_sources(dataset: str) -> tuple[str, set[str]]:

@@ -32,8 +32,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
       - id: themes
-        run: python3 scripts/groups.py | grep '^themes=' >> "$GITHUB_OUTPUT"
+        run: uv run --frozen python scripts/groups.py | grep '^themes=' >> "$GITHUB_OUTPUT"
 
   # テーマごとに 1 つの job にする。1 つの job で全テーマを順に回すと、1 テーマ 15〜30 分かかるので
   # 120 分の打ち切りまでに 6 テーマほどしか届かず、後ろのテーマ (municipal_evacuation_space など) が

@@ -35,6 +35,8 @@ jobs:
     # 共通の Apply が city_steps 入力に対応した後で、時間切れからの再開を有効にする。
     with:
       directory: ${{ matrix.group }}
+      # 市区町村ごとの dbt の設定と説明を書く
+      prepare: uv run python scripts/generate.py
       timeout_minutes: 180
       # 別の実行の同じ列の組とも重ねない
       concurrency_group: queria-catalog-write-${{ inputs.lane }}

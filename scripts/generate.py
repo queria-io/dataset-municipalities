@@ -2,12 +2,14 @@
 
     uv run python scripts/generate.py
 
-Run it after changing municipalities.csv, names.csv or items/. It writes
+Run it before a build, and after changing municipalities.csv, names.csv or items/. It writes
   models/ods/*       one table per item, shared by every municipality's dataset
   cities/<dataset>/  each municipality's dbt project, profile and description
   prefectures/<dataset>/  the same for each prefecture
   themes/<dataset>/  each item's dataset of every municipality's rows
-The files it writes are committed; edit this script, not them.
+Git holds what it writes to models/ and themes/. In cities/ and prefectures/ it holds only a few
+datasets as samples (.gitignore); the Apply writes the others before it builds. Edit this script,
+not the files.
 """
 
 import csv
