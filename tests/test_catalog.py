@@ -251,6 +251,19 @@ def test_listing_keeps_the_authors_of_the_municipality_in_shirasagi(monkeypatch)
     assert titles == ["統計書", "人口"]
 
 
+def test_the_list_of_open_data_is_not_a_file_of_the_items_it_names(monkeypatch):
+    top = "https://www.city.example.lg.jp/opendata/index"
+    page = "https://www.city.example.lg.jp/opendata/aed"
+    around = "オープンデータ一覧 1.オープンデータ一覧.csv 2.AED設置箇所一覧"
+    index = "https://www.city.example.lg.jp/files/050207_open_data_list(1).csv"
+    aed = "https://www.city.example.lg.jp/files/052027_aed(1).csv"
+    pages = {top: ("オープンデータについて", [(index, around), (page, around)]),
+             page: ("AED設置箇所一覧", [(aed, "CSV")])}
+    monkeypatch.setattr(catalog, "_page", lambda url: pages.get(url, ("", [])))
+    assert [p.id for p in catalog._site(f"site+{top}", "AED", "aed")] == [aed]
+    assert index in [p.id for p in catalog._site(f"site+{top}", "オープンデータ一覧", "open_data_list")]
+
+
 def test_site_listing_counts_pages_with_files_and_files_on_the_open_data_page(monkeypatch):
     pages = {
         "https://city.example/opendata/": ("オープンデータ", [
