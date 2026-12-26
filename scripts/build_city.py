@@ -109,6 +109,23 @@ def listed_source(entry: dict) -> catalog.Source:
                           license=entry.get("license", ""))
 
 
+def published_item_rows(item: dict, url: str) -> list[dict]:
+    """The rows published from url, for a source marked keep_published because its publisher withdrew the file.
+    Fails when there are none, so the published table is never replaced with an empty one."""
+    work, data_path = (os.environ[name].replace("'", "''") for name in ("FDL_WORKING", "FDL_DATA_PATH"))
+    with duckdb.connect() as con:
+        con.execute("LOAD ducklake; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
+        con.execute(f"ATTACH 'ducklake:{work}' AS previous (DATA_PATH '{data_path}', "
+                    "OVERRIDE_DATA_PATH true, META_TYPE 'sqlite', READ_ONLY)")
+        available = published.columns(con, "ods", id_history.table_names(item))
+        rows = [row for row in id_history.published_rows(con, "previous", item, available) or []
+                if row["source_url"] == url]
+    if not rows:
+        raise ValueError(f"No published {item['id']} rows to keep from {url}")
+    return [{column["name"]: row[column["name"]] for column in item["columns"]}
+            | {"_source_url": url, "_fixes": row["corrections"]} for row in rows]
+
+
 def download_parcel_input(entry: dict, format: str) -> bytes:
     data = read.download(entry["url"], format)
     if "sha256" in entry and hashlib.sha256(data).hexdigest() != entry["sha256"]:
@@ -268,6 +285,9 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if item.get("kind") == "town_population":
         return town_population.build(listed[m["lg_code"]], item, today)
     entry = listed.get(m["lg_code"], {})
+    if entry.get("keep_published"):
+        observations.stage("normalize")
+        return listed_source(entry), judge.Result([], names, published_item_rows(item, entry["url"]))
     if "care_addresses" in entry:
         source = hokkaido_tables.care_source(entry["page_url"])
     else:
