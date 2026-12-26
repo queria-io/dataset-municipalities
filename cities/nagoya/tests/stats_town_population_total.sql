@@ -19,7 +19,7 @@ with by_ward as (
         sum(population_female) filter (where row_type = '区') as ward_female,
         sum(population_female) filter (where row_type = '学区') as district_female,
         sum(population_female) filter (where row_type = '町丁目') as town_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by year, city_code
 )
 

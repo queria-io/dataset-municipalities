@@ -157,3 +157,11 @@ def test_same_name_across_prefectures_must_match_within_a_regional_table():
     rows = [["地方公共団体名", "全国地方公共団体コード"],
             ["府中市", "132063"], ["府中市", "342084"], ["府中市", ""]]
     assert ownership.select_rows("132063", rows, 0, {}) == rows[:2]
+
+
+def test_a_town_name_other_prefectures_have_does_not_reject_the_rows():
+    # 南部町 is in 青森県, 山梨県 and 鳥取県.
+    rows = [["学校名", "教育機関_学校所在地_市区町村"], ["南部町立西伯小学校", "西伯郡南部町"]]
+    assert ownership.select_rows("313891", rows, 0, {}) == rows
+    assert ownership.select_rows("313891", rows, 0, {}, require_match=True) == []
+    assert ownership.select_rows("313903", rows, 0, {}) == []

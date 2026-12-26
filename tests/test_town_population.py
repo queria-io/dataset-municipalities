@@ -255,3 +255,16 @@ def test_join_companion_adds_the_households_file_of_the_same_date(monkeypatch):
 def test_latest_uses_the_date_registered_for_a_file_without_one():
     entry = {"title": "町名別人口", "page_url": "", "license": "", "file_url": "file.csv", "file_date": date(2026, 4, 1)}
     assert town_population.latest(entry, date(2026, 12, 26)).reference_date == date(2026, 4, 1)
+
+
+def test_catalog_snapshots_read_the_date_from_the_file_name(monkeypatch):
+    entry = {"lg_code": "262099", "portal": "https://data.bodik.jp", "organization": "262099", "keyword": "人口と世帯数",
+             "date_from_url": True, "reiwa": True, "date_pattern": r"/r0?(?P<year>1\d|\d)\.?(?P<month>\d{2})[^/]*$"}
+    files = ["r070401_1.csv", "r8.10.1-_2.csv", "r5.04.csv"]
+    package = catalog.Package("1", "【長岡京市】人口と世帯数", "", "https://data.bodik.jp/dataset/1", "CC BY 4.0",
+                              [catalog.Resource("行政区別人口及び世帯数", f"https://data.bodik.jp/download/{f}", "CSV", "")
+                               for f in files])
+    monkeypatch.setattr(town_population.catalog, "packages", lambda *_: [package])
+    monkeypatch.setattr(town_population.catalog, "owned_by", lambda _, packages: packages)
+    snapshots = town_population.catalog_snapshots(entry)
+    assert [s.reference_date for s in snapshots] == [date(2025, 4, 1), date(2026, 10, 1), date(2023, 4, 1)]

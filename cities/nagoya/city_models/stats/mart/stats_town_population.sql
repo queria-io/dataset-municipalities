@@ -13,5 +13,5 @@ select
     population_male,
     population_female,
     source_url
-from {{ ref('stg_town_population') }}
+from {{ ref('stg_stats_town_population') }}
 order by year, row_order

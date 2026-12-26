@@ -3,7 +3,7 @@
 
 with by_year as (
     select year, count(*) filter (where row_type = '区') as wards
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by year
 ),
 

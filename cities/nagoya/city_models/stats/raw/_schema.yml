@@ -1,5 +1,5 @@
 version: 2
 
 models:
-  - name: raw_town_population
-  - name: raw_town_population_source
+  - name: raw_stats_town_population
+  - name: raw_stats_town_population_source

@@ -93,7 +93,8 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
             if (resource.format not in entry.get("resource_formats", ["CSV"])
                     or site.origin(resource.url) != site.origin(entry["portal"])):
                 continue
-            label = package.title if entry.get("date_from_title") else resource.name
+            label = (package.title if entry.get("date_from_title")
+                     else urlsplit(resource.url).path if entry.get("date_from_url") else resource.name)
             if day := reference_date(label, entry["date_pattern"], entry):
                 snapshots.append(Snapshot(day, catalog.Source(
                     package.title, resource.name, resource.url, resource.format, resource.modified,
