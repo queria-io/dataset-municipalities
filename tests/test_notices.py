@@ -1,3 +1,6 @@
+import importlib.util
+from pathlib import Path
+
 from municipalities import notices
 
 
@@ -174,3 +177,30 @@ def test_the_site_name_is_not_the_title_wherever_it_stands():
     assert notices.page_title("<title>中央区ホームページ</title><h1>中央区</h1><h1>入札・契約情報</h1>") == "入札・契約情報"
     assert notices.page_title("<title>鹿児島県 指宿市</title>") == "鹿児島県 指宿市"
     assert notices.page_title("<title>住宅防犯対策補助金｜日野市公式ホームページ</title>") == "住宅防犯対策補助金"
+
+
+def build_notices():
+    path = Path(__file__).resolve().parent.parent / "scripts" / "build_notices.py"
+    spec = importlib.util.spec_from_file_location("build_notices", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def published_row(url, day, first="", page="https://a.jp/list", title="入札結果 1号工事"):
+    return ["012343", "tender_result", "link", title, url, page, "", "", "", "tender_result:入札結果", day, first]
+
+
+def test_earlier_versions_bring_back_only_the_notices_the_published_one_lacks():
+    build = build_notices()
+    current = [published_row("https://a.jp/1", "2026-12-25", "2026-12-24")]
+    earlier = [published_row("https://a.jp/1", "2026-12-24"), published_row("https://a.jp/2", "2026-12-24"),
+               published_row("https://a.jp/2", "2026-12-10"), published_row("https://a.jp/3", "2026-12-10", title="お知らせ")]
+    rows = build.restored(current, earlier)
+    assert [(r[4], r[-2], r[-1]) for r in rows] == [("https://a.jp/2", "2026-12-24", "2026-12-10")]
+
+    empty = ["012343", "tender_result", "", "", 0, "top_page_not_opened", "", "2026-12-25"]
+    other = ["011002", "subsidy", "https://b.jp/list", "", 3, "ok", "2026-12-25", "2026-12-25"]
+    pages = build.with_restored([empty, other], rows)
+    assert ["012343", "tender_result", "https://a.jp/list", "", 1, "ok", "2026-12-24", "2026-12-24"] in pages
+    assert other in pages and empty not in pages

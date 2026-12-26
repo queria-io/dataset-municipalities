@@ -51,11 +51,13 @@ NOTICES_CATALOG = os.environ.get(
 KINDS = ("tender_result",)
 CODES = os.environ.get("NOTICES_CODES", "").split()
 # The workflow's timeout (360) less the time of dbt build, fdl commit and the upload of the files
-MAX_MINUTES = int(os.environ.get("NOTICE_FILES_MAX_MINUTES", "240"))
+MAX_MINUTES = int(os.environ.get("NOTICE_FILES_MAX_MINUTES", "300"))
 WORKERS = 30
 # The rows and files fetched are saved to the apply branch after this many files asked for
 SAVE_FILES = int(os.environ.get("NOTICE_FILES_SAVE_FILES", "3000"))
 SAVE_TRIES = 3
+# The wait between two requests to a website and the time to receive a file
+SECONDS_PER_FILE = 2.5
 # The build stops when more than this share of the governments do not answer
 MAX_FAILED = 0.1
 
@@ -93,6 +95,27 @@ def published(con) -> set[tuple[str, str]]:
         return set(con.execute("SELECT url, sha256 FROM municipal_notice_files.files.files").fetchall())
     except duckdb.CatalogException:
         return set()
+
+
+def drop_without_file(con) -> None:
+    """Drop the rows whose files are not in the dataset and the record that their governments were fetched.
+
+    One such row left makes fdl push refuse every save, so they go before the fetch, also those of a
+    government that will not answer."""
+    if not exists(con):
+        return
+    in_dataset = published(con)
+    lost = [(code, r["url"], r["sha256"]) for code, group in kept(con).items() for r in group
+            if (r["url"], r["sha256"]) not in in_dataset]
+    if not lost:
+        return
+    codes = sorted({code for code, _, _ in lost})
+    con.execute("BEGIN")
+    con.execute(f"DELETE FROM {TABLE} WHERE (url, sha256) IN (SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[]))",
+                [[url for _, url, _ in lost], [sha256 for _, _, sha256 in lost]])
+    con.execute(f"DELETE FROM {CATALOG}._source._units WHERE list_contains(?::VARCHAR[], unit)", [codes])
+    con.execute("COMMIT")
+    log.info("dropped %d rows with no file in the dataset: %d governments are asked again", len(lost), len(codes))
 
 
 def exists(con) -> bool:
@@ -163,18 +186,13 @@ def main() -> None:
     month = date.today().isoformat()[:7]
     trusted = pushed_with_files()
     with working_catalog(CATALOG) as con:
-        rows = kept(con)
-        with_file = None if trusted else published(con)
-    previous = {code: [r for r in group if with_file is None or (r["url"], r["sha256"]) in with_file]
-                for code, group in rows.items()}
-    without_file = {code for code, group in rows.items() if len(previous[code]) < len(group)}
-    if without_file:
-        log.info("%d governments have rows in _source.files with no file in the dataset: they are asked again",
-                 len(without_file))
+        if not trusted:
+            drop_without_file(con)
+        previous = kept(con)
     # Governments with fewer files first: ingest takes the results in this order, so one with
     # thousands of files at the head would hold back the others
-    units = {code: None if code in without_file else version([f["url"] for f in wanted_files], month)
-             for code, wanted_files in sorted(files.items(), key=lambda item: len(item[1]))}
+    units = {code: version([f["url"] for f in rows], month)
+             for code, rows in sorted(files.items(), key=lambda item: len(item[1]))}
 
     def fetch(code: str, out: Path) -> None:
         fetched = retrieve(files[code], previous.get(code, []), ASSETS)
@@ -185,13 +203,14 @@ def main() -> None:
     loaded, failed, remaining = [], [], []
     for batch in batches(units, files, SAVE_FILES):
         minutes = (deadline - time.monotonic()) / 60
-        if minutes <= 0:
+        # The government with the most files decides how long a batch takes
+        if minutes < max(len(files[code]) for code in batch) * SECONDS_PER_FILE / 60:
             remaining += batch
             continue
         with working_catalog(CATALOG) as con:
             # ingest saves rows only, without their files, so its saves are off; failures are counted over all batches
             result = ingest(TABLE, batch, fetch, max_minutes=minutes, workers=WORKERS, save_minutes=None,
-                            max_failed=1, min_rows=0 if without_file else 0.5, con=con)
+                            max_failed=1, con=con)
             has_rows = exists(con)
         loaded, failed, remaining = loaded + result.loaded, failed + result.failed, remaining + result.remaining
         if len(failed) > MAX_FAILED * len(units):
