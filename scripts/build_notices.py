@@ -13,7 +13,12 @@ A watch (SYNC_MODE=watch), every week:
 2. Open only the list pages in sources and add the notices that were not collected before
 A watch runs as a full crawl while no sources are published.
 
-Both keep the day a notice was first collected (first_seen_at) from the published table, and the
+A rebuild (SYNC_MODE=rebuild, on a push) opens no website: it writes the published rows again with the models
+of today. "rebuild <version> <version>..." also brings back the notices those earlier versions of
+municipal_notices hold and the published one does not, and the list pages they were on, and moves
+first_seen_at back to the first day a notice is in them.
+
+A crawl and a watch keep the day a notice was first collected (first_seen_at) from the published table, and the
 published notices they did not find, then write build/*.parquet and build the tables with dbt.
 
 NOTICES_CODES (space separated local government codes) limits the run, for a local trial.
@@ -36,7 +41,7 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from municipalities.notices import (  # noqa: E402
-    CRAWL_COLUMNS, ISSUE_TYPES, NOTICE_COLUMNS, SOURCE_COLUMNS, Source, crawl, kind_of, sources, watch, with_known, write_tables,
+    CRAWL_COLUMNS, ISSUE_TYPES, NOTICE_COLUMNS, SOURCE_COLUMNS, Notice, Source, crawl, kind_of, sources, watch, with_known, write_tables,
 )
 
 BUILD = Path("build")
@@ -76,25 +81,22 @@ def sites() -> list[tuple[str, str]]:
     return [r for r in rows if not CODES or r[0] in CODES]
 
 
-def published(table: str, columns: dict[str, str] | list[str]) -> list[list]:
+def published(table: str, columns: dict[str, str] | list[str], catalog: str = NOTICES_CATALOG) -> list[list]:
     """The rows of a published table in the order of columns, dates as text and nulls as "".
 
-    A column the published table does not have yet is empty; no rows when the table is not published."""
+    A column the published table does not have yet is empty; no rows when the table is not published.
+    A catalog that cannot be read stops the build: the rows it holds would be lost."""
     con = connect()
-    try:
-        con.execute(f"ATTACH '{NOTICES_CATALOG}' AS municipal_notices (READ_ONLY)")
-        names = {r[0] for r in con.execute(
-            "SELECT column_name FROM duckdb_columns() WHERE database_name = 'municipal_notices' "
-            "AND schema_name = 'notices' AND table_name = ?", [table]).fetchall()}
-        if not names:
-            return []
-        select = ", ".join(
-            "local_government_code" if c == "lg_code" else c if c in names else f"NULL AS {c}" for c in columns
-        )
-        rows = con.execute(f"SELECT {select} FROM municipal_notices.notices.{table}").fetchall()
-    except duckdb.Error as e:
-        log.warning("municipal_notices.%s not read (%s)", table, e)
+    con.execute(f"ATTACH '{catalog}' AS municipal_notices (READ_ONLY)")
+    names = {r[0] for r in con.execute(
+        "SELECT column_name FROM duckdb_columns() WHERE database_name = 'municipal_notices' "
+        "AND schema_name = 'notices' AND table_name = ?", [table]).fetchall()}
+    if not names:
         return []
+    select = ", ".join(
+        "local_government_code" if c == "lg_code" else c if c in names else f"NULL AS {c}" for c in columns
+    )
+    rows = con.execute(f"SELECT {select} FROM municipal_notices.notices.{table}").fetchall()
     return [["" if v is None else v.isoformat() if isinstance(v, date) else v for v in r]
             for r in rows if not CODES or r[0] in CODES]
 
@@ -187,11 +189,58 @@ def weekly(today: str, pages: list[list]) -> tuple[list[list], list[list], list[
     return list(notices.values()), published("crawls", CRAWL_COLUMNS), unique_issues, checked
 
 
+def restored(notices: list[list], earlier: list[list]) -> tuple[list[list], list[list]]:
+    """notices with first_seen_at moved back to the first day in the earlier versions, and the rows of the
+    earlier versions (the newest version first) that notices lacks, each notice once."""
+    columns = list(NOTICE_COLUMNS)
+    kind, url, seen_at, first = (columns.index(c) for c in ("kind", "url", "crawled_at", "first_seen_at"))
+    days: dict[tuple[str, str], str] = {}
+    for r in [*notices, *earlier]:
+        day = r[first] or r[seen_at]
+        days[r[kind], r[url]] = min(days.get((r[kind], r[url]), day), day)
+    known = {(r[kind], r[url]) for r in notices}
+    lost = {(r[kind], r[url]): r for r in reversed(earlier) if (r[kind], r[url]) not in known and still_collected(r)}
+    dated = [[[*r[:first], days[r[kind], r[url]]] for r in rows] for rows in (notices, lost.values())]
+    return dated[0], dated[1]
+
+
+def with_restored(pages: list[list], rows: list[list]) -> list[list]:
+    """The published sources and the list pages of the restored rows, dated the day they were last seen."""
+    columns = list(NOTICE_COLUMNS)
+    code, seen_at = columns.index("lg_code"), columns.index("crawled_at")
+    by_code: dict[str, list[list]] = {}
+    for r in rows:
+        by_code.setdefault(r[code], []).append(r)
+    out = [r for r in pages if r[0] not in by_code]
+    for lg_code, group in by_code.items():
+        current = [r for r in pages if r[0] == lg_code]
+        days = {(r[1], r[2]): r[6:8] for r in current}
+        day = max(r[seen_at] for r in group)
+        lost = [s for s in sources(lg_code, [Notice(*r[:seen_at]) for r in group]) if s.url]
+        out += [[*astuple(s), *days.get((s.kind, s.url), [day, day])]
+                for s in with_known([Source(*r[:6]) for r in current], lost)]
+    return out
+
+
+def rebuild(versions: list[str]) -> tuple[list[list], list[list], list[list], list[list]]:
+    """The published tables, with the notices only the earlier versions hold."""
+    # A version ID starts with its time
+    earlier = [r for v in sorted(versions, reverse=True)
+               for r in published("notices", NOTICE_COLUMNS, f"{NOTICES_CATALOG.rsplit('/', 1)[0]}/versions/{v}/metadata.db")]
+    notices, rows = restored(published("notices", NOTICE_COLUMNS), earlier)
+    log.info("%d published notices, %d brought back from %d earlier versions", len(notices), len(rows), len(versions))
+    return (notices + rows, published("crawls", CRAWL_COLUMNS), published("issues", ISSUE_TYPES),
+            with_restored(published("sources", SOURCE_COLUMNS), rows))
+
+
 def main() -> None:
     BUILD.mkdir(exist_ok=True)
     today = date.today().isoformat()
-    pages = published("sources", SOURCE_COLUMNS) if os.environ.get("SYNC_MODE") == "watch" else []
-    tables = weekly(today, pages) if pages else full(today)
+    mode, *versions = os.environ.get("SYNC_MODE", "").split() or [""]
+    if mode not in ("", "watch", "rebuild"):
+        raise SystemExit(f"unknown SYNC_MODE: {mode}")
+    pages = published("sources", SOURCE_COLUMNS) if mode == "watch" else []
+    tables = rebuild(versions) if mode == "rebuild" else weekly(today, pages) if pages else full(today)
     write_tables(BUILD, *tables)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
