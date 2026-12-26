@@ -8,6 +8,9 @@ from urllib.parse import unquote
 from municipalities import judge, registry
 
 
+SAMPLE = "011002"  # 札幌市, the municipality in the examples of the definition
+
+
 @functools.cache
 def _index():
     by_name = defaultdict(set)
@@ -106,20 +109,24 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     if not (publishers or identifiers or legacy or locations or location_ids):
         return [] if require_match else rows
 
+    def without_sample(codes):
+        """The definition's examples are Sapporo's. Left in a file from outside Hokkaido, they name nobody."""
+        return codes if code[:2] == SAMPLE[:2] else codes - {SAMPLE}
+
     def belongs(row):
         def first(columns):
             return next((row[i].strip() for i in columns if i < len(row) and row[i].strip()), "")
 
         # The publisher's own code settles the row, even when the name column holds a slip
         # or the place of the facility.
-        ids = _codes(first(identifiers))
+        ids = without_sample(_codes(first(identifiers)))
         if ids == {code}:
             return True
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
-        names = _municipalities(name_codes(first(publishers), pref))
-        if not names and not publishers:
+        names = without_sample(_municipalities(name_codes(first(publishers), pref)))
+        if not first(publishers):
             names = _municipalities(name_codes(first(legacy), pref))
         if names and code not in names:
             return False
