@@ -499,6 +499,9 @@ def owned_by(lg_code: str, packages: list[Package], *, verify_rows: bool = False
     return kept
 
 
+LIST_SLUG = "open_data_list"
+
+
 def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
     """The files named by the keyword on the open data page, on the pages it links to under
     its own path, and on the pages those link to by the keyword."""
@@ -537,6 +540,9 @@ def _site(portal: str, keyword: str, slug: str = "") -> list[Package]:
         for url, text in page_links
         if FILE.search(url) and (
             word in normalize(f"{page_title} {text}") or (slug and _file_stem(url).endswith(f"_{slug}"))
+        ) and (
+            # The list of the open data stands beside the names of all the others
+            slug == LIST_SLUG or f"_{LIST_SLUG}" not in _file_stem(url)
         )
     }.values())
 
