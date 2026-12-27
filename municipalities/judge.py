@@ -72,6 +72,80 @@ def map_columns(header: list[str], columns: list[dict], aliases: dict[str, str])
     return {c["name"]: i for c in columns if (i := index(c["name"])) is not None}
 
 
+def header_key(name: str) -> str:
+    """Match punctuation and form instructions only in column headings."""
+    name = re.sub(r"\((必須|プルダウンから選択)\)$", "", normalize(name))
+    return re.sub(r"[_、・,()\[\]]", "", name)
+
+
+def _alternatives(item: dict, names: list[str], header: list[str], found: dict[str, int],
+                  body: list[list[str]]) -> dict[str, list[int]]:
+    """Additional, equivalent columns in source order. Keep the primary mapping first."""
+    standard = {header_key(n): n for n in names}
+    other = {header_key(h): n for h, n in item.get("alternate_headers", {}).items()}
+    headings = [normalize(h) for h in header]
+    if item.get("id") == "fire_hydrant" and "名称" in headings:
+        # Some inventories use a letter and a serial number as the hydrant name.
+        j = headings.index("名称")
+        values = [normalize(r[j]) for r in body if j < len(r) and r[j].strip()]
+        if values and all(re.fullmatch(r"[A-Za-z]+-[0-9]+", v) for v in values):
+            other["名称"] = "ID"
+    if item.get("id") == "hospital":
+        for h in headings:
+            if re.fullmatch(r"診療科目[1-9][0-9]*", h):
+                other[h] = "診療科目"
+    if item.get("id") == "preschool" and "認定" in headings:
+        # A capacity by certification category is not the whole preschool's capacity.
+        other.pop("定員", None)
+    extra = {}
+    for i, h in enumerate(header):
+        key = header_key(h)
+        name = standard.get(key, other.get(key))
+        if name not in names or name == CAPACITY or i in found.values():
+            continue
+        extra.setdefault(name, []).append(i)
+    return extra
+
+
+def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, list[int]],
+                header: list[str], found: dict[str, int]) -> list[Issue]:
+    used = set()
+    building_numbers = "ID" not in found and "棟名称" in header and "施設番号" in header
+    for name, indices in extra.items():
+        found.setdefault(name, indices[0])
+        for record, row in zip(records, body):
+            if record.get(name, "").strip():
+                continue
+            record.setdefault(name, "")
+            populated = [i for i in indices if i < len(row) and row[i].strip()]
+            if name == "法人番号":
+                # A second column with this heading can contain a different identifier.
+                populated = [i for i in populated if re.fullmatch(r"[0-9]{13}", normalize(row[i]))]
+            if not populated:
+                continue
+            if name == "診療科目":
+                record[name] = "、".join(row[i] for i in populated)
+            elif name.endswith(("日時特記事項", "時間特記事項")) and len(populated) > 1:
+                record[name] = "\n".join(f"{header[i]}：{row[i]}" for i in populated)
+            else:
+                populated = populated[:1]
+                record[name] = row[populated[0]]
+            used.update((name, i) for i in populated)
+    if building_numbers and "ID" in extra:
+        # A facility may span several buildings. Keep its number only if they agree.
+        groups = {}
+        for record in records:
+            key = tuple(v for n, v in record.items() if n != "ID")
+            groups.setdefault(key, []).append(record)
+        for group in groups.values():
+            ids = {r["ID"] for r in group if r["ID"].strip()}
+            if len(ids) > 1:
+                for record in group:
+                    record["ID"] = ""
+    return [Issue("renamed_column", column=n, original=header[i], fixed=True)
+            for n, i in sorted(used) if i != found[n] and header[i] != n]
+
+
 def _capacity_column(header: list[str], body: list[list[str]], aliases: dict[str, str], index: int) -> int:
     # Use one measure for the whole file. Some tables leave the standard
     # column blank alongside a populated evacuation site column.
@@ -175,6 +249,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
     records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
 
+    extra = _alternatives(item, names, header, found, body)
+    supplemental = _supplement(records, body, extra, header, found)
     row_name = item["row_name"]
     # Reviewed layouts that write a further venue below its event, leaving the name empty.
     # Dates and times stay empty: the file does not say they are the same at each venue.
@@ -206,6 +282,7 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         for n, i in found.items()
         if header[i] != n
     ]
+    issues += supplemental
     issues += [Issue("missing_column", column=n) for n in required if n not in found]
 
     if totals:
