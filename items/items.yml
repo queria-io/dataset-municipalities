@@ -1105,6 +1105,18 @@
     POI名称: 名称
     避難所名称: 名称
     市区町村コード: 全国地方公共団体コード
+    想定収容人数（指定緊急避難場所）: 想定収容人数
+    想定収容人数（避難場所）: 想定収容人数
+    "想定収容人数（避難場所）※2㎡に1人で計算": 想定収容人数
+    避難場所_収容可能人員: 想定収容人数
+    想定収容人数（人）: 想定収容人数
+    "想定収容人数[人]": 想定収容人数
+    想定収容人数（一人当たり2㎡）: 想定収容人数
+    想定収容人数（3平方メートルあたり1人）: 想定収容人数
+    想定収容人: 想定収容人数
+    想定収用人: 想定収容人数
+    収容人数: 想定収容人数
+    収容可能人数: 想定収容人数
   sources:
     - {"lg_code": "084433", "title": "指定緊急避難場所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1777", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14505", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-02-05"}
     - {"lg_code": "083020", "title": "指定緊急避難場所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1830", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14893", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}

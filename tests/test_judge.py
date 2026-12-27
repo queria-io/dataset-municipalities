@@ -197,3 +197,65 @@ def test_legacy_inventory_keeps_dataset_fields_without_inventing_file_metadata()
     assert not inventory(header[:3] + ["名称", "住所", "緯度", "経度"], row).rows
     assert not inventory(header[:5], row[:5]).rows
     assert inventory(header + ["ファイル_タイトル", "ファイル_最終更新日"], row + ["施設.csv", ""]).rows
+
+
+def test_duplicate_requires_every_source_cell_to_match():
+    result = run([
+        ["名称", "所在地_連結表記", "区分"],
+        ["体育館", "○○市", "屋内"],
+        ["体育館", "○○市", "屋外"],
+        ["体育館", "○○市", "屋内"],
+    ])
+    assert len(result.rows) == 2
+    assert [i.count for i in result.issues if i.label == "duplicate_row"] == [1]
+
+
+def test_skip_subheaders_only_when_all_required_facility_fields_are_blank():
+    result = run([
+        ["区分", "名称", "住所", "収容人数"],
+        ["", "　", "", "内訳"],
+        ["休止中の施設"],
+        ["", "保育所", "", ""],
+        ["", "", "○○市", ""],
+    ])
+    assert [(r["名称"], r["所在地_連結表記"]) for r in result.rows] == [("保育所", ""), ("", "○○市")]
+    assert [i.count for i in result.issues if i.label == "empty_facility_row"] == [2]
+    assert "duplicate_row" not in labels(result)
+
+
+def test_evacuation_capacity_uses_source_headings_and_marks_unknown_values():
+    from scripts.build_city import load_items
+
+    item = next(i for i in load_items() if i["id"] == "evacuation_space")
+    for heading in ("収容人数", "収容可能人数", "想定収容人数（人）", "想定収容人数"):
+        rows = [["名称", "住所", heading], *[["体育館", "○○市", v] for v in ("395", "319", "-", "0")]]
+        result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
+        assert [r["想定収容人数"] for r in result.rows] == ["395", "319", "", "0"]
+        assert "capacity_unknown" in result.rows[2]["_fixes"]
+        assert rows[3][2] == "-"
+
+
+def test_keep_facility_with_alternate_name_and_do_not_filter_other_layouts():
+    columns = COLUMNS + [{"name": "名称_通称", "requirement": "推奨", "format": "文字列"}]
+    rows = [["名称", "所在地_連結表記", "名称_通称"], ["", "", "児童館"]]
+    assert judge.judge(ITEM, columns, {}, rows, "", "", TODAY).rows
+    columns = [{"name": "種別", "requirement": "必須", "format": "文字列"}, COLUMNS[3]]
+    rows = [["種別", "緯度"], ["", "35.0"]]
+    assert judge.judge(ITEM | {"row_name": "種別"}, columns, {}, rows, "", "", TODAY).rows
+
+
+def test_evacuation_capacity_prefers_the_site_to_the_shelter_and_respects_exact_names():
+    from scripts.build_city import load_items
+
+    item = next(i for i in load_items() if i["id"] == "evacuation_space")
+    rows = [["名称", "住所", "想定収容人数（避難所）", "想定収容人数（避難場所）"], ["学校", "○○市", "50", "300"]]
+    result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
+    assert result.rows[0]["想定収容人数"] == "300"
+    rows[0].append("想定収容人数")
+    rows[1].append("100")
+    result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
+    assert result.rows[0]["想定収容人数"] == "100"
+    for missing in ("", "-"):
+        rows[1][-1] = missing
+        result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
+        assert result.rows[0]["想定収容人数"] == "300"

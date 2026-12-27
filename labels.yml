@@ -31,6 +31,19 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: empty_facility_row
+  text: 施設の名称や所在地など、必須の列がすべて空欄の行があります（{count} 行）
+  fix: 見出しや区切りの行を除き、施設の行には名称や所在地を記入する
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: capacity_unknown
+  text: 想定収容人数に「-」が入っています（{count} 件）
+  fix: 人数が分からないときは空欄にする
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: flag
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fix: 同じ内容の行を 1 行にまとめる

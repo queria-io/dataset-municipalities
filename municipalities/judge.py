@@ -18,6 +18,7 @@ MASK = re.compile(r"[○〇]{2}")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
+CAPACITY = "想定収容人数"
 STALE_DAYS = 365
 VALUE_LABELS = {"empty": "empty_value", "format": "value_format"}
 
@@ -69,6 +70,66 @@ def map_columns(header: list[str], columns: list[dict], aliases: dict[str, str])
         return next((by_normal[old] for old in earlier.get(name, []) if old in by_normal), None)
 
     return {c["name"]: i for c in columns if (i := index(c["name"])) is not None}
+
+
+def _capacity_column(header: list[str], body: list[list[str]], aliases: dict[str, str], index: int) -> int:
+    # Use one measure for the whole file. Some tables leave the standard
+    # column blank alongside a populated evacuation site column.
+    def populated(i: int) -> bool:
+        return any(i < len(row) and row[i].strip() not in ("", "-") for row in body)
+
+    if populated(index):
+        return index
+    for alias, name in aliases.items():
+        if name == CAPACITY:
+            for i, heading in enumerate(header):
+                if normalize(heading) == normalize(alias) and populated(i):
+                    return i
+    return index
+
+
+def _unique_records(body: list[list[str]], found: dict[str, int], present: list[str],
+                    row_name: str) -> tuple[list[dict], list[Issue]]:
+    # Apply the empty-row rule only to facility tables with a required name
+    # and address. A blank category alone cannot rule out a fire hydrant.
+    facility_fields = []
+    if row_name.endswith("名称") and row_name in present and {"所在地_連結表記", "連結表記"}.intersection(present):
+        facility_fields = present + [n for n in ("名称_通称", "施設通称") if n in found]
+
+    unique = []
+    seen = set()
+    totals = examples = empty = duplicates = 0
+    for source in body:
+        record = {n: source[i] if i < len(source) else "" for n, i in found.items()}
+        name = normalize(record.get(row_name, ""))
+        if TOTAL_NAMES.match(name):
+            totals += 1
+            continue
+        # A real name alone may be masked (○○家住宅).
+        if MASK.match(name) and MASK.search(record.get("所在地_連結表記", "")):
+            examples += 1
+            continue
+        if facility_fields and not any(record[n].strip() for n in facility_fields):
+            empty += 1
+            continue
+        # Unmapped cells can distinguish records even when their projections agree.
+        key = tuple(source)
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        unique.append(record)
+
+    issues = []
+    if totals:
+        issues.append(Issue("total_row", column=row_name, count=totals, fixed=True))
+    if examples:
+        issues.append(Issue("example_row", column=row_name, count=examples, fixed=True))
+    if empty:
+        issues.append(Issue("empty_facility_row", count=empty, fixed=True))
+    if duplicates:
+        issues.append(Issue("duplicate_row", count=duplicates, fixed=True))
+    return unique, issues
 
 
 def check_digit(code5: str) -> str:
@@ -135,7 +196,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if header[:1] == ["#property"]:
         # LinkData spreadsheets put the RDF schema immediately below the column names.
         body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
-    records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
+    if item.get("id") == "evacuation_space" and CAPACITY in found:
+        found[CAPACITY] = _capacity_column(header, body, aliases, found[CAPACITY])
 
     issues: list[Issue] = []
     if header_at:
@@ -147,19 +209,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     ]
     issues += [Issue("missing_column", column=n) for n in required if n not in found]
 
-    row_name = item["row_name"]
-    totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
-    if totals:
-        issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
-    # Both the name and the address: a real name alone may be masked (○○家住宅)
-    examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
-                and MASK.search(r.get("所在地_連結表記", ""))]
-    if examples:
-        issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
-    kept = [r for r in records if r not in totals and r not in examples]
-    unique = list({tuple(r.items()): r for r in kept}.values())
-    if len(unique) < len(kept):
-        issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
+    unique, row_issues = _unique_records(body, found, present, item["row_name"])
+    issues.extend(row_issues)
 
     # A legacy inventory may have valid license information even if it cannot be
     # published as the current standard. Inspect only deduplicated source rows.
@@ -180,6 +231,15 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     for f in [f for f in values if f.fix is not None]:
         fixed[f.row][f.column] = f.fix
         fixed[f.row]["_fixes"].append("value_format")
+
+    if item.get("id") == "evacuation_space" and CAPACITY in found:
+        unknown = [r for r in fixed if r[CAPACITY].strip() == "-"]
+        if unknown:
+            issues.append(Issue("capacity_unknown", column=CAPACITY, original="-",
+                                count=len(unknown), fixed=True))
+        for r in unknown:
+            r[CAPACITY] = ""
+            r["_fixes"].append("capacity_unknown")
 
     # An identifier column left out of the file; only the publisher's own code can be filled in
     for col in [c for c in item["identifiers"] if c in names and c not in found]:
