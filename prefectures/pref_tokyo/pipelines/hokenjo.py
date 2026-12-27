@@ -234,7 +234,7 @@ def _parse(text: str, columns: dict[str, str], fixed: dict[str, str]) -> list[di
         record = dict(fixed)
         for key, value in zip(keys, row, strict=False):
             if key is not None:
-                record[key] = value.strip(" \t　")
+                record[key] = value.strip()
         if not (record.get("address") or ""):
             continue
         records.append(record)

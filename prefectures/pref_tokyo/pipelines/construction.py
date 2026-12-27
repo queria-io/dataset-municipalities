@@ -143,7 +143,7 @@ def parse(text: str, columns: dict[str, str]) -> list[dict]:
     return [
         {"line_number": str(number)}
         | {
-            column: row[i].strip(" \t　") if i < len(row) else ""
+            column: row[i].strip() if i < len(row) else ""
             for column, i in positions.items()
         }
         for number, row in enumerate(rows[1:], start=2)
