@@ -17,6 +17,5 @@ select
     entries_2,
     exits_2,
     occupancy_2,
-    object_id_2,
     arcgis_item_id
 from {{ ref('stg_people_flow_facility_people_counter_monthly') }}
