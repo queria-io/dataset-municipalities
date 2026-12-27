@@ -363,3 +363,23 @@ def test_capacity_is_checked_on_source_regardless_of_other_columns(definitions, 
     assert "supplemented_column" in result.rows[0]["_fixes"]
     assert any(i.label == "capacity_unknown" for i in result.issues)
     assert not any(i.label in ("renamed_column", "number_format") for i in result.issues)
+
+
+def test_earlier_start_time_beside_a_standard_end_time_is_kept(definitions):
+    row = read_rows(definitions, "event",
+                    ["イベント名", "開始日", "終了日", "開始時刻", "終了時間", "場所名称", "住所"],
+                    ["祭り", "2026-12-28", "2026-12-28", "10:00", "12:00", "公園", "○○市"])[0]
+    assert (row["開始時間"], row["終了時間"]) == ("10:00", "12:00")
+
+
+def test_misspelled_longitude_beside_latitude(definitions):
+    row = read_rows(definitions, "public_facility", ["名称", "住所", "緯度", "軽度"],
+                    ["会館", "○○市", "35", "139"])[0]
+    assert (row["緯度"], row["経度"]) == ("35", "139")
+
+
+def test_building_numbers_are_compared_regardless_of_notes(definitions):
+    rows = read_rows(definitions, "public_facility",
+                     ["名称", "住所", "棟名称", "施設番号", "備考"],
+                     ["会館", "○○市", "東", "1", "旧館"], ["会館", "○○市", "西", "2", "新館"])
+    assert [r["ID"] for r in rows] == ["", ""]

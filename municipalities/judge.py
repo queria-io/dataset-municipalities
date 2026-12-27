@@ -105,6 +105,9 @@ def _alternatives(item: dict, aliases: dict[str, str], targets: dict[str, str], 
     # independent lookups choose different locations or intervals.
     first = {h: i for i, h in reversed(list(enumerate(headings)))}
     defined = set(targets.values())
+    legacy = {header_key(k): v for k, v in aliases.items() if v in PAIRED_COLUMNS and v in defined}
+    if "緯度" in first and "経度" not in found and targets.get("軽度") == "経度" and "軽度" in first:
+        found["経度"] = first["軽度"]  # A misspelling of 経度 beside 緯度
     for pair in PAIRS:
         left, right = pair
         if item.get("id") == "cultural_property" and left == "電話番号":
@@ -128,11 +131,14 @@ def _alternatives(item: dict, aliases: dict[str, str], targets: dict[str, str], 
         if left == "緯度" and ((NUMBER.fullmatch(a) and b == right) or
                             (a == left and (NUMBER.fullmatch(b) or b == "軽度"))):
             continue
+        # An earlier heading beside a standard one is still the only interval in the file.
+        if left != "緯度" and not any(targets.get(h, legacy.get(h)) in pair for i, h in enumerate(headings)
+                                    if i not in (found[left], found[right])):
+            continue
         for name in pair:
             if headings[found[name]] != header_key(name):
                 del found[name]
 
-    legacy = {header_key(k): v for k, v in aliases.items() if v in PAIRED_COLUMNS and v in defined}
     extra = {}
     for i, h in enumerate(headings):
         name = targets.get(h, legacy.get(h))
@@ -278,8 +284,12 @@ def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, lis
                 supplemented.add(index)
     if building_numbers:
         groups = {}
+        place = ("名称", "所在地_連結表記", "所在地_町字", "所在地_番地以下")
         for i, record in enumerate(records):
-            key = tuple(v for n, v in record.items() if n != "ID")
+            # Buildings of one facility can differ in their phone number or notes.
+            key = tuple(normalize(record.get(n, "")) for n in place)
+            if not any(key):
+                key = tuple(v for n, v in record.items() if n != "ID")
             groups.setdefault(key, []).append(i)
         for group in groups.values():
             ids = {records[i]["ID"].strip() for i in group if records[i]["ID"].strip()}
