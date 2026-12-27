@@ -526,4 +526,4 @@ git show "FETCH_HEAD:runs/$RUN_ID-$ATTEMPT.jsonl.gz" | gzip -dc | jq -r 'select(
 
 ## ライセンス
 
-このリポジトリのコードのライセンスは [MIT](LICENSE) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
