@@ -423,7 +423,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    header_at = judge.find_header(rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
+    header_at = judge.find_header(rows, item["columns"], aliases, item=item)
     selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases, require_match=mismatched_file)
     if selected is not rows:
         log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(selected), len(rows))

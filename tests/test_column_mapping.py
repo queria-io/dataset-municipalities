@@ -106,3 +106,87 @@ def test_xls_designation_date_respects_workbook_epoch(monkeypatch):
     workbook = SimpleNamespace(datemode=1, sheet_by_index=lambda i: sheet)
     monkeypatch.setattr(xlrd, "open_workbook", lambda **kwargs: workbook)
     assert read.read(b"", "XLS").rows == [["指定年月日"], ["1904-01-02"], ["2"]]
+
+
+def test_variant_required_headers_can_follow_a_title(definitions):
+    rows = read_rows(definitions, "public_facility", ["名称"],
+                     ["名称（必須）", "所在地（連結表記）"], ["公民館", "○○市"])
+    assert [(r["名称"], r["所在地_連結表記"]) for r in rows] == [("公民館", "○○市")]
+
+
+@pytest.mark.parametrize("address", ["所在地_連結表記", "所在地_町字", "所在地_番地以下"])
+def test_property_address_identifies_an_unnamed_row(definitions, address):
+    rows = read_rows(definitions, "cultural_property", ["名称", "文化財分類", address],
+                     ["", "建造物", "○○"], ["", "小見出し", ""])
+    assert [r[address] for r in rows] == ["○○"]
+
+
+@pytest.mark.parametrize(("item", "heading", "target"), [
+    ("public_facility", "休館日", "利用可能時間特記事項"),
+    ("hospital", "休診曜日", "診療日時特記事項"),
+    ("tourism", "定休日", "利用可能日時特記事項"),
+    ("public_toilet", "利用可能日", "利用可能時間特記事項"),
+])
+def test_one_schedule_note_keeps_the_heading(definitions, item, heading, target):
+    rows = read_rows(definitions, item, ["名称", "所在地_連結表記", heading, target, "設置位置"],
+                     ["施設", "○○市", "月曜", "", "入口"], ["別館", "○○市", "火曜", "無休", "入口"])
+    assert [r[target] for r in rows] == [f"{heading}：月曜", "無休"]
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+def test_supplement_label_survives_deduplication(definitions, reverse):
+    data = [["公園", "○○市", "", "コウエン"], ["公園", "○○市", "コウエン", ""]]
+    rows = read_rows(definitions, "public_facility", ["名称", "住所", "名称_カナ", "ふりがな"],
+                     *(reversed(data) if reverse else data), ["会館", "○○市", "カイカン", "カイカン"])
+    assert len(rows) == 2
+    assert rows[0]["_fixes"].count("supplemented_column") == 1
+    assert "supplemented_column" not in rows[1]["_fixes"]
+
+
+def test_owners_only_come_from_existing_standard_column(definitions):
+    rows = read_rows(definitions, "cultural_property",
+                     ["名称", "文化財分類", "所有者等", "所有者", "owner", "所有者等"],
+                     ["公園", "史跡", "", "非公開", "非公開", "非公開"],
+                     ["別館", "建造物", "市", "非公開", "", ""])
+    assert [r["所有者等"] for r in rows] == ["", "市"]
+
+
+def test_supplement_is_written_to_the_corrections_list(definitions, tmp_path, monkeypatch):
+    import duckdb
+
+    from municipalities import catalog, national_keys
+
+    item = definitions["public_facility"]
+    source = catalog.Source("公共施設", "一覧", "https://example.org/data.csv", "CSV", "", "", "")
+    result = judge.judge(item, item["columns"], item["aliases"],
+                         [["名称", "所在地_連結表記", "名称_カナ", "ふりがな", "休館日"],
+                          ["会館", "○○市", "", "カイカン", "月曜"],
+                          ["会館", "○○市", "カイカン", "", "月曜"]],
+                         "014346", "", date.today())
+    national_keys.assign(item, "014346", result.rows)
+    monkeypatch.setattr(build_city, "BUILD", tmp_path)
+    build_city.write_tables({"lg_code": "014346"}, [(item, source, result)])
+    with duckdb.connect() as conn:
+        corrections, = conn.execute('select "直した箇所" as corrections from read_parquet(?)',
+                                    [str(tmp_path / "ods_public_facility.parquet")]).fetchone()
+    assert corrections.count("supplemented_column") == 1
+    assert [i.count for i in result.issues if i.label == "supplemented_column"] == [1]
+
+
+def test_private_free_text_and_unverified_contacts_are_not_supplemented(definitions):
+    rows = read_rows(definitions, "cultural_property",
+                     ["名称", "文化財分類", "備考", "備考", "電話番号", "連絡先電話番号", "availableDateNote"],
+                     ["公園", "史跡", "", "非公開", "", "非公開", "非公開"])
+    assert not any(rows[0][k] for k in ("備考", "電話番号", "利用可能日時特記事項"))
+
+
+def test_address_column_in_a_separate_summary_is_no_longer_an_address(definitions):
+    rows = read_rows(definitions, "cultural_property",
+                     ["名称", "文化財分類", "指定年月日", "所在地"],
+                     ["石橋", "史跡", "", "○○町"],
+                     ["", "", "", "○○村"],
+                     ["", "指定区分", "件数", "内訳"],
+                     ["", "県指定", "2", "史跡2"],
+                     ["", "計", "2", ""],
+                     ["", "", "", "○○市"])
+    assert [r["所在地_連結表記"] for r in rows] == ["○○町", "○○村", "○○市"]

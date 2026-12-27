@@ -86,6 +86,13 @@
   fixable: true
   requirement: 項目の統一
   effect: aligned
+- code: supplemented_column
+  text: 標準の列がないか空欄のため、同じ意味の別の列から値を補いました（{count} 行）
+  fix: 対応する標準の列に値を記入する
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: none
 - code: date_format
   text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
   fix: 「{column}」の日付を 2026-04-01 のように YYYY-MM-DD の形で書く

@@ -44,16 +44,21 @@ def normalize(name: str) -> str:
     return re.sub(r"\s", "", unicodedata.normalize("NFKC", name))
 
 
-def _score(row: list[str], names: set[str]) -> int:
-    return sum(normalize(c) in names for c in row)
+def _heading_targets(columns: list[dict], aliases: dict[str, str], item: dict) -> dict[str, str]:
+    """Match variants of the standard headings and of required columns' earlier names."""
+    required = {c["name"] for c in columns if c["requirement"] == "必須"}
+    targets = {header_key(k): v for k, v in aliases.items() if v in required}
+    targets.update({header_key(k): v for k, v in item.get("alternate_headers", {}).items()})
+    targets.update({header_key(c["name"]): c["name"] for c in columns})
+    return targets
 
 
-def find_header(rows: list[list[str]], columns: list[dict], aliases=None) -> int:
-    """The row among the first 20 that holds the most of the definition's column names."""
-    names = {normalize(c["name"]) for c in columns}
-    if aliases:
-        names.update(normalize(k) for k, v in aliases.items() if normalize(v) in names)
-    scores = [_score(r, names) for r in rows[:20]]
+def find_header(rows: list[list[str]], columns: list[dict], aliases=None, *, item=None) -> int:
+    """Use the same heading variants in publisher selection and in the required-column check."""
+    targets = _heading_targets(columns, aliases or {}, item or {})
+    defined = {c["name"] for c in columns}
+    earlier = {normalize(k) for k, v in (aliases or {}).items() if v in defined}
+    scores = [sum(header_key(h) in targets or normalize(h) in earlier for h in row) for row in rows[:20]]
     return max(range(len(scores)), key=lambda i: (scores[i], -i)) if scores else 0
 
 
@@ -76,45 +81,46 @@ def map_columns(header: list[str], columns: list[dict], aliases: dict[str, str])
 def header_key(name: str) -> str:
     """Match punctuation and form instructions only in column headings."""
     name = re.sub(r"\((必須|プルダウンから選択)\)$", "", normalize(name))
-    return re.sub(r"[_、・,()\[\]]", "", name)
+    return re.sub(r"(?<!^)_|[、・,()\[\]]", "", name)
 
 
-def _alternatives(item: dict, names: list[str], header: list[str], found: dict[str, int],
+def _alternatives(item: dict, targets: dict[str, str], header: list[str], found: dict[str, int],
                   body: list[list[str]]) -> dict[str, list[int]]:
     """Additional, equivalent columns in source order. Keep the primary mapping first."""
-    standard = {header_key(n): n for n in names}
-    other = {header_key(h): n for h, n in item.get("alternate_headers", {}).items()}
     headings = [normalize(h) for h in header]
     if item.get("id") == "fire_hydrant" and "名称" in headings:
         # Some inventories use a letter and a serial number as the hydrant name.
         j = headings.index("名称")
         values = [normalize(r[j]) for r in body if j < len(r) and r[j].strip()]
         if values and all(re.fullmatch(r"[A-Za-z]+-[0-9]+", v) for v in values):
-            other["名称"] = "ID"
+            targets["名称"] = "ID"
     if item.get("id") == "hospital":
         for h in headings:
             if re.fullmatch(r"診療科目[1-9][0-9]*", h):
-                other[h] = "診療科目"
+                targets[h] = "診療科目"
     if item.get("id") == "preschool" and "認定" in headings:
         # A capacity by certification category is not the whole preschool's capacity.
-        other.pop("定員", None)
+        targets.pop("定員", None)
     extra = {}
     for i, h in enumerate(header):
-        key = header_key(h)
-        name = standard.get(key, other.get(key))
-        if name not in names or name == CAPACITY or i in found.values():
+        name = targets.get(header_key(h))
+        # Never extend the existing owner, contact or notes columns with personal details.
+        if item.get("id") == "cultural_property" and name in {"所有者等", "備考", "電話番号"}:
+            continue
+        if not name or name == CAPACITY or i in found.values():
             continue
         extra.setdefault(name, []).append(i)
     return extra
 
 
 def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, list[int]],
-                header: list[str], found: dict[str, int]) -> list[Issue]:
+                header: list[str], found: dict[str, int]) -> tuple[list[Issue], set[int]]:
     used = set()
+    supplemented = set()
     building_numbers = "ID" not in found and "棟名称" in header and "施設番号" in header
     for name, indices in extra.items():
         found.setdefault(name, indices[0])
-        for record, row in zip(records, body):
+        for index, (record, row) in enumerate(zip(records, body)):
             if record.get(name, "").strip():
                 continue
             record.setdefault(name, "")
@@ -126,12 +132,16 @@ def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, lis
                 continue
             if name == "診療科目":
                 record[name] = "、".join(row[i] for i in populated)
-            elif name.endswith(("日時特記事項", "時間特記事項")) and len(populated) > 1:
+            elif name.endswith(("日時特記事項", "時間特記事項")) and (
+                len(populated) > 1 or not header_key(header[populated[0]]).endswith(("特記事項", "備考"))
+            ):
                 record[name] = "\n".join(f"{header[i]}：{row[i]}" for i in populated)
             else:
                 populated = populated[:1]
                 record[name] = row[populated[0]]
             used.update((name, i) for i in populated)
+            if not building_numbers or name != "ID":
+                supplemented.add(index)
     if building_numbers and "ID" in extra:
         # A facility may span several buildings. Keep its number only if they agree.
         groups = {}
@@ -143,8 +153,31 @@ def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, lis
             if len(ids) > 1:
                 for record in group:
                     record["ID"] = ""
-    return [Issue("renamed_column", column=n, original=header[i], fixed=True)
-            for n, i in sorted(used) if i != found[n] and header[i] != n]
+        supplemented.update(i for i, r in enumerate(records) if r["ID"].strip())
+    issues = [Issue("renamed_column", column=n, original=header[i], fixed=True)
+              for n, i in sorted(used) if i != found[n] and header[i] != n]
+    return issues, supplemented
+
+
+def _summary_rows(body: list[list[str]], found: dict[str, int]) -> set[int]:
+    """A separate count table may put its breakdown under the source address column."""
+    result = set()
+    identifying = [found[n] for n in ("名称", "ID", "名称_通称") if n in found]
+    start = None
+    for i, row in enumerate(body):
+        if any(j < len(row) and row[j].strip() for j in identifying):
+            start = None
+            continue
+        if start is None:
+            fields = [normalize(v) for v in row]
+            if {"指定区分", "件数", "内訳"} <= set(fields):
+                group, count = fields.index("指定区分"), fields.index("件数")
+                start = i
+        elif (max(group, count) < len(row) and TOTAL_NAMES.fullmatch(normalize(row[group]))
+              and normalize(row[count]).isdigit()):
+            result.update(range(start, i + 1))
+            start = None
+    return result
 
 
 def _capacity_column(header: list[str], body: list[list[str]], aliases: dict[str, str], index: int) -> int:
@@ -230,7 +263,7 @@ def _continue_names(records: list[dict], row_name: str) -> set[tuple]:
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
           publisher: str, modified: str, today: date, *, inspect_inventory=None) -> Result:
     names = [c["name"] for c in columns]
-    header_at = find_header(rows, columns, aliases if item.get("id") == "open_data_list" else None)
+    header_at = find_header(rows, columns, aliases, item=item)
     header = rows[header_at] if rows else []
     found = map_columns(header, columns, aliases)
     stale = (
@@ -239,19 +272,19 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         else []
     )
     required = [c["name"] for c in columns if c["requirement"] == "必須"]
-    present = [n for n in required if n in found]
-    # A file in another layout altogether gets one label instead of one per column
-    if len(present) * 2 < len(required):
-        return Result([Issue("other_format", count=len(required), original=str(len(present)))] + stale,
-                      names, [])
     body = [r for r in rows[header_at + 1:] if any(v.strip() for v in r)]
     if header[:1] == ["#property"]:
         # LinkData spreadsheets put the RDF schema immediately below the column names.
         body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
+    extra = _alternatives(item, _heading_targets(columns, aliases, item), header, found, body)
+    present = [n for n in required if n in found or n in extra]
+    # A file in another layout altogether gets one label instead of one per column
+    if len(present) * 2 < len(required):
+        return Result([Issue("other_format", count=len(required), original=str(len(present)))] + stale,
+                      names, [])
     records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
 
-    extra = _alternatives(item, names, header, found, body)
-    supplemental = _supplement(records, body, extra, header, found)
+    supplemental, supplemented = _supplement(records, body, extra, header, found)
     row_name = item["row_name"]
     # Reviewed layouts that write a further venue below its event, leaving the name empty.
     # Dates and times stay empty: the file does not say they are the same at each venue.
@@ -271,8 +304,10 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
             j < len(body[i]) and normalize(body[i][j]) == heading for j, heading in headings
         ))
     if item.get("id") == "cultural_property" and row_name in present:
+        separators.update(_summary_rows(body, found))
         # Keep unnamed records with other identifying details, such as coordinates.
         identifying = (row_name, "名称_通称", "名称_カナ", "名称_英語", "ID", "場所名称", "緯度", "経度",
+                       "所在地_連結表記", "所在地_町字", "所在地_番地以下",
                        "員数（数）", "員数（単位）", "概要", "説明")
         separators.update(i for i in indices if not any(records[i].get(n, "").strip() for n in identifying))
     if separators:
@@ -311,7 +346,9 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if empty:
         issues.append(Issue("empty_facility_row", count=empty, fixed=True))
     kept = [records[i] for i in indices]
-    unique = list({tuple(r.items()): r for r in kept}.values())
+    # Deduplicate on the data alone. Any contributing row may have supplied the correction.
+    supplemented_keys = {tuple(records[i].values()) for i in indices if i in supplemented}
+    unique = list({tuple(r.values()): r for r in kept}.values())
     if len(unique) < len(kept):
         issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
 
@@ -326,7 +363,11 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if continued:
         issues.append(Issue("continued_row", column=row_name, count=len(continued), fixed=True))
 
-    fixed = [dict(r, _fixes=["continued_row"] if tuple(r.items()) in continued else []) for r in unique]
+    fixed = [dict(r, _fixes=[*(["continued_row"] if tuple(r.items()) in continued else []),
+                            *(["supplemented_column"] if tuple(r.values()) in supplemented_keys else [])])
+             for r in unique]
+    if supplemented_keys:
+        issues.append(Issue("supplemented_column", count=len(supplemented_keys), fixed=True))
 
     # The definition's rules for each value (shacl/), on columns the other labels do not already cover
     checked = [c for c in columns if c["name"] in found and "全国地方公共団体コード" not in c["name"]
