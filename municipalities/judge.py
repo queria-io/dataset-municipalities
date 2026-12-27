@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
-from municipalities import shacl
+from municipalities import ownership, shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
@@ -97,12 +97,20 @@ def valid_lg_code(value: str) -> bool:
     return bool(re.fullmatch(r"\d{6}", value)) and check_digit(value[:5]) == value
 
 
-def _fix_lg_code(value: str, publisher: str) -> str:
+def _fix_lg_code(value: str, publisher: str, *, location: bool, city: str = "", prefecture: str = "") -> str:
     v = unicodedata.normalize("NFKC", value).strip()
-    if v == "" or (publisher and not valid_lg_code(v)):
+    if not location and publisher and not valid_lg_code(v):
         return publisher
-    if re.fullmatch(r"\d{5}", v):
-        return check_digit(v)
+    if location and re.fullmatch(r"[0-9]{5}", v):
+        # A spreadsheet may have lost a leading zero, or the file may omit the check digit.
+        codes = ownership.code_candidates(v)
+        if len(codes) > 1:
+            codes = {code for code in codes if code[:2] == publisher[:2]}
+        # Do not confirm a code contradicted by an explicit municipality in the source.
+        places = ownership.name_codes(city, prefecture)
+        if len(codes) != 1 or (places and codes.isdisjoint(places)):
+            return value
+        return next(iter(codes))
     return v
 
 
@@ -259,17 +267,20 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         if empty:
             issues.append(Issue("empty_code", column=col, count=empty,
                                 fixed=col == "全国地方公共団体コード"))
-        bad = [r for r in fixed if r[col].strip() and not valid_lg_code(r[col].strip())]
-        if bad:
-            issues.append(Issue("invalid_lg_code", column=col, count=len(bad),
-                                fixed=col == "全国地方公共団体コード"))
-        fill = publisher if col == "全国地方公共団体コード" else ""
+        location = col == "所在地_全国地方公共団体コード"
+        invalid = Counter()
         for r in fixed:
             old = r[col].strip()
-            new = _fix_lg_code(r[col], fill) if (old or fill) else r[col]
+            if not old and location:
+                continue
+            new = _fix_lg_code(r[col], publisher, location=location,
+                               city=r.get("所在地_市区町村", ""), prefecture=r.get("所在地_都道府県", ""))
+            if old and not valid_lg_code(old):
+                invalid[valid_lg_code(new)] += 1
             if new != r[col]:
                 r["_fixes"].append("invalid_lg_code" if old else "empty_code")
                 r[col] = new
+        issues += [Issue("invalid_lg_code", column=col, count=n, fixed=ok) for ok, n in invalid.items()]
 
     for col in [c for c in item["identifiers"] if c in ("緯度", "経度") and c in found]:
         empty = sum(r[col].strip() == "" for r in fixed)

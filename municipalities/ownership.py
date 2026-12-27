@@ -39,7 +39,7 @@ def name_codes(name: str, prefecture: str = "") -> frozenset[str]:
 
 
 @functools.lru_cache(maxsize=4096)
-def _codes(value: str) -> frozenset[str]:
+def code_candidates(value: str) -> frozenset[str]:
     """Five digits can mean a missing check digit or a lost initial zero."""
     value = judge.normalize(value).removesuffix(".0")
     if not re.fullmatch("[0-9]{4,6}", value):
@@ -119,7 +119,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
 
         # The publisher's own code settles the row, even when the name column holds a slip
         # or the place of the facility.
-        ids = without_sample(_codes(first(identifiers)))
+        ids = without_sample(code_candidates(first(identifiers)))
         if ids == {code}:
             return True
         # Prefer the publisher's explicit name even if its published code needs
@@ -136,7 +136,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return False
         if names:
             return None
-        places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
+        places = _municipalities(name_codes(first(locations), pref) or code_candidates(first(location_ids)))
         if places and code not in places:
             return False
         # A town name that other prefectures also have does not say whose row it is
