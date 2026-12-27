@@ -199,15 +199,15 @@ def test_legacy_inventory_keeps_dataset_fields_without_inventing_file_metadata()
     assert inventory(header + ["ファイル_タイトル", "ファイル_最終更新日"], row + ["施設.csv", ""]).rows
 
 
-def test_duplicate_requires_every_source_cell_to_match():
+def test_duplicate_ignores_unmapped_columns():
     result = run([
         ["名称", "所在地_連結表記", "区分"],
         ["体育館", "○○市", "屋内"],
         ["体育館", "○○市", "屋外"],
         ["体育館", "○○市", "屋内"],
     ])
-    assert len(result.rows) == 2
-    assert [i.count for i in result.issues if i.label == "duplicate_row"] == [1]
+    assert len(result.rows) == 1
+    assert [i.count for i in result.issues if i.label == "duplicate_row"] == [2]
 
 
 def test_skip_subheaders_only_when_all_required_facility_fields_are_blank():
@@ -259,3 +259,19 @@ def test_evacuation_capacity_prefers_the_site_to_the_shelter_and_respects_exact_
         rows[1][-1] = missing
         result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
         assert result.rows[0]["想定収容人数"] == "300"
+
+
+def test_capacity_column_ignores_totals_examples_and_empty_facility_rows():
+    from scripts.build_city import load_items
+
+    item = next(i for i in load_items() if i["id"] == "evacuation_space")
+    for excluded in (["合計", "", "100"], ["○○学校", "○○市", "50"], ["", "", "内訳"]):
+        rows = [
+            ["名称", "住所", "想定収容人数", "収容人数"],
+            excluded,
+            ["体育館", "○○市", "", "395"],
+            ["体育館", "○○市", "", "319"],
+        ]
+        result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
+        assert [r["想定収容人数"] for r in result.rows] == ["395", "319"]
+        assert any(i.column == "想定収容人数" and i.original == "収容人数" for i in result.issues)
