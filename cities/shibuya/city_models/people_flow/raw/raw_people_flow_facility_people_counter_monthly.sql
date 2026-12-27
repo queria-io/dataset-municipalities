@@ -18,11 +18,10 @@ from read_json(
         '最大滞留人数': 'VARCHAR',
         '最大滞留時刻': 'VARCHAR',
         '施設コード': 'VARCHAR',
-        'ObjectId': 'VARCHAR',
+        'ObjectId': 'BIGINT',
         '入館': 'BIGINT',
         '退館': 'BIGINT',
         '滞留': 'BIGINT',
-        'ObjectId2': 'BIGINT',
         '_arcgis_item': 'VARCHAR'
     }
 )
