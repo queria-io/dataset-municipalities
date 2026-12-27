@@ -1,9 +1,8 @@
 """東京の労働力 年平均の第8表から男女 × 年 × 雇用形態 × 年齢階級の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_by_employment_type import (
     _is_employment_type_table,
     _parse,
@@ -96,7 +95,7 @@ def test_parse_rejects_unknown_employment_type():
 
 
 def test_is_employment_type_table_reads_title_row():
-    assert _is_employment_type_table(list(csv.reader(_CSV_TYPE_IN_ROW.splitlines())))
-    assert _is_employment_type_table(list(csv.reader(_CSV_TYPE_IN_COLUMN.splitlines())))
+    assert _is_employment_type_table(csv_rows(_CSV_TYPE_IN_ROW))
+    assert _is_employment_type_table(csv_rows(_CSV_TYPE_IN_COLUMN))
     other = "年平均\n第８表　従業上の地位別就業者数\n"
-    assert not _is_employment_type_table(list(csv.reader(other.splitlines())))
+    assert not _is_employment_type_table(csv_rows(other))

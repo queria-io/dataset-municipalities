@@ -1,9 +1,8 @@
 """東京の労働力 年平均の第1表から区分 × 男女の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force import _annual_pages, _parse, _table_name
 
 _HEADER = (
@@ -64,7 +63,7 @@ def test_parse_rejects_unknown_header():
 
 
 def test_table_name_reads_title_row():
-    rows = list(csv.reader(_CSV.splitlines()))
+    rows = csv_rows(_CSV)
     assert _table_name(rows) == "第1表"
 
 

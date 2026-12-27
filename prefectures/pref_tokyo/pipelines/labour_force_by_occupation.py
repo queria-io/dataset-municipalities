@@ -19,7 +19,6 @@ CSV は 1行 = 男女 × 年（「実数／男女計／令和７年」など）�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -27,6 +26,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_force import INDEX_URL
 from pipelines.labour_force_unemployment_rate import (
     _annual_pages,
@@ -69,7 +69,7 @@ def _parse(text: str, report_year: int) -> list[dict]:
 
     職業は見出しを NFKC で正規化して「（千人）」を外したもの、値は原典の文字列のまま。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -131,7 +131,7 @@ def download_labour_force_by_occupation(dest_dir: str) -> None:
             raise RuntimeError(f"第6表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_occupation_table(list(csv.reader(text.splitlines()))):
+        if not _is_occupation_table(csv_rows(text)):
             raise RuntimeError(f"{url} は第6表（主な職業別就業者数）ではありません")
         parsed = _parse(text, report_year)
         if not parsed:

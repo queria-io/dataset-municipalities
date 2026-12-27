@@ -1,9 +1,8 @@
 """東京の労働力 年平均の第3表から区分 × 年 × 年齢階級の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_by_age import _parse, _title_sex
 
 _CSV = """区分・年平均,西暦(年),実数／総数（千人、％）,実数／15～24歳（千人、％）,対前年増減数／総数（千人、ポイント）,対前年増減数／15～24歳（千人、ポイント）,対前年増減率／総数（％）,対前年増減率／15～24歳（％）
@@ -65,8 +64,8 @@ def test_parse_rejects_unknown_header():
 
 
 def test_title_sex_reads_title_row():
-    assert _title_sex(list(csv.reader(_CSV.splitlines()))) == "男女計"
-    assert _title_sex(list(csv.reader(_CSV_MALE_NO_WESTERN_YEAR.splitlines()))) == "男"
+    assert _title_sex(csv_rows(_CSV)) == "男女計"
+    assert _title_sex(csv_rows(_CSV_MALE_NO_WESTERN_YEAR)) == "男"
 
 
 def test_title_sex_accepts_older_title():

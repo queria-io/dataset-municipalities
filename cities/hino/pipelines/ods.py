@@ -15,7 +15,6 @@ data/ods/source_files.ndjson に記録し、1ファイルの失敗で全体を�
 https://www.city.hino.lg.jp/opendata/
 """
 
-import csv
 import json
 import logging
 import re
@@ -28,6 +27,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import yaml
+
+from municipalities.read import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -218,7 +219,7 @@ def _read_csv(data: bytes, header_map: dict[str, str], identity_column: str | No
     理由を source_files.ndjson に記録して次の種別へ進めるようにするため。
     """
     text, encoding = _decode(data)
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     header_index = _find_header(rows, header_map)
     if header_index is None:
         return None, [], encoding

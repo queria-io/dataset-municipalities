@@ -18,7 +18,6 @@ CSV は 1行 = 四半期（「完全失業率／令和７年４～６月」な�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -26,6 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from pipelines.labour_force import INDEX_URL
 from pipelines.labour_force_quarterly import _quarter_pages
@@ -77,7 +77,7 @@ def _parse(text: str, report_year: int, report_quarter: int) -> list[dict]:
 
     値は原典の文字列のまま（「…」は該当なし）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [_normalize(h) for h in rows[0]]
@@ -133,7 +133,7 @@ def download_labour_force_unemployment_rate_quarterly(dest_dir: str) -> None:
             raise RuntimeError(f"参考表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_reference_table(list(csv.reader(text.splitlines()))):
+        if not _is_reference_table(csv_rows(text)):
             raise RuntimeError(f"{url} は参考表ではありません")
         parsed = _parse(text, report_year, report_quarter)
         if not parsed:

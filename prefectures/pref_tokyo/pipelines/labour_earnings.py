@@ -13,7 +13,6 @@
 https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -23,6 +22,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+
+from municipalities.read import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -117,7 +118,7 @@ def _parse(
     （「×」は秘匿、「－」は該当なし）。調査産業計だけの表（第3表など）は産業の列が無く、
     industry を出力しない。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -181,7 +182,7 @@ def download_annual_tables(
         for position, expected in tables:
             url = urljoin(page_url, links[position])
             text = _fetch(url)
-            table = _table_name(list(csv.reader(text.splitlines())))
+            table = _table_name(csv_rows(text))
             if table != expected:
                 raise RuntimeError(f"{url} は {expected} ではありません（{table}）")
             parsed = parse(text, report_year, header, value_keys)

@@ -17,7 +17,6 @@ CSV は 1行 = 区分（「〔就業状態〕／労働力人口／就業者数�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -25,6 +24,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import _fetch, _normalize
 
 logger = logging.getLogger("pipelines")
@@ -91,7 +91,7 @@ def _parse(
     表末尾の空行・表題・注記の行は値の列が空なので落ちる。値は原典の文字列のまま
     （「…」は該当なし、「-」は前年が無い区分）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     _check_header([h.strip() for h in rows[0]], value_headers)
@@ -134,7 +134,7 @@ def download_labour_force(dest_dir: str) -> None:
             raise RuntimeError(f"CSV のリンクを見つけられません: {page_url}")
         url = urljoin(page_url, links[0])
         text = _fetch(url)
-        table = _table_name(list(csv.reader(text.splitlines())))
+        table = _table_name(csv_rows(text))
         if table != _TABLE:
             raise RuntimeError(f"{url} は {_TABLE} ではありません（{table}）")
         parsed = _parse(text, year)
