@@ -14,7 +14,6 @@
 https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -24,6 +23,8 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
+
+from municipalities.read import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -131,7 +132,7 @@ def _parse(text: str, year: int, url: str) -> list[dict]:
     表末尾には空行と注記行（表題・表番号・階層の凡例）が続くため、地域コードが
     5桁の数字である行だけを取り込む。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError(f"{year}: 空のファイルです")
 
@@ -179,7 +180,8 @@ def download_town_population(dest_dir: str) -> None:
         path = csv_dir / f"{year}.csv"
         url_path = csv_dir / f"{year}.url"
         if path.exists() and url_path.exists() and year < refresh_from:
-            text = path.read_text(encoding="utf-8")
+            with path.open(encoding="utf-8", newline="") as f:
+                text = f.read()
             url = url_path.read_text(encoding="utf-8").strip()
             status = "cached"
         else:

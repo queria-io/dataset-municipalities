@@ -17,7 +17,6 @@ CSV のヘッダーは 2012年9月分を境に 2 種類ある（外国人住民�
 https://catalog.data.metro.tokyo.lg.jp/
 """
 
-import csv
 import json
 import logging
 import re
@@ -26,6 +25,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
+from municipalities.read import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -163,7 +164,7 @@ def _parse(text: str, year_month: str) -> tuple[list[dict], list[str]]:
     表末尾には空行と注記行（表題・地域階層の凡例）が続くため、地域コードが
     5桁の数字である行だけを取り込む。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError(f"{year_month}: 空のファイルです")
 
@@ -217,7 +218,8 @@ def download_resident_population(
         path = csv_dir / f"{year}{month:02d}.csv"
 
         if path.exists() and (year, month) < refresh_from:
-            text = path.read_text(encoding="utf-8")
+            with path.open(encoding="utf-8", newline="") as f:
+                text = f.read()
             status = "cached"
         else:
             time.sleep(REQUEST_INTERVAL)
@@ -241,7 +243,8 @@ def download_resident_population(
                     )
                     continue
                 logger.warning(f"  {year_month}: HTTP {e.code}, using cached file")
-                text = path.read_text(encoding="utf-8")
+                with path.open(encoding="utf-8", newline="") as f:
+                    text = f.read()
                 status = "cached"
             else:
                 text = _decode(data)

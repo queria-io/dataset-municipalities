@@ -11,13 +11,14 @@ CSV は 1行 = 国籍・地域 × 地域、列 = 年（和暦）の横持ち。�
 https://catalog.data.metro.tokyo.lg.jp/
 """
 
-import csv
 import json
 import logging
 import re
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+from municipalities.read import csv_rows
 
 logger = logging.getLogger("pipelines")
 
@@ -51,7 +52,7 @@ def _parse(text: str) -> list[dict]:
     表末尾には表題・注記・地域階層の凡例が続くため、地域コードが5桁の数字である
     行だけを取り込む。値は原典の文字列のまま（桁区切りのカンマを含むことがある）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
 

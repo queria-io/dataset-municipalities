@@ -170,6 +170,11 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
+def csv_rows(text: str, *, quotechar: str = '"', delimiter: str = ",") -> list[list[str]]:
+    """Let the CSV reader find record boundaries and keep line breaks inside quoted fields."""
+    return list(csv.reader(io.StringIO(text, newline=""), quotechar=quotechar, delimiter=delimiter))
+
+
 def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
          html_header: list[str] | None = None, delimiter: str = ",") -> Table:
     if format == "HTML":
@@ -182,4 +187,4 @@ def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
     if format in ("XLS", "XLSX"):
         return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
-    return Table([row for row in csv.reader(io.StringIO(text, newline=""), quotechar=quotechar, delimiter=delimiter)], encoding)
+    return Table(csv_rows(text, quotechar=quotechar, delimiter=delimiter), encoding)

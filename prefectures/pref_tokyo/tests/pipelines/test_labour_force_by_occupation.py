@@ -1,9 +1,8 @@
 """東京の労働力 年平均の第6表から男女 × 年 × 職業の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_by_occupation import _is_occupation_table, _parse
 
 _HEADER = (
@@ -73,7 +72,7 @@ def test_parse_rejects_unknown_header():
 
 
 def test_is_occupation_table_reads_title_row():
-    assert _is_occupation_table(list(csv.reader(_CSV.splitlines())))
+    assert _is_occupation_table(csv_rows(_CSV))
     # 2011年までの表の 0600.csv は別の表
     other = "年平均\n第６表　企業の従業者規模別雇用者数\n"
-    assert not _is_occupation_table(list(csv.reader(other.splitlines())))
+    assert not _is_occupation_table(csv_rows(other))

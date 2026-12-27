@@ -19,6 +19,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from municipalities.read import csv_rows
+
 logger = logging.getLogger("pipelines")
 
 # 一覧を公開している組織（CKAN の organization name）とデータセットの系列
@@ -131,7 +133,7 @@ def download_childcare(
 
             text = data.decode("cp932")
             path.write_text(text, encoding="utf-8")
-            rows = len(text.strip().splitlines()) - 1
+            rows = len(csv_rows(text)) - 1
             logger.info(f"  {filename}: {rows} rows downloaded")
 
         entries.append(

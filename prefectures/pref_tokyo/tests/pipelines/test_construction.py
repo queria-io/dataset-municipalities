@@ -45,3 +45,19 @@ def test_addresses_of():
     assert addresses_of(rows) == [
         {"_org_code": "t000014", "_org_title": "東京都建設局", "address": "中央区八重洲１丁目"}
     ]
+
+
+@pytest.mark.parametrize("separator", ["\n", "\r\n", "\r", "\u2028", "\x1c", "\x85"])
+def test_parse_preserves_quoted_line_breaks(separator):
+    text = f'道路名,方向\r\n"道路{separator}本線",外\r\n支線,内\r\n'
+    assert parse(text, {"道路名": "road_name", "方向": "direction"}) == [
+        {"line_number": "2", "road_name": f"道路{separator}本線", "direction": "外"},
+        {"line_number": "3", "road_name": "支線", "direction": "内"},
+    ]
+
+
+def test_parse_keeps_unicode_separators_in_unquoted_fields():
+    text = "道路名,方向\r\n道路\u2028本線\x1c区間\x85南,外\r\n"
+    assert parse(text, {"道路名": "road_name", "方向": "direction"}) == [
+        {"line_number": "2", "road_name": "道路\u2028本線\x1c区間\x85南", "direction": "外"}
+    ]

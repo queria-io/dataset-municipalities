@@ -12,8 +12,7 @@
 https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm
 """
 
-import csv
-
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import _normalize, download_annual_tables
 
 # 年報のページに並ぶ CSV の (並び位置, 表番号)。7個目が第5表
@@ -62,7 +61,7 @@ def _parse(
     表末尾の空行・表題の行は産業の列が空なので落ちる。値は原典の文字列のまま
     （「×」は秘匿、「－」は該当なし）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]

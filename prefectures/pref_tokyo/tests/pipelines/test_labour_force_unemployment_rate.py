@@ -1,9 +1,8 @@
 """東京の労働力 年平均の参考表から年 × 地域 × 男女の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_unemployment_rate import (
     _is_reference_table,
     _parse,
@@ -97,5 +96,5 @@ def test_year_from_era(label, year):
 
 
 def test_is_reference_table():
-    assert _is_reference_table(list(csv.reader(_CSV.splitlines())))
+    assert _is_reference_table(csv_rows(_CSV))
     assert not _is_reference_table([["第4表　主な産業別就業者数"]])

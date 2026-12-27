@@ -1,9 +1,8 @@
 """東京の労働力 四半期平均の第3表から男女 × 四半期 × 区分の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_status_quarterly import (
     _csv_url,
     _parse,
@@ -127,8 +126,8 @@ def test_parse_rejects_row_with_wrong_column_count():
 
 
 def test_title_is_table3():
-    assert _title_is_table3(list(csv.reader(_CSV.splitlines())))
-    assert not _title_is_table3(list(csv.reader(["第２表　主な就業状態、男女別15歳以上人口,,"])))
+    assert _title_is_table3(csv_rows(_CSV))
+    assert not _title_is_table3(csv_rows("第２表　主な就業状態、男女別15歳以上人口,,"))
 
 
 def test_csv_url_dedupes_repeated_links():

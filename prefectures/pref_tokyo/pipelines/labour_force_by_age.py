@@ -20,7 +20,6 @@ CSV は 1行 = 区分 × 年（「労働力人口／平成27年」など）、�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -28,6 +27,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_force import INDEX_URL
 from pipelines.labour_force_unemployment_rate import (
     _annual_pages,
@@ -76,7 +76,7 @@ def _parse(text: str, report_year: int, sex: str) -> list[dict]:
 
     年齢階級は原典の見出しのまま、値は原典の文字列のまま。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -138,7 +138,7 @@ def download_labour_force_by_age(dest_dir: str) -> None:
                 )
             url = urljoin(page_url, links[0])
             text = _get(url)
-            title_sex = _title_sex(list(csv.reader(text.splitlines())))
+            title_sex = _title_sex(csv_rows(text))
             if title_sex != sex:
                 raise RuntimeError(
                     f"{url} は第3表（{sex}）ではありません（{title_sex}）"
