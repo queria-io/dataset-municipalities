@@ -90,13 +90,19 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     """
     if not rows or registry.is_prefecture(code):
         return [] if require_match else rows
-    fields = {judge.header_key(h): i for i, h in enumerate(rows[header_at])}
+    fields = {judge.normalize(h): i for i, h in enumerate(rows[header_at])}
     for old, new in aliases.items():
-        if judge.header_key(old) in fields:
-            fields.setdefault(judge.header_key(new), fields[judge.header_key(old)])
+        if judge.normalize(old) in fields:
+            fields.setdefault(new, fields[judge.normalize(old)])
+    # A heading with other punctuation or form instructions counts only without an exact one.
+    variants = {judge.header_key(h): i for i, h in enumerate(rows[header_at])}
+    for old, new in aliases.items():
+        if judge.header_key(old) in variants:
+            variants.setdefault(judge.header_key(new), variants[judge.header_key(old)])
 
     def indices(*names):
-        return [fields[k] for n in names if (k := judge.header_key(n)) in fields]
+        found = [fields.get(n, variants.get(judge.header_key(n))) for n in names]
+        return [i for i in found if i is not None]
 
     publishers = indices("地方公共団体名", "情報の管理主体_地方公共団体名")
     identifiers = indices("全国地方公共団体コード", "情報の管理主体_全国地方公共団体コード",

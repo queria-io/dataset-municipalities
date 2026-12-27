@@ -383,3 +383,16 @@ def test_building_numbers_are_compared_regardless_of_notes(definitions):
                      ["名称", "住所", "棟名称", "施設番号", "備考"],
                      ["会館", "○○市", "東", "1", "旧館"], ["会館", "○○市", "西", "2", "新館"])
     assert [r["ID"] for r in rows] == ["", ""]
+
+
+def test_misspelled_longitude_is_not_guessed_among_repeated_coordinates(definitions):
+    row = read_rows(definitions, "public_facility", ["名称", "住所", "緯度（必須）", "軽度", "緯度", "軽度"],
+                    ["会館", "○○市", "35", "139", "36", "140"])[0]
+    assert (row["緯度"], row["経度"]) != ("36", "139")
+
+
+def test_building_numbers_stay_with_facilities_of_other_municipalities(definitions):
+    rows = read_rows(definitions, "public_facility",
+                     ["名称", "所在地_連結表記", "所在地_市区町村", "所在地_町字", "棟名称", "施設番号"],
+                     ["会館", "", "甲市", "中央", "東", "1"], ["会館", "", "乙市", "中央", "西", "2"])
+    assert [r["ID"] for r in rows] == ["1", "2"]

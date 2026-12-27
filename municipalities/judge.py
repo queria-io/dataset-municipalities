@@ -106,7 +106,8 @@ def _alternatives(item: dict, aliases: dict[str, str], targets: dict[str, str], 
     first = {h: i for i, h in reversed(list(enumerate(headings)))}
     defined = set(targets.values())
     legacy = {header_key(k): v for k, v in aliases.items() if v in PAIRED_COLUMNS and v in defined}
-    if "緯度" in first and "経度" not in found and targets.get("軽度") == "経度" and "軽度" in first:
+    if ("経度" not in found and targets.get("軽度") == "経度"
+            and headings.count("緯度") == headings.count("軽度") == 1):
         found["経度"] = first["軽度"]  # A misspelling of 経度 beside 緯度
     for pair in PAIRS:
         left, right = pair
@@ -284,7 +285,8 @@ def _supplement(records: list[dict], body: list[list[str]], extra: dict[str, lis
                 supplemented.add(index)
     if building_numbers:
         groups = {}
-        place = ("名称", "所在地_連結表記", "所在地_町字", "所在地_番地以下")
+        place = ("名称", "所在地_連結表記", "所在地_全国地方公共団体コード", "所在地_都道府県",
+                 "所在地_市区町村", "所在地_町字", "所在地_番地以下")
         for i, record in enumerate(records):
             # Buildings of one facility can differ in their phone number or notes.
             key = tuple(normalize(record.get(n, "")) for n in place)
