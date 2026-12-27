@@ -16,6 +16,7 @@ TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|�
 # The masks of the sample rows the definitions come with (○○公民館)
 MASK = re.compile(r"[○〇]{2}")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
+GROUPED_NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
 CAPACITY = "想定収容人数"
@@ -260,6 +261,22 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
                 and MASK.search(r.get("所在地_連結表記", ""))]
     indices = [i for i, r in enumerate(records) if r not in totals and r not in examples]
+    # Page headings can differ outside the required columns. Count them and
+    # section/continuation rows before identical records are collapsed.
+    required_headers = {found[n] for n in present}
+    separators = set()
+    if len(required_headers) >= 2:
+        headings = [(j, normalize(header[j])) for j in required_headers]
+        separators.update(i for i in indices if all(
+            j < len(body[i]) and normalize(body[i][j]) == heading for j, heading in headings
+        ))
+    if item.get("id") == "cultural_property" and row_name in present:
+        # Keep unnamed records with other identifying details, such as coordinates.
+        identifying = (row_name, "名称_通称", "名称_カナ", "名称_英語", "ID", "場所名称", "緯度", "経度",
+                       "員数（数）", "員数（単位）", "概要", "説明")
+        separators.update(i for i in indices if not any(records[i].get(n, "").strip() for n in identifying))
+    if separators:
+        indices = [i for i in indices if i not in separators]
     empty = 0
     if row_name.endswith("名称") and row_name in present and {"所在地_連結表記", "連結表記"}.intersection(present):
         fields = present + [n for n in ("名称_通称", "施設通称") if n in found]
@@ -289,6 +306,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
     if examples:
         issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
+    if separators:
+        issues.append(Issue("separator_row", count=len(separators), fixed=True))
     if empty:
         issues.append(Issue("empty_facility_row", count=empty, fixed=True))
     kept = [records[i] for i in indices]
@@ -382,7 +401,7 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
                 r["_fixes"].append("date_format")
 
     for col in [c["name"] for c in columns if c["format"].startswith("数値") and c["name"] in found]:
-        commas = [r for r in fixed if "," in r[col] and NUMBER.match(r[col].replace(",", "").strip())]
+        commas = [r for r in fixed if GROUPED_NUMBER.fullmatch(r[col].strip())]
         if commas:
             issues.append(Issue("number_format", column=col, count=len(commas), fixed=True))
         for r in commas:
