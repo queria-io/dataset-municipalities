@@ -48,3 +48,14 @@ def test_an_incomplete_snapshot_is_refused(con, monkeypatch):
 def test_no_published_table_is_refused(con):
     with pytest.raises(ValueError, match="no publisher"):
         build_theme.scoped_queries(con, ITEM, TARGETS)
+
+
+def test_a_municipality_registered_with_two_files_is_read_once(con, monkeypatch):
+    publish(con, monkeypatch, "tsukuba", "082201", 10)
+    item = ITEM | {"sources": [{"lg_code": "082201"}, {"lg_code": "082201"}]}
+    assert build_theme.scoped_queries(con, item, TARGETS) == ["SELECT * FROM tsukuba.ods.town_population"]
+
+
+def test_the_item_of_a_national_dataset_is_found_past_one_without_a_dataset():
+    # land_number_crosswalk is only in the municipalities' datasets
+    assert build_theme.theme_item("municipal_roadside_land_value")["id"] == "roadside_land_value"

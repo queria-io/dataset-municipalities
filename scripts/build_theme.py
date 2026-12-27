@@ -152,8 +152,8 @@ def scoped_queries(con, item, targets) -> list[str]:
     table = registry.table(item)
     by_code = {target["lg_code"]: target["dataset"] for target in targets}
     queries = []
-    for source in item["sources"]:
-        code = source["lg_code"]
+    # A municipality with several files is registered once for each
+    for code in dict.fromkeys(source["lg_code"] for source in item["sources"]):
         dataset = by_code[code]
         if not attach(con, dataset):
             raise ValueError(f"{dataset}: cannot read {table}")
@@ -258,9 +258,13 @@ def verify_national_keys(con, union: str, item_id: str) -> None:
         raise ValueError(f"{item_id}: {blank} blank national keys, {duplicate} duplicate national keys")
 
 
+def theme_item(theme: str) -> dict:
+    """The item of a national dataset. An item kept only in the municipalities' datasets names none."""
+    return next(i for i in registry.items() if i.get("dataset") == theme)
+
+
 def main() -> None:
-    theme = Path.cwd().name
-    item = next(i for i in registry.items() if i["dataset"] == theme)
+    item = theme_item(Path.cwd().name)
     BUILD.mkdir(exist_ok=True)
     con = duckdb.connect()
     con.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs; INSTALL sqlite; LOAD sqlite")
