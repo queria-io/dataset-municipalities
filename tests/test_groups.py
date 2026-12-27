@@ -152,3 +152,12 @@ def test_cities_with_a_file_registered_from_a_local_catalog():
     - {lg_code: '131016', page_url: https://a.example/datasets/3, url: https://b.example/3.csv}
 '''
     assert groups.registered_from({"https://a.example"}, items) == {"112186", "122319"}
+
+
+def test_a_manual_run_builds_only_the_national_datasets_asked_for():
+    import os
+
+    out = dict(line.split("=", 1) for line in subprocess.run(
+        [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True,
+        env=os.environ | {"DIRECTORIES": "themes/municipal_aed"}).stdout.splitlines())
+    assert json.loads(out["themes"]) == ["themes/municipal_aed"]
