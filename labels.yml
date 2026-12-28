@@ -37,12 +37,6 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
-- code: continued_row
-  text: 上の行と同じ{column}が空欄になっている行があります（{count} 行）
-  fix: 会場ごとの行にも{column}を入れる
-  fixable: true
-  requirement: レコードの単位
-  effect: aligned
 - code: capacity_unknown
   text: 想定収容人数に「-」が入っています（{count} 件）
   fix: 人数が分からないときは空欄にする
@@ -53,6 +47,12 @@
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fix: 同じ内容の行を 1 行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: continued_row
+  text: 上の行と同じ{column}が空欄になっている行があります（{count} 行）
+  fix: 会場ごとの行にも{column}を入れる
   fixable: true
   requirement: レコードの単位
   effect: aligned
