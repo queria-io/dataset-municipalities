@@ -18,8 +18,9 @@ import re
 import subprocess
 import time
 import tempfile
+from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 
@@ -52,6 +53,7 @@ from municipalities import (
     read,
     readability,
     registry,
+    tky2jgd,
     town_population,
 )
 
@@ -250,6 +252,19 @@ def filter_source_rows(rows: list[list[str]], rule: dict) -> list[list[str]]:
     return [rows[0], *selected]
 
 
+def combine_files(parts: list[tuple[str, judge.Result]]) -> judge.Result:
+    """One result for an item its publisher splits into several files. The same issue is counted once,
+    over all of them. A file without rows would silently drop part of the item, so it fails."""
+    if empty := [url for url, result in parts if not result.rows]:
+        raise ValueError(f"No standard rows in part of the item: {', '.join(empty)}")
+    counts = Counter()
+    for _, result in parts:
+        for issue in result.issues:
+            counts[replace(issue, count=0)] += issue.count
+    return judge.Result([replace(issue, count=count) for issue, count in counts.items()], parts[0][1].header,
+                        [row | {"_source_url": url} for url, result in parts for row in result.rows])
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -395,7 +410,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -421,8 +436,23 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         files[item["id"]] = ReadFile(source.format, data, rows)
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
+    if entry.get("continued_names"):
+        item = item | {"continued_names": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
+    if urls := entry.get("additional_urls"):
+        parts = [(source.url, result)]
+        for url in urls:
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            parts.append((url, judge.judge(item, item["columns"], aliases, read.read(data, source.format).rows,
+                                           m["lg_code"], source.modified, today)))
+        result = combine_files(parts)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
+        result = judge.Result(result.issues + issues, result.header, converted)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
     if "delimiter" in entry and not result.rows:

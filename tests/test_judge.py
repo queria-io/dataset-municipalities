@@ -96,6 +96,26 @@ def test_stale_does_not_lower_the_stage():
     assert judge.stage(True, result.issues, LABELS) == 3
 
 
+def test_a_further_venue_takes_the_name_of_the_event_above_it():
+    item = {"row_name": "名称", "identifiers": []}
+    rows = [
+        ["名称", "所在地_連結表記", "収容人数"],
+        ["催し", "○○市中央1", "10"],
+        ["", "○○市中央2", ""],
+        ["", "", ""],
+        ["別の催し", "○○市中央3", "30"],
+    ]
+    args = COLUMNS, {}, rows, "252018", "", TODAY
+
+    result = judge.judge(item | {"continued_names": True}, *args)
+
+    assert [r["名称"] for r in result.rows] == ["催し", "催し", "別の催し"]
+    assert [r["収容人数"] for r in result.rows] == ["10", "", "30"]
+    assert [r["_fixes"] for r in result.rows] == [[], ["continued_row"], []]
+    assert [i.count for i in result.issues if i.label == "continued_row"] == [1]
+    assert [r["名称"] for r in judge.judge(item, *args).rows] == ["催し", "", "別の催し"]
+
+
 def test_another_layout_gets_one_label_and_no_rows():
     result = run([["校区", "0歳", "1歳"], ["A校区", "10", "12"]])
     assert labels(result) == ["other_format"]
