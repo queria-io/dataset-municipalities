@@ -31,6 +31,12 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: version_row
+  text: バージョンの行が含まれています（{count} 行）
+  fix: バージョンの行を消し、施設の行だけにする
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: empty_facility_row
   text: 施設の名称や所在地など、必須の列がすべて空欄の行があります（{count} 行）
   fix: 見出しや区切りの行を除き、施設の行には名称や所在地を記入する

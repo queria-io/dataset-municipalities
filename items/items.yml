@@ -9701,11 +9701,13 @@
   row_name: 名称
   identifiers: [全国地方公共団体コード, 緯度, 経度]
   aliases: {投票所_全国地方公共団体コード: 全国地方公共団体コード, 投票所_ID: ID, 投票所_名称: 名称, 場所名: 名称, 投票所_名称（カナ）: 名称_カナ, 名称（カナ）: 名称_カナ, 名称かな: 名称_カナ,
-    投票所_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 場所名(英語): 名称_英字, 投票所_説明: 説明, 説明(日本語): 説明, 所在地_連結表記: 連結表記, 住所: 連結表記, 所在地: 連結表記, 都道府県名: 都道府県,
+    投票所_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 場所名(英語): 名称_英字, 投票所_説明: 説明, 説明(日本語): 説明, 投票所_所在地: 連結表記, 所在地_連結表記: 連結表記, 住所: 連結表記, 所在地: 連結表記, 都道府県名: 都道府県,
     市区町村名: 市区町村, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書, 電話番号: 連絡先電話番号, 投票所_緯度: 緯度, 投票所_経度: 経度, 投票所_座標参照系: 座標参照系, 投票所_座標参照系コード: 座標参照系コード,
     投票所_投票所区分: 投票所区分, 投票所_投票区名: 投票区名}
   sources:
     - {"lg_code": "092088", "title": "投票所一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=47", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=511", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-03-04"}
+    - {"lg_code": "112259", "title": "【入間市】投票所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/1178", "url": "https://opendata.pref.saitama.lg.jp/resource_download/4856", "format": "CSV", "license": "pdl", "modified": "2026-03-31"}
+    - {"lg_code": "131032", "title": "投票所一覧", "page_url": "https://opendata.city.minato.tokyo.jp/dataset/touhyoujyo", "url": "https://opendata.city.minato.tokyo.jp/dataset/3567c49e-2807-43ce-9e2b-bba88f459480/resource/d9f59763-18b9-450a-86a3-a4b7b9044773/download/touhyoujyo.csv", "format": "CSV", "license": "cc-by", "modified": "2026-03-23", "aliases": {"投票所名": "名称", "投票所": "投票区名"}}
     - {"lg_code": "142182", "title": "投票所一覧", "page_url": "https://www.city.ayase.kanagawa.jp/gyoseijoho/johokokai_kojinjohohogo_gyoseifufukushinsa/opendata/10777.html", "url": "https://www.city.ayase.kanagawa.jp/material/files/group/8/touhyoujo.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"投票所名": "名称"}}
     - {"lg_code": "152048", "title": "投票所一覧", "page_url": "https://www.city.sanjo.niigata.jp/soshiki/somubu/dxsuishinka/service/4773.html", "url": "https://www.city.sanjo.niigata.jp/material/files/group/3/000114893.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "aliases": {"投票所": "名称", "No.": "ID"}}
     - {"lg_code": "152111", "title": "投票所一覧", "page_url": "https://www.city.mitsuke.niigata.jp/soshiki/2/1033.html", "url": "https://www.city.mitsuke.niigata.jp/uploaded/attachment/15005.xls", "format": "XLS", "license": "CC-BY-2.1-JP"}

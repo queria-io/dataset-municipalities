@@ -4,17 +4,20 @@ The judgement is made on the file as published. The fixed rows are a separate
 result: fixing never changes the stage the file is judged at.
 """
 
+import functools
 import re
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
-from municipalities import shacl
+from municipalities import registry, shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
 MASK = re.compile(r"[○〇]{2}")
+VERSION_NAME = re.compile(r"^(?:ver\.?\s*|v)\d+(?:[._-]\d+)*$|^バージョン\s*\d", re.IGNORECASE)
+LOCATION_COORDINATE_COLUMNS = ("所在地_連結表記", "連結表記", "緯度", "経度")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
@@ -97,9 +100,39 @@ def valid_lg_code(value: str) -> bool:
     return bool(re.fullmatch(r"\d{6}", value)) and check_digit(value[:5]) == value
 
 
+@functools.cache
+def _registered_codes() -> tuple[frozenset[str], dict[str, str]]:
+    names = frozenset(row["lg_code"] for row in registry.names())
+    wards = {row["lg_code"]: row["city_code"] for row in registry.wards()}
+    return names, wards
+
+
+def _known_lg_code(code: str, publisher: str) -> bool:
+    names, wards = _registered_codes()
+    if code in names:
+        return True
+    return code in wards and (not publisher or registry.is_prefecture(publisher) or wards[code] == publisher)
+
+
+def _valid_for_column(value: str, col: str, publisher: str) -> bool:
+    v = value.strip()
+    if not valid_lg_code(v):
+        return False
+    if col == "全国地方公共団体コード" and publisher:
+        return _known_lg_code(v, publisher)
+    return True
+
+
+def _is_version_row(record: dict[str, str], row_name: str) -> bool:
+    name = normalize(record.get(row_name, ""))
+    return bool(VERSION_NAME.match(name)) and not any(
+        record.get(col, "").strip() for col in LOCATION_COORDINATE_COLUMNS if col in record
+    )
+
+
 def _fix_lg_code(value: str, publisher: str) -> str:
     v = unicodedata.normalize("NFKC", value).strip()
-    if v == "" or (publisher and not valid_lg_code(v)):
+    if v == "" or (publisher and not (valid_lg_code(v) and _known_lg_code(v, publisher))):
         return publisher
     if re.fullmatch(r"\d{5}", v):
         return check_digit(v)
@@ -175,7 +208,9 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     # Both the name and the address: a real name alone may be masked (○○家住宅)
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
                 and MASK.search(r.get("所在地_連結表記", ""))]
-    indices = [i for i, r in enumerate(records) if r not in totals and r not in examples]
+    versions = [r for r in records if _is_version_row(r, row_name)]
+    indices = [i for i, r in enumerate(records)
+               if r not in totals and r not in examples and r not in versions]
     empty = 0
     if row_name.endswith("名称") and row_name in present and {"所在地_連結表記", "連結表記"}.intersection(present):
         fields = present + [n for n in ("名称_通称", "施設通称") if n in found]
@@ -204,6 +239,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
     if examples:
         issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
+    if versions:
+        issues.append(Issue("version_row", column=row_name, count=len(versions), fixed=True))
     if empty:
         issues.append(Issue("empty_facility_row", count=empty, fixed=True))
     kept = [records[i] for i in indices]
@@ -259,7 +296,7 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         if empty:
             issues.append(Issue("empty_code", column=col, count=empty,
                                 fixed=col == "全国地方公共団体コード"))
-        bad = [r for r in fixed if r[col].strip() and not valid_lg_code(r[col].strip())]
+        bad = [r for r in fixed if r[col].strip() and not _valid_for_column(r[col], col, publisher)]
         if bad:
             issues.append(Issue("invalid_lg_code", column=col, count=len(bad),
                                 fixed=col == "全国地方公共団体コード"))

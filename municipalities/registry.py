@@ -55,6 +55,10 @@ def names() -> list[dict]:
     return _read("names.csv")
 
 
+def wards() -> list[dict]:
+    return _read("wards.csv")
+
+
 def listed() -> list[dict]:
     """Municipalities that an item lists in items.yml, independently of catalog search.
     They are built with no catalog."""

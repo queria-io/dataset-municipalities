@@ -295,3 +295,52 @@ def test_capacity_column_ignores_totals_examples_and_empty_facility_rows():
         result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
         assert [r["想定収容人数"] for r in result.rows] == ["395", "319"]
         assert any(i.column == "想定収容人数" and i.original == "収容人数" for i in result.issues)
+
+
+def test_unknown_lg_code_with_valid_check_digit_is_replaced_with_publisher():
+    rows = [
+        ["全国地方公共団体コード", "名称", "所在地_連結表記"],
+        ["116734", "扇町屋地区センター", "○○市中央1-2-3"],
+        ["112259", "黒須地区センター", "○○市中央1-2-4"],
+    ]
+    result = judge.judge(ITEM, COLUMNS, {}, rows, "112259", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in result.rows] == ["112259", "112259"]
+    assert [r["_fixes"] for r in result.rows] == [["invalid_lg_code"], []]
+    assert judge.Issue("invalid_lg_code", column="全国地方公共団体コード", count=1, fixed=True) in result.issues
+
+
+def test_prefecture_keeps_designated_city_ward_codes_and_city_replaces_other_codes():
+    rows = [
+        ["全国地方公共団体コード", "名称", "所在地_連結表記"],
+        ["261017", "北児童館", "京都府京都市北区"],
+        ["269994", "架空施設", "京都府京都市"],
+    ]
+    pref_result = judge.judge(ITEM, COLUMNS, {}, rows, "260002", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in pref_result.rows] == ["261017", "260002"]
+    assert [r["_fixes"] for r in pref_result.rows] == [[], ["invalid_lg_code"]]
+
+    city_result = judge.judge(ITEM, COLUMNS, {}, rows, "261009", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in city_result.rows] == ["261017", "261009"]
+
+    other_city = judge.judge(ITEM, COLUMNS, {}, [rows[0], rows[1]], "112259", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in other_city.rows] == ["112259"]
+
+
+def test_drops_version_rows_without_location():
+    rows = [
+        ["投票区名", "名称", "連結表記", "緯度", "経度"],
+        ["第1投票所", "虎ノ門いきいきプラザ", "○○市中央1-2-3", "35.667896", "139.748736"],
+        ["第2投票所", "Ver202505", "○○市中央1-2-4", "35.66", "139.74"],
+        ["投票所一覧", "Ver202505", "", "", ""],
+        ["", "バージョン2", "", "", ""],
+    ]
+    cols = [
+        {"name": "投票区名", "requirement": "推奨", "format": "文字列"},
+        {"name": "名称", "requirement": "必須", "format": "文字列"},
+        {"name": "連結表記", "requirement": "必須", "format": "文字列"},
+        {"name": "緯度", "requirement": "推奨", "format": "文字列"},
+        {"name": "経度", "requirement": "推奨", "format": "文字列"},
+    ]
+    result = judge.judge({"row_name": "名称", "identifiers": ["緯度", "経度"]}, cols, {}, rows, "131032", "", TODAY)
+    assert [r["名称"] for r in result.rows] == ["虎ノ門いきいきプラザ", "Ver202505"]
+    assert judge.Issue("version_row", column="名称", count=2, fixed=True) in result.issues
