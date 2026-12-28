@@ -18,6 +18,7 @@ topics:
 - 公衆無線LANアクセスポイント一覧
 columns:
 - name: 全国地方公共団体コード
+  entity: city
 - name: 法人番号
 - name: ID
 - name: 地方公共団体名

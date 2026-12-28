@@ -23,7 +23,6 @@ CSV の形は年で2通りある。
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -31,6 +30,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_force import INDEX_URL
 from pipelines.labour_force_unemployment_rate import (
     _annual_pages,
@@ -100,7 +100,7 @@ def _parse(text: str, report_year: int) -> list[dict]:
 
     雇用形態は「正規」「非正規」、値は原典の文字列のまま。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -162,7 +162,7 @@ def download_labour_force_by_employment_type(dest_dir: str) -> None:
             raise RuntimeError(f"第8表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_employment_type_table(list(csv.reader(text.splitlines()))):
+        if not _is_employment_type_table(csv_rows(text)):
             raise RuntimeError(
                 f"{url} は第8表（年齢階級・雇用形態別の役員を除く雇用者数）ではありません"
             )

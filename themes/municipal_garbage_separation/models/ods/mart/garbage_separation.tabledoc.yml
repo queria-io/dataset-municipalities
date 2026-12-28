@@ -18,6 +18,7 @@ topics:
 - ゴミの分別方法一覧
 columns:
 - name: 全国地方公共団体コード
+  entity: city
 - name: ID
 - name: 品目
 - name: 分別区分

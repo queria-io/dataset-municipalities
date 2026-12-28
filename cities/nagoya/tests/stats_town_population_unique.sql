@@ -2,6 +2,6 @@
    学区の中で同じ名前の町丁目が 2 行ある年があるので、名前では一意にならない。 #}
 
 select year, row_order, count(*) as n
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 group by year, row_order
 having count(*) > 1

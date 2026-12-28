@@ -93,6 +93,11 @@ def topics(item: dict) -> list[str]:
     return item.get("topics", ["自治体標準オープンデータセット"])
 
 
+def entity(name: str) -> dict:
+    """The tabledoc entity of the column with the code of the municipality that published the row."""
+    return {"entity": "city"} if name in ("全国地方公共団体コード", "local_government_code") else {}
+
+
 def item_models(item: dict) -> None:
     i = item["id"]
     if "city_codes" in item:
@@ -101,7 +106,7 @@ def item_models(item: dict) -> None:
             "title": lang(f"{item['name']}（全国の市区町村）", f"{item['name_en']} (all municipalities)"),
             "description": lang(item["table_description"].strip(), item["table_description_en"].strip()),
             "topics": [*topics(item), item["name"]],
-            "columns": [{"name": column["name"], "description": column["description"]}
+            "columns": [{"name": column["name"], "description": column["description"]} | entity(column["name"])
                         for column in item["columns"]],
         })
         return
@@ -129,7 +134,7 @@ def item_models(item: dict) -> None:
         "topics": [*topics(item), item["name"]],
         "columns": [
             *({"name": c["name"]} | ({"description": c["description"]} if item.get("column_descriptions") else {})
-              for c in item["columns"]),
+              | entity(c["name"]) for c in item["columns"]),
             {"name": "source_url", "description": "元のファイルの URL"},
             {"name": "corrections", "description": "この行で Queria が直した箇所のラベルのコード"},
         ],

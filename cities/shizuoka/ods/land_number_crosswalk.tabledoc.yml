@@ -11,6 +11,7 @@ topics:
 - 住居表示と土地の地番の対照表
 columns:
 - name: local_government_code
+  entity: city
 - name: reference_date
 - name: reference_month
 - name: residential_address

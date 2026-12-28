@@ -1,7 +1,6 @@
 # ArcGIS のフィールド名（区が付けた列名）から Queria の列名へ。列の title は元のフィールド名をそのまま使う。
 # テーブルごとに変えるときは arcgis.yml の columns に書く。
 ObjectId: object_id
-ObjectId2: object_id_2
 FID: feature_id
 GlobalID: global_id
 Shape__Area: shape_area

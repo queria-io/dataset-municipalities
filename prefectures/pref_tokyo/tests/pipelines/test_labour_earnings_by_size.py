@@ -1,7 +1,6 @@
 """毎月勤労統計調査の年報 CSV（第3表）から公表年の行を取り出す処理のテスト。"""
 
-import csv
-
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import _parse, _table_name
 from pipelines.labour_earnings_by_size import _HEADER, _VALUE_KEYS
 
@@ -30,5 +29,5 @@ def test_parse_size_table_without_industry():
 
 
 def test_table_name_reads_title_without_subnumber():
-    rows = list(csv.reader(_CSV.splitlines()))
+    rows = csv_rows(_CSV)
     assert _table_name(rows) == "第3表"

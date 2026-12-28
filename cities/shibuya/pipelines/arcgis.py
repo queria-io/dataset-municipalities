@@ -77,10 +77,22 @@ def layer_urls(item: dict) -> list[str]:
     return [f"{item['url']}/{layer['id']}" for layer in service.get("layers", []) + service.get("tables", [])]
 
 
-def layer_rows(url: str) -> list[dict]:
+def oid_field(info: dict) -> str:
+    return info.get("objectIdField") or next(f["name"] for f in info["fields"] if f["type"] == "esriFieldTypeOID")
+
+
+def stacked_row(row: dict, oid: str) -> dict:
+    """積むレイヤーの行。ID のフィールド名はレイヤーで違うので ObjectId にそろえる。
+
+    ID が ObjectId2 のレイヤーには、空の ObjectId もある。
+    """
+    return {**{k: v for k, v in row.items() if k != oid}, "ObjectId": row[oid]}
+
+
+def layer_rows(url: str, stacked: bool) -> list[dict]:
     """レイヤーの全行。属性と、形のあるレイヤーは GeoJSON の geometry（WGS84）。"""
     info = get(url)
-    oid = info.get("objectIdField") or next(f["name"] for f in info["fields"] if f["type"] == "esriFieldTypeOID")
+    oid = oid_field(info)
     size = info.get("maxRecordCount") or 1000
 
     def page(offset: int) -> list[dict]:
@@ -90,7 +102,7 @@ def layer_rows(url: str) -> list[dict]:
                 for f in data["features"]]
         more = data.get("properties", {}).get("exceededTransferLimit") or data.get("exceededTransferLimit")
         return rows + (page(offset + len(rows)) if rows and more else [])
-    return page(0)
+    return [stacked_row(row, oid) for row in page(0)] if stacked else page(0)
 
 
 def targets(conf: dict) -> dict[str, tuple[str, str]]:
@@ -117,7 +129,7 @@ def download(out: Path = Path("data/arcgis")) -> None:
             rows = [{**row, "_arcgis_item": item}
                     for item in spec["items"]
                     for url in layer_urls(by_id[item])
-                    for row in layer_rows(url)]
+                    for row in layer_rows(url, stacked=len(spec["items"]) > 1)]
             write_ndjson(out / schema / f"{table}.ndjson", rows)
             logger.info("%s.%s: %d rows", schema, table, len(rows))
     write_ndjson(out / "items.ndjson", [{
@@ -177,9 +189,11 @@ def table_columns(spec: dict, names: dict, by_id: dict) -> list[dict]:
         for url in layer_urls(by_id[item]):
             info = get(url)
             geometry = geometry or bool(info.get("geometryType"))
-            for f in info["fields"]:
-                if f["name"] not in SYSTEM_FIELDS:
-                    fields.setdefault(f["name"], set()).add(f["type"])
+            layer = {f["name"]: f["type"] for f in info["fields"] if f["name"] not in SYSTEM_FIELDS}
+            if len(spec["items"]) > 1:
+                layer = stacked_row(layer, oid_field(info))
+            for name, ftype in layer.items():
+                fields.setdefault(name, set()).add(ftype)
     used: dict[str, int] = {}
 
     def unique(name: str) -> str:
@@ -257,6 +271,7 @@ def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
         "primary_key": key if any(c["name"] == "object_id" for c in columns) else None,
         "columns": [
             {"name": c["name"], "title": "形" if c["name"] == "geometry" else c["source"]}
+            | ({"entity": "city"} if c["name"] == "local_government_code" else {})
             for c in columns
         ] + [{"name": "arcgis_item_id", "title": "ArcGIS のアイテム ID",
               "description": "https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ"}],

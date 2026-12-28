@@ -13,6 +13,7 @@ topics:
 columns:
 - name: local_government_code
   description: 全国地方公共団体コード（6桁）
+  entity: city
 - name: fiscal_year
   description: 固定資産税路線価の年度（西暦）
 - name: price_survey_date

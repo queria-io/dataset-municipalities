@@ -32,3 +32,13 @@ def test_generated_municipal_schema_visibility(tmp_path, monkeypatch, directory,
         {"name": "checks", "title": "検証結果", "hidden": True},
         {"name": "notices", "hidden": True},
     ]
+
+
+def test_a_city_model_does_not_take_the_name_of_an_item_the_city_builds():
+    # An item's models are off unless the city builds it, so only then dbt finds two models of one name.
+    models = {path.stem for path in (generate.ROOT / "models").rglob("*.sql")}
+    for project in generate.ROOT.glob("*/*/dbt_project.yml"):
+        items = (yaml.safe_load(project.read_text()).get("vars") or {}).get("scoped_ods_items", [])
+        own = {path.stem for path in (project.parent / "city_models").rglob("*.sql")}
+        built = {f"{layer}{item}" for item in items for layer in ("raw_", "stg_", "")} & models
+        assert not own & built, project.parent.name

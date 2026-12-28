@@ -164,9 +164,10 @@ def main() -> None:
     print("lanes=" + json.dumps(by_lane(batches(hosted, 10 if resume else SIZE))))
     print(f"local={' '.join(f'{d.parent.name}/{d.name}' for d in dirs if d.name in local)}")
     print("coverage=" + ("true" if coverage else "false"))
+    asked = os.environ.get("DIRECTORIES", "").split()
     themes = sorted(
         f"themes/{d.name}" for d in (ROOT / "themes").iterdir()
-        if d.is_dir() and d.name not in DOMESTIC_THEMES
+        if d.is_dir() and d.name not in DOMESTIC_THEMES and (not asked or f"themes/{d.name}" in asked)
     )
     print(f"themes={json.dumps(themes)}")
 

@@ -39,6 +39,7 @@ columns:
   - name: city_code
     title: 市区町村コード
     description: 全国地方公共団体コードの上5桁。島部の集計行は 13350。原典の地域コードは年によって行とずれているので、区市町村の名前から付け直している
+    entity: city
   - name: city_and_county
     title: 区市町村
     description: 行が属する区市町村。合併前の年は秋川市・五日市町・田無市・保谷市を含む

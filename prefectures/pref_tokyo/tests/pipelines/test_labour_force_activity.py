@@ -1,9 +1,8 @@
 """東京の労働力 年平均の第2表から男女 × 年 × 区分の行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_force_activity import _parse, _table_name
 
 _CSV = """男女・年平均,西暦(年),15歳以上人口（千人）,15歳以上人口／労働力人口（千人）,15歳以上人口／労働力人口／就業者数／雇用者数／うち非正規の職員･従業員（千人）,完全失業率（％、ポイント）
@@ -64,4 +63,4 @@ def test_parse_rejects_unknown_header():
 
 
 def test_table_name_reads_title_row():
-    assert _table_name(list(csv.reader(_CSV.splitlines()))) == "第2表"
+    assert _table_name(csv_rows(_CSV)) == "第2表"

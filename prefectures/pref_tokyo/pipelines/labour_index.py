@@ -16,9 +16,9 @@ pipelines/labour_earnings.py を参照。
 https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index.htm
 """
 
-import csv
 import re
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import _normalize, _table_name, download_annual_tables
 from pipelines.labour_turnover import _INDUSTRY_CODES
 
@@ -109,7 +109,7 @@ def _parse(
     前年比の行が無い期間は change_rate を空文字にする。表末尾の空行・表題の行は
     西暦年が数字でないので落ちる。値は原典の文字列のまま（「×」「x」「ｘ」は秘匿、「－」は該当なし）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]

@@ -18,7 +18,6 @@ CSV は 1行 = 年平均または四半期（「実数／令和７年４～６�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -26,6 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_force import INDEX_URL
 from pipelines.labour_force_activity import _TABLE, _VALUE_HEADER_RE, _table_name
 from pipelines.labour_force_quarterly import _get, _quarter_pages
@@ -74,7 +74,7 @@ def _parse(text: str, report_year: int, report_quarter: int) -> list[dict]:
     区分は原典の見出しのまま、値は原典の文字列のまま（「…」は該当なし、
     「-」「－」は調べていない区分）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [h.strip() for h in rows[0]]
@@ -140,7 +140,7 @@ def download_labour_force_activity_quarterly(dest_dir: str) -> None:
     for report_year, report_quarter, page_url in pages:
         url = _csv_url(page_url, _get(page_url))
         text = _get(url)
-        table = _table_name(list(csv.reader(text.splitlines())))
+        table = _table_name(csv_rows(text))
         if table != _TABLE:
             raise RuntimeError(f"{url} は {_TABLE} ではありません（{table}）")
         parsed = _parse(text, report_year, report_quarter)

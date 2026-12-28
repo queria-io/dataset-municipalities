@@ -31,6 +31,16 @@ def test_a_municipality_takes_any_file_of_its_organization(monkeypatch):
     assert build_city.find(chiyoda, CHIBAN).resource_name == "split"
 
 
+def test_a_municipality_takes_the_files_of_its_departments_on_dataeye(monkeypatch):
+    aed = replace(package("own", "https://hiroshima-opendata.dataeye.jp/datasets/1", "2026-02-01"),
+                  organization="150", organization_name="三原市保健福祉部")
+    monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: [aed])
+    mihara = {"lg_code": "342041", "portal": "https://hiroshima-opendata.dataeye.jp", "portal_organization": "81"}
+    assert build_city.find(mihara, CHIBAN).resource_name == "own"
+    # A search that is not limited to the organization keeps only its own files.
+    assert build_city.find(mihara | {"portal": "https://catalog.example.jp"}, CHIBAN) is None
+
+
 AED = {"id": "aed", "keywords": ["AED"], "excludes": [], "columns": [{"name": "名称"}]}
 LABELS = {"document_only": {"requirement": "項目の統一"}, "not_vector": {"requirement": "項目の統一"}}
 

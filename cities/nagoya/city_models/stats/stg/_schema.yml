@@ -1,4 +1,4 @@
 version: 2
 
 models:
-  - name: stg_town_population
+  - name: stg_stats_town_population

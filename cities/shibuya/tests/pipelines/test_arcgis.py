@@ -1,5 +1,6 @@
 import pytest
 
+from pipelines import arcgis
 from pipelines.arcgis import config, english, targets
 
 NAMES = {"施設名称": "facility_name"}
@@ -36,3 +37,15 @@ def test_table_names_are_the_published_names():
     conf = config()
     assert not [f"{schema}.{table}" for schema, tables in conf["tables"].items()
                 for table in tables if table.startswith(f"{schema}_")]
+
+
+@pytest.mark.parametrize(("stacked", "expected"), [
+    (True, {"ObjectId": 7, "入館": 1, "_geometry": None}),
+    (False, {"ObjectId": None, "入館": 1, "ObjectId2": 7, "_geometry": None}),
+])
+def test_stacked_layers_share_the_id_field(monkeypatch, stacked, expected):
+    # ID が ObjectId2 で、空の ObjectId もあるレイヤー
+    row = {"ObjectId": None, "入館": 1, "ObjectId2": 7}
+    monkeypatch.setattr(arcgis, "get", lambda url, **query: (
+        {"features": [{"properties": row}]} if query else {"objectIdField": "ObjectId2"}))
+    assert arcgis.layer_rows("https://example.com/0", stacked=stacked) == [expected]

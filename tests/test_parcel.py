@@ -1512,6 +1512,20 @@ def test_fixed_width_code_rejects_a_code_of_another_length():
         parcel.judge(ITEM, shp_zip(["EL"], [["00100020"]]), "ZIP", "292061", layout=layout)
 
 
+def test_label_starting_at_the_branch_takes_its_main_number_from_another_column():
+    records = [["東", "12-3", "-3"], ["東", "12-4-20", "-4"], ["東", "13-1-20", "13-1"], ["東", "25-16-40", "-甲16"],
+               ["東", "-5", "-5"], ["東", "無", "無"]]
+    data = shp_zip(["大字名", "検索地番", "表示地番"], records)
+
+    result = parcel.judge(ITEM, data, "ZIP", "131016", layout={"chiban_main_number": "検索地番"})
+
+    filled = ["parcel_main_number_filled"]
+    assert [(row["地番"], row["_fixes"]) for row in result.rows] == [
+        ("12-3", filled), ("12-4", filled), ("13-1", []), ("25-甲16", filled), ("-5", []),
+    ]
+    assert result.issues == [parcel.Issue("parcel_main_number_filled", column="地番", count=3, fixed=True)]
+
+
 def test_town_code_prefix_names_the_former_municipality_before_the_town():
     records = [["1001", "3"], ["30104", "3-2"], ["30000", "5"], ["99999", "7"]]
     layout = {

@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+奈井江町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開した2025年1月1日時点の[地番図](https://www.harp.lg.jp/opendata/dataset/2277.html)を Queria が加工しました。 2026年12月に配布ファイルが地番の点だけのデータに替わったため、替わる前に収録した区画の形状を引き続き収録しています。
+
 河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。 2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。 平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
 
 桜井市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の[地番図](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html)を Queria が加工しました。 筆ポリゴン129,761件の所在地コードを同梱の説明書の構成で字・本番・枝番・孫番・曾番に分け、同梱の大字コード表で町字名を付けました。 合併地（658件）と地上権（842件）の区画を除いた128,261行を収録します。分割地は同じ地番の行として残しています。 平面直角座標系第VI系から経緯度へ変換しました。 [桜井市オープンデータ](https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html)
@@ -112,7 +114,7 @@
 
 東近江市の地番参考図は、東近江市が公開する [地番参考図オープンデータ](https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html) （2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 同梱の大字コード表で町字名を付け、筆ポリゴンの座標を経緯度に変換しました。 自己接触する輪郭は、境界線と面積を保って補正しています。
 
-東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。
+東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。 地番は GIS 表示用の列を使い、本番が省かれているときは検索用の列から本番を補っています。検索用の列にも本番が無い筆は、枝番だけで収録しています。
 
 福山市の地番参考図は、福山市がクリエイティブ・コモンズ表示で公開する2026年1月1日時点の [福山市地番図データ](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map)を Queria が加工したものです。 筆の形状を平面直角座標第III系から経緯度に変換し、境界と面積を保てる自己接触を補正しています。 地番のない区画を除き、町字の欠損2件は地番と形状が完全に一致する [前年の地番図の変換データ](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html)から補いました。 [福山市の利用規約](https://data.city.fukuyama.hiroshima.jp/terms)
 
@@ -157,6 +159,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
 
 Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 
@@ -268,7 +272,7 @@ The parcel number reference map of Hioki City uses the city's [Parcel Map Data](
 
 Queria processed the [parcel map and town-name lookup](https://hiroshima-opendata.dataeye.jp/datasets/6310) published by Miyoshi City on January 1, 2026 under the [Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0). Town names come from the published code table. Parcel boundaries were converted from JGD2000 / Japan Plane Rectangular CS III to longitude and latitude. The table includes numeric parcel numbers and branches with valid parcel boundaries. The source is for reference and cannot be used to establish property rights.
 
-The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved.
+The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved. Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number.
 
 Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the city's town-name list and kept the hyphens for blank components within lot numbers, matching their display on the city's reference maps. Features without a town name or lot number were omitted, and self-touching rings were repaired where their boundary and area could be preserved. The files did not specify a coordinate reference system. Queria verified Japan Plane Rectangular Zone VI on a global geodetic datum against public land price points and converted the coordinates to longitude and latitude. [Joyo City open data terms](https://odcs.bodik.jp/262072/tos/)
 

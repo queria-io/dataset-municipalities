@@ -8,6 +8,9 @@ from urllib.parse import unquote
 from municipalities import judge, registry
 
 
+SAMPLE = "011002"  # 札幌市, the municipality in the examples of the definition
+
+
 @functools.cache
 def _index():
     by_name = defaultdict(set)
@@ -98,7 +101,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     publishers = indices("地方公共団体名", "情報の管理主体_地方公共団体名")
     identifiers = indices("全国地方公共団体コード", "情報の管理主体_全国地方公共団体コード",
                           "都道府県コード又は市区町村コード", "市区町村コード", "市町村コード", "団体コード")
-    legacy = indices("市区町村名", "市町村名")
+    legacy = indices("市区町村名", "市町村名", "市町村")
     locations = indices("所在地_市区町村", "学校所在地_市区町村名", "教育機関_学校所在地_市区町村",
                         "施設所在地_市区町村", "市区町村")
     location_ids = indices("所在地_全国地方公共団体コード", "学校所在地_全国地方公共団体コード")
@@ -106,20 +109,24 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     if not (publishers or identifiers or legacy or locations or location_ids):
         return [] if require_match else rows
 
+    def without_sample(codes):
+        """The definition's examples are Sapporo's. Left in a file from outside Hokkaido, they name nobody."""
+        return codes if code[:2] == SAMPLE[:2] else codes - {SAMPLE}
+
     def belongs(row):
         def first(columns):
             return next((row[i].strip() for i in columns if i < len(row) and row[i].strip()), "")
 
         # The publisher's own code settles the row, even when the name column holds a slip
         # or the place of the facility.
-        ids = _codes(first(identifiers))
+        ids = without_sample(_codes(first(identifiers)))
         if ids == {code}:
             return True
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
-        names = _municipalities(name_codes(first(publishers), pref))
-        if not names and not publishers:
+        names = without_sample(_municipalities(name_codes(first(publishers), pref)))
+        if not first(publishers):
             names = _municipalities(name_codes(first(legacy), pref))
         if names and code not in names:
             return False
@@ -130,9 +137,10 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
         if names:
             return None
         places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
-        if places:
-            return code in places and len(places) == 1
-        return None
+        if places and code not in places:
+            return False
+        # A town name that other prefectures also have does not say whose row it is
+        return True if len(places) == 1 else None
 
     body = rows[header_at + 1:]
     choices = [belongs(row) for row in body]

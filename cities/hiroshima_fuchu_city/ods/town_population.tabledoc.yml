@@ -12,6 +12,7 @@ topics:
 - 町丁・地区別の人口と世帯数
 columns:
 - name: local_government_code
+  entity: city
 - name: reference_date
 - name: area_name
 - name: source_area_code
