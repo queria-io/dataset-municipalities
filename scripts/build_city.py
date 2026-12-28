@@ -53,6 +53,7 @@ from municipalities import (
     read,
     readability,
     registry,
+    tky2jgd,
     town_population,
 )
 
@@ -449,6 +450,9 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             parts.append((url, judge.judge(item, item["columns"], aliases, read.read(data, source.format).rows,
                                            m["lg_code"], source.modified, today)))
         result = combine_files(parts)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
+        result = judge.Result(result.issues + issues, result.header, converted)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
     if "delimiter" in entry and not result.rows:
