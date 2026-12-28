@@ -78,6 +78,40 @@ def test_drops_sample_rows_left_in_a_file():
     assert [r["名称"] for r in result.rows] == ["○○家住宅"]
 
 
+def test_drops_sample_rows_with_renketsu_column():
+    polling_columns = [
+        {"name": "全国地方公共団体コード", "requirement": "推奨", "format": "文字列"},
+        {"name": "名称", "requirement": "必須", "format": "文字列"},
+        {"name": "連結表記", "requirement": "必須", "format": "文字列"},
+    ]
+    rows = [
+        ["全国地方公共団体コード", "名称", "連結表記"],
+        ["011002", "○○投票所", "北海道札幌市厚別区青葉町一丁目○-○　○○ビル1階"],
+        ["032140", "大更コミュニティセンター", "岩手県八幡平市"],
+    ]
+    result = judge.judge(ITEM, polling_columns, {}, rows, "032140", "2026-11-01", TODAY)
+    assert labels(result) == ["example_row"]
+    assert [r["名称"] for r in result.rows] == ["大更コミュニティセンター"]
+
+
+def test_drops_template_description_rows():
+    sd_columns = [
+        {"name": "学校ID", "requirement": "必須", "format": "文字列"},
+        {"name": "学校所在地_市区町村名", "requirement": "必須", "format": "文字列"},
+        {"name": "学校所在地_全国地方公共団体コード", "requirement": "推奨", "format": "文字列"},
+        {"name": "学校名称", "requirement": "必須", "format": "文字列"},
+    ]
+    sd_item = {"row_name": "学校名称", "identifiers": ["情報の管理主体_全国地方公共団体コード"]}
+    rows = [
+        ["学校ID", "学校所在地_市区町村名", "学校所在地_全国地方公共団体コード", "学校名称"],
+        ["学校を一意に特定するためのID。", "学校所在地の市町村名。", "学校所在地の全国地方公共団体コード（6桁）を記載。", "学校の正式名称を記載。"],
+        ["ES005", "日立市", "082023", "仲町小学校"],
+    ]
+    result = judge.judge(sd_item, sd_columns, {}, rows, "082023", "2026-11-01", TODAY)
+    assert labels(result) == ["example_row"]
+    assert [r["学校名称"] for r in result.rows] == ["仲町小学校"]
+
+
 def test_only_code_issues_make_stage_2():
     rows = [
         ["全国地方公共団体コード", "名称", "所在地_連結表記", "緯度", "経度"],
