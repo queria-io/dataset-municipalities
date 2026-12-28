@@ -78,6 +78,20 @@ def test_drops_sample_rows_left_in_a_file():
     assert [r["名称"] for r in result.rows] == ["○○家住宅"]
 
 
+def test_drops_polling_place_example_with_legacy_address_heading():
+    columns = [column | {"name": "連結表記"} if column["name"] == "所在地_連結表記" else column
+               for column in COLUMNS]
+    rows = [
+        ["全国地方公共団体コード", "名称", "連結表記", "緯度", "経度"],
+        ["011002", "○○投票所", "北海道札幌市○○町", "43.0", "141.0"],
+        ["032140", "○○家住宅", "架空市中央", "39.9", "141.0"],
+    ]
+    result = judge.judge(ITEM | {"id": "polling_place"}, columns, {}, rows, "032140", "2026-11-01", TODAY)
+
+    assert [row["名称"] for row in result.rows] == ["○○家住宅"]
+    assert [issue.count for issue in result.issues if issue.label == "example_row"] == [1]
+
+
 def test_only_code_issues_make_stage_2():
     rows = [
         ["全国地方公共団体コード", "名称", "所在地_連結表記", "緯度", "経度"],

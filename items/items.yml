@@ -9705,6 +9705,13 @@
     市区町村名: 市区町村, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書, 電話番号: 連絡先電話番号, 投票所_緯度: 緯度, 投票所_経度: 経度, 投票所_座標参照系: 座標参照系, 投票所_座標参照系コード: 座標参照系コード,
     投票所_投票所区分: 投票所区分, 投票所_投票区名: 投票区名}
   sources:
+    - lg_code: '465305'
+      title: 徳之島町の投票所
+      page_url: https://data.bodik.jp/dataset/465305_polling
+      url: https://data.bodik.jp/ja/dataset/8efa7a82-9b5f-4cd0-a356-e6b1304f2910/resource/84bc7d2e-a059-47ea-948e-7b26cad188b1/download/465305_polling_place.csv
+      format: CSV
+      license: cc-by-21-jp
+      tokunoshima_polling: true
     - {"lg_code": "092088", "title": "投票所一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=47", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=511", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-03-04"}
     - {"lg_code": "142182", "title": "投票所一覧", "page_url": "https://www.city.ayase.kanagawa.jp/gyoseijoho/johokokai_kojinjohohogo_gyoseifufukushinsa/opendata/10777.html", "url": "https://www.city.ayase.kanagawa.jp/material/files/group/8/touhyoujo.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"投票所名": "名称"}}
     - {"lg_code": "152048", "title": "投票所一覧", "page_url": "https://www.city.sanjo.niigata.jp/soshiki/somubu/dxsuishinka/service/4773.html", "url": "https://www.city.sanjo.niigata.jp/material/files/group/3/000114893.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "aliases": {"投票所": "名称", "No.": "ID"}}

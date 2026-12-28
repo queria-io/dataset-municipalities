@@ -54,6 +54,7 @@ from municipalities import (
     readability,
     registry,
     tky2jgd,
+    tokunoshima_polling,
     town_population,
 )
 
@@ -419,6 +420,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     rows = filter_source_rows(table.rows, entry["row_filter"]) if "row_filter" in entry else table.rows
     # A configured source can refine its own columns without affecting other sources.
     observations.stage("normalize")
+    if entry.get("tokunoshima_polling"):
+        rows = tokunoshima_polling.records(rows)
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.

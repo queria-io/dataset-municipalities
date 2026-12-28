@@ -173,8 +173,9 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     continued = _continue_names(records, row_name) if item.get("continued_names") else set()
     totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
     # Both the name and the address: a real name alone may be masked (○○家住宅)
+    address_columns = ("所在地_連結表記", "連結表記")
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
-                and MASK.search(r.get("所在地_連結表記", ""))]
+                and any(MASK.search(r.get(column, "")) for column in address_columns)]
     indices = [i for i, r in enumerate(records) if r not in totals and r not in examples]
     empty = 0
     if row_name.endswith("名称") and row_name in present and {"所在地_連結表記", "連結表記"}.intersection(present):
