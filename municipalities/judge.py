@@ -4,17 +4,27 @@ The judgement is made on the file as published. The fixed rows are a separate
 result: fixing never changes the stage the file is judged at.
 """
 
+import functools
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 
-from municipalities import shacl
+from municipalities import registry, shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
 MASK = re.compile(r"[○〇]{2}")
+LEGACY_CODE_HEADERS = frozenset({
+    "都道府県コード又は市区町村コード",
+    "都道府県コード又は市町村コード",
+    "市区町村コード",
+    "市町村コード",
+    "団体コード",
+})
+LEGACY_NAME_HEADERS = ("市区町村名", "市町村名", "市町村")
+COUNTY_NAME = re.compile(r"(北海道|東京都|京都府|大阪府|.{2,3}県)?[^郡]+郡(.+[町村])")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOOSE_DATE = re.compile(r"^(\d{4})[/年.\-](\d{1,2})[/月.\-](\d{1,2})日?$")
@@ -95,6 +105,39 @@ def check_digit(code5: str) -> str:
 
 def valid_lg_code(value: str) -> bool:
     return bool(re.fullmatch(r"\d{6}", value)) and check_digit(value[:5]) == value
+
+
+@functools.cache
+def _municipality_name_index() -> tuple[dict[str, frozenset[str]], dict[str, str]]:
+    by_name: dict[str, set[str]] = defaultdict(set)
+    prefectures: dict[str, str] = {}
+    for row in registry.names():
+        code = row["lg_code"]
+        if registry.is_prefecture(code):
+            continue
+        pref, name = row["prefecture"], row["name"]
+        prefectures[code] = pref
+        by_name[name].add(code)
+        by_name[pref + name].add(code)
+    return {k: frozenset(v) for k, v in by_name.items()}, prefectures
+
+
+def _matches_publisher_name(name: str, prefecture: str, publisher: str) -> bool:
+    """Return True when name uniquely resolves to the municipality publisher."""
+    if not name or not publisher or registry.is_prefecture(publisher):
+        return False
+    by_name, prefs = _municipality_name_index()
+    if publisher not in prefs:
+        return False
+    norm = normalize(name)
+    codes = by_name.get(norm, frozenset())
+    if not codes and "郡" in norm:
+        if county := COUNTY_NAME.fullmatch(norm):
+            codes = by_name.get((county[1] or "") + county[2], frozenset())
+    if len(codes) > 1 and prefecture:
+        pref_norm = normalize(prefecture)
+        codes = frozenset(c for c in codes if prefs[c] == pref_norm)
+    return codes == {publisher}
 
 
 def _fix_lg_code(value: str, publisher: str) -> str:
@@ -206,10 +249,13 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
     if empty:
         issues.append(Issue("empty_facility_row", count=empty, fixed=True))
-    kept = [records[i] for i in indices]
-    unique = list({tuple(r.items()): r for r in kept}.values())
-    if len(unique) < len(kept):
-        issues.append(Issue("duplicate_row", count=len(kept) - len(unique), fixed=True))
+    unique_indices: dict[tuple, int] = {}
+    for i in indices:
+        unique_indices.setdefault(tuple(records[i].items()), i)
+    kept_indices = list(unique_indices.values())
+    unique = [records[i] for i in kept_indices]
+    if len(unique) < len(indices):
+        issues.append(Issue("duplicate_row", count=len(indices) - len(unique), fixed=True))
 
     # A legacy inventory may have valid license information even if it cannot be
     # published as the current standard. Inspect only deduplicated source rows.
@@ -251,6 +297,19 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
             r[col] = publisher
             r["_fixes"].append("missing_code")
 
+    header_norm = [normalize(h) for h in header]
+    pref_idx = next((i for target in ("都道府県名", "所在地_都道府県", "都道府県")
+                     for i, h in enumerate(header_norm) if h == target), None)
+    legacy_name_idx = None
+    if (
+        publisher
+        and not registry.is_prefecture(publisher)
+        and "全国地方公共団体コード" in found
+        and "地方公共団体名" not in found
+        and normalize(header[found["全国地方公共団体コード"]]) in LEGACY_CODE_HEADERS
+    ):
+        legacy_name_idx = next((i for target in LEGACY_NAME_HEADERS for i, h in enumerate(header_norm) if h == target), None)
+
     for col in ("全国地方公共団体コード", "所在地_全国地方公共団体コード"):
         if col not in found:
             continue
@@ -259,14 +318,40 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         if empty:
             issues.append(Issue("empty_code", column=col, count=empty,
                                 fixed=col == "全国地方公共団体コード"))
-        bad = [r for r in fixed if r[col].strip() and not valid_lg_code(r[col].strip())]
-        if bad:
-            issues.append(Issue("invalid_lg_code", column=col, count=len(bad),
-                                fixed=col == "全国地方公共団体コード"))
-        fill = publisher if col == "全国地方公共団体コード" else ""
-        for r in fixed:
+
+        def _row_mismatches_publisher(idx: int, r: dict) -> bool:
             old = r[col].strip()
-            new = _fix_lg_code(r[col], fill) if (old or fill) else r[col]
+            if col != "全国地方公共団体コード" or not old or not valid_lg_code(old):
+                return False
+            if unicodedata.normalize("NFKC", old) == publisher:
+                return False
+            if "地方公共団体名" in found:
+                pub_name = r["地方公共団体名"]
+            elif legacy_name_idx is not None:
+                raw = body[kept_indices[idx]]
+                pub_name = raw[legacy_name_idx] if legacy_name_idx < len(raw) else ""
+            else:
+                return False
+            pref = r.get("所在地_都道府県") or r.get("都道府県") or ""
+            if not pref and pref_idx is not None:
+                raw = body[kept_indices[idx]]
+                pref = raw[pref_idx] if pref_idx < len(raw) else ""
+            return _matches_publisher_name(pub_name, pref, publisher)
+
+        mismatched = [
+            i for i, r in enumerate(fixed)
+            if r[col].strip() and (not valid_lg_code(r[col].strip()) or _row_mismatches_publisher(i, r))
+        ]
+        if mismatched:
+            issues.append(Issue("invalid_lg_code", column=col, count=len(mismatched),
+                                fixed=col == "全国地方公共団体コード"))
+        mismatched_set = set(mismatched)
+        fill = publisher if col == "全国地方公共団体コード" else ""
+        for i, r in enumerate(fixed):
+            old = r[col].strip()
+            new = publisher if (col == "全国地方公共団体コード" and i in mismatched_set) else (
+                _fix_lg_code(r[col], fill) if (old or fill) else r[col]
+            )
             if new != r[col]:
                 r["_fixes"].append("invalid_lg_code" if old else "empty_code")
                 r[col] = new
