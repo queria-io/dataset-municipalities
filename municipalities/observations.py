@@ -110,7 +110,7 @@ class Check:
     def configure(self, entry):
         if entry.get("care_addresses") or entry.get("layout") in ("sorachi_aed", "eniwa_bicycles", "nemuro_evacuation"):
             self.configured["row_filter"] = 1
-        for key in ("row_filter", "delimiter", "html_header", "sheet", "aliases"):
+        for key in ("row_filter", "delimiter", "html_header", "sheet", "aliases", "additional_urls"):
             if key in entry:
                 self.configured[key] = 1
 
