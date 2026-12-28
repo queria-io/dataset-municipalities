@@ -45,14 +45,15 @@ from municipalities import (
     operation_changes,
     operation_signals,
     ownership,
-    rejected_sources,
-    roadside_land_value,
     parcel,
+    polling_place,
     private_home,
     published,
     read,
     readability,
     registry,
+    rejected_sources,
+    roadside_land_value,
     tky2jgd,
     town_population,
 )
@@ -265,6 +266,19 @@ def combine_files(parts: list[tuple[str, judge.Result]]) -> judge.Result:
                         [row | {"_source_url": url} for url, result in parts for row in result.rows])
 
 
+def prepare_source_rows(rows: list[list[str]], entry: dict) -> list[list[str]]:
+    """Apply configured layout, address-splitting and row-filtering transforms."""
+    if (layout := entry.get("layout")) == "nagoya_naka_polling":
+        rows = polling_place.aggregate_naka(rows)
+    elif layout:
+        rows = hokkaido_tables.select(rows, layout)
+    if column := entry.get("split_address"):
+        rows = polling_place.split_address(rows, column)
+    if "row_filter" in entry:
+        rows = filter_source_rows(rows, entry["row_filter"])
+    return rows
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -402,21 +416,21 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             table = read.read(data, source.format, sheet=sheet)
         else:
             table = read.read(data, source.format)
-        if "layout" in entry:
-            table = read.Table(hokkaido_tables.select(table.rows, entry["layout"]), table.encoding)
+        if entry.keys() & {"layout", "split_address", "row_filter"}:
+            table = read.Table(prepare_source_rows(table.rows, entry), table.encoding)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if catalog.refuses(m.get("portal", ""), e):
             raise  # Every other file would be refused too. The published version is kept
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls"}
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "split_address"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
         return source, judge.Result([judge.Issue("unreachable", original=_reason(e))],
                                     [c["name"] for c in item["columns"]], [])
-    rows = filter_source_rows(table.rows, entry["row_filter"]) if "row_filter" in entry else table.rows
+    rows = table.rows
     # A configured source can refine its own columns without affecting other sources.
     observations.stage("normalize")
     aliases = load_aliases() | item.get("aliases", {}) | listed.get(m["lg_code"], {}).get("aliases", {})
@@ -447,7 +461,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             observations.stage("download", url)
             data = read.download(url, source.format)
             observations.stage("normalize")
-            parts.append((url, judge.judge(item, item["columns"], aliases, read.read(data, source.format).rows,
+            part_rows = prepare_source_rows(read.read(data, source.format).rows, entry)
+            parts.append((url, judge.judge(item, item["columns"], aliases, part_rows,
                                            m["lg_code"], source.modified, today)))
         result = combine_files(parts)
     if parameters := entry.get("tky2jgd_parameters"):
