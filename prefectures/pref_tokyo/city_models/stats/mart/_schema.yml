@@ -401,3 +401,77 @@ models:
       - name: value
       - name: share
       - name: growth_rate
+  - name: household_budget_by_age
+    access: public
+    columns:
+      - name: year
+      - name: age_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+  - name: household_budget_by_size
+    access: public
+    columns:
+      - name: year
+      - name: size_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+  - name: household_budget_by_type
+    access: public
+    columns:
+      - name: year
+      - name: household_type
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+  - name: household_budget_by_tenure
+    access: public
+    columns:
+      - name: year
+      - name: tenure_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+  - name: household_budget_by_occupation
+    access: public
+    columns:
+      - name: year
+      - name: occupation_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+  - name: household_budget_by_income_septile
+    access: public
+    columns:
+      - name: year
+      - name: income_septile
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+      - name: growth_rate
+  - name: household_budget_by_expenditure_septile
+    access: public
+    columns:
+      - name: year
+      - name: expenditure_septile
+      - name: item
+      - name: unit
+      - name: value
+      - name: share
+      - name: growth_rate
+  - name: household_budget_workers_by_age
+    access: public
+    columns:
+      - name: year
+      - name: age_class
+      - name: item
+      - name: unit
+      - name: value
+      - name: share

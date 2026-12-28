@@ -2046,14 +2046,17 @@
     人口（男）: 男性
     人口_男: 男性
     male: 男性
+    合計の男性: 男性
     女: 女性
     人口（女）: 女性
     人口_女: 女性
     female: 女性
+    合計の女性: 女性
     世帯: 世帯数
     総世帯数: 世帯数
     世帯総数: 世帯数
     households: 世帯数
+    世帯合計: 世帯数
     "0-4歳_男": 0-4歳の男性
     "0-4歳男": 0-4歳の男性
     "0-4歳の男": 0-4歳の男性
@@ -9489,6 +9492,7 @@
     - {"lg_code": "131041", "title": "新宿区の公衆トイレ一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000123", "url": "https://www.city.shinjuku.lg.jp/content/000399974.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "131067", "title": "トイレ情報", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000249", "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_koshu_koen_toilet.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "131237", "title": "公衆トイレ一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131237d0000000257", "url": "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_toilet.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132217", "title": "公衆トイレ一覧", "page_url": "https://www.city.kiyose.lg.jp/opendata/opendata/opendataichiran/1001604.html", "url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/001/604/132217_kiyoseshi_toilet1.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132012", "title": "公衆トイレ一覧", "page_url": "https://www.city.hachioji.tokyo.jp/contents/open/002/p005875.html", "url": "https://www.city.hachioji.tokyo.jp/contents/open/002/p005875_d/fil/kousyuutoireichiran.xlsx", "format": "XLSX", "license": "CC BY"}
     - {"lg_code": "132241", "title": "市公共施設トイレ一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132241d0000000048", "url": "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/006/788/132241_public_toilet.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132250", "title": "標準化フォーマットデータ", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132250d0000000047", "url": "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/446/008_hyojun.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}

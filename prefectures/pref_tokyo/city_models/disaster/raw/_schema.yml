@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: raw_seismic_risk
+  - name: raw_seismic_risk_source
+  - name: raw_seismic_risk_shape
