@@ -146,6 +146,11 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     choices = [belongs(row) for row in body]
     if False not in choices and not require_match:
         return rows
+    # When a file names no publisher column and only locates facilities by address,
+    # an own-municipality list whose majority sits inside the city can still manage
+    # a few facilities outside (e.g. seaside special-needs schools).
+    if not (publishers or identifiers or legacy) and not require_match and choices.count(True) > choices.count(False):
+        return rows
     # In a mixed table never fill in an unidentifiable row with the target code.
     kept = [row for row, ours in zip(body, choices, strict=True) if ours]
     if kept and len(kept) == len(body):
