@@ -421,6 +421,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         files[item["id"]] = ReadFile(source.format, data, rows)
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
+    if entry.get("continued_names"):
+        item = item | {"continued_names": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
     if "row_filter" in entry and not result.rows:

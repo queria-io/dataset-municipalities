@@ -275,3 +275,23 @@ def test_capacity_column_ignores_totals_examples_and_empty_facility_rows():
         result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
         assert [r["想定収容人数"] for r in result.rows] == ["395", "319"]
         assert any(i.column == "想定収容人数" and i.original == "収容人数" for i in result.issues)
+
+
+def test_a_further_venue_takes_the_name_of_the_event_above_it():
+    item = {"row_name": "名称", "identifiers": []}
+    rows = [
+        ["名称", "所在地_連結表記", "収容人数"],
+        ["催し", "○○市中央1", "10"],
+        ["", "○○市中央2", ""],
+        ["", "", ""],
+        ["別の催し", "○○市中央3", "30"],
+    ]
+    args = COLUMNS, {}, rows, "252018", "", TODAY
+
+    result = judge.judge(item | {"continued_names": True}, *args)
+
+    assert [r["名称"] for r in result.rows] == ["催し", "催し", "別の催し"]
+    assert [r["収容人数"] for r in result.rows] == ["10", "", "30"]
+    assert [r["_fixes"] for r in result.rows] == [[], ["continued_row"], []]
+    assert [i.count for i in result.issues if i.label == "continued_row"] == [1]
+    assert [r["名称"] for r in judge.judge(item, *args).rows] == ["催し", "", "別の催し"]

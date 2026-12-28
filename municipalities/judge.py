@@ -131,6 +131,19 @@ def _swapped(lat: str, lng: str) -> bool:
     return _in_japan_bounds(lng, lat)
 
 
+def _continue_names(records: list[dict], row_name: str) -> set[tuple]:
+    """Fill an empty name from the row above it. Returns the filled rows."""
+    filled = set()
+    name = ""
+    for r in records:
+        if r.get(row_name, "").strip():
+            name = r[row_name]
+        elif name:
+            r[row_name] = name
+            filled.add(tuple(r.items()))
+    return filled
+
+
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
           publisher: str, modified: str, today: date, *, inspect_inventory=None) -> Result:
     names = [c["name"] for c in columns]
@@ -155,6 +168,9 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
 
     row_name = item["row_name"]
+    # Reviewed layouts that write a further venue below its event, leaving the name empty.
+    # Dates and times stay empty: the file does not say they are the same at each venue.
+    continued = _continue_names(records, row_name) if item.get("continued_names") else set()
     totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
     # Both the name and the address: a real name alone may be masked (○○家住宅)
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
@@ -203,7 +219,10 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
             keys.append("URL")
         inspect_inventory(keys, unique)
 
-    fixed = [dict(r, _fixes=[]) for r in unique]
+    if continued:
+        issues.append(Issue("continued_row", column=row_name, count=len(continued), fixed=True))
+
+    fixed = [dict(r, _fixes=["continued_row"] if tuple(r.items()) in continued else []) for r in unique]
 
     # The definition's rules for each value (shacl/), on columns the other labels do not already cover
     checked = [c for c in columns if c["name"] in found and "全国地方公共団体コード" not in c["name"]
