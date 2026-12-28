@@ -29,3 +29,11 @@ models:
   - name: stg_labour_force_by_employment_type
   - name: stg_household_budget
   - name: stg_household_budget_by_income
+  - name: stg_household_budget_by_age
+  - name: stg_household_budget_by_size
+  - name: stg_household_budget_by_type
+  - name: stg_household_budget_by_tenure
+  - name: stg_household_budget_by_occupation
+  - name: stg_household_budget_by_income_septile
+  - name: stg_household_budget_by_expenditure_septile
+  - name: stg_household_budget_workers_by_age

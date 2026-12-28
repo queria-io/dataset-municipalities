@@ -1,0 +1,77 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都民のくらしむき 世帯人員別の家計支出（全世帯）
+  en: "Tokyo Household Budget Survey: monthly household expenditure by household size (all households)"
+description:
+  ja: |-
+    東京都生計分析調査（都民のくらしむき）の年報の第 6 表で、東京都内の全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、世帯人員と都平均で、用途別・品目別に持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。
+
+    - 項目は原典の見出しを「／」で連結したもので、上位の項目を含みます（「生計支出／消費支出／食料／外食」など）。同じ年の項目を足さないでください。世帯数分布・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は unit 列にあります
+    - 世帯人員の階層は、2011 年までが 2 人・3 人・4 人・5 人・6 人以上、2012 年からが 2 人・3 人・4 人・5 人以上です。1 人世帯の階層はありません
+    - 世帯数分布は、都内の世帯を 10,000 とした各階層の世帯の数です
+    - share（構成比）は消費支出を 100 とした割合です
+    - 2006〜2018 年は、現物総額（品目別の現物で受け取った額）の項目が入っています
+    - 2025 年の年報から、被服の項目名が「男子用・婦人用」から「男性用・女性用」に変わりました（洋服・シャツ・セーター類・下着類）。「めん類」は 2006〜2014 年だけで、2015 年からは「麺類」です
+  en: |-
+    Table 6 of the annual report of the Tokyo Family Income and Expenditure Survey (Tomin no Kurashimuki). It gives the annual average monthly living expenditure per household for all households in Tokyo, by household size and the Tokyo average, by purpose and item, from 2006. Each row is one year, one household size class, and one item.
+
+    - Item names are the headings of the source joined with "／", and include higher-level items (for example "生計支出／消費支出／食料／外食"). Do not sum items of the same year. Household distribution, number of surveyed households, household size, number of earners, and average age of the household head are also included as items, with units in the unit column.
+    - Household size classes are 2, 3, 4, 5, and 6 or more persons until 2011, and 2, 3, 4, and 5 or more persons from 2012. There is no class for one-person households.
+    - Household distribution is the number of households in each class, with the households in Tokyo set to 10,000.
+    - share is the ratio with consumption expenditure set to 100.
+    - For 2006-2018, items for the total in-kind amount (the amount received in kind by item) are included.
+    - From the 2025 annual report, clothing item names changed from "男子用・婦人用" to "男性用・女性用" (suits, shirts, sweaters, and underwear). "めん類" appears only in 2006-2014, and "麺類" from 2015.
+topics:
+  - 東京都
+  - 家計
+  - 家計調査
+  - 生計支出
+  - 消費支出
+  - 世帯人員
+  - 世帯
+  - 時系列
+sources:
+  - sb-index
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の年平均
+      en: Reference year (Western calendar). Values are annual averages for January to December
+  - name: size_class
+    title:
+      ja: 世帯人員
+      en: Household members
+    description:
+      ja: 都平均、世帯人員の階層（2011 年まで 2人・3人・4人・5人・6人以上、2012 年から 2人・3人・4人・5人以上）
+      en: '都平均 (Tokyo average) and classes of household size (through 2011: 2人, 3人, 4人, 5人, 6人以上; from 2012: 2人, 3人, 4人, 5人以上)'
+  - name: item
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+      en: Item name made by joining the headings of the original source with "／". Includes higher-level items
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: value の単位。円・人・世帯・歳・万分比
+      en: Unit of value. 円 (yen), 人 (persons), 世帯 (households), 歳 (years of age), 万分比 (per ten thousand)
+  - name: value
+    title:
+      ja: 実数
+      en: Actual value
+    description:
+      ja: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+      en: Annual average of monthly amounts, numbers of persons, etc. per household. Empty where not applicable
+  - name: share
+    title:
+      ja: 構成比
+      en: Composition ratio
+    description:
+      ja: ％。消費支出を100とした割合。該当なしは空
+      en: ％. Share with consumption expenditure as 100. Empty where not applicable

@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: raw_private_contracts
+  - name: raw_planned_works
+  - name: raw_planned_goods
+  - name: raw_procurement_source_files

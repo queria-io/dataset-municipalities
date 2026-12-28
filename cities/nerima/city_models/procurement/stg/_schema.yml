@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_private_contracts
+  - name: stg_planned_works
+  - name: stg_planned_goods
+  - name: stg_procurement_source_files
