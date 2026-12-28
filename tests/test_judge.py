@@ -275,3 +275,23 @@ def test_capacity_column_ignores_totals_examples_and_empty_facility_rows():
         result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
         assert [r["想定収容人数"] for r in result.rows] == ["395", "319"]
         assert any(i.column == "想定収容人数" and i.original == "収容人数" for i in result.issues)
+
+
+def test_komae_event_skips_only_rows_without_any_event_information(monkeypatch):
+    from scripts import build_city
+
+    item = next(item for item in build_city.load_items() if item["id"] == "event")
+    csv_text = (
+        "都道府県コード又は市区町村コード,NO,都道府県名,市区町村名,イベント名,"
+        "開始日,終了日,開始時間,終了時間,場所名称,住所,補足情報\n"
+        "132195,41,東京都,狛江市,催し,2026-01-05,2026-01-05,10:00,11:00,公民館,○○市中央,\n"
+        "132195,42,東京都,狛江市,　,,,,,,,\n"
+        "132195,43,東京都,狛江市,,,,,,,,記録がある行\n"
+    )
+    monkeypatch.setattr(build_city.read, "download", lambda *args: csv_text.encode())
+    monkeypatch.setattr(build_city.file_dates, "enrich", lambda code, source: source)
+
+    _, result = build_city.judge_item({"lg_code": "132195"}, item, TODAY)
+
+    assert [row["イベント名"] for row in result.rows] == ["催し", ""]
+    assert [issue.count for issue in result.issues if issue.label == "metadata_only_row"] == [1]

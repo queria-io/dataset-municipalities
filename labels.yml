@@ -37,6 +37,12 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: metadata_only_row
+  text: 行番号や自治体情報だけが入力された行があります（{count} 行）
+  fix: イベントや施設などの情報がない行を消す
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: capacity_unknown
   text: 想定収容人数に「-」が入っています（{count} 件）
   fix: 人数が分からないときは空欄にする

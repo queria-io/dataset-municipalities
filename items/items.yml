@@ -8989,6 +8989,13 @@
   identifiers: [全国地方公共団体コード, 所在地_全国地方公共団体コード, 緯度, 経度]
   aliases: {市区町村コード: 全国地方公共団体コード, 料金_要否: 料金種別, 共催・協力団体: 共催団体}
   sources:
+    - lg_code: '132195'
+      title: イベント一覧
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132195d0000000001
+      url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_event.csv
+      format: CSV
+      license: CC-BY-4.0
+      empty_row_metadata: [都道府県コード又は市区町村コード, 'NO', 都道府県名, 市区町村名]
     - {"lg_code": "084433", "title": "イベント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=2069", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=16038", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-12-18"}
     - {"lg_code": "083020", "title": "イベント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1834", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14899", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "172111", "title": "イベント一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172111_event", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/16874a9a-53e7-4e06-a3f9-566f1140bbc4/resource/3d769b7b-44e8-422c-aa9e-bfac7a797bf5/download/172111_event.csv", "format": "CSV", "license": "cc-by", "modified": "2025-12-06"}

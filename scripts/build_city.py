@@ -395,7 +395,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "empty_row_metadata"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -422,9 +422,12 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
-                         inspect_inventory=observations.record_file_list)
+                         inspect_inventory=observations.record_file_list,
+                         empty_row_metadata=tuple(entry.get("empty_row_metadata", ())))
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
+    if "empty_row_metadata" in entry and not result.rows:
+        raise ValueError(f"No data rows in the configured file: {source.url}")
     if "delimiter" in entry and not result.rows:
         raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
     if source.format == "HTML" and not result.rows:

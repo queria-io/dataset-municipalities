@@ -132,7 +132,8 @@ def _swapped(lat: str, lng: str) -> bool:
 
 
 def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[list[str]],
-          publisher: str, modified: str, today: date, *, inspect_inventory=None) -> Result:
+          publisher: str, modified: str, today: date, *, inspect_inventory=None,
+          empty_row_metadata: tuple[str, ...] = ()) -> Result:
     names = [c["name"] for c in columns]
     header_at = find_header(rows, columns, aliases if item.get("id") == "open_data_list" else None)
     header = rows[header_at] if rows else []
@@ -152,6 +153,14 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if header[:1] == ["#property"]:
         # LinkData spreadsheets put the RDF schema immediately below the column names.
         body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
+    metadata_only = 0
+    if empty_row_metadata:
+        metadata_indices = {i for i, name in enumerate(header) if name in empty_row_metadata}
+        payload = [row for row in body if any(
+            value.strip() for i, value in enumerate(row) if i not in metadata_indices
+        )]
+        metadata_only = len(body) - len(payload)
+        body = payload
     records = [{n: (r[i] if i < len(r) else "") for n, i in found.items()} for r in body]
 
     row_name = item["row_name"]
@@ -190,6 +199,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
         issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
     if empty:
         issues.append(Issue("empty_facility_row", count=empty, fixed=True))
+    if metadata_only:
+        issues.append(Issue("metadata_only_row", count=metadata_only, fixed=True))
     kept = [records[i] for i in indices]
     unique = list({tuple(r.items()): r for r in kept}.values())
     if len(unique) < len(kept):
