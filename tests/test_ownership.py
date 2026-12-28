@@ -165,3 +165,15 @@ def test_a_town_name_other_prefectures_have_does_not_reject_the_rows():
     assert ownership.select_rows("313891", rows, 0, {}) == rows
     assert ownership.select_rows("313891", rows, 0, {}, require_match=True) == []
     assert ownership.select_rows("313903", rows, 0, {}) == []
+
+
+def test_outside_facilities_in_own_location_only_file_are_kept():
+    rows = [
+        ["教育機関_学校名", "教育機関_学校所在地_市区町村"],
+        ["第一小学校", "板橋区"],
+        ["第二小学校", "板橋区"],
+        ["海浜特別支援学校", "鴨川市"],
+    ]
+    assert ownership.select_rows("131199", rows, 0, {}) == rows
+    # A shared/mismatched file still keeps only matching rows.
+    assert ownership.select_rows("131199", rows, 0, {}, require_match=True) == rows[:3]
