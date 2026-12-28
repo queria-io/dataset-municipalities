@@ -21,10 +21,16 @@ description:
 
     Queria processed Shichinohe Town's parcel boundaries published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria standardized the town and parcel number columns and retained geometries with numeric parcel numbers.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 青森県
-- 七戸町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 青森県
+  - 七戸町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Aomori Prefecture
+  - Shichinohe Town
 language: ja
 spatial_coverage:
 - '024023'

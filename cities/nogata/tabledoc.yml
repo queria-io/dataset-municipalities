@@ -21,10 +21,16 @@ description:
 
     Queria processed the [parcel reference map](https://data.bodik.jp/dataset/402044_land_lot_correspondence_map) published by Nogata City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Oaza names and numeric lot numbers were used, excluding the 99999 series identified by the city as an example of an unnumbered area. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 直方市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 直方市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Nogata City
 language: ja
 spatial_coverage:
 - '402044'

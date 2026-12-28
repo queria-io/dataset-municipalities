@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Otofuke Town Parcel Map](https://www.harp.lg.jp/opendata/dataset/2035.html) as of January 1, 2026, published by Otofuke Town under a Creative Commons Attribution license. Parcels with a valid main lot number were selected, town names and lot numbers were standardized, and coordinates were converted to longitude and latitude. Self-touching and interior contours were corrected where the parcel outline could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 音更町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 音更町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Otofuke Town
 language: ja
 spatial_coverage:
 - '016314'

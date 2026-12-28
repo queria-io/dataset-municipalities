@@ -13,10 +13,16 @@ description:
 
     Source: Shirosato Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 茨城県
-- 城里町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 茨城県
+  - 城里町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ibaraki Prefecture
+  - Shirosato Town
 language: ja
 spatial_coverage:
 - 083101

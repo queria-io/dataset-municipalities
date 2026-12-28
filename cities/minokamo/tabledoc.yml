@@ -13,10 +13,16 @@ description:
 
     Source: Minokamo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岐阜県
-- 美濃加茂市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岐阜県
+  - 美濃加茂市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gifu Prefecture
+  - Minokamo City
 language: ja
 spatial_coverage:
 - '212113'

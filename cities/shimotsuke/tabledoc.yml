@@ -21,10 +21,16 @@ description:
 
     Queria processed Shimotsuke City's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names come from the accompanying code list. Unnumbered features were excluded and coordinates converted to longitude and latitude. [Source](https://www.city.shimotsuke.lg.jp/0017/info-0000006947-3.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 栃木県
-- 下野市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 栃木県
+  - 下野市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tochigi Prefecture
+  - Shimotsuke City
 language: ja
 spatial_coverage:
 - 092169

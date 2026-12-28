@@ -13,11 +13,18 @@ description:
 
     The 23 wards of Tokyo use the [fiscal 2024 base year roadside land value map data](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000017) of the Tokyo Metropolitan Government Bureau of Taxation (CC BY 4.0). [Machida](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/rosenka.html), [Toyota](https://data.bodik.jp/dataset/232114_rosenkazu) and [Kaizuka](https://data.bodik.jp/dataset/272086_rosenkazu) publish under CC BY 4.0, [Kakogawa](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse) under [the city's terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d) and CC BY 4.0, and [Utsunomiya](https://catalog.city.utsunomiya.tochigi.jp/dataset/koteishisannzei-rosennka) and [Fukuyama](https://data.city.fukuyama.hiroshima.jp/dataset/street_value) under CC BY with no stated version. Queria unified the columns, converted Tokyo's prices from thousands of yen to yen, and converted lines in plane rectangular coordinates to longitude and latitude. Lines of Utsunomiya and Kakogawa, which are distributed on the old Japanese datum, were converted to the World Geodetic System with [the Geospatial Information Authority's conversion parameters](https://www.gsi.go.jp/sokuchikijun/tky2jgd_download.html), TKY2JGD.par Ver.2.1.2. One line of Fukuyama with no price was left out. Fukuyama's price is the calculated price before the adjustment, and Machida's is the price after the third-year adjustment (ROSEN_K3).
 topics:
-- 固定資産税
-- 路線価
-- 地価
-- オープンデータ
-- 固定資産税路線価
+  ja:
+  - 固定資産税
+  - 路線価
+  - 地価
+  - オープンデータ
+  - 固定資産税路線価
+  en:
+  - fixed asset tax
+  - roadside land values
+  - land prices
+  - open data
+  - Fixed Asset Tax Roadside Land Values
 language: ja
 spatial_coverage:
 - JP

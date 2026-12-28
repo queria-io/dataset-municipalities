@@ -27,10 +27,16 @@ description:
 
     See Parcel map sources and terms of use in the dataset documents.
 topics:
-- 地番
-- 固定資産税
-- オープンデータ
-- 地番参考図
+  ja:
+  - 地番
+  - 固定資産税
+  - オープンデータ
+  - 地番参考図
+  en:
+  - lot numbers
+  - fixed asset tax
+  - open data
+  - Parcel Number Reference Map
 language: ja
 spatial_coverage:
 - JP

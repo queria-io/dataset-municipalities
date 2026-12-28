@@ -33,14 +33,24 @@ description:
 
     Queria processed [Toyota City's parcel reference map](https://data.bodik.jp/dataset/232114_chibanzu) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published town names and numeric lot numbers were retained. Labels containing symbols, such as roads, waterways and merged parcels, were omitted. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 愛知県
-- 豊田市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁字
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 愛知県
+  - 豊田市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁字
+  en:
+  - standard municipal open datasets
+  - open data
+  - Aichi Prefecture
+  - Toyota City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '232114'

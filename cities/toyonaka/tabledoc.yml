@@ -25,14 +25,24 @@ description:
 
     Queria processed [Toyonaka City's parcel reference map as of January 1, 2025](https://data.bodik.jp/dataset/272035_chibansanko), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched town codes in the source parcel identifier to the [city's town-name table](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c) and retained numeric main, branch and sub-branch lot numbers. Features numbered zero and one entry with consecutive hyphens were excluded. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VI to longitude and latitude using the supplied projection definition. Self-touching rings were repaired where the boundary and area could be preserved. The reference map cannot be used to establish land rights or calculate areas.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 豊中市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 豊中市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Toyonaka City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '272035'

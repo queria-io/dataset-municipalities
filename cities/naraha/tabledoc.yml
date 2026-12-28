@@ -13,10 +13,16 @@ description:
 
     Source: Naraha Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 楢葉町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 楢葉町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Naraha Town
 language: ja
 spatial_coverage:
 - '075426'

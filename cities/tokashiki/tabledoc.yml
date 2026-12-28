@@ -13,10 +13,16 @@ description:
 
     Source: Tokashiki Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 沖縄県
-- 渡嘉敷村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 沖縄県
+  - 渡嘉敷村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Okinawa Prefecture
+  - Tokashiki Village
 language: ja
 spatial_coverage:
 - '473537'

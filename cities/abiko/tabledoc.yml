@@ -17,10 +17,16 @@ description:
 
     The parcel reference map of Abiko City uses its [Parcel Reference Map as of January 1, 2025](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and processed by Queria. Queria combines the source oaza and koaza names and converts the geometry from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. Features without lot numbers and labels with an unverified "LS-" prefix were excluded. Queria repaired self-touching contours where their boundaries and area could be preserved and excluded 37 parcels with remaining self-intersections. [Download files](https://opendata.pref.chiba.lg.jp/datasets/3657)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 千葉県
-- 我孫子市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 千葉県
+  - 我孫子市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Chiba Prefecture
+  - Abiko City
 language: ja
 spatial_coverage:
 - '122220'

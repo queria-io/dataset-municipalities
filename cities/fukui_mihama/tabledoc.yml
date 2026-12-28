@@ -13,10 +13,16 @@ description:
 
     Source: Mihama Town, Fukui (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福井県
-- 美浜町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福井県
+  - 美浜町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukui Prefecture
+  - Mihama Town, Fukui
 language: ja
 spatial_coverage:
 - '184420'

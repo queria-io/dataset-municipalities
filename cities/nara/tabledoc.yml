@@ -19,14 +19,24 @@ description:
 
     Source: Nara City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 奈良県
-- 奈良市
-- 人口
-- 世帯
-- 住民基本台帳
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 奈良県
+  - 奈良市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nara Prefecture
+  - Nara City
+  - population
+  - households
+  - Basic Resident Register
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '292010'

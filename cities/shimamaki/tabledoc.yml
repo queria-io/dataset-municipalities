@@ -13,10 +13,16 @@ description:
 
     Source: Shimamaki Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 島牧村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 島牧村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Shimamaki Village
 language: ja
 spatial_coverage:
 - 013919

@@ -13,10 +13,16 @@ description:
 
     Source: Osato Town, Miyagi (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 宮城県
-- 大郷町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 宮城県
+  - 大郷町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Miyagi Prefecture
+  - Osato Town, Miyagi
 language: ja
 spatial_coverage:
 - 044229

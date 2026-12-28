@@ -17,19 +17,34 @@ description:
 
     Source: Tsukuba City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 茨城県
-- つくば市
-- 人口
-- 避難場所
-- 公衆無線LAN
-- 消防水利
-- 投票所
-- 介護
-- 子育て
-- 学校
-- 駐輪場
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 茨城県
+  - つくば市
+  - 人口
+  - 避難場所
+  - 公衆無線LAN
+  - 消防水利
+  - 投票所
+  - 介護
+  - 子育て
+  - 学校
+  - 駐輪場
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ibaraki Prefecture
+  - Tsukuba City
+  - population
+  - evacuation sites
+  - public Wi-Fi
+  - firefighting water sources
+  - polling places
+  - long-term care
+  - childcare
+  - schools
+  - bicycle parking
 language: ja
 spatial_coverage:
 - 082201

@@ -17,10 +17,16 @@ description:
 
     Queria processed the [2026 Iga City parcel map](https://data.bodik.jp/dataset/_chibanzu) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined the town and subdistrict names, omitted features without lot numbers, and converted Japan Plane Rectangular Coordinate System zone VI to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 三重県
-- 伊賀市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 三重県
+  - 伊賀市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Mie Prefecture
+  - Iga City
 language: ja
 spatial_coverage:
 - '242161'

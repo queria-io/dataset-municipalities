@@ -17,10 +17,16 @@ description:
 
     Queria processed Tsuyama City's cadastral maps for five districts as of January 1, 2025, released under the Public Data License v1.0 ([former Tsuyama](https://tsuyama.dataeye.jp/datasets/6377), [Kamo](https://tsuyama.dataeye.jp/datasets/6378), [Aba](https://tsuyama.dataeye.jp/datasets/6379), [Shoboku](https://tsuyama.dataeye.jp/datasets/6380), and [Kume](https://tsuyama.dataeye.jp/datasets/6381)). Town names come from the bundled code tables. Zone V coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved, and seven invalid parcels were excluded.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岡山県
-- 津山市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岡山県
+  - 津山市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Okayama Prefecture
+  - Tsuyama City
 language: ja
 spatial_coverage:
 - '332038'

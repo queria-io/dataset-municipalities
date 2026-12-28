@@ -13,10 +13,16 @@ description:
 
     Source: Nankan Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 熊本県
-- 南関町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 熊本県
+  - 南関町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kumamoto Prefecture
+  - Nankan Town
 language: ja
 spatial_coverage:
 - '433675'

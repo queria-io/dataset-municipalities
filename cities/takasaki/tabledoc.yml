@@ -17,10 +17,16 @@ description:
 
     Queria processed [Takasaki City's parcel reference map as of January 1, 2026](https://www.city.takasaki.gunma.jp/page/3130.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched leaders to annotation IDs and used their parcel-side endpoints to assign lot numbers to polygons. Where no leader exists, Queria used the annotation point. Queria used the town code table in the [city's specification](https://www.city.takasaki.gunma.jp/uploaded/attachment/42707.pdf) and retained parcels with one numeric lot number assignment. Coordinates were converted from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. The reference map cannot be used to establish boundaries or land rights, or to calculate areas.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 群馬県
-- 高崎市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 群馬県
+  - 高崎市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gunma Prefecture
+  - Takasaki City
 language: ja
 spatial_coverage:
 - '102024'

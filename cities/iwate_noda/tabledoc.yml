@@ -13,10 +13,16 @@ description:
 
     Source: Noda Village, Iwate (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岩手県
-- 野田村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岩手県
+  - 野田村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Iwate Prefecture
+  - Noda Village, Iwate
 language: ja
 spatial_coverage:
 - '035033'

@@ -13,10 +13,16 @@ description:
 
     Source: Bungotakada City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大分県
-- 豊後高田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大分県
+  - 豊後高田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Oita Prefecture
+  - Bungotakada City
 language: ja
 spatial_coverage:
 - '442097'

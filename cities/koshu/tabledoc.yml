@@ -17,10 +17,16 @@ description:
 
     Queria processed Koshu City's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names combine the source's oaza and koaza names. Numeric lot numbers were retained. Coordinates were converted from Japan Plane Rectangular CS VIII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.city.koshu.yamanashi.jp/docs/2026100600016/)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山梨県
-- 甲州市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山梨県
+  - 甲州市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamanashi Prefecture
+  - Koshu City
 language: ja
 spatial_coverage:
 - '192139'

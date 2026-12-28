@@ -17,10 +17,16 @@ description:
 
     Queria processed the [parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/243248_chibansankouzu) published by Toin Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). An annotation that exactly matches the end of a leader is assigned to the parcel containing its opposite end. Other annotations use their recorded position. Town names come from the bundled oaza boundaries and the town code table. Coordinates were converted from Japan Plane Rectangular CS VI on a global geodetic datum. The data includes unambiguous numeric parcel numbers.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 三重県
-- 東員町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 三重県
+  - 東員町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Mie Prefecture
+  - Toin Town
 language: ja
 spatial_coverage:
 - '243248'

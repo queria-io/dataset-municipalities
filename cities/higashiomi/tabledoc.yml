@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Higashiomi City Parcel Reference Map](https://www.city.higashiomi.shiga.jp/kurashi_tetsuzuki/zeikin/1001802/1011659.html) as of January 1, 2026, published by Higashiomi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names were matched to the accompanying oaza code table, and parcel coordinates were converted to longitude and latitude. Self-touching boundaries were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 滋賀県
-- 東近江市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 滋賀県
+  - 東近江市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shiga Prefecture
+  - Higashiomi City
 language: ja
 spatial_coverage:
 - '252131'

@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Iwata City parcel map as of January 1, 2026](https://www.city.iwata.shizuoka.jp/shiseijouhou/1006207/1002775.html), published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria added town names from the included boundaries, excluded unnumbered features, and repaired self-touching shapes. The files do not specify a coordinate reference system, so Queria used Japan Plane Rectangular Zone VIII on a global geodetic datum and converted coordinates to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 静岡県
-- 磐田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 静岡県
+  - 磐田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shizuoka Prefecture
+  - Iwata City
 language: ja
 spatial_coverage:
 - '222119'

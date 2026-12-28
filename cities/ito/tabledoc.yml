@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Ito City Parcel Map](https://opendata.pref.shizuoka.jp/dataset/12868.html) as of January 1, 2026, published by Ito City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone VIII to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 静岡県
-- 伊東市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 静岡県
+  - 伊東市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shizuoka Prefecture
+  - Ito City
 language: ja
 spatial_coverage:
 - '222089'

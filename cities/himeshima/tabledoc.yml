@@ -13,10 +13,16 @@ description:
 
     Source: Himeshima Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大分県
-- 姫島村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大分県
+  - 姫島村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Oita Prefecture
+  - Himeshima Village
 language: ja
 spatial_coverage:
 - '443221'

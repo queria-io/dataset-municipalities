@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Izunokuni parcel reference map as of January 1, 2026](https://opendata.pref.shizuoka.jp/dataset/12612.html), published by Izunokuni City through Shizuoka Prefecture's data catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added oaza names from the included code table and converted the coordinates of numbered parcels to longitude and latitude. The city reports that some mountainous areas are not covered.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 静岡県
-- 伊豆の国市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 静岡県
+  - 伊豆の国市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shizuoka Prefecture
+  - Izunokuni City
 language: ja
 spatial_coverage:
 - '222259'

@@ -13,10 +13,16 @@ description:
 
     Source: Miyazaki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 宮崎県
-- 宮崎市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 宮崎県
+  - 宮崎市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Miyazaki Prefecture
+  - Miyazaki City
 language: ja
 spatial_coverage:
 - '452017'

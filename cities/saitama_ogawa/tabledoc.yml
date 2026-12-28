@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Ogawa Town Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3460) as of January 1, 2026, published by Ogawa Town under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries, and town names, lot numbers, and coordinate formats were standardized.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 小川町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 小川町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Ogawa Town, Saitama
 language: ja
 spatial_coverage:
 - '113433'

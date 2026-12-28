@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Nikko City parcel map as of January 1, 2026](https://www.city.nikko.lg.jp/torikumi/dx/5419.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria joined parcel boundaries to the included lot number table by the city's parcel ID and added oaza names from the city's data specification. Every lot number attached to a parcel was retained. Unnumbered areas were omitted. Queria repaired self-touching rings where their boundary and area could be preserved, and converted the coordinates to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 栃木県
-- 日光市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 栃木県
+  - 日光市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tochigi Prefecture
+  - Nikko City
 language: ja
 spatial_coverage:
 - 092061

@@ -17,14 +17,24 @@ description:
 
     Source: Otsu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 滋賀県
-- 大津市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 滋賀県
+  - 大津市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shiga Prefecture
+  - Otsu City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '252018'

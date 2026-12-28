@@ -17,11 +17,18 @@ description:
 
     Source: Official websites of prefectures and municipalities (the URL of each row is in the url column of the notices table). Collected by Queria's crawler.
 topics:
-- 入札
-- プロポーザル
-- 補助金
-- 都道府県
-- 市区町村
+  ja:
+    - 入札
+    - プロポーザル
+    - 補助金
+    - 都道府県
+    - 市区町村
+  en:
+    - bidding
+    - requests for proposals
+    - subsidies
+    - prefectures
+    - municipalities
 language: ja
 spatial_coverage:
 - JP

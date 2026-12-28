@@ -17,10 +17,16 @@ description:
 
     Source: Fuchu City, Hiroshima (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 広島県
-- 府中市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 広島県
+  - 府中市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hiroshima Prefecture
+  - Fuchu City, Hiroshima
 language: ja
 spatial_coverage:
 - '342084'

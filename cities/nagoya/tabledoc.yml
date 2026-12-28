@@ -21,15 +21,26 @@ description:
 
     Source: Nagoya City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 愛知県
-- 名古屋市
-- 人口
-- 世帯
-- 公簿人口
-- 学区
-- 町丁目
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 愛知県
+  - 名古屋市
+  - 人口
+  - 世帯
+  - 公簿人口
+  - 学区
+  - 町丁目
+  en:
+  - standard municipal open datasets
+  - open data
+  - Aichi Prefecture
+  - Nagoya City
+  - population
+  - households
+  - registered population
+  - school districts
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '231002'

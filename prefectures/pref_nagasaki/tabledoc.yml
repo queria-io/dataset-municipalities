@@ -13,9 +13,14 @@ description:
 
     Source: Nagasaki Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 長崎県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 長崎県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nagasaki Prefecture
 language: ja
 spatial_coverage:
 - '420000'

@@ -17,10 +17,16 @@ description:
 
     Queria processed the [MLIT prototype land-boundary data](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) derived from [Kyoto City's property-tax parcel map](https://data.city.kyoto.lg.jp/dataset/00677/) as of January 1, 2024 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Ward and town names were combined, features without a lot number or a valid shape were removed, and coordinates were converted to longitude and latitude. When reusing the data, credit the sources and modifications and include Kyoto City's original terms provided with this dataset. [MLIT terms of use](https://www.mlit.go.jp/link.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 京都府
-- 京都市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 京都府
+  - 京都市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kyoto Prefecture
+  - Kyoto City
 language: ja
 spatial_coverage:
 - '261009'

@@ -25,12 +25,20 @@ description:
 
     The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved. Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 中野区
-- 住居表示
-- GIS
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 中野区
+  - 住居表示
+  - GIS
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Nakano Ward, Tokyo
+  - residential addresses
+  - GIS
 language: ja
 spatial_coverage:
 - '131148'

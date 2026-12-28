@@ -13,10 +13,16 @@ description:
 
     Source: Annaka City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 群馬県
-- 安中市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 群馬県
+  - 安中市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gunma Prefecture
+  - Annaka City
 language: ja
 spatial_coverage:
 - '102113'

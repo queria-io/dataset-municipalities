@@ -13,11 +13,18 @@ description:
 
     The rows of Nakano Ward come from the "Residential Address Indication Register Map" (https://www2.wagmap.jp/nakanodatamap/OpenData?mids=67) that Nakano Ward publishes under CC BY 4.0, processed by Queria.
 topics:
-- 住所
-- 住居番号
-- GIS
-- オープンデータ
-- 住居表示
+  ja:
+  - 住所
+  - 住居番号
+  - GIS
+  - オープンデータ
+  - 住居表示
+  en:
+  - addresses
+  - residence numbers
+  - GIS
+  - open data
+  - Residential Address Indication (Juko Hyoji)
 language: ja
 spatial_coverage:
 - JP

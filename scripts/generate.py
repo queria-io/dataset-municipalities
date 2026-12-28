@@ -93,6 +93,18 @@ def topics(item: dict) -> list[str]:
     return item.get("topics", ["自治体標準オープンデータセット"])
 
 
+TOPICS_EN = yaml.safe_load((ROOT / "items/topics_en.yml").read_text())
+
+
+def dataset_topics(names: list[str], names_en: dict) -> dict:
+    """A dataset's topics by language. names_en has the names of the municipality and the items.
+
+    A topic with no English stops the script; add it to items/topics_en.yml.
+    """
+    english = TOPICS_EN | names_en
+    return lang(names, list(dict.fromkeys(t if t.isascii() else english[t] for t in names)))
+
+
 def entity(name: str) -> dict:
     """The tabledoc entity of the column with the code of the municipality that published the row."""
     return {"entity": "city"} if name in ("全国地方公共団体コード", "local_government_code") else {}
@@ -203,7 +215,7 @@ def theme(item: dict, table_doc: dict) -> None:
             "Which municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.\n\n"
             "Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.",
         ),
-        "topics": [*topics(item), "オープンデータ", item["name"]],
+        "topics": dataset_topics([*topics(item), "オープンデータ", item["name"]], {item["name"]: item["name_en"]}),
         "language": "ja",
         "spatial_coverage": ["JP"],
         "licenses": item.get("licenses", ["CC-BY-4.0"]),
@@ -443,6 +455,9 @@ def city(m: dict, all_items: list[dict]) -> None:
             doc[key] = doc.get(key, []) + [v for v in value if v not in doc.get(key, [])]
         else:
             doc[key] = value
+    doc["topics"] = dataset_topics(
+        doc["topics"], {m["prefecture"]: prefecture_en(m["prefecture"]), m["name"]: name_en(m)}
+        | {item["name"]: item["name_en"] for item in all_items})
     schemas = {"ods": ods_schema()} | {schema["name"]: schema for schema in doc.get("schemas", [])}
     for name_to_hide in ("checks", "notices"):
         schemas.setdefault(name_to_hide, {"name": name_to_hide, "description": hidden[name_to_hide]})["hidden"] = True

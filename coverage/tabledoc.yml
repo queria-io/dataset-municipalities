@@ -51,10 +51,16 @@ description:
 
     Source: Open data published by each municipality (the URL of each file is in sources). Created by Queria.
 topics:
-  - 自治体標準オープンデータセット
-  - オープンデータ
-  - 公開状況
-  - 市区町村
+  ja:
+    - 自治体標準オープンデータセット
+    - オープンデータ
+    - 公開状況
+    - 市区町村
+  en:
+    - standard municipal open datasets
+    - open data
+    - publication status
+    - municipalities
 language: ja
 spatial_coverage:
 - JP

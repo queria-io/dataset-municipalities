@@ -13,10 +13,16 @@ description:
 
     Source: Moseushi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 妹背牛町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 妹背牛町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Moseushi Town
 language: ja
 spatial_coverage:
 - 014338

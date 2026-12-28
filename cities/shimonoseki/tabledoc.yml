@@ -17,15 +17,26 @@ description:
 
     Source: Shimonoseki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山口県
-- 下関市
-- 人口
-- 世帯
-- 年齢別人口
-- 住民基本台帳
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山口県
+  - 下関市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamaguchi Prefecture
+  - Shimonoseki City
+  - population
+  - households
+  - population by age
+  - Basic Resident Register
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '352012'

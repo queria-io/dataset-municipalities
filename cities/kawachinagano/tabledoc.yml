@@ -17,10 +17,16 @@ description:
 
     Queria processed Kawachinagano City's parcel polygons as of January 1, 2026, and the town code table included with the 2025 release, both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The town code table is identical in the 2020–2025 releases. Empty components within numeric lot numbers were preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VI to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 河内長野市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 河内長野市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Kawachinagano City
 language: ja
 spatial_coverage:
 - '272167'

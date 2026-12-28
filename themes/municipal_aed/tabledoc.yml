@@ -21,9 +21,14 @@ description:
 
     AED locations in Kahoku are from the [Ishikawa Central Urban Area Open Data portal](https://portal-data.city.kanazawa.ishikawa.jp/). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- AED設置箇所一覧
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - AED設置箇所一覧
+  en:
+  - standard municipal open datasets
+  - open data
+  - AED Location List
 language: ja
 spatial_coverage:
 - JP

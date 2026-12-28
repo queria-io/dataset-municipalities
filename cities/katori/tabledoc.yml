@@ -13,10 +13,16 @@ description:
 
     Source: Katori City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 千葉県
-- 香取市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 千葉県
+  - 香取市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Chiba Prefecture
+  - Katori City
 language: ja
 spatial_coverage:
 - '122360'

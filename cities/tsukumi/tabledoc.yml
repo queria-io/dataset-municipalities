@@ -13,10 +13,16 @@ description:
 
     Source: Tsukumi City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大分県
-- 津久見市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大分県
+  - 津久見市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Oita Prefecture
+  - Tsukumi City
 language: ja
 spatial_coverage:
 - '442071'

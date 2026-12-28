@@ -21,10 +21,16 @@ description:
 
     Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 奈井江町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 奈井江町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Naie Town
 language: ja
 spatial_coverage:
 - 014249

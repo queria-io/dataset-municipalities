@@ -13,10 +13,16 @@ description:
 
     Source: Matsushima Town, Miyagi (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 宮城県
-- 松島町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 宮城県
+  - 松島町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Miyagi Prefecture
+  - Matsushima Town, Miyagi
 language: ja
 spatial_coverage:
 - '044016'

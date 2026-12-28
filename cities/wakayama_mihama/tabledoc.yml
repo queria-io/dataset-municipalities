@@ -19,10 +19,16 @@ description:
 
     Source: Mihama Town, Wakayama (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 和歌山県
-- 美浜町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 和歌山県
+  - 美浜町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Wakayama Prefecture
+  - Mihama Town, Wakayama
 language: ja
 spatial_coverage:
 - '303810'

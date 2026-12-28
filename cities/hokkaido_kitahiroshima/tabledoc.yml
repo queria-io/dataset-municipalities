@@ -17,10 +17,16 @@ description:
 
     The parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 北広島市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 北広島市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Kitahiroshima City, Hokkaido
 language: ja
 spatial_coverage:
 - '012343'

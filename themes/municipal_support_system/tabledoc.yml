@@ -17,9 +17,14 @@ description:
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 支援制度（給付金）情報
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 支援制度（給付金）情報
+  en:
+  - standard municipal open datasets
+  - open data
+  - Support System (Benefit) Information
 language: ja
 spatial_coverage:
 - JP

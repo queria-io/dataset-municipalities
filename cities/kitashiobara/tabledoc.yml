@@ -13,10 +13,16 @@ description:
 
     Source: Kitashiobara Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 北塩原村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 北塩原村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Kitashiobara Village
 language: ja
 spatial_coverage:
 - '074021'

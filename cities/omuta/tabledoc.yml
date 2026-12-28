@@ -25,10 +25,16 @@ description:
 
     Queria processed the [Omuta parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402028_26), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Parcel keys were split into oaza codes and lot numbers, and names were joined from the bundled oaza name layer. Parcels with numeric lot numbers and branch numbers were included. The source files lack a CRS definition. Queria matched official land price points to the same lot numbers and converted the shapes from Japan Plane Rectangular Zone II on a global geodetic datum to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 大牟田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 大牟田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Omuta City
 language: ja
 spatial_coverage:
 - '402028'

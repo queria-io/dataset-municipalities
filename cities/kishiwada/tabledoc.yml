@@ -25,10 +25,16 @@ description:
 
     Queria processed Kishiwada City's fiscal year 2026 parcel map published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the city's code table and converted coordinates to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 岸和田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 岸和田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Kishiwada City
 language: ja
 spatial_coverage:
 - '272027'

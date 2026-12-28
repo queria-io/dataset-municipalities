@@ -17,10 +17,16 @@ description:
 
     Queria processed [Ube City's parcel reference map as of January 1, 2026](https://yamaguchi-opendata.jp/ckan/dataset/352021_ube_chibanzu1), published under [CC BY](https://opendefinition.org/licenses/cc-by/). Queria joined town and subdivision codes to the bundled lookup, retained unambiguous names, numeric lot numbers, and valid parcel boundaries, and converted coordinates from JGD2000 Japan Plane Rectangular CS III to longitude and latitude. The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山口県
-- 宇部市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山口県
+  - 宇部市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamaguchi Prefecture
+  - Ube City
 language: ja
 spatial_coverage:
 - '352021'

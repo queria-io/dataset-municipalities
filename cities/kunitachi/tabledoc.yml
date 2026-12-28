@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Kunitachi City parcel map as of January 1, 2026](https://www.city.kunitachi.tokyo.jp/soshiki/Dept01/Div03/Sec01/oshirase/11883.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the town names and lot numbers recorded in the parcel polygons, omitted areas with unknown lot numbers, and converted coordinates to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 国立市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 国立市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Kunitachi City
 language: ja
 spatial_coverage:
 - '132152'

@@ -17,35 +17,65 @@ description:
 
     Source: Tokyo Metropolis (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 道路工事
-- 路上工事
-- エレベーター
-- 子育て
-- 保育所
-- 児童館
-- 施設
-- GIS
-- カタログ
-- メタデータ
-- 人口
-- 世帯
-- 町丁
-- 外国人
-- 賃金
-- 賞与
-- 労働時間
-- 雇用
-- 入職率
-- 離職率
-- 賃金指数
-- 食品衛生
-- 営業許可
-- 飲食店
-- 生活衛生
-- 産業
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 道路工事
+  - 路上工事
+  - エレベーター
+  - 子育て
+  - 保育所
+  - 児童館
+  - 施設
+  - GIS
+  - カタログ
+  - メタデータ
+  - 人口
+  - 世帯
+  - 町丁
+  - 外国人
+  - 賃金
+  - 賞与
+  - 労働時間
+  - 雇用
+  - 入職率
+  - 離職率
+  - 賃金指数
+  - 食品衛生
+  - 営業許可
+  - 飲食店
+  - 生活衛生
+  - 産業
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - roadworks
+  - elevators
+  - childcare
+  - childcare centers
+  - children's centers
+  - facilities
+  - GIS
+  - catalog
+  - metadata
+  - population
+  - households
+  - neighborhoods
+  - foreign nationals
+  - wages
+  - bonuses
+  - working hours
+  - employment
+  - accession rate
+  - separation rate
+  - wage indices
+  - food sanitation
+  - business permits
+  - restaurants
+  - environmental health
+  - industry
 language: ja
 spatial_coverage:
 - '130001'

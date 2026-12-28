@@ -17,14 +17,24 @@ description:
 
     Source: Hino City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 日野市
-- 多摩地域
-- 公共施設
-- 防災
-- GIS
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 日野市
+  - 多摩地域
+  - 公共施設
+  - 防災
+  - GIS
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Hino City
+  - Tama area
+  - public facilities
+  - disaster prevention
+  - GIS
 language: ja
 spatial_coverage:
 - '132128'

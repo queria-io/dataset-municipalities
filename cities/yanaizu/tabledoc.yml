@@ -13,10 +13,16 @@ description:
 
     Source: Yanaizu Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 柳津町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 柳津町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Yanaizu Town
 language: ja
 spatial_coverage:
 - '074233'

@@ -21,10 +21,16 @@ description:
 
     Queria processed Kamijima Town’s cadastral maps as of January 1, 2026, for Ikina, Iwagi and Yuge, standardizing town and lot names and converting coordinates to longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.town.kamijima.lg.jp/soshiki/5/28145.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 愛媛県
-- 上島町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 愛媛県
+  - 上島町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ehime Prefecture
+  - Kamijima Town
 language: ja
 spatial_coverage:
 - '383562'

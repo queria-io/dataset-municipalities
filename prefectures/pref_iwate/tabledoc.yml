@@ -13,9 +13,14 @@ description:
 
     Source: Iwate Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岩手県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岩手県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Iwate Prefecture
 language: ja
 spatial_coverage:
 - '030007'

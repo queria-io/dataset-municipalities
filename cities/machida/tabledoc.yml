@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Machida City cadastral map for property tax](https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/chisekizu.html) as of January 1, 2026, published by Machida City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names and lot numbers were mapped to common columns, parcels without a lot number were excluded, and coordinates were converted to longitude and latitude. Self-touching contours were split into outer and inner rings where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 町田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 町田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Machida City
 language: ja
 spatial_coverage:
 - '132098'

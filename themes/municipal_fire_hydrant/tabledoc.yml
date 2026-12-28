@@ -17,9 +17,14 @@ description:
 
     Source: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 消防水利施設一覧
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 消防水利施設一覧
+  en:
+  - standard municipal open datasets
+  - open data
+  - Firefighting Water Source List
 language: ja
 spatial_coverage:
 - JP

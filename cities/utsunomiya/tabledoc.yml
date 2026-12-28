@@ -29,14 +29,24 @@ description:
 
     Queria processed the [cadastral map as of January 1, 2026](https://catalog.city.utsunomiya.tochigi.jp/dataset/chibannzu-070101) published by Utsunomiya City under [CC BY](https://opendefinition.org/licenses/cc-by/). Queria added town names by town code and combined the main, branch and sub-branch lot numbers for all seven sections. Parcels with numeric lot numbers are included, and coordinates were converted from JGD2011 Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude. Queria labeled self-touching rings that were corrected while preserving their boundaries and areas. The city prepared the map as a reference for assessing property tax. [City terms of use](https://data.city.utsunomiya.tochigi.jp/terms/)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 栃木県
-- 宇都宮市
-- 人口
-- 世帯
-- 住民基本台帳
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 栃木県
+  - 宇都宮市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tochigi Prefecture
+  - Utsunomiya City
+  - population
+  - households
+  - Basic Resident Register
+  - neighborhoods
 language: ja
 spatial_coverage:
 - 092011

@@ -25,14 +25,24 @@ description:
 
     Queria processed the [Toyama parcel reference map as of January 1, 2026](https://opdt.city.toyama.lg.jp/dataset/chiban), published by Toyama City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the source oaza and koaza names and included numeric main and branch lot numbers. Coordinates were converted from JGD2000 Japan Plane Rectangular CS VII to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. The city reports that some areas are not covered. The map cannot be used to establish boundaries or rights, calculate areas, or provide evidence for applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 富山県
-- 富山市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 富山県
+  - 富山市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Toyama Prefecture
+  - Toyama City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '162019'

@@ -21,10 +21,16 @@ description:
 
     Queria processed the parcels of [Konan City's 2026 parcel reference map](https://www.city.kochi-konan.lg.jp/soshikikarasagasu/jyouhouseisakuka/OpenData/11504.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 149,967 shapes, 116,761 have a numeric lot number. 27 without a town name and 235 with invalid geometry were omitted, leaving 116,499 rows. The name of the former municipality, identified by the first digit of the town code, was added before each town name. Coordinates were converted from Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 高知県
-- 香南市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 高知県
+  - 香南市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kochi Prefecture
+  - Konan City, Kochi
 language: ja
 spatial_coverage:
 - '392111'

@@ -13,10 +13,16 @@ description:
 
     Source: Hannan City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 阪南市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 阪南市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Hannan City
 language: ja
 spatial_coverage:
 - '272329'

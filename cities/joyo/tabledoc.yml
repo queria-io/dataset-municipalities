@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Joyo City property tax parcel map as of January 1, 2026](https://data.bodik.jp/dataset/262072_koteishisanzeichibanzu), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the city's town-name list and kept the hyphens for blank components within lot numbers, matching their display on the city's reference maps. Features without a town name or lot number were omitted, and self-touching rings were repaired where their boundary and area could be preserved. The files did not specify a coordinate reference system. Queria verified Japan Plane Rectangular Zone VI on a global geodetic datum against public land price points and converted the coordinates to longitude and latitude. [Joyo City open data terms](https://odcs.bodik.jp/262072/tos/)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 京都府
-- 城陽市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 京都府
+  - 城陽市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kyoto Prefecture
+  - Joyo City
 language: ja
 spatial_coverage:
 - '262072'

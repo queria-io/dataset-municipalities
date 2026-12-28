@@ -13,10 +13,16 @@ description:
 
     Source: Tondabayashi City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 富田林市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 富田林市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Tondabayashi City
 language: ja
 spatial_coverage:
 - '272141'

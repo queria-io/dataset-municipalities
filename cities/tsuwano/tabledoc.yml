@@ -13,10 +13,16 @@ description:
 
     Source: Tsuwano Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 島根県
-- 津和野町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 島根県
+  - 津和野町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shimane Prefecture
+  - Tsuwano Town
 language: ja
 spatial_coverage:
 - '325015'

@@ -21,10 +21,16 @@ description:
 
     Adapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 双葉町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 双葉町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Futaba Town, Fukushima
 language: ja
 spatial_coverage:
 - 075469

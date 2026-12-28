@@ -13,10 +13,16 @@ description:
 
     Source: Kuma Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 熊本県
-- 球磨村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 熊本県
+  - 球磨村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kumamoto Prefecture
+  - Kuma Village
 language: ja
 spatial_coverage:
 - '435139'

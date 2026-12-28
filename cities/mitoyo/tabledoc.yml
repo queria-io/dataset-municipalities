@@ -13,10 +13,16 @@ description:
 
     Source: Mitoyo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 香川県
-- 三豊市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 香川県
+  - 三豊市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kagawa Prefecture
+  - Mitoyo City
 language: ja
 spatial_coverage:
 - '372081'

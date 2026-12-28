@@ -25,14 +25,24 @@ description:
 
     Source: Kurume City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 久留米市
-- 人口
-- 世帯
-- 住民基本台帳
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 久留米市
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Kurume City
+  - population
+  - households
+  - Basic Resident Register
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '402036'

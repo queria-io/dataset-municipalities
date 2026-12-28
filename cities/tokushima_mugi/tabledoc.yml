@@ -13,10 +13,16 @@ description:
 
     Source: Mugi Town, Tokushima (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 徳島県
-- 牟岐町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 徳島県
+  - 牟岐町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokushima Prefecture
+  - Mugi Town, Tokushima
 language: ja
 spatial_coverage:
 - '363839'

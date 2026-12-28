@@ -21,14 +21,24 @@ description:
 
     Queria processed the [Kawagoe City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3472) as of January 1, 2026, published by Kawagoe City under the Public Data License 1.0. Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone IX to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 川越市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 川越市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Kawagoe City, Saitama
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '112011'

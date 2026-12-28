@@ -17,10 +17,16 @@ description:
 
     Source: [Designated Emergency Evacuation Sites and Designated Shelters (GSI)](https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html). Queria processed the designated emergency evacuation site records submitted by municipalities. Designations depend on the type of disaster. Distinguish designated emergency evacuation sites from designated shelters. The data are updated periodically and may be incomplete or outdated. Check the current designation and details with the municipality. When sharing the data, pass on the linked conditions of use.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 長崎県
-- 対馬市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 長崎県
+  - 対馬市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nagasaki Prefecture
+  - Tsushima City
 language: ja
 spatial_coverage:
 - '422096'

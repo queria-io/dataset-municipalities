@@ -29,14 +29,24 @@ description:
 
     Queria processed the [Fukuyama City Parcel Map](https://data.city.fukuyama.hiroshima.jp/dataset/digital_numbers_map) as of January 1, 2026, published by Fukuyama City under a Creative Commons Attribution license. Parcel boundaries were converted from Japan Plane Rectangular Coordinate System Zone III to longitude and latitude. Self-touching contours were corrected where the boundary and area could be preserved. Parcels without a lot number were excluded. Two missing town names were filled from the [previous year's parcel map conversion](https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html) where the lot number and geometry matched exactly. [Fukuyama City terms of use](https://data.city.fukuyama.hiroshima.jp/terms)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 広島県
-- 福山市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 広島県
+  - 福山市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hiroshima Prefecture
+  - Fukuyama City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
 spatial_coverage:
 - '342076'

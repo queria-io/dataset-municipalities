@@ -21,10 +21,16 @@ description:
 
     Queria processed [Misato City's parcel reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3737) under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms). Queria corrected the display positions of lot and town labels, used leader lines and parcel and town boundaries to identify unambiguous matches, and converted the coordinates to longitude and latitude. The map shows the approximate layout of lot numbers and cannot be used to verify legal rights or support applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 三郷市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 三郷市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Misato City, Saitama
 language: ja
 spatial_coverage:
 - '112372'

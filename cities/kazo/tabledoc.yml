@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Kazo City Parcel Reference Map](https://opendata.pref.saitama.lg.jp/datasets/3739) published by Kazo City under the Public Data License 1.0. Aza codes were matched to the accompanying oaza boundaries. Road and water parcels were excluded, and town names, lot numbers, and coordinate formats were standardized.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 加須市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 加須市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Kazo City
 language: ja
 spatial_coverage:
 - '112101'

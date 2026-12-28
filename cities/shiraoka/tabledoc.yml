@@ -21,10 +21,16 @@ description:
 
     Queria processed the [Shiraoka parcel map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3782), published by Shiraoka City under the Public Data License 1.0. Town names come from the bundled code table. Parcel numbers and coordinates were standardized. Features with numbers beginning with N- were excluded. Self-touching rings were repaired where boundaries and areas could be preserved. One parcel with an unrepairable self-intersection was excluded.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 白岡市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 白岡市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Shiraoka City
 language: ja
 spatial_coverage:
 - '112461'

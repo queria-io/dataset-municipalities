@@ -17,10 +17,16 @@ description:
 
     Queria processed the Yaotsu Town parcel reference map as of January 1, 2026, published in the [Gifu Prefecture Open Data Catalog](https://gifu-opendata.pref.gifu.lg.jp/dataset/c215058-027) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the polygon attributes for oaza names, koaza names and numeric parcel numbers and converted coordinates from Japan Plane Rectangular CS VII on a global geodetic datum. The map shows the arrangement of lot numbers for reference. [Yaotsu Town guidance](https://gifu-opendata.pref.gifu.lg.jp/dataset/5a433ecb-dd90-4e3d-b374-1db6fc3e0115/resource/ac44a5f6-d977-4e24-bcef-5231f17f73da/download/notice.pdf) and [Gifu Prefecture terms](https://www.pref.gifu.lg.jp/page/75247.html).
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岐阜県
-- 八百津町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岐阜県
+  - 八百津町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gifu Prefecture
+  - Yaotsu Town
 language: ja
 spatial_coverage:
 - '215058'

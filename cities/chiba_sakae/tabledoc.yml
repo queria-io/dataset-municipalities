@@ -13,10 +13,16 @@ description:
 
     Source: Sakae Town, Chiba (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 千葉県
-- 栄町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 千葉県
+  - 栄町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Chiba Prefecture
+  - Sakae Town, Chiba
 language: ja
 spatial_coverage:
 - '123293'

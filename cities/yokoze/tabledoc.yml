@@ -17,10 +17,16 @@ description:
 
     Queria processed the [Yokoze parcel number reference map as of January 1, 2026](https://opendata.pref.saitama.lg.jp/datasets/3442), published by Yokoze Town under the Public Data License 1.0. Queria added oaza names from the oaza layer, excluded roads, waterways, embankments and unnumbered areas, and standardized parcel numbers and coordinates. Some self-touching boundaries were split into outer and inner rings where their boundaries and areas could be preserved. The map shows the arrangement of parcel numbers for reference and cannot be used to establish boundaries or legal rights, or as supporting material for applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 横瀬町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 横瀬町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Yokoze Town
 language: ja
 spatial_coverage:
 - '113611'

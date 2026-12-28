@@ -13,10 +13,16 @@ description:
 
     Source: Kyotanabe City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 京都府
-- 京田辺市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 京都府
+  - 京田辺市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kyoto Prefecture
+  - Kyotanabe City
 language: ja
 spatial_coverage:
 - '262111'
