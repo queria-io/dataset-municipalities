@@ -56,6 +56,12 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: continued_row
+  text: 上の行と同じ{column}が空欄になっている行があります（{count} 行）
+  fix: 会場ごとの行にも{column}を入れる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: unreachable
   text: ファイルを取得できません（{present}）
   fix: ファイルの URL を開けるか確認し、開けない場合はカタログのリンクを今のファイルに差し替える
@@ -166,6 +172,18 @@
   fixable: true
   requirement: 共通コード
   effect: aligned
+- code: tokyo_datum
+  text: 緯度・経度が旧日本測地系です（{count} 行）。Queria は世界測地系に変換しました
+  fix: 緯度・経度を世界測地系（JGD2011 か WGS84）の値にする
+  fixable: true
+  requirement: 共通コード
+  effect: aligned
+- code: coordinate_outside_area
+  text: 緯度・経度が自治体から離れた場所を指しています（{count} 行）。Queria は空欄にしました
+  fix: 緯度・経度を施設の位置の値に直す。度分秒の値は 10 進数の度に変換する
+  fixable: false
+  requirement: 共通コード
+  effect: flag
 - code: national_key_missing_id
   text: 「{column}」に空欄がある {count} 行は、原典の行の値から全国共通のキーを作りました
   fix: 「{column}」の空いている欄に値を入れる
