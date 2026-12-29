@@ -36,6 +36,9 @@ def test_monthly_rebuild(monkeypatch):
     assert len({r["national_key"] for r in rows}) == 2
     files[prior] = header + one
     assert len(run().rows) == 1
+    source["monthly_extra_columns"] = ["補足"]
+    files[prior] = "補足," + header + "旧様式," + two
+    assert run().rows[1]["施設名称"] == "第二"
     for broken in (header, "ID\n1\n"):
         files[prior] = broken
         with pytest.raises(ValueError):

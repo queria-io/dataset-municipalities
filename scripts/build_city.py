@@ -454,7 +454,12 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             data = read.download(url, source.format)
             observations.stage("normalize")
             previous = read.read(data, source.format).rows
-            if not previous or not rows or previous[0] != rows[0] or header_at != 0:
+            if not rows:
+                raise ValueError("Missing monthly header")
+            ignored = set(entry.get("monthly_extra_columns", []))
+            if ignored.intersection(rows[0]) or any(h in aliases or h in names for h in ignored):
+                raise ValueError("Monthly extra columns must be unmapped and absent from the latest file")
+            if (not previous or [h for h in previous[0] if h not in ignored] != rows[0] or header_at != 0):
                 raise ValueError(f"Unexpected monthly header: {url}")
             selected = ownership.select_rows(m["lg_code"], previous, 0, aliases | item.get("alternate_headers", {}))
             parts.append((url, judge.judge(item, item["columns"], aliases, selected, m["lg_code"], "", today)))
