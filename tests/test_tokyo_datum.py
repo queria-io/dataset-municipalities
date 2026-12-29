@@ -21,3 +21,30 @@ def test_a_point_outside_the_municipality_is_blanked():
     rows, issues = tky2jgd.convert_rows([_row("34.43252153", "137.2909733")], PARAMETERS)
     assert rows == [{"緯度": "", "経度": "", "_fixes": ["missing_code", "coordinate_outside_area"]}]
     assert [(i.label, i.count) for i in issues] == [("coordinate_outside_area", 1)]
+
+
+def test_datum_conversion_retains_keys_for_rows_distinguished_by_coordinates(monkeypatch):
+    from datetime import date
+
+    from scripts import build_city
+
+    item = next(item for item in build_city.load_items() if item["id"] == "aed")
+    source = next(source for source in item["sources"] if source["lg_code"] == "252018")
+    original = {key: value for key, value in source.items() if key != "tky2jgd_parameters"}
+    csv_text = (
+        "全国地方公共団体コード,名称,所在地_連結表記,設置位置,緯度,経度\n"
+        "252018,検証用施設,○○市中央,玄関,34.9652,135.9377\n"
+        "252018,検証用施設,○○市中央,玄関,34.9653,135.9377\n"
+    )
+    monkeypatch.setattr(build_city.read, "download", lambda *args: csv_text.encode())
+    monkeypatch.setattr(build_city.file_dates, "enrich", lambda code, source: source)
+    municipality = {"lg_code": "252018"}
+    today = date(2026, 12, 29)
+
+    _, before = build_city.judge_item(municipality, item | {"sources": [original]}, today)
+    _, after = build_city.judge_item(municipality, item, today)
+
+    keys = [row["national_key"] for row in before.rows]
+    assert len(set(keys)) == 2
+    assert [row["national_key"] for row in after.rows] == keys
+    assert all("tokyo_datum" in row["_fixes"] for row in after.rows)

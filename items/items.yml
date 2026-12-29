@@ -84,6 +84,13 @@
     https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172090-aed:
       "AED locations in Kahoku are from the [Ishikawa Central Urban Area Open Data portal](https://portal-data.city.kanazawa.ishikawa.jp/). Processed by Queria."
   sources:
+    - lg_code: '252018'
+      title: AED設置事業所一覧
+      page_url: https://data.bodik.jp/dataset/252018_p_40590_40590
+      url: https://data.bodik.jp/ja/dataset/999caef4-7e90-4fd2-98eb-fd94368e9a2f/resource/3e5b513e-de51-4459-af70-6fda94e1bed3/download/od405902026022700200.csv
+      format: CSV
+      license: cc-by
+      tky2jgd_parameters: otsu-aed-tky2jgd.par
     - {"lg_code": "084433", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1902", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15298", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-09-24"}
     - {"lg_code": "083020", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1836", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14897", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=919", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2830", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
