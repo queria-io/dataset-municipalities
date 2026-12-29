@@ -526,3 +526,25 @@ def test_cumulative_dates_and_known_conflicts(monkeypatch):
     with pytest.raises(ValueError, match="Missing reference date"):
         rows += ",東,0,0,0,0\n"
         town_population.build(entry, item, date(2024, 4, 1))
+
+
+def test_office_register_monthly_totals():
+    book = openpyxl.Workbook()
+    for title, total in [("R８.1.1 ", 3), ("H19.3.1", 4)]:
+        sheet = book.create_sheet(title)
+        sheet.append(["支所・町別人口・世帯集計表"])
+        sheet.append(["資料：住民基本台帳" + ("及び外国人登録" if title.startswith("H") else "")])
+        sheet.append(["注"])
+        sheet.append(["支所名", "行政町名", "人口総数", "人口男性", "人口女性", "世帯数"])
+        sheet.append(["本庁", "東町　", 3, 1, 2, 2])
+        sheet.append(["本庁", "支所合計", 3, 1, 2, 2])
+        sheet.append(["本庁", None, 3, 1, 2, 2])
+        sheet.append(["合計", None, total, 1, 2, 2])
+    book.remove(book.worksheets[0])
+    data = io.BytesIO()
+    book.save(data)
+    with pytest.raises(ValueError, match="Unbalanced"):
+        town_population.office_register(data.getvalue(), {})
+    entry = {"unbalanced_months": [date(2007, 3, 1)]}
+    rows = town_population.office_register(data.getvalue(), entry)
+    assert rows[1:] == [["2026-01-01", "東町", "3", "2"], ["2026-01-01", "合計", "3", "2"]]

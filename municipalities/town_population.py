@@ -190,6 +190,8 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
+    if entry.get("office_register"):
+        return office_register(data, entry)
     if "ward_archive" in entry:
         return ward_archive(data, entry["lg_code"], entry["ward_archive"])
     if "town_blocks" in entry:
@@ -212,6 +214,50 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def office_register(data: bytes, entry: dict) -> list[list[str]]:
+    """Read one month per worksheet. Omit branch subtotals and the repeated branch summary."""
+    import openpyxl
+
+    def compact(value):
+        return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(value or "")))
+
+    output = [["基準日", "行政町名", "人口総数", "世帯数"]]
+    seen = set()
+    workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    try:
+        for sheet in workbook:
+            label = compact(sheet.title)
+            label = entry.get("sheet_aliases", {}).get(label, label)
+            match = re.fullmatch(r"([SHR])(\d+)\.(\d+)\.1", label)
+            if not match:
+                raise ValueError(f"Unknown register month: {label}")
+            year = int(match[2]) + {"S": 1925, "H": 1988, "R": 2018}[match[1]]
+            day = date(year, int(match[3]), 1)
+            if day in seen:
+                raise ValueError(f"Duplicate register month: {day}")
+            seen.add(day)
+            rows = [r for r in sheet.iter_rows(max_col=6, values_only=True)
+                    if any(v is not None for v in r)]
+            source = "資料:住民基本台帳" + ("及び外国人登録" if day < date(2012, 8, 1) else "")
+            if (len(rows) < 6 or compact(rows[1][0]) != source
+                    or rows[3] != ("支所名", "行政町名", "人口総数", "人口男性", "人口女性", "世帯数")
+                    or compact(rows[-1][0]) != "合計"):
+                raise ValueError(f"Unexpected register layout: {day}")
+            towns = [(compact(r[1]), r[2], r[5]) for r in rows[4:-1]
+                     if compact(r[1]) not in ("", "合計", "支所合計")]
+            valid = all(type(v) is int and v >= 0 for _, p, h in towns for v in (p, h))
+            if not valid or (sum(p for _, p, _ in towns), sum(h for _, _, h in towns)) != (rows[-1][2], rows[-1][5]):
+                if day in entry.get("unbalanced_months", []):
+                    continue
+                raise ValueError(f"Unbalanced register: {day}")
+            for name, population, households in towns + [("合計", rows[-1][2], rows[-1][5])]:
+                name = entry.get("office_names", {}).get(name, name)
+                output.append([day.isoformat(), name, str(population), str(households)])
+    finally:
+        workbook.close()
+    return output
 
 
 def ward_archive(data: bytes, city: str, ward_count: int) -> list[list[str]]:
