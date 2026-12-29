@@ -662,3 +662,23 @@ def test_district_archive_checks_dates_scope_and_excludes_subtotals():
         town_population.read_rows(entry, archive("外国人含む"), "ZIP")
     with pytest.raises(ValueError, match="differs from file"):
         town_population.read_rows(entry, archive(name="R0203.xlsx"), "ZIP")
+
+
+def test_annual_district_tables_must_agree():
+    entry = {"lg_code": "202070", "month": 4}
+
+    def table(value, name="東"):
+        return [["#property", "", "", "", "", "2020"], [], [], ["a", "202070", name, "", "", value]]
+
+    def read(average, name="東"):
+        return town_population.annual_district_rows(entry, [table("10"), table("3", name), table(average)])
+
+    assert read("3.33")[1] == ["2020-04-01", "東", "10", "3"]
+    with pytest.raises(ValueError, match="mismatched"):
+        read("3.33", "西")
+    with pytest.raises(ValueError, match="average differs"):
+        read("3.32")
+    entry["average_exceptions"] = {date(2020, 4, 1): {"東": [10, 3, "3.32"]}}
+    assert read("3.32")[1][-2:] == ["10", "3"]
+    with pytest.raises(ValueError, match="average differs"):
+        read("3.31")
