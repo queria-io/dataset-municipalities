@@ -98,11 +98,14 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
 def catalog_snapshots(entry: dict) -> list[Snapshot]:
     item = {"keywords": [entry["keyword"]], "excludes": [],
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
+    descriptions = {}
     if entry.get("only_package"):
         portal = entry["portal"]
         query = urlencode({"id": entry["page_url"].rsplit("/", 1)[-1]})
         raw = site.get_bytes(f"{portal}/api/3/action/package_show?{query}", same_origin=True)
         package = json.loads(raw)["result"]
+        if entry.get("date_from_description"):
+            descriptions = {r["url"]: r.get("description", "") for r in package["resources"]}
         packages = catalog.ckan_packages(portal, [package])
         if packages[0].organization != entry["organization"]:
             raise ValueError(f"Population publisher changed: {entry['page_url']}")
@@ -116,7 +119,8 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
             if (resource.format not in entry.get("resource_formats", ["CSV"])
                     or site.origin(resource.url) != site.origin(entry["portal"])):
                 continue
-            label = (package.title if entry.get("date_from_title")
+            label = (descriptions[resource.url] if entry.get("date_from_description")
+                     else package.title if entry.get("date_from_title")
                      else urlsplit(resource.url).path if entry.get("date_from_url") else resource.name)
             if day := reference_date(label, entry["date_pattern"], entry):
                 snapshots.append(Snapshot(day, catalog.Source(
@@ -167,6 +171,8 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
     if entry.get("allow_tsv") and rows and len(rows[0]) == 1 and "\t" in rows[0][0]:
         rows = read.read(data, "CSV", delimiter="\t").rows
+    if "annual_prefixes" in entry:
+        return annual_counts(rows, entry["annual_prefixes"])
     if "pivot_counts" in entry:
         return pivot_counts(rows, entry["pivot_counts"])
     if "transposed" in entry:
@@ -174,6 +180,29 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def annual_counts(rows: list[list[str]], prefixes: list[str]) -> list[list[str]]:
+    """Unpivot paired annual population and household blocks, ignoring district totals."""
+    if len(rows) < 6 or not any("各年1月1日現在" in judge.normalize(r[0]) for r in rows if r):
+        raise ValueError("Missing annual population reference date")
+    output = [["基準日", "町名", "人口", "男", "女", "世帯数"]]
+    for col, label in enumerate(rows[1]):
+        if not label.strip() or label in ("増減数", "増減率"):
+            continue
+        day = reference_date(label, r"^(?P<era>令和|平成)(?P<year>\d+)年$", {})
+        if (not day or rows[2][col:col+4] != ["人口", "", "", "世帯数"]
+                or rows[3][col:col+4] != ["", "男", "女", ""]):
+            raise ValueError(f"Unexpected annual population header: {label}")
+        prefix = ""
+        for row in rows[4:]:
+            if len(row) < 2:
+                continue
+            if row[0]:
+                prefix = row[0] if row[0] in prefixes else ""
+            if row[1] or row[0] == "総数":
+                output.append([day.isoformat(), prefix + row[1] if row[1] else row[0], *row[col:col+4]])
+    return output
 
 
 def pivot_counts(rows: list[list[str]], header: list[str]) -> list[list[str]]:
@@ -405,7 +434,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             seen.append(section)
             continue
         if seen:
-            names = [seen[-1], *names] if names[0] and not re.fullmatch(entry["total_row"], names[0]) else names
+            section_name = seen[-1].removesuffix(entry.get("section_suffix", ""))
+            names = [section_name, *names] if names[0] and not re.fullmatch(entry["total_row"], names[0]) else names
         name = entry.get("name_separator", "").join(names)
         if entry.get("squash_spaces"):
             name = re.sub(r"\s+", "", name)
@@ -515,6 +545,7 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
     rows = []
     issues = []
     seen = set()
+    annual = {}
     newest = None
     if entry.get("cumulative_file") and by_date:
         by_date = {max(by_date): by_date[max(by_date)]}
@@ -530,6 +561,12 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
         for period in sorted(days):
             if period > today or period < entry.get("history_start", date.min):
                 continue
+            if "annual_prefixes" in entry:
+                # A year can be reprinted in the next edition. Only identical rows may be skipped.
+                values = sorted(r for r in read_rows(entry, data) if r[0] == period.isoformat())
+                if period in annual and annual[period] == values:
+                    continue
+                annual[period] = values
             if period in seen:
                 raise ValueError(f"Overlapping population releases on {period}: {source.url}")
             seen.add(period)

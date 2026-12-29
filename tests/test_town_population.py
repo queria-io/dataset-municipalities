@@ -368,3 +368,16 @@ def test_resource_title_matches_by_id(monkeypatch):
 def test_tab_separated_release_preserves_quoted_header():
     raw = '町名\t"総数\n人"\n東\t1\n'.encode()
     assert town_population.read_rows({"allow_tsv": True}, raw) == [["町名", "総数\n人"], ["東", "1"]]
+
+
+def test_annual_counts_preserve_year_and_omit_section_totals():
+    rows = [["住基"], ["", "", "令和6年"], ["", "", "人口", "", "", "世帯数"],
+            ["", "", "", "男", "女", ""], ["総数", "", "5", "3", "2", "4"],
+            ["北町", "", "5", "3", "2", "4"], ["", "新田", "5", "3", "2", "4"],
+            ["注：各年1月1日現在"]]
+    assert town_population.annual_counts(rows, ["北町"])[1:] == [
+        ["2024-01-01", "総数", "5", "3", "2", "4"],
+        ["2024-01-01", "北町新田", "5", "3", "2", "4"],
+    ]
+    with pytest.raises(ValueError, match="reference date"):
+        town_population.annual_counts(rows[:-1], [])
