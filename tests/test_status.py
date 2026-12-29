@@ -109,3 +109,22 @@ def test_every_label_that_shows_has_a_fix():
             # Only the column name is in the issues table, so only it can be filled in
             assert set(re.findall(r"\{(\w+)\}", label["fix"])) <= {"column"}, label["code"]
 
+
+
+def test_site_search_only_covers_recorded_pairs():
+    import csv
+    from datetime import date
+
+    from municipalities import registry
+
+    with (status.ROOT / "coverage/reference/site_search.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    pairs = {(r["lg_code"], r["item"]) for r in rows}
+    assert len(pairs) == len(rows)
+    codes = {r["lg_code"] for r in registry.names()}
+    items = {i["id"] for i in registry.items(catalog_only=True)}
+    for r in rows:
+        assert r["lg_code"] in codes and r["item"] in items
+        assert r["page_url"].startswith("https://")
+        date.fromisoformat(r["checked_on"])
+    assert status.derive([], EFFECTS, **MISSING | {"searched": True, "listed": True})[0] == "listed"
