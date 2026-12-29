@@ -39,6 +39,7 @@ from municipalities import (
     judge,
     land_number_crosswalk,
     license_lookup,
+    monthly,
     national_keys,
     notices,
     observations,
@@ -410,7 +411,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls"}
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -441,7 +442,25 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         item = item | {"continued_names": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
-    if urls := entry.get("additional_urls"):
+    if "previous_months" in entry:
+        if entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet"} or source.format != "CSV":
+            raise ValueError("Expected monthly CSV files with a common header")
+        parts = [(source.url, result)]
+        for url in monthly.previous_urls(entry):
+            if not ownership.matches_file(m["lg_code"], url):
+                raise ValueError("Unexpected publisher in monthly URL")
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            previous = read.read(data, source.format).rows
+            if not previous or not rows or previous[0] != rows[0] or header_at != 0:
+                raise ValueError(f"Unexpected monthly header: {url}")
+            selected = ownership.select_rows(m["lg_code"], previous, 0, aliases | item.get("alternate_headers", {}))
+            parts.append((url, judge.judge(item, item["columns"], aliases, selected, m["lg_code"], "", today)))
+        combined = combine_files(parts)
+        result = replace(combined, rows=monthly.distinct_rows(combined.rows, combined.header))
+    elif urls := entry.get("additional_urls"):
         parts = [(source.url, result)]
         for url in urls:
             time.sleep(1)
