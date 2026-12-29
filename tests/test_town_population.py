@@ -627,3 +627,38 @@ def test_listing_month_allows_verified_day_only_in_same_month(monkeypatch):
         town_population.website_snapshots(entry)
     entry["file_link"] = "2014年"
     assert town_population.website_snapshots(entry)[0].source.url == "a.csv"
+
+
+def test_district_archive_checks_dates_scope_and_excludes_subtotals():
+    import zipfile
+
+    def archive(note="（日本人のみ）", name="R0202.xlsx"):
+        book = openpyxl.Workbook()
+        sheet = book.active
+        sheet.append(["行政区別人口統計表"])
+        sheet.append(["R2.2.29 現在"])
+        sheet.append(["自治区等の名称", "", "世帯数(世帯)", "人口(人)", "", "", "備考"])
+        sheet.append(["", "", "", "男", "女", "計", ""])
+        sheet.append(["北", "東", 3, 2, 4, 6, ""])
+        sheet.append(["", "西", 4, 3, 5, 8, ""])
+        sheet.append(["北地区計", "", 7, 5, 9, 14, ""])
+        sheet.append(["市計", "", 7, 5, 9, 14, note])
+        sheet.append(["外国人", "", 1, 1, 1, 2, ""])
+        sheet.append(["総人口", "", 8, 6, 10, 16, ""])
+        content = io.BytesIO()
+        book.save(content)
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as z:
+            z.writestr("年度/" + name, content.getvalue())
+        return output.getvalue()
+
+    entry = {"district_archive": True, "total_row": "市計"}
+    assert town_population.read_rows(entry, archive(), "ZIP")[1:] == [
+        ["2020-02-29", "北東", "3", "2", "4", "6"],
+        ["2020-02-29", "北西", "4", "3", "5", "8"],
+        ["2020-02-29", "市計", "7", "5", "9", "14"],
+    ]
+    with pytest.raises(ValueError, match="scope changed"):
+        town_population.read_rows(entry, archive("外国人含む"), "ZIP")
+    with pytest.raises(ValueError, match="differs from file"):
+        town_population.read_rows(entry, archive(name="R0203.xlsx"), "ZIP")

@@ -199,6 +199,8 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
+    if entry.get("district_archive"):
+        return district_archive(data, entry)
     if entry.get("office_register"):
         return office_register(data, entry)
     if "ward_archive" in entry:
@@ -225,6 +227,52 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def district_archive(data: bytes, entry: dict) -> list[list[str]]:
+    """Read monthly district workbooks, checking dates and the Japanese-only subtotal."""
+    output = [["基準日", "行政区", "世帯数", "男", "女", "人口"]]
+    seen = set()
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = [f for f in archive.infolist() if f.filename.lower().endswith((".xls", ".xlsx"))]
+        if not 1 <= len(files) <= 12 or sum(f.file_size for f in files) > 32_000_000:
+            raise ValueError("Unexpected monthly population archive size")
+        for member in files:
+            name = member.filename.rsplit("/", 1)[-1]
+            day = reference_date(name, r"^(?P<era>[HR])(?P<year>\d{2})(?P<month>\d{2})\.xlsx?$",
+                                 {"month_end": True})
+            if day is None or day in seen:
+                raise ValueError(f"Missing or repeated district month: {name}")
+            seen.add(day)
+            workbook = archive.read(member)
+            rows = read.read(workbook, "XLSX").rows
+            # Earlier workbooks put an old annual series before the current monthly sheet.
+            if not any("行政区別人口統計表" in "".join(row) for row in rows[:5]):
+                fiscal = int(name[1:3]) - int(day.month < 4)
+                rows = read.read(workbook, "XLSX", sheet=f"月末{fiscal}").rows
+            rows = [[v.strip() for v in row] for row in rows if any(v.strip() for v in row)]
+            pattern = r"(?P<era>[HR])(?P<year>\d+)\.(?P<month>\d+)\.(?P<day>\d+)\s*現在"
+            if (len(rows) < 5 or "行政区別人口統計表" not in "".join(rows[0])
+                    or reference_date("".join(rows[1]), pattern, {}) != day):
+                raise ValueError(f"District month differs from file name: {name}")
+            head = [judge.normalize(v) for v in rows[2]]
+            start = head.index("自治区等の名称")
+            if (head[start + 2] != "世帯数(世帯)" or rows[3][start + 3:start + 6] != ["男", "女", "計"]):
+                raise ValueError(f"Unexpected district columns: {name}")
+            area = ""
+            for row in rows[4:]:
+                group, district, households, male, female, population, note = row[start:start + 7]
+                if group == entry["total_row"]:
+                    if judge.normalize(note) != "(日本人のみ)":
+                        raise ValueError(f"District population scope changed: {name}")
+                    output.append([day.isoformat(), group, households, male, female, population])
+                    break
+                if district:
+                    area = group or area
+                    output.append([day.isoformat(), area + district, households, male, female, population])
+            else:
+                raise ValueError(f"Missing district total: {name}")
+    return output
 
 
 def monthly_districts(rows: list[list[str]], areas: list[str]) -> list[list[str]]:
@@ -529,9 +577,9 @@ def file_period(entry: dict, data: bytes) -> date:
     return max(file_periods(entry, data))
 
 
-def file_periods(entry: dict, data: bytes) -> set[date]:
+def file_periods(entry: dict, data: bytes, *, parsed: list[list[str]] | None = None) -> set[date]:
     """Reference dates of the rows selected by this source configuration."""
-    rows = read_rows(entry, data)
+    rows = parsed if parsed is not None else read_rows(entry, data)
     head, header = locate(entry, rows, entry.get("file_url", ""))
     where = {column(k, header): v for k, v in entry.get("where", {}).items()}
     date_columns = [column(spec, header) for spec in cells(entry["row_date"])]
@@ -779,7 +827,8 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
             if digest in digests:
                 continue
             digests.add(digest)
-        days = file_periods(entry, data) if entry.get("latest_period") else {selected.reference_date}
+        parsed = read_rows(entry, data) if entry.get("district_archive") else None
+        days = file_periods(entry, data, parsed=parsed) if entry.get("latest_period") else {selected.reference_date}
         for period in sorted(days):
             if period > today or period < entry.get("history_start", date.min):
                 continue
@@ -792,7 +841,7 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
             if period in seen:
                 raise ValueError(f"Overlapping population releases on {period}: {source.url}")
             seen.add(period)
-            result = normalize_snapshot(entry, item, replace(selected, reference_date=period), data, today)
+            result = normalize_snapshot(entry, item, replace(selected, reference_date=period), data, today, parsed=parsed)
             rows.extend(row | {"_source_url": source.url} for row in result.rows)
             issues.extend(result.issues)
             if newest is None or period > newest.reference_date:
