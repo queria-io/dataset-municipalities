@@ -11,7 +11,7 @@ with by_date as (
         count(*) filter (where row_type = '市') as city_rows,
         count(*) filter (where row_type = '地区') as district_rows,
         count(*) filter (where row_type = '町丁') as towns
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
 ),
 
@@ -47,7 +47,7 @@ by_district as (
         select
             *,
             count(*) filter (where row_type = '地区') over (partition by as_of_date order by row_order) as district_order
-        from {{ ref('town_population') }}
+        from {{ ref('stats_town_population') }}
         where row_type <> '市'
     )
     group by as_of_date, district_order

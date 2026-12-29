@@ -58,6 +58,8 @@ lg_code,item,url,mixed_rows
 015865,population,https://www.harp.lg.jp/opendata/dataset/1682/resource/4729/012131_population_20211231.csv,
 016675,evacuation_space,https://www.harp.lg.jp/opendata/dataset/1294/resource/2172/%E6%8C%87%E5%AE%9A%E7%B7%8A%E6%80%A5%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80_%E5%8E%9A%E5%B2%B8%E7%94%BA_evacuation_space_2019_05.csv,
 102083,hospital,https://www.city.shibukawa.lg.jp/manage/contents/upload/5fb76c46664fd.csv,88
+112011,polling_place,https://opendata.pref.saitama.lg.jp/resource_download/4717,
+112011,polling_place,https://opendata.pref.saitama.lg.jp/resource_download/4718,
 204030,aed,https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/d7a814fd-ad2e-4ab4-a404-8aac7b2a1ade/resource/39cd4dbd-3ef3-4ac6-a466-6b4cb16c2e6e/download/aed_aed-.csv,
 204030,care_service,https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/372ab486-9d8a-483d-b25b-7fc7e50d450c/resource/8e5db270-7f48-425c-ba0e-4c8971b6f887/download/nursingcarefacility_-.csv,
 204030,cultural_property,https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/29dfc47c-91b3-4600-bd9f-f00dac380c31/resource/805dbe5b-b36a-475c-a1ca-62ba32eec84d/download/culturalassets_.csv,

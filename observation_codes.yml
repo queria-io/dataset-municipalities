@@ -21,6 +21,7 @@
 - {kind: setting, code: html_header, cause: source_file, text: データが HTML の表で公開されているため、見出しの行を指定しました, text_en: The header row was specified because the data is an HTML table}
 - {kind: setting, code: sheet, cause: source_file, text: ブックに複数のシートがあるため、対象のシートを指定しました, text_en: The sheet was specified because the workbook has several}
 - {kind: setting, code: aliases, cause: source_file, text: 列名が定義書と違うため、列の対応を指定しました, text_en: The columns were mapped because their names differ from the specification}
+- {kind: setting, code: additional_urls, cause: source_file, text: 1つの一覧が複数のファイルに分かれているため、残りのファイルの URL を指定しました, text_en: The URLs of the remaining files were specified because the list is split into several files}
 - {kind: operation, code: OP-01, cause: source_file, text: 文書だけで公開されています, text_en: Published only as a document}
 - {kind: operation, code: OP-02, cause: undetermined, text: 公開データの一覧に更新の情報がありません, text_en: The data list has no update information}
 - {kind: operation, code: OP-03, cause: undetermined, text: 利用条件を確認できません, text_en: The terms of use could not be confirmed}

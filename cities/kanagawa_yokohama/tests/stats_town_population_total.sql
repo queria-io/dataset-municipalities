@@ -20,7 +20,7 @@ with by_ward as (
         sum(population_male) filter (where row_type = '町丁目') as town_male,
         sum(population_female) filter (where row_type = '区') as ward_female,
         sum(population_female) filter (where row_type = '町丁目') as town_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type <> '市'
     group by as_of_date, city_code
 ),
@@ -45,7 +45,7 @@ city as (
         sum(population_male) filter (where row_type = '区') as ward_male,
         sum(population_female) filter (where row_type = '市') as city_female,
         sum(population_female) filter (where row_type = '区') as ward_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
 )
 
@@ -64,7 +64,7 @@ where city_household is distinct from ward_household
 union all
 
 select 'row ' || row_type, as_of_date, city_code
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 where (population_total is not null and population_total <> population_male + population_female)
     or (population_total is null and (household_total is not null or population_male is not null or population_female is not null))
     or (population_total is not null and (household_total is null or population_male is null or population_female is null))

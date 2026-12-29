@@ -10,7 +10,7 @@ select
     a.population_total as by_age,
     t.population_total as by_town
 from {{ ref('town_population_by_age') }} as a
-left join {{ ref('town_population') }} as t on t.as_of_date = a.as_of_date and t.row_order = a.row_order
+left join {{ ref('stats_town_population') }} as t on t.as_of_date = a.as_of_date and t.row_order = a.row_order
 where a.age_group = '総数'
     and (
         t.row_order is null

@@ -5,7 +5,7 @@
 
 with by_date as (
     select as_of_date, count(*) filter (where row_type = '区') as wards
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
 ),
 

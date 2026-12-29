@@ -16,7 +16,7 @@ from (
 ) as a
 full outer join (
     select as_of_date, row_order, row_type, street_address, population_total
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
 ) as t
     on t.as_of_date = a.as_of_date
     and t.row_order = a.row_order

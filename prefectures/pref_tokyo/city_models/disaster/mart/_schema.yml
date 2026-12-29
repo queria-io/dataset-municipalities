@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: seismic_risk
+    access: public
+    columns:
+      - name: survey_round
+      - name: city_name
+      - name: town_name
+      - name: ground_class
+      - name: building_collapse_risk
+      - name: building_collapse_rank_order
+      - name: building_collapse_rank
+      - name: fire_risk
+      - name: fire_rank_order
+      - name: fire_rank
+      - name: difficulty_coefficient
+      - name: total_risk
+      - name: total_rank_order
+      - name: total_rank
+      - name: geometry

@@ -6,13 +6,13 @@ with towns as (
     select
         *,
         regexp_replace(street_address, '[0-9]+(条|丁目)', '', 'g') as family
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type = '町丁目' and regexp_matches(street_address, '[0-9]+丁目')
 ),
 
 subtotals as (
     select *, regexp_replace(street_address, '\((条丁目|丁目)\)$', '') as family
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type = '町小計'
 )
 

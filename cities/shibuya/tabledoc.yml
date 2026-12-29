@@ -9,6 +9,8 @@ description:
 
     「自治体標準オープンデータセット」（ods）のほかのスキーマには、渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している全レイヤーを、分野ごとに持ちます（人口・人流・保健医療・福祉・子育て・防災・環境・安全・交通・施設・財政・区民意識調査）。列名は英語にそろえ、列の title に区が付けた列名を残します。どのアイテムをどのテーブルに入れたかは meta.arcgis_items にあります。出典は SHIBUYA OPEN DATA（CC BY 4.0）です。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
 
     出典：渋谷区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
@@ -18,6 +20,8 @@ description:
     Open data published by Shibuya Ward, Tokyo Metropolis. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     Besides the Standard Open Dataset (ods), the other schemas have every layer that Shibuya Ward publishes on SHIBUYA OPEN DATA (ArcGIS), by field (population, people flow, health, welfare, childcare, disaster prevention, environment, public safety, transport, facilities, finance and the residents' survey). Column names are in English, and each column's title keeps the name the ward gave it. meta.arcgis_items shows which item went to which table. The source is SHIBUYA OPEN DATA (CC BY 4.0).
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 

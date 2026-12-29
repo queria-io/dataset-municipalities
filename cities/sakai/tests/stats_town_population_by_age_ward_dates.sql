@@ -3,10 +3,10 @@
 
 select as_of_date, 'by_age only' as problem
 from (select distinct as_of_date from {{ ref('town_population_by_age') }})
-where as_of_date not in (select as_of_date from {{ ref('town_population') }})
+where as_of_date not in (select as_of_date from {{ ref('stats_town_population') }})
 
 union all
 
 select as_of_date, 'town_population only' as problem
-from (select distinct as_of_date from {{ ref('town_population') }})
+from (select distinct as_of_date from {{ ref('stats_town_population') }})
 where as_of_date not in (select as_of_date from {{ ref('town_population_by_age') }})

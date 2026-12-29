@@ -10,7 +10,7 @@ with by_date as (
         as_of_date,
         count(distinct city_code) filter (where row_type = '町丁') as wards,
         count(*) filter (where row_type = '区') as ward_rows
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
 ),
 

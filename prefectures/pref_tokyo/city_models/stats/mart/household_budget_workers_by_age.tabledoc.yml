@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 都民のくらしむき 世帯主年齢階層別の収入と家計支出（勤労者世帯）
+  en: "Tokyo Household Budget Survey: monthly household income and expenditure by age group of household head (workers' households)"
+description:
+  ja: |-
+    東京都生計分析調査（都民のくらしむき）の年報の第 19 表で、勤労者世帯の 1 世帯当たり 1 か月間の収入・支出・可処分所得・黒字を、世帯主の年齢階層別に 2006 年から持つテーブルです。
+
+    - 項目は原典の見出しを「／」でつないだ名前で、上位の項目を含みます。同じ年の項目を足さないでください
+    - 年齢階層は 2011 年までが 30 歳未満から、2012 年からが 35 歳未満からの 5 歳刻みです。項目の名前と数も年によって違います
+    - 調査世帯数は年齢階層ごとに 12〜76 世帯です。少ない階層は、年による値の揺れが大きくなります
+  en: |-
+    Table 19 of the annual report of the Tokyo Family Income and Expenditure Survey (Tomin no Kurashimuki): average monthly income, expenditure, disposable income, and surplus per workers' household, by age group of the household head, since 2006.
+
+    - Item names are the headings of the source joined with "／", and include higher-level items. Do not sum items of the same year.
+    - Age groups are in 5-year steps starting with under 30 until 2011, and with under 35 from 2012. Item names and the number of items also differ by year.
+    - Each age group has 12 to 76 surveyed households. Values of small groups vary widely from year to year.
+topics:
+  - 東京都
+  - 家計
+  - 家計調査
+  - 勤労者世帯
+  - 実収入
+  - 可処分所得
+  - 消費支出
+  - 世帯主年齢
+  - 時系列
+sources:
+  - sb-index
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の年平均
+      en: Reference year (Western calendar). Values are annual averages for January to December
+  - name: age_class
+    title:
+      ja: 世帯主年齢階層
+      en: Age group of household head
+    description:
+      ja: 都平均と世帯主の年齢階層（2011 年まで 30歳未満・30～34歳〜60～64歳・65歳以上、2012 年から 35歳未満・35～39歳〜60～64歳・65歳以上）
+      en: '都平均 (Tokyo average) and age classes of the household head (through 2011: 30歳未満, 30～34歳 to 60～64歳, 65歳以上; from 2012: 35歳未満, 35～39歳 to 60～64歳, 65歳以上)'
+  - name: item
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+      en: Item name made by joining the headings of the original source with "／". Includes higher-level items
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: value の単位。円・人・世帯・歳・万分比
+      en: Unit of value. 円 (yen), 人 (persons), 世帯 (households), 歳 (years of age), 万分比 (per ten thousand)
+  - name: value
+    title:
+      ja: 実数
+      en: Actual value
+    description:
+      ja: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+      en: Annual average of monthly amounts, numbers of persons, etc. per household. Empty where not applicable
+  - name: share
+    title:
+      ja: 構成比
+      en: Composition ratio
+    description:
+      ja: ％。実収入の項目は実収入、消費支出と（再掲）の項目は消費支出、現物総額の項目は現物総額を100とした割合。ほかの項目と該当なしは空
+      en: ％. Share with income (実収入), consumption expenditure (消費支出), or the total in-kind amount (現物総額) as 100, for the items under each. Empty for other items and where not applicable

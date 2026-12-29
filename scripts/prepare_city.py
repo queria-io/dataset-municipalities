@@ -63,7 +63,6 @@ def prepare(path: str, output: Path | None = None) -> dict:
     if output:
         from scripts import city_bundle
         started = int(time())
-        apply = city_bundle.apply_head(dataset)
     digest = hashlib.sha256()
     count = 0
     with TemporaryDirectory() as scratch, chdir(scratch), duckdb.connect() as con:
@@ -84,11 +83,9 @@ def prepare(path: str, output: Path | None = None) -> dict:
             count += rows
         if output:
             build_city.copy_notices(municipality["lg_code"], required=True)
-            if city_bundle.apply_head(dataset) != apply:
-                raise ValueError("apply moved")
         build_theme.public_source(dataset, version)
         if output:
-            city_bundle.save(output, path, version, apply, started, count)
+            city_bundle.save(output, path, version, started, count)
     return {"rows": count, "parent": version, "sha256": digest.hexdigest()}
 
 

@@ -18,8 +18,9 @@ import re
 import subprocess
 import time
 import tempfile
+from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 
@@ -38,6 +39,7 @@ from municipalities import (
     judge,
     land_number_crosswalk,
     license_lookup,
+    monthly,
     national_keys,
     notices,
     observations,
@@ -52,7 +54,9 @@ from municipalities import (
     read,
     readability,
     registry,
+    tky2jgd,
     town_population,
+    versions,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -250,6 +254,19 @@ def filter_source_rows(rows: list[list[str]], rule: dict) -> list[list[str]]:
     return [rows[0], *selected]
 
 
+def combine_files(parts: list[tuple[str, judge.Result]]) -> judge.Result:
+    """One result for an item its publisher splits into several files. The same issue is counted once,
+    over all of them. A file without rows would silently drop part of the item, so it fails."""
+    if empty := [url for url, result in parts if not result.rows]:
+        raise ValueError(f"No standard rows in part of the item: {', '.join(empty)}")
+    counts = Counter()
+    for _, result in parts:
+        for issue in result.issues:
+            counts[replace(issue, count=0)] += issue.count
+    return judge.Result([replace(issue, count=count) for issue, count in counts.items()], parts[0][1].header,
+                        [row | {"_source_url": url} for url, result in parts for row in result.rows])
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -377,6 +394,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
+        if member := entry.get("archive_member"):
+            data = parcel.zip_member(data, member)
         if "care_addresses" in entry:
             table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
         elif source.format == "HTML":
@@ -395,7 +414,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+        if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -408,8 +427,9 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    header_at = judge.find_header(rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
-    selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases, require_match=mismatched_file)
+    header_at = judge.find_header(rows, item["columns"], aliases, item=item)
+    selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases | item.get("alternate_headers", {}),
+                                     require_match=mismatched_file)
     if selected is not rows:
         log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(selected), len(rows))
         if not selected:
@@ -419,10 +439,54 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
+    if pair := entry.get("coordinate_headers"):
+        if len(pair) != 2 or [aliases.get(h) for h in pair] != ["緯度", "経度"]:
+            raise ValueError("Expected explicit latitude and longitude aliases")
+        item = item | {"coordinate_headers": pair}
+    if summaries := entry.get("summary_rows"):
+        item = item | {"summary_rows": summaries}
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
+    if entry.get("continued_names"):
+        item = item | {"continued_names": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
+    if "previous_months" in entry:
+        if entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet"} or source.format != "CSV":
+            raise ValueError("Expected monthly CSV files with a common header")
+        parts = [(source.url, result)]
+        for url in monthly.previous_urls(entry):
+            if not ownership.matches_file(m["lg_code"], url):
+                raise ValueError("Unexpected publisher in monthly URL")
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            previous = read.read(data, source.format).rows
+            if not rows:
+                raise ValueError("Missing monthly header")
+            ignored = set(entry.get("monthly_extra_columns", []))
+            if ignored.intersection(rows[0]) or any(h in aliases or h in names for h in ignored):
+                raise ValueError("Monthly extra columns must be unmapped and absent from the latest file")
+            if (not previous or [h for h in previous[0] if h not in ignored] != rows[0] or header_at != 0):
+                raise ValueError(f"Unexpected monthly header: {url}")
+            selected = ownership.select_rows(m["lg_code"], previous, 0, aliases | item.get("alternate_headers", {}))
+            parts.append((url, judge.judge(item, item["columns"], aliases, selected, m["lg_code"], "", today)))
+        combined = combine_files(parts)
+        result = replace(combined, rows=monthly.distinct_rows(combined.rows, combined.header))
+    elif urls := entry.get("additional_urls"):
+        parts = [(source.url, result)]
+        for url in urls:
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            parts.append((url, judge.judge(item, item["columns"], aliases, read.read(data, source.format).rows,
+                                           m["lg_code"], source.modified, today)))
+        result = combine_files(parts)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
+        result = judge.Result(result.issues + issues, result.header, converted)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
     if "delimiter" in entry and not result.rows:
@@ -545,21 +609,6 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def comparison_base(work: str) -> str | None:
-    """Read only the immutable apply base. Do not persist the working path or remote."""
-    try:
-        status = json.loads(subprocess.check_output(
-            ["fdl", "status", work, "--json"], timeout=15, stderr=subprocess.DEVNULL))
-    except (OSError, subprocess.SubprocessError, ValueError):
-        return None
-    if not isinstance(status, dict) or status.get("ref") != "refs/heads/apply":
-        return None
-    base = status.get("base")
-    if isinstance(base, str) and re.fullmatch("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base):
-        return base
-    return None
-
-
 def check_disappeared(con, checks):
     """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
     if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
@@ -597,7 +646,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                   and ("ods_no" in item or item["id"] == "town_population")]
     if not candidates and not read_sources and not checks:
         return
-    base = comparison_base(work) if candidates and checks else None
+    base = versions.building() if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
     tables = tuple(dict.fromkeys(table for item, _, _ in candidates for table in id_history.table_names(item)))

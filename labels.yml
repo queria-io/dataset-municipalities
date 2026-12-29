@@ -31,6 +31,12 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: separator_row
+  text: 表の途中に見出しの繰り返しや、文化財の名称や位置など対象を識別する情報が空欄の行があります（{count} 行）
+  fix: 見出しや区切りの行を除き、続きの情報は対象と同じ行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: empty_facility_row
   text: 施設の名称や所在地など、必須の列がすべて空欄の行があります（{count} 行）
   fix: 見出しや区切りの行を除き、施設の行には名称や所在地を記入する
@@ -47,6 +53,12 @@
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fix: 同じ内容の行を 1 行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: continued_row
+  text: 上の行と同じ{column}が空欄になっている行があります（{count} 行）
+  fix: 会場ごとの行にも{column}を入れる
   fixable: true
   requirement: レコードの単位
   effect: aligned
@@ -74,6 +86,13 @@
   fixable: true
   requirement: 項目の統一
   effect: aligned
+- code: supplemented_column
+  text: 標準の列がないか空欄のため、同じ意味の別の列から値を補いました（{count} 行）
+  fix: 対応する標準の列に値を記入する
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: none
 - code: date_format
   text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
   fix: 「{column}」の日付を 2026-04-01 のように YYYY-MM-DD の形で書く
@@ -160,6 +179,18 @@
   fixable: true
   requirement: 共通コード
   effect: aligned
+- code: tokyo_datum
+  text: 緯度・経度が旧日本測地系です（{count} 行）。Queria は世界測地系に変換しました
+  fix: 緯度・経度を世界測地系（JGD2011 か WGS84）の値にする
+  fixable: true
+  requirement: 共通コード
+  effect: aligned
+- code: coordinate_outside_area
+  text: 緯度・経度が自治体から離れた場所を指しています（{count} 行）。Queria は空欄にしました
+  fix: 緯度・経度を施設の位置の値に直す。度分秒の値は 10 進数の度に変換する
+  fixable: false
+  requirement: 共通コード
+  effect: flag
 - code: national_key_missing_id
   text: 「{column}」に空欄がある {count} 行は、原典の行の値から全国共通のキーを作りました
   fix: 「{column}」の空いている欄に値を入れる

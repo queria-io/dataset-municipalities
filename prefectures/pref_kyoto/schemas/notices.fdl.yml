@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: notices
+description:
+  ja: 市区町村のデータセットと同じ形のテーブルです。都道府県の公式サイトはまだ巡回していないため、行がありません。
+  en: The same tables as in the municipality datasets. They have no rows because the websites of prefectures are not crawled yet.
+hidden: true

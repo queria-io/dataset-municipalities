@@ -12,7 +12,7 @@ with parents as (
     select
         *,
         coalesce(lead(row_type) over (partition by as_of_date, city_code order by row_order) = '丁目', false) as has_children
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type <> '区'
 ),
 

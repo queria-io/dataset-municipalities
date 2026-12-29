@@ -3,8 +3,8 @@ title:
   ja: 町丁・地区別の人口と世帯数
   en: Population and households by town or district
 description:
-  ja: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。自治体ごとに基準日で選んだ最新の公表ファイルを収録します。地区名・地区コードは原表の区分を使用します。
-  en: Population and household counts from the resident register, reported by town or district. Each municipality contributes its latest available release by reference date. Place names and codes follow the source's reporting areas.
+  ja: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。配布元ごとに最新の基準日または複数の基準日を収録します。集計時は基準日を指定してください。地区名・地区コードは原表の区分を使用します。
+  en: Population and household counts from the resident register, reported by town or district. Some sources include historical releases. Filter by reference date before aggregating. Place names and codes follow the source's reporting areas.
 topics:
 - 住民基本台帳
 - 人口
