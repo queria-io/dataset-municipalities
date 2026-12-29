@@ -63,3 +63,11 @@ def test_listed_names_keep_the_published_coordinates():
 def test_a_listed_name_missing_from_the_file_stops_the_build():
     with pytest.raises(ValueError, match="無くなった施設"):
         tky2jgd.convert_rows([_row("34.70944337", "137.5447723") | {"名称": "施設"}], PARAMETERS, "名称", ["無くなった施設"])
+
+
+def test_only_the_listed_names_are_converted():
+    rows = [_row("34.70944337", "137.5447723") | {"名称": name} for name in ("旧測地系の施設", "世界測地系の施設")]
+    converted, issues = tky2jgd.convert_rows(rows, PARAMETERS, "名称", only=["旧測地系の施設"])
+    assert "tokyo_datum" in converted[0]["_fixes"]
+    assert converted[1] == rows[1]
+    assert [(i.label, i.count) for i in issues] == [("tokyo_datum", 1)]
