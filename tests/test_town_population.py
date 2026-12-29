@@ -461,3 +461,33 @@ def test_district_totals_and_repeated_town_names():
     rows[7][5] = "4"
     with pytest.raises(ValueError, match="totals differ"):
         district(rows, 2025)
+
+
+@pytest.mark.parametrize("wards", [False, True])
+def test_local_register(tmp_path, monkeypatch, wards):
+    import json
+    from scripts.build_city import load_items
+    item = next(i for i in load_items() if i["id"] == "town_population")
+    monkeypatch.chdir(tmp_path)
+    path = tmp_path / "data/town_population/town_population.ndjson"
+    path.parent.mkdir(parents=True)
+    entry = dict(lg_code="011002", title="町別", page_url="https://example.org/",
+                 license="CC-BY-4.0", register_project=tmp_path.name, register_type="町丁")
+    if wards:
+        entry.update(register_wards=["01101"], register_level="area_level", register_type="4")
+    town = dict(city_code="01101" if wards else "01100", city_and_county="中央区",
+                street_address="東町", area_level=4, row_type="町丁", row_order=1,
+                as_of_date="2025-01-01", population_total="23", household_total="",
+                source_url="https://example.org/a")
+    records = [dict(town, row_type="市", area_level=0), town,
+               dict(town, row_order=2, population_total="X", source_url="https://example.org/b"),
+               dict(town, as_of_date="2027-01-01")]
+    path.write_text("".join(json.dumps(r) + "\n" for r in records))
+    _, result = town_population.build(entry, item, date(2026, 1, 1))
+    first, second = result.rows
+    assert first["area_name"] == ("中央区" if wards else "") + "東町〔行順1〕"
+    assert first["households"] is None and second["population"] is None
+    assert second["_source_url"] == "https://example.org/b"
+    path.write_text(json.dumps(dict(town, city_code="99999")))
+    with pytest.raises(ValueError, match="municipality"):
+        town_population.build(entry, item, date(2026, 1, 1))

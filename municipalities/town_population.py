@@ -11,6 +11,8 @@ from calendar import monthrange
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from datetime import date
+from itertools import groupby
+from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 from municipalities import catalog, judge, observations, ownership, read, site
@@ -701,7 +703,81 @@ def book_history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, 
     return sources[max(sources)], judge.Result(issues, result.header, rows)
 
 
+def register_history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Reuse the register written by this project's fetch.py before build_city.py."""
+    path = Path("data/town_population/town_population.ndjson")
+    if Path.cwd().name != entry["register_project"]:
+        raise ValueError("Register must be read from its own city project")
+    level = entry.get("register_level", "row_type")
+    kind = entry["register_type"]
+    wards = entry.get("register_wards", [])
+    prefix = entry["lg_code"][:5]
+    header = ["local_government_code", "reference_date", "area_name", "source_area_code",
+              "population", "households", "source_license"]
+
+    def count(value):
+        text = "" if value is None else judge.normalize(str(value))
+        if text in ("", "-", "X", "x", "…", "秘匿"):
+            return ""
+        if not re.fullmatch(r"[0-9]+", text):
+            raise ValueError(f"Unexpected register count: {text}")
+        return text
+
+    def records():
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if str(row[level]) != kind:
+                    continue
+                if row["city_code"] not in (wards or [prefix]):
+                    raise ValueError(f"Unexpected register municipality: {row['city_code']}")
+                day = date.fromisoformat(row["as_of_date"])
+                if day > today:
+                    continue
+                area = (row["city_and_county"] if wards else "") + row["street_address"]
+                if not row["street_address"].strip() or not row["source_url"]:
+                    raise ValueError("Missing town name or source URL")
+                yield day, area, row
+
+    output, issues, seen = [], [], set()
+    newest = None
+    for day, group in groupby(records(), key=lambda r: r[0]):
+        if day in seen:
+            raise ValueError(f"Register date split across blocks: {day}")
+        seen.add(day)
+        block = list(group)
+        names = Counter(judge.normalize(name) for _, name, _ in block)
+        body, urls = [], {}
+        for _, name, record in block:
+            if names[judge.normalize(name)] > 1:
+                name += f"〔行順{record['row_order']}〕"
+            if name in urls:
+                raise ValueError(f"Repeated register row: {day} {name}")
+            urls[name] = record["source_url"]
+            body.append([entry["lg_code"], day.isoformat(), name, "", count(record["population_total"]),
+                         count(record["household_total"]), entry["license"]])
+        result = judge.judge(item, item["columns"], {}, [header, *body], entry["lg_code"], "", today)
+        if len(result.rows) != len(body):
+            raise ValueError(f"Register row count changed: {day}")
+        for row in result.rows:
+            row["_source_url"] = urls[row["area_name"]]
+            for field in ("population", "households"):
+                if row[field] == "":
+                    row[field] = None
+        output.extend(result.rows)
+        issues.extend(result.issues)
+        if newest is None or day > newest:
+            newest = day
+            source = catalog.Source(entry["title"], day.isoformat(), next(iter(urls.values())),
+                                    "NDJSON", "", entry["page_url"], entry["license"])
+    if newest is None:
+        raise ValueError(f"No matching town rows for {entry['lg_code']}")
+    return source, judge.Result(issues, result.header, output)
+
+
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    if entry.get("register_project"):
+        return register_history(entry, item, today)
     if entry.get("book_portal"):
         return book_history(entry, item, today)
     if entry.get("history"):
