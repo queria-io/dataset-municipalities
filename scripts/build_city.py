@@ -494,7 +494,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     # Derive identifiers from the source coordinates before changing their datum.
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
     if parameters := entry.get("tky2jgd_parameters"):
-        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
+                                                 item["row_name"], entry.get("tky2jgd_unconverted", ()))
         result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 

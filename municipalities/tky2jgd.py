@@ -1,6 +1,8 @@
 """Convert the old Japanese datum (Tokyo Datum) to JGD2000 with the Geospatial Information
 Authority's TKY2JGD parameters: a shift on each third-level mesh node, interpolated between nodes."""
 
+from collections.abc import Sequence
+
 import numpy as np
 from pyproj import Transformer
 
@@ -19,13 +21,18 @@ def transformer(source, parameters: bytes):
     return transform
 
 
-def convert_rows(rows: list[dict], parameters: bytes) -> tuple[list[dict], list[judge.Issue]]:
+def convert_rows(rows: list[dict], parameters: bytes, name: str = "名称",
+                 unconverted: Sequence[str] = ()) -> tuple[list[dict], list[judge.Issue]]:
     """Rows whose 緯度 and 経度 are on Tokyo Datum, with both converted to JGD2000.
-    A point the parameters do not cover is outside the municipality, so its coordinates are blanked."""
+    A point the parameters do not cover is outside the municipality, so its coordinates are blanked.
+    unconverted lists the values of the name column whose rows keep the published coordinates. A listed
+    name that is no longer in the file means the file was revised, so the list has to be checked again."""
+    if missing := set(unconverted) - {row.get(name) for row in rows}:
+        raise ValueError(f"No row for the names to leave unconverted: {', '.join(sorted(missing))}")
     convert = transformer("EPSG:4301", parameters)
 
     def converted(row):
-        if not row["緯度"] or not row["経度"]:
+        if not row["緯度"] or not row["経度"] or row.get(name) in unconverted:
             return row
         try:
             longitude, latitude = convert(np.array([float(row["経度"])]), np.array([float(row["緯度"])]))
