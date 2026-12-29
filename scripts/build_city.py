@@ -394,6 +394,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
+        if member := entry.get("archive_member"):
+            data = parcel.zip_member(data, member)
         if "care_addresses" in entry:
             table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
         elif source.format == "HTML":
@@ -412,7 +414,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
+        if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)

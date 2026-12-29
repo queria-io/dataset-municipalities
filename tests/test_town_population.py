@@ -7,6 +7,12 @@ import pytest
 from municipalities import catalog, town_population
 
 
+@pytest.mark.parametrize(("label", "year"), [("平成元年", 1989), ("令和元年", 2019), ("令和2年", 2020)])
+def test_listing_year_with_era(label, year):
+    pattern = r"(?P<era>平成|令和)(?P<year>元|\d+)年(?P<month>\d+)月"
+    assert town_population.reference_date(label + "10月", pattern, {}) == date(year, 10, 1)
+
+
 def test_latest_uses_reference_date_and_excludes_future_files(monkeypatch):
     entry = {"lg_code": "012025", "reiwa": True, "month_end": True}
     def snapshot(name, posted):
@@ -293,6 +299,19 @@ def test_history_preserves_each_date_and_source(monkeypatch):
         town_population.build(entry, item, date(2025, 2, 1))
 
 
+    entry["all_release_files"] = True
+    files["old"] = files["a"]
+    files["b"] = "2024/3/1,東,4,2,2\n"
+    monkeypatch.setattr(town_population, "website_snapshots", lambda _: [
+        release(2024, "a"), release(2024, "old"), release(2024, "b")])
+    latest, result = town_population.build(entry, item, date(2025, 2, 1))
+    assert latest.url == "b"
+    assert [r["reference_date"] for r in result.rows] == ["2024-01-01", "2024-02-01", "2024-03-01"]
+    files["b"] = "2024/1/1,東,4,2,2\n"
+    with pytest.raises(ValueError, match="Overlapping"):
+        town_population.build(entry, item, date(2025, 2, 1))
+
+
 def test_history_checks_package_owner_and_terms(monkeypatch):
     import json
     entry = dict(lg_code="012025", history=True, only_package=True, keyword="人口", organization="012025",
@@ -548,3 +567,118 @@ def test_office_register_monthly_totals():
     entry = {"unbalanced_months": [date(2007, 3, 1)]}
     rows = town_population.office_register(data.getvalue(), entry)
     assert rows[1:] == [["2026-01-01", "東町", "3", "2"], ["2026-01-01", "合計", "3", "2"]]
+
+
+def test_japanese_month_in_district_rows():
+    assert town_population.row_date("平成31年4月", True) == date(2019, 4, 30)
+    assert town_population.row_date("令和元年5月", True) == date(2019, 5, 31)
+    assert town_population.row_date("令和２年２月", True) == date(2020, 2, 29)
+    pattern = r"(?P<era>H|R)(?P<year>\d+)\.(?P<month>\d+)"
+    assert town_population.reference_date("R8.12", pattern, {}) == date(2026, 12, 1)
+    assert town_population.reference_date("H30.1", pattern, {}) == date(2018, 1, 1)
+
+
+def test_single_visible_part_requires_explicit_setting_and_exact_total():
+    entry = {"lg_code": "162043", "population_parts": ["男", "女"],
+             "fields": {"area_name": "区", "population": "計", "households": "世帯"}}
+    snapshot = town_population.Snapshot(
+        date(2026, 12, 1), catalog.Source("人口", "", "file.csv", "CSV", "", "", "CC BY")
+    )
+    data = "区,計,世帯,男,女\n東,3,2,,3\n"
+    with pytest.raises(ValueError, match="sum of its parts"):
+        town_population.snapshot_rows(entry, snapshot, data.encode())
+    entry["allow_partial_parts"] = True
+    assert town_population.snapshot_rows(entry, snapshot, data.encode())[1][4:6] == ["3", "2"]
+    for parts in ("3,", ",2", ",", "X,3"):
+        row = f"区,計,世帯,男,女\n東,3,2,{parts}\n".encode()
+        if parts == "3,":
+            assert town_population.snapshot_rows(entry, snapshot, row)[1][4] == "3"
+        else:
+            with pytest.raises(ValueError, match="sum of its parts"):
+                town_population.snapshot_rows(entry, snapshot, row)
+
+
+def test_monthly_districts_validate_year_and_split_districts():
+    areas = ["北地区", "南地区"]
+    header = ["年/月", "年", *[a + m for a in areas for m in ("世帯数", "人口総数", "男性人口", "女性人口")]]
+    values = ["1", "3", "1", "2", "4", "9", "5", "4"]
+    rows = [header, ["Apr-19", "H31", *values], ["May-19", "R1", *values], ["Feb-24", "R6", *values]]
+    result = town_population.monthly_districts(rows, areas)
+    assert len(result) == 7
+    assert result[1] == ["2019-04-30", "北地区", "1", "3", "1", "2"]
+    assert result[4] == ["2019-05-31", "南地区", "4", "9", "5", "4"]
+    assert result[-1][0] == "2024-02-29"
+    with pytest.raises(ValueError, match="years disagree"):
+        town_population.monthly_districts([header, ["Feb-24", "R5", *values]], areas)
+    with pytest.raises(ValueError, match="header"):
+        town_population.monthly_districts(rows, areas[::-1])
+    with pytest.raises(ValueError, match="monthly district row"):
+        town_population.monthly_districts([header, ["Feb-24", "R6", *values[:-1]]], areas)
+
+
+def test_listing_month_allows_verified_day_only_in_same_month(monkeypatch):
+    monkeypatch.setattr(town_population, "page_links", lambda _: [("a.csv", "2014年8月")])
+    entry = dict(page_url="index", title="地区別人口", license="CC BY", date_from_title=True,
+                 date_pattern=r"(?P<year>\d+)年(?P<month>\d+)月", month_end=True,
+                 reference_dates={date(2014, 8, 31): date(2014, 8, 29)})
+    assert town_population.website_snapshots(entry)[0].reference_date == date(2014, 8, 29)
+    entry["reference_dates"][date(2014, 8, 31)] = date(2014, 9, 1)
+    with pytest.raises(ValueError, match="outside the listed month"):
+        town_population.website_snapshots(entry)
+    entry["file_link"] = "2014年"
+    assert town_population.website_snapshots(entry)[0].source.url == "a.csv"
+
+
+def test_district_archive_checks_dates_scope_and_excludes_subtotals():
+    import zipfile
+
+    def archive(note="（日本人のみ）", name="R0202.xlsx"):
+        book = openpyxl.Workbook()
+        sheet = book.active
+        sheet.append(["行政区別人口統計表"])
+        sheet.append(["R2.2.29 現在"])
+        sheet.append(["自治区等の名称", "", "世帯数(世帯)", "人口(人)", "", "", "備考"])
+        sheet.append(["", "", "", "男", "女", "計", ""])
+        sheet.append(["北", "東", 3, 2, 4, 6, ""])
+        sheet.append(["", "西", 4, 3, 5, 8, ""])
+        sheet.append(["北地区計", "", 7, 5, 9, 14, ""])
+        sheet.append(["市計", "", 7, 5, 9, 14, note])
+        sheet.append(["外国人", "", 1, 1, 1, 2, ""])
+        sheet.append(["総人口", "", 8, 6, 10, 16, ""])
+        content = io.BytesIO()
+        book.save(content)
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as z:
+            z.writestr("年度/" + name, content.getvalue())
+        return output.getvalue()
+
+    entry = {"district_archive": True, "total_row": "市計"}
+    assert town_population.read_rows(entry, archive(), "ZIP")[1:] == [
+        ["2020-02-29", "北東", "3", "2", "4", "6"],
+        ["2020-02-29", "北西", "4", "3", "5", "8"],
+        ["2020-02-29", "市計", "7", "5", "9", "14"],
+    ]
+    with pytest.raises(ValueError, match="scope changed"):
+        town_population.read_rows(entry, archive("外国人含む"), "ZIP")
+    with pytest.raises(ValueError, match="differs from file"):
+        town_population.read_rows(entry, archive(name="R0203.xlsx"), "ZIP")
+
+
+def test_annual_district_tables_must_agree():
+    entry = {"lg_code": "202070", "month": 4}
+
+    def table(value, name="東"):
+        return [["#property", "", "", "", "", "2020"], [], [], ["a", "202070", name, "", "", value]]
+
+    def read(average, name="東"):
+        return town_population.annual_district_rows(entry, [table("10"), table("3", name), table(average)])
+
+    assert read("3.33")[1] == ["2020-04-01", "東", "10", "3"]
+    with pytest.raises(ValueError, match="mismatched"):
+        read("3.33", "西")
+    with pytest.raises(ValueError, match="average differs"):
+        read("3.32")
+    entry["average_exceptions"] = {date(2020, 4, 1): {"東": [10, 3, "3.32"]}}
+    assert read("3.32")[1][-2:] == ["10", "3"]
+    with pytest.raises(ValueError, match="average differs"):
+        read("3.31")
