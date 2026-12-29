@@ -66,9 +66,15 @@ def _owner(word: str) -> str:
     return "個人"
 
 
+def _given(word: str) -> bool:
+    """Whether the word after a surname reads as a given name, including one that ends like a municipality."""
+    return _owner(word) == "個人" or len(word) == 2 and word.endswith(("市", "村", "町"))
+
+
 def mask(value: str) -> str:
     """Preserve the source delimiters between distinct owners."""
-    value = re.sub(r"(?<![一-龥])保持者\s*[:：]\s*(?!\S*会(?!\S))[^\s、,・（(]+", "個人", value)
+    end = r"[\s、､，,。・･/／;；（）()]"
+    value = re.sub(rf"(?<![一-龥])保持者\s*[:：]\s*(?!{end[:1]}^{end[1:]}*会(?={end}|$)){end[:1]}^{end[1:]}+", "個人", value)
     value = re.sub(r"(?<=\S)[ 　]*[（(](?:雅号|芸名|号|本名|保持者)[^）)]*[）)]", "", value)
     # A place preceding a household belongs to the same private entry.
     value = re.sub(r"(?:^|(?<=[、・,／/\n]))[^\s、・,／/（）()]+(?<!寺)(?<!院)(?<!神社)(?<!会社)(?<!会)"
@@ -84,8 +90,6 @@ def mask(value: str) -> str:
             continue
         if re.fullmatch(_LEGAL, before) and parts[i - 2] in ("", "個人"):
             continue
-        if beside and word in _PLACES:
-            continue
         if (before in (" ", "　", ":", "：") and i >= 2 and re.search(rf"(?:{_ROLE.pattern})$", parts[i - 2])
                 and word and not word.endswith("会") and word not in _TERMS and not _GENERIC.fullmatch(word)):
             parts[i] = "個人"
@@ -95,6 +99,8 @@ def mask(value: str) -> str:
         if (len(word) == 2 and word.endswith(("村", "町", "市", "宮", "堂", "寺"))
                 and after in (" ", "　") and _owner(parts[i + 2]) == "個人" and parts[i + 2] != "個人"):
             parts[i] = "個人"
+        elif beside and word in _PLACES and not (after in (" ", "　") and _given(parts[i + 2])):
+            continue
         elif len(word) == 2 and word.endswith(("市", "村", "町")) and before in (" ", "　") and parts[i - 2] == "個人":
             parts[i] = "個人"
         else:
