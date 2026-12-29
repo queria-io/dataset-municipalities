@@ -39,6 +39,7 @@ from municipalities import (
     judge,
     land_number_crosswalk,
     license_lookup,
+    monthly,
     national_keys,
     notices,
     observations,
@@ -410,7 +411,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls"}
+        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -435,13 +436,42 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
+    if pair := entry.get("coordinate_headers"):
+        if len(pair) != 2 or [aliases.get(h) for h in pair] != ["緯度", "経度"]:
+            raise ValueError("Expected explicit latitude and longitude aliases")
+        item = item | {"coordinate_headers": pair}
+    if summaries := entry.get("summary_rows"):
+        item = item | {"summary_rows": summaries}
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
     if entry.get("continued_names"):
         item = item | {"continued_names": True}
     result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
                          inspect_inventory=observations.record_file_list)
-    if urls := entry.get("additional_urls"):
+    if "previous_months" in entry:
+        if entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet"} or source.format != "CSV":
+            raise ValueError("Expected monthly CSV files with a common header")
+        parts = [(source.url, result)]
+        for url in monthly.previous_urls(entry):
+            if not ownership.matches_file(m["lg_code"], url):
+                raise ValueError("Unexpected publisher in monthly URL")
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            previous = read.read(data, source.format).rows
+            if not rows:
+                raise ValueError("Missing monthly header")
+            ignored = set(entry.get("monthly_extra_columns", []))
+            if ignored.intersection(rows[0]) or any(h in aliases or h in names for h in ignored):
+                raise ValueError("Monthly extra columns must be unmapped and absent from the latest file")
+            if (not previous or [h for h in previous[0] if h not in ignored] != rows[0] or header_at != 0):
+                raise ValueError(f"Unexpected monthly header: {url}")
+            selected = ownership.select_rows(m["lg_code"], previous, 0, aliases | item.get("alternate_headers", {}))
+            parts.append((url, judge.judge(item, item["columns"], aliases, selected, m["lg_code"], "", today)))
+        combined = combine_files(parts)
+        result = replace(combined, rows=monthly.distinct_rows(combined.rows, combined.header))
+    elif urls := entry.get("additional_urls"):
         parts = [(source.url, result)]
         for url in urls:
             time.sleep(1)

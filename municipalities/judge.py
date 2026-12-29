@@ -125,6 +125,9 @@ def _alternatives(item: dict, aliases: dict[str, str], targets: dict[str, str], 
                         del found[name]
             continue
         a, b = headings[found[left]], headings[found[right]]
+        if (left == "緯度" and [header[found[left]], header[found[right]]] == item.get("coordinate_headers")
+                and headings.count(a) == headings.count(b) == 1):
+            continue
         if _same_pair(pair, a, b):
             continue
         # A source can explicitly map a numeric column heading to a coordinate.
@@ -406,11 +409,17 @@ def _continue_names(records: list[dict], row_name: str) -> set[tuple]:
 
 def _select(item, records, header, body, found, present, issues):
     row_name = item["row_name"]
-    totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
+    totals = {i for i, r in enumerate(records) if TOTAL_NAMES.match(normalize(r.get(row_name, "")))}
+    for rule in item.get("summary_rows", []):
+        if not rule or not any(rule.values()) or any(header.count(h) != 1 for h in rule):
+            raise ValueError("Expected unambiguous source columns for a summary row")
+        conditions = [(header.index(h), value) for h, value in rule.items()]
+        totals.update(i for i, raw in enumerate(body)
+                      if all(j < len(raw) and raw[j].strip() == v for j, v in conditions))
     # Both the name and the address: a real name alone may be masked (○○家住宅)
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
                 and MASK.search(r.get("所在地_連結表記", ""))]
-    indices = [i for i, r in enumerate(records) if r not in totals and r not in examples]
+    indices = [i for i, r in enumerate(records) if i not in totals and r not in examples]
     # Page headings can differ outside the required columns. Count them and
     # section/continuation rows before identical records are collapsed.
     required_headers = {found[n] for n in present}
@@ -555,6 +564,21 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     missing = set(required) - found.keys()
     complete = not missing
+    # Standard event sheets may supply the address only as four components.
+    # Keep the missing-column issue and never fabricate a venue from a city alone.
+    if item.get("id") == "event" and missing == {"所在地_連結表記"}:
+        parts = ("所在地_都道府県", "所在地_市区町村", "所在地_町字", "所在地_番地以下")
+        if all(n in found for n in parts):
+            count = 0
+            for row in fixed:
+                if all(row[n].strip() for n in parts[:3]):
+                    row["所在地_連結表記"] = "".join(row[n].strip() for n in parts)
+                    if "supplemented_column" not in row["_fixes"]:
+                        row["_fixes"].append("supplemented_column")
+                    count += 1
+            if count:
+                issues.append(Issue("supplemented_column", column="所在地_連結表記", count=count, fixed=True))
+                complete = True
     # Keep the address absent (and its missing_column issue) for reviewed
     # polling-place layouts that publish the exact site as coordinates.
     if item.get("id") == "polling_place" and item.get("polling_coordinates") and missing == {"連結表記"}:
