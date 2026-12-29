@@ -637,7 +637,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes, *,
     header = ["local_government_code", "reference_date", "area_name", "source_area_code",
               "population", "households", "source_license"]
     fields = entry["fields"]
-    if "total_row" not in entry and "population_parts" not in entry and not isinstance(fields["population"], list):
+    if ("total_row" not in entry and "population_parts" not in entry
+            and not isinstance(fields["population"], list) and not (entry.get("annual_district_files") and parsed)):
         raise ValueError(f"Population entry {entry['lg_code']} has neither a total row nor population parts")
     head, columns = locate(entry, rows, snapshot.source.url)
     if ownership.select_rows(entry["lg_code"], rows, head, {}) is not rows:
@@ -975,9 +976,52 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
     return selected.source, normalize_snapshot(entry, item, selected, data, today)
 
 
+def annual_district_rows(entry: dict, tables: list[list[list[str]]]) -> list[list[str]]:
+    """Align annual population, household and mean household size by district and year."""
+    population, households, averages = tables
+    if len(population) < 4 or any(t[:3] != population[:3] for t in tables[1:]):
+        raise ValueError("District workbook headers differ")
+    header = population[0]
+    years = header[5:]
+    if (not years or not all(re.fullmatch(r"\d{4}", y) for y in years)
+            or years != sorted(set(years)) or header[0] != "#property"):
+        raise ValueError("Invalid year columns")
+    output = [["基準日", "地区", "人口", "世帯数"]]
+    seen = set()
+    for people, homes, means in zip(population[3:], households[3:], averages[3:], strict=True):
+        if (not all(len(r) == len(header) for r in (people, homes, means))
+                or people[:5] != homes[:5] or people[:5] != means[:5]
+                or people[1] != entry["lg_code"] or not people[2] or people[2] in seen):
+            raise ValueError("Missing, repeated or mismatched district")
+        name = people[2]
+        seen.add(name)
+        for i, year in enumerate(years, 5):
+            day = date(int(year), entry["month"], 1)
+            if not re.fullmatch(r"\d+(?:\.\d{1,2})?", means[i]):
+                raise ValueError("Invalid household average")
+            if not people[i].isdigit() or not homes[i].isdigit():
+                raise ValueError("Invalid annual district count")
+            n, h = int(people[i]), int(homes[i])
+            # Compare in hundredths, allowing rounding by half a unit in the last place.
+            whole, _, fraction = means[i].partition(".")
+            average = int(whole) * 100 + int(fraction.ljust(2, "0"))
+            valid = abs(n * 100 - h * average) * 2 <= h if h else n == average == 0
+            if not valid and entry.get("average_exceptions", {}).get(day, {}).get(name) != [n, h, means[i]]:
+                raise ValueError(f"Household average differs for {name} on {day}")
+            output.append([day.isoformat(), name, people[i], homes[i]])
+    return output
+
+
 def all_periods(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date) -> judge.Result:
     """Partition one cumulative release once, then validate each date independently."""
     rows = read_rows(entry, data, selected.source.format)
+    if patterns := entry.get("annual_district_files"):
+        tables = [rows]
+        for pattern in patterns:
+            companion = latest(entry | {"file_link": pattern}, today)
+            raw = site.get_bytes(companion.source.url, same_origin=True)
+            tables.append(read_rows(entry, raw, companion.source.format))
+        rows = annual_district_rows(entry, tables)
     head, columns = locate(entry, rows, selected.source.url)
     keys = [column(k, columns) for k in cells(entry["row_date"])]
     groups = defaultdict(list)
