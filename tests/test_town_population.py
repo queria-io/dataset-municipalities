@@ -381,3 +381,33 @@ def test_annual_counts_preserve_year_and_omit_section_totals():
     ]
     with pytest.raises(ValueError, match="reference date"):
         town_population.annual_counts(rows[:-1], [])
+
+
+def test_horizontal_area_columns_keep_date_and_check_labels():
+    rows = [["令和7年4月1日"], ["町", "東", "西"], ["人口", "5", "X"], ["世帯", "3", "X"]]
+    assert town_population.horizontal_areas(rows, ["町", "人口", "世帯"]) == [
+        rows[0], ["町", "人口", "世帯"], ["東", "5", "3"], ["西", "X", "X"]]
+    with pytest.raises(ValueError, match="Unexpected"):
+        town_population.horizontal_areas(rows, ["町", "世帯", "人口"])
+
+
+def test_zero_population_can_have_unknown_households():
+    e = dict(lg_code="282197", fields=dict(area_name="町", population="人口", households="世帯"),
+             total_row="合計", population_parts=["男", "女"], empty_households_at_zero=True)
+    snap = town_population.Snapshot(date(2022, 7, 31), catalog.Source("a", "", "a", "CSV", "", "", "CC BY"))
+    data = "町,人口,世帯,男,女\n東,0,,,\n合計,0,0,0,0\n"
+    assert town_population.snapshot_rows(e, snap, data.encode())[1][4:6] == ["0", ""]
+    with pytest.raises(ValueError, match="missing or invalid"):
+        town_population.snapshot_rows(e, snap, data.replace("東,0", "東,1").encode())
+
+
+def test_month_prefix_checks_publisher_and_needs_date_in_table():
+    e = dict(lg_code="282197", date_from_url=True, only_package=True, body_date_pattern="date",
+             date_pattern=r"/(?P<year>20\d\d)(?P<month>\d\d)gyouseichou.xls$")
+    r = catalog.Resource("行政町", "https://example.org/202207gyouseichou.xls", "XLS", "")
+    p = catalog.Package("a", "人口", "", "a", "", [r], organization="282197")
+    assert town_population.dated_resources(e, p).resources == [r]
+    with pytest.raises(ValueError, match="publisher"):
+        town_population.dated_resources(e | {"lg_code": "202207"}, p)
+    with pytest.raises(ValueError, match="in-file date"):
+        town_population.dated_resources(e | {"body_date_pattern": ""}, p)

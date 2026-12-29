@@ -1,6 +1,7 @@
 """Latest municipality population and household snapshot at the published reference date."""
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -95,6 +96,26 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
     return snapshots[-1:] if entry.get("last_link") else snapshots
 
 
+def dated_resources(entry: dict, package: catalog.Package) -> catalog.Package:
+    """A leading YYYYMM can coincide with a different municipality's six-digit code."""
+    if (package.organization != entry["lg_code"] or not entry.get("date_from_url")
+            or not entry.get("body_date_pattern") or not entry.get("only_package")):
+        raise ValueError("A date prefix requires a verified publisher and an in-file date")
+    resources = []
+    for resource in package.resources:
+        path = urlsplit(resource.url).path
+        day = reference_date(path, entry["date_pattern"], entry)
+        # Keep checking the package, resource label and any codes after the period.
+        if day and path.rsplit("/", 1)[-1].startswith(day.strftime("%Y%m")):
+            suffix = path.rsplit("/", 1)[-1][6:].lstrip("_-")
+            check = replace(resource, url=suffix)
+        else:
+            check = resource
+        if catalog.owned_by(entry["lg_code"], [replace(package, resources=[check])]):
+            resources.append(resource)
+    return replace(package, resources=resources)
+
+
 def catalog_snapshots(entry: dict) -> list[Snapshot]:
     item = {"keywords": [entry["keyword"]], "excludes": [],
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
@@ -112,7 +133,9 @@ def catalog_snapshots(entry: dict) -> list[Snapshot]:
     else:
         packages = catalog.packages(entry["portal"], entry["organization"], item)
     snapshots = []
-    for package in catalog.owned_by(entry["lg_code"], packages):
+    owned = ([dated_resources(entry, p) for p in packages] if entry.get("year_month_prefix")
+             else catalog.owned_by(entry["lg_code"], packages))
+    for package in owned:
         if entry.get("only_package") and package.page_url != entry["page_url"]:
             continue
         for resource in package.resources:
@@ -171,6 +194,8 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
     if entry.get("allow_tsv") and rows and len(rows[0]) == 1 and "\t" in rows[0][0]:
         rows = read.read(data, "CSV", delimiter="\t").rows
+    if header := entry.get("horizontal_header"):
+        return horizontal_areas(rows, header)
     if "annual_prefixes" in entry:
         return annual_counts(rows, entry["annual_prefixes"])
     if "pivot_counts" in entry:
@@ -180,6 +205,18 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def horizontal_areas(rows: list[list[str]], header: list[str]) -> list[list[str]]:
+    """Preserve date notes above an area-per-column table."""
+    start = next((i for i, row in enumerate(rows) if row and row[0] == header[0]), None)
+    if start is None:
+        raise ValueError("Missing horizontal area table")
+    block = rows[start:start + len(header)]
+    if [r[0] for r in block] != header:
+        raise ValueError("Unexpected horizontal population measures")
+    columns = zip(*block, strict=True)
+    return [*rows[:start], *[list(c) for c in columns if any(v.strip() for v in c)]]
 
 
 def annual_counts(rows: list[list[str]], prefixes: list[str]) -> list[list[str]]:
@@ -465,15 +502,18 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             if not any(counts):
                 continue
             raise ValueError(f"Population CSV row has no area name: {snapshot.source.url}")
-        if not all(counts) and entry.get("masked_counts"):
+        empty_households = (entry.get("empty_households_at_zero") and counts == ["0", ""]
+                            and all(not row[i].strip() for i in index["households"]))
+        if not all(counts) and not empty_households and entry.get("masked_counts"):
             # Only explicit suppression marks can become NULL. Typos and blank cells still fail.
             for value, key in zip(counts, ("population", "households")):
                 if not value and not all(judge.normalize(row[i]) in entry["masked_counts"] for i in index[key]):
                     raise ValueError(f"Unexpected missing count for {name}: {snapshot.source.url}")
-        elif not all(counts):
+        elif not all(counts) and not empty_households:
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
         part_counts = count_text(row, parts, entry) if parts else ""
-        if parts and part_counts != counts[0]:
+        empty_parts = empty_households and all(not row[i].strip() for i in parts)
+        if parts and not empty_parts and part_counts != counts[0]:
             raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
         if date_columns is not None and period_of(entry, row, date_columns) != snapshot.reference_date:
             raise ValueError(f"Population CSV row date differs from listing for {name}: {snapshot.source.url}")
@@ -586,6 +626,8 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
     selected = latest(entry, today)
     observations.stage("download", selected.source.url)
     data = site.get_bytes(selected.source.url, same_origin=not entry.get("redirects"))
+    if entry.get("dated_sha256") and hashlib.sha256(data).hexdigest() != entry["dated_sha256"]:
+        raise ValueError("Undated population file changed; verify the reference date")
     if "companion" in entry:
         data = join_companion(entry, selected, data, today)
     observations.stage("parse")
@@ -602,7 +644,7 @@ def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes,
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")
-    if entry.get("masked_counts"):
+    if entry.get("masked_counts") or entry.get("empty_households_at_zero"):
         for row in result.rows:
             for key in ("population", "households"):
                 if row[key] == "":

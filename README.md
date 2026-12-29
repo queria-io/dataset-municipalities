@@ -474,6 +474,7 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 秘匿記号は配布元ごとに `masked_counts` で指定します。該当する人口・世帯数は NULL です。公表されている地区の値を合計しても、秘匿分だけ全体の総数を下回る場合があります。町名に添えた合算先の注記は `fields.area_note` の列から読みます。年次の表に過去分も含まれる場合、`cumulative_file: true` は最新のファイルの各時点を採用します。
 統計書で同じ4列（人口・男・女・世帯数）が毎年並ぶ場合は `annual_prefixes` に町名に冠する見出しを指定します。各年1月1日の注記と年を検査し、再掲は同じ年の全行が一致する場合のみ除きます。単一のCKANパッケージで配布ファイルの説明欄に基準日がある場合は `date_from_description` を使います。
+町名が横に並ぶ表は `horizontal_header` に行見出しを順に指定します。`empty_households_at_zero` は人口が明記された0で世帯数が空欄のときに限ってその空欄を欠損とします。表に日付がなければ `file_date` に対応するファイルの `dated_sha256` で差し替えを検出できます。CKAN のファイル名が年月から始まる場合の `year_month_prefix` は、配布団体と表内日付も検査します。
 
 集計時は自治体ごとに `reference_date` を指定してください。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。
 
