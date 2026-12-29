@@ -497,8 +497,9 @@ def without_subtotals(details: list[list[str]]) -> list[list[str]]:
     return [row for row in details if row in kept]
 
 
-def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str]]:
-    rows = read_rows(entry, data, snapshot.source.format)
+def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes, *,
+                  parsed: list[list[str]] | None = None) -> list[list[str]]:
+    rows = parsed if parsed is not None else read_rows(entry, data, snapshot.source.format)
     if (variant := entry.get("alternate_layout")) and rows and rows[0][:len(variant["header"])] == variant["header"]:
         entry = entry | variant["settings"]
     if "groups" in entry:
@@ -592,7 +593,10 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         masked_parts = entry.get("masked_parts") and all(
             judge.normalize(row[i]) in entry["masked_counts"] for i in parts)
         if parts and not empty_parts and not masked_parts and part_counts != counts[0]:
-            raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
+            # Preserve the published total only for a documented release, name and discrepancy.
+            expected = entry.get("part_differences", {}).get(snapshot.reference_date, {}).get(name)
+            if not part_counts or not counts[0] or int(counts[0]) - int(part_counts) != expected:
+                raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
         if date_columns is not None and period_of(entry, row, date_columns) != snapshot.reference_date:
             raise ValueError(f"Population CSV row date differs from listing for {name}: {snapshot.source.url}")
         if any(unicodedata.category(character) == "Co" for character in name):
@@ -813,6 +817,8 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
     if "companion" in entry:
         data = join_companion(entry, selected, data, today)
     observations.stage("parse")
+    if entry.get("all_periods"):
+        return selected.source, all_periods(entry, item, selected, data, today)
     if entry.get("latest_period"):
         selected = replace(selected, reference_date=file_period(entry, data))
     if entry.get("date_from_body"):
@@ -820,8 +826,42 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
     return selected.source, normalize_snapshot(entry, item, selected, data, today)
 
 
-def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date) -> judge.Result:
-    rows = snapshot_rows(entry, selected, data)
+def all_periods(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date) -> judge.Result:
+    """Partition one cumulative release once, then validate each date independently."""
+    rows = read_rows(entry, data, selected.source.format)
+    head, columns = locate(entry, rows, selected.source.url)
+    keys = [column(k, columns) for k in cells(entry["row_date"])]
+    groups = defaultdict(list)
+    for row in rows[head+1:]:
+        if not any(v.strip() for v in row):
+            continue
+        if entry.get("skip_short_rows") and len(row) < len(rows[head]) and len(row) == 2 and row[1].startswith("Ver"):
+            continue
+        day = period_of(entry, row, keys) if len(row) > max(keys) else None
+        if day is None:
+            raise ValueError(f"Missing reference date in {selected.source.url}")
+        if day <= today:
+            groups[day].append(row)
+    for day in entry.get("conflicting_dates", []):
+        # Do not choose between two incompatible totals for a known mislabelled date.
+        names = column(entry["fields"]["area_name"], columns)
+        totals = {tuple(row) for row in groups.get(day, []) if row[names] == entry["total_row"]}
+        if len(totals) > 1:
+            del groups[day]
+    if not groups:
+        raise ValueError(f"No dated population records for {entry['lg_code']}")
+    issues, output = [], []
+    for day, group in sorted(groups.items()):
+        snapshot = replace(selected, reference_date=day)
+        result = normalize_snapshot(entry, item, snapshot, data, today, parsed=rows[:head+1] + group)
+        output.extend(result.rows)
+        issues.extend(result.issues)
+    return judge.Result(issues, result.header, output)
+
+
+def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date, *,
+                       parsed: list[list[str]] | None = None) -> judge.Result:
+    rows = snapshot_rows(entry, selected, data, parsed=parsed)
     observations.stage("normalize")
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:

@@ -502,3 +502,27 @@ def test_fiscal_counts():
     rows[8] = ["各年１月１日現在"]
     with pytest.raises(ValueError, match="reference date"):
         town_population.fiscal_counts(rows)
+
+
+def test_cumulative_dates_and_known_conflicts(monkeypatch):
+    from scripts.build_city import load_items
+    item = next(i for i in load_items() if i["id"] == "town_population")
+    entry = dict(lg_code="012025", title="人口", file_url="https://example.org/towns.csv",
+                 page_url="https://example.org/", license="CC-BY-4.0",
+                 latest_period=True, all_periods=True, row_date="時点",
+                 fields=dict(area_name="町名", population="計", households="世帯"),
+                 population_parts=["男", "女"], total_row="総数",
+                 conflicting_dates=[date(2024, 1, 1)],
+                 part_differences={date(2024, 2, 1): {"東": 1}})
+    rows = ("時点,町名,男,女,計,世帯\n2024/1/1,総数,1,1,2,1\n2024/1/1,総数,2,1,3,1\n"
+            "2024/2/1,東,1,1,3,1\n2024/3/1,東,2,2,4,2\n2024/2/1,総数,2,1,3,1\n"
+            "2024/3/1,総数,2,2,4,2\n2025/1/1,東,0,0,0,0\n")
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *a, **kw: rows.encode())
+    _, result = town_population.build(entry, item, date(2024, 4, 1))
+    assert [(r["reference_date"], int(r["population"])) for r in result.rows] == [
+        ("2024-02-01", 3), ("2024-03-01", 4)]
+    with pytest.raises(ValueError, match="differs from the sum"):
+        town_population.build(entry | {"part_differences": {}}, item, date(2024, 4, 1))
+    with pytest.raises(ValueError, match="Missing reference date"):
+        rows += ",東,0,0,0,0\n"
+        town_population.build(entry, item, date(2024, 4, 1))
