@@ -11,11 +11,15 @@ description:
 
     stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口を、2016 年から各年の 4 月 1 日現在の値で持ちます。出典は奈良市統計書「統計なら」の「町別世帯数、人口」で、クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/）に従い、Queria が加工して作成しました。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：奈良市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Nara City, Nara Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The original of the parcel number reference map is the "Parcel Map Open Data" of Nara City (https://www.city.nara.lg.jp/soshiki/14/104605.html, CC BY 2.1 JP https://creativecommons.org/licenses/by/2.1/jp/). The Ministry of Land, Infrastructure, Transport and Tourism converted it into the "Land Boundary Data (Parcel Status Map) Prototype Data" (https://www.mlit.go.jp/tochi_fudousan_kensetsugyo/tochi_fudousan_kensetsugyo_tk17_000001_00063.html), and Queria standardized the columns and the coordinate format to a common specification. The stats schema has the number of households and the population by sex by town from the resident register, as of April 1 of each year from 2016. The source is the table "Households and Population by Town" of the city's statistical yearbook "Tokei Nara", used under CC BY 2.1 JP (https://creativecommons.org/licenses/by/2.1/jp/) and processed by Queria.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Nara City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:

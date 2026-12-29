@@ -470,7 +470,19 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 東京都23区、町田市、宇都宮市、豊田市、貝塚市、加古川市、福山市が公開した固定資産税路線価の線を、各自治体の `ods.roadside_land_values` に収録します（`municipalities/roadside_land_value.py`）。全国分をまとめたデータセットは `municipal_roadside_land_value` で、同じテーブル名です。価格は1㎡あたりの円、線は経緯度の WKT です。年度・価格調査基準日・時点修正の基準日はファイルに無いので、配布ページと定義書で確かめた値を `items/items.yml` の `sources` に書きます。配布ファイルが変わったときに読み方を確かめ直すため、`sha256` と `expected_rows` が合わないファイルではビルドを止めます。自治体を追加するときは、線のレイヤー（`member`）、価格の列（`price`）と単位（`price_scale`）、座標系（`crs`）を `sources` に書きます。旧日本測地系のファイルは、国土地理院の TKY2JGD.par からその市の範囲を取り出した `items/<市>-tky2jgd.par` を `tky2jgd_parameters` に書き、`municipalities/tky2jgd.py` で世界測地系に変換します。
 
-月次Applyは、各配布元がCSVで公表した基準日のうち最新の日付を選びます。更新日が同じファイルや、後から掲載し直された過去のファイルがあっても、集計の基準日で比較します。自治体ごとの基準日が異なる場合は、`reference_date` で揃えて比較できます。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。各版の履歴は同じテーブルに追記せず、最新値を更新します。
+通常は配布元の基準日が最新の表を選びます。`sources` に `history: true` を指定した配布元では、一覧のリンクをたどって過去の各基準日も収録します。`history_start` は読み始める日、`only_package: true` はカタログの対象を `page_url` のデータセットに限定する指定です。年別ファイルに複数月がある場合は `latest_period: true` と `row_date` を併用して各月を読みます。同じ基準日の別ファイルは更新日が新しいものを選び、更新日も同じで区別できない場合や、複数ファイルの収録期間が重なる場合は処理を止めます。
+
+秘匿記号は配布元ごとに `masked_counts` で指定します。該当する人口・世帯数は NULL です。公表されている地区の値を合計しても、秘匿分だけ全体の総数を下回る場合があります。町名に添えた合算先の注記は `fields.area_note` の列から読みます。年次の表に過去分も含まれる場合、`cumulative_file: true` は最新のファイルの各時点を採用します。
+統計書で同じ4列（人口・男・女・世帯数）が毎年並ぶ場合は `annual_prefixes` に町名に冠する見出しを指定します。各年1月1日の注記と年を検査し、再掲は同じ年の全行が一致する場合のみ除きます。単一のCKANパッケージで配布ファイルの説明欄に基準日がある場合は `date_from_description` を使います。
+年度ごとに世帯数・人口計・男・女・一世帯当たり人員が並ぶ表は `fiscal_counts: true` を使い、各年4月1日現在の住民基本台帳人口であることを注記で確認します。
+支所・町別人口の月別シートでは `office_register` がシート名を各月1日の日付に変換します。支所計を除き、市計と町別の人口・世帯数を照合します。`unbalanced_months` は確認済みの不一致が残る間だけ除外する時点です。
+最新の配布ファイル内の複数時点を収録するときは `latest_period` と `all_periods` を併記します。`conflicting_dates` の日付に複数の異なる総数行が残る場合はその時点を除外します。`part_differences` は日付・町名・人口計と内訳合計の差を確認できた場合だけ指定します。
+町名が横に並ぶ表は `horizontal_header` に行見出しを順に指定します。`empty_households_at_zero` は人口が明記された0で世帯数が空欄のときに限ってその空欄を欠損とします。表に日付がなければ `file_date` に対応するファイルの `dated_sha256` で差し替えを検出できます。CKAN のファイル名が年月から始まる場合の `year_month_prefix` は、配布団体と表内日付も検査します。
+市計と区別の CSV を同梱した ZIP は `ward_archive` に区数を指定します。同一基準日、市計と区計、区別ファイルと一覧の数値を照合し、町名が「－」の区計を除きます。
+加古川市では `book_portal` の市カタログから月別CSVと年次統計書を取得します。統計書は地区ごとの13表を検算し、行ごとに元ファイルのURLを残します。男女内訳だけ秘匿される場合は `masked_parts` を指定し、原表の人口計を維持します。
+市別の取得処理がある場合、`register_project` はその市の `fetch.py` が書いた `data/town_population/town_population.ndjson` を読みます。`register_type` の行だけを使い、`register_wards` を指定した場合は区コードを検査し、町名に区名を付けます。同じ時点に同名の町が複数あれば、行順を添えて区別します。
+
+集計時は自治体ごとに `reference_date` を指定してください。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。
 
 ## CSV の欄内の改行（2026-12-27 修正）
 

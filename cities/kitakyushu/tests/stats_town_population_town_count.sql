@@ -7,7 +7,7 @@ with counts as (
         as_of_date,
         city_code,
         count(*) as towns
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type = '町丁'
     group by as_of_date, city_code
 ),

@@ -9,6 +9,7 @@ clean-targets: ["target", "dbt_packages"]
 vars:
   public_names: true
   standard_tables: ["ods.*", "ckan_ods.*"]
+  scoped_ods_items: [town_population]
 models:
   tsukuba:
     +database: tsukuba

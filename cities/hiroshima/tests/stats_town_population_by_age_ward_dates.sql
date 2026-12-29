@@ -6,4 +6,4 @@ select distinct a.as_of_date
 from {{ ref('town_population_by_age') }} as a
 where a.as_of_date >= date '2005-01-01'
     and a.as_of_date <> (select max(as_of_date) from {{ ref('town_population_by_age') }})
-    and a.as_of_date not in (select as_of_date from {{ ref('town_population') }})
+    and a.as_of_date not in (select as_of_date from {{ ref('stats_town_population') }})

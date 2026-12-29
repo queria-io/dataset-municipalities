@@ -13,7 +13,7 @@ select
     a.population_female as by_age_female,
     t.population_female as by_town_female
 from {{ ref('town_population_by_age') }} as a
-inner join {{ ref('town_population') }} as t
+inner join {{ ref('stats_town_population') }} as t
     on t.as_of_date = a.as_of_date
     and t.city_code = a.city_code
     and t.row_type = a.row_type

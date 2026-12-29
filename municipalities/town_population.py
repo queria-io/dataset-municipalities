@@ -1,14 +1,19 @@
 """Latest municipality population and household snapshot at the published reference date."""
 
 import csv
+import hashlib
 import io
+import json
 import re
 import unicodedata
+import zipfile
 from calendar import monthrange
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from datetime import date
-from urllib.parse import urlsplit
+from itertools import groupby
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit
 
 from municipalities import catalog, judge, observations, ownership, read, site
 
@@ -25,6 +30,8 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
         return None
     parts = match.groupdict()
     year = int(parts["year"]) + (2018 if entry.get("reiwa") else entry.get("year_offset", 0))
+    if parts.get("era"):
+        year += {"平成": 1988, "令和": 2018}[parts["era"]]
     month = int(parts.get("month") or entry.get("month", 1))
     day = int(parts["day"]) if parts.get("day") else 1
     if entry.get("month_end"):
@@ -50,7 +57,7 @@ def page_links(url: str) -> list[tuple[str, str]]:
 
 
 def listing_pages(entry: dict) -> list[str]:
-    """The page listing the files, or the two latest yearly or monthly pages linked from it.
+    """Follow listing pages, limiting each step to two periods for latest-only sources.
 
     With several patterns the links are followed one step for each. A pattern is matched
     against the link text and then the path."""
@@ -61,14 +68,23 @@ def listing_pages(entry: dict) -> list[str]:
             match = re.search(pattern, catalog.normalize(title)) or re.search(pattern, urlsplit(url).path)
             if match:
                 periods[url] = (int(match["year"]), int(match.groupdict().get("month") or 0))
-        pages = sorted(periods, key=periods.get, reverse=True)[:2]
+        pages = sorted(periods, key=periods.get, reverse=True)
+        if not entry.get("history"):
+            pages = pages[:2]
     return pages
 
 
 def website_snapshots(entry: dict) -> list[Snapshot]:
     snapshots = []
     for page in listing_pages(entry):
-        for url, title in page_links(page):
+        links = page_links(page)
+        if entry.get("resource_titles"):
+            titles = {urlsplit(u).path.rsplit("/", 1)[-1]: t for u, t in links
+                      if re.search(r"/resource/[^/]+$", urlsplit(u).path) and re.search(entry["date_pattern"], t)}
+            links = [(u, titles[m[1]]) for u, _ in links
+                     if (m := re.search(r"/resource/([^/]+)/download/.*[.]csv$", urlsplit(u).path, re.I))
+                     and m[1] in titles]
+        for url, title in links:
             if "file_link" in entry and re.search(entry["file_link"], urlsplit(url).path):
                 snapshots.append(Snapshot(date.min, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
@@ -83,17 +99,54 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
     return snapshots[-1:] if entry.get("last_link") else snapshots
 
 
+def dated_resources(entry: dict, package: catalog.Package) -> catalog.Package:
+    """A leading YYYYMM can coincide with a different municipality's six-digit code."""
+    if (package.organization != entry["lg_code"] or not entry.get("date_from_url")
+            or not entry.get("body_date_pattern") or not entry.get("only_package")):
+        raise ValueError("A date prefix requires a verified publisher and an in-file date")
+    resources = []
+    for resource in package.resources:
+        path = urlsplit(resource.url).path
+        day = reference_date(path, entry["date_pattern"], entry)
+        # Keep checking the package, resource label and any codes after the period.
+        if day and path.rsplit("/", 1)[-1].startswith(day.strftime("%Y%m")):
+            suffix = path.rsplit("/", 1)[-1][6:].lstrip("_-")
+            check = replace(resource, url=suffix)
+        else:
+            check = resource
+        if catalog.owned_by(entry["lg_code"], [replace(package, resources=[check])]):
+            resources.append(resource)
+    return replace(package, resources=resources)
+
+
 def catalog_snapshots(entry: dict) -> list[Snapshot]:
     item = {"keywords": [entry["keyword"]], "excludes": [],
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
-    packages = catalog.packages(entry["portal"], entry["organization"], item)
+    descriptions = {}
+    if entry.get("only_package"):
+        portal = entry["portal"]
+        query = urlencode({"id": entry["page_url"].rsplit("/", 1)[-1]})
+        raw = site.get_bytes(f"{portal}/api/3/action/package_show?{query}", same_origin=True)
+        package = json.loads(raw)["result"]
+        if entry.get("date_from_description"):
+            descriptions = {r["url"]: r.get("description", "") for r in package["resources"]}
+        packages = catalog.ckan_packages(portal, [package])
+        if packages[0].organization != entry["organization"]:
+            raise ValueError(f"Population publisher changed: {entry['page_url']}")
+    else:
+        packages = catalog.packages(entry["portal"], entry["organization"], item)
     snapshots = []
-    for package in catalog.owned_by(entry["lg_code"], packages):
+    owned = ([dated_resources(entry, p) for p in packages] if entry.get("year_month_prefix")
+             else catalog.owned_by(entry["lg_code"], packages))
+    for package in owned:
+        if entry.get("only_package") and package.page_url != entry["page_url"]:
+            continue
         for resource in package.resources:
             if (resource.format not in entry.get("resource_formats", ["CSV"])
                     or site.origin(resource.url) != site.origin(entry["portal"])):
                 continue
-            label = (package.title if entry.get("date_from_title")
+            label = (descriptions[resource.url] if entry.get("date_from_description")
+                     else package.title if entry.get("date_from_title")
                      else urlsplit(resource.url).path if entry.get("date_from_url") else resource.name)
             if day := reference_date(label, entry["date_pattern"], entry):
                 snapshots.append(Snapshot(day, catalog.Source(
@@ -109,6 +162,11 @@ def latest(entry: dict, today: date) -> Snapshot:
         return Snapshot(entry.get("file_date", today), catalog.Source(entry["title"], entry["title"], entry["file_url"], entry.get("format", "CSV"), "",
                                               entry["page_url"], entry["license"]))
     candidates = catalog_snapshots(entry) if "portal" in entry else website_snapshots(entry)
+    return select_snapshot(entry, candidates, today)
+
+
+def select_snapshot(entry: dict, candidates: list[Snapshot], today: date) -> Snapshot:
+    """Select one release, resolving revisions and checking its terms."""
     available = [snapshot for snapshot in candidates if snapshot.reference_date <= today]
     if not available:
         raise ValueError(f"No dated population CSV for {entry['lg_code']}")
@@ -132,14 +190,218 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
+    if entry.get("office_register"):
+        return office_register(data, entry)
+    if "ward_archive" in entry:
+        return ward_archive(data, entry["lg_code"], entry["ward_archive"])
+    if "town_blocks" in entry:
+        return town_blocks(entry, data)
     if "sheets" in entry:
         return sheet_rows(entry, data)
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
+    if entry.get("allow_tsv") and rows and len(rows[0]) == 1 and "\t" in rows[0][0]:
+        rows = read.read(data, "CSV", delimiter="\t").rows
+    if header := entry.get("horizontal_header"):
+        return horizontal_areas(rows, header)
+    if entry.get("fiscal_counts"):
+        return fiscal_counts(rows)
+    if "annual_prefixes" in entry:
+        return annual_counts(rows, entry["annual_prefixes"])
+    if "pivot_counts" in entry:
+        return pivot_counts(rows, entry["pivot_counts"])
     if "transposed" in entry:
         return latest_rows_as_columns(entry, rows)
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def office_register(data: bytes, entry: dict) -> list[list[str]]:
+    """Read one month per worksheet. Omit branch subtotals and the repeated branch summary."""
+    import openpyxl
+
+    def compact(value):
+        return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(value or "")))
+
+    output = [["基準日", "行政町名", "人口総数", "世帯数"]]
+    seen = set()
+    workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    try:
+        for sheet in workbook:
+            label = compact(sheet.title)
+            label = entry.get("sheet_aliases", {}).get(label, label)
+            match = re.fullmatch(r"([SHR])(\d+)\.(\d+)\.1", label)
+            if not match:
+                raise ValueError(f"Unknown register month: {label}")
+            year = int(match[2]) + {"S": 1925, "H": 1988, "R": 2018}[match[1]]
+            day = date(year, int(match[3]), 1)
+            if day in seen:
+                raise ValueError(f"Duplicate register month: {day}")
+            seen.add(day)
+            rows = [r for r in sheet.iter_rows(max_col=6, values_only=True)
+                    if any(v is not None for v in r)]
+            source = "資料:住民基本台帳" + ("及び外国人登録" if day < date(2012, 8, 1) else "")
+            if (len(rows) < 6 or compact(rows[1][0]) != source
+                    or rows[3] != ("支所名", "行政町名", "人口総数", "人口男性", "人口女性", "世帯数")
+                    or compact(rows[-1][0]) != "合計"):
+                raise ValueError(f"Unexpected register layout: {day}")
+            towns = [(compact(r[1]), r[2], r[5]) for r in rows[4:-1]
+                     if compact(r[1]) not in ("", "合計", "支所合計")]
+            valid = all(type(v) is int and v >= 0 for _, p, h in towns for v in (p, h))
+            if not valid or (sum(p for _, p, _ in towns), sum(h for _, _, h in towns)) != (rows[-1][2], rows[-1][5]):
+                if day in entry.get("unbalanced_months", []):
+                    continue
+                raise ValueError(f"Unbalanced register: {day}")
+            for name, population, households in towns + [("合計", rows[-1][2], rows[-1][5])]:
+                name = entry.get("office_names", {}).get(name, name)
+                output.append([day.isoformat(), name, str(population), str(households)])
+    finally:
+        workbook.close()
+    return output
+
+
+def ward_archive(data: bytes, city: str, ward_count: int) -> list[list[str]]:
+    """Read a city summary plus one CSV per ward. Never allocate unassigned residents."""
+    output = [["年月日", "区名", "町名", "世帯数", "人口", "男", "女"]]
+    summary = {}
+    wards = {}
+    days = set()
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = [f for f in archive.infolist() if f.filename.lower().endswith(".csv")]
+        if len(files) != ward_count + 1 or sum(f.file_size for f in files) > 10_000_000:
+            raise ValueError("Unexpected population archive size")
+        for f in files:
+            reader = csv.reader(io.StringIO(site.decode(archive.read(f), None).lstrip("\ufeff")))
+            header = next(reader)
+            while header and not header[-1].strip():
+                header.pop()
+            is_ward = "町名" in header
+            expected = ["年月日", "全国地方公共団体コード", "市区名", *(["町名"] if is_ward else []),
+                        "世帯数", "人口総数", "男", "女"]
+            if [judge.normalize(h).split("[")[0] for h in header] != expected:
+                raise ValueError(f"Unexpected population CSV columns: {f.filename}")
+            owner = None
+            for row in reader:
+                # Old exports may end with a DOS EOF marker followed by empty fields.
+                if not any(v.strip() for v in row) or (row[0] == "\x1a" and not any(row[1:])):
+                    continue
+                if any(v.strip() for v in row[len(header):]) or len(row) < len(header):
+                    raise ValueError(f"Unexpected population row width: {f.filename}")
+                row = [v.strip() for v in row[:len(header)]]
+                day, code, name = row[:3]
+                days.add(row_date(day))
+                if is_ward:
+                    owner = owner or code
+                    if code != owner:
+                        raise ValueError("Multiple wards in one file")
+                    if judge.normalize(row[3]) != "-":
+                        output.append([day, name, *row[3:]])
+                        continue
+                target = wards if is_ward else summary
+                if code in target:
+                    raise ValueError(f"Repeated population total: {code}")
+                target[code] = (name, *map(int, row[-4:]))
+    total = summary.pop(city, None)
+    if (len(days) != 1 or None in days or not total or len(wards) != ward_count or wards != summary
+            or any(sum(w[i] for w in wards.values()) != total[i] for i in range(1, 5))):
+        raise ValueError("Population archive dates, ward or city totals differ")
+    return output
+
+
+def horizontal_areas(rows: list[list[str]], header: list[str]) -> list[list[str]]:
+    """Preserve date notes above an area-per-column table."""
+    start = next((i for i, row in enumerate(rows) if row and row[0] == header[0]), None)
+    if start is None:
+        raise ValueError("Missing horizontal area table")
+    block = rows[start:start + len(header)]
+    if [r[0] for r in block] != header:
+        raise ValueError("Unexpected horizontal population measures")
+    columns = zip(*block, strict=True)
+    return [*rows[:start], *[list(c) for c in columns if any(v.strip() for v in c)]]
+
+
+def fiscal_counts(rows: list[list[str]]) -> list[list[str]]:
+    """Annual April register with households before population and household size after it."""
+    compact = [[re.sub(r"\s+", "", judge.normalize(v)) for v in row] for row in rows]
+    if (len(compact) < 9 or len(compact[3]) < 6 or compact[3][0] != "地区名年度"
+            or not any(r and "各年4月1日現在" in r[0] for r in compact)
+            or not any(r and "住民基本台帳人口" in r[0] for r in compact)):
+        raise ValueError("Missing fiscal register reference date or title")
+    output = [["基準日", "町名", "世帯数", "人口", "男", "女"]]
+    end = next((i for i, r in enumerate(compact[6:], 6) if r and r[0] == "合計"), None)
+    if not end or end <= 6:
+        raise ValueError("Missing fiscal register total")
+    for col in range(1, len(compact[3]), 5):
+        day = reference_date(compact[3][col], r"^(?P<era>令和|平成)(?P<year>\d+)年度$", {"month": 4})
+        if (not day or compact[4][col:col+5] != ["世帯数", "合計", "", "", "一世帯当たりの人員"]
+                or compact[5][col:col+5] != ["", "", "男", "女", ""]):
+            raise ValueError("Unexpected fiscal register header")
+        for row in compact[6:end+1]:
+            output.append([day.isoformat(), row[0], *row[col:col+4]])
+    return output
+
+
+def annual_counts(rows: list[list[str]], prefixes: list[str]) -> list[list[str]]:
+    """Unpivot paired annual population and household blocks, ignoring district totals."""
+    if len(rows) < 6 or not any("各年1月1日現在" in judge.normalize(r[0]) for r in rows if r):
+        raise ValueError("Missing annual population reference date")
+    output = [["基準日", "町名", "人口", "男", "女", "世帯数"]]
+    for col, label in enumerate(rows[1]):
+        if not label.strip() or label in ("増減数", "増減率"):
+            continue
+        day = reference_date(label, r"^(?P<era>令和|平成)(?P<year>\d+)年$", {})
+        if (not day or rows[2][col:col+4] != ["人口", "", "", "世帯数"]
+                or rows[3][col:col+4] != ["", "男", "女", ""]):
+            raise ValueError(f"Unexpected annual population header: {label}")
+        prefix = ""
+        for row in rows[4:]:
+            if len(row) < 2:
+                continue
+            if row[0]:
+                prefix = row[0] if row[0] in prefixes else ""
+            if row[1] or row[0] == "総数":
+                output.append([day.isoformat(), prefix + row[1] if row[1] else row[0], *row[col:col+4]])
+    return output
+
+
+def pivot_counts(rows: list[list[str]], header: list[str]) -> list[list[str]]:
+    """One row per (date, area), without combining duplicate measures."""
+    if not rows or rows[0] != header:
+        raise ValueError("Unexpected population measures header")
+    values = {}
+    measures = []
+    for day, area, measure, value in rows[1:]:
+        group = values.setdefault((day, area), {})
+        if not measure or measure in group:
+            raise ValueError(f"Missing or repeated population measure: {day} {area} {measure}")
+        group[measure] = value
+        if measure not in measures:
+            measures.append(measure)
+    return [[*header[:2], *measures], *[[*key, *(data.get(m, "") for m in measures)]
+                                        for key, data in values.items()]]
+
+
+def town_blocks(entry: dict, data: bytes) -> list[list[str]]:
+    """Six-column blocks: town, chome, households, total, male, female."""
+    rows = [["町丁", "世帯", "人口", "男", "女"]]
+    for sheet, offsets in entry["town_blocks"].items():
+        table = read.read(data, "XLSX", sheet=sheet).rows
+        label = judge.normalize("".join("".join(row) for row in table[:6]))
+        if entry["block_date"] not in label or "町丁・字名" not in label:
+            raise ValueError(f"Unexpected population sheet header: {sheet}")
+        for start in offsets:
+            town = ""
+            for row in table[6:]:
+                cells = row[start:start + 6]
+                if not any(value.strip() for value in cells[2:]) or [v.strip() for v in cells if v.strip()] == ["市民課調べ"]:
+                    continue
+                name, suffix = (re.sub(r"\s+", "", value) for value in cells[:2])
+                if name:
+                    town = re.sub(r"\d+丁目$", "", name)
+                if suffix and (not town or not re.fullmatch(r"\d+丁目", suffix)):
+                    raise ValueError(f"Unexpected chome: {suffix}")
+                rows.append([(town + suffix) if suffix else name, *cells[2:]])
+    return rows
 
 
 def sheet_rows(entry: dict, data: bytes) -> list[list[str]]:
@@ -217,7 +479,7 @@ def count_text(row: list[str], specs: list[int], entry: dict) -> str:
     """The sum of the cells as digits, empty when a cell is not a count."""
     values = [judge.normalize(row[i]).replace(",", "") for i in specs]
     if entry.get("blank_zero"):
-        values = ["0" if value in ("-", "ー") else value for value in values]
+        values = ["0" if value in ("-", "ー", "‐", "―") else value for value in values]
     if not all(re.fullmatch(r"[0-9]+", value) for value in values):
         return ""
     return str(sum(map(int, values)))
@@ -228,7 +490,11 @@ def period_of(entry: dict, row: list[str], columns: list[int]) -> date | None:
 
 
 def file_period(entry: dict, data: bytes) -> date:
-    """The newest reference date among the rows of a file that keeps several periods."""
+    return max(file_periods(entry, data))
+
+
+def file_periods(entry: dict, data: bytes) -> set[date]:
+    """Reference dates of the rows selected by this source configuration."""
     rows = read_rows(entry, data)
     head, header = locate(entry, rows, entry.get("file_url", ""))
     where = {column(k, header): v for k, v in entry.get("where", {}).items()}
@@ -239,7 +505,7 @@ def file_period(entry: dict, data: bytes) -> date:
     days.discard(None)
     if not days:
         raise ValueError(f"No dated rows in {entry.get('file_url')}")
-    return max(days)
+    return days
 
 
 def date_text(entry: dict, rows: list[list[str]], head: int) -> str:
@@ -277,8 +543,11 @@ def without_subtotals(details: list[list[str]]) -> list[list[str]]:
     return [row for row in details if row in kept]
 
 
-def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str]]:
-    rows = read_rows(entry, data, snapshot.source.format)
+def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes, *,
+                  parsed: list[list[str]] | None = None) -> list[list[str]]:
+    rows = parsed if parsed is not None else read_rows(entry, data, snapshot.source.format)
+    if (variant := entry.get("alternate_layout")) and rows and rows[0][:len(variant["header"])] == variant["header"]:
+        entry = entry | variant["settings"]
     if "groups" in entry:
         rows = expand_groups(entry, rows)
     header = ["local_government_code", "reference_date", "area_name", "source_area_code",
@@ -325,7 +594,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             seen.append(section)
             continue
         if seen:
-            names = [seen[-1], *names] if names[0] and not re.fullmatch(entry["total_row"], names[0]) else names
+            section_name = seen[-1].removesuffix(entry.get("section_suffix", ""))
+            names = [section_name, *names] if names[0] and not re.fullmatch(entry["total_row"], names[0]) else names
         name = entry.get("name_separator", "").join(names)
         if entry.get("squash_spaces"):
             name = re.sub(r"\s+", "", name)
@@ -336,6 +606,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
                     continue
                 raise ValueError(f"Unreadable area name {name}: {snapshot.source.url}")
             name, area_code = match["name"], match.groupdict().get("code") or area_code
+        if "area_note" in index and (note := row[index["area_note"][0]].strip()):
+            name += f"（{note}）"
         key_name = judge.normalize(name)
         if entry.get("blank_rows") and not any(row[i].strip() for key in ("population", "households") for i in index[key]):
             continue
@@ -353,11 +625,24 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             if not any(counts):
                 continue
             raise ValueError(f"Population CSV row has no area name: {snapshot.source.url}")
-        if not all(counts):
+        empty_households = (entry.get("empty_households_at_zero") and counts == ["0", ""]
+                            and all(not row[i].strip() for i in index["households"]))
+        if not all(counts) and not empty_households and entry.get("masked_counts"):
+            # Only explicit suppression marks can become NULL. Typos and blank cells still fail.
+            for value, key in zip(counts, ("population", "households")):
+                if not value and not all(judge.normalize(row[i]) in entry["masked_counts"] for i in index[key]):
+                    raise ValueError(f"Unexpected missing count for {name}: {snapshot.source.url}")
+        elif not all(counts) and not empty_households:
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
         part_counts = count_text(row, parts, entry) if parts else ""
-        if parts and part_counts != counts[0]:
-            raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
+        empty_parts = empty_households and all(not row[i].strip() for i in parts)
+        masked_parts = entry.get("masked_parts") and all(
+            judge.normalize(row[i]) in entry["masked_counts"] for i in parts)
+        if parts and not empty_parts and not masked_parts and part_counts != counts[0]:
+            # Preserve the published total only for a documented release, name and discrepancy.
+            expected = entry.get("part_differences", {}).get(snapshot.reference_date, {}).get(name)
+            if not part_counts or not counts[0] or int(counts[0]) - int(part_counts) != expected:
+                raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
         if date_columns is not None and period_of(entry, row, date_columns) != snapshot.reference_date:
             raise ValueError(f"Population CSV row date differs from listing for {name}: {snapshot.source.url}")
         if any(unicodedata.category(character) == "Co" for character in name):
@@ -388,7 +673,13 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         raise ValueError(f"Population CSV has no district rows: {snapshot.source.url}")
     if "total_row" not in entry:
         return [header, *details]
-    sums = [sum(int(row[column]) for row in details) for column in (4, 5)]
+    sums = [sum(int(row[column]) for row in details if row[column]) for column in (4, 5)]
+    if limit := entry.get("masked_household_limit"):
+        masked = [row for row in details if not row[4] or not row[5]]
+        if masked and all(not row[4] and not row[5] for row in masked) and len(totals) == 1:
+            people, households = (int(v) - n for v, n in zip(totals[0], sums))
+            if len(masked) <= households <= limit * len(masked) and people >= households:
+                return [header, *details]
     # A file split into pages repeats the same total on several pages.
     if {tuple(total) for total in totals} != {tuple(str(value) for value in sums)}:
         raise ValueError(f"District counts do not reconcile to the published total: {snapshot.source.url}")
@@ -412,20 +703,218 @@ def join_companion(entry: dict, selected: Snapshot, data: bytes, today: date) ->
     return out.getvalue().encode()
 
 
+def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Keep one version per date and retain the source URL on each row."""
+    candidates = catalog_snapshots(entry) if "portal" in entry else website_snapshots(entry)
+    by_date = defaultdict(list)
+    for snapshot in candidates:
+        if entry.get("history_start", date.min) <= snapshot.reference_date <= today:
+            by_date[snapshot.reference_date].append(snapshot)
+    rows = []
+    issues = []
+    seen = set()
+    annual = {}
+    newest = None
+    if entry.get("cumulative_file") and by_date:
+        by_date = {max(by_date): by_date[max(by_date)]}
+    for day, versions in sorted(by_date.items()):
+        selected = select_snapshot(entry, versions, today)
+        source = selected.source
+        observations.stage("download", source.url)
+        data = site.get_bytes(source.url, same_origin=True)
+        if not data:
+            raise ValueError(f"Missing population release: {source.url}")
+        observations.stage("parse")
+        days = file_periods(entry, data) if entry.get("latest_period") else {day}
+        for period in sorted(days):
+            if period > today or period < entry.get("history_start", date.min):
+                continue
+            if "annual_prefixes" in entry or entry.get("fiscal_counts"):
+                # A year can be reprinted in the next edition. Only identical rows may be skipped.
+                values = sorted(r for r in read_rows(entry, data) if r[0] == period.isoformat())
+                if period in annual and annual[period] == values:
+                    continue
+                annual[period] = values
+            if period in seen:
+                raise ValueError(f"Overlapping population releases on {period}: {source.url}")
+            seen.add(period)
+            result = normalize_snapshot(entry, item, replace(selected, reference_date=period), data, today)
+            rows.extend(row | {"_source_url": source.url} for row in result.rows)
+            issues.extend(result.issues)
+            if newest is None or period > newest.reference_date:
+                newest = Snapshot(period, source)
+    if newest is None:
+        raise ValueError(f"No dated population files for {entry['lg_code']}")
+    return newest.source, judge.Result(issues, result.header, rows)
+
+
+def book_history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Keep one register release per date and the original district URL per row."""
+    from municipalities.kakogawa_population import releases
+
+    rows = []
+    issues = []
+    sources = {}
+    for day, records in releases(entry["book_portal"]):
+        if day > today:
+            continue
+        if day in sources or not records:
+            raise ValueError(f"Repeated or empty register for {day}")
+        source = catalog.Source(entry["title"], str(day), records[0][0], "CSV", "",
+                                entry["page_url"], entry["license"])
+        sources[day] = source
+        data = io.StringIO()
+        writer = csv.writer(data)
+        writer.writerow(["町名", "世帯数", "人口", "男", "女"])
+        writer.writerows(r for url, r in records)
+        result = normalize_snapshot(entry, item, Snapshot(day, source), data.getvalue().encode(), today)
+        by_name = {town[0]: url for url, town in records}
+        rows.extend(row | {"_source_url": by_name[row["area_name"]]} for row in result.rows)
+        issues.extend(result.issues)
+    if not sources:
+        raise ValueError("No dated register files")
+    return sources[max(sources)], judge.Result(issues, result.header, rows)
+
+
+def register_history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Reuse the register written by this project's fetch.py before build_city.py."""
+    path = Path("data/town_population/town_population.ndjson")
+    if Path.cwd().name != entry["register_project"]:
+        raise ValueError("Register must be read from its own city project")
+    level = entry.get("register_level", "row_type")
+    kind = entry["register_type"]
+    wards = entry.get("register_wards", [])
+    prefix = entry["lg_code"][:5]
+    header = ["local_government_code", "reference_date", "area_name", "source_area_code",
+              "population", "households", "source_license"]
+
+    def count(value):
+        text = "" if value is None else judge.normalize(str(value))
+        if text in ("", "-", "X", "x", "…", "秘匿"):
+            return ""
+        if not re.fullmatch(r"[0-9]+", text):
+            raise ValueError(f"Unexpected register count: {text}")
+        return text
+
+    def records():
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if str(row[level]) != kind:
+                    continue
+                if row["city_code"] not in (wards or [prefix]):
+                    raise ValueError(f"Unexpected register municipality: {row['city_code']}")
+                day = date.fromisoformat(row["as_of_date"])
+                if day > today:
+                    continue
+                area = (row["city_and_county"] if wards else "") + row["street_address"]
+                if not row["street_address"].strip() or not row["source_url"]:
+                    raise ValueError("Missing town name or source URL")
+                yield day, area, row
+
+    output, issues, seen = [], [], set()
+    newest = None
+    for day, group in groupby(records(), key=lambda r: r[0]):
+        if day in seen:
+            raise ValueError(f"Register date split across blocks: {day}")
+        seen.add(day)
+        block = list(group)
+        names = Counter(judge.normalize(name) for _, name, _ in block)
+        body, urls = [], {}
+        for _, name, record in block:
+            if names[judge.normalize(name)] > 1:
+                name += f"〔行順{record['row_order']}〕"
+            if name in urls:
+                raise ValueError(f"Repeated register row: {day} {name}")
+            urls[name] = record["source_url"]
+            body.append([entry["lg_code"], day.isoformat(), name, "", count(record["population_total"]),
+                         count(record["household_total"]), entry["license"]])
+        result = judge.judge(item, item["columns"], {}, [header, *body], entry["lg_code"], "", today)
+        if len(result.rows) != len(body):
+            raise ValueError(f"Register row count changed: {day}")
+        for row in result.rows:
+            row["_source_url"] = urls[row["area_name"]]
+            for field in ("population", "households"):
+                if row[field] == "":
+                    row[field] = None
+        output.extend(result.rows)
+        issues.extend(result.issues)
+        if newest is None or day > newest:
+            newest = day
+            source = catalog.Source(entry["title"], day.isoformat(), next(iter(urls.values())),
+                                    "NDJSON", "", entry["page_url"], entry["license"])
+    if newest is None:
+        raise ValueError(f"No matching town rows for {entry['lg_code']}")
+    return source, judge.Result(issues, result.header, output)
+
+
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    if entry.get("register_project"):
+        return register_history(entry, item, today)
+    if entry.get("book_portal"):
+        return book_history(entry, item, today)
+    if entry.get("history"):
+        return history(entry, item, today)
     selected = latest(entry, today)
     observations.stage("download", selected.source.url)
     data = site.get_bytes(selected.source.url, same_origin=not entry.get("redirects"))
+    if entry.get("dated_sha256") and hashlib.sha256(data).hexdigest() != entry["dated_sha256"]:
+        raise ValueError("Undated population file changed; verify the reference date")
     if "companion" in entry:
         data = join_companion(entry, selected, data, today)
     observations.stage("parse")
+    if entry.get("all_periods"):
+        return selected.source, all_periods(entry, item, selected, data, today)
     if entry.get("latest_period"):
         selected = replace(selected, reference_date=file_period(entry, data))
     if entry.get("date_from_body"):
         selected = replace(selected, reference_date=body_date(entry, data))
-    rows = snapshot_rows(entry, selected, data)
+    return selected.source, normalize_snapshot(entry, item, selected, data, today)
+
+
+def all_periods(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date) -> judge.Result:
+    """Partition one cumulative release once, then validate each date independently."""
+    rows = read_rows(entry, data, selected.source.format)
+    head, columns = locate(entry, rows, selected.source.url)
+    keys = [column(k, columns) for k in cells(entry["row_date"])]
+    groups = defaultdict(list)
+    for row in rows[head+1:]:
+        if not any(v.strip() for v in row):
+            continue
+        if entry.get("skip_short_rows") and len(row) < len(rows[head]) and len(row) == 2 and row[1].startswith("Ver"):
+            continue
+        day = period_of(entry, row, keys) if len(row) > max(keys) else None
+        if day is None:
+            raise ValueError(f"Missing reference date in {selected.source.url}")
+        if day <= today:
+            groups[day].append(row)
+    for day in entry.get("conflicting_dates", []):
+        # Do not choose between two incompatible totals for a known mislabelled date.
+        names = column(entry["fields"]["area_name"], columns)
+        totals = {tuple(row) for row in groups.get(day, []) if row[names] == entry["total_row"]}
+        if len(totals) > 1:
+            del groups[day]
+    if not groups:
+        raise ValueError(f"No dated population records for {entry['lg_code']}")
+    issues, output = [], []
+    for day, group in sorted(groups.items()):
+        snapshot = replace(selected, reference_date=day)
+        result = normalize_snapshot(entry, item, snapshot, data, today, parsed=rows[:head+1] + group)
+        output.extend(result.rows)
+        issues.extend(result.issues)
+    return judge.Result(issues, result.header, output)
+
+
+def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date, *,
+                       parsed: list[list[str]] | None = None) -> judge.Result:
+    rows = snapshot_rows(entry, selected, data, parsed=parsed)
     observations.stage("normalize")
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")
-    return selected.source, result
+    if entry.get("masked_counts") or entry.get("empty_households_at_zero"):
+        for row in result.rows:
+            for key in ("population", "households"):
+                if row[key] == "":
+                    row[key] = None
+    return result
