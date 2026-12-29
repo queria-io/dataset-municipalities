@@ -187,3 +187,48 @@ def test_alternate_publisher_heading_selects_rows():
 def test_standard_publisher_heading_precedes_its_variant():
     rows = [["名称", "地方公共団体名", "地方公共団体名（必須）"], ["会館", "市川市", "大津市"], ["会館", "大津市", "市川市"]]
     assert ownership.select_rows("122033", rows, 0, {}) == rows[:2]
+
+
+# 23213 is 愛知県西尾市 without its check digit, or 青森県鰺ヶ沢町 (023213) without its first zero
+AMBIGUOUS = "23213"
+
+
+@pytest.mark.parametrize("code", ["232131", "023213"])
+def test_an_ambiguous_five_digit_code_does_not_reject_the_publishers_file(code):
+    rows = [["全国地方公共団体コード", "名称"], [AMBIGUOUS, "施設A"], [AMBIGUOUS, "施設B"]]
+    assert ownership.select_rows(code, rows, 0, {}) == rows
+    # A shared or mismatched file needs evidence for each row
+    assert ownership.select_rows(code, rows, 0, {}, require_match=True) == []
+    # A code that spells neither of them still names another publisher
+    assert ownership.select_rows("131016", rows, 0, {}) == []
+
+
+@pytest.mark.parametrize("heading,ours,theirs", [
+    ("地方公共団体名", "愛知県西尾市", "青森県鰺ヶ沢町"),
+    ("所在地_市区町村", "西尾市", "鰺ヶ沢町"),
+    ("所在地_都道府県", "愛知県", "青森県"),
+])
+def test_other_columns_choose_the_municipality_of_an_ambiguous_code(heading, ours, theirs):
+    rows = [["全国地方公共団体コード", heading, "名称"],
+            [AMBIGUOUS, ours, "施設A"], [AMBIGUOUS, theirs, "施設B"], [AMBIGUOUS, "", "施設C"]]
+    assert ownership.select_rows("232131", rows, 0, {}) == [rows[0], rows[1]]
+    assert ownership.select_rows("023213", rows, 0, {}) == [rows[0], rows[2]]
+    assert ownership.select_rows("232131", rows, 0, {}, require_match=True) == [rows[0], rows[1]]
+
+
+def test_a_facility_elsewhere_does_not_settle_an_ambiguous_code():
+    rows = [["全国地方公共団体コード", "所在地_市区町村", "名称"],
+            [AMBIGUOUS, "西尾市", "施設A"], [AMBIGUOUS, "安城市", "施設B"]]
+    assert ownership.select_rows("232131", rows, 0, {}) == rows
+
+
+def test_the_publishers_ambiguous_code_is_completed_in_the_table(monkeypatch):
+    item = next(i for i in build_city.load_items() if i["id"] == "tourism")
+    item["sources"] = [{"lg_code": "232131", "url": "https://example.jp/tourism.csv", "format": "CSV",
+                        "page_url": "https://example.jp/"}]
+    required = [c["name"] for c in item["columns"] if c["requirement"] == "必須" and c["name"] != item["row_name"]]
+    data = (",".join(["全国地方公共団体コード", item["row_name"], *required])
+            + f"\n{AMBIGUOUS},施設A{',○○市中央' * len(required)}\n").encode()
+    monkeypatch.setattr(build_city.read, "download", lambda *args: data)
+    _, result = build_city.judge_item({"lg_code": "232131"}, item, date.today())
+    assert [r["全国地方公共団体コード"] for r in result.rows] == ["232131"]
