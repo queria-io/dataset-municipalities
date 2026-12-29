@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import yaml
 
@@ -32,6 +34,32 @@ def test_generated_municipal_schema_visibility(tmp_path, monkeypatch, directory,
         {"name": "checks", "title": "検証結果", "hidden": True},
         {"name": "notices", "hidden": True},
     ]
+
+
+def test_a_dataset_with_a_datapackage_is_described_for_fdl_v2(tmp_path, monkeypatch):
+    monkeypatch.setattr(generate, "ROOT", tmp_path)
+    base = tmp_path / "cities/uji"
+    base.mkdir(parents=True)
+    (base / "datapackage.json").write_text('{"fdl:id": "01a2b5a4-c59c-784c-a94d-a5d0e0a7e7b7"}')
+    (base / "city.yml").write_text('temporal_coverage: {start: "2003-04-01", end: null}\n')
+    uji = {"dataset": "uji", "lg_code": "262048", "name": "宇治市", "prefecture": "京都府"}
+
+    generate.city(uji, [{"id": "aed", "name": "AED", "name_en": "AED"}])
+
+    package = json.loads((base / "datapackage.json").read_text())
+    assert package["fdl:id"] == "01a2b5a4-c59c-784c-a94d-a5d0e0a7e7b7"
+    assert package["temporal_coverage"] == {"start": "2003-04-01"}
+    assert "schemas" not in package
+    assert not (base / "tabledoc.yml").exists()
+    checks = yaml.safe_load((base / "schemas/checks.fdl.yml").read_text())
+    assert (checks["schema"], checks["hidden"]) == ("checks", True)
+    assert "*.fdl.yml" in (base / ".dbtignore").read_text().splitlines()
+
+
+def test_every_shared_description_has_its_fdl_v2_form():
+    tabledoc = {(p.parent.parent.name, p.name.split(".")[0]) for p in (generate.ROOT / "models").glob("*/mart/*.tabledoc.yml")}
+    fdl = {(p.parent.name, p.name.split(".")[0]) for p in (generate.ROOT / "descriptions").glob("*/*.fdl.yml")}
+    assert fdl == tabledoc
 
 
 def test_a_city_model_does_not_take_the_name_of_an_item_the_city_builds():

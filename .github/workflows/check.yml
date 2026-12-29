@@ -28,4 +28,10 @@ jobs:
           for d in cities/* themes/* coverage; do (cd "$d" && for m in models city_models; do [ ! -d "$m" ] || uv run python "$GITHUB_WORKSPACE/shared/scripts/check_models.py" "$m"; done); done
       - name: Descriptions
         run: |
-          for d in cities/* themes/* coverage; do (cd "$d" && uvx --from "tabledoc==0.24.0" tabledoc validate); done
+          for d in cities/* prefectures/* themes/* coverage; do
+            if [ -f "$d/datapackage.json" ]; then
+              uv run --no-project --with pyyaml --with jsonschema python shared/scripts/check_fdl.py "$d"
+            elif [ "${d%%/*}" != prefectures ]; then
+              (cd "$d" && uvx --from "tabledoc==0.24.0" tabledoc validate)
+            fi
+          done

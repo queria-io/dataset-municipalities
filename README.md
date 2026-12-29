@@ -22,6 +22,7 @@
 | `labels.yml` | 定義書との違いのラベル。コード、固定の文言、直せるか、4 要件のどれか |
 | `municipalities/` | カタログの検索、ファイルの読み込み、判定と直す処理 |
 | `models/` | 市区町村のデータセットのモデル。全市区町村で同じものを使う |
+| `descriptions/` | `models/` のテーブルの説明を FDL v2 の書式にしたもの。`datapackage.json` があるデータセット（v2 だけで公開するもの）が使う。`scripts/generate.py` が `models/` の `*.tabledoc.yml` から書く |
 | `cities/<データセット>/` | 市区町村ごとの dbt の設定と説明。`scripts/generate.py` が書く |
 | `prefectures/<データセット>/` | 都道府県ごとの dbt の設定と説明。中身は市区町村と同じ形で、`scripts/generate.py` が書く |
 | `cities/<データセット>/city_models/` ほか | 項目のほかに、その市区町村だけのテーブルを持つときのモデル。`fetch.py` が元のファイルを `data/` に取得し、`macros/`・`tests/` を使い、`city.yml` の説明・出典を `tabledoc.yml` に足す。この 5 つは手で書く。渋谷区（`cities/shibuya`）は ArcGIS Hub の全レイヤーを持ち、`arcgis.yml`（レイヤーと取り込む先のテーブル）と `arcgis_columns.yml`（列の英語名）から `pipelines/arcgis.py` の `models()` が `city_models/` を書く |
