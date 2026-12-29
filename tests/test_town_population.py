@@ -268,3 +268,44 @@ def test_catalog_snapshots_read_the_date_from_the_file_name(monkeypatch):
     monkeypatch.setattr(town_population.catalog, "owned_by", lambda _, packages: packages)
     snapshots = town_population.catalog_snapshots(entry)
     assert [s.reference_date for s in snapshots] == [date(2025, 4, 1), date(2026, 10, 1), date(2023, 4, 1)]
+
+
+def test_history_preserves_each_date_and_source(monkeypatch):
+    from scripts.build_city import load_items
+    item = next(i for i in load_items() if i["id"] == "town_population")
+    entry = dict(lg_code="012025", history=True, latest_period=True, row_date="時点",
+                 fields=dict(area_name="町名", population=["男", "女"], households="世帯"))
+    def release(year, url, modified=""):
+        return town_population.Snapshot(date(year, 1, 1), catalog.Source(
+            "町別人口", "", url, "CSV", modified, "", "CC-BY-4.0"))
+    files = {"a": "2024/1/1,東,1,2,1\n2024/2/1,東,2,2,2\n",
+             "b": "2025/1/1,東,3,2,2\n2025/3/1,東,9,9,9\n"}
+    monkeypatch.setattr(town_population, "website_snapshots", lambda _: [
+        release(2024, "old"), release(2024, "a", "2024-03-01"), release(2025, "b"), release(2026, "future")])
+    monkeypatch.setattr(town_population.site, "get_bytes",
+                        lambda url, **kw: ("時点,町名,男,女,世帯\n" + files[url]).encode())
+    latest, result = town_population.build(entry, item, date(2025, 2, 1))
+    assert latest.url == "b"
+    assert [(r["reference_date"], r["_source_url"]) for r in result.rows] == [
+        ("2024-01-01", "a"), ("2024-02-01", "a"), ("2025-01-01", "b")]
+    files["b"] = files["a"]
+    with pytest.raises(ValueError, match="Overlapping"):
+        town_population.build(entry, item, date(2025, 2, 1))
+
+
+def test_history_checks_package_owner_and_terms(monkeypatch):
+    import json
+    entry = dict(lg_code="012025", history=True, only_package=True, keyword="人口", organization="012025",
+                 portal="https://example.jp", page_url="https://example.jp/dataset/012025_pop",
+                 date_pattern=r"(?P<era>平成|令和)(?P<year>\d+)年", catalog_licenses=["cc-by"])
+    package = dict(id="abc", name="012025_pop", title="人口", metadata_modified="2025-02-01",
+                   license_id="cc-by", organization=dict(name="012025", title="函館市"),
+                   resources=[dict(name="令和7年", format="CSV", url="https://example.jp/data.csv")])
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda url, **kw: json.dumps({"result": package}).encode())
+    assert town_population.latest(entry, date(2025, 3, 1)).reference_date == date(2025, 1, 1)
+    package["license_id"] = ""
+    with pytest.raises(ValueError, match="license"):
+        town_population.latest(entry, date(2025, 3, 1))
+    package["organization"]["name"] = "012033"
+    with pytest.raises(ValueError, match="publisher"):
+        town_population.latest(entry, date(2025, 3, 1))

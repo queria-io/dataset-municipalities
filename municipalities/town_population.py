@@ -2,13 +2,14 @@
 
 import csv
 import io
+import json
 import re
 import unicodedata
 from calendar import monthrange
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 from municipalities import catalog, judge, observations, ownership, read, site
 
@@ -25,6 +26,8 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
         return None
     parts = match.groupdict()
     year = int(parts["year"]) + (2018 if entry.get("reiwa") else entry.get("year_offset", 0))
+    if parts.get("era"):
+        year += {"平成": 1988, "令和": 2018}[parts["era"]]
     month = int(parts.get("month") or entry.get("month", 1))
     day = int(parts["day"]) if parts.get("day") else 1
     if entry.get("month_end"):
@@ -50,7 +53,7 @@ def page_links(url: str) -> list[tuple[str, str]]:
 
 
 def listing_pages(entry: dict) -> list[str]:
-    """The page listing the files, or the two latest yearly or monthly pages linked from it.
+    """Follow listing pages, limiting each step to two periods for latest-only sources.
 
     With several patterns the links are followed one step for each. A pattern is matched
     against the link text and then the path."""
@@ -61,7 +64,9 @@ def listing_pages(entry: dict) -> list[str]:
             match = re.search(pattern, catalog.normalize(title)) or re.search(pattern, urlsplit(url).path)
             if match:
                 periods[url] = (int(match["year"]), int(match.groupdict().get("month") or 0))
-        pages = sorted(periods, key=periods.get, reverse=True)[:2]
+        pages = sorted(periods, key=periods.get, reverse=True)
+        if not entry.get("history"):
+            pages = pages[:2]
     return pages
 
 
@@ -86,9 +91,20 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
 def catalog_snapshots(entry: dict) -> list[Snapshot]:
     item = {"keywords": [entry["keyword"]], "excludes": [],
             "shirasagi_publisher_id": entry.get("shirasagi_publisher_id", "")}
-    packages = catalog.packages(entry["portal"], entry["organization"], item)
+    if entry.get("only_package"):
+        portal = entry["portal"]
+        query = urlencode({"id": entry["page_url"].rsplit("/", 1)[-1]})
+        raw = site.get_bytes(f"{portal}/api/3/action/package_show?{query}", same_origin=True)
+        package = json.loads(raw)["result"]
+        packages = catalog.ckan_packages(portal, [package])
+        if packages[0].organization != entry["organization"]:
+            raise ValueError(f"Population publisher changed: {entry['page_url']}")
+    else:
+        packages = catalog.packages(entry["portal"], entry["organization"], item)
     snapshots = []
     for package in catalog.owned_by(entry["lg_code"], packages):
+        if entry.get("only_package") and package.page_url != entry["page_url"]:
+            continue
         for resource in package.resources:
             if (resource.format not in entry.get("resource_formats", ["CSV"])
                     or site.origin(resource.url) != site.origin(entry["portal"])):
@@ -222,7 +238,7 @@ def count_text(row: list[str], specs: list[int], entry: dict) -> str:
     """The sum of the cells as digits, empty when a cell is not a count."""
     values = [judge.normalize(row[i]).replace(",", "") for i in specs]
     if entry.get("blank_zero"):
-        values = ["0" if value in ("-", "ー") else value for value in values]
+        values = ["0" if value in ("-", "ー", "‐", "―") else value for value in values]
     if not all(re.fullmatch(r"[0-9]+", value) for value in values):
         return ""
     return str(sum(map(int, values)))
@@ -421,7 +437,45 @@ def join_companion(entry: dict, selected: Snapshot, data: bytes, today: date) ->
     return out.getvalue().encode()
 
 
+def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Keep one version per date and retain the source URL on each row."""
+    candidates = catalog_snapshots(entry) if "portal" in entry else website_snapshots(entry)
+    by_date = defaultdict(list)
+    for snapshot in candidates:
+        if entry.get("history_start", date.min) <= snapshot.reference_date <= today:
+            by_date[snapshot.reference_date].append(snapshot)
+    rows = []
+    issues = []
+    seen = set()
+    newest = None
+    for day, versions in sorted(by_date.items()):
+        selected = select_snapshot(entry, versions, today)
+        source = selected.source
+        observations.stage("download", source.url)
+        data = site.get_bytes(source.url, same_origin=True)
+        if not data:
+            raise ValueError(f"Missing population release: {source.url}")
+        observations.stage("parse")
+        days = file_periods(entry, data) if entry.get("latest_period") else {day}
+        for period in sorted(days):
+            if period > today or period < entry.get("history_start", date.min):
+                continue
+            if period in seen:
+                raise ValueError(f"Overlapping population releases on {period}: {source.url}")
+            seen.add(period)
+            result = normalize_snapshot(entry, item, replace(selected, reference_date=period), data, today)
+            rows.extend(row | {"_source_url": source.url} for row in result.rows)
+            issues.extend(result.issues)
+            if newest is None or period > newest.reference_date:
+                newest = Snapshot(period, source)
+    if newest is None:
+        raise ValueError(f"No dated population files for {entry['lg_code']}")
+    return newest.source, judge.Result(issues, result.header, rows)
+
+
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    if entry.get("history"):
+        return history(entry, item, today)
     selected = latest(entry, today)
     observations.stage("download", selected.source.url)
     data = site.get_bytes(selected.source.url, same_origin=not entry.get("redirects"))
@@ -432,9 +486,13 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
         selected = replace(selected, reference_date=file_period(entry, data))
     if entry.get("date_from_body"):
         selected = replace(selected, reference_date=body_date(entry, data))
+    return selected.source, normalize_snapshot(entry, item, selected, data, today)
+
+
+def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes, today: date) -> judge.Result:
     rows = snapshot_rows(entry, selected, data)
     observations.stage("normalize")
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")
-    return selected.source, result
+    return result

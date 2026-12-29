@@ -470,7 +470,9 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 東京都23区、町田市、宇都宮市、豊田市、貝塚市、加古川市、福山市が公開した固定資産税路線価の線を、各自治体の `ods.roadside_land_values` に収録します（`municipalities/roadside_land_value.py`）。全国分をまとめたデータセットは `municipal_roadside_land_value` で、同じテーブル名です。価格は1㎡あたりの円、線は経緯度の WKT です。年度・価格調査基準日・時点修正の基準日はファイルに無いので、配布ページと定義書で確かめた値を `items/items.yml` の `sources` に書きます。配布ファイルが変わったときに読み方を確かめ直すため、`sha256` と `expected_rows` が合わないファイルではビルドを止めます。自治体を追加するときは、線のレイヤー（`member`）、価格の列（`price`）と単位（`price_scale`）、座標系（`crs`）を `sources` に書きます。旧日本測地系のファイルは、国土地理院の TKY2JGD.par からその市の範囲を取り出した `items/<市>-tky2jgd.par` を `tky2jgd_parameters` に書き、`municipalities/tky2jgd.py` で世界測地系に変換します。
 
-月次Applyは、各配布元がCSVで公表した基準日のうち最新の日付を選びます。更新日が同じファイルや、後から掲載し直された過去のファイルがあっても、集計の基準日で比較します。自治体ごとの基準日が異なる場合は、`reference_date` で揃えて比較できます。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。各版の履歴は同じテーブルに追記せず、最新値を更新します。
+通常は配布元の基準日が最新の表を選びます。`sources` に `history: true` を指定した配布元では、一覧のリンクをたどって過去の各基準日も収録します。`history_start` は読み始める日、`only_package: true` はカタログの対象を `page_url` のデータセットに限定する指定です。年別ファイルに複数月がある場合は `latest_period: true` と `row_date` を併用して各月を読みます。同じ基準日の別ファイルは更新日が新しいものを選び、更新日も同じで区別できない場合や、複数ファイルの収録期間が重なる場合は処理を止めます。
+
+集計時は自治体ごとに `reference_date` を指定してください。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。
 
 ## CSV の欄内の改行（2026-12-27 修正）
 
