@@ -309,3 +309,22 @@ def test_history_checks_package_owner_and_terms(monkeypatch):
     package["organization"]["name"] = "012033"
     with pytest.raises(ValueError, match="publisher"):
         town_population.latest(entry, date(2025, 3, 1))
+
+
+def test_town_blocks_reset_town_between_blocks():
+    book = openpyxl.Workbook()
+    sheet = book.active
+    sheet.append(["令和4年12月31日現在", "町丁・字名"])
+    sheet.append([])
+    for _ in range(4):
+        sheet.append([])
+    sheet.append(["東１丁目", "", 3, 5, 2, 3, "西", "1丁目", 2, 4, 2, 2])
+    sheet.append(["", "２丁目", 1, 2, 1, 1, "", "2丁目", 4, 7, 2, 5])
+    def parse():
+        buf = io.BytesIO()
+        book.save(buf)
+        return town_population.town_blocks({"town_blocks": {"Sheet": [0, 6]}, "block_date": "令和4年12月31日"}, buf.getvalue())
+    assert [r[0] for r in parse()[1:]] == ["東１丁目", "東２丁目", "西1丁目", "西2丁目"]
+    sheet["G7"] = ""
+    with pytest.raises(ValueError, match="chome"):
+        parse()

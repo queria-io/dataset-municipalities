@@ -153,6 +153,8 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
+    if "town_blocks" in entry:
+        return town_blocks(entry, data)
     if "sheets" in entry:
         return sheet_rows(entry, data)
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
@@ -161,6 +163,29 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def town_blocks(entry: dict, data: bytes) -> list[list[str]]:
+    """Six-column blocks: town, chome, households, total, male, female."""
+    rows = [["町丁", "世帯", "人口", "男", "女"]]
+    for sheet, offsets in entry["town_blocks"].items():
+        table = read.read(data, "XLSX", sheet=sheet).rows
+        label = judge.normalize("".join("".join(row) for row in table[:6]))
+        if entry["block_date"] not in label or "町丁・字名" not in label:
+            raise ValueError(f"Unexpected population sheet header: {sheet}")
+        for start in offsets:
+            town = ""
+            for row in table[6:]:
+                cells = row[start:start + 6]
+                if not any(value.strip() for value in cells[2:]) or [v.strip() for v in cells if v.strip()] == ["市民課調べ"]:
+                    continue
+                name, suffix = (re.sub(r"\s+", "", value) for value in cells[:2])
+                if name:
+                    town = re.sub(r"\d+丁目$", "", name)
+                if suffix and (not town or not re.fullmatch(r"\d+丁目", suffix)):
+                    raise ValueError(f"Unexpected chome: {suffix}")
+                rows.append([(town + suffix) if suffix else name, *cells[2:]])
+    return rows
 
 
 def sheet_rows(entry: dict, data: bytes) -> list[list[str]]:
@@ -304,6 +329,8 @@ def without_subtotals(details: list[list[str]]) -> list[list[str]]:
 
 def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str]]:
     rows = read_rows(entry, data, snapshot.source.format)
+    if (variant := entry.get("alternate_layout")) and rows and rows[0][:len(variant["header"])] == variant["header"]:
+        entry = entry | variant["settings"]
     if "groups" in entry:
         rows = expand_groups(entry, rows)
     header = ["local_government_code", "reference_date", "area_name", "source_area_code",
