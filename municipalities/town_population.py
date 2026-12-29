@@ -563,7 +563,9 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
         part_counts = count_text(row, parts, entry) if parts else ""
         empty_parts = empty_households and all(not row[i].strip() for i in parts)
-        if parts and not empty_parts and part_counts != counts[0]:
+        masked_parts = entry.get("masked_parts") and all(
+            judge.normalize(row[i]) in entry["masked_counts"] for i in parts)
+        if parts and not empty_parts and not masked_parts and part_counts != counts[0]:
             raise ValueError(f"Population of {name} differs from the sum of its parts: {snapshot.source.url}")
         if date_columns is not None and period_of(entry, row, date_columns) != snapshot.reference_date:
             raise ValueError(f"Population CSV row date differs from listing for {name}: {snapshot.source.url}")
@@ -670,7 +672,37 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
     return newest.source, judge.Result(issues, result.header, rows)
 
 
+def book_history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    """Keep one register release per date and the original district URL per row."""
+    from municipalities.kakogawa_population import releases
+
+    rows = []
+    issues = []
+    sources = {}
+    for day, records in releases(entry["book_portal"]):
+        if day > today:
+            continue
+        if day in sources or not records:
+            raise ValueError(f"Repeated or empty register for {day}")
+        source = catalog.Source(entry["title"], str(day), records[0][0], "CSV", "",
+                                entry["page_url"], entry["license"])
+        sources[day] = source
+        data = io.StringIO()
+        writer = csv.writer(data)
+        writer.writerow(["町名", "世帯数", "人口", "男", "女"])
+        writer.writerows(r for url, r in records)
+        result = normalize_snapshot(entry, item, Snapshot(day, source), data.getvalue().encode(), today)
+        by_name = {town[0]: url for url, town in records}
+        rows.extend(row | {"_source_url": by_name[row["area_name"]]} for row in result.rows)
+        issues.extend(result.issues)
+    if not sources:
+        raise ValueError("No dated register files")
+    return sources[max(sources)], judge.Result(issues, result.header, rows)
+
+
 def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.Result]:
+    if entry.get("book_portal"):
+        return book_history(entry, item, today)
     if entry.get("history"):
         return history(entry, item, today)
     selected = latest(entry, today)

@@ -434,3 +434,30 @@ def test_ward_archive_checks_summary_and_discards_totals():
         town_population.ward_archive(archive("13"), "141003", 1)
     with pytest.raises(ValueError, match="archive size"):
         town_population.ward_archive(archive(), "141003", 2)
+
+
+def test_register_dates_cross_eras_and_are_not_inferred_from_the_filename():
+    from municipalities.kakogawa_population import periods
+    header = ["団体名", "基準日", "住所コード", "町名", "大字名", "人口総数（人）", "人口男（人）",
+              "人口女（人）", "世帯数（世帯）"]
+    rows = [["兵庫県加古川市", day, "1", "平荘町", "中山", "5", "x", "x", "x"]
+            for day in ("平成31年4月1日", "令和元年5月1日")]
+    assert list(periods([header, *rows])) == [date(2019, 4, 1), date(2019, 5, 1)]
+    with pytest.raises(ValueError):
+        periods([header, ["別の市", *rows[0][1:]]])
+
+
+def test_district_totals_and_repeated_town_names():
+    from municipalities.kakogawa_population import district
+    rows = [[""] * 9 for _ in range(11)]
+    rows[2][1], rows[3][5] = "神野町", "令和７年"
+    rows[5][6:] = ["総数", "男", "女"]
+    rows[7][1], rows[7][5:] = "総数", ["3", "6", "4", "2"]
+    for i, name in enumerate(["石守", "〃"], 8):
+        rows[i][1:3] = [name, str(i-7)]
+        rows[i][5:] = [str(i-7), "3", "2", "1"]
+    rows[10][1] = "各年10月１日現在"
+    assert district(rows, 2025)[0][1][0] == "神野町石守2丁目"
+    rows[7][5] = "4"
+    with pytest.raises(ValueError, match="totals differ"):
+        district(rows, 2025)

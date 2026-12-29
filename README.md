@@ -476,6 +476,7 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 統計書で同じ4列（人口・男・女・世帯数）が毎年並ぶ場合は `annual_prefixes` に町名に冠する見出しを指定します。各年1月1日の注記と年を検査し、再掲は同じ年の全行が一致する場合のみ除きます。単一のCKANパッケージで配布ファイルの説明欄に基準日がある場合は `date_from_description` を使います。
 町名が横に並ぶ表は `horizontal_header` に行見出しを順に指定します。`empty_households_at_zero` は人口が明記された0で世帯数が空欄のときに限ってその空欄を欠損とします。表に日付がなければ `file_date` に対応するファイルの `dated_sha256` で差し替えを検出できます。CKAN のファイル名が年月から始まる場合の `year_month_prefix` は、配布団体と表内日付も検査します。
 市計と区別の CSV を同梱した ZIP は `ward_archive` に区数を指定します。同一基準日、市計と区計、区別ファイルと一覧の数値を照合し、町名が「－」の区計を除きます。
+加古川市では `book_portal` の市カタログから月別CSVと年次統計書を取得します。統計書は地区ごとの13表を検算し、行ごとに元ファイルのURLを残します。男女内訳だけ秘匿される場合は `masked_parts` を指定し、原表の人口計を維持します。
 
 集計時は自治体ごとに `reference_date` を指定してください。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。
 
