@@ -93,7 +93,7 @@ def copy_statuses(con: duckdb.DuckDBPyConnection, entities: list[str]) -> None:
                 " conformance VARCHAR, marks VARCHAR[])")
     con.executemany("INSERT INTO status VALUES (?, ?, ?, ?, ?)", status.rows(
         entities, items, effects, checks=checks, issues=issues, searched=searched, discovery=discovery,
-        malformed=malformed,
+        malformed=malformed, websites=status.website_survey(),
     ))
     con.execute(f"COPY status TO '{BUILD}/status.parquet' (FORMAT parquet)")
 

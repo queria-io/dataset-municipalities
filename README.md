@@ -66,6 +66,8 @@ HTML の表を収録する場合は、`items/items.yml` の `sources` で配布�
 
 ## 状況
 
+`coverage/reference/website-survey.csv` に、自治体の公式サイトと共同カタログで確認した日、代表ページ、対象項目、結果を記録します。通常の判定が `unchecked` の組だけに使います。配布リンクを確認したものは `listed`、確認した資料が PDF のみなら `document`、確認したページの範囲で見つからなければ `not_found` です。ページを読めず確認できなかった組は記録に加えません。新しい項目には調査結果を引き継ぎません。
+
 open_data_coverage は、都道府県・市区町村と項目のすべての組に、2 つの軸で状況を付けます（`statuses.yml`）。`coverages` の `status` は Queria が機械判読性の軸で、すべての組に 1 つ付きます。`conformance` は標準（デジタル庁が定めたデータ項目と記述方法）への準拠の軸で、表のファイルがある組（`status` が `malformed` か `table`）にだけ付きます。2 つの軸は独立していて、要整形でも、必須項目がそろっていれば「表記の相違」や「標準準拠」になります。
 
 機械判読性（`status`）
