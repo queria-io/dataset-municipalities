@@ -6,6 +6,7 @@ import io
 import json
 import re
 import unicodedata
+import zipfile
 from calendar import monthrange
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
@@ -187,6 +188,8 @@ def cells(spec) -> list:
 
 def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list[str]]:
     fmt = entry.get("format", listed_format)
+    if "ward_archive" in entry:
+        return ward_archive(data, entry["lg_code"], entry["ward_archive"])
     if "town_blocks" in entry:
         return town_blocks(entry, data)
     if "sheets" in entry:
@@ -205,6 +208,53 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def ward_archive(data: bytes, city: str, ward_count: int) -> list[list[str]]:
+    """Read a city summary plus one CSV per ward. Never allocate unassigned residents."""
+    output = [["年月日", "区名", "町名", "世帯数", "人口", "男", "女"]]
+    summary = {}
+    wards = {}
+    days = set()
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        files = [f for f in archive.infolist() if f.filename.lower().endswith(".csv")]
+        if len(files) != ward_count + 1 or sum(f.file_size for f in files) > 10_000_000:
+            raise ValueError("Unexpected population archive size")
+        for f in files:
+            reader = csv.reader(io.StringIO(site.decode(archive.read(f), None).lstrip("\ufeff")))
+            header = next(reader)
+            while header and not header[-1].strip():
+                header.pop()
+            is_ward = "町名" in header
+            expected = ["年月日", "全国地方公共団体コード", "市区名", *(["町名"] if is_ward else []),
+                        "世帯数", "人口総数", "男", "女"]
+            if [judge.normalize(h).split("[")[0] for h in header] != expected:
+                raise ValueError(f"Unexpected population CSV columns: {f.filename}")
+            owner = None
+            for row in reader:
+                if not any(v.strip() for v in row):
+                    continue
+                if any(v.strip() for v in row[len(header):]) or len(row) < len(header):
+                    raise ValueError(f"Unexpected population row width: {f.filename}")
+                row = [v.strip() for v in row[:len(header)]]
+                day, code, name = row[:3]
+                days.add(row_date(day))
+                if is_ward:
+                    owner = owner or code
+                    if code != owner:
+                        raise ValueError("Multiple wards in one file")
+                    if judge.normalize(row[3]) != "-":
+                        output.append([day, name, *row[3:]])
+                        continue
+                target = wards if is_ward else summary
+                if code in target:
+                    raise ValueError(f"Repeated population total: {code}")
+                target[code] = (name, *map(int, row[-4:]))
+    total = summary.pop(city, None)
+    if (len(days) != 1 or None in days or not total or len(wards) != ward_count or wards != summary
+            or any(sum(w[i] for w in wards.values()) != total[i] for i in range(1, 5))):
+        raise ValueError("Population archive dates, ward or city totals differ")
+    return output
 
 
 def horizontal_areas(rows: list[list[str]], header: list[str]) -> list[list[str]]:

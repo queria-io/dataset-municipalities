@@ -411,3 +411,26 @@ def test_month_prefix_checks_publisher_and_needs_date_in_table():
         town_population.dated_resources(e | {"lg_code": "202207"}, p)
     with pytest.raises(ValueError, match="in-file date"):
         town_population.dated_resources(e | {"body_date_pattern": ""}, p)
+
+
+def test_ward_archive_checks_summary_and_discards_totals():
+    import zipfile
+
+    def archive(population="12"):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as z:
+            prefix = "年月日,全国地方公共団体コード,市区名,"
+            counts = "世帯数［世帯］,人口総数［人］,男［人］,女［人］"
+            z.writestr("summary.csv", (prefix + counts + "\n2026/2/28,141003,横浜市,5,12,5,7\n"
+                                     "2026/2/28,141011,鶴見区,5,12,5,7\n").encode())
+            z.writestr("ward.csv", (prefix + "町名," + counts + ",\n"
+                                   f"2026/2/28,141011,鶴見区,－,5,{population},5,7,\n"
+                                   "2026/2/28,141011,鶴見区,東,X,X,X,X,\n").encode())
+        return data.getvalue()
+
+    assert town_population.ward_archive(archive(), "141003", 1)[1:] == [
+        ["2026/2/28", "鶴見区", "東", "X", "X", "X", "X"]]
+    with pytest.raises(ValueError, match="totals differ"):
+        town_population.ward_archive(archive("13"), "141003", 1)
+    with pytest.raises(ValueError, match="archive size"):
+        town_population.ward_archive(archive(), "141003", 2)
