@@ -8,7 +8,7 @@ with rows as (
     select
         *,
         sum(case when row_type = '町丁目' then 1 else 0 end) over (partition by as_of_date order by row_order) as parent_no
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type in ('町丁目', '丁目')
 ),
 

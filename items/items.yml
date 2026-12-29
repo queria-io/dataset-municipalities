@@ -10021,6 +10021,7 @@
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
+    横浜市はCC BY 4.0、毎月末の住民基本台帳人口です。町名には区名を付け、区計を除きます。秘匿と、どの町にも計上されない人口・世帯があるため町の合計と市・区計は一致しない場合があります。加古川市はCC BY、市の人口統計の各月1日と統計書の10月1日の住民基本台帳人口です。統計書は地区見出しと町丁を連結し、秘匿による欠損を残します。両市とも世帯数は原表の世帯数、国籍別の内訳はありません。
     勝浦市・栄町は千葉県オープンデータサイトのCC BY 4.0、三田市はCC BY 2.1 日本、延岡市はCC BY 4.0です。各表の人口総数と世帯数を使い、国籍別には分けません。勝浦市の1〜3世帯の町丁字と栄町の記号は欠損とし、勝浦市の既知値は総計を下回ります。栄町は統計さかえで基準日を確認した2023年4月1日版です。三田市の人口0の行政町で未記入の世帯数は欠損です。延岡市は地区計を除き旧町・町名・小区分を連結します。
     沼津市・焼津市は静岡県オープンデータのCC BYです。原表の人口総数と世帯数を使用し、国籍で分けません。沼津市は町字内の区分を残し、本蛇松のダッシュは欠損とします。焼津市は同一地域コードで秘匿行と数値行が重複する2025年4月を除き、合算の備考を添え、秘匿値は欠損とします。2025年7月末から一部区域が変わります。
     都城市・日向市はCC BY 4.0です。都城市は各年1月1日の住民基本台帳人口と世帯数で、旧4町の町名に見出しを付けます。日向市は統計書の町丁区別人口と世帯数で、地区名と区名を「／」で区切り、合算の注記を残し、秘匿値は欠損とします。いずれも国籍の内訳はありません。
@@ -10038,6 +10039,7 @@
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
     The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
+    Yokohama (CC BY 4.0) reports month-end registered residents. Names include the ward. Suppression and residents or households outside the town breakdown can cause differences from ward totals. Kakogawa (CC BY) reports monthly registers on the first day and annual statistics on October 1. District headings are retained for annual tables. Both cities report household counts without a nationality breakdown.
     Katsuura and Sakae in Chiba and Nobeoka use CC BY 4.0. Sanda uses CC BY 2.1 Japan. The tables report population and household totals without a nationality split. Katsuura suppresses areas with one to three households, so known sums fall short of the city total. Sakae uses the April 1, 2023 edition. Dashes in Sakae and blank household counts in unpopulated areas of Sanda are null. Nobeoka retains former town names and subdivisions.
     Numazu and Yaizu report totals without nationality breakdowns under CC BY via Shizuoka Prefecture. Dashes in Numazu and suppressed counts in Yaizu remain null. Yaizu retains aggregation notes and omits April 2025 because suppressed and numeric rows share codes. Some boundaries changed in July 2025.
     Miyakonojo and Hyuga use CC BY 4.0. Miyakonojo reports registered residents and households on January 1. Hyuga retains district names and aggregation notes. Suppressed values are null. Neither table separates nationalities.
@@ -11711,6 +11713,28 @@
       sections: [北   方   町, 北　浦　町, 北　川　町]
       squash_spaces: true
       empty_households_at_zero: true
+    - lg_code: '141003'
+      title: 横浜市 町丁別人口
+      page_url: https://www.city.yokohama.lg.jp/city-info/yokohamashi/tokei-chosa/portal/opendata/toroku02.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: /r2yokohama(?P<year>\d{2})(?P<month>\d{2})\.zip$
+      year_offset: 2000
+      month_end: true
+      ward_archive: 18
+      row_date: 年月日
+      fields: {area_name: [区名, 町名], population: 人口, households: 世帯数}
+      population_parts: [男, 女]
+      masked_counts: [X]
+    - lg_code: '282103'
+      title: 加古川市 町丁別住民基本台帳人口
+      page_url: https://opendata-api-kakogawa.jp/ckan/dataset/r7toukeisyo
+      license: CC BY（加古川市）
+      book_portal: https://opendata-api-kakogawa.jp/ckan
+      fields: {area_name: 町名, population: 人口, households: 世帯数}
+      population_parts: [男, 女]
+      masked_counts: [x, X]
+      masked_parts: true
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表

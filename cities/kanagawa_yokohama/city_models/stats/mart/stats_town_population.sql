@@ -1,3 +1,5 @@
+{{ config(alias='town_population') }}
+
 -- 横浜市の町丁別の世帯数と人口（住民基本台帳・各年12月末。1行 = 時点 × 原典の1行）
 select
     year,
@@ -12,5 +14,5 @@ select
     population_male,
     population_female,
     source_url
-from {{ ref('stg_town_population') }}
+from {{ ref('stg_stats_town_population') }}
 order by as_of_date, row_order
