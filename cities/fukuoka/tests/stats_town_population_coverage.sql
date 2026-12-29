@@ -11,7 +11,7 @@ with expected as (
     from range(1996, 2001) as t(y)
     union all
     select 'town_population', make_date(y, 9, 30)
-    from range(2024, (select max(year) from {{ ref('town_population') }}) + 1) as t(y)
+    from range(2024, (select max(year) from {{ ref('stats_town_population') }}) + 1) as t(y)
     union all
     select 'town_population_by_age', make_date(y, 9, 30)
     from range(1996, (select max(year) from {{ ref('town_population_by_age') }}) + 1) as t(y)
@@ -23,7 +23,7 @@ actual as (
         as_of_date,
         count(distinct city_code) filter (where row_type = '町丁') as towns_wards,
         count(*) filter (where row_type = '区') as ward_rows
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
     union all
     select
