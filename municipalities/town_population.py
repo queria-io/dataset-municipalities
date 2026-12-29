@@ -109,6 +109,11 @@ def latest(entry: dict, today: date) -> Snapshot:
         return Snapshot(entry.get("file_date", today), catalog.Source(entry["title"], entry["title"], entry["file_url"], entry.get("format", "CSV"), "",
                                               entry["page_url"], entry["license"]))
     candidates = catalog_snapshots(entry) if "portal" in entry else website_snapshots(entry)
+    return select_snapshot(entry, candidates, today)
+
+
+def select_snapshot(entry: dict, candidates: list[Snapshot], today: date) -> Snapshot:
+    """Select one release, resolving revisions and checking its terms."""
     available = [snapshot for snapshot in candidates if snapshot.reference_date <= today]
     if not available:
         raise ValueError(f"No dated population CSV for {entry['lg_code']}")
@@ -228,7 +233,11 @@ def period_of(entry: dict, row: list[str], columns: list[int]) -> date | None:
 
 
 def file_period(entry: dict, data: bytes) -> date:
-    """The newest reference date among the rows of a file that keeps several periods."""
+    return max(file_periods(entry, data))
+
+
+def file_periods(entry: dict, data: bytes) -> set[date]:
+    """Reference dates of the rows selected by this source configuration."""
     rows = read_rows(entry, data)
     head, header = locate(entry, rows, entry.get("file_url", ""))
     where = {column(k, header): v for k, v in entry.get("where", {}).items()}
@@ -239,7 +248,7 @@ def file_period(entry: dict, data: bytes) -> date:
     days.discard(None)
     if not days:
         raise ValueError(f"No dated rows in {entry.get('file_url')}")
-    return max(days)
+    return days
 
 
 def date_text(entry: dict, rows: list[list[str]], head: int) -> str:
