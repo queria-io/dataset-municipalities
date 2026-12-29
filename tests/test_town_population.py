@@ -1,4 +1,5 @@
 import io
+import json
 from datetime import date
 
 import openpyxl
@@ -283,6 +284,44 @@ def test_build_names_the_file_that_never_arrives(monkeypatch):
         town_population.build(entry, {}, date(2026, 12, 26))
 
 
+def test_companion_file_is_read_on_a_later_try(monkeypatch):
+    entry = {"lg_code": "336220", "header_rows": 1, "companion": {"date_pattern": "世帯", "keys": 1}}
+    selected = snapshot(date(2026, 12, 1))
+    replies = [b"", "地区,世帯\n原,1\n".encode()]
+    monkeypatch.setattr(town_population, "latest", lambda *_: selected)
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *_, **__: replies.pop(0))
+    monkeypatch.setattr(town_population.time, "sleep", lambda _: None)
+    joined = town_population.join_companion(entry, selected, "地区,人口\n原,2\n".encode(), date(2026, 12, 26))
+    assert joined.decode().splitlines()[1] == "原,2,1"
+
+
+def test_annual_district_file_that_never_arrives_is_named(monkeypatch):
+    entry = {"lg_code": "012025", "annual_district_files": ["支所"]}
+    monkeypatch.setattr(town_population, "latest", lambda *_: snapshot(date(2026, 12, 1)))
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *_, **__: b"")
+    monkeypatch.setattr(town_population.time, "sleep", lambda _: None)
+    with pytest.raises(ValueError, match="Missing population release"):
+        town_population.all_periods(entry, {}, snapshot(date(2026, 12, 1)), "町名,人口\n東,2\n".encode(), date(2026, 12, 26))
+
+
+def test_kakogawa_register_is_read_on_a_later_try(monkeypatch):
+    from municipalities.kakogawa_population import releases
+    portal = "https://example.jp"
+    package = {"name": "jinkoutokei_1", "organization": {"name": "kakogawashi"}, "license_id": "cc-by",
+               "resources": [{"name": "町丁別住民基本台帳人口", "url": f"{portal}/a.csv", "format": "CSV"}]}
+    header = "団体名,基準日,住所コード,町名,大字名,人口総数（人）,人口男（人）,人口女（人）,世帯数（世帯）"
+    files = [b"", f"{header}\n兵庫県加古川市,令和8年4月1日,1,東,,3,1,2,1\n".encode()]
+
+    def get_bytes(url, **_):
+        if url.endswith(".csv"):
+            return files.pop(0)
+        return json.dumps({"result": {"results": [package]}}).encode()
+
+    monkeypatch.setattr(town_population.site, "get_bytes", get_bytes)
+    monkeypatch.setattr(town_population.time, "sleep", lambda _: None)
+    assert list(releases(portal)) == [(date(2026, 4, 1), [(f"{portal}/a.csv", ["東", "1", "3", "1", "2"])])]
+
+
 def test_latest_uses_the_date_registered_for_a_file_without_one():
     entry = {"title": "町名別人口", "page_url": "", "license": "", "file_url": "file.csv", "file_date": date(2026, 4, 1)}
     assert town_population.latest(entry, date(2026, 12, 26)).reference_date == date(2026, 4, 1)
@@ -313,8 +352,10 @@ def test_history_preserves_each_date_and_source(monkeypatch):
              "b": "2025/1/1,東,3,2,2\n2025/3/1,東,9,9,9\n"}
     monkeypatch.setattr(town_population, "website_snapshots", lambda _: [
         release(2024, "old"), release(2024, "a", "2024-03-01"), release(2025, "b"), release(2026, "future")])
-    monkeypatch.setattr(town_population.site, "get_bytes",
-                        lambda url, **kw: ("時点,町名,男,女,世帯\n" + files[url]).encode())
+    misses = [b""]
+    monkeypatch.setattr(town_population.time, "sleep", lambda _: None)
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda url, **kw: misses.pop() if misses else (
+        "時点,町名,男,女,世帯\n" + files[url]).encode())
     latest, result = town_population.build(entry, item, date(2025, 2, 1))
     assert latest.url == "b"
     assert [(r["reference_date"], r["_source_url"]) for r in result.rows] == [

@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlencode
 
 from municipalities import judge, read, site
+from municipalities.town_population import release_bytes
 
 
 def periods(rows):
@@ -74,7 +75,7 @@ def yearbook(index, year):
         raise ValueError(f"Expected 13 district files at {page}")
     totals, cities, rows = [], [], []
     for url in files:
-        data = site.get_bytes(url, same_origin=True)
+        data = release_bytes(url, same_origin=True)
         towns, total, city = district(read.read(data, "XLSX").rows, year)
         totals.append(total)
         if city:
@@ -97,7 +98,7 @@ def releases(portal):
                 if (query == "人口統計" and p["name"].startswith("jinkoutokei_")
                         and "町丁別住民基本台帳人口" in r["name"] and r["format"] == "CSV"
                         and site.origin(link) == site.origin(portal)):
-                    rows = read.read(site.get_bytes(link, same_origin=True), "CSV").rows
+                    rows = read.read(release_bytes(link, same_origin=True), "CSV").rows
                     for day, towns in periods(rows).items():
                         yield day, [(link, row) for row in towns]
                 if query == "加古川市統計書" and (m := re.fullmatch(r"r(\d+)toukeisyo", p["name"])):
