@@ -50,6 +50,17 @@ def code_candidates(value: str) -> frozenset[str]:
     return frozenset(c for c in candidates if c in _index()[1])
 
 
+def ward_city(code: str) -> str:
+    """The designated city of a ward's code, "" for any other code.
+
+    Cities take the first code of a block from 100 on and their wards the following ones
+    (141003 横浜市, 141011 鶴見区). The registry has no wards. Tokyo's 23 are municipalities.
+    """
+    if not re.fullmatch("[0-9]{2}1[0-9]{3}", code) or code[:2] == "13" or code in _index()[1]:
+        return ""
+    return max((c for c in _index()[1] if c[:3] == code[:3] and c < code), default="")
+
+
 def _municipalities(codes: frozenset[str]) -> set[str]:
     """A prefecture in a municipality's column (such as cells shifted by one) names no other municipality."""
     return {c for c in codes if not registry.is_prefecture(c)}

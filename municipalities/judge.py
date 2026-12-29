@@ -10,7 +10,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
-from municipalities import ownership, shacl
+from municipalities import ownership, registry, shacl
 
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
@@ -18,6 +18,11 @@ MASK = re.compile(r"[○〇]{2}")
 # Template guidance rows placed below headers in Digital Agency standard formats
 DESCRIPTION_CELL = re.compile(r"[をに]記載(?:[。.)）]|$)")
 EXAMPLE_ADDRESS_COLUMNS = ("所在地_連結表記", "連結表記", "学校所在地_市区町村名", "教育機関_学校所在地_市区町村")
+# The file's own version in a facility's place (Ver202505)
+VERSION = re.compile(r"(?:ver\.?|v|バージョン)\s*\d+(?:[._-]\d+)*", re.IGNORECASE)
+# The older definitions name the publisher in these columns
+LEGACY_CODES = ("都道府県コード又は市区町村コード", "都道府県コード又は市町村コード", "市区町村コード", "市町村コード", "団体コード")
+LEGACY_NAMES = ("市区町村名", "市町村名", "市町村")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 GROUPED_NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -432,6 +437,11 @@ def _select(item, records, header, body, found, present, issues):
     # Both the name and the address: a real name alone may be masked (○○家住宅)
     examples = [r for r in records if _is_example_row(r, row_name)]
     indices = [i for i, r in enumerate(records) if i not in totals and r not in examples]
+    # A version stands alone, next to the title of the list at most
+    title = {found[n] for n in (row_name, "投票区名") if n in found}
+    versions = {i for i in indices if VERSION.fullmatch(normalize(records[i].get(row_name, "")))
+                and not any(v.strip() for j, v in enumerate(body[i]) if j not in title)}
+    indices = [i for i in indices if i not in versions]
     # Page headings can differ outside the required columns. Count them and
     # section/continuation rows before identical records are collapsed.
     required_headers = {found[n] for n in present}
@@ -461,6 +471,8 @@ def _select(item, records, header, body, found, present, issues):
         issues.append(Issue("total_row", column=row_name, count=len(totals), fixed=True))
     if examples:
         issues.append(Issue("example_row", column=row_name, count=len(examples), fixed=True))
+    if versions:
+        issues.append(Issue("version_row", column=row_name, count=len(versions), fixed=True))
     if separators:
         issues.append(Issue("separator_row", count=len(separators), fixed=True))
     if empty:
@@ -484,6 +496,10 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     if header[:1] == ["#property"]:
         # LinkData spreadsheets put the RDF schema immediately below the column names.
         body = [row for row in body if row[0] not in ("#object_type_xsd", "#property_context")]
+    metadata = {i for i, h in enumerate(header) if h in item.get("empty_row_metadata", ())}
+    lines = len(body)
+    if metadata:
+        body = [row for row in body if any(v.strip() for i, v in enumerate(row) if i not in metadata)]
     primary = found.copy()
     extra = _alternatives(item, aliases, _heading_targets(columns, aliases, item), header, found, body)
     present = [n for n in required if n in found or n in extra]
@@ -536,6 +552,8 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
     ]
     issues += [Issue("missing_column", column=n) for n in required if n not in source_found]
 
+    if len(body) < lines:
+        issues.append(Issue("metadata_only_row", count=lines - len(body), fixed=True))
     issues += row_issues
     kept = [records[i] for i in indices]
     # Deduplicate on the data alone. Any contributing row may have supplied the correction.
@@ -567,10 +585,10 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     if separate:
         # Report only what the original columns contained. Apply fixes separately to the output.
-        _check_values(item, columns, source_found, [dict(r, _fixes=[]) for r in source], publisher, issues)
-        _check_values(item, columns, found, fixed, publisher, [])
+        _check_values(item, columns, source_found, header, [dict(r, _fixes=[]) for r in source], publisher, issues)
+        _check_values(item, columns, found, header, fixed, publisher, [])
     else:
-        _check_values(item, columns, found, fixed, publisher, issues)
+        _check_values(item, columns, found, header, fixed, publisher, issues)
 
     issues += stale
 
@@ -607,7 +625,19 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
                                    for r in fixed] if complete else [])
 
 
-def _check_values(item, columns, found, fixed, publisher, issues):
+def _names_publisher(row: dict, found: dict[str, int], header: list[str], publisher: str) -> bool:
+    """Whether the row names the publisher, whatever its code column says."""
+    if "地方公共団体名" in found:
+        column = "地方公共団体名"
+    elif header_key(header[found["全国地方公共団体コード"]]) in map(header_key, LEGACY_CODES):
+        column = next((n for n, i in found.items() if header[i].strip() in LEGACY_NAMES), "")
+    else:
+        return False  # 市区町村 beside the current code column is where the facility stands
+    prefecture = next((row[n] for n in ("所在地_都道府県", "都道府県") if row.get(n, "").strip()), "")
+    return ownership.name_codes(row.get(column, ""), normalize(prefecture)) == {publisher}
+
+
+def _check_values(item, columns, found, header, fixed, publisher, issues):
     names = [c["name"] for c in columns]
     # The definition's rules for each value (shacl/), on columns the other labels do not already cover
     checked = [c for c in columns if c["name"] in found and "全国地方公共団体コード" not in c["name"]
@@ -652,7 +682,14 @@ def _check_values(item, columns, found, fixed, publisher, issues):
                 continue
             new = _fix_lg_code(r[col], publisher, location=location,
                                city=r.get("所在地_市区町村", ""), prefecture=r.get("所在地_都道府県", ""))
-            if old and not valid_lg_code(old):
+            wrong = not location and (old in item.get("wrong_codes", ()) or (
+                valid_lg_code(old) and publisher and not registry.is_prefecture(publisher)
+                and old[2] not in "89"  # An association of municipalities (118788) may manage it
+                and publisher not in (old, ownership.ward_city(old))
+                and _names_publisher(r, found, header, publisher)))
+            if wrong:
+                new = publisher
+            if wrong or (old and not valid_lg_code(old)):
                 invalid[valid_lg_code(new)] += 1
             if new != r[col]:
                 r["_fixes"].append("invalid_lg_code" if old else "empty_code")
