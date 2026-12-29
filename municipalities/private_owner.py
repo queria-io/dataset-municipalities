@@ -10,7 +10,10 @@ COLUMN = "所有者等"
 
 # Only exact matches can override the default for an unrecognized owner.
 _FILE = Path(__file__).with_name("private_owner_terms.txt")
-_TERMS = frozenset(s for s in _FILE.read_text(encoding="utf-8").splitlines() if s and not s.startswith("#"))
+_LINES = [s for s in _FILE.read_text(encoding="utf-8").splitlines() if s and not s.startswith("#")]
+_TERMS = frozenset(s for s in _LINES if not s.startswith("+"))
+# Places that are also surnames: kept only next to an organization
+_PLACES = frozenset(s[1:] for s in _LINES if s.startswith("+"))
 _SUFFIXES = tuple("""
     寺 院 社 宮 堂 庵 坊 講 講中 氏子 氏子中 檀中 総代 連中 社中 門中
     市 町 村 区 区内 県 都 府 部落 集落 町内 組 組合 会 會 団 連 一同 地域 有志 共有地
@@ -65,22 +68,34 @@ def _owner(word: str) -> str:
 
 def mask(value: str) -> str:
     """Preserve the source delimiters between distinct owners."""
-    value = re.sub(r"(?<![一-龥])保持者\s*[:：]\s*", "", value)
+    value = re.sub(r"(?<![一-龥])保持者\s*[:：]\s*(?!\S*会(?!\S))[^\s、,・（(]+", "個人", value)
     value = re.sub(r"(?<=\S)[ 　]*[（(](?:雅号|芸名|号|本名|保持者)[^）)]*[）)]", "", value)
     # A place preceding a household belongs to the same private entry.
     value = re.sub(r"(?:^|(?<=[、・,／/\n]))[^\s、・,／/（）()]+(?<!寺)(?<!院)(?<!神社)(?<!会社)(?<!会)"
                    r"[ 　]+[^\s、・,／/（）()]+家(?=$|[、・,／/\n])", "個人", value)
     parts = _PARTS.split(value)
+    beside = any(len(w) > 1 and w.endswith(_SUFFIXES) and _owner(w) == w for w in parts[::2])
     for i in range(0, len(parts), 2):
         word = parts[i]
         before = parts[i - 1] if i else ""
         after = parts[i + 1] if i + 1 < len(parts) else ""
-        if re.fullmatch(_LEGAL, before) or re.fullmatch(_LEGAL, after):
+        # A legal form belongs to the word before it when nothing follows, otherwise to the word after it
+        if re.fullmatch(_LEGAL, after) and not parts[i + 2]:
+            continue
+        if re.fullmatch(_LEGAL, before) and parts[i - 2] in ("", "個人"):
+            continue
+        if beside and word in _PLACES:
+            continue
+        if (before in (" ", "　", ":", "：") and i >= 2 and re.search(rf"(?:{_ROLE.pattern})$", parts[i - 2])
+                and word and not word.endswith("会") and word not in _TERMS and not _GENERIC.fullmatch(word)):
+            parts[i] = "個人"
             continue
         if i >= 2 and before in (" ", "　") and _PREFIX.fullmatch(parts[i - 2]):
             continue
         if (len(word) == 2 and word.endswith(("村", "町", "市", "宮", "堂", "寺"))
                 and after in (" ", "　") and _owner(parts[i + 2]) == "個人" and parts[i + 2] != "個人"):
+            parts[i] = "個人"
+        elif len(word) == 2 and word.endswith(("市", "村", "町")) and before in (" ", "　") and parts[i - 2] == "個人":
             parts[i] = "個人"
         else:
             parts[i] = _owner(word)

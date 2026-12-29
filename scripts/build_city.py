@@ -485,14 +485,13 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
                     text(x.not_run), text(x.forced_zero).lower()] for x in score.levels]
         rules += [[lg_code, item, urls[item], r.rule_id, text(r.level), text(r.run).lower(),
                    text(r.passed).lower(), r.severity, text(r.violations)] for r in score.rules]
-        owners = owner_checks.columns(file.rows[:ORIGINAL_ROWS]) if item == private_owner.ITEM else None
+        owners = owner_checks.columns(file.rows) if item == private_owner.ITEM else None
         by_sheet = {}
         if owners is not None and file.format == "XLSX":
             sheets = {v.sheet for v in score.violations if v.sheet and ("'" in v.description or '"' in v.description)}
-            by_sheet = owner_checks.sheet_columns(file.data, sheets, ORIGINAL_ROWS)
+            by_sheet = owner_checks.sheet_columns(file.data, sheets)
         violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range,
-                        owner_checks.hide_quoted(by_sheet.get(v.sheet) if file.format == "XLSX" else owners,
-                                                 v.cell_range, v.description)
+                        owner_checks.hide_quoted(by_sheet.get(v.sheet, owners), v.cell_range, v.description)
                         if owners is not None
                         else private_home.hide_quoted(item, v.description)]
                        for v in score.violations]

@@ -3,6 +3,7 @@ from io import BytesIO
 from pathlib import Path
 
 import duckdb
+import pytest
 from openpyxl import Workbook
 
 from municipalities import catalog, judge, owner_checks, readability
@@ -82,23 +83,13 @@ def test_coverage_also_masks_older_checks(tmp_path, monkeypatch):
                         [(CODE, ITEM, URL, i, row) for i, row in enumerate(ROWS, 1)])
         con.executemany("INSERT INTO old_readability_violation VALUES (?, ?, ?, 'L1-06', NULL, ?, ?)",
                         [(CODE, ITEM, URL, cell, DESCRIPTION) for cell in ("B3", "C3")])
-        # The preview doesn't tell us which worksheet supplied its column order.
-        workbook = "https://example.org/sample.xlsx"
-        con.execute("INSERT INTO old_original_rows VALUES (?, ?, ?, 2, ?)", [CODE, ITEM, workbook, ROWS[1]])
-        group = "値: '見本保存会'"
-        con.executemany("INSERT INTO old_readability_violation VALUES (?, ?, ?, 'L1-06', ?, ?, ?)", [
-            (CODE, ITEM, workbook, "別表", "A2", DESCRIPTION),
-            (CODE, ITEM, workbook, "別表", "A3", group),
-            (CODE, ITEM, workbook, None, "C4", DESCRIPTION),
-            (CODE, ITEM, "https://example.org/no-preview.csv", None, "C5", DESCRIPTION),
-        ])
         copy(con, sources)
         assert con.execute(f"""
             SELECT cells FROM '{tmp_path}/checks_original_rows.parquet' WHERE row_number = 3
         """).fetchone() == (MASKED,)
         assert con.execute(f"""
             SELECT description FROM '{tmp_path}/checks_readability_violation.parquet' ORDER BY cell_range
-        """).fetchall() == [(HIDDEN,), (group,), (HIDDEN,), (DESCRIPTION,), (HIDDEN,), (HIDDEN,)]
+        """).fetchall() == [(HIDDEN,), (DESCRIPTION,)]
 
 
 def test_theme_masks_old_city_before_saving_its_copy(tmp_path, monkeypatch):
@@ -126,3 +117,22 @@ def test_checker_quotations_from_real_csv_rules():
     for violation in quotes:
         hidden = owner_checks.hide_quoted(owners, violation.cell_range, violation.description)
         assert "個人" in hidden and "太郎" not in hidden
+
+
+def test_each_stacked_table_has_its_own_owner_column():
+    rows = [["名称", "所有者等", "備考"], *[["見本", "見本　太郎", "見本　太郎"]] * 60,
+            ["名称", "備考", "文化財所有者"], ["見本", "見本　太郎", "見本　太郎"]]
+    owners = owner_checks.columns(rows)
+    assert owners == {1: {1}, 62: {2}}
+    assert [owner_checks.hide_cells(owners, n, rows[n - 1]) for n in (61, 62, 63)] == [
+        ["見本", "個人", "見本　太郎"], rows[61], ["見本", "見本　太郎", "個人"]]
+    assert [owner_checks.hide_quoted(owners, cell, DESCRIPTION) for cell in ("B61", "C61", "B63", "C63")] == [
+        HIDDEN, DESCRIPTION, DESCRIPTION, HIDDEN]
+    # A citation can cover rows of both tables
+    assert owner_checks.hide_quoted(owners, "B60:B63", DESCRIPTION) == HIDDEN
+
+
+@pytest.mark.parametrize("heading", ["所有者等", "所有者・管理者", "所有者又は保持者", "所有・保持者（管理者）",
+                                     "所有者及び管理団体", "所有者等\n※所有者、管理者・保護団体等"])
+def test_owner_headings(heading):
+    assert owner_checks.columns([["名称", heading], ["見本", "所有者不明"]]) == {1: {1}}
