@@ -555,6 +555,21 @@ def judge(item: dict, columns: list[dict], aliases: dict[str, str], rows: list[l
 
     missing = set(required) - found.keys()
     complete = not missing
+    # Standard event sheets may supply the address only as four components.
+    # Keep the missing-column issue and never fabricate a venue from a city alone.
+    if item.get("id") == "event" and missing == {"所在地_連結表記"}:
+        parts = ("所在地_都道府県", "所在地_市区町村", "所在地_町字", "所在地_番地以下")
+        if all(n in found for n in parts):
+            count = 0
+            for row in fixed:
+                if all(row[n].strip() for n in parts[:3]):
+                    row["所在地_連結表記"] = "".join(row[n].strip() for n in parts)
+                    if "supplemented_column" not in row["_fixes"]:
+                        row["_fixes"].append("supplemented_column")
+                    count += 1
+            if count:
+                issues.append(Issue("supplemented_column", column="所在地_連結表記", count=count, fixed=True))
+                complete = True
     # Keep the address absent (and its missing_column issue) for reviewed
     # polling-place layouts that publish the exact site as coordinates.
     if item.get("id") == "polling_place" and item.get("polling_coordinates") and missing == {"連結表記"}:
