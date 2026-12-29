@@ -10023,6 +10023,7 @@
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
     青森・旭川・福井・岐阜・柏・甲府・松江・奈良・大津・下関・吹田・鳥取は各市の町別統計の収録時点（過去は主に年ごとの代表日）を使用。世帯は原表の総数。青森は2012年7月以降混合世帯を含み、大津と下関の未掲載・対応不明分は欠損です。外国人は青森・甲府・松江・鳥取では2012年7月の制度変更後、福井・下関では総数に含み、他市は未確認です。同名の町は行順で区別します。
     尼崎・千葉・広島・川崎・北九州・神戸・堺・札幌・仙台は市別統計と同じ時点（過去は主に年ごとの代表日、札幌は四半期等）の世帯総数と人口です。区名を付け、同名は行順で区別。外国人は尼崎・川崎で含み、千葉・広島・北九州では2012年7月の制度変更前は除外、札幌は同年8月以降含みます。堺は改正前不明、改正後含み、神戸・仙台は未確認です。神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」（https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/jinkou/juukijinkou.html）を加工して作成。
+    精華町は町勢要覧の地区別人口（CC BY 4.0）を加工。各年4月1日の住民基本台帳人口と世帯総数で、国籍・混合世帯の扱いは原表に記載がありません。神の園（ケアハウス）と自衛隊は北稲八間、神の園（特養）は南稲八妻に含まれます。桜が丘・光台・祝園西・精華台は丁目をまとめた地区です。
     横浜市はCC BY 4.0、毎月末の住民基本台帳人口です。町名には区名を付け、区計を除きます。秘匿と、どの町にも計上されない人口・世帯があるため町の合計と市・区計は一致しない場合があります。加古川市はCC BY、市の人口統計の各月1日と統計書の10月1日の住民基本台帳人口です。統計書は地区見出しと町丁を連結し、秘匿による欠損を残します。両市とも世帯数は原表の世帯数、国籍別の内訳はありません。
     勝浦市・栄町は千葉県オープンデータサイトのCC BY 4.0、三田市はCC BY 2.1 日本、延岡市はCC BY 4.0です。各表の人口総数と世帯数を使い、国籍別には分けません。勝浦市の1〜3世帯の町丁字と栄町の記号は欠損とし、勝浦市の既知値は総計を下回ります。栄町は統計さかえで基準日を確認した2023年4月1日版です。三田市の人口0の行政町で未記入の世帯数は欠損です。延岡市は地区計を除き旧町・町名・小区分を連結します。
     沼津市・焼津市は静岡県オープンデータのCC BYです。原表の人口総数と世帯数を使用し、国籍で分けません。沼津市は町字内の区分を残し、本蛇松のダッシュは欠損とします。焼津市は同一地域コードで秘匿行と数値行が重複する2025年4月を除き、合算の備考を添え、秘匿値は欠損とします。2025年7月末から一部区域が変わります。
@@ -10043,6 +10044,7 @@
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
     Aomori, Asahikawa, Fukui, Gifu, Kashiwa, Kofu, Matsue, Nara, Otsu, Shimonoseki, Suita and Tottori use the dates in their municipal series, mainly annual historical snapshots. Household totals include mixed households in Aomori since July 2012. Missing or unmatched counts remain null. Foreign residents are included in Aomori, Kofu, Matsue and Tottori after the July 2012 reform and in Fukui and Shimonoseki. Other cases are unconfirmed. Row order distinguishes repeated names.
     Amagasaki, Chiba, Hiroshima, Kawasaki, Kitakyushu, Kobe, Sakai, Sapporo and Sendai use household and population totals on the dates of their city series, mainly annual historical snapshots and quarterly data in Sapporo. Ward and row order distinguish names. Foreign residents are included in Amagasaki and Kawasaki, excluded before the July 2012 reform in Chiba, Hiroshima and Kitakyushu, included since August 2012 in Sapporo and after the reform in Sakai. Coverage is unconfirmed in Kobe, Sendai and earlier Sakai data. Adapted from Kobe City resident register statistics.
+    Seika reports April 1 registered population and household totals by district (CC BY 4.0). Nationality and mixed household definitions are unspecified. 北稲八間 and 南稲八妻 include institutional residents. Some districts combine multiple chome.
     Yokohama (CC BY 4.0) reports month-end registered residents. Names include the ward. Suppression and residents or households outside the town breakdown can cause differences from ward totals. Kakogawa (CC BY) reports monthly registers on the first day and annual statistics on October 1. District headings are retained for annual tables. Both cities report household counts without a nationality breakdown.
     Katsuura and Sakae in Chiba and Nobeoka use CC BY 4.0. Sanda uses CC BY 2.1 Japan. The tables report population and household totals without a nationality split. Katsuura suppresses areas with one to three households, so known sums fall short of the city total. Sakae uses the April 1, 2023 edition. Dashes in Sakae and blank household counts in unpopulated areas of Sanda are null. Nobeoka retains former town names and subdivisions.
     Numazu and Yaizu report totals without nationality breakdowns under CC BY via Shizuoka Prefecture. Dashes in Numazu and suppressed counts in Yaizu remain null. Yaizu retains aggregation notes and omits April 2025 because suppressed and numeric rows share codes. Some boundaries changed in July 2025.
@@ -11933,6 +11935,28 @@
       - '04103'
       - '04104'
       - '04105'
+    - lg_code: '263664'
+      title: 精華町 地区別人口
+      page_url: https://data.bodik.jp/dataset/263664_tikubetujinkou
+      history: true
+      portal: https://data.bodik.jp
+      organization: '263664'
+      keyword: 地区別人口
+      only_package: true
+      catalog_licenses: [cc-by-40-intl]
+      license: CC-BY-4.0
+      date_from_description: true
+      date_pattern: 令和(?P<year>\d+)年版
+      reiwa: true
+      month: 4
+      format: XLSX
+      resource_formats: [XLSX]
+      fiscal_counts: true
+      latest_period: true
+      row_date: 基準日
+      fields: {area_name: 町名, population: 人口, households: 世帯数}
+      population_parts: [男, 女]
+      total_row: 合計
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
