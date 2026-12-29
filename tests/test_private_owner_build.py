@@ -82,13 +82,23 @@ def test_coverage_also_masks_older_checks(tmp_path, monkeypatch):
                         [(CODE, ITEM, URL, i, row) for i, row in enumerate(ROWS, 1)])
         con.executemany("INSERT INTO old_readability_violation VALUES (?, ?, ?, 'L1-06', NULL, ?, ?)",
                         [(CODE, ITEM, URL, cell, DESCRIPTION) for cell in ("B3", "C3")])
+        # The preview doesn't tell us which worksheet supplied its column order.
+        workbook = "https://example.org/sample.xlsx"
+        con.execute("INSERT INTO old_original_rows VALUES (?, ?, ?, 2, ?)", [CODE, ITEM, workbook, ROWS[1]])
+        group = "値: '見本保存会'"
+        con.executemany("INSERT INTO old_readability_violation VALUES (?, ?, ?, 'L1-06', ?, ?, ?)", [
+            (CODE, ITEM, workbook, "別表", "A2", DESCRIPTION),
+            (CODE, ITEM, workbook, "別表", "A3", group),
+            (CODE, ITEM, workbook, None, "C4", DESCRIPTION),
+            (CODE, ITEM, "https://example.org/no-preview.csv", None, "C5", DESCRIPTION),
+        ])
         copy(con, sources)
         assert con.execute(f"""
             SELECT cells FROM '{tmp_path}/checks_original_rows.parquet' WHERE row_number = 3
         """).fetchone() == (MASKED,)
         assert con.execute(f"""
             SELECT description FROM '{tmp_path}/checks_readability_violation.parquet' ORDER BY cell_range
-        """).fetchall() == [(HIDDEN,), (DESCRIPTION,)]
+        """).fetchall() == [(HIDDEN,), (group,), (HIDDEN,), (DESCRIPTION,), (HIDDEN,), (HIDDEN,)]
 
 
 def test_theme_masks_old_city_before_saving_its_copy(tmp_path, monkeypatch):

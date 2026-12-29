@@ -3,6 +3,7 @@
 import re
 from collections.abc import Iterable
 from io import BytesIO
+from urllib.parse import urlsplit
 
 from openpyxl import load_workbook
 from openpyxl.utils.cell import column_index_from_string
@@ -44,7 +45,7 @@ def hide_cells(owners: dict[int, int], number: int, cells: list[str]) -> list[st
 
 def hide_quoted(owners: dict[int, int] | None, address: str, description: str) -> str:
     """The checker quotes up to 30 or 50 characters, sometimes with line breaks.
-    A legacy report without a preview cannot locate the owner column."""
+    Without a matching preview, protect the quoted value regardless of cell position."""
     if owners is not None:
         cell = re.fullmatch(r"([A-Z]{1,3})(\d+)(?::([A-Z]{1,3})(\d+))?", address or "")
         if not cell:
@@ -72,11 +73,15 @@ def hide_published(con) -> None:
     _replace(con, "original_rows", "cells", changes)
 
     changes = []
-    for row_id, code, url, address, description in con.execute(
-        "SELECT rowid, local_government_code, url, cell_range, description FROM readability_violation "
+    for row_id, code, url, sheet, address, description in con.execute(
+        "SELECT rowid, local_government_code, url, sheet, cell_range, description FROM readability_violation "
         "WHERE item = ? AND description IS NOT NULL", [private_owner.ITEM]
     ).fetchall():
-        new = hide_quoted(headings.get((code, url)), address, description)
+        # original_rows has no sheet name. Only a CSV can unambiguously share its column order.
+        owners = None
+        if not sheet and urlsplit(url or "").path.lower().endswith(".csv"):
+            owners = headings.get((code, url)) or None
+        new = hide_quoted(owners, address, description)
         if new != description:
             changes.append((row_id, new))
     _replace(con, "readability_violation", "description", changes)

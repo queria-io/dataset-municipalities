@@ -491,7 +491,8 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
             sheets = {v.sheet for v in score.violations if v.sheet and ("'" in v.description or '"' in v.description)}
             by_sheet = owner_checks.sheet_columns(file.data, sheets, ORIGINAL_ROWS)
         violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range,
-                        owner_checks.hide_quoted(by_sheet.get(v.sheet, owners), v.cell_range, v.description)
+                        owner_checks.hide_quoted(by_sheet.get(v.sheet) if file.format == "XLSX" else owners,
+                                                 v.cell_range, v.description)
                         if owners is not None
                         else private_home.hide_quoted(item, v.description)]
                        for v in score.violations]
