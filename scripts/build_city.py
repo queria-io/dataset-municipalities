@@ -56,6 +56,7 @@ from municipalities import (
     registry,
     tky2jgd,
     town_population,
+    versions,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -608,21 +609,6 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def comparison_base(work: str) -> str | None:
-    """Read only the immutable apply base. Do not persist the working path or remote."""
-    try:
-        status = json.loads(subprocess.check_output(
-            ["fdl", "status", work, "--json"], timeout=15, stderr=subprocess.DEVNULL))
-    except (OSError, subprocess.SubprocessError, ValueError):
-        return None
-    if not isinstance(status, dict) or status.get("ref") != "refs/heads/apply":
-        return None
-    base = status.get("base")
-    if isinstance(base, str) and re.fullmatch("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base):
-        return base
-    return None
-
-
 def check_disappeared(con, checks):
     """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
     if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
@@ -660,7 +646,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                   and ("ods_no" in item or item["id"] == "town_population")]
     if not candidates and not read_sources and not checks:
         return
-    base = comparison_base(work) if candidates and checks else None
+    base = versions.building() if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
     tables = tuple(dict.fromkeys(table for item, _, _ in candidates for table in id_history.table_names(item)))

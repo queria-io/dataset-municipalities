@@ -40,6 +40,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from municipalities import versions  # noqa: E402
 from municipalities.notices import (  # noqa: E402
     CRAWL_COLUMNS, ISSUE_TYPES, NOTICE_COLUMNS, SOURCE_COLUMNS, Notice, Source, crawl, kind_of, sources, watch, with_known, write_tables,
 )
@@ -81,13 +82,18 @@ def sites() -> list[tuple[str, str]]:
     return [r for r in rows if not CODES or r[0] in CODES]
 
 
-def published(table: str, columns: dict[str, str] | list[str], catalog: str = NOTICES_CATALOG) -> list[list]:
-    """The rows of a published table in the order of columns, dates as text and nulls as "".
+def published(table: str, columns: dict[str, str] | list[str], version: str | None = None) -> list[list]:
+    """The rows of a published table, of an earlier version if given, in the order of columns, dates as text and nulls as "".
 
     A column the published table does not have yet is empty; no rows when the table is not published.
     A catalog that cannot be read stops the build: the rows it holds would be lost."""
     con = connect()
-    con.execute(f"ATTACH '{catalog}' AS municipal_notices (READ_ONLY)")
+    if version:
+        earlier = versions.version("municipal_notices", version)
+        con.execute(f"ATTACH 'ducklake:{earlier.catalog}' AS municipal_notices "
+                    f"(DATA_PATH '{earlier.data_path}', OVERRIDE_DATA_PATH true, READ_ONLY)")
+    else:
+        con.execute(f"ATTACH '{NOTICES_CATALOG}' AS municipal_notices (READ_ONLY)")
     names = {r[0] for r in con.execute(
         "SELECT column_name FROM duckdb_columns() WHERE database_name = 'municipal_notices' "
         "AND schema_name = 'notices' AND table_name = ?", [table]).fetchall()}
@@ -222,13 +228,13 @@ def with_restored(pages: list[list], rows: list[list]) -> list[list]:
     return out
 
 
-def rebuild(versions: list[str]) -> tuple[list[list], list[list], list[list], list[list]]:
+def rebuild(ids: list[str]) -> tuple[list[list], list[list], list[list], list[list]]:
     """The published tables, with the notices only the earlier versions hold."""
     # A version ID starts with its time
-    earlier = [r for v in sorted(versions, reverse=True)
-               for r in published("notices", NOTICE_COLUMNS, f"{NOTICES_CATALOG.rsplit('/', 1)[0]}/versions/{v}/metadata.db")]
+    earlier = [r for v in sorted(ids, reverse=True)
+               for r in published("notices", NOTICE_COLUMNS, v)]
     notices, rows = restored(published("notices", NOTICE_COLUMNS), earlier)
-    log.info("%d published notices, %d brought back from %d earlier versions", len(notices), len(rows), len(versions))
+    log.info("%d published notices, %d brought back from %d earlier versions", len(notices), len(rows), len(ids))
     return (notices + rows, published("crawls", CRAWL_COLUMNS), published("issues", ISSUE_TYPES),
             with_restored(published("sources", SOURCE_COLUMNS), rows))
 
@@ -236,11 +242,11 @@ def rebuild(versions: list[str]) -> tuple[list[list], list[list], list[list], li
 def main() -> None:
     BUILD.mkdir(exist_ok=True)
     today = date.today().isoformat()
-    mode, *versions = os.environ.get("SYNC_MODE", "").split() or [""]
+    mode, *ids = os.environ.get("SYNC_MODE", "").split() or [""]
     if mode not in ("", "watch", "rebuild"):
         raise SystemExit(f"unknown SYNC_MODE: {mode}")
     pages = published("sources", SOURCE_COLUMNS) if mode == "watch" else []
-    tables = rebuild(versions) if mode == "rebuild" else weekly(today, pages) if pages else full(today)
+    tables = rebuild(ids) if mode == "rebuild" else weekly(today, pages) if pages else full(today)
     write_tables(BUILD, *tables)
     result = dbtRunner().invoke(["build", "--profiles-dir", "."])
     if not result.success:
