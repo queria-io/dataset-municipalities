@@ -10110,6 +10110,14 @@
     複数月のファイルは履歴を収録する設定の団体で各月を、それ以外で最新月を読みます。
     市原市・大分市・名古屋市・長岡京市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を合計しました。鹿角市と富山市は地区名を先頭に付け、島田市は同じ名前の行政区に行政区コードを付けました。佐倉市の世帯数は、日本人と外国人の両方に数えられた世帯を1世帯として計算しました。
     真岡市のファイルには基準日の記載が無いため、市が公表した同じ数値の表の2026年4月1日を基準日としました。太宰府市のファイルの各行には2022年12月31日とありますが、数値は市が公表した2023年12月31日の人口・世帯数と一致するため、2023年12月31日を基準日としました。
+    新発田市は月末の外国人を含む住民基本台帳人口（男女の和）と世帯数です。2026年から集計方法が変わりました。2023年1月の下山田は原表の合計が0で、男女の和86が市計と整合します。町名の括弧に秘匿区分（*は秘匿元、@は合算先）を添え、Xは欠損のまま残します。同名の町はコードを添えます。上野原市は各月1日の9地区の集計を使い、同名を含む行政区の明細は含めません。上野原市の国籍区分と両市の混合世帯の扱いは原表に記載がありません。
+    高岡市は月末の外国人住民を含む地区別集計（CC BY）です。木津地区は博労・佐野地区に含め、混合世帯の扱いは原表に記載がありません。南アルプス市は各月1日の外国人を含む全体です。混合世帯は日本人世帯に含まれます。
+    富良野市は月末の3地区で2012年7月から外国人を含みます。小諸市は日本人世帯、外国人世帯、混合世帯を各1回数え、伊那市は国籍別世帯を足さず市全体欄を使います。橋本市は日本人と外国人の合計で混合世帯は1回です。2014年8月は市の字別表に基づき29日を採用しました。小野市は外国人を含みます。
+    福井県大野市は9地区の小計を除き、志摩市は町計を除いた行政区別の値です。新居浜市の四半期別累積表は重複した2021年9月を一度だけ数えます。魚津市は各月1日、糸島市はファイル内の調査年月日で、両市の外字は〔外字〕と表示します。魚津市の2019年2月と3月は原表が同一、糸島市の2021年1月と2022年4月は同日で異なる値があるため除きました。これら5市の国籍の範囲と、明記のない市の混合世帯の数え方は未確認です。
+    このデータベースは以下の著作物を改変して利用しています。[住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html)、米沢市、[クリエイティブ・コモンズ・ライセンス 表示4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。各年10月1日の地区計を抜き出し、列名を統一しました。2026年から地域構成が一部変わりました。国籍と混合世帯の扱いは原表に記載がありません。
+    西尾市の公称町別人口・世帯集計表（CC BY 4.0）を加工し、各年4月と10月に外国人を含む全体欄を使います。外字2件は同一町コードの別の版に合わせました。混合世帯の扱いは未確認です。
+    御前崎市の行政区別人口統計（CC BY）は月末の日本人のみです。外国人は市計だけのため含めません。2017年4月は男性の地区合計と市計に89人の差があり、各地区の男女合計に一致する人口を使います。混合世帯の扱いは未確認です。
+    須坂市の自治会別人口（CC BY 4.0）は各年4月1日の人口と世帯数の2表を結合し、世帯平均表で照合しました。準世帯を別掲し、国籍と混合世帯の扱いは未確認です。2019年の北横町は公表平均2.04と割り算の結果が異なり、個別表とも一致する504人・246世帯を採用しました。
   source_note_en: >-
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
@@ -10133,6 +10141,14 @@
     Multi-month files contribute every month when history is enabled and the latest month otherwise.
     Rows with the same name were added together for Ichihara, Oita, Nagoya and Nagaokakyo, and rows with the same town code for Matsusaka. Area names in Kazuno and Toyama start with their district, and districts of Shimada that share a name carry their district code. In Sakura, households counted as both Japanese and foreign are counted once.
     The file of Moka has no reference date, so the date of the city's table with the same counts, April 1, 2026, is used. The rows of Dazaifu's file say December 31, 2022, but the counts match those the city published for December 31, 2023, so that date is used.
+    Shibata reports month-end households and registered residents including foreign nationals. The aggregation method changed in 2026. We sum the sex counts. In January 2023 the published total for 下山田 is zero, but the sum of 86 reconciles to the city total. Area names retain disclosure markers (* for withheld, @ for combined) and codes for duplicate names. X denotes a suppressed value and is stored as null. Uenohara reports nine district totals on the first of each month. We exclude administrative subdivisions that share names. Uenohara does not specify nationality coverage. Neither source specifies how it counts mixed households.
+    Takaoka includes foreign residents in month-end district totals (CC BY). Kizu is counted within 博労 and 佐野. The source does not specify how it counts mixed households. Minami-Alps includes foreign residents in first-of-month totals and counts mixed households with Japanese households.
+    Furano reports three districts at month-end and includes foreign residents from July 2012. Komoro counts Japanese, foreign and mixed households once each. Ina uses the overall column to avoid double counting. Hashimoto includes both nationalities and counts mixed households once. Its August 2014 table is dated August 29 according to the city breakdown. Ono in Hyogo includes foreign residents.
+    Ono in Fukui excludes nine district subtotals and Shima excludes town subtotals. Niihama counts the repeated September 2021 quarter only once. Uozu reports the first day of each month and Itoshima uses the survey date in each file. Both mark private-use characters with 〔外字〕. Identical releases for February and March 2019 in Uozu and conflicting counts for January 2021 and April 2022 in Itoshima are excluded. Nationality coverage for these five cities and the treatment of mixed households where unspecified remain unconfirmed.
+    This database adapts [住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html) by Yonezawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted district totals as of October 1 each year and standardized column names. District composition changed in part in 2026. The source does not specify nationality coverage or how it counts mixed households.
+    We adapted Nishio’s population and household tables by town (CC BY 4.0), using totals including foreign residents each April and October. Two nonstandard characters follow other editions with the same town codes. Treatment of mixed households is unconfirmed.
+    Omaezaki reports Japanese residents only at month-end (CC BY). Foreign residents are reported only for the city. In April 2017 the male district counts differ from the city figure by 89. We use district populations that reconcile to the sum of both sexes. Treatment of mixed households is unspecified.
+    Suzaka (CC BY 4.0) reports April 1 counts by community association, including a separate 準世帯 category. Population and household tables were joined and checked against mean household size. Nationality and mixed household definitions are unconfirmed. The 2019 counts for 北横町 (504 residents, 246 households) match the annual report despite a discrepancy with the published average of 2.04.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -12072,6 +12088,262 @@
       row_date: 基準日
       fields: {area_name: 行政町名, population: 人口総数, households: 世帯数}
       total_row: 合計
+    - lg_code: '182052'
+      title: 大野市 地区別・行政区別人口統計
+      page_url: https://www.city.ono.fukui.jp/shisei/johokoukai/opendata1.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/01-01_(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.csv$'
+      fields: {area_name: 地区名称, population: 合計, households: 世帯}
+      population_parts: [男, 女]
+      skip_rows: '(大野|下庄|乾側|小山|上庄|富田|阪谷|五箇|和泉)地区'
+      total_row: ''
+    - lg_code: '202088'
+      title: 小諸市 地区別人口・世帯数（日本人・外国人を含み、混合世帯は1世帯）
+      page_url: https://www.city.komoro.lg.jp/official/shisei_machizukuri/8284.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/chiku(?:betsu)?jinkou(?P<year>20\d{2})(?P<month>\d{2})\.csv$'
+      latest_period: true
+      row_date: 調査年月日
+      fields: {area_name: 地区名称, source_area_code: 地区コード, population: 合計, households: 世帯}
+      population_parts: [日本人, 外国人]
+      total_row: ''
+    - lg_code: '202096'
+      title: 伊那市 地区別人口・世帯数（住民基本台帳、日本人・外国人を含む市全体欄）
+      page_url: https://www.inacity.jp/shisei/johokokai/inacityopendata.html
+      license: CC-BY-4.0
+      history: true
+      format: XLS
+      date_pattern: '/jinkou(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.xls$'
+      body_date_pattern: '(?P<era>令和)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      sheet: 地区別人口・世帯数（住民基本台帳）
+      header_rows: 4
+      squash_spaces: true
+      fields: {area_name: 0, population: 11, households: 12}
+      population_parts: [9, 10]
+      total_row: 合計
+    - lg_code: '402303'
+      title: 糸島市 行政区別人口統計（調査年月日基準）
+      page_url: https://data.bodik.jp/dataset/_jinko
+      portal: https://data.bodik.jp
+      organization: '402303'
+      keyword: 人口
+      only_package: true
+      history: true
+      license: CC0
+      catalog_licenses: [cc-zero]
+      all_release_files: true
+      resource_formats: [CSV, .CSV]
+      date_from_url: true
+      # 同一調査日に人口の異なる2版がある2021年1月・2022年4月は両版を除く。
+      date_pattern: '/(?:jinko)?(?!20210[12]|20220[45])(?P<year>20\d{2})(?P<month>\d{2})(?:\d{2})?\.csv$'
+      latest_period: true
+      row_date: 調査年月日
+      fields: {area_name: 地域名, source_area_code: 地域コード, population: 総人口, households: 世帯数}
+      population_parts: [男性, 女性]
+      area_names: {'1205': 〔外字〕園町}
+    - lg_code: '242152'
+      title: 志摩市 行政区別人口・世帯数一覧表
+      page_url: https://www.city.shima.mie.jp/opendate/shisei/1459333699599.html
+      license: CC BY（志摩市）
+      file_link: '行政区別人口・世帯数一覧表.*CSV'
+      date_from_title: true
+      date_from_body: true
+      body_date_pattern: '(?P<era>令和)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      fields: {area_name: 行政区, population: 計, households: 世帯数}
+      population_parts: [男, 女]
+      skip_rows: 計
+      total_row: ''
+    - lg_code: '382051'
+      title: 新居浜市 町丁別男女人口と世帯数累積データ（四半期毎）
+      page_url: https://www.city.niihama.lg.jp/site/opendata/jinkou-toukei.html
+      license: CC BY 2.1 JP
+      file_link: '/jinko-all\.csv$'
+      all_periods: true
+      latest_period: true
+      row_date: 基準日
+      repeated_rows: true
+      fields: {area_name: 町丁名, source_area_code: 町丁コード, population: 人口, households: 世帯}
+      population_parts: [男, 女]
+    - lg_code: '012297'
+      title: 富良野市 地区別人口世帯数
+      page_url: https://www.city.furano.hokkaido.jp/life/docs/2018100400017.html
+      license: CC BY 4.0
+      file_link: '^地区別人口世帯数.*CSV'
+      date_from_title: true
+      monthly_districts: [富良野地区, 山部地区, 東山地区]
+      all_periods: true
+      row_date: 年月
+      fields: {area_name: 地区, population: 人口総数, households: 世帯数}
+      population_parts: [男性人口, 女性人口]
+    - lg_code: '302031'
+      title: 橋本市 行政区別人口世帯数統計
+      page_url: https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/index.html
+      license: CC BY 2.1 JP
+      history: true
+      annual_link: '(?:平成|令和)(?P<year>\d+)年度行政区別人口世帯数統計'
+      date_pattern: '/open_(?P<year>\d{4})gyoseikubetsujinkousetai_getsuji_(?P<month>\d{2})\.csv$'
+      month_end: true
+      reference_dates: {2014-08-31: 2014-08-29}
+      header_rows: 3
+      allow_tsv: true
+      repeats_with_code: true
+      fields: {area_name: 1, source_area_code: 0, population: 11, households: 15}
+      population_parts: [5, 8]
+      where: {0: '\d{3,5}|'}
+      skip_rows: "^$"
+      total_row: 合計
+    - lg_code: '152064'
+      title: 新発田市 町丁目字別人口、世帯数（外国人を含む男女の合計、月末、秘匿区分を町名に併記）
+      license: CC-BY-4.0
+      page_url: https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html
+      date_from_title: true
+      date_pattern: '町丁目字別人口、世帯数\((?P<era>令和|平成)(?P<year>\d+)年.*CSV'
+      history: true
+      latest_period: true
+      month_end: true
+      row_date: 年月（月末現在）
+      fields: {area_name: 町丁目字名, source_area_code: コード, area_note: 秘匿区分, population: [男, 女], households: 世帯数}
+      masked_counts: [X]
+      repeats_with_code: true
+    - lg_code: '162027'
+      title: 高岡市 地区別世帯数及び人口集計表（全体・外国人住民を含む）
+      page_url: https://www.city.takaoka.toyama.jp/gyosei/gyoseijoho/takaokashinogaiyo/3/1/5720.html
+      license: CC BY（高岡市）
+      history: true
+      format: XLSX
+      date_from_title: true
+      reiwa: true
+      month_end: true
+      date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月地区別世帯数及び人口集計表.*Excel'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 5
+      where: {2: '\d{2}.*地区|高岡市合計'}
+      name_split: '(?:(?P<code>\d{2})\s*)?(?P<name>.+)'
+      fields: {area_name: 2, population: 6, households: 7}
+      population_parts: [4, 5]
+      total_row: 高岡市合計
+    - lg_code: '192082'
+      title: 南アルプス市 地区別人口・世帯数（外国人を含む全体、混合世帯は日本人世帯に含む）
+      page_url: https://www.city.minami-alps.yamanashi.jp/docs/population.html
+      license: CC-BY-4.0
+      format: XLSX
+      history: true
+      date_from_title: true
+      reiwa: true
+      # 2021年8月1日のExcelリンクは市の404ページを返す。
+      date_pattern: '地区別人口・世帯数\s*令和(?!3年8月1日)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日.*XLSX'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 5
+      blank_rows: true
+      fields: {area_name: 0, population: 11, households: 12}
+      population_parts: [9, 10]
+      total_row: 合計
+    - lg_code: '192121'
+      title: 上野原市 行政区別人口（9地区の集計、国籍と混合世帯の区分は記載なし）
+      page_url: https://www.city.uenohara.yamanashi.jp/page/106341.html
+      license: CC-BY-4.0
+      format: XLSX
+      history: true
+      date_from_title: true
+      reiwa: true
+      date_pattern: '行政区別人口:令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在.*Excel'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 2
+      squash_spaces: true
+      where: {10: '大\s*目|甲\s*東|巌|大\s*鶴|島\s*田|上野原|棡\s*原|西\s*原|秋\s*山'}
+      fields: {area_name: 10, population: 13, households: 14}
+      population_parts: [11, 12]
+    - lg_code: '282189'
+      title: 小野市 地区別人口及び世帯数
+      page_url: https://www.city.ono.hyogo.jp/onoshinokoto/tokei_kiroku_opendata/9245.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/282189_population_(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.csv$'
+      row_date: 調査年月日
+      fields: {area_name: 地域名, source_area_code: 地域コード, population: 総人口, households: 世帯数}
+      total_row: 合計
+      population_parts: [男性, 女性]
+    - lg_code: '162043'
+      title: 魚津市 行政区別人口データ
+      page_url: https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=13264&cdkb=ctg&cd=4701&topkb=C
+      license: CC BY（魚津市）
+      history: true
+      date_from_title: true
+      # H31.2 と H31.3 は同一内容でファイル内に日付がないため両方除く。
+      # R3.11 は一覧にあるがリンクが 404。
+      date_pattern: '^(?!(?:R3\.11|H31\.[23])$)(?P<era>H|R)(?P<year>\d+)\.(?P<month>\d{1,2})$'
+      fields: {area_name: 行政区名, source_area_code: 行政区コード, population: 合計, households: 世帯数}
+      population_parts: [男, 女]
+      # 行政区名の末尾に閉じ引用符だけが残る月がある。
+      name_split: '^(?P<name>[^"]+)"?$'
+      allow_partial_parts: true
+      area_names: {'00105': 〔外字〕指区, '00164': 〔外字〕幡区, '00165': 〔外字〕代区, '00509': 〔外字〕畠区, '01019': 釈〔外字〕堂区, '01114': 入〔外字〕区}
+    - lg_code: '062022'
+      title: 米沢市 住民基本台帳に基づいた人口・世帯数（町丁別人口の地区計）
+      page_url: https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html
+      license: CC-BY-4.0
+      history: true
+      format: XLSX
+      date_from_title: true
+      reiwa: true
+      date_pattern: '町丁別人口\(令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在\).*Excel'
+      row_date: 調査年月日
+      where: {地域名: '.+地区計'}
+      name_split: '(?P<name>.+地区)計'
+      fields: {area_name: 地域名, population: 総人口（人）, households: 世帯数}
+      population_parts: [男性（人）, 女性（人）]
+    - lg_code: '232131'
+      title: 西尾市 公称町別人口・世帯集計表（全体）
+      page_url: https://www.city.nishio.aichi.jp/shisei/tokei/1001558/1003759.html
+      license: CC-BY-4.0
+      history: true
+      format: XLSX
+      date_from_title: true
+      date_pattern: '^(?P<era>令和|平成)(?P<year>元|\d+)年(?P<month>\d+)月公称町名?別人口・世帯集計表'
+      header_rows: 3
+      groups: [[0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16, 17], [18, 19, 20, 21, 22, 23]]
+      where: {0: '\d{6}|合計'}
+      fields: {area_name: [0, 1], source_area_code: 0, population: 2, households: 5}
+      name_split: '^(?:\d{6})?(?P<name>.*)$'
+      population_parts: [3, 4]
+      total_row: 合計
+      blank_rows: true
+      # 同一の町コードで外字のない版の表記。
+      area_names: {'106000': 西小梛町, '171000': 吉良町饗庭}
+    - lg_code: '222232'
+      title: 御前崎市人口統計（行政区別・日本人のみ）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-908.html
+      portal: https://opendata.pref.shizuoka.jp
+      organization: 静岡県/御前崎市
+      keyword: 御前崎市人口統計（行政区別）
+      resource_formats: [ZIP]
+      catalog_licenses: [表示（CC BY）]
+      license: CC BY（静岡県オープンデータ）
+      date_pattern: '^(?P<era>平成|令和)(?P<year>元|\d+)年度\.zip$'
+      history: true
+      district_archive: true
+      latest_period: true
+      row_date: 基準日
+      fields: {area_name: 行政区, households: 世帯数, population: 人口}
+      population_parts: [男, 女]
+      total_row: 御前崎市計
+    - lg_code: '202070'
+      title: 須坂市 自治会別人口（各年4月1日、準世帯を別掲）
+      page_url: https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html
+      license: CC-BY-4.0
+      format: XLS
+      file_link: '/suzakacity_gyoseiku_population_total\.xls$'
+      annual_district_files:
+        - '/suzakacity_gyoseiku_population_household\.xls$'
+        - '/suzakacity_gyoseiku_number_of_people_per_household\.xls$'
+      month: 4
+      all_periods: true
+      row_date: 基準日
+      # 2019年の個別表でも504人246世帯。平均欄からの逆算はしない。
+      average_exceptions: {2019-04-01: {北横町: [504, 246, '2.04']}}
+      fields: {area_name: 地区, population: 人口, households: 世帯数}
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
