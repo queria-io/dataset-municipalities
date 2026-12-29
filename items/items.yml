@@ -10023,6 +10023,7 @@
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
     青森・旭川・福井・岐阜・柏・甲府・松江・奈良・大津・下関・吹田・鳥取は各市の町別統計の収録時点（過去は主に年ごとの代表日）を使用。世帯は原表の総数。青森は2012年7月以降混合世帯を含み、大津と下関の未掲載・対応不明分は欠損です。外国人は青森・甲府・松江・鳥取では2012年7月の制度変更後、福井・下関では総数に含み、他市は未確認です。同名の町は行順で区別します。
     尼崎・千葉・広島・川崎・北九州・神戸・堺・札幌・仙台は市別統計と同じ時点（過去は主に年ごとの代表日、札幌は四半期等）の世帯総数と人口です。区名を付け、同名は行順で区別。外国人は尼崎・川崎で含み、千葉・広島・北九州では2012年7月の制度変更前は除外、札幌は同年8月以降含みます。堺は改正前不明、改正後含み、神戸・仙台は未確認です。神戸市「住民基本台帳に基づく人口（町丁目別・年齢別）」（https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/jinkou/juukijinkou.html）を加工して作成。
+    会津若松市・港区・長浜市・甲賀市・豊中市・久留米市・練馬区は最新配布ファイル内の各時点を収録。世帯数は各市区の世帯総数。豊中市・久留米市の人口は外国人を含み、他の市区の国籍・混合世帯の扱いは未確認です。甲賀市の2026年10月末は町別の世帯数合計が市計を158世帯下回ります。原表の町別値を補正せず収録します。港区は2026年1〜6月の赤坂七丁目と4〜10月の白金三丁目で男女の和を1〜2人上回る原表の人口計を採用。練馬区の2018年10〜12月は同日付に異なる総数があるため除きます。
     精華町は町勢要覧の地区別人口（CC BY 4.0）を加工。各年4月1日の住民基本台帳人口と世帯総数で、国籍・混合世帯の扱いは原表に記載がありません。神の園（ケアハウス）と自衛隊は北稲八間、神の園（特養）は南稲八妻に含まれます。桜が丘・光台・祝園西・精華台は丁目をまとめた地区です。
     横浜市はCC BY 4.0、毎月末の住民基本台帳人口です。町名には区名を付け、区計を除きます。秘匿と、どの町にも計上されない人口・世帯があるため町の合計と市・区計は一致しない場合があります。加古川市はCC BY、市の人口統計の各月1日と統計書の10月1日の住民基本台帳人口です。統計書は地区見出しと町丁を連結し、秘匿による欠損を残します。両市とも世帯数は原表の世帯数、国籍別の内訳はありません。
     勝浦市・栄町は千葉県オープンデータサイトのCC BY 4.0、三田市はCC BY 2.1 日本、延岡市はCC BY 4.0です。各表の人口総数と世帯数を使い、国籍別には分けません。勝浦市の1〜3世帯の町丁字と栄町の記号は欠損とし、勝浦市の既知値は総計を下回ります。栄町は統計さかえで基準日を確認した2023年4月1日版です。三田市の人口0の行政町で未記入の世帯数は欠損です。延岡市は地区計を除き旧町・町名・小区分を連結します。
@@ -10044,6 +10045,7 @@
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
     Aomori, Asahikawa, Fukui, Gifu, Kashiwa, Kofu, Matsue, Nara, Otsu, Shimonoseki, Suita and Tottori use the dates in their municipal series, mainly annual historical snapshots. Household totals include mixed households in Aomori since July 2012. Missing or unmatched counts remain null. Foreign residents are included in Aomori, Kofu, Matsue and Tottori after the July 2012 reform and in Fukui and Shimonoseki. Other cases are unconfirmed. Row order distinguishes repeated names.
     Amagasaki, Chiba, Hiroshima, Kawasaki, Kitakyushu, Kobe, Sakai, Sapporo and Sendai use household and population totals on the dates of their city series, mainly annual historical snapshots and quarterly data in Sapporo. Ward and row order distinguish names. Foreign residents are included in Amagasaki and Kawasaki, excluded before the July 2012 reform in Chiba, Hiroshima and Kitakyushu, included since August 2012 in Sapporo and after the reform in Sakai. Coverage is unconfirmed in Kobe, Sendai and earlier Sakai data. Adapted from Kobe City resident register statistics.
+    Aizuwakamatsu, Minato, Nagahama, Koka, Toyonaka, Kurume and Nerima include the dates in the latest file and report total households. Toyonaka and Kurume include foreign residents. Nationality and mixed household definitions elsewhere are unconfirmed. Koka’s October 2026 town figures are retained as published and sum to 158 fewer households than the city total. Minato retains totals exceeding the sum by sex by one or two in Akasaka 7 (January–June 2026) and Shirokane 3 (April–October 2026). Nerima omits October–December 2018 due to conflicting totals.
     Seika reports April 1 registered population and household totals by district (CC BY 4.0). Nationality and mixed household definitions are unspecified. 北稲八間 and 南稲八妻 include institutional residents. Some districts combine multiple chome.
     Yokohama (CC BY 4.0) reports month-end registered residents. Names include the ward. Suppression and residents or households outside the town breakdown can cause differences from ward totals. Kakogawa (CC BY) reports monthly registers on the first day and annual statistics on October 1. District headings are retained for annual tables. Both cities report household counts without a nationality breakdown.
     Katsuura and Sakae in Chiba and Nobeoka use CC BY 4.0. Sanda uses CC BY 2.1 Japan. The tables report population and household totals without a nationality split. Katsuura suppresses areas with one to three households, so known sums fall short of the city total. Sakae uses the April 1, 2023 edition. Dashes in Sakae and blank household counts in unpopulated areas of Sanda are null. Nobeoka retains former town names and subdivisions.
@@ -10191,6 +10193,7 @@
       page_url: https://data.data4citizen.jp/dataset/f9d4b788-bc80-405a-b588-5629538cf2ee
       license: CC BY（会津若松市オープンデータ）
       file_url: https://data.data4citizen.jp/dataset/f9d4b788-bc80-405a-b588-5629538cf2ee/resource/16366cd1-c32f-44bd-a597-a0c30764e3db/download/2026.csv
+      all_periods: true
       latest_period: true
       row_date: [year, month]
       fields: {area_name: town_name, population: total_count, households: family_count}
@@ -10215,6 +10218,19 @@
       page_url: https://opendata.city.minato.tokyo.jp/dataset/jinko-chochomokubetsu
       license: CC BY（港区オープンデータ）
       date_pattern: 'chomokubetsu_(?P<year>\d{4})\.csv$'
+      all_periods: true
+      # 原表の人口計が男女の和を上回る人数。
+      part_differences:
+        2026-01-01: {赤坂七丁目: 1}
+        2026-02-01: {赤坂七丁目: 1}
+        2026-03-01: {赤坂七丁目: 1}
+        2026-04-01: {赤坂七丁目: 1, 白金三丁目: 2}
+        2026-05-01: {赤坂七丁目: 1, 白金三丁目: 2}
+        2026-06-01: {赤坂七丁目: 1, 白金三丁目: 1}
+        2026-07-01: {白金三丁目: 1}
+        2026-08-01: {白金三丁目: 1}
+        2026-09-01: {白金三丁目: 1}
+        2026-10-01: {白金三丁目: 1}
       latest_period: true
       row_date: 年月日［西暦］
       fields: {area_name: 町丁目, population: 人口合計［人］, households: 世帯数}
@@ -10346,6 +10362,7 @@
       license: CC-BY-4.0
       file_url: https://data.bodik.jp/dataset/5a67c152-60f3-4208-89fd-972fde4568ad/resource/54c86d1f-c100-4902-b985-c7bf92514473/download/monthly_population.csv
       month_end: false
+      all_periods: true
       latest_period: true
       row_date: [西暦, 月]
       fields: {area_name: 町名（大字）, source_area_code: コード, population: 合計（人）, households: 世帯数}
@@ -10357,6 +10374,7 @@
       license: CC-BY-4.0
       file_url: https://data.bodik.jp/dataset/11e7c017-c8df-4121-9e5a-b68dfd6cd9d8/resource/7f8a434e-40b9-4f59-a95d-95878a842838/download/252093_jukijinkou_chiku.csv
       month_end: true
+      all_periods: true
       latest_period: true
       row_date: 西暦年月
       fields: {area_name: 大字名称, population: 人口計, households: 世帯数}
@@ -10390,6 +10408,7 @@
       page_url: https://data.bodik.jp/dataset/272035_jinkou_jumin
       license: CC-BY-4.0
       file_url: https://data.bodik.jp/dataset/888522d2-d856-40b4-b58a-9c32b95bfdb3/resource/07e19867-8715-4f76-aac1-0cb22ea8bc88/download/272035_setai_choumeibetu.csv
+      all_periods: true
       latest_period: true
       row_date: 基準日
       fields: {area_name: 町名（丁目）, source_area_code: ID, population: [人口_日本人_計, 人口_外国人_計], households: 世帯数_計}
@@ -10454,6 +10473,7 @@
       license: CC BY（BODIK）
       date_pattern: '令和(?P<year>\d+)年 町別人口及び世帯数'
       reiwa: true
+      all_periods: true
       latest_period: true
       row_date: 時点
       fields: {area_name: 町名, source_area_code: 町番号, population: [男（人）, 女（人）], households: 世帯数（世帯）}
@@ -10791,6 +10811,9 @@
       page_url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/tokei_kusei/chouchoubetu.html
       license: CC-BY-4.0
       file_url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/tokei_kusei/chouchoubetu.files/131202_chouchoubetu.csv
+      all_periods: true
+      # 同じ日付の異なる総数行が2組ある間は採用しない。
+      conflicting_dates: [2018-10-01, 2018-11-01, 2018-12-01]
       latest_period: true
       row_date: 調査年月
       fields: {area_name: 町丁目, population: '計[人]', households: '世帯数[世帯]'}
