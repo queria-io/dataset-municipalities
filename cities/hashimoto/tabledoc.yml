@@ -7,11 +7,15 @@ description:
   ja: |-
     和歌山県橋本市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：橋本市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
     橋本市が公開する[地番図（2026年1月1日時点）](https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/23617.html)（[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）を Queria が加工したものです。 同梱の地番属性表と筆界を市の筆IDで結び、大字・小字コード表から町字名を付け、平面直角座標第VI系の形状を経緯度に変換しました。 数字の本番と枝番で表される地番を収録し、同じ筆に付く異なる地番の対応は保持しています。 地番のない注記と所在符号付きの表記、町字コードを照合できない行、同じ筆の重複地番を除いています。 地番の概略配置を示す参考図です。山間部など図面のない地域があり、権利関係の確認や証明・申請には使用できません。
   en: |-
     Open data published by Hashimoto City, Wakayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Hashimoto City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 
