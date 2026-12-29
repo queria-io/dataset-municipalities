@@ -9091,6 +9091,7 @@
     https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html: >-
       Queria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names.
   sources:
+    - {"lg_code": "220001", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/10250.html", "url": "https://opendata.pref.shizuoka.jp/fs/1/0/3/9/6/6/_/07lan.csv", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "fukuroi-ods-tky2jgd.par"}
     - {"lg_code": "422096", "title": "公衆無線LANアクセスポイント", "page_url": "https://data.bodik.jp/dataset/422096_public_wireless_lan", "url": "https://data.bodik.jp/ja/dataset/2cb6fd0d-e60c-4dfa-92a5-a2bf82e81a4b/resource/9d6fbf70-0f4d-4150-b233-6339873fdc2e/download/422096_public_wireless_lan.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "tsushima-ods-tky2jgd.par"}
     - {"lg_code": "173843", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2108.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
     - {"lg_code": "232033", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/232033_poblic_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
@@ -10017,6 +10018,7 @@
     都道府県名: 所在地_都道府県
   aliases: {市区町村コード: 全国地方公共団体コード}
   sources:
+    - {"lg_code": "220001", "title": "消防水利施設一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/10249.html", "url": "https://opendata.pref.shizuoka.jp/fs/8/5/4/5/9/7/_/20260228_________.CSV", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "fukuroi-ods-tky2jgd.par"}
     - {"lg_code": "422096", "title": "消防水利施設一覧", "page_url": "https://data.bodik.jp/dataset/422096_fire_hydrant", "url": "https://data.bodik.jp/ja/dataset/c03db8c1-f689-4d1b-a9a3-e6c24ee7b423/resource/f1040675-35e7-4495-9f7c-aaef07b59e1e/download/422096_fire_hydrant.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "tsushima-ods-tky2jgd.par"}
     - {"lg_code": "112160", "title": "【羽生市】消防水利施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2779", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7777", "format": "CSV", "license": "pdl", "tky2jgd_parameters": "hanyu-ods-tky2jgd.par"}
     - {"lg_code": "292095", "title": "消防水利施設一覧（自治体標準オープンデータセット）", "page_url": "https://data.bodik.jp/dataset/292095_smartcity_ikoma_20261450", "url": "https://data.bodik.jp/ja/dataset/8568fb51-b3a9-45c8-a4bf-a3cc09423721/resource/f8827a8d-015e-4f26-b023-cdcaf0e07751/download/292095_fire_hydrant.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "ikoma-ods-tky2jgd.par"}
