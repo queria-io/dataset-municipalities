@@ -10117,6 +10117,7 @@
     このデータベースは以下の著作物を改変して利用しています。[住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html)、米沢市、[クリエイティブ・コモンズ・ライセンス 表示4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。各年10月1日の地区計を抜き出し、列名を統一しました。2026年から地域構成が一部変わりました。国籍と混合世帯の扱いは原表に記載がありません。
     西尾市の公称町別人口・世帯集計表（CC BY 4.0）を加工し、各年4月と10月に外国人を含む全体欄を使います。外字2件は同一町コードの別の版に合わせました。混合世帯の扱いは未確認です。
     御前崎市の行政区別人口統計（CC BY）は月末の日本人のみです。外国人は市計だけのため含めません。2017年4月は男性の地区合計と市計に89人の差があり、各地区の男女合計に一致する人口を使います。混合世帯の扱いは未確認です。
+    須坂市の自治会別人口（CC BY 4.0）は各年4月1日の人口と世帯数の2表を結合し、世帯平均表で照合しました。準世帯を別掲し、国籍と混合世帯の扱いは未確認です。2019年の北横町は公表平均2.04と割り算の結果が異なり、個別表とも一致する504人・246世帯を採用しました。
   source_note_en: >-
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
@@ -10147,6 +10148,7 @@
     This database adapts [住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html) by Yonezawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted district totals as of October 1 each year and standardized column names. District composition changed in part in 2026. The source does not specify nationality coverage or how it counts mixed households.
     We adapted Nishio’s population and household tables by town (CC BY 4.0), using totals including foreign residents each April and October. Two nonstandard characters follow other editions with the same town codes. Treatment of mixed households is unconfirmed.
     Omaezaki reports Japanese residents only at month-end (CC BY). Foreign residents are reported only for the city. In April 2017 the male district counts differ from the city figure by 89. We use district populations that reconcile to the sum of both sexes. Treatment of mixed households is unspecified.
+    Suzaka (CC BY 4.0) reports April 1 counts by community association, including a separate 準世帯 category. Population and household tables were joined and checked against mean household size. Nationality and mixed household definitions are unconfirmed. The 2019 counts for 北横町 (504 residents, 246 households) match the annual report despite a discrepancy with the published average of 2.04.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -12327,6 +12329,21 @@
       fields: {area_name: 行政区, households: 世帯数, population: 人口}
       population_parts: [男, 女]
       total_row: 御前崎市計
+    - lg_code: '202070'
+      title: 須坂市 自治会別人口（各年4月1日、準世帯を別掲）
+      page_url: https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html
+      license: CC-BY-4.0
+      format: XLS
+      file_link: '/suzakacity_gyoseiku_population_total\.xls$'
+      annual_district_files:
+        - '/suzakacity_gyoseiku_population_household\.xls$'
+        - '/suzakacity_gyoseiku_number_of_people_per_household\.xls$'
+      month: 4
+      all_periods: true
+      row_date: 基準日
+      # 2019年の個別表でも504人246世帯。平均欄からの逆算はしない。
+      average_exceptions: {2019-04-01: {北横町: [504, 246, '2.04']}}
+      fields: {area_name: 地区, population: 人口, households: 世帯数}
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
