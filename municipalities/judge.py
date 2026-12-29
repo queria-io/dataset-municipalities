@@ -15,6 +15,9 @@ from municipalities import ownership, shacl
 TOTAL_NAMES = re.compile(r"^(市|町|村|区)?(合計|総計|総数|計|小計|全体)$|^全(市|町|村|区)$")
 # The masks of the sample rows the definitions come with (○○公民館)
 MASK = re.compile(r"[○〇]{2}")
+# Template guidance rows placed below headers in Digital Agency standard formats
+DESCRIPTION_CELL = re.compile(r"[をに]記載(?:[。.)）]|$)")
+EXAMPLE_ADDRESS_COLUMNS = ("所在地_連結表記", "連結表記", "学校所在地_市区町村名", "教育機関_学校所在地_市区町村")
 NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
 GROUPED_NUMBER = re.compile(r"-?\d{1,3}(?:,\d{3})+(?:\.\d+)?")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -394,6 +397,16 @@ def _swapped(lat: str, lng: str) -> bool:
     return _in_japan_bounds(lng, lat)
 
 
+def _is_example_row(record: dict[str, str], row_name: str) -> bool:
+    """Return True if a row is a masked sample row or a template description row."""
+    name = normalize(record.get(row_name, ""))
+    if MASK.match(name) and any(MASK.search(record.get(col, "")) for col in EXAMPLE_ADDRESS_COLUMNS):
+        return True
+    if DESCRIPTION_CELL.search(name):
+        return sum(bool(DESCRIPTION_CELL.search(normalize(value))) for value in record.values()) >= 2
+    return False
+
+
 def _continue_names(records: list[dict], row_name: str) -> set[tuple]:
     """Fill an empty name from the row above it. Returns the filled rows."""
     filled = set()
@@ -417,8 +430,7 @@ def _select(item, records, header, body, found, present, issues):
         totals.update(i for i, raw in enumerate(body)
                       if all(j < len(raw) and raw[j].strip() == v for j, v in conditions))
     # Both the name and the address: a real name alone may be masked (○○家住宅)
-    examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
-                and MASK.search(r.get("所在地_連結表記", ""))]
+    examples = [r for r in records if _is_example_row(r, row_name)]
     indices = [i for i, r in enumerate(records) if i not in totals and r not in examples]
     # Page headings can differ outside the required columns. Count them and
     # section/continuation rows before identical records are collapsed.
