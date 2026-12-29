@@ -425,7 +425,7 @@ def test_ward_archive_checks_summary_and_discards_totals():
                                      "2026/2/28,141011,鶴見区,5,12,5,7\n").encode())
             z.writestr("ward.csv", (prefix + "町名," + counts + ",\n"
                                    f"2026/2/28,141011,鶴見区,－,5,{population},5,7,\n"
-                                   "2026/2/28,141011,鶴見区,東,X,X,X,X,\n").encode())
+                                   "2026/2/28,141011,鶴見区,東,X,X,X,X,\n\x1a,,,,,,,,\n").encode())
         return data.getvalue()
 
     assert town_population.ward_archive(archive(), "141003", 1)[1:] == [
