@@ -125,6 +125,9 @@ def _alternatives(item: dict, aliases: dict[str, str], targets: dict[str, str], 
                         del found[name]
             continue
         a, b = headings[found[left]], headings[found[right]]
+        if (left == "緯度" and [header[found[left]], header[found[right]]] == item.get("coordinate_headers")
+                and headings.count(a) == headings.count(b) == 1):
+            continue
         if _same_pair(pair, a, b):
             continue
         # A source can explicitly map a numeric column heading to a coordinate.

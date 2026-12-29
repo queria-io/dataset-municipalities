@@ -436,6 +436,10 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
+    if pair := entry.get("coordinate_headers"):
+        if len(pair) != 2 or [aliases.get(h) for h in pair] != ["緯度", "経度"]:
+            raise ValueError("Expected explicit latitude and longitude aliases")
+        item = item | {"coordinate_headers": pair}
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
     if entry.get("continued_names"):
