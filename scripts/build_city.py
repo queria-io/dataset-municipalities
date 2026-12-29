@@ -504,9 +504,6 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             parts.append((url, judge_rows(item, aliases, read.read(data, source.format).rows,
                                           m["lg_code"], source.modified, today, layout=layout)))
         result = combine_files(parts)
-    if parameters := entry.get("tky2jgd_parameters"):
-        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
-        result = judge.Result(result.issues + issues, result.header, converted)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
     if "empty_row_metadata" in entry and not result.rows:
@@ -517,7 +514,13 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
+    # Derive identifiers from the source coordinates before changing their datum.
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
+                                                 item["row_name"], entry.get("tky2jgd_unconverted", ()),
+                                                 entry.get("tky2jgd_only", ()))
+        result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 
 
