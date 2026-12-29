@@ -15,7 +15,7 @@ with age as (
 
 ward as (
     select as_of_date, city_code, population_total, population_male, population_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type = '区'
 )
 

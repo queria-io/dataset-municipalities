@@ -1,6 +1,8 @@
--- 札幌市の町名・条丁目別の世帯数と人口（住民基本台帳人口・毎年1・4・7・10月1日。1行 = 時点 × 原典の1行）
+{{ config(alias='town_population') }}
+
+-- 広島市の町丁目別の世帯数と人口（住民基本台帳。1行 = 時点 × 区の合計または町丁目の1行）
 select
-    year(as_of_date) as year,
+    year,
     as_of_date,
     row_order,
     city_code,
@@ -12,5 +14,5 @@ select
     population_male,
     population_female,
     source_url
-from {{ ref('stg_town_population') }}
+from {{ ref('stg_stats_town_population') }}
 order by as_of_date, row_order

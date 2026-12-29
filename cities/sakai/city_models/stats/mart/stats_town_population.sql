@@ -1,4 +1,6 @@
--- 神戸市の町丁目別の世帯数と人口（住民基本台帳・各年12月末。1行 = 時点 × 原典の1行）
+{{ config(alias='town_population') }}
+
+-- 堺市の町丁別の世帯数と人口（住民基本台帳。1行 = 時点 × 区の合計または町丁・丁目の1行）
 select
     year,
     as_of_date,
@@ -12,5 +14,5 @@ select
     population_male,
     population_female,
     source_url
-from {{ ref('stg_town_population') }}
+from {{ ref('stg_stats_town_population') }}
 order by as_of_date, row_order

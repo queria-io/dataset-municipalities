@@ -21,4 +21,4 @@ select
     {{ stats_integer('population_male') }} as population_male,
     {{ stats_integer('population_female') }} as population_female,
     source_url
-from {{ ref('raw_town_population') }}
+from {{ ref('raw_stats_town_population') }}

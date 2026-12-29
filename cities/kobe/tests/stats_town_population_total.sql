@@ -22,7 +22,7 @@ with by_ward as (
         sum(population_female) filter (where row_type = '町丁目') as town_female,
         sum(population_female) filter (where row_type in ('本区', '支所・出張所')) as unit_female,
         count(*) filter (where row_type = '本区') as unit_rows
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type <> '市'
     group by as_of_date, city_code
 ),
@@ -66,7 +66,7 @@ city as (
         sum(population_male) filter (where row_type = '区') as ward_male,
         sum(population_female) filter (where row_type = '市') as city_female,
         sum(population_female) filter (where row_type = '区') as ward_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date
 )
 

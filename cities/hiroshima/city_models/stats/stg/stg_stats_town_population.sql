@@ -1,5 +1,5 @@
-{# 町丁別の世帯数と人口のステージング。世帯数・人口を INTEGER に型変換する（原典の '-'・X（秘匿）と空欄は NULL）。
-   区の合計の行は町丁の名前が空なので NULL。 #}
+{# 町丁目別の世帯数と人口のステージング。世帯数・人口を INTEGER に型変換する（原典の x（秘匿）と空欄は NULL）。
+   区の合計の行は町丁目の名前が空なので NULL。 #}
 
 select
     cast(year as integer) as year,
@@ -14,4 +14,4 @@ select
     {{ stats_integer('population_male') }} as population_male,
     {{ stats_integer('population_female') }} as population_female,
     source_url
-from {{ ref('raw_town_population') }}
+from {{ ref('raw_stats_town_population') }}

@@ -9,7 +9,7 @@ with ordered as (
         *,
         last_value(case when row_type = '町丁目' then row_order end ignore nulls)
             over (partition by as_of_date, city_code order by row_order rows between unbounded preceding and current row) as parent_order
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type <> '区'
 ),
 

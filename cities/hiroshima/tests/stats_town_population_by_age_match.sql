@@ -19,13 +19,13 @@ with age as (
 
 town as (
     select as_of_date, city_code, street_address, population_total, population_male, population_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type = '町丁目'
         and as_of_date in (select as_of_date from {{ ref('town_population_by_age') }})
 ),
 
 shared_age as (
-    select * from age where as_of_date in (select as_of_date from {{ ref('town_population') }})
+    select * from age where as_of_date in (select as_of_date from {{ ref('stats_town_population') }})
 )
 
 select

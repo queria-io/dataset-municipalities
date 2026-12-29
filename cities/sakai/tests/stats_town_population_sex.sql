@@ -2,7 +2,7 @@
    列の取り違えや、行の読み違えがあると落ちる。 #}
 
 select as_of_date, row_order, row_type, street_address, population_total, population_male, population_female
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 where population_total is not null
     and population_male is not null
     and population_female is not null
