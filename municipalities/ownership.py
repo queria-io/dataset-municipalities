@@ -128,6 +128,8 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
         ids = without_sample(code_candidates(first(identifiers)))
         if ids == {code}:
             return True
+        # Five digits that also spell another municipality's code prove neither of them
+        ambiguous = len(ids) > 1 and code in ids
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
@@ -138,11 +140,14 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return False
         if len(names) == 1:
             return True
-        if ids:
+        if ids and not ambiguous:
             return False
         if names:
             return None
         places = _municipalities(name_codes(first(locations), pref) or code_candidates(first(location_ids)))
+        if ambiguous:
+            # The place chooses between the candidates. A facility elsewhere may still be managed by either.
+            places = places & ids or {c for c in ids if pref and _index()[1][c] == judge.normalize(pref)}
         if places and code not in places:
             return False
         # A town name that other prefectures also have does not say whose row it is
