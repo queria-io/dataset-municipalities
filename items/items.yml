@@ -10021,6 +10021,7 @@
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
+    勝浦市・栄町は千葉県オープンデータサイトのCC BY 4.0、三田市はCC BY 2.1 日本、延岡市はCC BY 4.0です。各表の人口総数と世帯数を使い、国籍別には分けません。勝浦市の1〜3世帯の町丁字と栄町の記号は欠損とし、勝浦市の既知値は総計を下回ります。栄町は統計さかえで基準日を確認した2023年4月1日版です。三田市の人口0の行政町で未記入の世帯数は欠損です。延岡市は地区計を除き旧町・町名・小区分を連結します。
     沼津市・焼津市は静岡県オープンデータのCC BYです。原表の人口総数と世帯数を使用し、国籍で分けません。沼津市は町字内の区分を残し、本蛇松のダッシュは欠損とします。焼津市は同一地域コードで秘匿行と数値行が重複する2025年4月を除き、合算の備考を添え、秘匿値は欠損とします。2025年7月末から一部区域が変わります。
     都城市・日向市はCC BY 4.0です。都城市は各年1月1日の住民基本台帳人口と世帯数で、旧4町の町名に見出しを付けます。日向市は統計書の町丁区別人口と世帯数で、地区名と区名を「／」で区切り、合算の注記を残し、秘匿値は欠損とします。いずれも国籍の内訳はありません。
     横須賀市はCC BY 4.0、各年10月1日の統計書の人口計・世帯数で国籍別の内訳はありません。佐原2丁目は秘匿、町名は原表の表記です。福岡市はCC BY、各月末の日本人住民の公称町別登録人口と世帯数で、同名の町は町コードを付けて区別します。
@@ -10037,6 +10038,7 @@
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
     The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
+    Katsuura and Sakae in Chiba and Nobeoka use CC BY 4.0. Sanda uses CC BY 2.1 Japan. The tables report population and household totals without a nationality split. Katsuura suppresses areas with one to three households, so known sums fall short of the city total. Sakae uses the April 1, 2023 edition. Dashes in Sakae and blank household counts in unpopulated areas of Sanda are null. Nobeoka retains former town names and subdivisions.
     Numazu and Yaizu report totals without nationality breakdowns under CC BY via Shizuoka Prefecture. Dashes in Numazu and suppressed counts in Yaizu remain null. Yaizu retains aggregation notes and omits April 2025 because suppressed and numeric rows share codes. Some boundaries changed in July 2025.
     Miyakonojo and Hyuga use CC BY 4.0. Miyakonojo reports registered residents and households on January 1. Hyuga retains district names and aggregation notes. Suppressed values are null. Neither table separates nationalities.
     Yokosuka (CC BY 4.0) reports October 1 counts without a nationality split. Sahara 2-chome is suppressed. Fukuoka (CC BY) reports month-end Japanese residents and household counts. Town codes distinguish duplicate names.
@@ -11641,6 +11643,74 @@
       fields: {area_name: 地域名, source_area_code: 地域コード, area_note: 備考, population: 総人口, households: 世帯数}
       population_parts: [男性, 女性]
       masked_counts: [X]
+    - lg_code: '122181'
+      title: 勝浦市 町丁・地区別人口と世帯数
+      page_url: https://www.city.katsuura.lg.jp/page/1520.html
+      license: CC-BY-4.0
+      file_link: /6976\.xlsx$
+      format: XLSX
+      date_from_body: true
+      reiwa: true
+      body_date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在
+      horizontal_header: [町丁字名, 世帯, 人口総数, 男, 女]
+      masked_counts: [X]
+      masked_household_limit: 3
+      fields: {area_name: 町丁字名, population: 人口総数, households: 世帯}
+      population_parts: [男, 女]
+      total_row: 合計
+    - lg_code: '123293'
+      title: 栄町 町丁・地区別人口と世帯数
+      page_url: https://www.town.sakae.chiba.jp/opendata.php?code=142&mode=detail
+      license: CC-BY-4.0
+      file_url: https://www.town.sakae.chiba.jp/opendata_download.php?code=152
+      file_date: 2023-04-01
+      dated_sha256: e7e79ef93f71c6027368d698149654ff14e09ed4796b5980713ad494da7270fa
+      fields: {area_name: 地区名, population: 総数, households: 世帯数}
+      population_parts: [男, 女]
+      total_row: 総数
+      masked_counts: ['-']
+    - lg_code: '282197'
+      title: 三田市 町丁・地区別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/282197_gyoseichobetujinkou_r4
+      license: CC-BY-2.1-JP
+      portal: https://data.bodik.jp
+      organization: '282197'
+      only_package: true
+      keyword: 人口
+      catalog_licenses: [cc-by-21]
+      year_month_prefix: true
+      date_from_url: true
+      date_pattern: /(?P<year>20\d{2})(?P<month>\d{2})gyouseichou\.xls$
+      month_end: true
+      history: true
+      body_date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月末
+      body_reiwa: true
+      resource_formats: [XLS]
+      format: XLS
+      fields: {area_name: 行政町, population: 合計, households: 世帯数}
+      population_parts: [男, 女]
+      total_row: 総合計
+      skip_rows: .+合計
+      empty_households_at_zero: true
+    - lg_code: '452033'
+      title: 延岡市 町丁・地区別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/452033_tyoutyoubetujinkou
+      license: CC-BY-4.0
+      file_url: https://data.bodik.jp/dataset/c4f95b24-4299-4d66-bb88-74afbf086bfe/resource/b154be04-c803-46a5-b6b4-87565f42e1d9/download/-hp.xls
+      format: XLS
+      date_from_body: true
+      reiwa: true
+      body_date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在
+      header_rows: 3
+      fields: {area_name: [0, 2], population: 7, households: 9}
+      population_parts: [3, 5]
+      fill_names: true
+      total_row: 延岡市
+      blank_rows: true
+      skip_rows: .*地区
+      sections: [北   方   町, 北　浦　町, 北　川　町]
+      squash_spaces: true
+      empty_households_at_zero: true
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
