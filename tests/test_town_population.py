@@ -328,3 +328,43 @@ def test_town_blocks_reset_town_between_blocks():
     sheet["G7"] = ""
     with pytest.raises(ValueError, match="chome"):
         parse()
+
+
+def test_suppression_is_null_and_unexpected_tokens_fail(monkeypatch):
+    from scripts.build_city import load_items
+    item = next(i for i in load_items() if i["id"] == "town_population")
+    entry = dict(lg_code="012025", file_url="a", title="地区", page_url="p", license="CC BY",
+                 fields=dict(area_name="町", population="人数", households="世帯"),
+                 masked_counts=["x"], masked_household_limit=2, total_row="合計")
+    data = "町,人数,世帯\n東,10,5\n西,x,x\n合計,13,7\n"
+    def parse(text):
+        monkeypatch.setattr(town_population.site, "get_bytes", lambda *args, **kw: text.encode())
+        return town_population.build(entry, item, date(2026, 1, 1))[1].rows
+    assert parse(data)[1]["population"] is None
+    assert parse(data)[1]["households"] is None
+    with pytest.raises(ValueError, match="published total"):
+        parse(data.replace("13,7", "14,8"))
+    with pytest.raises(ValueError, match="Unexpected missing"):
+        parse(data.replace("x,x", "x,?"))
+
+
+def test_pivot_keeps_dates_apart_and_rejects_duplicate_measures():
+    header = ["年次", "地区", "種別", "値"]
+    rows = [header, ["2024", "東", "人口", "3"], ["2025", "東", "世帯", "1"]]
+    assert town_population.pivot_counts(rows, header)[1:] == [["2024", "東", "3", ""], ["2025", "東", "", "1"]]
+    with pytest.raises(ValueError, match="repeated"):
+        town_population.pivot_counts(rows + rows[1:], header)
+
+
+def test_resource_title_matches_by_id(monkeypatch):
+    root = "https://example.jp/dataset/a/resource/"
+    monkeypatch.setattr(town_population, "page_links", lambda _: [
+        (root + "a", "2024年"), (root + "b", "2025年"), (root + "b/download/old.csv", "CSV")])
+    e = dict(page_url=root, resource_titles=True, title="人口", date_from_title=True,
+             date_pattern=r"(?P<year>\d+)年", license="CC BY")
+    assert town_population.website_snapshots(e)[0].reference_date == date(2025, 1, 1)
+
+
+def test_tab_separated_release_preserves_quoted_header():
+    raw = '町名\t"総数\n人"\n東\t1\n'.encode()
+    assert town_population.read_rows({"allow_tsv": True}, raw) == [["町名", "総数\n人"], ["東", "1"]]

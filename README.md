@@ -472,6 +472,8 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 通常は配布元の基準日が最新の表を選びます。`sources` に `history: true` を指定した配布元では、一覧のリンクをたどって過去の各基準日も収録します。`history_start` は読み始める日、`only_package: true` はカタログの対象を `page_url` のデータセットに限定する指定です。年別ファイルに複数月がある場合は `latest_period: true` と `row_date` を併用して各月を読みます。同じ基準日の別ファイルは更新日が新しいものを選び、更新日も同じで区別できない場合や、複数ファイルの収録期間が重なる場合は処理を止めます。
 
+秘匿記号は配布元ごとに `masked_counts` で指定します。該当する人口・世帯数は NULL です。公表されている地区の値を合計しても、秘匿分だけ全体の総数を下回る場合があります。町名に添えた合算先の注記は `fields.area_note` の列から読みます。年次の表に過去分も含まれる場合、`cumulative_file: true` は最新のファイルの各時点を採用します。
+
 集計時は自治体ごとに `reference_date` を指定してください。地区名と地区コードは原表の区分です。出典URLと利用条件は `source_url` と `source_license` に収録します。
 
 ## CSV の欄内の改行（2026-12-27 修正）

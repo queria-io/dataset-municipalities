@@ -73,7 +73,14 @@ def listing_pages(entry: dict) -> list[str]:
 def website_snapshots(entry: dict) -> list[Snapshot]:
     snapshots = []
     for page in listing_pages(entry):
-        for url, title in page_links(page):
+        links = page_links(page)
+        if entry.get("resource_titles"):
+            titles = {urlsplit(u).path.rsplit("/", 1)[-1]: t for u, t in links
+                      if re.search(r"/resource/[^/]+$", urlsplit(u).path) and re.search(entry["date_pattern"], t)}
+            links = [(u, titles[m[1]]) for u, _ in links
+                     if (m := re.search(r"/resource/([^/]+)/download/.*[.]csv$", urlsplit(u).path, re.I))
+                     and m[1] in titles]
+        for url, title in links:
             if "file_link" in entry and re.search(entry["file_link"], urlsplit(url).path):
                 snapshots.append(Snapshot(date.min, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
@@ -158,11 +165,32 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "sheets" in entry:
         return sheet_rows(entry, data)
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
+    if entry.get("allow_tsv") and rows and len(rows[0]) == 1 and "\t" in rows[0][0]:
+        rows = read.read(data, "CSV", delimiter="\t").rows
+    if "pivot_counts" in entry:
+        return pivot_counts(rows, entry["pivot_counts"])
     if "transposed" in entry:
         return latest_rows_as_columns(entry, rows)
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def pivot_counts(rows: list[list[str]], header: list[str]) -> list[list[str]]:
+    """One row per (date, area), without combining duplicate measures."""
+    if not rows or rows[0] != header:
+        raise ValueError("Unexpected population measures header")
+    values = {}
+    measures = []
+    for day, area, measure, value in rows[1:]:
+        group = values.setdefault((day, area), {})
+        if not measure or measure in group:
+            raise ValueError(f"Missing or repeated population measure: {day} {area} {measure}")
+        group[measure] = value
+        if measure not in measures:
+            measures.append(measure)
+    return [[*header[:2], *measures], *[[*key, *(data.get(m, "") for m in measures)]
+                                        for key, data in values.items()]]
 
 
 def town_blocks(entry: dict, data: bytes) -> list[list[str]]:
@@ -388,6 +416,8 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
                     continue
                 raise ValueError(f"Unreadable area name {name}: {snapshot.source.url}")
             name, area_code = match["name"], match.groupdict().get("code") or area_code
+        if "area_note" in index and (note := row[index["area_note"][0]].strip()):
+            name += f"（{note}）"
         key_name = judge.normalize(name)
         if entry.get("blank_rows") and not any(row[i].strip() for key in ("population", "households") for i in index[key]):
             continue
@@ -405,7 +435,12 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
             if not any(counts):
                 continue
             raise ValueError(f"Population CSV row has no area name: {snapshot.source.url}")
-        if not all(counts):
+        if not all(counts) and entry.get("masked_counts"):
+            # Only explicit suppression marks can become NULL. Typos and blank cells still fail.
+            for value, key in zip(counts, ("population", "households")):
+                if not value and not all(judge.normalize(row[i]) in entry["masked_counts"] for i in index[key]):
+                    raise ValueError(f"Unexpected missing count for {name}: {snapshot.source.url}")
+        elif not all(counts):
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
         part_counts = count_text(row, parts, entry) if parts else ""
         if parts and part_counts != counts[0]:
@@ -440,7 +475,13 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes) -> list[list[str
         raise ValueError(f"Population CSV has no district rows: {snapshot.source.url}")
     if "total_row" not in entry:
         return [header, *details]
-    sums = [sum(int(row[column]) for row in details) for column in (4, 5)]
+    sums = [sum(int(row[column]) for row in details if row[column]) for column in (4, 5)]
+    if limit := entry.get("masked_household_limit"):
+        masked = [row for row in details if not row[4] or not row[5]]
+        if masked and all(not row[4] and not row[5] for row in masked) and len(totals) == 1:
+            people, households = (int(v) - n for v, n in zip(totals[0], sums))
+            if len(masked) <= households <= limit * len(masked) and people >= households:
+                return [header, *details]
     # A file split into pages repeats the same total on several pages.
     if {tuple(total) for total in totals} != {tuple(str(value) for value in sums)}:
         raise ValueError(f"District counts do not reconcile to the published total: {snapshot.source.url}")
@@ -475,6 +516,8 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
     issues = []
     seen = set()
     newest = None
+    if entry.get("cumulative_file") and by_date:
+        by_date = {max(by_date): by_date[max(by_date)]}
     for day, versions in sorted(by_date.items()):
         selected = select_snapshot(entry, versions, today)
         source = selected.source
@@ -522,4 +565,9 @@ def normalize_snapshot(entry: dict, item: dict, selected: Snapshot, data: bytes,
     result = judge.judge(item, item["columns"], {}, rows, entry["lg_code"], selected.source.modified, today)
     if len(result.rows) != len(rows) - 1:
         raise ValueError(f"Population validation did not retain every row: {selected.source.url}")
+    if entry.get("masked_counts"):
+        for row in result.rows:
+            for key in ("population", "households"):
+                if row[key] == "":
+                    row[key] = None
     return result
