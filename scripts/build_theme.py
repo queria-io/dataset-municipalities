@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import national_keys, private_home, published, registry  # noqa: E402
+from municipalities import national_keys, private_home, private_owner, published, registry  # noqa: E402
 
 BUILD = Path("build")
 PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
@@ -74,7 +74,16 @@ def copy_city(con: duckdb.DuckDBPyConnection, dataset: str, tables: tuple[str, .
             ).fetchall()]
             for table in present:
                 path = literal(str(folder / f"{dataset}__{table}.parquet"))
-                con.execute(f"COPY (SELECT * FROM {published_name}.ods.{table}) TO {path} (FORMAT parquet)")
+                source = f"{published_name}.ods.{table}"
+                query = f"SELECT * FROM {source}"
+                if table == private_owner.ITEM:
+                    # Keep names out of the intermediate files too, including older city tables.
+                    names = {name for name, *_ in con.execute(f"DESCRIBE {source}").fetchall()}
+                    query = published.select_with_renames(source, names, {"直した箇所": "corrections"})
+                    if "直した箇所" in names:
+                        names.add("corrections")
+                    query = private_owner.hide_sql(con, query, list(names))
+                con.execute(f"COPY ({query}) TO {path} (FORMAT parquet)")
             break
         except duckdb.HTTPException as e:
             if attempt == ATTEMPTS or "ETag" not in str(e):

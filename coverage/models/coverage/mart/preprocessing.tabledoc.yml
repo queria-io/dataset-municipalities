@@ -9,14 +9,14 @@ description:
     - kind が setting: 配布先ごとに指定した読み方。code の意味と必要になった理由は observation_codes にあります
     - kind が correction: 行の値や見出しの補正。code は labels のラベルです
 
-    rows は補正後のテーブルで該当する行数で、除外した行は含みません。setting と、個人の氏名を置き換えた補正（private_home）では空です。
+    rows は補正後のテーブルで該当する行数で、除外した行は含みません。setting と、個人の氏名を置き換えた補正（private_home、private_owner）では空です。
   en: |-
     The preprocessing each file needed to become a table. Each row is one kind of preprocessing in one check.
 
     - setting: how to read the file, specified for its source. The meaning of code and why it was needed are in observation_codes
     - correction: corrections to values or headings. code is a label in labels
 
-    rows is the number of affected rows in the corrected table, without the rows removed. It is empty for settings and for replacing personal names (private_home).
+    rows is the number of affected rows in the corrected table, without the rows removed. It is empty for settings and for replacing personal names (private_home and private_owner).
 columns:
   - name: check_id
     title: 確認の ID

@@ -1,0 +1,56 @@
+import duckdb
+import pytest
+
+from municipalities import national_keys, private_owner as owner
+
+
+@pytest.mark.parametrize("source,expected", [
+    *((name, "個人") for name in ("見本太郎", "見本　太郎", "見本氏", "見本家", "見本太郎（号○○）",
+                               "保持者:見本太郎", "見本太郎、○○次郎", "○村　太郎", "見本寺田太郎")),
+    ("見本市・見本太郎", "見本市・個人"),
+    ("見本保存会（代表　見本太郎）", "見本保存会（代表　個人）"),
+    ("見本神社　宮司　見本太郎", "見本神社　宮司　個人"),
+    ("見本太郎　ほか2名", "個人　ほか2名"),
+    ("見本氏保存会\n見本太郎・見本家保存会", "見本氏保存会\n個人・見本家保存会"),
+    ("見本寺、株式会社見本", "見本寺、株式会社見本"),
+    ("見本市　見本太郎", "見本市　個人"),
+    ("見本寺住職見本太郎", "見本寺住職個人"),
+    ("見本太郎（○○）", "個人"),
+    ("（株）見本・見本氏", "（株）見本・個人"),
+    ("見本氏保存会（会長　見本次郎）", "見本氏保存会（会長　個人）"),
+    ("見本町1-2-3　宗教法人　見本寺", "見本町1-2-3　宗教法人　見本寺"),
+    ("見本太郎（別名（○○））", "個人"),
+    ("見本家及び見本神社", "個人及び見本神社"),
+    ("見本太郎　見本次郎、○○氏", "個人"),
+    ("見本太郎（芸名：○○）", "個人"),
+    ("個人", "個人"), ("", ""),
+])
+def test_owner(source, expected):
+    assert owner.mask(source) == expected
+    assert owner.mask(expected) == expected
+
+
+def test_city_and_older_tables():
+    row = {"所有者等": "見本太郎", "備考": "見本太郎", "_fixes": ["empty_code"]}
+    assert owner.hide("aed", row) is row
+    masked = owner.hide(owner.ITEM, row)
+    assert masked == row | {"所有者等": "個人", "_fixes": ["empty_code", "private_owner"]}
+    assert owner.hide(owner.ITEM, masked) == masked
+    with duckdb.connect() as con:
+        sql = """SELECT '見本太郎' AS 所有者等, '見本太郎' AS 備考, ['empty_code'] AS corrections"""
+        for _ in range(2):
+            sql = owner.hide_sql(con, sql, ["所有者等", "備考", "corrections"])
+            assert con.execute(sql).fetchall() == [("個人", "見本太郎", masked["_fixes"])]
+
+
+def test_collision_does_not_depend_on_owner():
+    item = {"id": "cultural_property", "ods_no": 2, "row_name": "名称",
+            "columns": [{"name": "名称"}, {"name": "所有者等"}]}
+
+    def keys(value):
+        rows = [{"名称": "見本", "所有者等": value} for _ in range(2)]
+        national_keys.assign(item, "000000", rows)
+        return {row["national_key"] for row in rows}
+
+    assert len(keys("個人")) == 2
+    assert keys("見本太郎") == keys("個人")

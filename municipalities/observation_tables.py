@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from municipalities import private_home
+from municipalities import operation_signals, private_home
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = "https://codeload.github.com/queria-io/dataset-municipalities/tar.gz/refs/heads/municipal-observations"
@@ -35,7 +35,7 @@ COMPARISONS = {"id_comparison", "operations_comparison"}
 IDS = {"idCompared": "ids_compared", "idChanged": "ids_changed", "idFormatOnly": "ids_format_only",
        "idRenumbered": "ids_renumbered", "idUnresolved": "ids_unresolved"}
 # Whether personal names were replaced. It is preprocessing, recorded without the number of rows.
-HOME = "OP-04"
+PRIVACY = "OP-04"
 
 SCHEMAS = {
     "observations": {
@@ -142,6 +142,7 @@ def tables(group: list[dict]) -> dict[str, list[dict]]:
         if row is final or row["state"] in COMPARISONS:
             for code, count in row.get("operations", {}).items():
                 operations[code] = max(operations.get(code, 0), count)
+    privacy = operation_signals.PRIVACY_LABELS.get(base["item"], private_home.LABEL)
     observation = key | {
         "run_id": base["run_id"], "attempt": base["attempt"], "revision": base["revision"],
         "observed_at": base["at"], "elapsed_ms": base["elapsed_ms"], **dict(zip(STEPS, ended, strict=True)),
@@ -159,14 +160,14 @@ def tables(group: list[dict]) -> dict[str, list[dict]]:
               for code in base["configured"]),
             *(key | {"kind": "correction", "code": label, "cause": cause("label", label),
                      "rows": base["corrections"].get(label)} for label in fixed),
-            *(key | {"kind": "correction", "code": private_home.LABEL, "cause": "source_file", "rows": None}
-              for _ in range(operations.get(HOME, 0))),
+            *(key | {"kind": "correction", "code": privacy, "cause": "source_file", "rows": None}
+              for _ in range(operations.get(PRIVACY, 0))),
         ],
         "findings": [
             *(key | {"kind": "label", "code": label, "cause": cause("label", label), "count": n,
                      "corrected": fixed.get(label, 0)} for label, n in issues.items()),
             *(key | {"kind": "operation", "code": code, "cause": cause("operation", code), "count": n,
-                     "corrected": None} for code, n in sorted(operations.items()) if code != HOME),
+                     "corrected": None} for code, n in sorted(operations.items()) if code != PRIVACY),
         ],
     }
 

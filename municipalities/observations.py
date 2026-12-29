@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from municipalities import license_observation, operation_signals, private_home
+from municipalities import license_observation, operation_signals, private_home, private_owner
 
 PREFIX = "municipal-observation-v1 "
 _current = ContextVar("municipal_check", default=None)
@@ -163,8 +163,9 @@ class Check:
             if issue.count:
                 counts[issue.label] += issue.count
         fixed = Counter(i.label for i in result.issues if i.fixed)
+        hide = private_owner.hide if self.item == private_owner.ITEM else private_home.hide
         corrections = Counter(label for row in result.rows
-                              for label in set(private_home.hide(self.item, row).get("_fixes", [])))
+                              for label in set(hide(self.item, row).get("_fixes", [])))
         failure = next((i for i in result.issues if i.label == "unreachable"), None)
         if failure:
             state = "failed"
@@ -183,6 +184,7 @@ class Check:
         # The presence of a privacy correction is sufficient. Do not publish affected row counts.
         for values in (labels, counts, fixed, corrections):
             values.pop(private_home.LABEL, None)
+            values.pop(private_owner.LABEL, None)
         licensing = license_observation.inspect(source)
         if self.file_list is not None:
             licensing["list"] = self.file_list

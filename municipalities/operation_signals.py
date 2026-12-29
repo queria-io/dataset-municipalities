@@ -4,7 +4,9 @@ Only counters leave a check. Missing keys are unknown, not negative findings.
 Keep this module importable with the standard library in the archive workflow.
 """
 
-from municipalities import private_home
+from municipalities import private_home, private_owner
+
+PRIVACY_LABELS = dict.fromkeys(private_home.ITEMS, private_home.LABEL) | {private_owner.ITEM: private_owner.LABEL}
 
 CODES = frozenset(f"OP-{i:02}" for i in range(1, 24))
 ACCESS_ERRORS = frozenset({
@@ -51,9 +53,10 @@ def check(item, state, issues, *, counts=None, corrections=None, error="", stage
             for key, label in (("OP-09", "rows_before_header"), ("OP-12", "example_row")):
                 result[key] = counts.get(label) or issues.get(label, 0)
             result["OP-10"] = int(bool(issues.get("missing_column") or issues.get("other_format")))
-        if item in private_home.ITEMS and corrections is not None:
-            result["OP-04"] = int(bool(corrections.get(private_home.LABEL) or issues.get(private_home.LABEL)))
-        elif issues.get(private_home.LABEL):
+        privacy = PRIVACY_LABELS.get(item, private_home.LABEL)
+        if item in PRIVACY_LABELS and corrections is not None:
+            result["OP-04"] = int(bool(corrections.get(privacy) or issues.get(privacy)))
+        elif issues.get(privacy):
             result["OP-04"] = 1
     if state in ("failed", "request_failed") and stage in ("discovery", "download"):
         if error in ACCESS_ERRORS or error.startswith("HTTP_5"):
