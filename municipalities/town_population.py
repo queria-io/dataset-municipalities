@@ -201,6 +201,8 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
         rows = read.read(data, "CSV", delimiter="\t").rows
     if header := entry.get("horizontal_header"):
         return horizontal_areas(rows, header)
+    if entry.get("fiscal_counts"):
+        return fiscal_counts(rows)
     if "annual_prefixes" in entry:
         return annual_counts(rows, entry["annual_prefixes"])
     if "pivot_counts" in entry:
@@ -270,6 +272,27 @@ def horizontal_areas(rows: list[list[str]], header: list[str]) -> list[list[str]
         raise ValueError("Unexpected horizontal population measures")
     columns = zip(*block, strict=True)
     return [*rows[:start], *[list(c) for c in columns if any(v.strip() for v in c)]]
+
+
+def fiscal_counts(rows: list[list[str]]) -> list[list[str]]:
+    """Annual April register with households before population and household size after it."""
+    compact = [[re.sub(r"\s+", "", judge.normalize(v)) for v in row] for row in rows]
+    if (len(compact) < 9 or len(compact[3]) < 6 or compact[3][0] != "地区名年度"
+            or not any(r and "各年4月1日現在" in r[0] for r in compact)
+            or not any(r and "住民基本台帳人口" in r[0] for r in compact)):
+        raise ValueError("Missing fiscal register reference date or title")
+    output = [["基準日", "町名", "世帯数", "人口", "男", "女"]]
+    end = next((i for i, r in enumerate(compact[6:], 6) if r and r[0] == "合計"), None)
+    if not end or end <= 6:
+        raise ValueError("Missing fiscal register total")
+    for col in range(1, len(compact[3]), 5):
+        day = reference_date(compact[3][col], r"^(?P<era>令和|平成)(?P<year>\d+)年度$", {"month": 4})
+        if (not day or compact[4][col:col+5] != ["世帯数", "合計", "", "", "一世帯当たりの人員"]
+                or compact[5][col:col+5] != ["", "", "男", "女", ""]):
+            raise ValueError("Unexpected fiscal register header")
+        for row in compact[6:end+1]:
+            output.append([day.isoformat(), row[0], *row[col:col+4]])
+    return output
 
 
 def annual_counts(rows: list[list[str]], prefixes: list[str]) -> list[list[str]]:
@@ -656,7 +679,7 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
         for period in sorted(days):
             if period > today or period < entry.get("history_start", date.min):
                 continue
-            if "annual_prefixes" in entry:
+            if "annual_prefixes" in entry or entry.get("fiscal_counts"):
                 # A year can be reprinted in the next edition. Only identical rows may be skipped.
                 values = sorted(r for r in read_rows(entry, data) if r[0] == period.isoformat())
                 if period in annual and annual[period] == values:

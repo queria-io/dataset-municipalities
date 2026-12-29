@@ -491,3 +491,14 @@ def test_local_register(tmp_path, monkeypatch, wards):
     path.write_text(json.dumps(dict(town, city_code="99999")))
     with pytest.raises(ValueError, match="municipality"):
         town_population.build(entry, item, date(2026, 1, 1))
+
+
+def test_fiscal_counts():
+    rows = [[], [], [], ["地区名　年度", "令 和 ７ 年 度", "", "", "", ""],
+            ["", "世帯数", "合 計", "", "", "一世帯当たりの人員"], ["", "", "", "男", "女", ""],
+            ["東 町", "3", "7", "4", "3", "2.33"], ["合計", "3", "7", "4", "3", "2.33"],
+            ["各年４月１日現在"], ["住民基本台帳人口"]]
+    assert town_population.fiscal_counts(rows)[1] == ["2025-04-01", "東町", "3", "7", "4", "3"]
+    rows[8] = ["各年１月１日現在"]
+    with pytest.raises(ValueError, match="reference date"):
+        town_population.fiscal_counts(rows)
