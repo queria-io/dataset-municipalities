@@ -135,6 +135,13 @@
     - {"lg_code": "016314", "title": "AED設置箇所一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/75.html", "url": "https://www.harp.lg.jp/opendata/fs/1/0/4/7/8/_/016314_aed_202504.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "012131", "title": "AED設置個所一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1675.html", "url": "https://www.harp.lg.jp/opendata/fs/1/3/0/0/8/_/012131-aed.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "452033", "title": "AED設置箇所一覧(公共施設)", "page_url": "https://data.bodik.jp/dataset/452033_aed", "url": "https://data.bodik.jp/dataset/bf626c59-4a52-421a-922c-b7f2ae75ac8a/resource/10785bd4-c4e1-44bc-b4a8-cc1edf3babcb/download/aed.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"具体的な設置場所": "設置位置"}}
+    - lg_code: '252018'
+      title: AED設置事業所一覧
+      page_url: https://data.bodik.jp/dataset/252018_p_40590_40590
+      url: https://data.bodik.jp/ja/dataset/999caef4-7e90-4fd2-98eb-fd94368e9a2f/resource/3e5b513e-de51-4459-af70-6fda94e1bed3/download/od405902026022700200.csv
+      format: CSV
+      license: cc-by
+      tky2jgd_parameters: otsu-aed-tky2jgd.par
     - {"lg_code": "084433", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1902", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15298", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-09-24"}
     - {"lg_code": "083020", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1836", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14897", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=919", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2830", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}

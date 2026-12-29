@@ -11,7 +11,7 @@ def standard_items():
 
 def test_priority_items_keep_the_published_id_and_label_derived_keys(monkeypatch):
     for item_id in ("aed", "evacuation_space", "polling_place"):
-        item = standard_items()[item_id]
+        item = standard_items()[item_id] | {"sources": []}
         address = "連結表記" if item_id == "polling_place" else "所在地_連結表記"
         header = list(dict.fromkeys(["ID", item["row_name"], address, *item["identifiers"],
                                      *(c["name"] for c in item["columns"] if c["requirement"] == "必須")]))
