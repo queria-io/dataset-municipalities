@@ -258,6 +258,31 @@ def test_join_companion_adds_the_households_file_of_the_same_date(monkeypatch):
         town_population.join_companion(entry, selected, b"", date(2026, 12, 26))
 
 
+def test_build_reads_a_file_that_arrives_on_a_later_try(monkeypatch):
+    from scripts.build_city import load_items
+    item = next(i for i in load_items() if i["id"] == "town_population")
+    entry = {"lg_code": "012025", "header_rows": 1, "fields": {"area_name": 0, "population": 1, "households": 2},
+             "total_row": "計"}
+    replies = [b"", b"", "町名,人口,世帯\n東,2,1\n計,2,1\n".encode()]
+    waits = []
+    monkeypatch.setattr(town_population, "latest", lambda *_: snapshot(date(2026, 12, 1)))
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *_, **__: replies.pop(0))
+    monkeypatch.setattr(town_population.time, "sleep", waits.append)
+    _, result = town_population.build(entry, item, date(2026, 12, 26))
+    assert [(r["area_name"], r["population"]) for r in result.rows] == [("東", "2")]
+    assert waits == list(town_population.RELEASE_RETRY_WAITS)
+
+
+def test_build_names_the_file_that_never_arrives(monkeypatch):
+    entry = {"lg_code": "012025", "format": "XLS"}
+    selected = snapshot(date(2026, 12, 1))
+    monkeypatch.setattr(town_population, "latest", lambda *_: selected)
+    monkeypatch.setattr(town_population.site, "get_bytes", lambda *_, **__: b"")
+    monkeypatch.setattr(town_population.time, "sleep", lambda _: None)
+    with pytest.raises(ValueError, match="Missing population release"):
+        town_population.build(entry, {}, date(2026, 12, 26))
+
+
 def test_latest_uses_the_date_registered_for_a_file_without_one():
     entry = {"title": "町名別人口", "page_url": "", "license": "", "file_url": "file.csv", "file_date": date(2026, 4, 1)}
     assert town_population.latest(entry, date(2026, 12, 26)).reference_date == date(2026, 4, 1)
