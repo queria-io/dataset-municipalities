@@ -29,9 +29,11 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
     if match is None:
         return None
     parts = match.groupdict()
+    if parts.get("era") and parts["year"] == "元":
+        parts["year"] = "1"
     year = int(parts["year"]) + (2018 if entry.get("reiwa") else entry.get("year_offset", 0))
     if parts.get("era"):
-        year += {"平成": 1988, "令和": 2018}[parts["era"]]
+        year += {"平成": 1988, "令和": 2018, "H": 1988, "R": 2018}[parts["era"].upper()]
     month = int(parts.get("month") or entry.get("month", 1))
     day = int(parts["day"]) if parts.get("day") else 1
     if entry.get("month_end"):
@@ -40,6 +42,9 @@ def reference_date(text: str, pattern: str, entry: dict) -> date | None:
 
 
 def row_date(text: str, month_end: bool = False) -> date | None:
+    era_month = r"^(?P<era>平成|令和)(?P<year>元|\d+)年(?P<month>\d+)月$"
+    if day := reference_date(text.strip(), era_month, {"month_end": month_end}):
+        return day
     parts = [int(part) for part in re.findall(r"\d+", catalog.normalize(text))]
     if len(parts) == 1 and len(str(parts[0])) in (6, 8):
         digits = str(parts[0])
@@ -85,14 +90,18 @@ def website_snapshots(entry: dict) -> list[Snapshot]:
                      if (m := re.search(r"/resource/([^/]+)/download/.*[.]csv$", urlsplit(u).path, re.I))
                      and m[1] in titles]
         for url, title in links:
-            if "file_link" in entry and re.search(entry["file_link"], urlsplit(url).path):
+            label = title if entry.get("date_from_title") else urlsplit(url).path
+            if "file_link" in entry and re.search(entry["file_link"], label):
                 snapshots.append(Snapshot(date.min, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
                 )))
             elif "file_link" not in entry and (day := reference_date(
-                    title if entry.get("date_from_title") else urlsplit(url).path, entry["date_pattern"], entry)):
-                snapshots.append(Snapshot(day, catalog.Source(
+                    label, entry["date_pattern"], entry)):
+                actual = entry.get("reference_dates", {}).get(day, day)
+                if (actual.year, actual.month) != (day.year, day.month):
+                    raise ValueError("Reference date outside the listed month")
+                snapshots.append(Snapshot(actual, catalog.Source(
                     package_title=entry["title"], resource_name=title, url=url, format=entry.get("format", "CSV"),
                     modified="", page_url=page, license=entry["license"],
                 )))
@@ -201,6 +210,8 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     rows = read.read(data, "XLSX" if fmt.startswith("XLS") else fmt, sheet=entry.get("sheet", "")).rows
     if entry.get("allow_tsv") and rows and len(rows[0]) == 1 and "\t" in rows[0][0]:
         rows = read.read(data, "CSV", delimiter="\t").rows
+    if areas := entry.get("monthly_districts"):
+        return monthly_districts(rows, areas)
     if header := entry.get("horizontal_header"):
         return horizontal_areas(rows, header)
     if entry.get("fiscal_counts"):
@@ -214,6 +225,31 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
     if "measure" in entry:
         return latest_column(entry, rows)
     return latest_block(entry, rows) if "period_blocks" in entry else rows
+
+
+def monthly_districts(rows: list[list[str]], areas: list[str]) -> list[list[str]]:
+    """Expand one row per month with four adjacent columns per district."""
+    measures = ["世帯数", "人口総数", "男性人口", "女性人口"]
+    header = ["年/月", "年", *[area + m for area in areas for m in measures]]
+    if not rows or rows[0] != header:
+        raise ValueError("Unexpected district population header")
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    output = [["年月", "地区", *measures]]
+    for row in rows[1:]:
+        if not any(row):
+            continue
+        if len(row) != len(header) or not (match := re.fullmatch(r"([A-Z][a-z]{2})-(\d{2})", row[0])):
+            raise ValueError("Unexpected monthly district row")
+        month = months.index(match[1]) + 1
+        year = 2000 + int(match[2])
+        era = f"H{year - 1988}" if (year, month) < (2019, 5) else f"R{year - 2018}"
+        if row[1] != era:
+            raise ValueError("District population years disagree")
+        day = date(year, month, monthrange(year, month)[1])
+        for i, area in enumerate(areas):
+            start = 2 + i * len(measures)
+            output.append([day.isoformat(), area, *row[start:start + len(measures)]])
+    return output
 
 
 def office_register(data: bytes, entry: dict) -> list[list[str]]:
@@ -635,6 +671,11 @@ def snapshot_rows(entry: dict, snapshot: Snapshot, data: bytes, *,
         elif not all(counts) and not empty_households:
             raise ValueError(f"Population CSV has a missing or invalid count for {name}: {snapshot.source.url}")
         part_counts = count_text(row, parts, entry) if parts else ""
+        if entry.get("allow_partial_parts") and len(parts) == 2:
+            present = [i for i in parts if row[i].strip()]
+            if len(present) == 1:
+                # Check the reported total against the single visible part. Do not fill the blank.
+                part_counts = count_text(row, present, entry)
         empty_parts = empty_households and all(not row[i].strip() for i in parts)
         masked_parts = entry.get("masked_parts") and all(
             judge.normalize(row[i]) in entry["masked_counts"] for i in parts)
@@ -717,7 +758,15 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
     newest = None
     if entry.get("cumulative_file") and by_date:
         by_date = {max(by_date): by_date[max(by_date)]}
-    for day, versions in sorted(by_date.items()):
+    # A release month can contain multiple survey dates. Check each distinct
+    # file before grouping by the dates actually written in its rows.
+    all_files = entry.get("all_release_files")
+    if all_files and not entry.get("latest_period"):
+        raise ValueError("Reading all release files requires dates in the rows")
+    digests = set()
+    batches = ([snapshot] for day in sorted(by_date) for snapshot in by_date[day]) if all_files else (
+        by_date[day] for day in sorted(by_date))
+    for versions in batches:
         selected = select_snapshot(entry, versions, today)
         source = selected.source
         observations.stage("download", source.url)
@@ -725,7 +774,12 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
         if not data:
             raise ValueError(f"Missing population release: {source.url}")
         observations.stage("parse")
-        days = file_periods(entry, data) if entry.get("latest_period") else {day}
+        if all_files:
+            digest = hashlib.sha256(data).digest()
+            if digest in digests:
+                continue
+            digests.add(digest)
+        days = file_periods(entry, data) if entry.get("latest_period") else {selected.reference_date}
         for period in sorted(days):
             if period > today or period < entry.get("history_start", date.min):
                 continue

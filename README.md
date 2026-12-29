@@ -470,6 +470,16 @@ cd notice_files && NOTICES_CODES="012343 013340" ../shared/scripts/build-fdl.sh 
 
 東京都23区、町田市、宇都宮市、豊田市、貝塚市、加古川市、福山市が公開した固定資産税路線価の線を、各自治体の `ods.roadside_land_values` に収録します（`municipalities/roadside_land_value.py`）。全国分をまとめたデータセットは `municipal_roadside_land_value` で、同じテーブル名です。価格は1㎡あたりの円、線は経緯度の WKT です。年度・価格調査基準日・時点修正の基準日はファイルに無いので、配布ページと定義書で確かめた値を `items/items.yml` の `sources` に書きます。配布ファイルが変わったときに読み方を確かめ直すため、`sha256` と `expected_rows` が合わないファイルではビルドを止めます。自治体を追加するときは、線のレイヤー（`member`）、価格の列（`price`）と単位（`price_scale`）、座標系（`crs`）を `sources` に書きます。旧日本測地系のファイルは、国土地理院の TKY2JGD.par からその市の範囲を取り出した `items/<市>-tky2jgd.par` を `tky2jgd_parameters` に書き、`municipalities/tky2jgd.py` で世界測地系に変換します。
 
+掲載日付の `date_pattern` に `(?P<era>平成|令和)(?P<year>元|\d+)年` を指定すると、元年を1年として読みます。英字の H・R にも対応します。`row_date` の和暦年月は `month_end: true` で月末日になります。
+
+男女の片方だけが空欄の表で `allow_partial_parts: true` を指定すると、もう片方の人数が公表総人口に一致するか検査します。空欄の補完は行いません。
+
+配布月が同じファイルに異なる調査日が入る場合は、`history`・`latest_period`・`all_release_files` を有効にします。内容が完全に同じファイルを除き、異なるファイルに同じ調査日があれば停止します。
+
+`monthly_districts` は月ごとに世帯数・人口総数・男性人口・女性人口が地区別に並ぶ表の地区名を順に指定します。`file_link` と `date_from_title: true` を併用すると、リンクの表示名でファイルを選べます。
+
+掲載月の末日と実際の基準日が異なる場合は、同じ月に限り `reference_dates` に一覧から読んだ日と確認した基準日の対応を指定できます。
+
 通常は配布元の基準日が最新の表を選びます。`sources` に `history: true` を指定した配布元では、一覧のリンクをたどって過去の各基準日も収録します。`history_start` は読み始める日、`only_package: true` はカタログの対象を `page_url` のデータセットに限定する指定です。年別ファイルに複数月がある場合は `latest_period: true` と `row_date` を併用して各月を読みます。同じ基準日の別ファイルは更新日が新しいものを選び、更新日も同じで区別できない場合や、複数ファイルの収録期間が重なる場合は処理を止めます。
 
 秘匿記号は配布元ごとに `masked_counts` で指定します。該当する人口・世帯数は NULL です。公表されている地区の値を合計しても、秘匿分だけ全体の総数を下回る場合があります。町名に添えた合算先の注記は `fields.area_note` の列から読みます。年次の表に過去分も含まれる場合、`cumulative_file: true` は最新のファイルの各時点を採用します。
