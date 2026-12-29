@@ -440,6 +440,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if len(pair) != 2 or [aliases.get(h) for h in pair] != ["緯度", "経度"]:
             raise ValueError("Expected explicit latitude and longitude aliases")
         item = item | {"coordinate_headers": pair}
+    if summaries := entry.get("summary_rows"):
+        item = item | {"summary_rows": summaries}
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
     if entry.get("continued_names"):

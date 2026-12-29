@@ -409,11 +409,17 @@ def _continue_names(records: list[dict], row_name: str) -> set[tuple]:
 
 def _select(item, records, header, body, found, present, issues):
     row_name = item["row_name"]
-    totals = [r for r in records if TOTAL_NAMES.match(normalize(r.get(row_name, "")))]
+    totals = {i for i, r in enumerate(records) if TOTAL_NAMES.match(normalize(r.get(row_name, "")))}
+    for rule in item.get("summary_rows", []):
+        if not rule or not any(rule.values()) or any(header.count(h) != 1 for h in rule):
+            raise ValueError("Expected unambiguous source columns for a summary row")
+        conditions = [(header.index(h), value) for h, value in rule.items()]
+        totals.update(i for i, raw in enumerate(body)
+                      if all(j < len(raw) and raw[j].strip() == v for j, v in conditions))
     # Both the name and the address: a real name alone may be masked (○○家住宅)
     examples = [r for r in records if MASK.match(normalize(r.get(row_name, "")))
                 and MASK.search(r.get("所在地_連結表記", ""))]
-    indices = [i for i, r in enumerate(records) if r not in totals and r not in examples]
+    indices = [i for i, r in enumerate(records) if i not in totals and r not in examples]
     # Page headings can differ outside the required columns. Count them and
     # section/continuation rows before identical records are collapsed.
     required_headers = {found[n] for n in present}
