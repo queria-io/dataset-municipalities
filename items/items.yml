@@ -10012,15 +10012,15 @@
   column_types: {reference_date: DATE, population: BIGINT, households: BIGINT}
   basis: 自治体コード・基準日・地区名と人口・世帯数を共通の列にそろえ
   basis_en: arranged in common columns for municipality, reference date, district, population and households
-  table_description: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。自治体ごとに基準日で選んだ最新の公表ファイルを収録します。地区名・地区コードは原表の区分を使用します。
-  table_description_en: Population and household counts from the resident register, reported by town or district. Each municipality contributes its latest available release by reference date. Place names and codes follow the source's reporting areas.
+  table_description: 自治体が住民基本台帳を町丁・地区別に集計した人口と世帯数です。配布元ごとに最新の基準日または複数の基準日を収録します。集計時は基準日を指定してください。地区名・地区コードは原表の区分を使用します。
+  table_description_en: Population and household counts from the resident register, reported by town or district. Some sources include historical releases. Filter by reference date before aggregating. Place names and codes follow the source's reporting areas.
   topics: [住民基本台帳, 人口, 世帯数]
   licenses: [CC-BY-4.0, CC-BY-2.1-JP]
   source_note: >-
     [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
-    新宿区・大田区・杉並区・立川市・東村山市は、[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）の町丁別の表を使用します。
+    東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
     複数の月が入ったファイルは最新の月の行だけを、表が左右に並んだファイルは並べ替えて読みました。
     市原市・大分市・名古屋市・長岡京市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を合計しました。鹿角市と富山市は地区名を先頭に付け、島田市は同じ名前の行政区に行政区コードを付けました。佐倉市の世帯数は、日本人と外国人の両方に数えられた世帯を1世帯として計算しました。
     真岡市のファイルには基準日の記載が無いため、市が公表した同じ数値の表の2026年4月1日を基準日としました。太宰府市のファイルの各行には2022年12月31日とありますが、数値は市が公表した2023年12月31日の人口・世帯数と一致するため、2023年12月31日を基準日としました。
@@ -10030,7 +10030,7 @@
     Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
     The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
-    Shinjuku, Ota, Suginami, Tachikawa and Higashimurayama use the table by town in Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
+    Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
     Where a file holds several months, only the rows of the latest month are kept, and files with tables placed side by side were read table by table.
     Rows with the same name were added together for Ichihara, Oita, Nagoya and Nagaokakyo, and rows with the same town code for Matsusaka. Area names in Kazuno and Toyama start with their district, and districts of Shimada that share a name carry their district code. In Sakura, households counted as both Japanese and foreign are counted once.
     The file of Moka has no reference date, so the date of the city's table with the same counts, April 1, 2026, is used. The rows of Dazaifu's file say December 31, 2022, but the counts match those the city published for December 31, 2023, so that date is used.
@@ -10721,11 +10721,13 @@
       fields: {area_name: 0, population: 6, households: 1}
       population_parts: [4, 5]
       total_row: 総数
-    - lg_code: '131041'
+    - &tokyo_register
+      lg_code: '131041'
       title: 新宿区 住民基本台帳による世帯と人口（町丁別）
       page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
       license: CC-BY-4.0
-      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      history: true
+      annual_link: ['/(?P<year>20(?:1[3-9]|[2-9][0-9]))/jy[0-9]{2}000001[.]htm$', 'jy(?P<year>\d{2})q10501\.htm$']
       date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
       year_offset: 2000
       where: {地域コード: '13104'}
@@ -10738,7 +10740,8 @@
       title: 大田区 住民基本台帳による世帯と人口（町丁別）
       page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
       license: CC-BY-4.0
-      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      history: true
+      annual_link: ['/(?P<year>20(?:1[3-9]|[2-9][0-9]))/jy[0-9]{2}000001[.]htm$', 'jy(?P<year>\d{2})q10501\.htm$']
       date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
       year_offset: 2000
       where: {地域コード: '13111'}
@@ -10751,7 +10754,8 @@
       title: 杉並区 住民基本台帳による世帯と人口（町丁別）
       page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
       license: CC-BY-4.0
-      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      history: true
+      annual_link: ['/(?P<year>20(?:1[3-9]|[2-9][0-9]))/jy[0-9]{2}000001[.]htm$', 'jy(?P<year>\d{2})q10501\.htm$']
       date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
       year_offset: 2000
       where: {地域コード: '13115'}
@@ -10775,7 +10779,8 @@
       title: 立川市 住民基本台帳による世帯と人口（町丁別）
       page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
       license: CC-BY-4.0
-      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      history: true
+      annual_link: ['/(?P<year>20(?:1[3-9]|[2-9][0-9]))/jy[0-9]{2}000001[.]htm$', 'jy(?P<year>\d{2})q10501\.htm$']
       date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
       year_offset: 2000
       where: {地域コード: '13202'}
@@ -10802,7 +10807,8 @@
       title: 東村山市 住民基本台帳による世帯と人口（町丁別）
       page_url: https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm
       license: CC-BY-4.0
-      annual_link: ['^令和(?P<year>\d+)年', 'jy(?P<year>\d{2})q10501\.htm$']
+      history: true
+      annual_link: ['/(?P<year>20(?:1[3-9]|[2-9][0-9]))/jy[0-9]{2}000001[.]htm$', 'jy(?P<year>\d{2})q10501\.htm$']
       date_pattern: '/jy(?P<year>\d{2})qv0500\.csv$'
       year_offset: 2000
       where: {地域コード: '13213'}
@@ -10924,6 +10930,231 @@
       fields: {area_name: 地域名, population: 総人口, households: 世帯数}
       population_parts: [男性, 女性]
       total_row: ''
+    - <<: *tokyo_register
+      lg_code: '131016'
+      title: 千代田区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13101'}
+      total_row: '千代田区総数'
+    - <<: *tokyo_register
+      lg_code: '131059'
+      title: 文京区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13105'}
+      total_row: '文京区総数'
+    - <<: *tokyo_register
+      lg_code: '131075'
+      title: 墨田区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13107'}
+      total_row: '墨田区総数'
+    - <<: *tokyo_register
+      lg_code: '131083'
+      title: 江東区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13108'}
+      total_row: '江東区総数'
+    - <<: *tokyo_register
+      lg_code: '131091'
+      title: 品川区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13109'}
+      total_row: '品川区総数'
+    - <<: *tokyo_register
+      lg_code: '131121'
+      title: 世田谷区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13112'}
+      total_row: '世田谷区総数'
+    - <<: *tokyo_register
+      lg_code: '131130'
+      title: 渋谷区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13113'}
+      total_row: '渋谷区総数'
+    - <<: *tokyo_register
+      lg_code: '131148'
+      title: 中野区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13114'}
+      total_row: '中野区総数'
+    - <<: *tokyo_register
+      lg_code: '131164'
+      title: 豊島区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13116'}
+      total_row: '豊島区総数'
+    - <<: *tokyo_register
+      lg_code: '131172'
+      title: 北区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13117'}
+      total_row: '北区総数'
+    - <<: *tokyo_register
+      lg_code: '131181'
+      title: 荒川区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13118'}
+      total_row: '荒川区総数'
+    - <<: *tokyo_register
+      lg_code: '131199'
+      title: 板橋区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13119'}
+      total_row: '板橋区総数'
+    - <<: *tokyo_register
+      lg_code: '131211'
+      title: 足立区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13121'}
+      total_row: '足立区総数'
+    - <<: *tokyo_register
+      lg_code: '131229'
+      title: 葛飾区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13122'}
+      total_row: '葛飾区総数'
+    - <<: *tokyo_register
+      lg_code: '131237'
+      title: 江戸川区 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13123'}
+      total_row: '江戸川区総数'
+    - <<: *tokyo_register
+      lg_code: '132012'
+      title: 八王子市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13201'}
+      total_row: '八王子市総数'
+    - <<: *tokyo_register
+      lg_code: '132039'
+      title: 武蔵野市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13203'}
+      total_row: '武蔵野市総数'
+    - <<: *tokyo_register
+      lg_code: '132055'
+      title: 青梅市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13205'}
+      total_row: '青梅市総数'
+    - <<: *tokyo_register
+      lg_code: '132071'
+      title: 昭島市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13207'}
+      total_row: '昭島市総数'
+    - <<: *tokyo_register
+      lg_code: '132080'
+      title: 調布市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13208'}
+      total_row: '調布市総数'
+    - <<: *tokyo_register
+      lg_code: '132098'
+      title: 町田市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13209'}
+      total_row: '町田市総数'
+    - <<: *tokyo_register
+      lg_code: '132101'
+      title: 小金井市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13210'}
+      total_row: '小金井市総数'
+    - <<: *tokyo_register
+      lg_code: '132110'
+      title: 小平市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13211'}
+      total_row: '小平市総数'
+    - <<: *tokyo_register
+      lg_code: '132128'
+      title: 日野市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13212'}
+      total_row: '日野市総数'
+    - <<: *tokyo_register
+      lg_code: '132144'
+      title: 国分寺市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13214'}
+      total_row: '国分寺市総数'
+    - <<: *tokyo_register
+      lg_code: '132152'
+      title: 国立市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13215'}
+      total_row: '国立市総数'
+    - <<: *tokyo_register
+      lg_code: '132187'
+      title: 福生市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13218'}
+      total_row: '福生市総数'
+    - <<: *tokyo_register
+      lg_code: '132195'
+      title: 狛江市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13219'}
+      total_row: '狛江市総数'
+    - <<: *tokyo_register
+      lg_code: '132209'
+      title: 東大和市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13220'}
+      total_row: '東大和市総数'
+    - <<: *tokyo_register
+      lg_code: '132217'
+      title: 清瀬市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13221'}
+      total_row: '清瀬市総数'
+    - <<: *tokyo_register
+      lg_code: '132225'
+      title: 東久留米市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13222'}
+      total_row: '東久留米市総数'
+    - <<: *tokyo_register
+      lg_code: '132233'
+      title: 武蔵村山市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13223'}
+      total_row: '武蔵村山市総数'
+    - <<: *tokyo_register
+      lg_code: '132250'
+      title: 稲城市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13225'}
+      total_row: '稲城市総数'
+    - <<: *tokyo_register
+      lg_code: '132276'
+      title: 羽村市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13227'}
+      total_row: '羽村市総数'
+    - <<: *tokyo_register
+      lg_code: '132284'
+      title: あきる野市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13228'}
+      total_row: 'あきる野市総数'
+    - <<: *tokyo_register
+      lg_code: '132292'
+      title: 西東京市 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13229'}
+      total_row: '西東京市総数'
+    - <<: *tokyo_register
+      lg_code: '133035'
+      title: 瑞穂町 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13303'}
+      total_row: '瑞穂町総数'
+    - <<: *tokyo_register
+      lg_code: '133051'
+      title: 日の出町 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13305'}
+      total_row: '日[のノ]出町総数'
+    - <<: *tokyo_register
+      lg_code: '133078'
+      title: 檜原村 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13307'}
+      total_row: '檜原村総数'
+    - <<: *tokyo_register
+      lg_code: '133086'
+      title: 奥多摩町 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13308'}
+      total_row: '奥多摩町総数'
+    - <<: *tokyo_register
+      lg_code: '133612'
+      title: 大島町 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13361'}
+      total_row: '大島町(?:総数)?'
+    - <<: *tokyo_register
+      lg_code: '133639'
+      title: 新島村 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13363'}
+      total_row: '新島村(?:総数)?'
+    - <<: *tokyo_register
+      lg_code: '133817'
+      title: 三宅村 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13381'}
+      total_row: '三宅村(?:総数)?'
+    - <<: *tokyo_register
+      lg_code: '134015'
+      title: 八丈町 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13401'}
+      total_row: '八丈町(?:総数)?'
+    - <<: *tokyo_register
+      lg_code: '134210'
+      title: 小笠原村 住民基本台帳による世帯と人口（町丁別）
+      where: {地域コード: '13421'}
+      total_row: '小笠原村(?:総数)?'
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表

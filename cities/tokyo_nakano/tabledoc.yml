@@ -9,6 +9,8 @@ description:
 
     residential スキーマには、中野区の住居表示台帳図から整理した住居番号点、街区符号表示点、フロンテージ区切り点を収録しています。 出典は中野区の「住居表示台帳図」（CC BY 4.0）です。Queria が加工しています。 取り込んだ配布ファイルは residential.source_file で確認できます。 ods.residential_address は街区符号表示点で町丁目名と街区符号を確認した住居番号点を共通形式で収録します。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
 
     出典：中野区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
@@ -18,6 +20,8 @@ description:
     Open data published by Nakano Ward, Tokyo. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The residential schema has the residence number points, block number display points, and frontage separation points organized from Nakano Ward's residential address indication register maps. The source is Nakano Ward's "Residential Address Indication Register Map" (CC BY 4.0), processed by Queria. The distribution files that were imported can be checked in residential.source_file. ods.residential_address has the residence number points whose town name and block number were confirmed with the block number display points, in the common format.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 
