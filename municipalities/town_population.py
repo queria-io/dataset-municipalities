@@ -194,6 +194,9 @@ def read_rows(entry: dict, data: bytes, listed_format: str = "CSV") -> list[list
         return office_register(data, entry)
     if "ward_archive" in entry:
         return ward_archive(data, entry["lg_code"], entry["ward_archive"])
+    if "household_columns" in entry:
+        table = read.read(data, fmt, sheet=entry["sheet"]).rows
+        return district_blocks(table, entry["household_columns"], entry["block_date"])
     if "town_blocks" in entry:
         return town_blocks(entry, data)
     if "sheets" in entry:
@@ -379,6 +382,23 @@ def pivot_counts(rows: list[list[str]], header: list[str]) -> list[list[str]]:
             measures.append(measure)
     return [[*header[:2], *measures], *[[*key, *(data.get(m, "") for m in measures)]
                                         for key, data in values.items()]]
+
+
+def district_blocks(table: list[list[str]], offsets: list[int], label: str) -> list[list[str]]:
+    """Kushiro prints six panels with varying widths. District totals occupy a separate column."""
+    if len(table) < 6 or label not in table[2] or [i for i, v in enumerate(table[3]) if v == "世帯数"] != offsets:
+        raise ValueError("Unexpected town population date or layout")
+    rows = [["町名", "世帯", "人口", "男", "女"]]
+    for col in offsets:
+        if table[4][col+1:col+4] != ["総数", "男", "女"]:
+            raise ValueError("Unexpected population measures")
+        for row in table[5:]:
+            name = row[col-1].strip()
+            if row[col-2] == "全市":
+                name = "全市"
+            if name and not name.startswith(("資料…", "（注）…")):
+                rows.append([name, *row[col:col+4]])
+    return rows
 
 
 def town_blocks(entry: dict, data: bytes) -> list[list[str]]:
