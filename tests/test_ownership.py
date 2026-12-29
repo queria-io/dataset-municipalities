@@ -177,3 +177,13 @@ def test_outside_facilities_in_own_location_only_file_are_kept():
     assert ownership.select_rows("131199", rows, 0, {}) == rows
     # A shared/mismatched file still keeps only matching rows.
     assert ownership.select_rows("131199", rows, 0, {}, require_match=True) == rows[:3]
+
+
+def test_alternate_publisher_heading_selects_rows():
+    rows = [["名称", "住所", "自治体名（必須）"], ["会館", "○○", "市川市"], ["会館", "○○", "大津市"]]
+    assert ownership.select_rows("122033", rows, 0, {"自治体名": "地方公共団体名"}) == rows[:2]
+
+
+def test_standard_publisher_heading_precedes_its_variant():
+    rows = [["名称", "地方公共団体名", "地方公共団体名（必須）"], ["会館", "市川市", "大津市"], ["会館", "大津市", "市川市"]]
+    assert ownership.select_rows("122033", rows, 0, {}) == rows[:2]

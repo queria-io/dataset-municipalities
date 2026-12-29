@@ -117,7 +117,14 @@ def _xls(data: bytes, sheet_name: str) -> list[list[str]]:
 
     workbook = xlrd.open_workbook(file_contents=data)
     sheet = workbook.sheet_by_name(sheet_name) if sheet_name else workbook.sheet_by_index(0)
-    return [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    rows = [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    # The designation date in older inventories is often an Excel date. A plain
+    # number in the same column is not evidence of a date or a particular epoch.
+    for j in {j for row in rows[:20] for j, h in enumerate(row) if h.strip() == "指定年月日"}:
+        for i, row in enumerate(rows):
+            if sheet.cell_type(i, j) == xlrd.XL_CELL_DATE:
+                row[j] = xlrd.xldate_as_datetime(float(row[j]), workbook.datemode).date().isoformat()
+    return rows
 
 
 def read_legacy_workbook(data: bytes, sheet: str) -> Table:

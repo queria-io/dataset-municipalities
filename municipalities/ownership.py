@@ -39,7 +39,7 @@ def name_codes(name: str, prefecture: str = "") -> frozenset[str]:
 
 
 @functools.lru_cache(maxsize=4096)
-def _codes(value: str) -> frozenset[str]:
+def code_candidates(value: str) -> frozenset[str]:
     """Five digits can mean a missing check digit or a lost initial zero."""
     value = judge.normalize(value).removesuffix(".0")
     if not re.fullmatch("[0-9]{4,6}", value):
@@ -94,9 +94,15 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     for old, new in aliases.items():
         if judge.normalize(old) in fields:
             fields.setdefault(new, fields[judge.normalize(old)])
+    # A heading with other punctuation or form instructions counts only without an exact one.
+    variants = {judge.header_key(h): i for i, h in enumerate(rows[header_at])}
+    for old, new in aliases.items():
+        if judge.header_key(old) in variants:
+            variants.setdefault(judge.header_key(new), variants[judge.header_key(old)])
 
     def indices(*names):
-        return [fields[n] for n in names if n in fields]
+        found = [fields.get(n, variants.get(judge.header_key(n))) for n in names]
+        return [i for i in found if i is not None]
 
     publishers = indices("地方公共団体名", "情報の管理主体_地方公共団体名")
     identifiers = indices("全国地方公共団体コード", "情報の管理主体_全国地方公共団体コード",
@@ -119,7 +125,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
 
         # The publisher's own code settles the row, even when the name column holds a slip
         # or the place of the facility.
-        ids = without_sample(_codes(first(identifiers)))
+        ids = without_sample(code_candidates(first(identifiers)))
         if ids == {code}:
             return True
         # Prefer the publisher's explicit name even if its published code needs
@@ -136,7 +142,7 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return False
         if names:
             return None
-        places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
+        places = _municipalities(name_codes(first(locations), pref) or code_candidates(first(location_ids)))
         if places and code not in places:
             return False
         # A town name that other prefectures also have does not say whose row it is
