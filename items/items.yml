@@ -10021,6 +10021,7 @@
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
+    沼津市・焼津市は静岡県オープンデータのCC BYです。原表の人口総数と世帯数を使用し、国籍で分けません。沼津市は町字内の区分を残し、本蛇松のダッシュは欠損とします。焼津市は同一地域コードで秘匿行と数値行が重複する2025年4月を除き、合算の備考を添え、秘匿値は欠損とします。2025年7月末から一部区域が変わります。
     都城市・日向市はCC BY 4.0です。都城市は各年1月1日の住民基本台帳人口と世帯数で、旧4町の町名に見出しを付けます。日向市は統計書の町丁区別人口と世帯数で、地区名と区名を「／」で区切り、合算の注記を残し、秘匿値は欠損とします。いずれも国籍の内訳はありません。
     横須賀市はCC BY 4.0、各年10月1日の統計書の人口計・世帯数で国籍別の内訳はありません。佐原2丁目は秘匿、町名は原表の表記です。福岡市はCC BY、各月末の日本人住民の公称町別登録人口と世帯数で、同名の町は町コードを付けて区別します。
     金沢市・福山市はCC BY、豊橋市・大野城市・宮崎市・串間市・沖縄市はCC BY 4.0です。大野城市は日本人のみ、世帯は外国人との混合世帯を含みます。2026年5月版は表内の日付が4月末のため除外しました。他の6市は原表の人口計または男女合計と世帯数を用い、国籍で分けません。串間市は施設を含む行政区、沖縄市は基地内を含む自治会等です。金沢市・福山市の合算区域は分割せず、金沢市の注記を町名に併記します。豊橋市の1〜2世帯の町や金沢市の秘匿値、宮崎市の世帯欄の記号は欠損のため、既知値の合計が市総数を下回る場合があります。
@@ -10036,6 +10037,7 @@
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
     The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
+    Numazu and Yaizu report totals without nationality breakdowns under CC BY via Shizuoka Prefecture. Dashes in Numazu and suppressed counts in Yaizu remain null. Yaizu retains aggregation notes and omits April 2025 because suppressed and numeric rows share codes. Some boundaries changed in July 2025.
     Miyakonojo and Hyuga use CC BY 4.0. Miyakonojo reports registered residents and households on January 1. Hyuga retains district names and aggregation notes. Suppressed values are null. Neither table separates nationalities.
     Yokosuka (CC BY 4.0) reports October 1 counts without a nationality split. Sahara 2-chome is suppressed. Fukuoka (CC BY) reports month-end Japanese residents and household counts. Town codes distinguish duplicate names.
     Kanazawa and Fukuyama use CC BY. Toyohashi, Onojo, Miyazaki, Kushima and Okinawa use CC BY 4.0. Onojo counts Japanese residents and includes mixed households. Its May 2026 file is dated April and excluded. Kushima includes facilities and Okinawa includes the base area. Combined areas remain together. Suppressed counts in Toyohashi and Kanazawa and household symbols in Miyazaki remain null, so sums can fall short of city totals.
@@ -11614,6 +11616,31 @@
       name_separator: ／
       section_suffix: ・計
       sections: [新町・計, 富高・計, 塩見・計, 財光寺・計, 日知屋枝郷・計, 日知屋本郷・計, 細島・計, 平岩・計, 幸脇・計, 美々津・計, 寺迫区・計, 福瀬区・計, 小野田区・計, 鶴野内区・計, 迫野内区・計, 八重原区・計, 田野区・計, 羽坂区・計, 仲深区・計, 坪谷区・計, 越表区・計]
+    - lg_code: '222038'
+      title: 沼津市 町別人口と世帯数
+      page_url: https://opendata.pref.shizuoka.jp/dataset/12816.html
+      license: CC BY（静岡県オープンデータ）
+      file_link: '%E7%94%BA%E5%88%A5%E4%BA%BA%E5%8F%A3\.csv$'
+      date_from_body: true
+      body_date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在
+      reiwa: true
+      header_rows: 4
+      fields: {area_name: [0, 1], population: 3, households: 2}
+      total_row: 総数
+      skip_rows: .*地区計|
+      masked_counts: ['-']
+    - lg_code: '222127'
+      title: 焼津市 町別人口と世帯数
+      page_url: https://opendata.pref.shizuoka.jp/dataset/10776.html
+      license: CC BY（静岡県オープンデータ）
+      history: true
+      file_link: /222127_population\.csv$
+      latest_period: true
+      row_date: 調査年月日
+      where: {調査年月日: '(?!2025[-/]0?4[-/]30$).+'}
+      fields: {area_name: 地域名, source_area_code: 地域コード, area_note: 備考, population: 総人口, households: 世帯数}
+      population_parts: [男性, 女性]
+      masked_counts: [X]
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
