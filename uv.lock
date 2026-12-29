@@ -731,15 +731,15 @@ wheels = [
 
 [[package]]
 name = "fdl-cli"
-version = "0.44.1"
+version = "0.49.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "duckdb" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/73/54045be33c50fd1562751a01e6cfb631775528a16801de9a4ae36f0a169b/fdl_cli-0.44.1.tar.gz", hash = "sha256:6141fd851cbbad72f294cad47b19bb4eb27a4086ee02b3b6be68955109abca70", size = 420092, upload-time = "2026-11-28T11:40:03.329Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/05/a9d0e8d778fbc5d6b8d68353eedd07fdde81cd40610e266a4d73314c4965/fdl_cli-0.49.0.tar.gz", hash = "sha256:d9a245cfdf5abe2e47db4ad3bf1e93575f940266b4dd60c01de070fd4d253c70", size = 427274, upload-time = "2026-12-13T08:55:10.086Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/79/1ddb875d83c6719a9a0a23f046ebf5f66c864840aa2463cfc9a67c18ddf6/fdl_cli-0.44.1-py3-none-any.whl", hash = "sha256:21fcf9a15fce224c23fac6ecbd921dadd3eecf78589bf5f30029feb29470e223", size = 94291, upload-time = "2026-11-28T11:40:01.984Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/55/4942e586667e2c62e219cbde759740c0560565173035a30406d1593df83b/fdl_cli-0.49.0-py3-none-any.whl", hash = "sha256:68d9dd25a009e16d00032d51e5070b7facb51aea07127fa87af3f457e694a7cd", size = 98251, upload-time = "2026-12-13T08:55:08.512Z" },
 ]
 
 [[package]]
