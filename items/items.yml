@@ -10021,6 +10021,7 @@
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
     東京都の町丁別表を使う区市町村は、2013年以降の各年1月1日現在の日本人と外国人の合計と、日本人のみ・外国人のみ・複数国籍の各世帯の合計を収録します。出典は[東京都「住民基本台帳による世帯と人口」](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm)（CC BY 4.0）第5表です。
+    つくば市・射水市・桑名市・京田辺市・水巻町はCC BY 4.0、洲本市はCC BY、大東市はCC BY 2.1 日本です。つくば市は各月1日の外国人を含む住民基本台帳人口で、人口0人の行政区は原表に掲載されません。射水市・洲本市は外国人を含む人口と複数国籍世帯を1世帯とする総世帯数、水巻町は外国人を含む総計と総世帯数です。射水市は数値欄が空の行を除き、洲本市は町名の外字を〔外字〕と表示しました。桑名市・京田辺市・大東市は原表の人口計・世帯数で、国籍別内訳はありません。
     丹波市・砥部町・柳川市・大川市・日田市・高鍋町はCC BY 4.0、小郡市・うきは市・大刀洗町・大木町はCC BYの行政区・自治会別の表です。行政区には施設や未加入者の区分を含む場合があります。丹波市と日田市の人口は外国人を含み、複数国籍世帯を1世帯として数えます。ほかは原表の世帯数と男女計を使用し、国籍の範囲は原表に明記のない場合があります。
     複数月のファイルは履歴を収録する設定の団体で各月を、それ以外で最新月を読みます。
     市原市・大分市・名古屋市・長岡京市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を合計しました。鹿角市と富山市は地区名を先頭に付け、島田市は同じ名前の行政区に行政区コードを付けました。佐倉市の世帯数は、日本人と外国人の両方に数えられた世帯を1世帯として計算しました。
@@ -10032,6 +10033,7 @@
     Queria aligned the columns and removed totals. For files without a total row, each row's population was checked against the sum of its male and female counts. Private-use characters in Komatsushima district 18 were replaced with its name from an earlier release. Those in five Matsusaka town names were replaced with the town of the same reading in the Address Base Registry.
     The following municipalities use data they published themselves. CC BY 4.0: Ichihara, Oita, Kishiwada, Shintomi, Nagahama, Koka, Toyonaka, Soo, Osaki, Kameyama, Meguro, Toyota, Tama, Kurashiki, Mitaka, Yachiyo, Omuta, Nichinan, Kimitsu, Chuo, Himi, Matsusaka, Hikone, Kazuno, Funabashi, Nagareyama, Nerima, Nagoya, Nagaokakyo and Dazaifu. CC BY 2.1 Japan: Otaru, Moka and Narashino. CC BY without a stated version: Chikushino, Kurume, Saga, Aizuwakamatsu, Minato, Kameoka, Kakegawa, Toyama, Fuchu in Tokyo, Fukuroi, Gotemba, Kikugawa, Izunokuni and Shimada on Shizuoka's open data site, Yonago on Tottori's and Kisarazu on Chiba's. PDL 1.0: Fuchu and Mihara on Hiroshima's open data catalog, and Shoo and Misaki on Okayama's. Sakura publishes under [terms compatible with CC BY 4.0](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm).
     Annual releases since January 2013 include Japanese and foreign residents and count mixed-nationality households once in table 5 of Tokyo's [Households and Population by Basic Resident Register](https://www.toukei.metro.tokyo.lg.jp/juukiy/jy-index.htm) (CC BY 4.0).
+    Tsukuba, Imizu, Kuwana, Kyotanabe and Mizumaki use CC BY 4.0, Sumoto uses CC BY and Daito uses CC BY 2.1 Japan. Tsukuba excludes empty districts. Tsukuba, Imizu, Sumoto and Mizumaki include foreign residents. Imizu and Sumoto count mixed households once. Rows without counts in Imizu are omitted. Private-use characters in Sumoto are marked with 〔外字〕.
     Tamba, Tobe, Yanagawa, Okawa, Hita and Takanabe publish under CC BY 4.0. Ogori, Ukiha, Tachiarai and Oki use CC BY. Districts can include institutions and unaffiliated residents. Tamba and Hita include foreign residents and count mixed households once. Other sources may not specify nationality coverage.
     Multi-month files contribute every month when history is enabled and the latest month otherwise.
     Rows with the same name were added together for Ichihara, Oita, Nagoya and Nagaokakyo, and rows with the same town code for Matsusaka. Area names in Kazuno and Toyama start with their district, and districts of Shimada that share a name carry their district code. In Sakura, households counted as both Japanese and foreign are counted once.
@@ -11309,6 +11311,119 @@
       fields: {area_name: 行政区, population: 計, households: 世帯数}
       population_parts: [男, 女]
       total_row: 合計
+    - lg_code: '282057'
+      title: 洲本市 行政区別人口と世帯数
+      page_url: https://data.city.sumoto.lg.jp/dataset/danjobetsu_kubetsu_jinko
+      history: true
+      month_end: true
+      license: CC BY（洲本市）
+      date_pattern: /(?P<year>20\d{2})(?P<month>\d{2})_danjobetsu_jinkoutoukei\.csv$
+      row_date: 作成時点
+      fields: {area_name: 行政区, source_area_code: 行政区番号, population: [人口_男性_日本人, 人口_男性_外国人, 人口_女性_日本人, 人口_女性_外国人], households: [世帯数_日本人, 世帯数_外国人, 世帯数_混合世帯]}
+      area_names: {'100790': 上〔外字〕（中津川組）, '100800': 上〔外字〕（相川組）, '100810': 上〔外字〕（畑田組）, '521150': 五色町鮎原（〔外字〕尾）}
+    - lg_code: '162116'
+      title: 射水市 行政区別人口と世帯数
+      page_url: https://opendata.city.imizu.toyama.jp/dataset/household_population
+      history: true
+      month_end: true
+      license: CC-BY-4.0
+      date_pattern: /162116_household_population_(?P<year>20\d{2})(?P<month>\d{2})(?:\.csv){1,2}$
+      header_rows: 3
+      where: {0: '\d{3,5}|'}
+      fields: {area_name: 1, source_area_code: 0, population: 11, households: 15}
+      skip_short_rows: true
+      skip_rows: ''
+      blank_rows: true
+      total_row: 合計
+      repeats_with_code: true
+      alternate_layout: {header: [コード, 行政区名, 男日本人], settings: {header_rows: 1, fields: {area_name: 1, source_area_code: 0, population: 10, households: 14}}}
+    - lg_code: '272183'
+      title: 大東市 統計書 第8表 町丁字別人口・世帯数
+      license: CC-BY-2.1-JP
+      page_url: https://www.city.daito.lg.jp/soshiki/55/2016.html
+      file_url: https://www.city.daito.lg.jp/uploaded/attachment/31717.xlsx
+      file_date: 2022-12-31
+      format: XLSX
+      town_blocks: {第8表-1: [0, 8], 第8表-2: [0, 6]}
+      block_date: 令和4年12月31日
+      fields: {area_name: 町丁, population: 人口, households: 世帯}
+      population_parts: [男, 女]
+      total_row: 総数
+    - lg_code: 082201
+      title: つくば市 行政区別人口と世帯数
+      page_url: https://www.city.tsukuba.lg.jp/shisei/joho/jinkohyo/index.html
+      history: true
+      month_end: false
+      license: CC-BY-4.0
+      format: XLSX
+      annual_link: ^令和(?P<year>[6-9]|[1-9]\d+)年度行政区別人口表
+      date_from_title: true
+      date_pattern: '[(](?P<year>20\d{2})年[)](?P<month>\d+)月.*Excel'
+      header_rows: 2
+      where: {0: \d+|}
+      skip_rows: (谷田部|桜|大穂|豊里|筑波|茎崎)地区
+      fields: {area_name: 1, source_area_code: 0, population: 6, households: 8}
+      total_row: 計
+      population_parts: [2, 4]
+      repeats_with_code: true
+    - lg_code: '242055'
+      title: 桑名市 地区別人口
+      page_url: https://data.bodik.jp/dataset/242055_451
+      portal: https://data.bodik.jp
+      organization: '242055'
+      keyword: 人口
+      only_package: true
+      history: true
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl]
+      date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月末
+      fields: {area_name: 地区, population: 計, households: 世帯数}
+      resource_formats: [XLSX]
+      format: XLSX
+      reiwa: true
+      month_end: true
+      population_parts: [男, 女]
+      total_row: ''
+    - lg_code: '403822'
+      title: 水巻町 行政区別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/403822_2024
+      portal: https://data.bodik.jp
+      organization: '403822'
+      keyword: 人口
+      only_package: true
+      history: true
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl]
+      # 2024年8月は同じ内容の2件のうち新しい方を使用。
+      date_pattern: ^.*/resource/(?!a2f17447-)[^/]+/download/g(?P<year>20\d{2})(?P<month>\d{2})\.xlsx$
+      fields: {area_name: 0, population: 7, households: 9}
+      resource_formats: [XLSX]
+      format: XLSX
+      date_from_url: true
+      month_end: true
+      header_rows: 3
+      population_parts: [3, 6]
+      total_row: 合計
+      first_block: true
+    - lg_code: '262111'
+      title: 京田辺市 行政区別人口と世帯数
+      page_url: https://data.bodik.jp/dataset/262111_04
+      portal: https://data.bodik.jp
+      organization: '262111'
+      keyword: 人口
+      only_package: true
+      history: true
+      license: CC-BY-4.0
+      catalog_licenses: [cc-by-40-intl]
+      date_pattern: 令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日
+      fields: {area_name: 1, population: 2, households: 5}
+      resource_formats: [XLSX]
+      format: XLSX
+      reiwa: true
+      history_start: 2025-03-01
+      header_rows: 5
+      skip_rows: '|前月|前月との増減'
+      total_row: 総数
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表
