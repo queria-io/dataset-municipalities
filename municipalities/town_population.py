@@ -232,7 +232,8 @@ def ward_archive(data: bytes, city: str, ward_count: int) -> list[list[str]]:
                 raise ValueError(f"Unexpected population CSV columns: {f.filename}")
             owner = None
             for row in reader:
-                if not any(v.strip() for v in row):
+                # Old exports may end with a DOS EOF marker followed by empty fields.
+                if not any(v.strip() for v in row) or (row[0] == "\x1a" and not any(row[1:])):
                     continue
                 if any(v.strip() for v in row[len(header):]) or len(row) < len(header):
                     raise ValueError(f"Unexpected population row width: {f.filename}")
