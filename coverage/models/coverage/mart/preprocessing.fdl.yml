@@ -12,7 +12,7 @@ description:
     - kind が correction: 行の値や見出しの補正。code は labels のラベルです
 
 
-    rows は補正後のテーブルで該当する行数で、除外した行は含みません。setting と、個人の氏名を置き換えた補正（private_home）では空です。'
+    rows は補正後のテーブルで該当する行数で、除外した行は含みません。setting と、個人の氏名を置き換えた補正（private_home、private_owner）では空です。'
   en: 'The preprocessing each file needed to become a table. Each row is one kind
     of preprocessing in one check.
 
@@ -24,7 +24,8 @@ description:
 
 
     rows is the number of affected rows in the corrected table, without the rows removed.
-    It is empty for settings and for replacing personal names (private_home).'
+    It is empty for settings and for replacing personal names (private_home
+    and private_owner).'
 columns:
 - name: check_id
   title: 確認の ID

@@ -25,7 +25,9 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import directory, governments, observation_tables, private_home, published, registry, status  # noqa: E402
+from municipalities import (  # noqa: E402
+    directory, governments, observation_tables, owner_checks, private_home, published, registry, status,
+)
 
 BUILD = Path("build")
 CITY_CATALOG = os.environ.get(
@@ -156,6 +158,8 @@ def copy_file_checks(con: duckdb.DuckDBPyConnection, sources: dict[str, list[str
         con.execute(f"CREATE OR REPLACE TABLE {table} ({schema})")
         for source in sources[table]:
             con.execute(f"INSERT INTO {table} BY NAME SELECT * FROM {source}")
+    owner_checks.hide_published(con)
+    for table in FILE_CHECKS:
         rows = HIDE_HOMES.get(table, lambda query: query)(f"SELECT * FROM {table}")
         con.execute(f"COPY ({rows}) TO '{BUILD}/checks_{table}.parquet' (FORMAT parquet)")
         log.info("checks.%s: %d tables", table, len(sources[table]))

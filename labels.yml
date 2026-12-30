@@ -241,6 +241,12 @@
   requirement: レコードの単位
   effect: none
   affects_stage: false
+- code: private_owner
+  text: 文化財の所有者等に個人の氏名などを含む {count} 行は、氏名などを「個人」に置き換えました
+  fixable: true
+  requirement: レコードの単位
+  effect: none
+  affects_stage: false
 - code: stale
   text: 最終更新から 1 年以上たっています（{date}）
   fix: 内容を確認して更新し、カタログの最終更新日を確認した日付にする

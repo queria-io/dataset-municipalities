@@ -77,8 +77,16 @@ def test_comparisons_and_preprocessing_join_the_check():
         ("date_format", 2, 2), ("missing_column", 1, 0), ("OP-10", 4, None), ("OP-12", 0, None)]
 
 
+def test_owner_correction_is_not_a_home_or_a_finding():
+    result = ot.tables([record(item="cultural_property", operations={"OP-04": 1})])
+    correction, = result["preprocessing"]
+    assert correction["code"] == "private_owner"
+    assert correction["rows"] is None
+    assert not result["findings"]
+
+
 def test_every_operation_has_a_definition():
-    assert {c["code"] for c in ot.codes() if c["kind"] == "operation"} == set(CODES) - {ot.HOME}
+    assert {c["code"] for c in ot.codes() if c["kind"] == "operation"} == set(CODES) - {ot.PRIVACY}
 
 
 def test_archive_becomes_parquet(tmp_path):

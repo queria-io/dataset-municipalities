@@ -75,6 +75,13 @@ def test_compare_omits_hidden_names_and_counts_only_format_differences():
     assert result["compared"] == result["reassigned"] == result["format_only"] == 1
 
 
+def test_owner_is_not_an_identifier_when_an_address_is_missing():
+    row = {"ID": "1", "名称": "見本の文化財", "所有者等": "見本太郎"}
+    after = row | {"ID": "2", "所有者等": "個人"}
+    result = compare(ITEMS["cultural_property"], tuple(row), [row], [after])
+    assert result["before_without_identity"] == result["after_without_identity"] == 1
+
+
 def facilities(numbers, url=None):
     return [{"名称": f"施設{i}", "所在地_連結表記": f"町{i}", "ID": number, "source_url": url}
             for i, number in enumerate(numbers)]
