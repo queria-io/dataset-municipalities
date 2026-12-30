@@ -435,6 +435,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months",
                             "empty_row_metadata", "wrong_codes"}
                 or entry.get("prefecture_layout")
+                or (entry and isinstance(e, read.EmptyResponse))
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)

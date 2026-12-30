@@ -305,6 +305,8 @@ lg_code,checked_on,url,status,items
 150002,2026-12-30,https://www.pref.niigata.lg.jp/uploaded/attachment/395584.csv,listed,open_data_list
 150002,2026-12-30,https://www.pref.niigata.lg.jp/uploaded/attachment/395584.csv,not_found,aed bicycle_parking cultural_property evacuation_space event fire_hydrant food_business garbage_separation polling_place population preschool public_facility public_toilet school_district school_lunch support_system tourism
 190004,2026-12-30,https://catalog.dataplatform-yamanashi.jp/dataset/12019_edaa09000,listed,town_population
+230006,2026-12-30,https://www.pref.aichi.jp/soshiki/digital/aichi-free-wifi.html,listed,public_wireless_lan
+230006,2026-12-30,https://www.pref.aichi.jp/soshiki/eisei/opendata-shokuhin.html,listed,food_business
 230006,2026-12-30,https://www.pref.aichi.jp/soshiki/bosai/bosai-keikaku.html,document,evacuation_space
 280003,2026-12-30,https://web.pref.hyogo.lg.jp/opendata/index.php?displayedresults=100000,not_found,aed bicycle_parking care_service educational_institution evacuation_space event fire_hydrant garbage_separation open_data_list polling_place population preschool public_facility public_toilet school_district school_lunch support_system tourism
 380008,2026-12-30,https://www.pref.ehime.jp/opendata-catalog/dataset/2354/resource/12704/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF%E4%B8%80%E8%A6%A7.csv,listed,open_data_list

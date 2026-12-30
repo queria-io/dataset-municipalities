@@ -7,13 +7,13 @@ description:
   ja: |-
     愛知県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
-    AEDの名称と設置位置には設置場所概要の全文を残しています。食品営業者台帳の対象は2026年4月から11月です。
+    AEDの名称と設置位置には設置場所概要の全文を残しています。
 
     出典：愛知県（各ファイルの URL は checks.source にあります）。Queria が加工したものです。
   en: |-
     Open data published by Aichi Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
-    The AED name and location retain the full site description. Food business records cover April through November 2026.
+    The AED name and location retain the full site description.
 
     Source: Aichi Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
