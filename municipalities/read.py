@@ -39,6 +39,10 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+class EmptyResponse(OSError):
+    """The server answered without a file, as some do for clients they hold back (HTTP 202)."""
+
+
 @observations.track_download
 def download(url: str, format: str = "") -> bytes:
     if format == "HTML":
@@ -56,6 +60,8 @@ def download(url: str, format: str = "") -> bytes:
         return data
     try:
         data = _fetch(url)
+        if not data:
+            raise EmptyResponse(f"Empty response: {url}")
         if format in ("CSV", "XLSX") and urllib.parse.urlsplit(url).path.lower().endswith(".zip"):
             return _zipped_component(data, format.lower(), url)
         return data
