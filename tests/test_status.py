@@ -111,6 +111,19 @@ def test_every_label_that_shows_has_a_fix():
 
 
 
+def test_website_survey_only_fills_unchecked_pairs():
+    items = [{"id": k, "ods_no": n} for n, k in enumerate(("aed", "hospital", "other", "new"), 1)]
+    result = status.rows(
+        ["A", "B"], items, EFFECTS, checks={("A", "aed"): True}, issues={}, searched=set(),
+        discovery={"B": {1}},
+        websites={("A", "aed"): "not_found", ("A", "hospital"): "document",
+                  ("A", "other"): "listed", ("B", "aed"): "not_found"},
+    )
+    assert [row[2] for row in result] == [
+        "table", "document", "listed", "unchecked", "listed", "not_found", "not_found", "not_found",
+    ]
+
+
 def test_site_search_only_covers_recorded_pairs():
     import csv
     from datetime import date

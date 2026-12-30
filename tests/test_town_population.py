@@ -569,6 +569,23 @@ def test_office_register_monthly_totals():
     assert rows[1:] == [["2026-01-01", "東町", "3", "2"], ["2026-01-01", "合計", "3", "2"]]
 
 
+def test_district_blocks_separates_subtotals_and_checks_layout():
+    rows = [
+        [], [], ["基準日"],
+        ["地区", "", "世帯数", "人口", "", "", "", "世帯数", "人口", "", ""],
+        ["", "", "", "総数", "男", "女", "", "", "総数", "男", "女"],
+        ["全市", "", "3", "5", "2", "3", "乙町", "2", "3", "1", "2"],
+        ["地区計", "", "3", "5", "2", "3", "甲町", "1", "2", "1", "1"],
+    ]
+    result = town_population.district_blocks(rows, [2, 7], "基準日")
+    assert result[1:] == [["全市", "3", "5", "2", "3"],
+                          ["乙町", "2", "3", "1", "2"], ["甲町", "1", "2", "1", "1"]]
+    with pytest.raises(ValueError):
+        town_population.district_blocks(rows, [2], "基準日")
+    with pytest.raises(ValueError):
+        town_population.district_blocks(rows, [2, 7], "別の日")
+
+
 def test_japanese_month_in_district_rows():
     assert town_population.row_date("平成31年4月", True) == date(2019, 4, 30)
     assert town_population.row_date("令和元年5月", True) == date(2019, 5, 31)

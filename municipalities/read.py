@@ -55,7 +55,10 @@ def download(url: str, format: str = "") -> bytes:
         gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
         return data
     try:
-        return _fetch(url)
+        data = _fetch(url)
+        if format in ("CSV", "XLSX") and urllib.parse.urlsplit(url).path.lower().endswith(".zip"):
+            return _zipped_component(data, format.lower(), url)
+        return data
     except urllib.error.HTTPError as e:
         # dataeye serves an uploaded file at /resource_download/<id> and a linked one at /resource_link/<id>
         if e.code == 404 and "/resource_download/" in url:
@@ -91,7 +94,9 @@ def _zipped_component(data: bytes, extension: str, url: str) -> bytes:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = [m for m in archive.infolist() if not m.is_dir()]
         if len(members) != 1 or not members[0].filename.lower().endswith(f".{extension}"):
-            raise ValueError(f"Expected one .{extension} file in the Shapefile component: {url}")
+            raise ValueError(f"Expected one .{extension} file in the archive: {url}")
+        if extension in ("csv", "xlsx") and members[0].file_size > 100_000_000:
+            raise ValueError(f"Table exceeds 100 MB: {url}")
         return archive.read(members[0])
 
 
