@@ -49,6 +49,7 @@ from municipalities import (
     rejected_sources,
     roadside_land_value,
     parcel,
+    polling_place,
     private_home,
     published,
     read,
@@ -56,6 +57,7 @@ from municipalities import (
     registry,
     tky2jgd,
     town_population,
+    versions,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -266,6 +268,22 @@ def combine_files(parts: list[tuple[str, judge.Result]]) -> judge.Result:
                         [row | {"_source_url": url} for url, result in parts for row in result.rows])
 
 
+def judge_rows(item: dict, aliases: dict[str, str], rows: list[list[str]], publisher: str,
+               modified: str, today: date, *, layout: str = "", **options) -> judge.Result:
+    """Judge a table as published. A reviewed layout supplies the corrected rows separately."""
+    result = judge.judge(item, item["columns"], aliases, rows, publisher, modified, today, **options)
+    if layout not in polling_place.LAYOUTS:
+        return result
+    arranged = judge.judge(item, item["columns"], aliases, polling_place.LAYOUTS[layout](rows),
+                           publisher, modified, today).rows
+    if not arranged:
+        raise ValueError(f"No standard rows after rearranging {layout}")
+    # Rows of another unit can differ only in the columns that the layout reads
+    issues = [i for i in result.issues if i.label != "duplicate_row"]
+    return judge.Result(issues + [judge.Issue("rearranged_layout", count=len(arranged), fixed=True)],
+                        result.header, [r | {"_fixes": [*r["_fixes"], "rearranged_layout"]} for r in arranged])
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -393,6 +411,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
+        if member := entry.get("archive_member"):
+            data = parcel.zip_member(data, member)
         if "care_addresses" in entry:
             table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
         elif source.format == "HTML":
@@ -403,7 +423,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             table = read.read(data, source.format, sheet=sheet)
         else:
             table = read.read(data, source.format)
-        if "layout" in entry:
+        if "layout" in entry and entry["layout"] not in polling_place.LAYOUTS:
             table = read.Table(hokkaido_tables.select(table.rows, entry["layout"]), table.encoding)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if catalog.refuses(m.get("portal", ""), e):
@@ -411,7 +431,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months"}
+        if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months",
+                            "empty_row_metadata", "wrong_codes"}
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -446,8 +467,10 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         item = item | {"polling_coordinates": True}
     if entry.get("continued_names"):
         item = item | {"continued_names": True}
-    result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
-                         inspect_inventory=observations.record_file_list)
+    item = item | {key: entry[key] for key in ("empty_row_metadata", "wrong_codes") if key in entry}
+    layout = entry.get("layout", "")
+    result = judge_rows(item, aliases, selected, m["lg_code"], source.modified, today, layout=layout,
+                        inspect_inventory=observations.record_file_list)
     if "previous_months" in entry:
         if entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet"} or source.format != "CSV":
             raise ValueError("Expected monthly CSV files with a common header")
@@ -478,21 +501,26 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             observations.stage("download", url)
             data = read.download(url, source.format)
             observations.stage("normalize")
-            parts.append((url, judge.judge(item, item["columns"], aliases, read.read(data, source.format).rows,
-                                           m["lg_code"], source.modified, today)))
+            parts.append((url, judge_rows(item, aliases, read.read(data, source.format).rows,
+                                          m["lg_code"], source.modified, today, layout=layout)))
         result = combine_files(parts)
-    if parameters := entry.get("tky2jgd_parameters"):
-        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes())
-        result = judge.Result(result.issues + issues, result.header, converted)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
+    if "empty_row_metadata" in entry and not result.rows:
+        raise ValueError(f"No data rows in the configured file: {source.url}")
     if "delimiter" in entry and not result.rows:
         raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
     if source.format == "HTML" and not result.rows:
         raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
+    # Derive identifiers from the source coordinates before changing their datum.
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
+                                                 item["row_name"], entry.get("tky2jgd_unconverted", ()),
+                                                 entry.get("tky2jgd_only", ()))
+        result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 
 
@@ -606,21 +634,6 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def comparison_base(work: str) -> str | None:
-    """Read only the immutable apply base. Do not persist the working path or remote."""
-    try:
-        status = json.loads(subprocess.check_output(
-            ["fdl", "status", work, "--json"], timeout=15, stderr=subprocess.DEVNULL))
-    except (OSError, subprocess.SubprocessError, ValueError):
-        return None
-    if not isinstance(status, dict) or status.get("ref") != "refs/heads/apply":
-        return None
-    base = status.get("base")
-    if isinstance(base, str) and re.fullmatch("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base):
-        return base
-    return None
-
-
 def check_disappeared(con, checks):
     """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
     if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
@@ -658,7 +671,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                   and ("ods_no" in item or item["id"] == "town_population")]
     if not candidates and not read_sources and not checks:
         return
-    base = comparison_base(work) if candidates and checks else None
+    base = versions.building() if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
     tables = tuple(dict.fromkeys(table for item, _, _ in candidates for table in id_history.table_names(item)))

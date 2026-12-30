@@ -112,11 +112,46 @@
     - {"lg_code": "032077", "title": "AED設置箇所一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_aed.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "015491", "title": "AED設置箇所一覧", "page_url": "https://www.town.kunneppu.hokkaido.jp/life/somu/kohokotyo/opendata_download.html", "url": "https://www.town.kunneppu.hokkaido.jp/fs/7/0/2/8/2/_/1.AEDsettikasyo_csv.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"住所": "所在地_連結表記"}}
     - {"lg_code": "015202", "title": "幌延町内 AED設置状況", "page_url": "https://www.harp.lg.jp/opendata/dataset/1271.html", "url": "https://www.harp.lg.jp/opendata/fs/2/5/6/0/_/_____AED________.csv", "format": "CSV", "license": "表示（CC BY）"}
+    - {"lg_code": "272159", "title": "AED設置個所一覧", "page_url": "https://data.bodik.jp/dataset/272159_aed", "url": "https://data.bodik.jp/dataset/a00f769c-0b01-4248-8f4c-ab4358c7af61/resource/3e43b249-fddd-48e1-ae8d-5aeac5353915/download/272159_aed_202606.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "neyagawa-ods-tky2jgd.par", "tky2jgd_only": ["寝屋川市立寝屋川市中央図書館", "教育支援センター", "寝屋川市パスポートセンター", "望が丘ブランチ（望が丘地域交流スペース）"]}
+    - {"lg_code": "282251", "title": "朝来市＿AED設置場所(公共施設)一覧", "page_url": "https://data.bodik.jp/dataset/282251_aed_public_facility", "url": "https://data.bodik.jp/ja/dataset/ef690c7d-60f1-4376-a58c-39c550dbfdcc/resource/d364cb2e-9308-442f-adad-d4a2e19d9b29/download/282251_aed0_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "asago-ods-tky2jgd.par", "tky2jgd_only": ["朝来市大蔵地区市民会館", "朝来市東河地区市民会館", "朝来市竹田地区市民会館", "山城の郷", "道の駅  但馬のまほろば", "情報館　天空の城"]}
+    - {"lg_code": "272272", "title": "AED設置箇所一覧", "page_url": "https://data.bodik.jp/dataset/272272_8", "url": "https://data.bodik.jp/dataset/6c698bda-be93-4999-84c3-805bcaff90ef/resource/570611a2-63a6-4a71-9496-d7b044f776fe/download/272272_aed.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par", "tky2jgd_unconverted": ["東大阪市民美術センター", "東大阪市文化創造館", "旧河澄家", "五条老人センター", "花園中央公園", "東大阪市立長瀬青少年センター", "徳庵駅前自転車駐車場", "鴻池新田駅前地下自転車駐車場", "吉田駅前自転車駐車場", "新石切駅前第1自転車駐車場", "布施駅前北口地下自転車駐車場", "小阪駅前西自転車駐車場", "若江岩田駅前自転車駐車場", "瓢箪山駅前自転車駐車場"]}
+    - {"lg_code": "412015", "title": "佐賀市AED設置施設一覧", "page_url": "https://data.bodik.jp/dataset/412015_aed_facilities", "url": "https://data.bodik.jp/ja/dataset/c740b424-029f-4fa3-8f3c-cd1c2e0541a6/resource/bfc51bd8-517b-4570-ac7d-d66851b35d33/download/r7_aed.csv", "format": "CSV", "license": "cc-by", "tky2jgd_parameters": "saga-ods-tky2jgd.par", "tky2jgd_unconverted": ["佐賀バルーンミュージアム", "川上公民館", "西川副公民館", "富士しゃくなげ湖水上競技場", "久保田支所庁舎", "衛生センター"]}
+    - {"lg_code": "192139", "title": "AED設置箇所一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/aedsechikasho.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "203211", "title": "AED設置箇所一覧", "page_url": "https://www.town.karuizawa.lg.jp/page/1750.html", "url": "https://www.town.karuizawa.lg.jp/uploaded/attachment/2529.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232033", "title": "AED設置箇所一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/aed20251006.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "AED設置箇所一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232068", "title": "AED設置箇所一覧", "page_url": "https://www.city.kasugai.lg.jp/shisei/gyousei/jouhoukoukai/opendata/opendatalist.html", "url": "https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/013/768/23206_aed_R8.csv", "format": "CSV", "license": "CC-BY", "aliases": {"_名称": "名称", "AED設置場所": "設置位置"}}
+    - {"lg_code": "232076", "title": "AED設置箇所一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/shobosho/gyomu/1/1/2/3766.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/55/aed_r8_11_18.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地＿連結標記": "所在地_連結表記"}}
+    - {"lg_code": "232092", "title": "AED設置箇所一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "AED設置箇所一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_aed_20261102.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "AED設置箇所一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/aed20250620.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "AED設置箇所一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/08_232203_aed.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232254", "title": "AED設置箇所一覧", "page_url": "https://www.city.chiryu.aichi.jp/shisei/opendata/1451813538835.html", "url": "https://www.city.chiryu.aichi.jp/material/files/group/3/232254_aed.csv", "format": "CSV", "license": "CC-BY", "aliases": {"名称1": "名称", "ＡＥＤ設置場所": "設置位置"}}
+    - {"lg_code": "232289", "title": "AED設置箇所一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000002373.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000002/2373/232289_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232297", "title": "AED設置箇所一覧", "page_url": "https://www.city.toyoake.lg.jp/3879.htm", "url": "https://www.city.toyoake.lg.jp/secure/5223/23229_aed_settibasyo.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}}
+    - {"lg_code": "232360", "title": "AED設置箇所一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/08_232360_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "AED設置箇所一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234257", "title": "AED設置箇所一覧", "page_url": "https://www.town.kanie.aichi.jp/soshiki/2/opendata.html", "url": "https://www.town.kanie.aichi.jp/uploaded/attachment/25204.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234419", "title": "AED設置箇所一覧", "page_url": "https://www.town.agui.lg.jp/0000005500.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5500/234419_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "242144", "title": "AED設置箇所一覧", "page_url": "https://www.city.inabe.mie.jp/shisetsu/1010659/1010658.html", "url": "https://www.city.inabe.mie.jp/_res/projects/default_project/_page_/001/010/658/aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "243418", "title": "AED設置箇所一覧", "page_url": "https://www2.town.komono.mie.jp/soshiki/1/2122.html", "url": "https://www2.town.komono.mie.jp/uploaded/attachment/4995.csv", "format": "CSV", "license": "PDL-1.0"}
+    - {"lg_code": "282146", "title": "AED設置箇所一覧", "page_url": "https://www.city.takarazuka.hyogo.jp/1060686/1060716/1008153/1011278/1057271/1029611.html", "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/029/611/24h.xlsx", "format": "XLSX", "license": "CC-BY", "additional_urls": ["https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/029/611/matikadokoukyou20260730.xlsx"]}
+    - {"lg_code": "285013", "title": "AED設置箇所一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "AED設置箇所一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_aed_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.名称": "名称", "2.名称_カナ": "名称_カナ", "3.所在地_連結表記": "所在地_連結表記", "4.所在地_都道府県": "所在地_都道府県", "5.所在地_市区町村": "所在地_市区町村", "6.所在地_町字": "所在地_町字", "7.所在地_番地以下": "所在地_番地以下", "9.緯度": "緯度", "10.経度": "経度", "11.設置位置": "設置位置", "12.電話番号": "電話番号", "13.連絡先メールアドレス": "連絡先メールアドレス", "14.連絡先FormURL": "連絡先FormURL", "16.郵便番号": "郵便番号", "17.法人番号": "法人番号", "18.団体名": "団体名", "19.利用可能曜日": "利用可能曜日", "20.開始時間": "開始時間", "21.終了時間": "終了時間", "22.利用可能日時特記事項": "利用可能日時特記事項", "23.小児対応設備の有無": "小児対応設備の有無"}}
+    - {"lg_code": "303437", "title": "AED設置箇所一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_aed.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "393649", "title": "AED設置箇所一覧", "page_url": "https://www.vill.okawa.kochi.jp/life/dtl.php?hdnKey=1462", "url": "https://www.vill.okawa.kochi.jp/download/?t=LD&id=1462&fid=2182", "format": "XLSX", "license": "CC-BY", "aliases": {"団体名": "名称", "設置場所": "設置位置"}}
     - {"lg_code": "082015", "title": "AED設置場所 - オープンデータ - 水戸市ホームページ", "page_url": "https://www.city.mito.lg.jp/site/open-data/1613.html", "url": "https://www.city.mito.lg.jp/uploaded/attachment/29671.xlsx", "format": "XLSX", "license": "CC-BY", "summary_rows": [{"番号": "", "施設名": "", "設置場所": "計"}, {"番号": "", "施設名": "設置台数", "設置場所": "設置施設数"}]}
     - {"lg_code": "242055", "title": "ＡＥＤ設置箇所一覧", "page_url": "https://data.bodik.jp/dataset/242055_aed", "url": "https://data.bodik.jp/ja/dataset/6f9266b5-e207-4baa-97e7-eb33c1592af8/resource/7e89eca7-5f5c-4195-b860-37e29e7782a0/download/_aed_s_s.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
     - {"lg_code": "016314", "title": "AED設置箇所一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/75.html", "url": "https://www.harp.lg.jp/opendata/fs/1/0/4/7/8/_/016314_aed_202504.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "012131", "title": "AED設置個所一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1675.html", "url": "https://www.harp.lg.jp/opendata/fs/1/3/0/0/8/_/012131-aed.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "452033", "title": "AED設置箇所一覧(公共施設)", "page_url": "https://data.bodik.jp/dataset/452033_aed", "url": "https://data.bodik.jp/dataset/bf626c59-4a52-421a-922c-b7f2ae75ac8a/resource/10785bd4-c4e1-44bc-b4a8-cc1edf3babcb/download/aed.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"具体的な設置場所": "設置位置"}}
+    - lg_code: '252018'
+      title: AED設置事業所一覧
+      page_url: https://data.bodik.jp/dataset/252018_p_40590_40590
+      url: https://data.bodik.jp/ja/dataset/999caef4-7e90-4fd2-98eb-fd94368e9a2f/resource/3e5b513e-de51-4459-af70-6fda94e1bed3/download/od405902026022700200.csv
+      format: CSV
+      license: cc-by
+      tky2jgd_parameters: otsu-aed-tky2jgd.par
     - {"lg_code": "084433", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1902", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15298", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-09-24"}
     - {"lg_code": "083020", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1836", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14897", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "AED設置箇所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=919", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2830", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
@@ -140,7 +175,7 @@
     - {"lg_code": "082074", "title": "結城市内の公共施設におけるAED設置個所一覧", "page_url": "https://www.city.yuki.lg.jp/opendata.php?mode=detail&code=5", "url": "https://www.city.yuki.lg.jp/opendata_download.php?code=3", "format": "XLSX", "license": "CC-BY-4.0", "modified": "2021-03-05"}
     - {"lg_code": "072109", "title": "AED設置箇所一覧", "page_url": "https://www.city.nihonmatsu.lg.jp/opendata.php?mode=detail&code=2", "url": "https://www.city.nihonmatsu.lg.jp/opendata_download.php?code=29", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-03-10"}
     - {"lg_code": "022101", "title": "【平川市】AED設置箇所一覧", "page_url": "https://opendata.pref.aomori.lg.jp/dataset/2031.html", "url": "https://opendata.pref.aomori.lg.jp/dataset/2031/resource/26989/AED%E8%A8%AD%E7%BD%AE%E5%A0%B4%E6%89%80%E4%B8%80%E8%A6%A7_%E5%B9%B3%E5%B7%9D%E5%B8%82.csv", "format": "CSV", "license": "表示（CC BY）", "modified": "2025-01-21"}
-    - {"lg_code": "052141", "title": "AED設置箇所一覧", "page_url": "https://www.city.nikaho.akita.jp/soshikikarasagasu/gyoukakusuishinka/gyoumuannai/1778.html", "url": "https://www.city.nikaho.akita.jp/material/files/group/9/052141_aed.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
+    - {"lg_code": "052141", "title": "AED設置箇所一覧", "page_url": "https://www.city.nikaho.akita.jp/soshikikarasagasu/gyoukakusuishinka/gyoumuannai/1778.html", "url": "https://www.city.nikaho.akita.jp/material/files/group/9/052141_aed.xlsx", "format": "XLSX", "license": "CC-BY-4.0", "tky2jgd_parameters": "nikaho-ods-tky2jgd.par"}
     - {"lg_code": "074462", "title": "AED設置箇所一覧", "page_url": "https://www.vill.showa.fukushima.jp/procedure/1120/", "url": "https://www.vill.showa.fukushima.jp/uploads/2021/03/074462_aed.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "142182", "title": "AED設置箇所一覧", "page_url": "https://www.city.ayase.kanagawa.jp/gyoseijoho/johokokai_kojinjohohogo_gyoseifufukushinsa/opendata/10777.html", "url": "https://www.city.ayase.kanagawa.jp/material/files/group/8/aed202202.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"AED設置施設": "名称"}}
     - {"lg_code": "193658", "title": "AED設置箇所一覧", "page_url": "https://www.town.minobu.lg.jp/page/1424.html", "url": "https://www.town.minobu.lg.jp/uploaded/attachment/2848.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
@@ -679,6 +714,7 @@
       title: "【宇治市】AED設置場所"
       page_url: https://data.bodik.jp/dataset/262048_r5_aed
       url: https://data.bodik.jp/dataset/55f33296-d0d2-4cab-b600-f5149c54e4db/resource/4fada9e5-3954-4c2a-a7bd-fada1ce010a3/download/r5ujiaed_2024030414283184.xlsx
+      tky2jgd_parameters: uji-ods-tky2jgd.par
       format: XLSX
       license: "CC-BY-4.0"
       modified: "2024-03-04"
@@ -1180,9 +1216,16 @@
     収容人数: 想定収容人数
     収容可能人数: 想定収容人数
   sources:
+    - {"lg_code": "393860", "title": "オープンデータ 一覧 | 町政・議会 | 広報・広聴 | いの町 指定緊急避難場所一覧 エクセル版 CSV版 総務課危機管理室 令和5年5月12日", "page_url": "https://www.town.ino.kochi.jp/chosei/kohokocho/6919/", "url": "https://www.town.ino.kochi.jp/word/open/03_evacuation_space_2605.xlsx", "format": "XLSX", "license": "CC-BY-4.0", "tky2jgd_parameters": "ino-ods-tky2jgd.par", "tky2jgd_only": ["紙の博物館（駐車場）", "天理教伊野大教会", "伊野公民館", "内野公園", "ＪＡ高知県伊野支所4Ｆホール", "仁淀川漁協３階会議室", "サンシャインラヴィーナ駐車場", "高知ニュードライバー学院", "若宮様", "天王コミュニティセンター", "サンプラザ新鮮館天王", "いの町総合運動場テニス場", "星神社", "観音様", "住吉神社", "吾北小学校", "吾北中学校", "吾北運動場"]}
+    - {"lg_code": "015814", "title": "胆振総合振興局管内の避難場所、避難所【北海道】 015814_厚真町_避難所、避難場所.csv", "page_url": "https://www.harp.lg.jp/opendata/dataset/1884.html", "url": "https://www.harp.lg.jp/opendata/dataset/1884/resource/5091/015814_%E5%8E%9A%E7%9C%9F%E7%94%BA_%E9%81%BF%E9%9B%A3%E6%89%80%E3%80%81%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80.csv", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "atsuma-ods-tky2jgd.par", "tky2jgd_only": ["幌内マナビィハウス駐車場", "厚真中央小学校", "厚真中央小学校グラウンド", "厚南会館", "厚南会館駐車場", "上厚真小学校", "スポーツセンター", "スポーツセンター駐車場", "厚真中学校", "厚真中学校グラウンド"]}
+    - {"lg_code": "406473", "title": "築上町指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/406473_hinanjo", "url": "https://data.bodik.jp/dataset/9b833e90-a94f-452f-97e8-314f6899606a/resource/b81b27e8-bfcb-4c40-88e5-95fb550fc2a6/download/40647evacuationspace.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "chikujo-ods-tky2jgd.par"}
+    - {"lg_code": "013030", "title": "013030_当別町_避難所、避難場所.csv", "page_url": "https://www.harp.lg.jp/opendata/dataset/1882.html", "url": "https://www.harp.lg.jp/opendata/dataset/1882/resource/5034/013030_%E5%BD%93%E5%88%A5%E7%94%BA_%E9%81%BF%E9%9B%A3%E6%89%80%E3%80%81%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80.csv", "format": "CSV", "license": "CC-BY", "modified": "2022-11-29", "tky2jgd_parameters": "tobetsu-ods-tky2jgd.par", "tky2jgd_unconverted": ["青山会館", "旧中小屋小学校", "当別太会館", "高岡会館", "白樺公園", "ふとみ銘泉万葉の湯", "みどりの会館", "石狩平原カントリーゴルフクラブ"]}
+    - {"lg_code": "392049", "title": "指定緊急避難場所一覧 CSV版", "page_url": "https://www.city.nankoku.lg.jp/life/life_dtl.php?hdnKey=6794", "url": "https://www.city.nankoku.lg.jp/file/opendata/2021_hinansho.csv", "format": "CSV", "license": "", "tky2jgd_parameters": "nankoku-ods-tky2jgd.par", "tky2jgd_unconverted": ["錦城公園", "ＪＡ高知病院", "ケアハウス白山荘", "高知空港旅客ターミナルビル", "高知大学農林海洋科学部", "高知工業高等専門学校"]}
+    - {"lg_code": "192139", "title": "指定緊急避難場所一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/hinanjo.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "102113", "title": "2 指定緊急避難場所一覧[Excelファイル／26KB] xlsx 危機管理課", "page_url": "https://www.city.annaka.lg.jp/page/1209.html", "url": "https://www.city.annaka.lg.jp/uploaded/attachment/2917.xlsx", "format": "XLSX", "license": "PDL-1.0", "aliases": {"施設名": "名称", "住所（地番）": "所在地_連結表記"}}
     - {"lg_code": "382132", "title": "指定避難場所一覧 [CSVファイル／3KB]", "page_url": "https://www.city.shikokuchuo.ehime.jp/site/opendate/", "url": "https://www.city.shikokuchuo.ehime.jp/uploaded/attachment/12452.csv", "format": "CSV", "license": "CC-BY", "aliases": {"施設名": "名称", "所在地": "所在地_連結表記"}}
     - {"lg_code": "082201", "title": "指定緊急避難場所一覧／つくば市公式ウェブサイト", "page_url": "https://www.city.tsukuba.lg.jp/soshikikarasagasu/shichokoshitsukikikanrika/gyomuannai/1/2/1000608.html", "url": "https://www.city.tsukuba.lg.jp/material/files/group/4/202412hinannbasyo.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"施設名": "名称", "所在地": "所在地_連結表記"}}
+    - {"lg_code": "272272", "title": "指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/272272_3", "url": "https://data.bodik.jp/dataset/9f6ffd2e-ddc0-421b-b04f-aa8c59150856/resource/163c15c0-7208-4dbf-980d-da2f6867e751/download/272272_evacuation_space.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "084433", "title": "指定緊急避難場所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1777", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14505", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-02-05"}
     - {"lg_code": "083020", "title": "指定緊急避難場所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1830", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14893", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "指定緊急避難場所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=916", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2822", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
@@ -1683,6 +1726,8 @@
       title: "東京都青梅市における避難所一覧"
       page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132055d0000000006
       url: https://www.opendata.metro.tokyo.lg.jp/ome/132055_evacuation_space.xlsx
+      tky2jgd_parameters: ome-ods-tky2jgd.par
+      tky2jgd_only: ["御岳山ふれあいセンター", "沢井市民センター多目的室", "青梅市立第六小学校体育館", "青梅市立西中学校体育館", "青梅市立第五小学校体育館", "梅郷市民センター", "畑中保育園", "青梅市立第一中学校体育館", "成木市民センター", "青梅市立第七中学校体育館", "青梅市立第一小学校体育館", "長淵市民センター", "青梅市立第二小学校体育館", "青梅市立第四小学校体育館", "青梅市立第二中学校体育館", "青梅市立第七小学校体育館", "小曾木市民センター", "青梅市立第六中学校体育館", "東青梅市民センター", "青梅市立吹上小学校体育館", "青梅市立吹上中学校体育館", "青梅市立霞台中学校体育館", "河辺町南自治会館", "住友金属鉱山アリーナ青梅", "青梅市立友田小学校体育館", "青梅市立河辺小学校体育館", "大門市民センター", "青梅市立第三中学校体育館", "青梅市立若草小学校体育館", "河辺市民センター", "青梅市立第三小学校体育館", "青梅市立霞台小学校体育館", "青梅市立泉中学校体育館", "東原公園球技場", "新町市民センター", "青梅市立藤橋小学校体育館", "青梅市立今井小学校体育館", "青梅市立新町小学校体育館", "今井市民センター", "新田山公園", "自立センター"]
       format: XLSX
       license: "CC-BY-4.0"
     - lg_code: '132101'
@@ -3241,6 +3286,20 @@
     - {"lg_code": "072036", "title": "地域・年齢別人口", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453612_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "052159", "title": "地域・年齢別人口", "page_url": "https://www.city.semboku.akita.jp/government/opendata/index.html", "url": "https://www.city.semboku.akita.jp/government/opendata/documents/01_population_20230531.csv", "format": "CSV", "license": "仙北市オープンデータ利用規約"}
     - {"lg_code": "032077", "title": "地域・年齢別人口", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_population_20241231.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "382078", "title": "地域・年齢別人口", "page_url": "https://www.city.ozu.ehime.jp/site/opendata/41647.html", "url": "https://www.city.ozu.ehime.jp/uploaded/attachment/49128.zip", "format": "CSV", "license": "CC-BY", "archive_member": "382078_population_20261130.csv"}
+    - {"lg_code": "173843", "title": "地域・年齢別人口", "page_url": "https://www.town.shika.lg.jp/page/1245.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/6030.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "192139", "title": "地域・年齢別人口", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/jinko.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232068", "title": "地域・年齢別人口", "page_url": "https://www.city.kasugai.lg.jp/shisei/toukei/1033871/1008359.html", "url": "https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/008/359/R08.10.01choubetsu5saiOD.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232076", "title": "地域・年齢別人口", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/shimin/s_shimin/2/3/1/2545.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/22/232076_population2026-9-30.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232173", "title": "地域・年齢別人口", "page_url": "https://www.city.konan.lg.jp/shisei/toukei/1012926/index.html", "url": "https://www.city.konan.lg.jp/_res/projects/default_project/_page_/001/012/926/232173_population_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "地域・年齢別人口", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_population.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "地域・年齢別人口", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/04_232203_population_2023-2024.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "地域・年齢別人口", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/126.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/232360_population.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232378", "title": "地域・年齢別人口", "page_url": "https://www.city.ama.aichi.jp/shisei/about/toukei/1006656.html", "url": "https://www.city.ama.aichi.jp/_res/projects/default_project/_page_/001/006/656/232378_population_20230401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "地域・年齢別人口", "page_url": "https://www.town.oji.nara.jp/kakuka/jyuminfukushibu/jyumin/gyomuannai/6341.html", "url": "https://www.town.oji.nara.jp/material/files/group/6/11gatumatuooaza_nennreibetuCSV.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.地域名": "地域名", "2.総人口": "総人口", "3.男性": "男性", "4.女性": "女性", "5.0-4歳の男性": "0-4歳の男性", "6.0-4歳の女性": "0-4歳の女性", "7.5-9歳の男性": "5-9歳の男性", "8.5-9歳の女性": "5-9歳の女性", "9.10-14歳の男性": "10-14歳の男性", "10.10-14歳の女性": "10-14歳の女性", "11.15-19歳の男性": "15-19歳の男性", "12.15-19歳の女性": "15-19歳の女性", "13.20-24歳の男性": "20-24歳の男性", "14.20-24歳の女性": "20-24歳の女性", "15.25-29歳の男性": "25-29歳の男性", "16.25-29歳の女性": "25-29歳の女性", "17.30-34歳の男性": "30-34歳の男性", "18.30-34歳の女性": "30-34歳の女性", "19.35-39歳の男性": "35-39歳の男性", "20.35-39歳の女性": "35-39歳の女性", "21.40-44歳の男性": "40-44歳の男性", "22.40-44歳の女性": "40-44歳の女性", "23.45-49歳の男性": "45-49歳の男性", "24.45-49歳の女性": "45-49歳の女性", "25.50-54歳の男性": "50-54歳の男性", "26.50-54歳の女性": "50-54歳の女性", "27.55-59歳の男性": "55-59歳の男性", "28.55-59歳の女性": "55-59歳の女性", "29.60-64歳の男性": "60-64歳の男性", "30.60-64歳の女性": "60-64歳の女性", "31.65-69歳の男性": "65-69歳の男性", "32.65-69歳の女性": "65-69歳の女性", "33.70-74歳の男性": "70-74歳の男性", "34.70-74歳の女性": "70-74歳の女性", "35.75-79歳の男性": "75-79歳の男性", "36.75-79歳の女性": "75-79歳の女性", "37.80-84歳の男性": "80-84歳の男性", "38.80-84歳の女性": "80-84歳の女性", "39.85歳以上の男性": "85歳以上の男性", "40.85歳以上の女性": "85歳以上の女性", "41.世帯数": "世帯数"}}
+    - {"lg_code": "303437", "title": "地域・年齢別人口", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_population.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "地域・年齢別人口", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=22839", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "432059", "title": "地域・年齢別人口", "page_url": "https://www.city.minamata.lg.jp/dynamic/opendata/pub/detail.aspx?c_id=38&id=6", "url": "https://www.city.minamata.lg.jp/dynamic/opendata/pub/tiiki_nennreibetu_jinnkou.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "083020", "title": "地域・年齢別人口", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1831", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14894", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "地域・年齢別人口", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=917", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2824", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
     - {"lg_code": "082112", "title": "地域・年齢別人口", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=10&odcode=395", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15973", "format": "XLSX", "license": "CC-BY-4.0", "modified": "2026-10-20"}
@@ -4250,6 +4309,10 @@
     [原典](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [加古川市の利用規約](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions:
+    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
+      [半田市地番図](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html)（2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を加工しました。
+      町名と丁目をつなぎ、番地・枝番・小枝から地番を作り、座標を経度・緯度に変換しました。
+      町名と番地が空の図形を除き、自己接触する輪郭を補正しました。
     https://www.harp.lg.jp/opendata/dataset/2277.html: >-
       奈井江町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開した2025年1月1日時点の[地番図](https://www.harp.lg.jp/opendata/dataset/2277.html)を Queria が加工しました。
       2026年12月に配布ファイルが地番の点だけのデータに替わったため、替わる前に収録した区画の形状を引き続き収録しています。
@@ -4606,6 +4669,11 @@
     [Original data](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse)
     [Kakogawa City terms of use](https://opendata-api-kakogawa.jp/ckan/dataset/landhouse/resource/9f52ea96-6e7f-4ad5-8eb2-b9c6313dcb2d)
   source_attributions_en:
+    https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html: >-
+      Adapted from the [Handa City parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026
+      ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+      We combined the town and block names and the components of each lot number, converted coordinates
+      to longitude and latitude, omitted shapes without town and lot numbers and repaired self-touching rings.
     https://www.harp.lg.jp/opendata/dataset/2277.html: >-
       Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
       In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
@@ -4994,6 +5062,7 @@
   identifiers: []
   # カタログで見つからない取得先（市区町村のカタログ以外で公開されているもの）
   sources:
+    - {"lg_code": "232050", "title": "半田市地番図（shape形式）", "page_url": "https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html", "url": "https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/004/329/20260101chibanzu.zip", "format": "ZIP", "license": "CC-BY-4.0"}
     - lg_code: '272167'
       url: https://www.city.kawachinagano.lg.jp/uploaded/attachment/48320.zip
       format: ZIP
@@ -5919,6 +5988,7 @@
   # 町を番号で書く・地番を本番と枝番の列に分けるもの。town_code の番号を towns の表で町字の名前にし、
   # chiban の列を「-」でつなぐ（0 と空は飛ばす）
   layouts:
+    - {"lg_code": "232050", "town_code": ["町名", "丁目"], "town_separator": "", "chiban": ["番地", "枝番", "小枝"], "wkt_precision": 10, "repair_self_touching_rings": true}
     - lg_code: '272167'
       layer: 筆ポリゴン
       town_code: OAZACD
@@ -7576,6 +7646,23 @@
     - {"lg_code": "072010", "title": "公園一覧", "page_url": "https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/4/2477.html", "url": "https://www.city.fukushima.fukushima.jp/material/files/group/7/kouenichiran20200331.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "aliases": {"公園名": "名称", "所在地_住居表示": "所在地_連結表記"}}
     - {"lg_code": "032077", "title": "公共施設一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_facility_1.csv", "format": "CSV", "license": "CC-BY-4.0", "additional_urls": ["https://www.city.kuji.lg.jp/material/files/group/9/032077_public_facility_2.csv", "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_facility_3.csv", "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_facility_4.csv", "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_facility_5.csv"]}
     - {"lg_code": "015491", "title": "公共施設一覧", "page_url": "https://www.town.kunneppu.hokkaido.jp/life/somu/kohokotyo/opendata_download.html", "url": "https://www.town.kunneppu.hokkaido.jp/fs/7/0/2/8/6/_/6.koukyousisetu_csv.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"住所": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "公共施設一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/koukyoushisetsu.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "公共施設一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00047/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00047/files/232041_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232068", "title": "公共施設一覧", "page_url": "https://www.city.kasugai.lg.jp/shisei/gyousei/jouhoukoukai/opendata/opendatalist.html", "url": "https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/013/768/232068_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232076", "title": "公共施設一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/shiyakusho/shisetsu/259.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/3/232076_publicFacility20220815.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "公共施設一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232173", "title": "公共施設一覧", "page_url": "https://www.city.konan.lg.jp/shisei/toukei/1012926/index.html", "url": "https://www.city.konan.lg.jp/_res/projects/default_project/_page_/001/012/926/232173_public_facility_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "公共施設一覧", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "公共施設一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/01_232203_public_facility.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232335", "title": "公共施設一覧", "page_url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.html", "url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.files/232335_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "公共施設一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/3526.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234257", "title": "公共施設一覧", "page_url": "https://www.town.kanie.aichi.jp/soshiki/2/opendata.html", "url": "https://www.town.kanie.aichi.jp/uploaded/attachment/25208.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "公共施設一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "公共施設一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_public_facility_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.名称": "名称", "2.名称_カナ": "名称_カナ", "3.名称_英字": "名称_英字", "4.名称_通称": "名称_通称", "5.所在地_連結表記": "所在地_連結表記", "6.所在地_都道府県": "所在地_都道府県", "7.所在地_市区町村": "所在地_市区町村", "8.所在地_町字": "所在地_町字", "9.所在地_番地以下": "所在地_番地以下", "11.緯度": "緯度", "12.経度": "経度", "13.電話番号": "電話番号", "14.連絡先メールアドレス": "連絡先メールアドレス", "15.郵便番号": "郵便番号", "16.法人番号": "法人番号", "17.団体名": "団体名", "18.利用可能曜日": "利用可能曜日", "19.開始時間": "開始時間", "20.終了時間": "終了時間", "21.利用可能時間特記事項": "利用可能時間特記事項", "22.説明": "説明", "23.車椅子可": "車椅子可", "24.車椅子貸出": "車椅子貸出", "25.ツエ貸出": "ツエ貸出", "27.スロープ、エレベータ、エスカレータ": "スロープ、エレベータ、エスカレータ", "28.点字ブロック等の移動支援": "点字ブロック等の移動支援", "29.点字や読上による支援": "点字や読上による支援", "31.字幕": "字幕", "32.筆談対応": "筆談対応", "33.優先駐車場": "優先駐車場", "34.オストメイト対応トイレ": "オストメイト対応トイレ", "35.授乳室": "授乳室", "36.おむつ替えコーナー": "おむつ替えコーナー", "37.飲食可否": "飲食可否", "38.ベビーカー貸出": "ベビーカー貸出", "39.ベビーカー利用": "ベビーカー利用", "40.備考": "備考"}}
+    - {"lg_code": "303437", "title": "公共施設一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_public_facility.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "432059", "title": "公共施設一覧", "page_url": "https://www.city.minamata.lg.jp/dynamic/opendata/pub/detail.aspx?c_id=38&id=5", "url": "https://www.city.minamata.lg.jp/dynamic/opendata/pub/koukyou_sisetu.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "434426", "title": "公共施設一覧", "page_url": "https://www.town.kumamoto-kashima.lg.jp/q/aview/124/4238.html", "url": "https://www.town.kumamoto-kashima.lg.jp/dl?q=43882_filelib_078213816d1cdd719b9901a439c8f5e3.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "435121", "title": "公共施設一覧", "page_url": "https://www.vill.yamae.lg.jp/kiji0031105/index.html", "url": "https://www.vill.yamae.lg.jp/kiji0031105/3_1105_2209_up_r2cv6a2z.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "032018", "title": "盛岡市_公共施設（学校関係）一覧", "page_url": "https://iwate.dataeye.jp/datasets/892", "url": "https://iwate.dataeye.jp/resource_download/1902", "format": "CSV", "license": "cc-by", "additional_urls": ["https://iwate.dataeye.jp/resource_download/1907"], "aliases": {"住所": "所在地_連結表記"}}
     - {"lg_code": "342041", "title": "三原市_公共施設一覧（推奨データセット）", "page_url": "https://hiroshima-opendata.dataeye.jp/datasets/4482", "url": "https://hiroshima-opendata.dataeye.jp/resource_download/13691", "format": "CSV", "license": "pdl"}
     - {"lg_code": "143219", "title": "公園データ一覧", "page_url": "https://www.pref.kanagawa.jp/docs/b8k/cnt/f536260/index.html", "url": "https://www.pref.kanagawa.jp/documents/28336/140007_park_20260708.csv", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-07-08", "aliases": {"所在地": "所在地_連結表記"}, "row_filter": {"column": "地方公共団体名", "value": "寒川町"}}
@@ -7646,7 +7733,7 @@
     - {"lg_code": "112062", "title": "【行田市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2668", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7552", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "112143", "title": "【春日部市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2225", "url": "https://opendata.pref.saitama.lg.jp/resource_download/6634", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "112178", "title": "【鴻巣市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/1071", "url": "https://opendata.pref.saitama.lg.jp/resource_download/4565", "format": "CSV", "license": "JP-PDL-1.0"}
-    - {"lg_code": "112224", "title": "【越谷市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/552", "url": "https://opendata.pref.saitama.lg.jp/resource_download/2757", "format": "CSV", "license": "JP-PDL-1.0"}
+    - {"lg_code": "112224", "title": "【越谷市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/552", "url": "https://opendata.pref.saitama.lg.jp/resource_download/2757", "format": "CSV", "license": "JP-PDL-1.0", "tky2jgd_parameters": "koshigaya-ods-tky2jgd.par", "tky2jgd_only": ["老人福祉センターけやき荘", "老人福祉センターゆりのき荘", "老人福祉センターひのき荘", "西大袋中層住宅", "南部図書室", "千間台第四公園野球場", "川柳公園野球場", "大杉公園野球場", "東越谷第二公園庭球場", "北体育館庭球場", "川柳公園庭球場", "出羽公園庭球場", "出羽公園越谷市相撲場"]}
     - {"lg_code": "112275", "title": "【朝霞市】公共施設情報", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/163", "url": "https://opendata.pref.saitama.lg.jp/resource_download/893", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "112291", "title": "【和光市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/116", "url": "https://opendata.pref.saitama.lg.jp/resource_download/5178", "format": "CSV", "license": "JP-PDL-1.0"}
     - {"lg_code": "112399", "title": "【坂戸市】公共施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2529", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7305", "format": "CSV", "license": "JP-PDL-1.0"}
@@ -7788,7 +7875,7 @@
     - {"lg_code": "222241", "title": "菊川市公共施設情報(建物)", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-1021.html", "url": "https://opendata.pref.shizuoka.jp/fs/2/7/3/0/3/_/222241_public_facility.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "222267", "title": "牧之原市公共施設情報（建物）", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-1033.html", "url": "https://opendata.pref.shizuoka.jp/fs/5/7/2/1/0/_/________.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "223255", "title": "公共施設一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/10217.html", "url": "https://opendata.pref.shizuoka.jp/fs/3/8/9/8/0/5/_/2024_public_facility.xlsx", "format": "XLSX", "license": "表示（CC BY）"}
-    - {"lg_code": "232131", "title": "公共施設一覧", "page_url": "https://www.city.nishio.aichi.jp/shisei/tokei/1001558/1003764.html", "url": "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/003/764/20180302-153126.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "232131", "title": "公共施設一覧", "page_url": "https://www.city.nishio.aichi.jp/shisei/tokei/1001558/1003764.html", "url": "https://www.city.nishio.aichi.jp/_res/projects/default_project/_page_/001/003/764/20180302-153126.csv", "format": "CSV", "license": "CC-BY-4.0", "tky2jgd_parameters": "nishio-tky2jgd.par"}
     - {"lg_code": "232301", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/232301_p_7797_7797", "url": "https://data.bodik.jp/dataset/a144c850-b916-4cdf-9887-4f3ef8b88c08/resource/af17c808-5e87-463a-886b-bb71d478ec67/download/od77972026062600600.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "242021", "title": "【三重県四日市市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/242021_00144", "url": "https://data.bodik.jp/dataset/1ee7be44-0383-499e-94c3-ffe0f4c40844/resource/0a4a8433-2ce4-44f8-9262-e018a193b5ee/download/242021_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "242071", "title": "公共施設一覧", "page_url": "https://www.city.suzuka.lg.jp/shisei/1011225/1004206/1004218.html", "url": "https://www.city.suzuka.lg.jp/_res/projects/default_project/_page_/001/004/218/242071_public_facility_20181001.csv", "format": "CSV", "license": "CC-BY-4.0"}
@@ -7813,7 +7900,7 @@
     - {"lg_code": "262013", "title": "【福知山市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262013_kokyoshisetu", "url": "https://data.bodik.jp/dataset/7707336a-d48f-4c78-ac14-8a0ed5670dcb/resource/4c7492f4-0ff7-4b4d-b5cb-c153c4128c33/download/kokyoshisetu.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "262021", "title": "【舞鶴市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262021_public_facility", "url": "https://data.bodik.jp/dataset/b06476d2-a899-43f0-bfbc-ce59b3fc93bc/resource/e4254973-187c-4c4d-add0-1f8522355177/download/262021_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "262030", "title": "【綾部市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262030_kokyoshisetsu", "url": "https://data.bodik.jp/ja/dataset/5fea82ff-fcdc-4a9a-9180-a804ff743e74/resource/63a11e0f-b2c3-4bb6-bbeb-1955ef4f57c2/download/_.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
-    - {"lg_code": "262048", "title": "【宇治市】公共施設", "page_url": "https://data.bodik.jp/dataset/262048_r5_publicfactory", "url": "https://data.bodik.jp/dataset/ee625e51-8d37-47ba-bfbd-3f609a19e0ed/resource/8bd96153-aed6-43c5-8abc-90888d8d6a21/download/262048_r7_uji_public-factory_20251105_a2.0_2026022711043362.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
+    - {"lg_code": "262048", "title": "【宇治市】公共施設", "page_url": "https://data.bodik.jp/dataset/262048_r5_publicfactory", "url": "https://data.bodik.jp/dataset/ee625e51-8d37-47ba-bfbd-3f609a19e0ed/resource/8bd96153-aed6-43c5-8abc-90888d8d6a21/download/262048_r7_uji_public-factory_20251105_a2.0_2026022711043362.xlsx", "format": "XLSX", "license": "cc-by-40-intl", "tky2jgd_parameters": "uji-ods-tky2jgd.par", "tky2jgd_unconverted": ["宇治市役所議会棟", "宇治市役所西館"]}
     - {"lg_code": "262056", "title": "【宮津市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262056miyazushisetsu", "url": "https://data.bodik.jp/ja/dataset/002cfac8-ded2-47f7-8852-b3c7910fb9ec/resource/65afbf74-eae1-4f8b-935d-28d16fa6ce32/download/262056_.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "262064", "title": "【亀岡市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262064_kameoka_koukyousisetu", "url": "https://data.bodik.jp/ja/dataset/67ec44c5-8b2e-458a-b4be-0c9d3c403e24/resource/5cb07be4-3e17-46f2-95ef-b5aed96f4cdf/download/262064_-.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
     - {"lg_code": "262072", "title": "【城陽市】公共施設一覧", "page_url": "https://data.bodik.jp/dataset/262072_koukyoushisetsu", "url": "https://data.bodik.jp/dataset/356a35da-7379-4362-9bd5-fc526e374b59/resource/12d5dc0a-aa8e-4c76-ac3a-02e91647acb7/download/opendate_joyo_koukyoushisetsu.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
@@ -7833,7 +7920,7 @@
     - {"lg_code": "272183", "title": "主な施設", "page_url": "https://data.bodik.jp/dataset/272183_omonasisetu", "url": "https://data.bodik.jp/dataset/0e281856-a0ba-4da6-b5e8-dcdf7e5ddc05/resource/908b55e0-0c48-4436-83fc-f31d93a410f5/download/.csv", "format": "CSV", "license": "cc-by-21-jp"}
     - {"lg_code": "272205", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/272205_public_facility", "url": "https://data.bodik.jp/dataset/6ca31a9a-9f6f-4557-b932-b36c392de07c/resource/c17bca0c-a25a-4512-9ba9-acd12dee587e/download/272205_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "272230", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/272230_public_facility", "url": "https://data.bodik.jp/dataset/19e2465a-8973-4e31-afca-a89a9223c2f7/resource/00ea6dc8-9750-47d5-b32d-cc14e6b75f66/download/272230_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
-    - {"lg_code": "272272", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/272272_1", "url": "https://data.bodik.jp/dataset/9c085376-6197-4f41-bfe1-85704abf2894/resource/3995cbfc-6afc-4f25-a1fb-85bd547eb0d2/download/272272_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
+    - {"lg_code": "272272", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/272272_1", "url": "https://data.bodik.jp/dataset/9c085376-6197-4f41-bfe1-85704abf2894/resource/3995cbfc-6afc-4f25-a1fb-85bd547eb0d2/download/272272_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "272299", "title": "四條畷市_公共施設一覧", "page_url": "https://data.bodik.jp/dataset/272299_2", "url": "https://data.bodik.jp/dataset/af60cf12-2525-4c67-84c4-c527d6a4ca61/resource/172ca6d4-2134-45ac-a22e-ca1fecc02334/download/272299_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "273619", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/273619_public_facility", "url": "https://data.bodik.jp/ja/dataset/6dee217e-a9d3-47b6-88f1-115ee41cd14f/resource/f2e2d81d-3399-4ab1-b4ad-debae34de11b/download/273619_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "282057", "title": "洲本市公共施設一覧", "page_url": "https://data.city.sumoto.lg.jp/dataset/public_facilities", "url": "https://data.city.sumoto.lg.jp/dataset/0353b5bd-6aed-4d79-a352-bbb9be6dd485/resource/b0259e01-cf5e-4e13-8000-6e4c6d85b0e5/download/282057_public_facility.csv", "format": "CSV", "license": "cc-by"}
@@ -8009,7 +8096,7 @@
     - {"lg_code": "442071", "title": "津久見市公共施設一覧 津久見市　公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442071_public_facility", "url": "https://data.bodik.jp/dataset/4090bad8-35fb-4a85-a9a6-e9c94b2e7d86/resource/718b6178-a3b4-4210-b064-1ce735cb7500/download/442071_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "442089", "title": "竹田市_公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442089_public_facility", "url": "https://data.bodik.jp/dataset/f83034b2-1b39-4118-9412-a595f059f87e/resource/a3a1b872-4790-453e-bf29-97305d63d02a/download/442089_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "442097", "title": "公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442097_public_facility", "url": "https://data.bodik.jp/dataset/f789ab4a-0548-4432-a9e8-4fd738a70db7/resource/7d787ba6-a364-4223-bb2b-0a7b5f95155f/download/442097_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
-    - {"lg_code": "442101", "title": "杵築市公共施設一覧 杵築市　公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442101_public", "url": "https://data.bodik.jp/dataset/dc65777a-986f-4453-aca2-fa1073889f1b/resource/06ffdfbb-7157-44b4-8a06-f98f0b2b7e70/download/442101_r7public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
+    - {"lg_code": "442101", "title": "杵築市公共施設一覧 杵築市　公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442101_public", "url": "https://data.bodik.jp/dataset/dc65777a-986f-4453-aca2-fa1073889f1b/resource/06ffdfbb-7157-44b4-8a06-f98f0b2b7e70/download/442101_r7public_facility.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "kitsuki-ods-tky2jgd.par", "tky2jgd_unconverted": ["杵築市ケーブルテレビ", "山香中央公民館", "北杵築地区コミュニティーセンター", "立石地区コミュニティーセンター", "八坂地区コミュニティーセンター"]}
     - {"lg_code": "442119", "title": "宇佐市　公共施設一覧 宇佐市の公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442119_public_facility", "url": "https://data.bodik.jp/dataset/90c32e46-d194-4b13-b9dc-d6e257df1af9/resource/be692da8-845c-47b0-9160-78c380b8719c/download/442119_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "442127", "title": "豊後大野市　公共施設一覧", "page_url": "https://data.bodik.jp/dataset/442127_public2", "url": "https://data.bodik.jp/dataset/1bcebdc7-f1cf-4ba9-9663-f8bb4fd63410/resource/8bb70550-45a8-4fee-9af8-869eecf3d101/download/442127_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "442135", "title": "由布市公共施設一覧 442135_public_facility.csv", "page_url": "https://data.bodik.jp/dataset/442135_public_facility", "url": "https://data.bodik.jp/dataset/b93c20f1-a1cc-449e-8fa3-a5d12353ccd8/resource/cf7afb06-8868-44bd-be1b-34eb485165c4/download/442135_public_facility.csv", "format": "CSV", "license": "cc-by-40-intl"}
@@ -8082,6 +8169,28 @@
   sources:
     - {"lg_code": "072036", "title": "文化財一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453610_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "文化財一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_cultural_property.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "132128", "title": "文化財一覧｜日野市公式ホームページ", "page_url": "https://www.city.hino.lg.jp/opendata/about/1026816/1026808.html", "url": "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/808/132128_cultural_property.csv", "format": "CSV", "license": "", "tky2jgd_parameters": "hino-ods-tky2jgd.par", "tky2jgd_unconverted": ["絹本着色阿弥陀如来三尊像", "田公実筆絵画(一括）", "平山2号古墳出土品", "鉄製護摩炉"]}
+    - {"lg_code": "192139", "title": "文化財一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/bunkazai.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "文化財一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232076", "title": "文化財一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/kyoikuiinkai/shogaigakushu/2/5/3/1/4093.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/47/bunkazai20260423.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "文化財一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "文化財一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_cultural_property_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "文化財一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/bunkazai20250620.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232173", "title": "文化財一覧", "page_url": "https://www.city.konan.lg.jp/shisei/toukei/1012926/index.html", "url": "https://www.city.konan.lg.jp/_res/projects/default_project/_page_/001/012/926/232173_cultural_property_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "文化財一覧", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "文化財一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/02_232203_cultural_property.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232254", "title": "文化財一覧", "page_url": "https://www.city.chiryu.aichi.jp/shisei/opendata/1451813538835.html", "url": "https://www.city.chiryu.aichi.jp/material/files/group/3/232254_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232271", "title": "文化財一覧", "page_url": "https://www.city.takahama.lg.jp/soshiki/seisaku/28677.html", "url": "https://www.city.takahama.lg.jp/uploaded/attachment/29968.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "文化財一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000005774.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000005/5774/232289_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232335", "title": "文化財一覧", "page_url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.html", "url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.files/232335_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "文化財一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/796.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/02_232360_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "文化財一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/3419.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/232041_cultural_property.csv", "format": "CSV", "license": "CC-BY", "row_filter": {"column": "全国地方公共団体コード", "value": "233021"}}
+    - {"lg_code": "234419", "title": "文化財一覧", "page_url": "https://www.town.agui.lg.jp/0000005501.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5501/234419_cultual_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "282146", "title": "文化財一覧", "page_url": "https://www.city.takarazuka.hyogo.jp/1060683/1060709/rekishi/1026244/1026634.html", "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/026/634/takarazukabunkazai_.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "文化財一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "文化財一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_cultural_property_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.名称": "名称", "2.名称_カナ": "名称_カナ", "3.名称_通称": "名称_通称", "4.名称_英語": "名称_英語", "5.文化財分類": "文化財分類", "6.種類": "種類", "7.場所名称": "場所名称", "8.所在地_連結表記": "所在地_連結表記", "9.所在地_都道府県": "所在地_都道府県", "10.所在地_市区町村": "所在地_市区町村", "11.所在地_町字": "所在地_町字", "12.所在地_番地以下": "所在地_番地以下", "13.建物名等(方書)": "建物名等(方書)", "14.緯度": "緯度", "15.経度": "経度", "16.電話番号": "電話番号", "17.内線番号": "内線番号", "18.連絡先メールアドレス": "連絡先メールアドレス", "19.連絡先FormURL": "連絡先FormURL", "20.連絡先備考（その他、SNSなど）": "連絡先備考（その他、SNSなど）", "21.郵便番号": "郵便番号", "22.員数（数）": "員数（数）", "23.員数（単位）": "員数（単位）", "24.法人番号": "法人番号", "25.所有者等": "所有者等", "26.文化財指定日": "文化財指定日", "27.利用可能曜日": "利用可能曜日", "28.開始時間": "開始時間", "29.終了時間": "終了時間", "30.利用可能日時特記事項": "利用可能日時特記事項", "31.画像": "画像", "32.画像_ライセンス": "画像_ライセンス", "33.概要": "概要", "34.概要_英語": "概要_英語", "35.説明": "説明", "36.説明_英語": "説明_英語", "37.URL": "URL", "38.備考": "備考", "46.URL": "URL", "47.画像": "画像", "49.備考": "備考"}}
+    - {"lg_code": "303437", "title": "文化財一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_cultural_property.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "文化財一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19306", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "213021", "title": "文化財一覧（市町村指定・県指定）", "page_url": "https://gifu-opendata.pref.gifu.lg.jp/dataset/c213021-007", "url": "https://gifu-opendata.pref.gifu.lg.jp/dataset/ad7737a1-9b16-4644-b1e1-ac10c0e83321/resource/dd9789e8-3e15-4e1e-a2c8-02897426d99e/download/213021_cultural_property_municipality-specify_202204.csv", "format": "CSV", "license": "cc-by", "additional_urls": ["https://gifu-opendata.pref.gifu.lg.jp/dataset/d6160ccf-37d3-4f93-b41a-0b7ddc6c2670/resource/e340665e-b236-4a50-8fee-1872679bef64/download/213021_cultural_property_prefecture-specify_202204.csv"]}
     - {"lg_code": "012131", "title": "文化財一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1677.html", "url": "https://www.harp.lg.jp/opendata/fs/4/4/8/8/_/012131_cultural_property.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "016314", "title": "文化財一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1699.html", "url": "https://www.harp.lg.jp/opendata/fs/8/3/2/9/_/016314_cultural_property_202404.csv", "format": "CSV", "license": "表示（CC BY）"}
@@ -8151,7 +8260,7 @@
     - {"lg_code": "062138", "title": "オープンデータの公開について＿南陽市", "page_url": "http://www.city.nanyo.yamagata.jp/jouhou/3622", "url": "http://www.city.nanyo.yamagata.jp/up/files/giyousei/sosiki/miraisenryaku/jouhou/062138_cultural_property.csv", "format": "CSV", "license": "CC BY 4.0"}
     - {"lg_code": "072028", "title": "推奨データセット04：文化財一覧", "page_url": "https://data.data4citizen.jp/dataset/10060138", "url": "https://data.data4citizen.jp/dataset/2af4dc98-5c95-4cc5-b223-3b6572864cef/resource/b9b0941b-36da-4c78-be33-a1f3178dfee5/download/orecommenddataset04.csv", "format": "CSV", "license": "cc-by"}
     - {"lg_code": "073679", "title": "オープンデータ｜只見町公式ホームページ｜福島県", "page_url": "https://www.town.tadami.lg.jp/open/index.html", "url": "https://www.town.tadami.lg.jp/open/File/2021/01/06/073679bunkazai.xlsx", "format": "XLSX", "license": "CC BY 4.0"}
-    - {"lg_code": "092011", "title": "文化財一覧（推奨データセット準拠）", "page_url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/bunkazaiichiran", "url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/01b9901c-603b-4ad1-ae66-c60134042428/resource/08101dc7-8983-4f5e-85c0-3c0b0b29f469/download/092011_cultural_property.csv.xlsx", "format": "XLSX", "license": "cc-by"}
+    - {"lg_code": "092011", "title": "文化財一覧（推奨データセット準拠）", "page_url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/bunkazaiichiran", "url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/01b9901c-603b-4ad1-ae66-c60134042428/resource/08101dc7-8983-4f5e-85c0-3c0b0b29f469/download/092011_cultural_property.csv.xlsx", "format": "XLSX", "license": "cc-by", "tky2jgd_parameters": "utsunomiya-tky2jgd.par"}
     - {"lg_code": "092061", "title": "オープンデータ／日光市公式ホームページ", "page_url": "https://www.city.nikko.lg.jp/soshiki/1/5/10/982.html", "url": "https://www.city.nikko.lg.jp/material/files/group/58/kensiteibunkazai.csv", "format": "CSV", "license": "CC BY 4.0"}
     - {"lg_code": "102041", "title": "伊勢崎市オープンデータサイト／伊勢崎市", "page_url": "https://www.city.isesaki.lg.jp/gyoseijoho/isesakishinogaiyo/opendata/15034.html", "url": "https://www.city.isesaki.lg.jp/material/files/group/16/102041_cultural_property.csv", "format": "CSV", "license": "CC BY 4.0"}
     - {"lg_code": "102083", "title": "渋川市オープンデータライブラリー | 渋川市公式ホームページ", "page_url": "https://www.city.shibukawa.lg.jp/shisei/000296/000301/p006227.html", "url": "https://www.city.shibukawa.lg.jp/manage/contents/upload/5fb76c4665508.csv", "format": "CSV", "license": "CC BY 4.0"}
@@ -8510,6 +8619,35 @@
     - {"lg_code": "092037", "title": "子育て施設一覧", "page_url": "https://www.city.tochigi.lg.jp/soshiki/10/34612.html", "url": "https://www.city.tochigi.lg.jp/uploaded/attachment/70943.zip", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "072036", "title": "子育て施設一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453613_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "子育て施設一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_preschool_1.csv", "format": "CSV", "license": "CC-BY-4.0", "additional_urls": ["https://www.city.kuji.lg.jp/material/files/group/9/032077_preschool_2.csv"]}
+    - {"lg_code": "173843", "title": "子育て施設一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2106.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "子育て施設一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/kosodate.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232033", "title": "子育て施設一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/hoikuen-yochien20250617.csv", "format": "CSV", "license": "CC-BY", "additional_urls": ["https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/kosodateshien20250617.csv"]}
+    - {"lg_code": "232041", "title": "子育て施設一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232050", "title": "子育て施設一覧", "page_url": "https://www.city.handa.lg.jp/opendata/opd_system/opendata.xml", "url": "https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/005/563/youchien1.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}, "additional_urls": ["https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/005/563/hoikuen1.csv"]}
+    - {"lg_code": "232068", "title": "子育て施設一覧", "page_url": "https://www.city.kasugai.lg.jp/shisei/gyousei/jouhoukoukai/opendata/opendatalist.html", "url": "https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/013/768/232068_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232076", "title": "子育て施設一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/kodomokenkou/hoiku/2/4/6684.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/20/kosodateshisetsuichiran_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地＿連結標記": "所在地_連結表記"}}
+    - {"lg_code": "232092", "title": "子育て施設一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "子育て施設一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_child_care_support_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "子育て施設一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/kosodate20251219.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232173", "title": "子育て施設一覧", "page_url": "https://www.city.konan.lg.jp/shisei/toukei/1012926/index.html", "url": "https://www.city.konan.lg.jp/_res/projects/default_project/_page_/001/012/926/232173_preschool_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "子育て施設一覧", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "子育て施設一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/05_232203_preschool.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232254", "title": "子育て施設一覧", "page_url": "https://www.city.chiryu.aichi.jp/shisei/opendata/1451813538835.html", "url": "https://www.city.chiryu.aichi.jp/material/files/group/3/232254_preschool.csv", "format": "CSV", "license": "CC-BY", "aliases": {"施設": "名称"}}
+    - {"lg_code": "232271", "title": "子育て施設一覧", "page_url": "https://www.city.takahama.lg.jp/soshiki/seisaku/28677.html", "url": "https://www.city.takahama.lg.jp/uploaded/attachment/29970.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "子育て施設一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000002372.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000002/2372/kosodateshisetsu070401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232297", "title": "子育て施設一覧", "page_url": "https://www.city.toyoake.lg.jp/3879.htm", "url": "https://www.city.toyoake.lg.jp/secure/4115/23229_kosodateshien_shisetu.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}}
+    - {"lg_code": "232335", "title": "子育て施設一覧", "page_url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.html", "url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.files/232335_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "子育て施設一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/05_232360_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232378", "title": "子育て施設一覧", "page_url": "https://www.city.ama.aichi.jp/shisei/about/toukei/1006656.html", "url": "https://www.city.ama.aichi.jp/_res/projects/default_project/_page_/001/006/656/232378_preschool_20230401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "子育て施設一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_preschool_msds.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234257", "title": "子育て施設一覧", "page_url": "https://www.town.kanie.aichi.jp/soshiki/2/opendata.html", "url": "https://www.town.kanie.aichi.jp/uploaded/attachment/25210.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234419", "title": "子育て施設一覧", "page_url": "https://www.town.agui.lg.jp/0000005526.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5526/234419_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234427", "title": "子育て施設一覧", "page_url": "https://www.town.aichi-higashiura.lg.jp/gyosei/johokokai/opendata/data/1514349682029.html", "url": "https://www.town.aichi-higashiura.lg.jp/material/files/group/90/Opendata_kosodate.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}}
+    - {"lg_code": "243418", "title": "子育て施設一覧", "page_url": "https://www2.town.komono.mie.jp/soshiki/1/2122.html", "url": "https://www2.town.komono.mie.jp/uploaded/attachment/4996.csv", "format": "CSV", "license": "PDL-1.0"}
+    - {"lg_code": "285013", "title": "子育て施設一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "子育て施設一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_preschool_csv_2025.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "303437", "title": "子育て施設一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_preschool.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "子育て施設一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19312", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "452068", "title": "認可保育所・認定こども園・幼稚園・認可外保育施設一覧", "page_url": "https://data.bodik.jp/dataset/452068_kodomo2201_004_houikusyo", "url": "https://data.bodik.jp/dataset/8ab4b2a2-59fd-48df-861c-ffb48a0b8ce7/resource/1b8548d2-c16b-4f1b-b369-fdcc9e3d0e8b/download/452068_nursery_school.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"園名": "名称", "施設類型": "種別", "住所": "所在地_連結表記"}}
     - {"lg_code": "132292", "title": "保育園・保育所入所最低指数", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000002", "url": "https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_nishitokyoshi_nurseryschool.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"所在地_-地以下": "所在地_番地以下"}}
     - {"lg_code": "133035", "title": "保育園・保育所入所最低指数", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t133035d3000000002", "url": "https://www.opendata.metro.tokyo.lg.jp/mizuho/133035_mizuhomachi_nurseryschool.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"所在地": "所在地_連結表記"}}
@@ -8701,7 +8839,7 @@
     - {"lg_code": "132276", "title": "子育て施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132276d0000000005", "url": "https://www.opendata.metro.tokyo.lg.jp/hamura/132276_preschool.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132284", "title": "子育て施設一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132284d3100000006", "url": "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15465/132284_preschool2022.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "142123", "title": "認可保育所等一覧 子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/142123_p_3045_3045", "url": "https://data.bodik.jp/dataset/435aac76-70e8-44ed-98f3-12d2cbeea880/resource/31e91e7a-3d29-4bd3-a341-80bb4a763adb/download/kosodatesisetuichirann.xlsx", "format": "XLSX", "license": "cc-by-40-intl"}
-    - {"lg_code": "142131", "title": "大和市のオープンデータ一覧／大和市 子育て施設一覧(CSVファイル:84.4KB)", "page_url": "https://www.city.yamato.lg.jp/gyosei/soshik/11/digitalservice/opendata/5284.html", "url": "https://www.city.yamato.lg.jp/material/files/group/9/142131_preschool.csv", "format": "CSV", "license": "CC BY 4.0"}
+    - {"lg_code": "142131", "title": "大和市のオープンデータ一覧／大和市 子育て施設一覧(CSVファイル:84.4KB)", "page_url": "https://www.city.yamato.lg.jp/gyosei/soshik/11/digitalservice/opendata/5284.html", "url": "https://www.city.yamato.lg.jp/material/files/group/9/142131_preschool.csv", "format": "CSV", "license": "CC BY 4.0", "tky2jgd_parameters": "yamato-ods-tky2jgd.par", "tky2jgd_only": ["ほいくえん虹の子", "保育ルームFelice大和園", "ハミングきっず", "高座渋谷ゆめいろ保育園（桜ヶ丘分園）", "さくらの森保育園分園", "とこちゃん保育園", "つきみ野湘南保育園", "大和深見台雲母保育園", "あーす保育園　南林間", "公私連携型保育所　ななつぼし", "大和つきみ野駅前雲母保育園", "大和中央林間雲母保育園", "大和高座渋谷雲母保育園", "スクルドエンジェル保育園中央林間園", "みらいのこども保育園", "桜ヶ丘はないろ保育園", "スクルドエンジェル保育園高等町園", "あーす保育園中央林間", "大和はないろ保育園", "よつばベビーななせ", "大和YMCA保育園", "ぽとふ大和", "アートチャイルドケア大和第2くれよん保育園", "はひふへ保育園　さくらがおか園", "スクルドエンジェル保育園　高座渋谷園", "スクルドエンジェル保育園　大和代官園", "モミヤマ保育所", "マザーグースつきみ野保育園", "アミー保育園つきみ野園", "保育ルームFelice中央林間園", "はひふへ保育園かみわだ園", "はなえみ保育園南林間", "みらいみなみりんかん保育園", "中央林間児童クラブ", "北大和児童クラブ", "緑野児童クラブ", "林間児童クラブ", "大野原児童クラブ", "大和児童クラブ", "大和東児童クラブ", "文ヶ岡児童クラブ", "草柳児童クラブ", "深見児童クラブ", "柳橋児童クラブ", "引地台児童クラブ", "桜丘児童クラブ", "福田児童クラブ", "上和田児童クラブ", "渋谷児童クラブ", "下福田児童クラブ", "子安児童館", "上和田東児童館"]}
     - {"lg_code": "144011", "title": "愛川町オープンデータ／愛川町ホームページ 5．子育て施設情報 (CSVファイル: 3.8KB)", "page_url": "https://www.town.aikawa.kanagawa.jp/info/opendata/16966.html", "url": "https://www.town.aikawa.kanagawa.jp/material/files/group/35/2024_05kosodate.csv", "format": "CSV", "license": "CC BY 4.0"}
     - {"lg_code": "144029", "title": "清川村オープンデータ／清川村", "page_url": "https://www.town.kiyokawa.kanagawa.jp/soshiki/soumu/kanri/2462.html", "url": "https://www.town.kiyokawa.kanagawa.jp/material/files/group/2/144029_preschool.csv", "format": "CSV", "license": "CC BY 4.0"}
     - {"lg_code": "152188", "title": "子育て施設一覧／五泉市公式ホームページ", "page_url": "https://www.city.gosen.lg.jp/organization/3/opendata/6413.html", "url": "https://www.city.gosen.lg.jp/material/files/group/1/152188_preschool20261013.csv", "format": "CSV", "license": "CC BY 4.0"}
@@ -8780,7 +8918,7 @@
     - {"lg_code": "272116", "title": "茨木市 公・私立保育所等一覧表（令和8年4月現在）", "page_url": "https://data.bodik.jp/dataset/272116_p_37017_37017", "url": "https://data.bodik.jp/dataset/b5f20bb6-0f67-4d40-96f1-0e40b6ffad9d/resource/cb298c21-308a-4a3b-842d-970136126008/download/od370172026062700300.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "272141", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272141_kosodate", "url": "https://data.bodik.jp/ja/dataset/b9eb1394-d67a-4c06-b528-8e15502f0ef0/resource/9011227f-39e4-4170-b7f5-1437d2997243/download/05..csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "272205", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272205_preschool", "url": "https://data.bodik.jp/dataset/000f20b4-b936-4614-804f-58a216506324/resource/fe891574-414c-45a3-ba62-bd5b3d9fa351/download/272205_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
-    - {"lg_code": "272272", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272272_5", "url": "https://data.bodik.jp/dataset/a6827837-043a-4d5e-bb30-b5a86d1fcc85/resource/e6f42175-0ed7-4023-9d4c-85f12de2d0bf/download/272272_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
+    - {"lg_code": "272272", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272272_5", "url": "https://data.bodik.jp/dataset/a6827837-043a-4d5e-bb30-b5a86d1fcc85/resource/e6f42175-0ed7-4023-9d4c-85f12de2d0bf/download/272272_preschool.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "272299", "title": "四條畷市_子育て施設一覧 四條畷市_子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272299_6", "url": "https://data.bodik.jp/dataset/a2a1089a-3a93-4823-b38c-50bca5cc3abd/resource/e3f21eed-0cd3-4efa-99e2-5cf5b367dddc/download/272299_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "272329", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/272329_11", "url": "https://data.bodik.jp/dataset/c8bdf8c0-c135-487c-9610-f44bd5c490a5/resource/0a00af3e-2b48-4426-9cff-5f6baed30df0/download/272329_preschool_20230101.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "282090", "title": "幼稚園・保育所一覧", "page_url": "https://data.bodik.jp/dataset/282090_youchien_hoikusho", "url": "https://data.bodik.jp/dataset/7b587f7b-c4d6-4965-9833-03e8a0a5e28a/resource/0d058b53-f8c1-4ae9-9d85-3ade3b928ef7/download/toyooka_youchien.csv", "format": "CSV", "license": "cc-by-40-intl"}
@@ -8873,7 +9011,7 @@
     - {"lg_code": "422118", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/422118_preschool", "url": "https://data.bodik.jp/dataset/72bc032e-3061-4514-a44d-bac5ae7c51fd/resource/768451e2-a5e1-43ce-bf9f-304c27493f89/download/422118_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "422126", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/422126_kosodateshisetsu", "url": "https://data.bodik.jp/dataset/60c68ca1-71df-4344-ae8d-1b390fdbb6be/resource/1aad3112-29d7-44d0-8a84-97af07813b6f/download/422126_kosodateshisetsur8.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "422134", "title": "子育て施設", "page_url": "https://data.bodik.jp/dataset/422134_preschool", "url": "https://data.bodik.jp/dataset/fdb4fd06-7468-4714-9c0f-53f7efe2f841/resource/4cac90b8-da7d-4d87-984e-70450ed7c01c/download/422134_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
-    - {"lg_code": "422142", "title": "子育て施設一覧（南島原市）", "page_url": "https://data.bodik.jp/dataset/preschool", "url": "https://data.bodik.jp/dataset/2fac1ac5-f8c9-4bea-92f3-d10b285b4a90/resource/9272f299-1396-456c-9b1f-e218d7b000fd/download/422142_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
+    - {"lg_code": "422142", "title": "子育て施設一覧（南島原市）", "page_url": "https://data.bodik.jp/dataset/preschool", "url": "https://data.bodik.jp/dataset/2fac1ac5-f8c9-4bea-92f3-d10b285b4a90/resource/9272f299-1396-456c-9b1f-e218d7b000fd/download/422142_preschool.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "minamishimabara-ods-tky2jgd.par"}
     - {"lg_code": "423076", "title": "子育て施設一覧（長与町）", "page_url": "https://data.bodik.jp/dataset/423076_preschool", "url": "https://data.bodik.jp/dataset/812a28df-120f-4978-84b8-0b2c6a2e2fbd/resource/4b173526-82d7-4797-90c6-630813367523/download/423076_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "423084", "title": "子育て施設一覧（時津町）", "page_url": "https://data.bodik.jp/dataset/423084_", "url": "https://data.bodik.jp/dataset/575ec477-69e6-4722-87f8-e9a9d0c158d5/resource/dd0e3481-0606-4138-80a2-6da2c6c6d8ad/download/423084_preschoo_20240524.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "423220", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/423220_preschool", "url": "https://data.bodik.jp/dataset/75f1583b-1d53-4759-9c93-3cd10b6245db/resource/29d56e69-c6ec-4efb-b10e-7c3a9f83b347/download/423220_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
@@ -8931,6 +9069,19 @@
     - {"lg_code": "052141", "title": "オープンデータ一覧", "page_url": "https://www.city.nikaho.akita.jp/soshikikarasagasu/gyoukakusuishinka/gyoumuannai/1778.html", "url": "https://www.city.nikaho.akita.jp/material/files/group/9/052141_open_data_list.xlsx", "format": "XLSX", "license": "CC-BY-4.0"}
     - {"lg_code": "032077", "title": "オープンデータ一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_open_data_list.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "015491", "title": "オープンデータ一覧", "page_url": "https://www.town.kunneppu.hokkaido.jp/life/somu/kohokotyo/opendata_download.html", "url": "https://www.town.kunneppu.hokkaido.jp/fs/7/0/2/8/9/_/KN_opendata_list.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"データ名称": "データセット_タイトル"}}
+    - {"lg_code": "392120", "title": "オープンデータ一覧", "page_url": "https://www.city.kami.lg.jp/soshiki/3/opendata.html", "url": "https://www.city.kami.lg.jp/uploaded/attachment/30643.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "382078", "title": "オープンデータ一覧", "page_url": "https://www.city.ozu.ehime.jp/site/opendata/57598.html", "url": "https://www.city.ozu.ehime.jp/uploaded/attachment/40300.zip", "format": "CSV", "license": "CC-BY", "archive_member": "382078_open_data_list.csv"}
+    - {"lg_code": "232076", "title": "オープンデータ一覧", "page_url": "https://www.city.toyokawa.lg.jp/shisei/seisaku/6/1/16864.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/6/232076_openDataList.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "オープンデータ一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_open_data_list20261102.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "オープンデータ一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/opendata20240603.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232173", "title": "オープンデータ一覧", "page_url": "https://www.city.konan.lg.jp/shisei/toukei/1012926/index.html", "url": "https://www.city.konan.lg.jp/_res/projects/default_project/_page_/001/012/926/232173_open_data_list_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "オープンデータ一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/06_232203_open_data_list.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "オープンデータ一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000006839.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000006/6839/opendata.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232378", "title": "オープンデータ一覧", "page_url": "https://www.city.ama.aichi.jp/shisei/about/toukei/1006656.html", "url": "https://www.city.ama.aichi.jp/_res/projects/default_project/_page_/001/006/656/232378_open_data_list_20240115.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234257", "title": "オープンデータ一覧", "page_url": "https://www.town.kanie.aichi.jp/soshiki/2/opendata.html", "url": "https://www.town.kanie.aichi.jp/uploaded/attachment/25212.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "243418", "title": "オープンデータ一覧", "page_url": "https://www2.town.komono.mie.jp/soshiki/1/2122.html", "url": "https://www2.town.komono.mie.jp/uploaded/attachment/4981.csv", "format": "CSV", "license": "PDL-1.0"}
+    - {"lg_code": "294250", "title": "オープンデータ一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_open_data_list_csv_2025.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294268", "title": "オープンデータ一覧", "page_url": "https://www.town.koryo.nara.jp/0000004178.html", "url": "https://www.town.koryo.nara.jp/cmsfiles/contents/0000004/4178/294268_open_data_list.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "016314", "title": "オープンデータ一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1813.html", "url": "https://www.harp.lg.jp/opendata/fs/1/3/3/9/8/_/016314_open_data_list_20261211.csv", "format": "CSV", "license": "表示（CC BY）", "aliases": {"市町村コード": "全国地方公共団体コード"}}
     - {"lg_code": "012131", "title": "オープンデータ一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1683.html", "url": "https://www.harp.lg.jp/opendata/fs/6/7/1/9/_/012131_open_data_list.csv", "format": "CSV", "license": "表示（CC BY）"}
     - lg_code: "012319"
@@ -8978,11 +9129,32 @@
     - {"lg_code": "072036", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453614_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "015491", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.kunneppu.hokkaido.jp/life/somu/kohokotyo/opendata_download.html", "url": "https://www.town.kunneppu.hokkaido.jp/fs/7/0/2/9/1/_/5.musenlan_accesspoint_csv.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"住所": "所在地_連結表記"}}
+    - {"lg_code": "220001", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/10250.html", "url": "https://opendata.pref.shizuoka.jp/fs/1/0/3/9/6/6/_/07lan.csv", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "fukuroi-ods-tky2jgd.par"}
+    - {"lg_code": "422096", "title": "公衆無線LANアクセスポイント", "page_url": "https://data.bodik.jp/dataset/422096_public_wireless_lan", "url": "https://data.bodik.jp/ja/dataset/2cb6fd0d-e60c-4dfa-92a5-a2bf82e81a4b/resource/9d6fbf70-0f4d-4150-b233-6339873fdc2e/download/422096_public_wireless_lan.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "tsushima-ods-tky2jgd.par"}
+    - {"lg_code": "173843", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2108.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "232033", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/232033_poblic_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232068", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.kasugai.lg.jp/shisei/gyousei/jouhoukoukai/opendata/opendatalist.html", "url": "https://www.city.kasugai.lg.jp/_res/projects/default_project/_page_/001/013/768/23206_public_wireless_lan_R8.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/4/232092_public_wireles_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_public_wireless_lan_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/lan20250620.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/07_232203_public_wireless_lan.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232254", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.chiryu.aichi.jp/shisei/opendata/1451813538835.html", "url": "https://www.city.chiryu.aichi.jp/material/files/group/3/232254_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000003731.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000003/3731/kosyumusen.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/07_232360_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/4/251021new_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "272051", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.suita.osaka.jp/opendata/opd_system/opendata.xml", "url": "https://www.city.suita.osaka.jp/_res/projects/default_project/_page_/001/017/132/05_272051_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_public_wireless_lan_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"5.所在地_連結表記": "所在地_連結表記", "6.所在地_都道府県": "所在地_都道府県", "7.所在地_市区町村": "所在地_市区町村", "8.所在地_町字": "所在地_町字", "9.所在地_番地以下": "所在地_番地以下", "10.建物名等(方書)": "建物名等(方書)", "11.緯度": "緯度", "12.経度": "経度", "13.設置者": "設置者", "14.電話番号": "電話番号", "15.連絡先メールアドレス": "連絡先メールアドレス", "16.連絡先FormURL": "連絡先FormURL", "17.連絡先備考（その他、SNSなど）": "連絡先備考（その他、SNSなど）", "18.郵便番号": "郵便番号", "19.SSID": "SSID", "20.提供エリア": "提供エリア", "21.URL": "URL", "22.備考": "備考"}}
+    - {"lg_code": "303437", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_public_wireless_lan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19309", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "462012", "title": "KagoshimaCityFreeWi-Fiサービス提供箇所", "page_url": "https://data.bodik.jp/dataset/462012_kagoshimacityfreewi-fi", "url": "https://data.bodik.jp/ja/dataset/8c96ad88-35cd-4e42-a781-e45bd123dca3/resource/1b7b6a84-fab2-4096-8dff-7c129148b22a/download/3-42_communitycycle-kagorin-cycleport.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"ポート名": "名称", "No.": "ID"}}
     - {"lg_code": "013986", "title": "Wi-Fi設置場所【喜茂別町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/259.html", "url": "https://www.harp.lg.jp/opendata/dataset/259/resource/642/Wi-Fi__________.xlsx", "format": "XLSX", "license": "表示（CC BY）", "aliases": {"no": "ID", "shisetsuname": "名称", "shisetsuadrs": "所在地_連結表記", "ido10": "緯度", "keido10": "経度"}, "coordinate_headers": ["ido10", "keido10"]}
     - {"lg_code": "222101", "title": "2019.7.18時点_富士市公衆無線LANアクセスポイント一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/7828.html", "url": "https://opendata.pref.shizuoka.jp/fs/3/3/4/1/9/_/222101_public_wireless_lan_s.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "012131", "title": "公衆無線LANアクセスポイント一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1679.html", "url": "https://www.harp.lg.jp/opendata/fs/1/2/8/9/4/_/012131_public_wireless_lan.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "016314", "title": "公衆無線LANアクセスポイント一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1745.html", "url": "https://www.harp.lg.jp/opendata/fs/5/4/2/0/_/016314_public_wireless_lan.csv", "format": "CSV", "license": "表示（CC BY）"}
+    - {"lg_code": "382035", "title": "フリーWi-Fi利用可能施設", "page_url": "https://www.city.uwajima.ehime.jp/site/opendata-catalog/free-wifi.html", "url": "https://www.city.uwajima.ehime.jp/uploaded/attachment/69473.csv", "format": "CSV", "license": "CC-BY-4.0", "tky2jgd_parameters": "uwajima-ods-tky2jgd.par"}
+    - {"lg_code": "272272", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://data.bodik.jp/dataset/272272_7", "url": "https://data.bodik.jp/dataset/04a0eebc-bb5d-4053-9e1e-2e0788ac7a5e/resource/78cf09ff-6697-424d-a0a5-44ae20c947a8/download/272272_public_wireless_lan.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - lg_code: '153851'
       title: 県内公共施設での公衆無線LANサービス提供状況
       page_url: https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html
@@ -9126,6 +9298,19 @@
     - {"lg_code": "092037", "title": "介護サービス事業所一覧", "page_url": "https://www.city.tochigi.lg.jp/soshiki/10/34612.html", "url": "https://www.city.tochigi.lg.jp/uploaded/attachment/70938.zip", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "072036", "title": "介護サービス事業所一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453616_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "介護サービス事業所一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/1/R7kaigo_itiran.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173843", "title": "介護サービス事業所一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2110.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "介護サービス事業所一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/kaigo.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "介護サービス事業所一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "介護サービス事業所一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "介護サービス事業所一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/kaigo20251219.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "介護サービス事業所一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/09_232203_care_service.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "介護サービス事業所一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/09_232360_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "介護サービス事業所一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_care_service_7od.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234419", "title": "介護サービス事業所一覧", "page_url": "https://www.town.agui.lg.jp/0000005498.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5498/234419_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "介護サービス事業所一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "介護サービス事業所一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_care_service_csv_2025.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "303437", "title": "介護サービス事業所一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_care_service.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "介護サービス事業所一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=22846", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "035246", "title": "一戸町_介護サービス等事業所一覧_2024-03-05", "page_url": "https://iwate.dataeye.jp/datasets/80", "url": "https://iwate.dataeye.jp/resource_download/88", "format": "CSV", "license": "cc-by", "aliases": {"分類": "実施サービス"}, "row_filter": {"column": "種類", "value": "介護"}}
     - {"lg_code": "401005", "title": "北九州市　介護保険事業所一覧", "page_url": "https://data.bodik.jp/dataset/401005_care_service", "url": "https://data.bodik.jp/dataset/4f09be14-4153-47d8-83f7-27c3b182ba83/resource/38f3fd3b-eb05-46c4-a4b0-8bcea99f96d8/download/401005_care_service_20261201.csv", "format": "CSV", "license": "cc-by", "aliases": {"事業所-名称": "介護サービス事業所名称", "事業所-所在地": "所在地_連結表記", "ｻｰﾋﾞｽ種類": "実施サービス", "事業所-直通電話番号": "電話番号", "事業所-FAX番号": "FAX番号", "事業所-郵便番号": "郵便番号"}}
     - {"lg_code": "462152", "title": "介護事業所", "page_url": "https://data.bodik.jp/dataset/462152_kaigojigyousho", "url": "https://data.bodik.jp/dataset/62a1a974-e539-430d-9c0d-2c50c0c5f47f/resource/6a20e807-7ee2-4f12-9a63-2105f59a8d79/download/tokubetsuyogo.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"名称": "介護サービス事業所名称", "種別": "実施サービス", "所在地": "所在地_連結表記"}, "additional_urls": ["https://data.bodik.jp/dataset/62a1a974-e539-430d-9c0d-2c50c0c5f47f/resource/a7960ff7-ce5f-479c-8352-857148633d90/download/kyotakukaigo.csv", "https://data.bodik.jp/dataset/62a1a974-e539-430d-9c0d-2c50c0c5f47f/resource/e1c976f3-a5e9-4ff8-b294-353c1477473c/download/kaigorozinhoken.csv"]}
@@ -9133,6 +9318,7 @@
     - {"lg_code": "401307", "title": "福岡市　介護サービス事業所", "page_url": "https://odm.bodik.jp/dataset/401307_kaigoservice", "url": "https://data.bodik.jp/dataset/e3a50593-8c6c-444b-b999-ef89838e82e5/resource/2982ff0f-8377-4c00-9ac2-e0676b8a8553/download/kaigoservicelist.csv", "format": "CSV", "license": "cc-by", "aliases": {"事業所名称": "介護サービス事業所名称", "サ―ビス種類": "実施サービス", "所在地": "所在地_連結表記", "〒": "郵便番号"}}
     - {"lg_code": "016314", "title": "介護サービス事業所一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1754.html", "url": "https://www.harp.lg.jp/opendata/fs/1/2/1/3/4/_/016314_care_service_202606.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "012131", "title": "介護サービス事業所一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1676.html", "url": "https://www.harp.lg.jp/opendata/fs/5/3/6/0/_/012131_care_service.csv", "format": "CSV", "license": "表示（CC BY）"}
+    - {"lg_code": "272272", "title": "介護サービス事業所一覧", "page_url": "https://data.bodik.jp/dataset/272272_9", "url": "https://data.bodik.jp/dataset/5a9ae8f1-24b2-44c8-874c-07733cf10737/resource/622ab873-f7df-48b8-8f93-3b2cb2f15dc2/download/272272_care_service.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "084433", "title": "介護サービス事業所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1896", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15293", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-06-19"}
     - {"lg_code": "083020", "title": "介護サービス事業所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1835", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14898", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "082368", "title": "介護サービス事業所一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=921", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2832", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
@@ -9174,7 +9360,7 @@
     - {"lg_code": "062065", "title": "介護サービス事業所一覧", "page_url": "https://www.city.sagae.yamagata.jp/shisei/open_data/sagae_open_data.html", "url": "https://www.city.sagae.yamagata.jp/shisei/open_data/sagae_open_data.files/062065_kaigo_01_shiteikyotaku.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "063631", "title": "介護サービス事業所一覧", "page_url": "https://www.town.funagata.yamagata.jp/s016/opendata/020/20210818130000.html", "url": "https://www.town.funagata.yamagata.jp/s016/opendata/020/063631_care_service.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "092096", "title": "介護サービス施設一覧", "page_url": "https://data.bodik.jp/dataset/092096_p_7011_7011", "url": "https://data.bodik.jp/dataset/a6ce8bdf-921c-48b9-9b6a-2026bf481cee/resource/f0b76ae7-2569-44fd-a809-a5d7f498a5c2/download/od70112025061959600.csv", "format": "CSV", "license": "cc-by-21-jp"}
-    - {"lg_code": "112011", "title": "【川越市】介護サービス事業所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/187", "url": "https://opendata.pref.saitama.lg.jp/resource_download/956", "format": "CSV", "license": "pdl"}
+    - {"lg_code": "112011", "title": "【川越市】介護サービス事業所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/187", "url": "https://opendata.pref.saitama.lg.jp/resource_download/956", "format": "CSV", "license": "pdl", "tky2jgd_parameters": "kawagoe-ods-tky2jgd.par"}
     - {"lg_code": "112151", "title": "【狭山市】介護サービス事業所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2025", "url": "https://opendata.pref.saitama.lg.jp/resource_download/6367", "format": "CSV", "license": "pdl"}
     - {"lg_code": "112321", "title": "介護サービス事業者一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/390", "url": "https://opendata.pref.saitama.lg.jp/resource_download/2002", "format": "CSV", "license": "pdl"}
     - {"lg_code": "112399", "title": "【自治体名】介護サービス事業所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2527", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7303", "format": "CSV", "license": "pdl"}
@@ -9183,7 +9369,7 @@
     - {"lg_code": "123293", "title": "【栄町】介護サービス事業所一覧", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/3955", "url": "https://opendata.pref.chiba.lg.jp/resource_download/56698", "format": "CSV", "license": "cc-by4_0"}
     - {"lg_code": "124419", "title": "【大多喜町】介護サービス事業所", "page_url": "https://opendata.pref.chiba.lg.jp/datasets/4070", "url": "https://opendata.pref.chiba.lg.jp/resource_download/56853", "format": "XLSX", "license": "cc-by4_0"}
     - {"lg_code": "131041", "title": "新宿区の介護サービス事業所一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131041d0000000120", "url": "https://www.city.shinjuku.lg.jp/content/000399972.csv", "format": "CSV", "license": "CC-BY-4.0"}
-    - {"lg_code": "131067", "title": "介護サービス事業所一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000383", "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_kaigo_service_jigyosho.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "131067", "title": "介護サービス事業所一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131067d0000000383", "url": "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_kaigo_service_jigyosho.csv", "format": "CSV", "license": "CC-BY-4.0", "tky2jgd_parameters": "taito-ods-tky2jgd.par"}
     - {"lg_code": "131121", "title": "介護サービス事業所一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131121d0000000005", "url": "https://www.city.setagaya.lg.jp/documents/22308/09_131121_care_service.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "131148", "title": "介護サービス事業所所在地", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t131148d0000000108", "url": "https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_41/CSV/opendata_550040.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "132209", "title": "介護サービス事業所一覧", "page_url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t132209d0000000003", "url": "https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/132209_care_service.csv", "format": "CSV", "license": "CC-BY-4.0"}
@@ -9276,8 +9462,24 @@
     - {"lg_code": "092037", "title": "医療機関一覧", "page_url": "https://www.city.tochigi.lg.jp/soshiki/10/34612.html", "url": "https://www.city.tochigi.lg.jp/uploaded/attachment/70939.zip", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "072036", "title": "医療機関一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453617_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "医療機関一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_hospital_1.csv", "format": "CSV", "license": "CC-BY-4.0", "additional_urls": ["https://www.city.kuji.lg.jp/material/files/group/9/032077_hospital_2.csv"]}
+    - {"lg_code": "173843", "title": "医療機関一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2111.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "医療機関一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/iryokikan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232033", "title": "医療機関一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/hospital20251016.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "医療機関一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_hospital.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232050", "title": "医療機関一覧", "page_url": "https://www.city.handa.lg.jp/opendata/opd_system/opendata.xml", "url": "https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/005/562/handa_iryo_list2026.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}}
+    - {"lg_code": "232076", "title": "医療機関一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/kodomokenkou/kenkosuishin/2/2/1/1/6821.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/134/hospital_dental202611.csv", "format": "CSV", "license": "CC-BY", "additional_urls": ["https://www.city.toyokawa.lg.jp/material/files/group/134/hospital202611.csv"]}
+    - {"lg_code": "232092", "title": "医療機関一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_hospital.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "医療機関一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/iryou20260319.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "医療機関一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/10_232360_hospital.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "医療機関一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_hospital_msds.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234419", "title": "医療機関一覧", "page_url": "https://www.town.agui.lg.jp/0000005499.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5499/234419_iryoukikan.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "医療機関一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_hospital.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "医療機関一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_hospital_csv_2025.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "303437", "title": "医療機関一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_hospital.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "医療機関一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19305", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "422142", "title": "医療機関（南島原市）", "page_url": "https://data.bodik.jp/dataset/422142_medicalinstitution", "url": "https://data.bodik.jp/dataset/e3d6c41f-63f4-43bc-993d-c6bc3e5c9a79/resource/2afefbf6-ad31-4d97-a8f5-aa900c0918aa/download/od.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"医療機関名": "名称", "診療科": "診療科目"}}
     - {"lg_code": "016314", "title": "医療機関一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/632.html", "url": "https://www.harp.lg.jp/opendata/fs/1/0/9/1/3/_/016314_hospital_202508.csv", "format": "CSV", "license": "表示（CC BY）"}
+    - {"lg_code": "272272", "title": "医療機関一覧", "page_url": "https://data.bodik.jp/dataset/272272_10", "url": "https://data.bodik.jp/dataset/894b4070-a359-4a86-a1d0-ddff28be3e7b/resource/182facfc-fc6b-40fb-b09e-26f7973acd04/download/272272_hospital.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "204129", "title": "病院（令和4年4月1日時点）", "page_url": "https://sena-opendata.jp/dataset/detail/11", "url": "https://sena-opendata.jp/uploads/dataset/552.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "row_filter": {"column": "自治体名", "value": "売木村"}, "aliases": {"施設名称": "名称", "所在地": "所在地_連結表記", "No": "ID"}}
     - {"lg_code": "084433", "title": "医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1892", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15302", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-07-01"}
     - {"lg_code": "082368", "title": "医療機関一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=965", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2893", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-12-08"}
@@ -9427,8 +9629,30 @@
     - {"lg_code": "083411", "title": "東海十二景", "page_url": "https://www.vill.tokai.ibaraki.jp/sonseijoho/opendata/2569.html", "url": "https://www.vill.tokai.ibaraki.jp/material/files/group/16/565e85bab25df.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "summary_rows": [{"名称": "※位置情報は大まかなものですので，必ずしもベストポイントではありません。"}]}
     - {"lg_code": "072036", "title": "観光施設一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453618_misc.csv", "format": "CSV", "license": "PDL-1.0"}
     - {"lg_code": "032077", "title": "観光施設一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_tourism.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173843", "title": "観光施設一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2112.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "観光施設一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/kanko.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "観光施設一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00054/index.html", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00054/files/232041_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232050", "title": "観光施設一覧", "page_url": "https://www.city.handa.lg.jp/opendata/opd_system/opendata.xml", "url": "https://www.city.handa.lg.jp/_res/projects/default_project/_page_/001/004/327/kankosisetsu.csv", "format": "CSV", "license": "CC-BY", "aliases": {"住所表記": "所在地_連結表記"}}
+    - {"lg_code": "232076", "title": "観光施設一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/sangyokankyo/shokokanko/2/2/3169.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/32/232076_tourism.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地＿連結標記": "所在地_連結表記"}}
+    - {"lg_code": "232092", "title": "観光施設一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "観光施設一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_tourism_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "観光施設一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/kanko20250620.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232190", "title": "観光施設一覧", "page_url": "https://www.city.komaki.aichi.jp/admin/jigyousha/opendata/44418.html", "url": "https://www.city.komaki.aichi.jp/material/files/group/89/232190_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "観光施設一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/11_232203_tourism.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "観光施設一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000002694.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000002/2694/232289_tourism_1.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232335", "title": "観光施設一覧", "page_url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.html", "url": "https://www.city.kiyosu.aichi.jp/shisei_joho/tokei_data/20250331.files/232335_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "観光施設一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/796.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/11_232360_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "観光施設一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/3419.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/232041_tourism.csv", "format": "CSV", "license": "CC-BY", "row_filter": {"column": "全国地方公共団体コード", "value": "233021"}}
+    - {"lg_code": "234257", "title": "観光施設一覧", "page_url": "https://www.town.kanie.aichi.jp/soshiki/2/opendata.html", "url": "https://www.town.kanie.aichi.jp/uploaded/attachment/25205.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "234419", "title": "観光施設一覧", "page_url": "https://www.town.agui.lg.jp/0000005773.html", "url": "https://www.town.agui.lg.jp/cmsfiles/contents/0000005/5773/234419_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "282146", "title": "観光施設一覧", "page_url": "https://www.city.takarazuka.hyogo.jp/1060683/1060708/1051317/1059302.html", "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/059/302/oo.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "観光施設一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "観光施設一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_tourism_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.名称": "名称", "2.名称_カナ": "名称_カナ", "3.所在地_連結表記": "所在地_連結表記", "4.所在地_都道府県": "所在地_都道府県", "5.所在地_市区町村": "所在地_市区町村", "6.所在地_町字": "所在地_町字", "7.所在地_番地以下": "所在地_番地以下", "8.建物名等(方書)": "建物名等(方書)", "9.緯度": "緯度", "10.経度": "経度", "11.利用可能曜日": "利用可能曜日", "12.開始時間": "開始時間", "13.終了時間": "終了時間", "14.利用可能日時特記事項": "利用可能日時特記事項", "15.料金(基本)": "料金(基本)", "16.料金(詳細)": "料金(詳細)", "17.説明": "説明", "18.アクセス方法": "アクセス方法", "19.駐車場情報": "駐車場情報", "20.車椅子可": "車椅子可", "21.車椅子貸出": "車椅子貸出", "22.ツエ貸出": "ツエ貸出", "23.バリアフリートイレ": "バリアフリートイレ", "24.スロープ、エレベータ、エスカレータ": "スロープ、エレベータ、エスカレータ", "25.点字ブロック等の移動支援": "点字ブロック等の移動支援", "26.点字や読上による支援": "点字や読上による支援", "27.盲導犬・介助犬、聴導犬同伴": "盲導犬・介助犬、聴導犬同伴", "28.字幕": "字幕", "29.筆談対応": "筆談対応", "30.優先駐車場": "優先駐車場", "31.オストメイト対応トイレ": "オストメイト対応トイレ", "32.授乳室": "授乳室", "33.おむつ替えコーナー": "おむつ替えコーナー", "34.飲食可否": "飲食可否", "35.ベビーカー貸出": "ベビーカー貸出", "36.ベビーカー利用": "ベビーカー利用", "37.連絡先名称": "連絡先名称", "38.連絡先電話番号": "連絡先電話番号", "39.連絡先メールアドレス": "連絡先メールアドレス", "40.郵便番号": "郵便番号"}}
+    - {"lg_code": "303437", "title": "観光施設一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_tourism.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "観光施設一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19307", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "142123", "title": "観光施設一覧", "page_url": "https://data.bodik.jp/dataset/142123_p_28799_28799", "url": "https://www.city.atsugi.kanagawa.jp/material/files/group/45/R7kannkousisetuitiran.xls", "format": "XLS", "license": "cc-by-40-intl", "aliases": {"住所": "所在地_連結表記"}}
     - {"lg_code": "012131", "title": "観光施設一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1678.html", "url": "https://www.harp.lg.jp/opendata/fs/5/2/6/1/_/012131_tourism.csv", "format": "CSV", "license": "表示（CC BY）"}
+    - {"lg_code": "272272", "title": "観光施設一覧", "page_url": "https://data.bodik.jp/dataset/272272_11", "url": "https://data.bodik.jp/dataset/9429f0cb-dc17-47bc-835a-b9ba0d7d79e5/resource/6e9d1ce4-4cb9-4b59-aba2-89fa7e7af68a/download/272272_tourism.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "084433", "title": "観光施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1890", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15288", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-19"}
     - {"lg_code": "082368", "title": "観光施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=33&odcode=922", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=2834", "format": "CSV", "license": "CC-BY-4.0", "modified": "2023-10-26"}
     - {"lg_code": "352152", "title": "【周南市】観光施設一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/35215tourism", "url": "https://yamaguchi-opendata.jp/ckan/dataset/bd4ee8fe-cb99-45c4-a6ab-613ec8ffb0b2/resource/4b0d2a85-897c-46c2-b46a-ac9c54018bf2/download/352152_tourism.csv", "format": "CSV", "license": "cc-by", "modified": "2024-07-24"}
@@ -9630,8 +9854,22 @@
   aliases: {市区町村コード: 全国地方公共団体コード, 料金_要否: 料金種別, 共催・協力団体: 共催団体}
   sources:
     - {"lg_code": "032077", "title": "イベント一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_event.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173843", "title": "イベント一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2113.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "192139", "title": "イベント一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/event.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "イベント一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/eventbom.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "イベント一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/event20251219.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "イベント一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_event.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "303437", "title": "イベント一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_event.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "イベント一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19308", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "132217", "title": "イベント一覧に関するオープンデータ｜清瀬市公式ホームページ", "page_url": "https://www.city.kiyose.lg.jp/opendata/opendata/opendataichiran/1001608.html", "url": "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/001/608/132217_kiyoseshi_event_r8.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"場所": "場所名称"}}
     - {"lg_code": "282197", "title": "三田市のイベント情報", "page_url": "https://data.bodik.jp/dataset/282197_event", "url": "https://data.bodik.jp/ja/dataset/1f0fc662-c79d-482a-bef7-b023b78f171d/resource/c5714fe2-8685-4849-93ab-ce3db94abcc2/download/rename.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"name": "イベント名", "no": "ID", "name_kana": "イベント名_カナ", "start_date": "開始日", "end_date": "終了日", "start_time": "開始時間", "end_time": "終了時間", "location_name": "場所名称", "address": "所在地_連結表記", "latitude": "緯度", "longitude": "経度", "description": "説明", "url": "URL", "organizer": "主催者"}}
+    - lg_code: '132195'
+      title: イベント一覧
+      page_url: https://catalog.data.metro.tokyo.lg.jp/dataset/t132195d0000000001
+      url: https://www.opendata.metro.tokyo.lg.jp/komae/132195_event.csv
+      format: CSV
+      license: CC-BY-4.0
+      empty_row_metadata: [都道府県コード又は市区町村コード, 'NO', 都道府県名, 市区町村名]
     - {"lg_code": "084433", "title": "イベント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=2069", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=16038", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-12-18"}
     - {"lg_code": "083020", "title": "イベント一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1834", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14899", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
     - {"lg_code": "172111", "title": "イベント一覧", "page_url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/172111_event", "url": "https://ckan.opendata.pref.ishikawa.lg.jp/dataset/16874a9a-53e7-4e06-a3f9-566f1140bbc4/resource/3d769b7b-44e8-422c-aa9e-bfac7a797bf5/download/172111_event.csv", "format": "CSV", "license": "cc-by", "modified": "2025-12-06"}
@@ -9733,6 +9971,20 @@
   sources:
     - {"lg_code": "072010", "title": "オストメイト対応トイレ設置施設", "page_url": "https://www.city.fukushima.fukushima.jp/soshiki/2/1005/1/1/5/2340.html", "url": "https://www.city.fukushima.fukushima.jp/material/files/group/7/ostomate_toilet_20200707.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "aliases": {"施設名": "名称", "住所": "所在地_連結表記", "設置場所": "設置位置"}}
     - {"lg_code": "032077", "title": "公衆トイレ一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_public_toilet.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "173843", "title": "公衆トイレ一覧", "page_url": "https://www.town.shika.lg.jp/page/1244.html", "url": "https://www.town.shika.lg.jp/uploaded/attachment/2114.csv", "format": "CSV", "license": "CC-BY", "aliases": {"所在地_連結標記": "所在地_連結表記"}}
+    - {"lg_code": "192139", "title": "公衆トイレ一覧", "page_url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/", "url": "https://www.city.koshu.yamanashi.jp/docs/2026082800046/file_contents/toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232041", "title": "公衆トイレ一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00054/index.html", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00054/files/232041_public_toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "公衆トイレ一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_public_toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232106", "title": "公衆トイレ一覧", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_public_toilet_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232157", "title": "公衆トイレ一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/toilet20251219.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "公衆トイレ一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000005735.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000005/5735/232289_public_toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "公衆トイレ一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/796.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/13_232360_public_toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "公衆トイレ一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/3419.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/4/232297_public_toilet.csv", "format": "CSV", "license": "CC-BY", "row_filter": {"column": "全国地方公共団体コード", "value": "233021"}}
+    - {"lg_code": "285013", "title": "公衆トイレ一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_public_toilet_list.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "公衆トイレ一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_public_toilet_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.名称": "名称", "2.名称_カナ": "名称_カナ", "3.名称_英語": "名称_英語", "4.所在地_連結表記": "所在地_連結表記", "5.所在地_都道府県": "所在地_都道府県", "6.所在地_市区町村": "所在地_市区町村", "7.所在地_町字": "所在地_町字", "8.所在地_番地以下": "所在地_番地以下", "9.建物名等(方書)": "建物名等(方書)", "10.設置位置": "設置位置", "11.緯度": "緯度", "12.経度": "経度", "13.男性トイレ総数": "男性トイレ総数", "14.男性トイレ数（小便器）": "男性トイレ数（小便器）", "15.男性トイレ数（和式）": "男性トイレ数（和式）", "16.男性トイレ数（洋式）": "男性トイレ数（洋式）", "17.女性トイレ総数": "女性トイレ総数", "18.女性トイレ数（和式）": "女性トイレ数（和式）", "19.女性トイレ数（洋式）": "女性トイレ数（洋式）", "20.男女共用トイレ総数": "男女共用トイレ総数", "21.男女共用トイレ数（和式）": "男女共用トイレ数（和式）", "22.男女共用トイレ数（洋式）": "男女共用トイレ数（洋式）", "23.バリアフリートイレ数": "バリアフリートイレ数", "24.車椅子使用者用トイレ有無": "車椅子使用者用トイレ有無", "25.乳幼児用設備設置トイレ有無": "乳幼児用設備設置トイレ有無", "26.オストメイト設置トイレ有無": "オストメイト設置トイレ有無", "27.利用開始時間": "利用開始時間", "28.利用終了時間": "利用終了時間", "29.利用可能時間特記事項": "利用可能時間特記事項"}}
+    - {"lg_code": "303437", "title": "公衆トイレ一覧", "page_url": "https://www.town.kudoyama.lg.jp/opendata/opendata.html", "url": "https://www.town.kudoyama.lg.jp/opendata/files/303437_public_toilet.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "392065", "title": "公衆トイレ一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=19310", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "272272", "title": "公衆トイレ一覧", "page_url": "https://data.bodik.jp/dataset/272272_13", "url": "https://data.bodik.jp/dataset/5cfec553-e55e-4bed-9aca-00f6ecfe6c45/resource/da2f9bef-57b6-43fd-844e-c9666fc4e096/download/272272_public_toilet.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - lg_code: '393444'
       title: 公衆トイレ一覧
       page_url: https://www.town.otoyo.kochi.jp/life/detail.php?hdnKey=1141
@@ -9828,6 +10080,19 @@
   aliases: {市区町村コード: 全国地方公共団体コード}
   sources:
     - {"lg_code": "032077", "title": "消防水利施設一覧", "page_url": "https://www.city.kuji.lg.jp/soshiki/johoshisutemu/1/3/1/1379.html", "url": "https://www.city.kuji.lg.jp/material/files/group/9/032077_fire_hydrant_1.csv", "format": "CSV", "license": "CC-BY-4.0", "additional_urls": ["https://www.city.kuji.lg.jp/material/files/group/9/032077_fire_hydrant_2.csv"]}
+    - {"lg_code": "220001", "title": "消防水利施設一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/10249.html", "url": "https://opendata.pref.shizuoka.jp/fs/8/5/4/5/9/7/_/20260228_________.CSV", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "fukuroi-ods-tky2jgd.par"}
+    - {"lg_code": "422096", "title": "消防水利施設一覧", "page_url": "https://data.bodik.jp/dataset/422096_fire_hydrant", "url": "https://data.bodik.jp/ja/dataset/c03db8c1-f689-4d1b-a9a3-e6c24ee7b423/resource/f1040675-35e7-4495-9f7c-aaef07b59e1e/download/422096_fire_hydrant.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "tsushima-ods-tky2jgd.par"}
+    - {"lg_code": "112160", "title": "【羽生市】消防水利施設一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2779", "url": "https://opendata.pref.saitama.lg.jp/resource_download/7777", "format": "CSV", "license": "pdl", "tky2jgd_parameters": "hanyu-ods-tky2jgd.par"}
+    - {"lg_code": "292095", "title": "消防水利施設一覧（自治体標準オープンデータセット）", "page_url": "https://data.bodik.jp/dataset/292095_smartcity_ikoma_20261450", "url": "https://data.bodik.jp/ja/dataset/8568fb51-b3a9-45c8-a4bf-a3cc09423721/resource/f8827a8d-015e-4f26-b023-cdcaf0e07751/download/292095_fire_hydrant.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "ikoma-ods-tky2jgd.par"}
+    - {"lg_code": "092011", "title": "消防水利施設一覧（推奨データセット準拠）", "page_url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/shoubousuirishisetsuichiran", "url": "https://catalog.city.utsunomiya.tochigi.jp/dataset/382e1e62-dd12-4d5a-9e25-a6a965220e89/resource/1c203018-9b38-4ea5-9b5e-9231040da306/download/092011_fire_hydrant.csv", "format": "CSV", "license": "cc-by", "tky2jgd_parameters": "utsunomiya-tky2jgd.par"}
+    - {"lg_code": "232076", "title": "消防水利施設一覧", "page_url": "https://www.city.toyokawa.lg.jp/soshiki/shobohonbu/shobosomu/2/1/1/5/3/4175.html", "url": "https://www.city.toyokawa.lg.jp/material/files/group/53/232076_fireHydrant_bokasuisou2026-07-31.csv", "format": "CSV", "license": "CC-BY", "additional_urls": ["https://www.city.toyokawa.lg.jp/material/files/group/53/232076_fireHydrant_shokasen2026-07-31.csv"]}
+    - {"lg_code": "232157", "title": "消防水利施設一覧", "page_url": "https://www.city.inuyama.aichi.jp/shisei/toukei/1004741/1004746.html", "url": "https://www.city.inuyama.aichi.jp/_res/projects/default_project/_page_/001/004/746/suiri20251219.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "消防水利施設一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/14_232203_fire_hydrant.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "消防水利施設一覧", "page_url": "https://www.city.iwakura.aichi.jp/0000005715.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000005/5715/232289_fire_hydrant.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232360", "title": "消防水利施設一覧", "page_url": "https://www.city.aichi-miyoshi.lg.jp/soshiki/keieikikaku/joho/4/386.html", "url": "https://www.city.aichi-miyoshi.lg.jp/material/files/group/3/23236_shobo_suiri.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "285013", "title": "消防水利施設一覧", "page_url": "https://www.town.sayo.lg.jp/cms-sypher/www/info/detail.jsp?id=10371", "url": "https://www.town.sayo.lg.jp/open_data/285013_fire_hydrant_list.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "294250", "title": "消防水利施設一覧", "page_url": "https://www.town.oji.nara.jp/kakuka/somu/seisakusuishin/gyomuannai/koho_kocho/koho/3861.html", "url": "https://www.town.oji.nara.jp/material/files/group/2/294250_fire_hydrant_csv_2025.csv", "format": "CSV", "license": "CC-BY", "aliases": {"1.種別": "種別", "2.所在地_連結表記": "所在地_連結表記", "3.所在地_都道府県": "所在地_都道府県", "4.所在地_市区町村": "所在地_市区町村", "5.所在地_町字": "所在地_町字", "6.所在地_番地以下": "所在地_番地以下", "7.建物名等(方書)": "建物名等(方書)", "8.緯度": "緯度", "9.経度": "経度", "10.口径": "口径"}}
+    - {"lg_code": "392065", "title": "消防水利施設一覧", "page_url": "https://www.city.susaki.lg.jp/life/detail.php?hdnKey=4101", "url": "https://www.city.susaki.lg.jp/download/?t=LD&id=4101&fid=22840", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "012131", "title": "消防水利施設一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1680.html", "url": "https://www.harp.lg.jp/opendata/fs/5/3/5/9/_/012131_fire_hydrant.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "084433", "title": "消防水利一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1900", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15296", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-26"}
     - {"lg_code": "083020", "title": "消防水利施設一覧", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=34&odcode=1832", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=14910", "format": "CSV", "license": "CC-BY-4.0", "modified": "2025-12-03"}
@@ -9891,6 +10156,7 @@
   aliases: {市区町村コード: 全国地方公共団体コード, 名称: 施設名称, 名称_カナ: 施設名称_カナ, 名称_英語: 施設名称_英字, 所在地_都道府県: 施設所在地_都道府県, 都道府県名: 施設所在地_都道府県, 所在地_市区町村: 施設所在地_市区町村,
     市区町村名: 施設所在地_市区町村, 所在地_町字: 施設所在地_町字, 所在地_番地以下: 施設所在地_番地以下, 方書: 施設方書, 電話番号: 施設電話番号, 法人の名称: 法人名}
   sources:
+    - {"lg_code": "272272", "title": "食品等営業許可一覧（全許可）", "page_url": "https://data.bodik.jp/dataset/272272_15", "url": "https://data.bodik.jp/dataset/b5eeed4c-cec0-4eef-8513-b4882d6a18ec/resource/2b4e7b90-d403-44f4-a688-bd3e468118d7/download/272272_food_business_all_20261001.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
     - {"lg_code": "252018", "title": "食品営業許可施設一覧", "page_url": "https://data.bodik.jp/dataset/252018_p_9628_1464171302594", "url": "https://www.city.otsu.lg.jp/material/files/group/4/od_2611.csv", "format": "CSV", "license": "cc-by", "aliases": {"施設名": "施設名称", "施設所在地": "所在地_連結表記", "業種": "営業の種類", "許可開始年月日": "許可開始日", "許可満了年月日": "許可満了日"}}
     - {"lg_code": "401307", "title": "福岡市　飲食店営業等営業許可施設一覧", "page_url": "https://odm.bodik.jp/dataset/401307_insyokuteneigyoutoueigyoukyokasisetuitiran", "url": "https://data.bodik.jp/dataset/5925a9fb-3326-4499-9acd-7b18c03d5e32/resource/70d22acf-2353-4bc1-b45d-f12d45da5216/download/r7.11.csv", "format": "CSV", "license": "cc-by", "aliases": {"屋号": "施設名称", "営業所所在地": "所在地_連結表記", "営業所所在地ビル名": "施設方書", "営業所電話番号": "施設電話番号", "業種": "営業の種類", "指令番号（許可番号）": "許可番号", "許可終了日": "許可満了日", "許可・交付日": "許可年月日", "初年度許可・交付日": "初回許可年月日"}}
     - {"lg_code": "231002", "title": "【名古屋市】食品営業許可施設一覧", "page_url": "https://data.bodik.jp/dataset/231002_1304020000_01", "url": "https://data.bodik.jp/dataset/979f325a-1b27-45d0-8eb5-dd4aeb85b1f5/resource/19ac65ee-39f8-4aea-93f0-bad261c9b950/download/r8.11_shinki.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"番号": "ID", "営業所名称": "施設名称", "営業所所在地": "所在地_連結表記", "業種": "営業の種類", "営業所電話番号": "施設電話番号", "許可の有効期限・開始日": "許可開始日", "許可の有効期限・満了日": "許可満了日"}, "month": "2026-11", "previous_months": [
@@ -9931,6 +10197,9 @@
   identifiers: [情報の管理主体_全国地方公共団体コード]
   aliases: {全国地方公共団体コード: 情報の管理主体_全国地方公共団体コード}
   sources:
+    - {"lg_code": "232106", "title": "小中学校通学区域情報", "page_url": "https://www.city.kariya.lg.jp/shisei/opendata/1007323/index.html", "url": "https://www.city.kariya.lg.jp/_res/projects/default_project/_page_/001/007/323/232106_school_district_20260401.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "小中学校通学区域情報", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/17_232203_school_district.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "232289", "title": "小中学校通学区域情報", "page_url": "https://www.city.iwakura.aichi.jp/0000005696.html", "url": "https://www.city.iwakura.aichi.jp/cmsfiles/contents/0000005/5696/232289_school_district.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "084433", "title": "阿見町の通学区域", "page_url": "https://www.ibaraki-opendata.jp/opendata.php?mode=detail&code=40&odcode=1909", "url": "https://www.ibaraki-opendata.jp/opendata_download.php?code=15306", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-27"}
     - {"lg_code": "352152", "title": "【周南市】小中学校通学区域情報", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352152_school_district", "url": "https://yamaguchi-opendata.jp/ckan/dataset/43f53d87-72bf-40c1-a6a9-2e942d3de878/resource/3b65deba-fd4a-4fea-bc7e-83943fe8ee5f/download/352152_school_district.csv", "format": "CSV", "license": "cc-by", "modified": "2026-03-02"}
     - {"lg_code": "352101", "title": "【光市】小中学校通学区域情報", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352101_gakkoukyouiku001", "url": "https://yamaguchi-opendata.jp/ckan/dataset/315d9622-be4b-4d0e-b8b4-3d1f0e6351cd/resource/9b62a86b-c76a-4617-91d8-937d083e7506/download/352101_school_district.csv", "format": "CSV", "license": "cc-by", "modified": "2025-03-27"}
@@ -9966,6 +10235,10 @@
   sources:
     - {"lg_code": "102105", "title": "教育機関一覧", "page_url": "https://www.city.tomioka.lg.jp/www/contents/1653005759716/index.html", "url": "https://www.city.tomioka.lg.jp/www/contents/1653005759716/simple/24_102105_educational_institution.csv", "format": "CSV", "license": "CC-BY-4.0"}
     - {"lg_code": "072036", "title": "教育機関一覧", "page_url": "https://www.city.koriyama.lg.jp/soshiki/21/176730.html", "url": "https://www.city.koriyama.lg.jp/uploaded/life/192867_453625_misc.csv", "format": "CSV", "license": "PDL-1.0"}
+    - {"lg_code": "272272", "title": "教育機関一覧", "page_url": "https://data.bodik.jp/dataset/272272_24", "url": "https://data.bodik.jp/ja/dataset/d7fa6280-de3d-4de3-984f-17a9e752c27a/resource/afd147aa-b87f-40b5-8df0-3696985686e7/download/272272_educational_institution.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
+    - {"lg_code": "232041", "title": "教育機関一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/", "url": "https://www.city.seto.aichi.jp/docs/2017/07/15/00030/files/232041_educational_institution.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232203", "title": "教育機関一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/24_232203_educational_institution.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "233021", "title": "教育機関一覧", "page_url": "https://www.town.aichi-togo.lg.jp/soshikikarasagasu/johokohoka/gyomuannai/6/5/1/6/2764.html", "url": "https://www.town.aichi-togo.lg.jp/material/files/group/3/233021_educational_institution.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "112101", "title": "【加須市】教育機関一覧（中学校） 中学校一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/2205", "url": "https://opendata.pref.saitama.lg.jp/resource_download/6629", "format": "CSV", "license": "pdl"}
     - {"lg_code": "352071", "title": "【下松市】教育機関一覧", "page_url": "https://yamaguchi-opendata.jp/ckan/dataset/352071_educational_institution", "url": "https://yamaguchi-opendata.jp/ckan/dataset/065b5868-91c7-42ce-aa52-9b4c2afb99fd/resource/60b8e78e-1a09-4775-a814-28a77978451f/download/352071_educational_institution.csv", "format": "CSV", "license": "cc-by", "modified": "2026-10-07"}
     - {"lg_code": "292061", "title": "教育機関一覧", "page_url": "https://www.city.sakurai.lg.jp/sosiki/soumu/innovationsuisinsitsu/sakuraisiopundeta/8535.html", "url": "https://www.city.sakurai.lg.jp/material/files/group/40/292061_educational_institution.csv", "format": "CSV", "license": "CC-BY-4.0"}
@@ -10002,6 +10275,7 @@
     電話番号: 連絡先電話番号, 公営駐輪場_緯度: 緯度, 公営駐輪場_経度: 経度, 公営駐輪場_屋内外: 屋内外, 公営駐輪場_最大駐輪台数: 最大駐輪台数, 収容台数_自転車: 最大駐輪台数, 台数（台）: 最大駐輪台数, 収容台数: 最大駐輪台数,
     台数: 最大駐輪台数, 利用可能曜日: サービス曜日, 開始時間: 開始時刻, 終了時間: 終了時刻, 利用可能時間特記事項: 日時備考, 利用可能日時特記事項: 日時備考, 料金(基本): 料金, 料金(詳細): 料金備考}
   sources:
+    - {"lg_code": "232033", "title": "公営駐輪場一覧", "page_url": "https://www.city.ichinomiya.aichi.jp/soumu/dejitaru/1044344/1010131/1004049.html", "url": "https://www.city.ichinomiya.aichi.jp/_res/projects/default_project/_page_/001/004/049/bicycleparking20180904.csv", "format": "CSV", "license": "CC-BY"}
     - {"lg_code": "122041", "title": "令和4年度駐輪場概要データ", "page_url": "https://data.bodik.jp/dataset/122041_h29churingaiyou", "url": "https://data.bodik.jp/dataset/9d1aab5a-3796-41cd-b226-772904cd68da/resource/55d63650-3443-4c2c-b549-fda875b4448b/download/r4.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "222038", "title": "沼津市駐輪場一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-431.html", "url": "https://opendata.pref.shizuoka.jp/fs/2/5/2/3/7/_/_____.csv", "format": "CSV", "license": "表示（CC BY）", "aliases": {"駐輪場名": "名称", "所在地": "所在地_連結表記"}}
     - {"lg_code": "092088", "title": "公共駐輪場一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=43", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=474", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-02-03"}
@@ -10024,15 +10298,21 @@
     所在地_都道府県: 都道府県
     連絡先備考(その他、SNSなど): 連絡先備考
   aliases: {投票所_全国地方公共団体コード: 全国地方公共団体コード, 投票所_ID: ID, 投票所_名称: 名称, 場所名: 名称, 投票所_名称（カナ）: 名称_カナ, 名称（カナ）: 名称_カナ, 名称かな: 名称_カナ,
-    投票所_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 場所名(英語): 名称_英字, 投票所_説明: 説明, 説明(日本語): 説明, 所在地_連結表記: 連結表記, 住所: 連結表記, 所在地: 連結表記, 都道府県名: 都道府県,
+    投票所_名称（英字）: 名称_英字, 名称（英字）: 名称_英字, 場所名(英語): 名称_英字, 投票所_説明: 説明, 説明(日本語): 説明, 投票所_所在地: 連結表記, 所在地_連結表記: 連結表記, 住所: 連結表記, 所在地: 連結表記, 都道府県名: 都道府県,
     市区町村名: 市区町村, 建物名等(方書): 建物名等_方書, 方書: 建物名等_方書, 電話番号: 連絡先電話番号, 投票所_緯度: 緯度, 投票所_経度: 経度, 投票所_座標参照系: 座標参照系, 投票所_座標参照系コード: 座標参照系コード,
     投票所_投票所区分: 投票所区分, 投票所_投票区名: 投票区名}
   sources:
     - {"lg_code": "102105", "title": "投票所一覧", "page_url": "https://www.city.tomioka.lg.jp/www/contents/1653005759716/index.html", "url": "https://www.city.tomioka.lg.jp/www/contents/1653005759716/simple/27_102105_polling_place.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"住所連結表記": "連結表記"}}
     - {"lg_code": "092037", "title": "投票所一覧", "page_url": "https://www.city.tochigi.lg.jp/soshiki/10/34612.html", "url": "https://www.city.tochigi.lg.jp/uploaded/attachment/70942.zip", "format": "CSV", "license": "CC-BY-4.0"}
+    - {"lg_code": "272159", "title": "投票所一覧", "page_url": "https://data.bodik.jp/dataset/272159_tohyojyo", "url": "https://data.bodik.jp/ja/dataset/e3cebef3-b2e2-4eb4-8199-0343d1046bcc/resource/b6147127-bf36-460b-8e44-f376d084db30/download/272159_tohyojyo_20250601.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "neyagawa-ods-tky2jgd.par", "tky2jgd_unconverted": ["市立望が丘小学校・中学校（第１６投票所）", "下木田町公民館（第２１投票所）"]}
+    - {"lg_code": "232041", "title": "投票所一覧", "page_url": "https://www.city.seto.aichi.jp/docs/2022/05/31/00054/index.html", "url": "https://www.city.seto.aichi.jp/docs/2022/05/31/00054/files/232041_polling_place.csv", "format": "CSV", "license": "CC-BY"}
+    - {"lg_code": "232092", "title": "投票所一覧", "page_url": "https://www.city.hekinan.lg.jp/soshiki/kikaku_zaisei/kikakuseisaku/opendata/6670.html", "url": "https://www.city.hekinan.lg.jp/material/files/group/3/232092_touhyouku.csv", "format": "CSV", "license": "CC-BY", "aliases": {"投票所名": "名称", "住所": "連結表記"}}
+    - {"lg_code": "232254", "title": "投票所一覧", "page_url": "https://www.city.chiryu.aichi.jp/shisei/opendata/1451813538835.html", "url": "https://www.city.chiryu.aichi.jp/material/files/group/3/232254_polling_place.csv", "format": "CSV", "license": "CC-BY", "aliases": {"施設名": "名称", "住所": "連結表記"}}
     - {"lg_code": "016314", "title": "投票所一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/2238.html", "url": "https://www.harp.lg.jp/opendata/fs/1/0/9/1/4/_/016314_polling_place.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "052019", "title": "投票所一覧（オープンデータ）｜秋田市公式サイト", "page_url": "https://www.city.akita.lg.jp/kurashi/senkyo/1009382/1016360.html", "url": "https://www.city.akita.lg.jp/_res/projects/default_project/_page_/001/016/360/tohyojyo202504.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"投票所名": "名称", "投票所住所": "連結表記", "投票区": "投票区名"}}
     - {"lg_code": "092088", "title": "投票所一覧", "page_url": "https://www.city.oyama.tochigi.jp/opendata.php?mode=detail&code=47", "url": "https://www.city.oyama.tochigi.jp/opendata_download.php?code=511", "format": "CSV", "license": "CC-BY-4.0", "modified": "2026-03-04"}
+    - {"lg_code": "112259", "title": "【入間市】投票所一覧", "page_url": "https://opendata.pref.saitama.lg.jp/datasets/1178", "url": "https://opendata.pref.saitama.lg.jp/resource_download/4856", "format": "CSV", "license": "pdl", "modified": "2026-03-31", "wrong_codes": ["116734"]}
+    - {"lg_code": "131032", "title": "投票所一覧", "page_url": "https://opendata.city.minato.tokyo.jp/dataset/touhyoujyo", "url": "https://opendata.city.minato.tokyo.jp/dataset/3567c49e-2807-43ce-9e2b-bba88f459480/resource/d9f59763-18b9-450a-86a3-a4b7b9044773/download/touhyoujyo.csv", "format": "CSV", "license": "cc-by", "modified": "2026-03-23", "aliases": {"投票所名": "名称", "投票所": "投票区名"}}
     - {"lg_code": "142182", "title": "投票所一覧", "page_url": "https://www.city.ayase.kanagawa.jp/gyoseijoho/johokokai_kojinjohohogo_gyoseifufukushinsa/opendata/10777.html", "url": "https://www.city.ayase.kanagawa.jp/material/files/group/8/touhyoujo.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"投票所名": "名称"}}
     - {"lg_code": "152048", "title": "投票所一覧", "page_url": "https://www.city.sanjo.niigata.jp/soshiki/somubu/dxsuishinka/service/4773.html", "url": "https://www.city.sanjo.niigata.jp/material/files/group/3/000114893.csv", "format": "CSV", "license": "CC-BY-2.1-JP", "aliases": {"投票所": "名称", "No.": "ID"}}
     - {"lg_code": "152111", "title": "投票所一覧", "page_url": "https://www.city.mitsuke.niigata.jp/soshiki/2/1033.html", "url": "https://www.city.mitsuke.niigata.jp/uploaded/attachment/15005.xls", "format": "XLS", "license": "CC-BY-2.1-JP"}
@@ -10059,6 +10339,7 @@
     - {"lg_code": "222216", "title": "湖西市　投票所データ（2021年4月　更新）", "page_url": "https://opendata.pref.shizuoka.jp/dataset/8624.html", "url": "https://opendata.pref.shizuoka.jp/fs/5/4/3/8/1/_/jp_shizuoka_kosai_tohyojo202104.csv", "format": "CSV", "license": "cc-by", "tky2jgd_parameters": "kosai-tky2jgd.par", "aliases": {"投票所": "名称", "投票区": "投票区名"}}
     - {"lg_code": "222232", "title": "御前崎市内の投票所一覧", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-919.html", "url": "https://opendata.pref.shizuoka.jp/fs/3/4/8/2/3/_/_2015_____________________.csv", "format": "CSV", "license": "表示（CC BY）", "aliases": {"投票所": "名称", "投票区の区画": "説明", "latitude": "緯度", "longitude": "経度", "投票区": "投票区名"}}
     - {"lg_code": "222241", "title": "菊川市投票所", "page_url": "https://opendata.pref.shizuoka.jp/dataset/fuji-1009.html", "url": "https://opendata.pref.shizuoka.jp/fs/2/6/3/5/3/_/______.csv", "format": "CSV", "license": "表示（CC BY）", "aliases": {"投票所名": "名称", "投票区の区画": "説明", "投票区": "投票区名"}}
+    - {"lg_code": "231002", "title": "【名古屋市】投票区・投票所一覧", "page_url": "https://data.bodik.jp/dataset/231002_polling_place", "url": "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/4000358d-9dbc-4784-9527-d463b922212c/download/chikusa_polling_place_2411.csv", "additional_urls": ["https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/59b3557a-9f17-44df-8bed-350dd89b8fe1/download/higashi_polling_place_2412.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/e1f6e99f-dd9e-45b6-95c1-cf7d00c77ab1/download/kita_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/a836f1d6-c08a-4807-81e1-fdedfbbe6cc7/download/nishi_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/99028b10-cdb3-451a-a499-5403e3649b6b/download/nakamura_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/e4808752-91f6-41a1-9568-29047e023d9d/download/naka_polling_place_2411.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/835164df-9d5f-4aa1-b116-4b89091efec4/download/showa_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/502e422e-6a74-4a2d-8599-68fb5628b718/download/mizuho_polling_place_2503.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/ea6564da-81a7-438c-b3ed-37a8218a5746/download/atsuta_polling_place_2611.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/ccdc84ba-4074-4d73-b1a1-5ed2e0a26c59/download/nakagawa_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/0b20962c-1258-4821-9c49-db6597f26f36/download/minato_polling_place_2501.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/6be07ce5-0332-4240-a128-d044fe93c069/download/minami_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/3ee34dbf-650b-4945-a4c8-b834a1b7f1dd/download/moriyama_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/d1231400-d543-4ea7-ad92-ae599154df1d/download/midori_polling_place_2410.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/a3f6aec8-ef2e-41a3-83b9-0cd93390121c/download/meito_polling_place_2507.csv", "https://data.bodik.jp/dataset/293373a4-084a-4594-a4b4-dc27b6fd3fd7/resource/44f7c078-9b0e-4a5b-9a6e-bd800fe05a7c/download/tenpaku_polling_place_2410.csv"], "format": "CSV", "license": "cc-by-40-intl", "aliases": {"投票区": "投票区名", "区域": "説明"}, "layout": "nagoya_polling"}
     - {"lg_code": "252034", "title": "投票区", "page_url": "https://data.bodik.jp/dataset/252034_constituency", "url": "https://data.bodik.jp/dataset/bb0f535f-7278-4697-927e-3852f0a57e13/resource/b7bc83c1-23bb-42fe-9fb0-1e2c2c318869/download/252034_constituency.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"都道府県コード又は市区町村コード": "全国地方公共団体コード", "NO": "ID", "投票会場": "名称", "投票会場名称_カナ": "名称_カナ", "投票会場名称_通称": "施設通称", "投票区": "投票区名"}}
     - {"lg_code": "272183", "title": "投票所", "page_url": "https://data.bodik.jp/dataset/272183_omonasisetu", "url": "https://data.bodik.jp/dataset/0e281856-a0ba-4da6-b5e8-dcdf7e5ddc05/resource/7533a5fa-818a-4ff8-be24-47a123f068cb/download/.csv", "format": "CSV", "license": "cc-by-21-jp", "aliases": {"施設名": "名称", "分類": "投票所区分"}}
     - {"lg_code": "273015", "title": "投票所一覧", "page_url": "https://data.bodik.jp/dataset/273015_polling_place", "url": "https://data.bodik.jp/dataset/80a4fff5-4e31-496d-a066-adf0707a6d3f/resource/5e8bea42-01dd-4775-9f7d-6bcdac8e1cdc/download/273015_polling_place.csv", "format": "CSV", "license": "cc-by-40-intl"}
@@ -10069,6 +10350,13 @@
     - {"lg_code": "402109", "title": "八女市の投票所一覧", "page_url": "https://data.bodik.jp/dataset/402109_5", "url": "https://data.bodik.jp/dataset/1df1c2b5-d3b7-43ad-8b7e-f7841501246b/resource/ae201f7a-e216-4568-821d-f2f3b1cb95fc/download/.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "432148", "title": "投票所一覧", "page_url": "https://data.bodik.jp/dataset/432148_polling_place", "url": "https://data.bodik.jp/ja/dataset/a9a41173-c2dc-445b-aca0-55fde57f429a/resource/df8b5331-d40d-463c-953d-6f5252dd9a94/download/432148_polling_place.csv", "format": "CSV", "license": "cc-by-40-intl"}
     - {"lg_code": "472077", "title": "投票所", "page_url": "https://www.city.ishigaki.okinawa.jp/soshiki/dx/12/toukei_1/8119.html", "url": "https://www.city.ishigaki.okinawa.jp/material/files/group/1/tohyo.csv", "format": "CSV", "license": "CC-BY-4.0"}
+    - lg_code: '465305'
+      title: 徳之島町の投票所
+      page_url: https://data.bodik.jp/dataset/465305_polling
+      url: https://data.bodik.jp/ja/dataset/8efa7a82-9b5f-4cd0-a356-e6b1304f2910/resource/84bc7d2e-a059-47ea-948e-7b26cad188b1/download/465305_polling_place.csv
+      format: CSV
+      license: cc-by-21-jp
+      layout: tokunoshima_polling
 - id: garbage_separation
   dataset: municipal_garbage_separation
   ods_no: 28
@@ -10086,6 +10374,9 @@
       commercial_use: true
       attribution_required: true
   sources:
+    - {"lg_code": "232203", "title": "ゴミの分別方法一覧", "page_url": "https://www.city.inazawa.aichi.jp/0000003563.html", "url": "https://www.city.inazawa.aichi.jp/cmsfiles/contents/0000003/3563/28_232203_garbage_separation.xlsx", "format": "XLSX", "license": "CC-BY", "aliases": {"ごみ名": "品目"}}
+    - {"lg_code": "232238", "title": "ゴミの分別方法一覧", "page_url": "https://www.city.obu.aichi.jp/shisei/toukei_data/1017546/index.html", "url": "https://www.city.obu.aichi.jp/_res/projects/default_project/_page_/001/017/546/01_gomi.xlsx", "format": "XLSX", "license": "CC-BY"}
+    - {"lg_code": "234427", "title": "ゴミの分別方法一覧", "page_url": "https://www.town.aichi-higashiura.lg.jp/gyosei/johokokai/opendata/data/9174.html", "url": "https://www.town.aichi-higashiura.lg.jp/material/files/group/4/garbage_separation.csv", "format": "CSV", "license": "CC-BY", "aliases": {"ごみ名": "品目"}}
     - {"lg_code": "035246", "title": "一戸町_（ゴミ）家庭ごみ分別一覧表・収集日程表_2024-03-05", "page_url": "https://iwate.dataeye.jp/datasets/77", "url": "https://iwate.dataeye.jp/resource_download/83", "format": "CSV", "license": "cc-by", "additional_urls": ["https://iwate.dataeye.jp/resource_download/84"], "aliases": {"ゴミの分別方法_全国地方公共団体コード": "全国地方公共団体コード", "ゴミの分別方法_ID": "ID", "ゴミの分別方法_品目": "品目", "ゴミの分別方法_分別区分": "分別区分", "ゴミの分別方法_注意点": "注意点", "ゴミの分別方法_料金種別": "料金種別", "ゴミの分別方法_料金": "料金", "ゴミの分別方法_料金備考": "料金備考", "ゴミの分別方法_備考": "備考"}}
     - {"lg_code": "231002", "title": "【名古屋市】家庭ごみ・資源の５０音順分別早見表", "page_url": "https://data.bodik.jp/dataset/231002_1109010000_sagyo_01", "url": "https://data.bodik.jp/dataset/9b5ec177-a9f6-45cd-a078-5ca8714de601/resource/5fbebd73-b894-46f4-8329-180ec988cd4a/download/r7.5kateigomisigennnobunnbetuhayammihyo.csv", "format": "CSV", "license": "cc-by-40-intl", "aliases": {"具体例": "品目"}}
     - {"lg_code": "401307", "title": "福岡市　ごみの分け方（品目）検索", "page_url": "https://odm.bodik.jp/dataset/401307_disposing-method", "url": "https://data.bodik.jp/dataset/73a8ca71-0ced-428e-9250-c2d02819879d/resource/02d5a837-f2aa-4410-b165-8cae9ab88ae5/download/20240925.xlsx", "format": "XLSX", "license": "cc-by", "aliases": {"ゴミの分別方法_全国地方公共団体コード": "全国地方公共団体コード", "ゴミの分別方法_ID": "ID", "ゴミの分別方法_品目": "品目", "ゴミの分別方法_分別区分": "分別区分", "ゴミの分別方法_注意点": "注意点"}}
@@ -10149,7 +10440,7 @@
   topics: [住民基本台帳, 人口, 世帯数]
   licenses: [CC-BY-4.0, CC-BY-2.1-JP]
   source_note: >-
-    釧路市統計書「人口・世帯」（CC BY 4.0）の町名別人口を縦に並べ、地区計と全市計を除きました。
+    [釧路市統計書「人口・世帯」](https://www.city.kushiro.lg.jp/shisei/toukei/1011520/1007140.html)（CC BY 4.0）の町名別人口を縦に並べ、地区計と全市計を除きました。
     [台東区](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html)と[日進市](https://odcs.bodik.jp/232301/)はCC BY 4.0、[函館市](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/)はCC BY 2.1 日本、小松島市は[徳島県オープンデータポータル](https://opendata.pref.tokushima.lg.jp/kiyaku.html)でCC BYと表示されたデータ、生駒市・長崎市・四條畷市・薩摩川内市は[BODIK](https://data.bodik.jp/)でCC BY 4.0と表示されたデータ、宇都宮市は[宇都宮市オープンデータポータル](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou)でCC BYと表示されたデータ、[野田市](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html)はCC BY 4.0のデータを使用します。
     Queriaが列を統一し、合計行を除きました。合計行の無いファイルは、各行の人口が男女の和と一致することを確かめました。小松島市の地区コード18の外字は、同じ地区コードの旧版に記載された「櫛渕町」に置換しました。松阪市の町名5件の外字は、同じ読みの町字をアドレス・ベース・レジストリで調べて置換しました。
     次の市区町村は各自治体が公開したデータを使用します。CC BY 4.0は市原市・大分市・岸和田市・新富町・長浜市・甲賀市・豊中市・曽於市・大崎町・亀山市・目黒区・豊田市・多摩市・倉敷市・三鷹市・八千代市・大牟田市・日南市・君津市・中央区・氷見市・松阪市・彦根市・鹿角市・船橋市・流山市・練馬区・名古屋市・長岡京市・太宰府市、CC BY 2.1 日本は小樽市・真岡市・習志野市、バージョンの表示がないCC BYは筑紫野市・久留米市・佐賀市・会津若松市・港区・亀岡市・掛川市・富山市・東京都の府中市と、静岡県オープンデータの袋井市・御殿場市・菊川市・伊豆の国市・島田市、鳥取県オープンデータの米子市、千葉県オープンデータの木更津市、PDL 1.0は広島県オープンデータカタログの府中市・三原市と、おかやまオープンデータカタログの勝央町・美咲町です。佐倉市は[CC BY 4.0と互換性のある利用規約](https://www.city.sakura.lg.jp/section/jinko/tiku/mokuji.htm)のデータです。
@@ -10170,7 +10461,16 @@
     複数月のファイルは履歴を収録する設定の団体で各月を、それ以外で最新月を読みます。
     市原市・大分市・名古屋市・長岡京市は同じ名前の行、松阪市は同じ公称コードの行の人口と世帯数を合計しました。鹿角市と富山市は地区名を先頭に付け、島田市は同じ名前の行政区に行政区コードを付けました。佐倉市の世帯数は、日本人と外国人の両方に数えられた世帯を1世帯として計算しました。
     真岡市のファイルには基準日の記載が無いため、市が公表した同じ数値の表の2026年4月1日を基準日としました。太宰府市のファイルの各行には2022年12月31日とありますが、数値は市が公表した2023年12月31日の人口・世帯数と一致するため、2023年12月31日を基準日としました。
+    新発田市は月末の外国人を含む住民基本台帳人口（男女の和）と世帯数です。2026年から集計方法が変わりました。2023年1月の下山田は原表の合計が0で、男女の和86が市計と整合します。町名の括弧に秘匿区分（*は秘匿元、@は合算先）を添え、Xは欠損のまま残します。同名の町はコードを添えます。上野原市は各月1日の9地区の集計を使い、同名を含む行政区の明細は含めません。上野原市の国籍区分と両市の混合世帯の扱いは原表に記載がありません。
+    高岡市は月末の外国人住民を含む地区別集計（CC BY）です。木津地区は博労・佐野地区に含め、混合世帯の扱いは原表に記載がありません。南アルプス市は各月1日の外国人を含む全体です。混合世帯は日本人世帯に含まれます。
+    富良野市は月末の3地区で2012年7月から外国人を含みます。小諸市は日本人世帯、外国人世帯、混合世帯を各1回数え、伊那市は国籍別世帯を足さず市全体欄を使います。橋本市は日本人と外国人の合計で混合世帯は1回です。2014年8月は市の字別表に基づき29日を採用しました。小野市は外国人を含みます。
+    福井県大野市は9地区の小計を除き、志摩市は町計を除いた行政区別の値です。新居浜市の四半期別累積表は重複した2021年9月を一度だけ数えます。魚津市は各月1日、糸島市はファイル内の調査年月日で、両市の外字は〔外字〕と表示します。魚津市の2019年2月と3月は原表が同一、糸島市の2021年1月と2022年4月は同日で異なる値があるため除きました。これら5市の国籍の範囲と、明記のない市の混合世帯の数え方は未確認です。
+    このデータベースは以下の著作物を改変して利用しています。[住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html)、米沢市、[クリエイティブ・コモンズ・ライセンス 表示4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。各年10月1日の地区計を抜き出し、列名を統一しました。2026年から地域構成が一部変わりました。国籍と混合世帯の扱いは原表に記載がありません。
+    西尾市の公称町別人口・世帯集計表（CC BY 4.0）を加工し、各年4月と10月に外国人を含む全体欄を使います。外字2件は同一町コードの別の版に合わせました。混合世帯の扱いは未確認です。
+    御前崎市の行政区別人口統計（CC BY）は月末の日本人のみです。外国人は市計だけのため含めません。2017年4月は男性の地区合計と市計に89人の差があり、各地区の男女合計に一致する人口を使います。混合世帯の扱いは未確認です。
+    須坂市の自治会別人口（CC BY 4.0）は各年4月1日の人口と世帯数の2表を結合し、世帯平均表で照合しました。準世帯を別掲し、国籍と混合世帯の扱いは未確認です。2019年の北横町は公表平均2.04と割り算の結果が異なり、個別表とも一致する504人・246世帯を採用しました。
   source_note_en: >-
+    For [Kushiro City’s Statistical Yearbook, Population and Households](https://www.city.kushiro.lg.jp/shisei/toukei/1011520/1007140.html) (CC BY 4.0), we stacked the town-level tables and excluded district and city totals.
     [Taito](https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/setaijinnko.html) and [Nisshin](https://odcs.bodik.jp/232301/) publish under CC BY 4.0, [Hakodate](https://www.city.hakodate.hokkaido.jp/docs/2015020600107/) under CC BY 2.1 Japan,
     Komatsushima under the CC BY terms shown in [Tokushima's open data portal](https://opendata.pref.tokushima.lg.jp/kiyaku.html), Ikoma, Nagasaki, Shijonawate and Satsumasendai under CC BY 4.0 as shown on [BODIK](https://data.bodik.jp/),
     Utsunomiya under the CC BY terms shown in [Utsunomiya's open data portal](https://catalog.city.utsunomiya.tochigi.jp/dataset/chouchoubetsujinkou), and [Noda](https://www.city.noda.chiba.jp/shisei/johokoukai/opendata/1007577.html) under CC BY 4.0.
@@ -10193,6 +10493,14 @@
     Multi-month files contribute every month when history is enabled and the latest month otherwise.
     Rows with the same name were added together for Ichihara, Oita, Nagoya and Nagaokakyo, and rows with the same town code for Matsusaka. Area names in Kazuno and Toyama start with their district, and districts of Shimada that share a name carry their district code. In Sakura, households counted as both Japanese and foreign are counted once.
     The file of Moka has no reference date, so the date of the city's table with the same counts, April 1, 2026, is used. The rows of Dazaifu's file say December 31, 2022, but the counts match those the city published for December 31, 2023, so that date is used.
+    Shibata reports month-end households and registered residents including foreign nationals. The aggregation method changed in 2026. We sum the sex counts. In January 2023 the published total for 下山田 is zero, but the sum of 86 reconciles to the city total. Area names retain disclosure markers (* for withheld, @ for combined) and codes for duplicate names. X denotes a suppressed value and is stored as null. Uenohara reports nine district totals on the first of each month. We exclude administrative subdivisions that share names. Uenohara does not specify nationality coverage. Neither source specifies how it counts mixed households.
+    Takaoka includes foreign residents in month-end district totals (CC BY). Kizu is counted within 博労 and 佐野. The source does not specify how it counts mixed households. Minami-Alps includes foreign residents in first-of-month totals and counts mixed households with Japanese households.
+    Furano reports three districts at month-end and includes foreign residents from July 2012. Komoro counts Japanese, foreign and mixed households once each. Ina uses the overall column to avoid double counting. Hashimoto includes both nationalities and counts mixed households once. Its August 2014 table is dated August 29 according to the city breakdown. Ono in Hyogo includes foreign residents.
+    Ono in Fukui excludes nine district subtotals and Shima excludes town subtotals. Niihama counts the repeated September 2021 quarter only once. Uozu reports the first day of each month and Itoshima uses the survey date in each file. Both mark private-use characters with 〔外字〕. Identical releases for February and March 2019 in Uozu and conflicting counts for January 2021 and April 2022 in Itoshima are excluded. Nationality coverage for these five cities and the treatment of mixed households where unspecified remain unconfirmed.
+    This database adapts [住民基本台帳に基づいた人口・世帯数（町丁別人口）](https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html) by Yonezawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted district totals as of October 1 each year and standardized column names. District composition changed in part in 2026. The source does not specify nationality coverage or how it counts mixed households.
+    We adapted Nishio’s population and household tables by town (CC BY 4.0), using totals including foreign residents each April and October. Two nonstandard characters follow other editions with the same town codes. Treatment of mixed households is unconfirmed.
+    Omaezaki reports Japanese residents only at month-end (CC BY). Foreign residents are reported only for the city. In April 2017 the male district counts differ from the city figure by 89. We use district populations that reconcile to the sum of both sexes. Treatment of mixed households is unspecified.
+    Suzaka (CC BY 4.0) reports April 1 counts by community association, including a separate 準世帯 category. Population and household tables were joined and checked against mean household size. Nationality and mixed household definitions are unconfirmed. The 2019 counts for 北横町 (504 residents, 246 households) match the annual report despite a discrepancy with the published average of 2.04.
   sources:
     - lg_code: '131067'
       title: 台東区 町丁名別世帯・人口数
@@ -12145,6 +12453,262 @@
       row_date: 基準日
       fields: {area_name: 行政町名, population: 人口総数, households: 世帯数}
       total_row: 合計
+    - lg_code: '182052'
+      title: 大野市 地区別・行政区別人口統計
+      page_url: https://www.city.ono.fukui.jp/shisei/johokoukai/opendata1.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/01-01_(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.csv$'
+      fields: {area_name: 地区名称, population: 合計, households: 世帯}
+      population_parts: [男, 女]
+      skip_rows: '(大野|下庄|乾側|小山|上庄|富田|阪谷|五箇|和泉)地区'
+      total_row: ''
+    - lg_code: '202088'
+      title: 小諸市 地区別人口・世帯数（日本人・外国人を含み、混合世帯は1世帯）
+      page_url: https://www.city.komoro.lg.jp/official/shisei_machizukuri/8284.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/chiku(?:betsu)?jinkou(?P<year>20\d{2})(?P<month>\d{2})\.csv$'
+      latest_period: true
+      row_date: 調査年月日
+      fields: {area_name: 地区名称, source_area_code: 地区コード, population: 合計, households: 世帯}
+      population_parts: [日本人, 外国人]
+      total_row: ''
+    - lg_code: '202096'
+      title: 伊那市 地区別人口・世帯数（住民基本台帳、日本人・外国人を含む市全体欄）
+      page_url: https://www.inacity.jp/shisei/johokokai/inacityopendata.html
+      license: CC-BY-4.0
+      history: true
+      format: XLS
+      date_pattern: '/jinkou(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.xls$'
+      body_date_pattern: '(?P<era>令和)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      sheet: 地区別人口・世帯数（住民基本台帳）
+      header_rows: 4
+      squash_spaces: true
+      fields: {area_name: 0, population: 11, households: 12}
+      population_parts: [9, 10]
+      total_row: 合計
+    - lg_code: '402303'
+      title: 糸島市 行政区別人口統計（調査年月日基準）
+      page_url: https://data.bodik.jp/dataset/_jinko
+      portal: https://data.bodik.jp
+      organization: '402303'
+      keyword: 人口
+      only_package: true
+      history: true
+      license: CC0
+      catalog_licenses: [cc-zero]
+      all_release_files: true
+      resource_formats: [CSV, .CSV]
+      date_from_url: true
+      # 同一調査日に人口の異なる2版がある2021年1月・2022年4月は両版を除く。
+      date_pattern: '/(?:jinko)?(?!20210[12]|20220[45])(?P<year>20\d{2})(?P<month>\d{2})(?:\d{2})?\.csv$'
+      latest_period: true
+      row_date: 調査年月日
+      fields: {area_name: 地域名, source_area_code: 地域コード, population: 総人口, households: 世帯数}
+      population_parts: [男性, 女性]
+      area_names: {'1205': 〔外字〕園町}
+    - lg_code: '242152'
+      title: 志摩市 行政区別人口・世帯数一覧表
+      page_url: https://www.city.shima.mie.jp/opendate/shisei/1459333699599.html
+      license: CC BY（志摩市）
+      file_link: '行政区別人口・世帯数一覧表.*CSV'
+      date_from_title: true
+      date_from_body: true
+      body_date_pattern: '(?P<era>令和)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日'
+      fields: {area_name: 行政区, population: 計, households: 世帯数}
+      population_parts: [男, 女]
+      skip_rows: 計
+      total_row: ''
+    - lg_code: '382051'
+      title: 新居浜市 町丁別男女人口と世帯数累積データ（四半期毎）
+      page_url: https://www.city.niihama.lg.jp/site/opendata/jinkou-toukei.html
+      license: CC BY 2.1 JP
+      file_link: '/jinko-all\.csv$'
+      all_periods: true
+      latest_period: true
+      row_date: 基準日
+      repeated_rows: true
+      fields: {area_name: 町丁名, source_area_code: 町丁コード, population: 人口, households: 世帯}
+      population_parts: [男, 女]
+    - lg_code: '012297'
+      title: 富良野市 地区別人口世帯数
+      page_url: https://www.city.furano.hokkaido.jp/life/docs/2018100400017.html
+      license: CC BY 4.0
+      file_link: '^地区別人口世帯数.*CSV'
+      date_from_title: true
+      monthly_districts: [富良野地区, 山部地区, 東山地区]
+      all_periods: true
+      row_date: 年月
+      fields: {area_name: 地区, population: 人口総数, households: 世帯数}
+      population_parts: [男性人口, 女性人口]
+    - lg_code: '302031'
+      title: 橋本市 行政区別人口世帯数統計
+      page_url: https://www.city.hashimoto.lg.jp/shisei/hashimotoshinitsuite/toukei/opendata/index.html
+      license: CC BY 2.1 JP
+      history: true
+      annual_link: '(?:平成|令和)(?P<year>\d+)年度行政区別人口世帯数統計'
+      date_pattern: '/open_(?P<year>\d{4})gyoseikubetsujinkousetai_getsuji_(?P<month>\d{2})\.csv$'
+      month_end: true
+      reference_dates: {2014-08-31: 2014-08-29}
+      header_rows: 3
+      allow_tsv: true
+      repeats_with_code: true
+      fields: {area_name: 1, source_area_code: 0, population: 11, households: 15}
+      population_parts: [5, 8]
+      where: {0: '\d{3,5}|'}
+      skip_rows: "^$"
+      total_row: 合計
+    - lg_code: '152064'
+      title: 新発田市 町丁目字別人口、世帯数（外国人を含む男女の合計、月末、秘匿区分を町名に併記）
+      license: CC-BY-4.0
+      page_url: https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html
+      date_from_title: true
+      date_pattern: '町丁目字別人口、世帯数\((?P<era>令和|平成)(?P<year>\d+)年.*CSV'
+      history: true
+      latest_period: true
+      month_end: true
+      row_date: 年月（月末現在）
+      fields: {area_name: 町丁目字名, source_area_code: コード, area_note: 秘匿区分, population: [男, 女], households: 世帯数}
+      masked_counts: [X]
+      repeats_with_code: true
+    - lg_code: '162027'
+      title: 高岡市 地区別世帯数及び人口集計表（全体・外国人住民を含む）
+      page_url: https://www.city.takaoka.toyama.jp/gyosei/gyoseijoho/takaokashinogaiyo/3/1/5720.html
+      license: CC BY（高岡市）
+      history: true
+      format: XLSX
+      date_from_title: true
+      reiwa: true
+      month_end: true
+      date_pattern: '令和(?P<year>\d+)年(?P<month>\d+)月地区別世帯数及び人口集計表.*Excel'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 5
+      where: {2: '\d{2}.*地区|高岡市合計'}
+      name_split: '(?:(?P<code>\d{2})\s*)?(?P<name>.+)'
+      fields: {area_name: 2, population: 6, households: 7}
+      population_parts: [4, 5]
+      total_row: 高岡市合計
+    - lg_code: '192082'
+      title: 南アルプス市 地区別人口・世帯数（外国人を含む全体、混合世帯は日本人世帯に含む）
+      page_url: https://www.city.minami-alps.yamanashi.jp/docs/population.html
+      license: CC-BY-4.0
+      format: XLSX
+      history: true
+      date_from_title: true
+      reiwa: true
+      # 2021年8月1日のExcelリンクは市の404ページを返す。
+      date_pattern: '地区別人口・世帯数\s*令和(?!3年8月1日)(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日.*XLSX'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 5
+      blank_rows: true
+      fields: {area_name: 0, population: 11, households: 12}
+      population_parts: [9, 10]
+      total_row: 合計
+    - lg_code: '192121'
+      title: 上野原市 行政区別人口（9地区の集計、国籍と混合世帯の区分は記載なし）
+      page_url: https://www.city.uenohara.yamanashi.jp/page/106341.html
+      license: CC-BY-4.0
+      format: XLSX
+      history: true
+      date_from_title: true
+      reiwa: true
+      date_pattern: '行政区別人口:令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在.*Excel'
+      body_date_pattern: '令和\s*(?P<year>\d+)年\s*(?P<month>\d+)月\s*(?P<day>\d+)日'
+      header_rows: 2
+      squash_spaces: true
+      where: {10: '大\s*目|甲\s*東|巌|大\s*鶴|島\s*田|上野原|棡\s*原|西\s*原|秋\s*山'}
+      fields: {area_name: 10, population: 13, households: 14}
+      population_parts: [11, 12]
+    - lg_code: '282189'
+      title: 小野市 地区別人口及び世帯数
+      page_url: https://www.city.ono.hyogo.jp/onoshinokoto/tokei_kiroku_opendata/9245.html
+      license: CC-BY-4.0
+      history: true
+      date_pattern: '/282189_population_(?P<year>20\d{2})(?P<month>\d{2})(?P<day>\d{2})\.csv$'
+      row_date: 調査年月日
+      fields: {area_name: 地域名, source_area_code: 地域コード, population: 総人口, households: 世帯数}
+      total_row: 合計
+      population_parts: [男性, 女性]
+    - lg_code: '162043'
+      title: 魚津市 行政区別人口データ
+      page_url: https://www.city.uozu.toyama.jp/guide/svGuideDtl.aspx?servno=13264&cdkb=ctg&cd=4701&topkb=C
+      license: CC BY（魚津市）
+      history: true
+      date_from_title: true
+      # H31.2 と H31.3 は同一内容でファイル内に日付がないため両方除く。
+      # R3.11 は一覧にあるがリンクが 404。
+      date_pattern: '^(?!(?:R3\.11|H31\.[23])$)(?P<era>H|R)(?P<year>\d+)\.(?P<month>\d{1,2})$'
+      fields: {area_name: 行政区名, source_area_code: 行政区コード, population: 合計, households: 世帯数}
+      population_parts: [男, 女]
+      # 行政区名の末尾に閉じ引用符だけが残る月がある。
+      name_split: '^(?P<name>[^"]+)"?$'
+      allow_partial_parts: true
+      area_names: {'00105': 〔外字〕指区, '00164': 〔外字〕幡区, '00165': 〔外字〕代区, '00509': 〔外字〕畠区, '01019': 釈〔外字〕堂区, '01114': 入〔外字〕区}
+    - lg_code: '062022'
+      title: 米沢市 住民基本台帳に基づいた人口・世帯数（町丁別人口の地区計）
+      page_url: https://www.city.yonezawa.yamagata.jp/soshiki/2/1006/6/1/326.html
+      license: CC-BY-4.0
+      history: true
+      format: XLSX
+      date_from_title: true
+      reiwa: true
+      date_pattern: '町丁別人口\(令和(?P<year>\d+)年(?P<month>\d+)月(?P<day>\d+)日現在\).*Excel'
+      row_date: 調査年月日
+      where: {地域名: '.+地区計'}
+      name_split: '(?P<name>.+地区)計'
+      fields: {area_name: 地域名, population: 総人口（人）, households: 世帯数}
+      population_parts: [男性（人）, 女性（人）]
+    - lg_code: '232131'
+      title: 西尾市 公称町別人口・世帯集計表（全体）
+      page_url: https://www.city.nishio.aichi.jp/shisei/tokei/1001558/1003759.html
+      license: CC-BY-4.0
+      history: true
+      format: XLSX
+      date_from_title: true
+      date_pattern: '^(?P<era>令和|平成)(?P<year>元|\d+)年(?P<month>\d+)月公称町名?別人口・世帯集計表'
+      header_rows: 3
+      groups: [[0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16, 17], [18, 19, 20, 21, 22, 23]]
+      where: {0: '\d{6}|合計'}
+      fields: {area_name: [0, 1], source_area_code: 0, population: 2, households: 5}
+      name_split: '^(?:\d{6})?(?P<name>.*)$'
+      population_parts: [3, 4]
+      total_row: 合計
+      blank_rows: true
+      # 同一の町コードで外字のない版の表記。
+      area_names: {'106000': 西小梛町, '171000': 吉良町饗庭}
+    - lg_code: '222232'
+      title: 御前崎市人口統計（行政区別・日本人のみ）
+      page_url: https://opendata.pref.shizuoka.jp/dataset/fuji-908.html
+      portal: https://opendata.pref.shizuoka.jp
+      organization: 静岡県/御前崎市
+      keyword: 御前崎市人口統計（行政区別）
+      resource_formats: [ZIP]
+      catalog_licenses: [表示（CC BY）]
+      license: CC BY（静岡県オープンデータ）
+      date_pattern: '^(?P<era>平成|令和)(?P<year>元|\d+)年度\.zip$'
+      history: true
+      district_archive: true
+      latest_period: true
+      row_date: 基準日
+      fields: {area_name: 行政区, households: 世帯数, population: 人口}
+      population_parts: [男, 女]
+      total_row: 御前崎市計
+    - lg_code: '202070'
+      title: 須坂市 自治会別人口（各年4月1日、準世帯を別掲）
+      page_url: https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html
+      license: CC-BY-4.0
+      format: XLS
+      file_link: '/suzakacity_gyoseiku_population_total\.xls$'
+      annual_district_files:
+        - '/suzakacity_gyoseiku_population_household\.xls$'
+        - '/suzakacity_gyoseiku_number_of_people_per_household\.xls$'
+      month: 4
+      all_periods: true
+      row_date: 基準日
+      # 2019年の個別表でも504人246世帯。平均欄からの逆算はしない。
+      average_exceptions: {2019-04-01: {北横町: [504, 246, '2.04']}}
+      fields: {area_name: 地区, population: 人口, households: 世帯数}
 
 - id: land_number_crosswalk
   name: 住居表示と土地の地番の対照表

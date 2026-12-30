@@ -50,6 +50,17 @@ def code_candidates(value: str) -> frozenset[str]:
     return frozenset(c for c in candidates if c in _index()[1])
 
 
+def ward_city(code: str) -> str:
+    """The designated city of a ward's code, "" for any other code.
+
+    Cities take the first code of a block from 100 on and their wards the following ones
+    (141003 横浜市, 141011 鶴見区). The registry has no wards. Tokyo's 23 are municipalities.
+    """
+    if not re.fullmatch("[0-9]{2}1[0-9]{3}", code) or code[:2] == "13" or code in _index()[1]:
+        return ""
+    return max((c for c in _index()[1] if c[:3] == code[:3] and c < code), default="")
+
+
 def _municipalities(codes: frozenset[str]) -> set[str]:
     """A prefecture in a municipality's column (such as cells shifted by one) names no other municipality."""
     return {c for c in codes if not registry.is_prefecture(c)}
@@ -128,6 +139,8 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
         ids = without_sample(code_candidates(first(identifiers)))
         if ids == {code}:
             return True
+        # Five digits that also spell another municipality's code prove neither of them
+        ambiguous = len(ids) > 1 and code in ids
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
@@ -138,11 +151,14 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return False
         if len(names) == 1:
             return True
-        if ids:
+        if ids and not ambiguous:
             return False
         if names:
             return None
         places = _municipalities(name_codes(first(locations), pref) or code_candidates(first(location_ids)))
+        if ambiguous:
+            # The place chooses between the candidates. A facility elsewhere may still be managed by either.
+            places = places & ids or {c for c in ids if pref and _index()[1][c] == judge.normalize(pref)}
         if places and code not in places:
             return False
         # A town name that other prefectures also have does not say whose row it is

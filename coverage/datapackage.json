@@ -1,0 +1,28 @@
+{
+  "name": "open_data_coverage",
+  "title": {
+    "ja": "自治体標準オープンデータセットの公開状況",
+    "en": "Publication status of the Standard Open Dataset for Local Governments"
+  },
+  "description": {
+    "ja": "都道府県・市区町村が自治体標準オープンデータセットをどのような状況で公開しているかを、項目ごとにまとめた結果です。公開されたファイルを定義書と照らし、定義書との違いをラベルで記録しています。\n\n- coverages: 自治体 × 項目の状況（調査前、掲載なし、取得前、非構造化、要整形、機械判読可能）と標準への準拠（標準なし、必須項目不足、表記の相違、標準準拠）\n- statuses: 状況の一覧と文言\n- issues: ファイルごとの定義書との違い。文言はラベルごとに決まっています\n- labels: 定義書との違いのラベルと文言、Queria が直せるか\n- directory: 全国の自治体のオープンデータの掲載先と登録情報\n- registered_catalogs: デジタル庁の一覧に登録された内容（毎月更新）\n- publication_sites: オープンデータの掲載サイトを毎月確認した結果\n- catalog_items、catalog_item_discovery: 31項目の定義と、カタログのデータセット名に基づく公開状況の調査\n- catalog_datasets: 自治体がカタログに載せているデータセットの一覧（名前・ページ・ファイル形式）\n- catalog_files: そのデータセットのファイルの一覧（URL・形式・ライセンス）\n- item_files: 項目ごとに該当したファイルと、その中から選んだファイル\n- readability、readability_rules、readability_rule_definitions: デジタル庁の機械可読性のルールの判定ツール harunobu で、CSV と Excel のファイルを採点した結果と、ルールの一覧\n- readability_violations: ルールを満たさない箇所（シートとセルの位置、harunobu の説明）\n- original_rows: 定義書と照らし合わせた表のファイルの先頭 50 行を、読んだままの形で残したもの\n- observations、preprocessing、findings: 取得のたびに残した、探索・取得・整形・照合の結果、必要になった前処理、見つかった点\n- observation_codes: 上の 3 つのテーブルのコードの意味\n\n状況は公開されたファイルとカタログの調査で決め、Queria が直したあとの行では決めません。直したあとの行は、項目ごとのデータセット（municipal_aed など）にあります。このデータセットは、都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\n出典：各自治体が公開したオープンデータ（ファイルの URL は sources にあります）。Queria が作成したものです。",
+    "en": "The status, for each item, in which each prefecture and municipality publishes the Standard Open Dataset for Local Governments. Published files are compared with the specification, and the differences from the specification are recorded as labels.\n\n- coverages: the status by municipality and item (not checked yet, not found, listed in a catalog, published as a document, published as a table with different columns, published as a table usable once aligned, as the specification says)\n- statuses: the statuses and their wording\n- issues: the differences from the specification for each file. The wording is fixed for each label\n- labels: the labels and wording of the differences from the specification, and whether Queria can correct them\n- directory: open data websites and registration details for all Japanese local governments\n- registered_catalogs: the entries of the Digital Agency's list, updated every month\n- publication_sites: the monthly checks of the websites where open data is published\n- catalog_items and catalog_item_discovery: the 31 item definitions and an inventory based on catalogue dataset titles\n- catalog_datasets: the datasets local governments list in their catalogues (title, page and file formats)\n- catalog_files: the files of those datasets (URL, format and license)\n- item_files: the files matching each item, and the one selected\n- readability, readability_rules and readability_rule_definitions: the scores of CSV and Excel files from harunobu, the Digital Agency's checker of its machine readability rules, and the list of the rules\n- readability_violations: the places that break a rule (the sheet, the cell and harunobu's description)\n- original_rows: the first 50 rows of each table file judged against the specification, as they were read\n- observations, preprocessing and findings: the results of finding, downloading, shaping and comparing each file, the preprocessing it needed and the points found, kept for every check\n- observation_codes: the meaning of the codes in those three tables\n\nThe status is decided by the published file and the catalog survey, not by the rows after Queria's corrections. The corrected rows are in the dataset of each item (such as municipal_aed). This dataset is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).\n\nSource: Open data published by each municipality (the URL of each file is in sources). Created by Queria."
+  },
+  "topics": [
+    "自治体標準オープンデータセット",
+    "オープンデータ",
+    "公開状況",
+    "市区町村"
+  ],
+  "language": "ja",
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b560-9eaa-7fca-ab25-43dd0d00d583",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
