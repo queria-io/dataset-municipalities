@@ -6,7 +6,9 @@ the municipalities registered to its catalog are, so a shared catalog is read by
 dataset is always built in the same lane.
 
 A catalog that refuses GitHub's hosted runners has runner=local in portals.csv; its cities, and
-the cities with a file registered from it in items/items.yml, are listed in `local` and left out of the groups. Datasets with a scheduled domestic build or a
+the cities with a file registered from it in items/items.yml, are listed in `local` and left out of the groups.
+A catalog whose robots.txt disallows the file downloads has runner=none; its cities are left out of
+both, and keep their published version. Datasets with a scheduled domestic build or a
 workflow of their own are omitted from both outputs.
 
 With DIRECTORIES set (a manual run), only those directories are built. With CHANGED_BASE set
@@ -56,12 +58,13 @@ def registered_from(portals: set[str], items: str) -> set[str]:
     return codes
 
 
-def local_cities() -> set[str]:
-    portals = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == "local"}
-    local = portals | {portal.removeprefix("site+") for portal in portals}
-    codes = {m["lg_code"] for m in read_registrations(ROOT) if m["portal"] in local}
+def cities_of(runner: str) -> set[str]:
+    """The datasets that read a catalog with this runner in portals.csv."""
+    portals = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == runner}
+    urls = portals | {portal.removeprefix("site+") for portal in portals}
+    codes = {m["lg_code"] for m in read_registrations(ROOT) if m["portal"] in urls}
     # Cities of another catalog with a file registered from one of these
-    codes |= registered_from(local, (ROOT / "items/items.yml").read_text(encoding="utf-8"))
+    codes |= registered_from(urls, (ROOT / "items/items.yml").read_text(encoding="utf-8"))
     return {n["dataset"] for n in csv.DictReader(open(ROOT / "names.csv")) if n["lg_code"] in codes}
 
 
@@ -111,8 +114,8 @@ def by_lane(plan: list[dict]) -> list[dict]:
 
 
 def hosted_directories() -> list[str]:
-    local = local_cities()
-    return [d.relative_to(ROOT).as_posix() for d in directories() if d.name not in local]
+    left_out = cities_of("local") | cities_of("none")
+    return [d.relative_to(ROOT).as_posix() for d in directories() if d.name not in left_out]
 
 
 def changed_files(base: str) -> list[str]:
@@ -156,9 +159,13 @@ def selected() -> tuple[set[str] | None, bool]:
 
 
 def main() -> None:
-    local = local_cities()
+    skipped = cities_of("none")
+    local = cities_of("local") - skipped
     only, coverage = selected()
     dirs = [d for d in directories() if only is None or d.relative_to(ROOT).as_posix() in only]
+    if left_out := [d.relative_to(ROOT).as_posix() for d in dirs if d.name in skipped]:
+        print(f"not built (runner=none): {' '.join(left_out)}", file=sys.stderr)
+    dirs = [d for d in dirs if d.name not in skipped]
     hosted = [d.relative_to(ROOT).as_posix() for d in dirs if d.name not in local]
     resume = os.environ.get("RECORD_CITY_STEPS") == "true"
     print("recorded=" + ("true" if resume else "false"))
