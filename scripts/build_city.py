@@ -538,7 +538,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if parameters := entry.get("tky2jgd_parameters"):
         converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
                                                  item["row_name"], entry.get("tky2jgd_unconverted", ()),
-                                                 entry.get("tky2jgd_only", ()))
+                                                 entry.get("tky2jgd_only", ()), entry.get("tky2jgd_codes", ()))
         result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 

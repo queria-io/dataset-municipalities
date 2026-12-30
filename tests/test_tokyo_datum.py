@@ -71,3 +71,17 @@ def test_only_the_listed_names_are_converted():
     assert "tokyo_datum" in converted[0]["_fixes"]
     assert converted[1] == rows[1]
     assert [(i.label, i.count) for i in issues] == [("tokyo_datum", 1)]
+
+
+def test_only_the_listed_municipalities_of_a_prefecture_file_are_converted():
+    rows = [_row("34.70944337", "137.5447723") | {tky2jgd.CODE: code} for code in ("222216", "221309")]
+    converted, issues = tky2jgd.convert_rows(rows, PARAMETERS, codes=["222216"])
+    assert "tokyo_datum" in converted[0]["_fixes"]
+    assert converted[1] == rows[1]
+    assert [(i.label, i.count) for i in issues] == [("tokyo_datum", 1)]
+
+
+def test_a_listed_code_missing_from_the_file_stops_the_build():
+    rows = [_row("34.70944337", "137.5447723") | {tky2jgd.CODE: "221309"}]
+    with pytest.raises(ValueError, match="222216"):
+        tky2jgd.convert_rows(rows, PARAMETERS, codes=["222216"])

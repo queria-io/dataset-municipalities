@@ -151,6 +151,7 @@
     - {"lg_code": "016314", "title": "AED設置箇所一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/75.html", "url": "https://www.harp.lg.jp/opendata/fs/1/0/4/7/8/_/016314_aed_202504.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "012131", "title": "AED設置個所一覧【苫小牧市】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1675.html", "url": "https://www.harp.lg.jp/opendata/fs/1/3/0/0/8/_/012131-aed.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "452033", "title": "AED設置箇所一覧(公共施設)", "page_url": "https://data.bodik.jp/dataset/452033_aed", "url": "https://data.bodik.jp/dataset/bf626c59-4a52-421a-922c-b7f2ae75ac8a/resource/10785bd4-c4e1-44bc-b4a8-cc1edf3babcb/download/aed.csv", "format": "CSV", "license": "CC-BY-4.0", "aliases": {"具体的な設置場所": "設置位置"}}
+    - {"lg_code": "260002", "title": "【京都府】AED設置箇所一覧", "page_url": "https://data.bodik.jp/dataset/260002_aed", "url": "https://data.bodik.jp/ja/dataset/a1b2e434-e4df-4f73-ac97-6e833d80952d/resource/56ed987c-8db0-4966-a73f-30cfb552ea06/download/aed.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "uji-ods-tky2jgd.par", "tky2jgd_codes": ["262048"]}
     - lg_code: '252018'
       title: AED設置事業所一覧
       page_url: https://data.bodik.jp/dataset/252018_p_40590_40590
@@ -1346,6 +1347,7 @@
     - {"lg_code": "372048", "title": "372048_evacuation_space.csv", "page_url": "https://opendata.pref.kagawa.lg.jp/dataset/590.html", "url": "https://opendata.pref.kagawa.lg.jp/fs/1/4/0/3/7/_/372048_evacuation_space.csv", "format": "CSV", "license": "CC BY 4.0", "modified": "2024-05-07"}
     - {"lg_code": "372081", "title": "372081_evacuation_space.csv", "page_url": "https://opendata.pref.kagawa.lg.jp/dataset/598.html", "url": "https://opendata.pref.kagawa.lg.jp/fs/2/1/6/8/5/_/372081_evacuation_space.csv", "format": "CSV", "license": "CC BY 4.0", "modified": "2026-06-09"}
     - {"lg_code": "384020", "title": "指定緊急避難場所一覧", "page_url": "https://data.bodik.jp/dataset/384020_evacuation_space", "url": "https://data.bodik.jp/dataset/f4351ed3-4688-4ee5-ae91-435c05d260e9/resource/3581fce9-b4a4-4607-92aa-a24ca5a61cdd/download/384020_evacuation_space_32427754.csv", "format": "CSV", "license": "CC BY 4.0", "modified": "2025-12-16"}
+    - {"lg_code": "013706", "title": "檜山振興局管内の避難場所、避難所【北海道】 013706_今金町_避難所、避難場所.csv", "page_url": "https://www.harp.lg.jp/opendata/dataset/1887.html", "url": "https://www.harp.lg.jp/opendata/dataset/1887/resource/5148/013706_%E4%BB%8A%E9%87%91%E7%94%BA_%E9%81%BF%E9%9B%A3%E6%89%80%E3%80%81%E9%81%BF%E9%9B%A3%E5%A0%B4%E6%89%80.csv", "format": "CSV", "license": "CC-BY", "tky2jgd_parameters": "imakane-ods-tky2jgd.par", "tky2jgd_unconverted": ["総合体育館", "花石交流センター", "今金中学校", "今金町立今金中学校グラウンド", "今金町立今金中学校屋内体育館", "南栄会館", "八束交流センター", "旧今金町立八束小学校グラウンド", "豊田交流センター", "神丘構造改善センター", "鈴岡会館"]}
     - lg_code: '465305'
       title: 指定緊急避難場所一覧
       page_url: https://data.bodik.jp/dataset/465305_
@@ -9073,6 +9075,7 @@
     - {"lg_code": "435147", "title": "子育て施設一覧（あさぎり町） 子育て施設一覧（あさぎり町）", "page_url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/435147_childcarefacility", "url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/6d62027a-0f03-4f6f-80d1-42f7e762adf0/resource/8d05d43c-bb08-45fe-bf99-a1b6302bcecc/download/03__.xlsx", "format": "XLSX", "license": "cc-by"}
     - {"lg_code": "435317", "title": "子育て施設一覧（苓北町） 子育て施設一覧（苓北町）.xlsx", "page_url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/435317_childcarefacility", "url": "https://datacatalogportal.dlp-kumamoto.jp/ckan/dataset/b03348af-b4e6-4318-b561-b1dca9905001/resource/9f95eb76-b0ba-4ca8-af9b-c10a0145f5c8/download/.xlsx", "format": "XLSX", "license": "cc-by"}
     - {"lg_code": "473278", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/473278_kitanakagusuku_preschool", "url": "https://www.vill.kitanakagusuku.lg.jp/material/files/group/1/kitanakagusuku_preschool.csv", "format": "CSV", "license": "cc-by-40-intl"}
+    - {"lg_code": "454061", "title": "子育て施設一覧", "page_url": "https://data.bodik.jp/dataset/454061_child_care_facility", "url": "https://data.bodik.jp/ja/dataset/60835920-89ca-4613-9e3d-dec6e02a97cb/resource/b4fc8efe-ef85-4213-8d78-16a41fe4df50/download/.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "tsuno-ods-tky2jgd.par", "tky2jgd_unconverted": ["中央保育所"]}
 - id: open_data_list
   dataset: municipal_open_data_list
   ods_no: 6
@@ -9182,6 +9185,7 @@
     - {"lg_code": "016314", "title": "公衆無線LANアクセスポイント一覧【北海道音更町】", "page_url": "https://www.harp.lg.jp/opendata/dataset/1745.html", "url": "https://www.harp.lg.jp/opendata/fs/5/4/2/0/_/016314_public_wireless_lan.csv", "format": "CSV", "license": "表示（CC BY）"}
     - {"lg_code": "382035", "title": "フリーWi-Fi利用可能施設", "page_url": "https://www.city.uwajima.ehime.jp/site/opendata-catalog/free-wifi.html", "url": "https://www.city.uwajima.ehime.jp/uploaded/attachment/69473.csv", "format": "CSV", "license": "CC-BY-4.0", "tky2jgd_parameters": "uwajima-ods-tky2jgd.par"}
     - {"lg_code": "272272", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://data.bodik.jp/dataset/272272_7", "url": "https://data.bodik.jp/dataset/04a0eebc-bb5d-4053-9e1e-2e0788ac7a5e/resource/78cf09ff-6697-424d-a0a5-44ae20c947a8/download/272272_public_wireless_lan.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par"}
+    - {"lg_code": "270008", "title": "公衆無線LANアクセスポイント一覧", "page_url": "https://data.bodik.jp/dataset/270008_public_wireless_lan", "url": "https://data.bodik.jp/ja/dataset/d134ce1d-9ff5-4d63-88d4-25ac19b8bc14/resource/4f3a12fc-3618-431e-84b2-5e8d5f5a0eb4/download/270008_public_wireless_lan.csv", "format": "CSV", "license": "cc-by-40-intl", "tky2jgd_parameters": "higashiosaka-ods-tky2jgd.par", "tky2jgd_codes": ["272272"]}
     - lg_code: '153851'
       title: 県内公共施設での公衆無線LANサービス提供状況
       page_url: https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html
