@@ -107,3 +107,16 @@ def test_kanagawa_care_service_sheets_ignore_trailing_spaces_and_blank_rows():
     assert arrange("140007", "care_service", data.getvalue(), [])[1:] == [
         ["訪問介護", "123", "○○", "", "○○市", "045"]
     ]
+
+
+def test_ehime_hazards_start_after_three_address_cells():
+    hazards = ["洪水", "崖崩れ、土石流及び地滑り", "高潮", "地震", "津波", "大規模な火事", "内水氾濫", "火山現象"]
+    header = ["共通ID", "施設・場所名", "住所"] + [""] * 12 + ["想定収容人数"]
+    row = ["E1", "広場", "愛媛県", "松山市", "1", ""] + ["1"] + [""] * 8 + ["25"]
+    data = [[], [], header, [""] * 6 + hazards, row]
+    names, result = arrange("380008", "evacuation_space", b"", data)
+    assert result[:4] == ["E1", "広場", "愛媛県松山市1", "1"]
+    assert result[names.index("想定収容人数")] == "25"
+    header[15] = "算定基準"
+    with pytest.raises(ValueError):
+        arrange("380008", "evacuation_space", b"", data)

@@ -42,6 +42,17 @@ def hospital_sheets(data, code):
 
 
 def arrange(code, item, data, rows):
+    if (code, item) == ("380008", "evacuation_space"):
+        hazards = ["洪水", "崖崩れ、土石流及び地滑り", "高潮", "地震", "津波", "大規模な火事", "内水氾濫", "火山現象"]
+        if rows[2][:5] != ["共通ID", "施設・場所名", "住所", "", ""] or rows[3][6:14] != hazards:
+            raise ValueError("Check evacuation address and hazard columns")
+        if not rows[2][15].startswith("想定収容人数"):
+            raise ValueError("Check evacuation capacity")
+        result = [["ID", "名称", "所在地_連結表記", *["災害種別_" + h for h in hazards], "想定収容人数"]]
+        for row in rows[4:]:
+            if any(row):
+                result.append([row[0], row[1], "".join(row[2:5]), *row[6:14], row[15]])
+        return result
     if (code, item) == ("140007", "care_service"):
         book = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
         result = [["実施サービス", "事業所番号", "介護サービス事業所名称", "郵便番号", "所在地_連結表記", "電話番号"]]
