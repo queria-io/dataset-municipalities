@@ -30,6 +30,7 @@ from dbt.cli.main import dbtRunner
 
 from municipalities import (
     catalog,
+    dms,
     file_dates,
     gsi_evacuation,
     hokkaido_hospital,
@@ -533,12 +534,15 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
-    # Derive identifiers from the source coordinates before changing their datum.
+    # Derive identifiers from the source coordinates before changing their notation or datum.
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
+    in_degrees, issues = dms.convert_rows(result.rows, m["lg_code"])
+    result = judge.Result(result.issues + issues, result.header, in_degrees)
     if parameters := entry.get("tky2jgd_parameters"):
         converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
                                                  item["row_name"], entry.get("tky2jgd_unconverted", ()),
-                                                 entry.get("tky2jgd_only", ()))
+                                                 entry.get("tky2jgd_only", ()), entry.get("tky2jgd_codes", ()),
+                                                 entry.get("tky2jgd_dms_only", False))
         result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 

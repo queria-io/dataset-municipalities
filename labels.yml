@@ -203,6 +203,12 @@
   fixable: true
   requirement: 共通コード
   effect: aligned
+- code: coordinate_dms
+  text: 緯度・経度が度分秒を続けた数で書かれています（{count} 行）。Queria は 10 進数の度に変換しました
+  fix: 緯度・経度を 10 進数の度で書く
+  fixable: true
+  requirement: 共通コード
+  effect: aligned
 - code: coordinate_outside_area
   text: 緯度・経度が自治体から離れた場所を指しています（{count} 行）。Queria は空欄にしました
   fix: 緯度・経度を施設の位置の値に直す。度分秒の値は 10 進数の度に変換する
