@@ -7,9 +7,13 @@ description:
   ja: |-
     徳島県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    食品等営業許可・届出の施設名称が原表で空欄の行も含みます。
+
     出典：徳島県（各ファイルの URL は checks.source にあります）。Queria が加工したものです。
   en: |-
     Open data published by Tokushima Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    Some food business records have no facility name in the source.
 
     Source: Tokushima Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:

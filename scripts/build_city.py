@@ -50,6 +50,7 @@ from municipalities import (
     roadside_land_value,
     parcel,
     polling_place,
+    prefecture_layouts,
     private_home,
     published,
     read,
@@ -433,6 +434,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             return None, None
         if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months",
                             "empty_row_metadata", "wrong_codes"}
+                or entry.get("prefecture_layout")
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -471,8 +473,21 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     layout = entry.get("layout", "")
     result = judge_rows(item, aliases, selected, m["lg_code"], source.modified, today, layout=layout,
                         inspect_inventory=observations.record_file_list)
+
+    def rearranged(data, original, measured):
+        arranged = prefecture_layouts.arrange(m["lg_code"], item["id"], data, original)
+        fixed = judge_rows(item, aliases, arranged, m["lg_code"], source.modified, today)
+        if not fixed.rows:
+            raise ValueError("No rows after rearranging the prefecture file")
+        issues = measured.issues + [judge.Issue("rearranged_layout", count=len(fixed.rows), fixed=True)]
+        return judge.Result(issues, fixed.header,
+                            [r | {"_fixes": [*r["_fixes"], "rearranged_layout"]} for r in fixed.rows])
+
+    if entry.get("prefecture_layout"):
+        result = rearranged(data, selected, result)
     if "previous_months" in entry:
-        if entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet"} or source.format != "CSV":
+        if (entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet", "prefecture_layout"}
+                or source.format != "CSV"):
             raise ValueError("Expected monthly CSV files with a common header")
         parts = [(source.url, result)]
         for url in monthly.previous_urls(entry):
@@ -501,8 +516,11 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             observations.stage("download", url)
             data = read.download(url, source.format)
             observations.stage("normalize")
-            parts.append((url, judge_rows(item, aliases, read.read(data, source.format).rows,
-                                          m["lg_code"], source.modified, today, layout=layout)))
+            original = read.read(data, source.format).rows
+            part = judge_rows(item, aliases, original, m["lg_code"], source.modified, today, layout=layout)
+            if entry.get("prefecture_layout"):
+                part = rearranged(data, original, part)
+            parts.append((url, part))
         result = combine_files(parts)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")

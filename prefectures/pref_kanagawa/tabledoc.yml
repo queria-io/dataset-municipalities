@@ -7,9 +7,13 @@ description:
   ja: |-
     神奈川県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    幼稚園は公立学校名簿の市町村立分です。介護サービスは県指定の事業所をサービス別に収録しているため、同じ事業所が複数行に現れることがあります。
+
     出典：神奈川県（各ファイルの URL は checks.source にあります）。Queria が加工したものです。
   en: |-
     Open data published by Kanagawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The kindergarten list covers municipal kindergartens. A prefecture-designated care provider may appear once for each service it offers.
 
     Source: Kanagawa Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
