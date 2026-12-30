@@ -3,15 +3,18 @@
 import json
 import logging
 import os
-import subprocess
+import shutil
 import sys
 from contextlib import ExitStack, chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.request import Request, urlopen
 
 import duckdb
+from fdl import catalog
 
+from municipalities import versions
 from scripts import build_city, build_theme, city_bundle, reuse_city
 
 TARGET = "cities/bibai"
@@ -30,13 +33,19 @@ def receive(directory: Path, artifact_id: int, digest: str) -> None:
 
 
 def clone(work: Path) -> Path:
-    remote = f"{build_theme.PUBLIC_DATASETS}/{DATASET}/"
-    subprocess.run(["fdl", "clone", remote, str(work), "--branch", "apply"], check=True,
-                   stdout=subprocess.DEVNULL)
-    status = json.loads(subprocess.check_output(["fdl", "status", str(work), "--json"]))
-    data = Path(status["data_path"]).resolve()
-    if not data.is_relative_to(work.parent) or data == work.parent:
-        raise ValueError("expected isolated local data path")
+    """Make the working catalog of the latest version, as shared/scripts/build_v2.py does."""
+    version = versions.version(DATASET)
+    data = work.parent / "tables"
+    data.mkdir()
+    published = work.parent / "published.db"
+    request = Request(version.catalog, headers={"User-Agent": versions.USER_AGENT})
+    with urlopen(request, timeout=60) as source, published.open("xb") as target:
+        shutil.copyfileobj(source, target)
+    catalog.pin_files(published, version.data_path)
+    catalog.convert(published, work, data_path=f"{data}/")
+    state = city_bundle.ROOT / TARGET / ".fdl"
+    state.mkdir()
+    (state / "parent.json").write_text(json.dumps({"fdl:commit": version.id}))
     return data
 
 
@@ -67,7 +76,8 @@ def verify(directory: Path, sha: str, run: int) -> dict:
         info = city_bundle.restore(directory, TARGET, sha, run)
         work = local / "work.sqlite"
         data = clone(work)
-        stack.enter_context(patch.dict(os.environ, FDL_WORKING=str(work), FDL_DATA_PATH=str(data) + "/",
+        stack.enter_context(patch.dict(os.environ, FDL_REMOTE=f"{build_theme.PUBLIC_DATASETS}/{DATASET}/",
+                                      FDL_WORKING=str(work), FDL_DATA_PATH=str(data) + "/",
                                       DBT_TARGET_PATH=str(local / "target"), DBT_LOG_PATH=str(local / "logs"),
                                       DBT_SEND_ANONYMOUS_USAGE_STATS="false"))
         with chdir(city_bundle.ROOT / TARGET):

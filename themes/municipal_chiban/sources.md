@@ -1,5 +1,7 @@
 # 地番参考図の出典と利用条件
 
+[半田市地番図](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html)（2026年1月1日時点、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を加工しました。 町名と丁目をつなぎ、番地・枝番・小枝から地番を作り、座標を経度・緯度に変換しました。 町名と番地が空の図形を除き、自己接触する輪郭を補正しました。
+
 奈井江町が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開した2025年1月1日時点の[地番図](https://www.harp.lg.jp/opendata/dataset/2277.html)を Queria が加工しました。 2026年12月に配布ファイルが地番の点だけのデータに替わったため、替わる前に収録した区画の形状を引き続き収録しています。
 
 河内長野市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)で公開する2026年1月1日時点の筆ポリゴンと、2025年版に同梱の大字コード表を Queria が加工しました。 2020〜2025年版で対応が同一の大字コード表から町字名を付け、数字地番の途中の空欄を保持しました。 平面直角座標系第VI系から経緯度へ変換し、境界と面積を保てる自己接触を補正しました。
@@ -159,6 +161,8 @@
 善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。
 
 # Parcel map sources and terms of use
+
+Adapted from the [Handa City parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We combined the town and block names and the components of each lot number, converted coordinates to longitude and latitude, omitted shapes without town and lot numbers and repaired self-touching rings.
 
 Queria processed [Naie Town's parcel map](https://www.harp.lg.jp/opendata/dataset/2277.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In December 2026 the distributed file was replaced with one that has only lot number points, so the parcel shapes collected before then are kept.
 

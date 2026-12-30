@@ -31,12 +31,36 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: separator_row
+  text: 表の途中に見出しの繰り返しや、文化財の名称や位置など対象を識別する情報が空欄の行があります（{count} 行）
+  fix: 見出しや区切りの行を除き、続きの情報は対象と同じ行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
 - code: empty_facility_row
   text: 施設の名称や所在地など、必須の列がすべて空欄の行があります（{count} 行）
   fix: 見出しや区切りの行を除き、施設の行には名称や所在地を記入する
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: version_row
+  text: ファイルのバージョンだけを書いた行が含まれています（{count} 行）
+  fix: バージョンの行を消し、施設の行だけにする
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: metadata_only_row
+  text: 行番号や自治体の情報だけが入力された行があります（{count} 行）
+  fix: イベントや施設などの情報がない行を消す
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: rearranged_layout
+  text: 定義書と違う形の表から、列と行を定義書の様式に組み替えました（{count} 行）
+  fix: 施設 1 件を 1 行にし、名称と所在地を別の列に書く
+  fixable: true
+  requirement: 項目の統一
+  effect: different
 - code: capacity_unknown
   text: 想定収容人数に「-」が入っています（{count} 件）
   fix: 人数が分からないときは空欄にする
@@ -80,6 +104,13 @@
   fixable: true
   requirement: 項目の統一
   effect: aligned
+- code: supplemented_column
+  text: 標準の列がないか空欄のため、同じ意味の別の列から値を補いました（{count} 行）
+  fix: 対応する標準の列に値を記入する
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: none
 - code: date_format
   text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
   fix: 「{column}」の日付を 2026-04-01 のように YYYY-MM-DD の形で書く

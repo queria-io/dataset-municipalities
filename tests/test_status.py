@@ -109,3 +109,35 @@ def test_every_label_that_shows_has_a_fix():
             # Only the column name is in the issues table, so only it can be filled in
             assert set(re.findall(r"\{(\w+)\}", label["fix"])) <= {"column"}, label["code"]
 
+
+
+def test_website_survey_only_fills_unchecked_pairs():
+    items = [{"id": k, "ods_no": n} for n, k in enumerate(("aed", "hospital", "other", "new"), 1)]
+    result = status.rows(
+        ["A", "B"], items, EFFECTS, checks={("A", "aed"): True}, issues={}, searched=set(),
+        discovery={"B": {1}},
+        websites={("A", "aed"): "not_found", ("A", "hospital"): "document",
+                  ("A", "other"): "listed", ("B", "aed"): "not_found"},
+    )
+    assert [row[2] for row in result] == [
+        "table", "document", "listed", "unchecked", "listed", "not_found", "not_found", "not_found",
+    ]
+
+
+def test_site_search_only_covers_recorded_pairs():
+    import csv
+    from datetime import date
+
+    from municipalities import registry
+
+    with (status.ROOT / "coverage/reference/site_search.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    pairs = {(r["lg_code"], r["item"]) for r in rows}
+    assert len(pairs) == len(rows)
+    codes = {r["lg_code"] for r in registry.names()}
+    items = {i["id"] for i in registry.items(catalog_only=True)}
+    for r in rows:
+        assert r["lg_code"] in codes and r["item"] in items
+        assert r["page_url"].startswith("https://")
+        date.fromisoformat(r["checked_on"])
+    assert status.derive([], EFFECTS, **MISSING | {"searched": True, "listed": True})[0] == "listed"

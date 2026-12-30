@@ -84,6 +84,11 @@ def copy_statuses(con: duckdb.DuckDBPyConnection, entities: list[str]) -> None:
     portals = {t["lg_code"] for t in registry.targets() if t["portal"]}
     sources = {(s["lg_code"], item["id"]) for item in items for s in item.get("sources", [])}
     searched = {(code, item) for code, item in checks if code in portals or (code, item) in sources}
+    # Only the recorded items were checked. A file or a catalog match takes precedence.
+    searched.update(con.execute(
+        "SELECT lg_code, item FROM read_csv(?, all_varchar = true)",
+        [str(ROOT / "coverage/reference/site_search.csv")],
+    ).fetchall())
     # The judged file broke a fatal rule of the Digital Agency's machine readability rules: harunobu
     # scores level 1 as 0
     malformed = frozenset(con.execute(
@@ -95,7 +100,7 @@ def copy_statuses(con: duckdb.DuckDBPyConnection, entities: list[str]) -> None:
                 " conformance VARCHAR, marks VARCHAR[])")
     con.executemany("INSERT INTO status VALUES (?, ?, ?, ?, ?)", status.rows(
         entities, items, effects, checks=checks, issues=issues, searched=searched, discovery=discovery,
-        malformed=malformed,
+        malformed=malformed, websites=status.website_survey(),
     ))
     con.execute(f"COPY status TO '{BUILD}/status.parquet' (FORMAT parquet)")
 

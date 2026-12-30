@@ -15,8 +15,6 @@ from pathlib import Path
 
 import duckdb
 from dbt.cli.main import dbtRunner
-from fdl import layout, repo
-from fdl.stores import open_store
 from pyproj import CRS
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -24,10 +22,10 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from municipalities import national_keys, private_home, private_owner, published, registry  # noqa: E402
+from municipalities import national_keys, private_home, private_owner, published, registry, versions  # noqa: E402
+from municipalities.versions import PUBLIC_DATASETS  # noqa: E402,F401
 
 BUILD = Path("build")
-PUBLIC_DATASETS = "https://data.queria.io/datasets/queria"
 CITY_CATALOG = os.environ.get(
     "CITY_CATALOG", "ducklake:https://data.queria.io/datasets/queria/{dataset}/metadata.db"
 )
@@ -191,14 +189,11 @@ def literal(value: str) -> str:
 
 
 def public_source(dataset: str, version_pin: str | None) -> tuple[str, str, str]:
-    store = open_store(f"{PUBLIC_DATASETS}/{dataset}/")
-    version = repo.head(store, "refs/heads/main")
-    if version is None:
-        raise ValueError(f"{dataset}: no published main version")
+    """The ID, DuckLake catalog and data path of the latest version, which must be version_pin if given."""
+    version = versions.version(dataset)
     if version_pin is not None and version.id != version_pin:
-        raise ValueError(f"{dataset}: expected main {version_pin}, found {version.id}")
-    metadata = f"{store.url.rstrip('/')}/{layout.version_metadata(version)}"
-    return version.id, f"ducklake:{metadata}", repo.data_url(store)
+        raise ValueError(f"{dataset}: expected version {version_pin}, found {version.id}")
+    return version.id, f"ducklake:{version.catalog}", version.data_path
 
 
 def attach_version(con, alias: str, catalog: str, data_path: str) -> None:
@@ -207,7 +202,7 @@ def attach_version(con, alias: str, catalog: str, data_path: str) -> None:
     if not catalog.startswith("ducklake:https://"):
         con.execute(statement)
         return
-    # The public metadata can take a moment to become readable after main moves.
+    # The public metadata can take a moment to become readable after a version is published.
     for delay in (2, 4, 8, 16, 32):
         try:
             con.execute(statement)

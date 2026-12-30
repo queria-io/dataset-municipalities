@@ -6,7 +6,7 @@ with ordered as (
     select
         *,
         count(*) filter (where row_type = '地区') over (partition by as_of_date order by row_order) as district_order
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type <> '市'
 ),
 

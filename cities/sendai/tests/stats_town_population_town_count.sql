@@ -4,7 +4,7 @@
 
 with counts as (
     select as_of_date, city_code, count(*) as n
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type in ('町丁目', '字')
     group by as_of_date, city_code
 ),

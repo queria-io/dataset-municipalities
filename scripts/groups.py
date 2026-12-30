@@ -57,7 +57,8 @@ def registered_from(portals: set[str], items: str) -> set[str]:
 
 
 def local_cities() -> set[str]:
-    local = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == "local"}
+    portals = {p["portal"] for p in csv.DictReader(open(ROOT / "portals.csv")) if p["runner"] == "local"}
+    local = portals | {portal.removeprefix("site+") for portal in portals}
     codes = {m["lg_code"] for m in read_registrations(ROOT) if m["portal"] in local}
     # Cities of another catalog with a file registered from one of these
     codes |= registered_from(local, (ROOT / "items/items.yml").read_text(encoding="utf-8"))

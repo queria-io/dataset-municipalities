@@ -219,9 +219,9 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
     work.touch()
     monkeypatch.setenv("FDL_WORKING", str(work))
     monkeypatch.setenv("FDL_DATA_PATH", str(tmp_path))
-    monkeypatch.setattr(build_city.subprocess, "check_output", lambda *a, **kw: json.dumps({
-        "base": base, "ref": "refs/heads/apply", "remote": "private"
-    }))
+    monkeypatch.chdir(tmp_path)
+    Path(".fdl").mkdir()
+    Path(".fdl/parent.json").write_text(json.dumps({"fdl:commit": base, "name": "private"}))
     monkeypatch.setattr(build_city.duckdb, "connect", lambda: nullcontext(SimpleNamespace(execute=lambda *_: None)))
     monkeypatch.setattr(build_city.published, "columns", lambda *_: {})
     source = SimpleNamespace(url="https://example.org/private-aed.csv")

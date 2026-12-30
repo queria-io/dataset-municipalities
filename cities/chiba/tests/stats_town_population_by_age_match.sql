@@ -23,7 +23,7 @@ with age as (
         sum(population_female) as population_female
     from {{ ref('town_population_by_age') }}
     where age_group = '総数'
-        and as_of_date in (select as_of_date from {{ ref('town_population') }})
+        and as_of_date in (select as_of_date from {{ ref('stats_town_population') }})
     group by all
 ),
 
@@ -40,7 +40,7 @@ town as (
         sum(population_total) as population_total,
         sum(population_male) as population_male,
         sum(population_female) as population_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where as_of_date in (select as_of_date from {{ ref('town_population_by_age') }})
     group by all
 )
