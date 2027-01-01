@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import time
 import unicodedata
 import zipfile
 from calendar import monthrange
@@ -126,6 +127,20 @@ def dated_resources(entry: dict, package: catalog.Package) -> catalog.Package:
         if catalog.owned_by(entry["lg_code"], [replace(package, resources=[check])]):
             resources.append(resource)
     return replace(package, resources=resources)
+
+
+# Seconds before each retry of a release that did not arrive
+RELEASE_RETRY_WAITS = (10, 30)
+
+
+def release_bytes(url: str, *, same_origin: bool) -> bytes:
+    """A population file. site.get_bytes answers a timeout or an HTTP error with empty bytes, after one try."""
+    for wait in (*RELEASE_RETRY_WAITS, None):
+        if data := site.get_bytes(url, same_origin=same_origin):
+            return data
+        if wait is not None:
+            time.sleep(wait)
+    raise ValueError(f"Missing population release: {url}")
 
 
 def catalog_snapshots(entry: dict) -> list[Snapshot]:
@@ -803,7 +818,7 @@ def join_companion(entry: dict, selected: Snapshot, data: bytes, today: date) ->
         raise ValueError(f"The files of {entry['lg_code']} have different dates")
     keys = entry["companion"]["keys"]
     joined = {tuple(row[:keys]): row[keys:]
-              for row in read_rows(entry, site.get_bytes(second.source.url, same_origin=not entry.get("redirects")))}
+              for row in read_rows(entry, release_bytes(second.source.url, same_origin=not entry.get("redirects")))}
     rows = read_rows(entry, data)
     head = entry["header_rows"]
     if {tuple(row[:keys]) for row in rows[head:]} != {key for key in joined if key[0] in {r[0] for r in rows[head:]}}:
@@ -839,9 +854,7 @@ def history(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge
         selected = select_snapshot(entry, versions, today)
         source = selected.source
         observations.stage("download", source.url)
-        data = site.get_bytes(source.url, same_origin=True)
-        if not data:
-            raise ValueError(f"Missing population release: {source.url}")
+        data = release_bytes(source.url, same_origin=True)
         observations.stage("parse")
         if all_files:
             digest = hashlib.sha256(data).digest()
@@ -981,7 +994,7 @@ def build(entry: dict, item: dict, today: date) -> tuple[catalog.Source, judge.R
         return history(entry, item, today)
     selected = latest(entry, today)
     observations.stage("download", selected.source.url)
-    data = site.get_bytes(selected.source.url, same_origin=not entry.get("redirects"))
+    data = release_bytes(selected.source.url, same_origin=not entry.get("redirects"))
     if entry.get("dated_sha256") and hashlib.sha256(data).hexdigest() != entry["dated_sha256"]:
         raise ValueError("Undated population file changed; verify the reference date")
     if "companion" in entry:
@@ -1039,7 +1052,7 @@ def all_periods(entry: dict, item: dict, selected: Snapshot, data: bytes, today:
         tables = [rows]
         for pattern in patterns:
             companion = latest(entry | {"file_link": pattern}, today)
-            raw = site.get_bytes(companion.source.url, same_origin=True)
+            raw = release_bytes(companion.source.url, same_origin=True)
             tables.append(read_rows(entry, raw, companion.source.format))
         rows = annual_district_rows(entry, tables)
     head, columns = locate(entry, rows, selected.source.url)
