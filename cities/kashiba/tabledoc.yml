@@ -21,11 +21,19 @@ description:
 
     Queria processed the parcel boundaries of [Kashiba City's parcel map](https://www.city.kashiba.lg.jp/soshiki/5/31946.html) as of January 1, 2025, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 61,819 parcels, 58,387 have a lot number. One without a shape and two whose town name differs between the parcel layer and the town boundary layer were omitted, leaving 58,384 rows. Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 奈良県
-- 香芝市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 奈良県
+  - 香芝市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nara Prefecture
+  - Kashiba City
 language: ja
+spatial_coverage:
+- '292109'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -17,11 +17,19 @@ description:
 
     Queria processed the [Ichikawa City cadastral map](https://www.city.ichikawa.lg.jp/page/4744.html) as of January 1, 2026, published by Ichikawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying aza code table, and lot numbers and coordinate formats were standardized.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 千葉県
-- 市川市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 千葉県
+  - 市川市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Chiba Prefecture
+  - Ichikawa City, Chiba
 language: ja
+spatial_coverage:
+- '122033'
 licenses:
 - CC-BY-4.0
 contributors:

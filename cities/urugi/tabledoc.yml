@@ -21,11 +21,19 @@ description:
 
     Urugi Village data comes from [Hospitals](https://sena-opendata.jp/dataset/detail/11) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 長野県
-- 売木村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 長野県
+  - 売木村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nagano Prefecture
+  - Urugi Village
 language: ja
+spatial_coverage:
+- '204129'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

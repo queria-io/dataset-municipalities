@@ -17,11 +17,19 @@ description:
 
     Queria processed [Yamanakako Village's parcel reference map](https://www.vill.yamanakako.lg.jp/Info/647) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of the 27,080 shapes in the five parcel layers, the 25,520 with a numeric lot number are included. Town names come from the bundled oaza and koaza code tables. The files carry no coordinate system definition. Coordinates were checked against representative points of lots from the Ministry of Justice registry maps and converted from Japan Plane Rectangular CS VIII to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山梨県
-- 山中湖村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山梨県
+  - 山中湖村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamanashi Prefecture
+  - Yamanakako Village
 language: ja
+spatial_coverage:
+- '194255'
 licenses:
 - CC-BY-4.0
 contributors:

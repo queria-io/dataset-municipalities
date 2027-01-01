@@ -21,11 +21,19 @@ description:
 
     Queria processed Kama City's parcel map as of January 1, 2026, published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the supplied code table. Numeric lot numbers were retained, with the unverified source value 97777 excluded. Coordinates were converted to longitude and latitude. [Kama City parcel boundaries](https://www.city.kama.lg.jp/uploaded/attachment/26685.zip)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 嘉麻市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 嘉麻市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Kama City
 language: ja
+spatial_coverage:
+- '402273'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

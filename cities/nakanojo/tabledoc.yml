@@ -13,11 +13,19 @@ description:
 
     Source: Nakanojo Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 群馬県
-- 中之条町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 群馬県
+  - 中之条町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gunma Prefecture
+  - Nakanojo Town
 language: ja
+spatial_coverage:
+- '104213'
 licenses:
 - CC-BY-4.0
 contributors:

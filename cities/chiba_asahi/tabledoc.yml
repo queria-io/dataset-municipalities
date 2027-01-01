@@ -13,11 +13,19 @@ description:
 
     Source: Asahi City, Chiba (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 千葉県
-- 旭市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 千葉県
+  - 旭市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Chiba Prefecture
+  - Asahi City, Chiba
 language: ja
+spatial_coverage:
+- '122157'
 licenses:
 - CC-BY-4.0
 contributors:

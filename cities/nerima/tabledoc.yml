@@ -29,20 +29,37 @@ description:
 
     The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved. Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 練馬区
-- 人口
-- 世帯
-- 町丁目
-- 防災
-- 避難
-- GIS
-- 調達
-- 随意契約
-- 発注予定
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 練馬区
+  - 人口
+  - 世帯
+  - 町丁目
+  - 防災
+  - 避難
+  - GIS
+  - 調達
+  - 随意契約
+  - 発注予定
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Nerima Ward
+  - population
+  - households
+  - neighborhoods
+  - disaster prevention
+  - evacuation
+  - GIS
+  - procurement
+  - negotiated contracts
+  - planned orders
 language: ja
+spatial_coverage:
+- '131202'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -89,13 +106,21 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: population
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 - name: disaster_prevention
-  title: 防災設備
+  title:
+    ja: 防災設備
+    en: Disaster prevention facilities
 - name: procurement
-  title: 調達情報
+  title:
+    ja: 調達情報
+    en: Procurement
 - name: meta
-  title: 取り込み記録
+  title:
+    ja: 取り込み記録
+    en: Import log
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。

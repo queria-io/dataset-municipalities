@@ -13,11 +13,19 @@ description:
 
     Source: Kadoma City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 門真市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 門真市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Kadoma City
 language: ja
+spatial_coverage:
+- '272230'
 licenses:
 - CC-BY-4.0
 contributors:

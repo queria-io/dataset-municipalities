@@ -13,11 +13,19 @@ description:
 
     Source: Kakuda City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 宮城県
-- 角田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 宮城県
+  - 角田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Miyagi Prefecture
+  - Kakuda City
 language: ja
+spatial_coverage:
+- 042081
 licenses:
 - CC-BY-4.0
 contributors:

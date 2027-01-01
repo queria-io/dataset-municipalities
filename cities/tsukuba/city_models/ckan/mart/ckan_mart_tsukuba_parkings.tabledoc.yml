@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 駅前広場駐車場（CKAN のアーカイブ）
+title:
+  ja: つくば市 駅前広場駐車場（CKAN のアーカイブ）
+  en: Tsukuba City station square parking lots (CKAN archive)
 description: CKAN（つくば市オープンデータカタログ）から取った表のアーカイブです。最新は city の同じ名前の表を見てください。つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧。1行が1駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持つ。元データに緯度経度は無い。
 topics:
   - 駐車場

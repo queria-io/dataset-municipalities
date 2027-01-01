@@ -17,11 +17,19 @@ description:
 
     Queria processed the [Kuki City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3493) as of January 1, 2026, published by Kuki City under a Creative Commons Attribution license. Aza codes were matched to the accompanying oaza boundaries. For lots with numbers beginning with a digit, town names, lot numbers, and coordinate formats were standardized.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 久喜市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 久喜市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Kuki City
 language: ja
+spatial_coverage:
+- '112321'
 licenses:
 - CC-BY-4.0
 contributors:

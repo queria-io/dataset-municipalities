@@ -17,11 +17,19 @@ description:
 
     Queria processed Ryugasaki City's parcel map and town code table published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria built polygons from official parcel boundary lines and assigned numeric lot numbers and town names verified against the official code table.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 茨城県
-- 龍ケ崎市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 茨城県
+  - 龍ケ崎市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ibaraki Prefecture
+  - Ryugasaki City
 language: ja
+spatial_coverage:
+- 082082
 licenses:
 - CC-BY-4.0
 contributors:

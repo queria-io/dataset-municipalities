@@ -11,30 +11,58 @@ sources:
     url: https://city-shibuya-data.opendata.arcgis.com/
 schemas:
   - name: population
-    title: 人口と世帯
+    title:
+      ja: 人口と世帯
+      en: Population and households
   - name: people_flow
-    title: 人流と施設の利用者
+    title:
+      ja: 人流と施設の利用者
+      en: People flow and facility users
   - name: health
-    title: 保健と医療
+    title:
+      ja: 保健と医療
+      en: Health and medical care
   - name: welfare
-    title: 介護と福祉
+    title:
+      ja: 介護と福祉
+      en: Long-term care and welfare
   - name: childcare
-    title: 子育て
+    title:
+      ja: 子育て
+      en: Child rearing
   - name: disaster_prevention
-    title: 防災
+    title:
+      ja: 防災
+      en: Disaster prevention
   - name: environment
-    title: 環境とごみ
+    title:
+      ja: 環境とごみ
+      en: Environment and waste
   - name: public_safety
-    title: 安全と治安
+    title:
+      ja: 安全と治安
+      en: Safety and public order
   - name: transport
-    title: 交通
+    title:
+      ja: 交通
+      en: Transportation
   - name: facilities
-    title: 施設
+    title:
+      ja: 施設
+      en: Facilities
   - name: finance
-    title: 財政
+    title:
+      ja: 財政
+      en: Public finance
   - name: resident_survey
-    title: 区民意識調査
+    title:
+      ja: 区民意識調査
+      en: Resident awareness survey
   - name: catalog
-    title: オープンデータの一覧
+    title:
+      ja: オープンデータの一覧
+      en: List of open data
   - name: meta
-    title: 取り込み記録
+    title:
+      ja: 取り込み記録
+      en: Import log

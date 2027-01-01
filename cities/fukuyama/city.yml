@@ -16,6 +16,8 @@ sources:
 update_frequency: yearly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex by town (cho, chome and oaza), and the population by town and five-year age group, at the end of March of each year. For points before 2023, it is not confirmed whether the values are as of March 31 or April 1. The source is "Population by Town" of the Fukuyama City open data, used under Creative Commons Attribution (CC BY, no version stated) and processed by Queria.

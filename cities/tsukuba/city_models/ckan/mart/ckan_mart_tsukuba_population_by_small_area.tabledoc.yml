@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市人口統計（CKAN のアーカイブ）
+title:
+  ja: つくば市人口統計（CKAN のアーカイブ）
+  en: Tsukuba City population statistics (CKAN archive)
 description: CKAN（つくば市オープンデータカタログ）から取った表のアーカイブです。最新は city の同じ名前の表を見てください。つくば市が公開する人口統計を全期間分統合したマートテーブル。基準日ごとに、地区、性別、年齢階級別の人口を収録し、市全体から地区単位までの人口推移を追える。
 topics:
   - 人口

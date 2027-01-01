@@ -16,6 +16,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex by town (since June 2013), and the population by town and single year of age (since June 2013), at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town" and "Population by Age and Town (by single year)" in the "Population: Detailed Data" pages of Toyota City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

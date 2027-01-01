@@ -21,11 +21,19 @@ description:
 
     Queria processed Sennan City’s parcel reference map as of January 1, 2026, retaining numbered parcels with a town name and converting the coordinates to longitude and latitude. [Terms](https://www.city.sennan.lg.jp/material/files/group/9/riyokiyaku.pdf) [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www.city.sennan.lg.jp/kurashi/zeikin/kotei/1505179638432.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 泉南市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 泉南市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Sennan City
 language: ja
+spatial_coverage:
+- '272281'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

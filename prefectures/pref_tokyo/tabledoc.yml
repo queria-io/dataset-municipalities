@@ -17,40 +17,76 @@ description:
 
     Source: Tokyo Metropolis (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 道路工事
-- 路上工事
-- エレベーター
-- 子育て
-- 保育所
-- 児童館
-- 施設
-- GIS
-- カタログ
-- メタデータ
-- 人口
-- 世帯
-- 町丁
-- 外国人
-- 賃金
-- 賞与
-- 労働時間
-- 雇用
-- 入職率
-- 離職率
-- 賃金指数
-- 食品衛生
-- 営業許可
-- 飲食店
-- 生活衛生
-- 産業
-- 家計
-- 地震
-- 防災
-- 地域危険度
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 道路工事
+  - 路上工事
+  - エレベーター
+  - 子育て
+  - 保育所
+  - 児童館
+  - 施設
+  - GIS
+  - カタログ
+  - メタデータ
+  - 人口
+  - 世帯
+  - 町丁
+  - 外国人
+  - 賃金
+  - 賞与
+  - 労働時間
+  - 雇用
+  - 入職率
+  - 離職率
+  - 賃金指数
+  - 食品衛生
+  - 営業許可
+  - 飲食店
+  - 生活衛生
+  - 産業
+  - 家計
+  - 地震
+  - 防災
+  - 地域危険度
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - roadworks
+  - elevators
+  - childcare
+  - childcare centers
+  - children's centers
+  - facilities
+  - GIS
+  - catalog
+  - metadata
+  - population
+  - households
+  - neighborhoods
+  - foreign nationals
+  - wages
+  - bonuses
+  - working hours
+  - employment
+  - accession rate
+  - separation rate
+  - wage indices
+  - food sanitation
+  - business permits
+  - restaurants
+  - environmental health
+  - industry
+  - household finances
+  - earthquakes
+  - disaster prevention
+  - community earthquake risk
 language: ja
+spatial_coverage:
+- '130001'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -116,19 +152,33 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: catalog
-  title: カタログ
+  title:
+    ja: カタログ
+    en: Catalog
 - name: childcare
-  title: 子育て施設
+  title:
+    ja: 子育て施設
+    en: Childcare facilities
 - name: construction
-  title: 工事情報
+  title:
+    ja: 工事情報
+    en: Construction work
 - name: disaster
-  title: 防災
+  title:
+    ja: 防災
+    en: Disaster prevention
 - name: public_health_centers
-  title: 保健所台帳
+  title:
+    ja: 保健所台帳
+    en: Public health center registers
 - name: stats
-  title: 都の統計
+  title:
+    ja: 都の統計
+    en: Tokyo Metropolitan Government statistics
 - name: industry
-  title: 産業活動指数
+  title:
+    ja: 産業活動指数
+    en: Indices of industrial activity
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。

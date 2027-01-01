@@ -13,11 +13,19 @@ description:
 
     Source: Nihonmatsu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 二本松市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 二本松市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Nihonmatsu City
 language: ja
+spatial_coverage:
+- 072109
 licenses:
 - CC-BY-4.0
 contributors:

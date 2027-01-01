@@ -13,11 +13,19 @@ description:
 
     Source: Wakasa Town, Fukui (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福井県
-- 若狭町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福井県
+  - 若狭町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukui Prefecture
+  - Wakasa Town, Fukui
 language: ja
+spatial_coverage:
+- '185019'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -13,10 +13,17 @@ description:
 
     Source: Hiroshima Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 広島県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 広島県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hiroshima Prefecture
 language: ja
+spatial_coverage:
+- '340006'
 licenses:
 - CC-BY-4.0
 contributors:

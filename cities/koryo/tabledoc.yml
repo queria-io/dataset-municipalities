@@ -21,11 +21,19 @@ description:
 
     Queria processed Koryo Town's parcel map as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Polygon features with numeric lot numbers were retained. Annotation points in a separate layer were excluded. Coordinates were converted to longitude and latitude, and self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.town.koryo.nara.jp/0000004178.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 奈良県
-- 広陵町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 奈良県
+  - 広陵町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nara Prefecture
+  - Koryo Town
 language: ja
+spatial_coverage:
+- '294268'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

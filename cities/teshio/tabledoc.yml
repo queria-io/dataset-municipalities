@@ -13,11 +13,19 @@ description:
 
     Source: Teshio Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 天塩町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 天塩町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Teshio Town
 language: ja
+spatial_coverage:
+- 014877
 licenses:
 - CC-BY-4.0
 contributors:

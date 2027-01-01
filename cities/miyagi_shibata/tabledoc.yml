@@ -13,11 +13,19 @@ description:
 
     Source: Shibata Town, Miyagi (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 宮城県
-- 柴田町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 宮城県
+  - 柴田町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Miyagi Prefecture
+  - Shibata Town, Miyagi
 language: ja
+spatial_coverage:
+- '043231'
 licenses:
 - CC-BY-4.0
 contributors:

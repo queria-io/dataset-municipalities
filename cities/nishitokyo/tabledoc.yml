@@ -21,11 +21,19 @@ description:
 
     Queria processed the [Nishitokyo City parcel map as of January 1, 2026](https://catalog.data.metro.tokyo.lg.jp/dataset/t132292d3000000015), published through the Tokyo Open Data Catalog under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the town names and lot numbers recorded in the parcel polygons and excluded unnumbered features such as roads and waterways. Queria repaired self-touching rings where their boundary and area could be preserved and output longitude and latitude to ten decimal places.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 西東京市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 西東京市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Nishitokyo City
 language: ja
+spatial_coverage:
+- '132292'
 licenses:
 - CC-BY-4.0
 contributors:

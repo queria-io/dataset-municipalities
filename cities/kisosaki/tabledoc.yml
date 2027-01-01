@@ -13,11 +13,19 @@ description:
 
     Source: Kisosaki Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 三重県
-- 木曽岬町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 三重県
+  - 木曽岬町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Mie Prefecture
+  - Kisosaki Town
 language: ja
+spatial_coverage:
+- '243035'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: SHIBUYA OPEN DATA のアイテム
+title:
+  ja: SHIBUYA OPEN DATA のアイテム
+  en: SHIBUYA OPEN DATA items
 description: |-
   渋谷区の ArcGIS の組織が公開しているアイテム（レイヤー・ファイル・フォーム）の一覧と、取り込んだ先のテーブルです。1 行が 1 アイテムで、取得のたびに作り直します。
 

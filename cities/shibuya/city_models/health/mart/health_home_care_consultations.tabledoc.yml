@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 在宅医療相談窓口相談件数
+title:
+  ja: 在宅医療相談窓口相談件数
+  en: Consultations at the home medical care desk
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「在宅医療相談窓口相談件数」です。列の title は区が付けた列名です。
 sources:
 - arcgis

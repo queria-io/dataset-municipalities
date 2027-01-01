@@ -21,11 +21,19 @@ description:
 
     Queria processed Sakai Town's parcel map published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the official code table, converted coordinates to longitude and latitude, and repaired self-touching rings where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 茨城県
-- 境町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 茨城県
+  - 境町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ibaraki Prefecture
+  - Sakai Town, Ibaraki
 language: ja
+spatial_coverage:
+- 085464
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

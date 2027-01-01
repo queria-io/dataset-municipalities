@@ -16,6 +16,8 @@ sources:
 update_frequency: quarterly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by town from the resident register (since March 1996), and the population by town and age group (since December 1998). The source is "Population and Households by Town" and "Population by Town and Age" of Kawasaki City (CC BY 4.0).

@@ -17,11 +17,19 @@ description:
 
     Queria processed the [Maebashi City cadastral map](https://data.bodik.jp/dataset/102016_tisekizu) as of January 1, 2026, published by Maebashi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Parcel boundaries and annotations were matched by the source parcel key, and town names were added from the accompanying oaza polygons. The displayed lot numbers from the source were retained, and coordinates were converted to longitude and latitude. The map is a city reference.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 群馬県
-- 前橋市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 群馬県
+  - 前橋市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gunma Prefecture
+  - Maebashi City
 language: ja
+spatial_coverage:
+- '102016'
 licenses:
 - CC-BY-4.0
 contributors:

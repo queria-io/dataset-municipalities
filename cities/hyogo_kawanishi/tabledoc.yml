@@ -21,11 +21,19 @@ description:
 
     Queria processed the [property-tax parcel reference map](https://www.city.kawanishi.hyogo.jp/opendata/1017548/1009883/1016648.html) as of January 1, 2026, published by Kawanishi City under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Town names come from the accompanying oaza layer, joined by the publisher's oaza code. Numeric lot numbers were retained. Coordinates were converted from the Tokyo datum, Japan Plane Rectangular CS V, to longitude and latitude. The map shows the approximate arrangement of lot numbers and cannot serve as evidence of rights, boundaries or areas or support applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 兵庫県
-- 川西市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 兵庫県
+  - 川西市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hyogo Prefecture
+  - Kawanishi City, Hyogo
 language: ja
+spatial_coverage:
+- '282171'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

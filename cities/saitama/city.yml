@@ -19,6 +19,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by town from the resident register (January 1 of each year from 2013, and the latest month start), and the population by town and single year of age (January 1 of each year). The sources are "Population by Town (time series)" and "Population by Town and Age and Households" of Saitama City on the Saitama Prefecture Open Data Portal, used under the Public Data License 1.0 and processed by Queria.

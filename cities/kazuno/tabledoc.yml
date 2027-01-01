@@ -21,11 +21,19 @@ description:
 
     Queria processed [Kazuno City's parcel reference map](https://www.city.kazuno.lg.jp/shisei_machizukuri/digital/opendata/10222.html) as of December 2024, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Of 139,636 parcels, the 129,378 with a numeric lot number are included. The oaza and koaza were joined with 「字」 into the town name. Coordinates are the published longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 秋田県
-- 鹿角市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 秋田県
+  - 鹿角市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Akita Prefecture
+  - Kazuno City
 language: ja
+spatial_coverage:
+- 052094
 licenses:
 - CC-BY-4.0
 contributors:

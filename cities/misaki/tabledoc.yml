@@ -21,11 +21,19 @@ description:
 
     Queria processed the [parcel reference map](https://data.bodik.jp/dataset/273660_chibann08) published by Misaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names come from the oaza code mapping verified against the bundled boundaries and labels. Published lot numbers are retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Town terms](https://www.town.misaki.osaka.jp/material/files/group/40/opendetariyoukiyaku.pdf)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 岬町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 岬町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Misaki Town
 language: ja
+spatial_coverage:
+- '273660'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

@@ -23,6 +23,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by town and chome from the resident register (since January 2005), and the population by town, chome and single year of age (since March 2003), at the point nearest to January 1 of each year and at the latest point. The sources are "Population and Households by Town", "Population and Households by Ward Office and Branch Office" and "Population by Age and Town" of Hiroshima City, used under the Hiroshima City Open Data Terms of Use (CC BY) and processed by Queria.

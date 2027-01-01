@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護保険 要介護・要支援認定者数
+title:
+  ja: 介護保険 要介護・要支援認定者数
+  en: 'Long-term care insurance: persons certified as needing care or support'
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「介護保険 要介護・要支援認定者数」です。列の title は区が付けた列名です。
 sources:
 - arcgis

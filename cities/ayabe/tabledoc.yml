@@ -13,11 +13,19 @@ description:
 
     Source: Ayabe City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 京都府
-- 綾部市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 京都府
+  - 綾部市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kyoto Prefecture
+  - Ayabe City
 language: ja
+spatial_coverage:
+- '262030'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,11 +17,19 @@ description:
 
     Source: Niijima Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 新島村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 新島村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Niijima Village
 language: ja
+spatial_coverage:
+- '133639'
 licenses:
 - CC-BY-4.0
 contributors:

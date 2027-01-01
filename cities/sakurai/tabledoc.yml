@@ -17,11 +17,19 @@ description:
 
     Queria processed [Sakurai City's parcel map](https://www.city.sakurai.lg.jp/sosiki/soumu/zeimuka/kotei_toshikeikaku/9332.html) as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The location code of each of the 129,761 parcel polygons was split into the town code and the lot number components as described in the bundled guide, and town names come from the bundled code table. Merged lots (658) and superficies areas (842) were omitted, leaving 128,261 rows. Pieces of a divided lot are kept as rows with the same lot number. Coordinates were converted from Japan Plane Rectangular CS VI to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 奈良県
-- 桜井市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 奈良県
+  - 桜井市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nara Prefecture
+  - Sakurai City
 language: ja
+spatial_coverage:
+- '292061'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,11 +17,19 @@ description:
 
     Source: Aizuwakamatsu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 会津若松市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 会津若松市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Aizuwakamatsu City
 language: ja
+spatial_coverage:
+- 072028
 licenses:
 - CC-BY-4.0
 contributors:

@@ -366,7 +366,7 @@ def test_previous_coverage_required_for_disappearance(records):
     latest = observation_report.update({}, cities["012041"])
     assert latest.keys() == {"012041/aed", "012041/school"}
     assert latest["012041/aed"]["operations"] == {"OP-08": 1}
-    assert observation_report.update(latest, [archived(2, at="2027-01-01T00:00:00Z")])["012041/aed"]["operations"] == {}
+    assert observation_report.update(latest, [archived(2, at="2100-01-01T00:00:00Z")])["012041/aed"]["operations"] == {}
 
 
 def test_record_public_counts_without_exposing_home_data(records):

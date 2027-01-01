@@ -13,11 +13,19 @@ description:
 
     Source: Sukumo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 高知県
-- 宿毛市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 高知県
+  - 宿毛市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kochi Prefecture
+  - Sukumo City
 language: ja
+spatial_coverage:
+- '392081'
 licenses:
 - CC-BY-4.0
 contributors:

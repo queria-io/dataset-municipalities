@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 公有財産現在高
+title:
+  ja: 公有財産現在高
+  en: Public property holdings
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「公有財産現在高」です。列の title は区が付けた列名です。
 sources:
 - arcgis

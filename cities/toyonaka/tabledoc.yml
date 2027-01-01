@@ -25,15 +25,27 @@ description:
 
     Queria processed [Toyonaka City's parcel reference map as of January 1, 2025](https://data.bodik.jp/dataset/272035_chibansanko), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched town codes in the source parcel identifier to the [city's town-name table](https://data.bodik.jp/dataset/272035_chibansanko/resource/2d3c0488-195c-42cc-8eb9-f1402300c02c) and retained numeric main, branch and sub-branch lot numbers. Features numbered zero and one entry with consecutive hyphens were excluded. Coordinates were converted from JGD2011 Japan Plane Rectangular CS VI to longitude and latitude using the supplied projection definition. Self-touching rings were repaired where the boundary and area could be preserved. The reference map cannot be used to establish land rights or calculate areas.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 豊中市
-- 人口
-- 世帯
-- 年齢別人口
-- 町丁
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 豊中市
+  - 人口
+  - 世帯
+  - 年齢別人口
+  - 町丁
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Toyonaka City
+  - population
+  - households
+  - population by age
+  - neighborhoods
 language: ja
+spatial_coverage:
+- '272035'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -56,7 +68,9 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。
