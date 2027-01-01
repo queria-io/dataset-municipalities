@@ -1,4 +1,4 @@
-# 札幌市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 札幌市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: stats スキーマに、町名・条丁目別の世帯数と人口（1998 年 10 月から 2003 年 4 月までは 4 月と 10 月、2003 年 7 月から 3 か月ごと）と、町名・条丁目別の年齢（5 歳階級）別人口（1998 年から毎年 10 月 1 日現在）を持ちます。出典は DATA-SMART CITY SAPPORO（札幌市、CC BY 4.0）です。
 topics:
 - 人口

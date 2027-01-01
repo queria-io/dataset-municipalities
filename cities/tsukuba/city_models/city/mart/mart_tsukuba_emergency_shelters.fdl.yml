@@ -1,0 +1,174 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: city.emergency_shelters
+title:
+  ja: つくば市 指定緊急避難場所
+  en: Tsukuba City designated emergency evacuation sites
+description:
+  ja: 'つくば市の指定緊急避難場所です。1 行が 1 施設で、名称・住所・緯度経度・収容人数と、災害種別ごとの対応可否を持ちます。
+
+
+    - 市が公開する CSV（2024 年 12 月時点）の全 11 件です。指定避難所や国土地理院の全国データとは、対象も件数も違います'
+  en: 'The designated emergency evacuation sites of Tsukuba City. Each row is one
+    facility, with the name, address, latitude and longitude, capacity, and whether
+    it can be used for each type of disaster.
+
+
+    - All 11 entries of the CSV published by the city (as of December 2024). The scope
+    and the number of entries differ from designated evacuation shelters and from
+    the nationwide data of the Geospatial Information Authority of Japan'
+topics:
+- 防災
+- 指定緊急避難場所
+- つくば市
+sources:
+- id: 2-1000608
+  url: https://www.city.tsukuba.lg.jp/soshikikarasagasu/shichokoshitsukikikanrika/gyomuannai/1/2/1000608.html
+- id: 202412hinannbasyo
+  url: https://www.city.tsukuba.lg.jp/material/files/group/4/202412hinannbasyo.csv
+columns:
+- name: shelter_id
+  title:
+    ja: 避難場所ID
+    en: Evacuation site ID
+- name: name
+  title:
+    ja: 名称
+    en: Name
+- name: name_kana
+  title:
+    ja: 名称（カナ）
+    en: Name (kana)
+- name: name_en
+  title:
+    ja: 名称（英字）
+    en: Name (alphabetic)
+- name: city
+  title:
+    ja: 市区町村
+    en: Municipality
+- name: town
+  title:
+    ja: 町字
+    en: Machiaza (town section)
+- name: city_block
+  title:
+    ja: 番地以下
+    en: Block number and below
+- name: building_name
+  title:
+    ja: 建物名等（方書）
+    en: Building name, etc. (address supplement)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: elevation
+  title:
+    ja: 標高
+    en: Elevation
+- name: phone_number
+  title:
+    ja: 電話番号
+    en: Phone number
+- name: phone_extension
+  title:
+    ja: 内線番号
+    en: Extension number
+- name: email
+  title:
+    ja: 連絡先メールアドレス
+    en: Contact email address
+- name: form_url
+  title:
+    ja: 連絡先FormURL
+    en: Contact form URL
+- name: contact_note
+  title:
+    ja: 連絡先備考
+    en: Contact remarks
+- name: postal_code
+  title:
+    ja: 郵便番号
+    en: Postal code
+  entity: jp.postal_code
+- name: local_government_name
+  title:
+    ja: 地方公共団体名
+    en: Local government name
+- name: is_flood_shelter
+  title:
+    ja: 災害種別_洪水
+    en: Disaster type, flood
+- name: is_landslide_shelter
+  title:
+    ja: 災害種別_崖崩れ・土石流・地滑り
+    en: Disaster type, cliff collapse, debris flow and landslide
+- name: is_storm_surge_shelter
+  title:
+    ja: 災害種別_高潮
+    en: Disaster type, storm surge
+- name: is_earthquake_shelter
+  title:
+    ja: 災害種別_地震
+    en: Disaster type, earthquake
+- name: is_tsunami_shelter
+  title:
+    ja: 災害種別_津波
+    en: Disaster type, tsunami
+- name: is_large_fire_shelter
+  title:
+    ja: 災害種別_大規模な火事
+    en: Disaster type, large-scale fire
+- name: is_inland_flooding_shelter
+  title:
+    ja: 災害種別_内水氾濫
+    en: Disaster type, inland flooding
+- name: is_volcanic_shelter
+  title:
+    ja: 災害種別_火山現象
+    en: Disaster type, volcanic phenomena
+- name: duplicated_with_shelter
+  title:
+    ja: 指定避難所との重複
+    en: Overlap with designated evacuation shelters
+- name: capacity
+  title:
+    ja: 想定収容人数
+    en: Assumed capacity
+- name: target_areas
+  title:
+    ja: 対象となる町会・自治会
+    en: Covered neighborhood and residents' associations
+- name: source_url
+  title:
+    ja: 出典ページの URL
+    en: URL of the source page
+- name: image_url
+  title:
+    ja: 画像URL
+    en: Image URL
+- name: image_license
+  title:
+    ja: 画像ライセンス
+    en: Image license
+- name: note
+  title:
+    ja: 備考
+    en: Remarks
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: full_address
+  title:
+    ja: 所在地（連結表記）
+    en: Location (concatenated form)
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture

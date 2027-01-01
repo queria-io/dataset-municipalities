@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kitami",
+  "title": {
+    "ja": "北見市のオープンデータ",
+    "en": "Open data of Kitami City"
+  },
+  "description": {
+    "ja": "北海道北見市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：北見市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kitami City, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kitami City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "北見市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Kitami City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "012084"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "北見市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b51c-68ae-7bfb-9c09-e2abbb0a95d9",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

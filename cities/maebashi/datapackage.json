@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "maebashi",
+  "title": {
+    "ja": "前橋市のオープンデータ",
+    "en": "Open data of Maebashi City"
+  },
+  "description": {
+    "ja": "群馬県前橋市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：前橋市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n前橋市が公開する[地籍図（地番現況図、2026年1月1日時点）](https://data.bodik.jp/dataset/102016_tisekizu) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 筆界と地番注記は原典の地番キーで照合し、同梱の大字ポリゴンから町名を付けました。 原典の表示地番を使用し、形状は経緯度に変換しました。市の地籍図は参考資料です。",
+    "en": "Open data published by Maebashi City, Gunma Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Maebashi City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed the [Maebashi City cadastral map](https://data.bodik.jp/dataset/102016_tisekizu) as of January 1, 2026, published by Maebashi City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Parcel boundaries and annotations were matched by the source parcel key, and town names were added from the accompanying oaza polygons. The displayed lot numbers from the source were retained, and coordinates were converted to longitude and latitude. The map is a city reference."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "群馬県",
+      "前橋市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gunma Prefecture",
+      "Maebashi City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "102016"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "前橋市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b52d-e0ce-75e6-a75b-dc4732335c2b",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

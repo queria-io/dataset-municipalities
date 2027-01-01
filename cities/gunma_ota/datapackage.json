@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "gunma_ota",
+  "title": {
+    "ja": "太田市のオープンデータ",
+    "en": "Open data of Ota City, Gunma"
+  },
+  "description": {
+    "ja": "群馬県太田市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：太田市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Ota City, Gunma. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Ota City, Gunma (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "群馬県",
+      "太田市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gunma Prefecture",
+      "Ota City, Gunma"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "102059"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "太田市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4e5-7aba-7ee4-8ba5-5f2ee79c7db7",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

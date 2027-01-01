@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "sakuragawa",
+  "title": {
+    "ja": "桜川市のオープンデータ",
+    "en": "Open data of Sakuragawa City"
+  },
+  "description": {
+    "ja": "茨城県桜川市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：桜川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sakuragawa City, Ibaraki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Sakuragawa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "茨城県",
+      "桜川市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Ibaraki Prefecture",
+      "Sakuragawa City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "082317"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "桜川市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b588-5766-788b-ad55-8c0f48af41de",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,42 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: welfare.long_term_care_benefits_by_service
+title:
+  ja: 介護保険 介護給付・予防給付のサービス別実績額
+  en: 'Long-term care insurance: care and preventive benefits paid by service'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「介護保険 介護給付・予防給付のサービス別実績額」です。列の title
+  は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: data_category
+  title:
+    ja: データ分類
+    en: Data classification
+- name: data_type
+  title:
+    ja: データ種別
+    en: Data type
+- name: data_division
+  title:
+    ja: データ区分
+    en: Data category
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+- name: value
+  title:
+    ja: 値
+    en: Value
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kembuchi",
+  "title": {
+    "ja": "剣淵町のオープンデータ",
+    "en": "Open data of Kembuchi Town"
+  },
+  "description": {
+    "ja": "北海道剣淵町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：剣淵町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kembuchi Town, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kembuchi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "剣淵町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Kembuchi Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "014656"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "剣淵町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b516-69fa-7763-8498-68eab07b23c0",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "tokashiki",
+  "title": {
+    "ja": "渡嘉敷村のオープンデータ",
+    "en": "Open data of Tokashiki Village"
+  },
+  "description": {
+    "ja": "沖縄県渡嘉敷村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：渡嘉敷村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tokashiki Village, Okinawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Tokashiki Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "沖縄県",
+      "渡嘉敷村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Okinawa Prefecture",
+      "Tokashiki Village"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "473537"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "渡嘉敷村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b59d-2ef6-73bc-8a65-83ebe02562fb",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

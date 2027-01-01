@@ -266,12 +266,13 @@ def title(source: str, titles: dict) -> str | dict:
     return {"ja": source, "en": titles[source]} if source in titles else source
 
 
-def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
+def description(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
     titles = titles_en()
     items = spec["items"]
     key = ["arcgis_item_id", "object_id"] if len(items) > 1 else ["object_id"]
     return {
-        "$schema": "https://tabledoc.queria.io/schemas/table/v1.json",
+        "$schema": "https://fdl.queria.io/schemas/table/v1.json",
+        "table": f"{schema}.{table}",
         "title": {"ja": spec["title"], "en": spec["title_en"]},
         "description": (spec.get("description", "") + "\n\n" if spec.get("description") else "")
         + f"渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「{spec['title']}」です。列の title は区が付けた列名です。"
@@ -280,7 +281,7 @@ def tabledoc(schema: str, table: str, spec: dict, columns: list[dict]) -> dict:
         "primary_key": key if any(c["name"] == "object_id" for c in columns) else None,
         "columns": [
             {"name": c["name"], "title": {"ja": "形", "en": "Shape"} if c["name"] == "geometry" else title(c["source"], titles)}
-            | ({"entity": "city"} if c["name"] == "local_government_code" else {})
+            | ({"entity": "jp.city"} if c["name"] == "local_government_code" else {})
             for c in columns
         ] + [{"name": "arcgis_item_id", "title": {"ja": "ArcGIS のアイテム ID", "en": "ArcGIS item ID"},
               "description": {"ja": "https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ",
@@ -300,8 +301,8 @@ def models(base: Path = HERE / "city_models") -> None:
                                       ("mart", f"{schema}_{table}.sql", mart_sql(schema, table, spec, columns))):
                 (base / schema / layer).mkdir(parents=True, exist_ok=True)
                 (base / schema / layer / name).write_text(text)
-            doc = {k: v for k, v in tabledoc(schema, table, spec, columns).items() if v is not None}
-            (base / schema / "mart" / f"{schema}_{table}.tabledoc.yml").write_text(
+            doc = {k: v for k, v in description(schema, table, spec, columns).items() if v is not None}
+            (base / schema / "mart" / f"{schema}_{table}.fdl.yml").write_text(
                 "# pipelines/arcgis.py の models() が書いたファイル\n"
                 + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000))
             logger.info("%s.%s: %d columns", schema, table, len(columns))

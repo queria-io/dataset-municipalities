@@ -1,0 +1,50 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "iwaki",
+  "title": {
+    "ja": "いわき市のオープンデータ",
+    "en": "Open data of Iwaki City"
+  },
+  "description": {
+    "ja": "福島県いわき市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nいわき市が CC BY 2.1 JP で公開する地番参考図 (https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html) の筆界と町字名のレイヤーを結合し、Queria が列と座標形式を統一しました。\n\n出典：いわき市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Iwaki City, Fukushima Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nQueria joined the parcel boundary layer and the town name layer of the parcel number reference map that Iwaki City publishes under CC BY 2.1 JP (https://www.city.iwaki.lg.jp/www/contents/1755050006519/index.html), and standardized the columns and the coordinate format.\n\nSource: Iwaki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福島県",
+      "いわき市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukushima Prefecture",
+      "Iwaki City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "072044"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-2.1-JP"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "いわき市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b504-5cfd-779f-8b65-cd9664992025",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,4 +1,4 @@
-# 川崎市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 川崎市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: stats スキーマに、住民基本台帳による町丁別の世帯数と人口（1996 年 3 月末から）、町丁別・年齢階級別の人口（1998 年 12 月末から）を持ちます。出典は川崎市「町丁別世帯数・人口」「町丁別年齢別人口」（CC BY 4.0）です。
 topics:
 - 人口

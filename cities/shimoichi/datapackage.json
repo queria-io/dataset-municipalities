@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "shimoichi",
+  "title": {
+    "ja": "下市町のオープンデータ",
+    "en": "Open data of Shimoichi Town"
+  },
+  "description": {
+    "ja": "奈良県下市町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：下市町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Shimoichi Town, Nara Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Shimoichi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "奈良県",
+      "下市町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Nara Prefecture",
+      "Shimoichi Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "294438"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "下市町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b58e-c663-7aa2-9582-f6de717b8a47",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

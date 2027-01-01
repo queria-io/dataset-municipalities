@@ -1,0 +1,54 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: transport.community_bus_passengers
+title:
+  ja: ハチ公バスの利用者数（路線別）
+  en: Hachiko Bus passengers by route
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ハチ公バスの利用者数（路線別）」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: year
+  title:
+    ja: 年
+    en: Year
+- name: fiscal_year
+  title:
+    ja: 年度_西暦
+    en: Fiscal year (Western calendar)
+- name: month
+  title:
+    ja: 月
+    en: Month
+- name: bus_name
+  title:
+    ja: コミュニティバス名
+    en: Community bus name
+- name: route
+  title:
+    ja: ルート
+    en: Route
+- name: users
+  title:
+    ja: 利用者数
+    en: Number of users
+- name: notes
+  title:
+    ja: 備考
+    en: Remarks
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

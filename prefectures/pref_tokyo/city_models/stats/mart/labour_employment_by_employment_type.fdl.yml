@@ -1,0 +1,123 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: stats.labour_employment_by_employment_type
+title:
+  ja: 毎月勤労統計調査 就業形態別常用労働者数
+  en: "Monthly Labour Survey: number of regular workers by employment type"
+description:
+  ja: |-
+    毎月勤労統計調査（地方調査）の、東京都の常用労働者数（推計）を一般労働者とパートタイム労働者に分けたものです。1 行が 1 年・月（または年平均）・事業所規模・産業で、2013 年からです。
+
+    - 事業所規模の「5人以上」は「30人以上」の事業所を含みます。2 つの区分を足さないでください
+    - 就業形態を合わせた値は `labour_employment` にあります
+  en: |-
+    The estimated number of regular workers in Tokyo divided into general workers and part-time workers, from the Monthly Labour Survey (local survey). Each row is one year, month (or annual average), establishment size, and industry, starting in 2013.
+
+    - The "5 or more" establishment size includes the "30 or more" establishments. Do not add the two categories
+    - The values for both employment types combined are in `labour_employment`
+topics:
+  - 東京都
+  - 毎月勤労統計
+  - 雇用
+  - 労働者数
+  - パートタイム
+  - 就業形態
+  - 産業
+  - 時系列
+sources:
+  - mk-index
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
+  - name: period_type
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
+  - name: month
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
+  - name: establishment_size
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+      en: 5人以上 (5 or more employees) / 30人以上 (30 or more employees). 5人以上 includes establishments with 30 or more employees
+  - name: industry_code
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字1字は日本標準産業分類の大分類
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major division of the Japan Standard Industrial Classification
+  - name: industry_name
+    title:
+      ja: 産業
+      en: Industry
+  - name: general_employees_start
+    title:
+      ja: 前月末労働者数（一般労働者）
+      en: Employees at end of previous month (general workers)
+    description:
+      ja: 一般労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of general workers at the end of the previous month (persons). Annual average rows are the average of the months
+  - name: general_employees_added
+    title:
+      ja: 増加労働者数（一般労働者）
+      en: Employees added (general workers)
+    description:
+      ja: 本月中に増えた一般労働者数（人）。年平均の行は各月の平均
+      en: Number of general workers added during the month (persons). Annual average rows are the average of the months
+  - name: general_employees_removed
+    title:
+      ja: 減少労働者数（一般労働者）
+      en: Employees separated (general workers)
+    description:
+      ja: 本月中に減った一般労働者数（人）。年平均の行は各月の平均
+      en: Number of general workers removed during the month (persons). Annual average rows are the average of the months
+  - name: general_employees
+    title:
+      ja: 本月末労働者数（一般労働者）
+      en: Employees at end of current month (general workers)
+    description:
+      ja: 一般労働者の本月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of general workers at the end of the month (persons). Annual average rows are the average of the months
+  - name: part_time_employees_start
+    title:
+      ja: 前月末労働者数（パートタイム労働者）
+      en: Employees at end of previous month (part-time workers)
+    description:
+      ja: パートタイム労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of part-time workers at the end of the previous month (persons). Annual average rows are the average of the months
+  - name: part_time_employees_added
+    title:
+      ja: 増加労働者数（パートタイム労働者）
+      en: Employees added (part-time workers)
+    description:
+      ja: 人
+      en: persons
+  - name: part_time_employees_removed
+    title:
+      ja: 減少労働者数（パートタイム労働者）
+      en: Employees separated (part-time workers)
+    description:
+      ja: 人
+      en: persons
+  - name: part_time_employees
+    title:
+      ja: 本月末労働者数（パートタイム労働者）
+      en: Employees at end of current month (part-time workers)
+    description:
+      ja: 人
+      en: persons

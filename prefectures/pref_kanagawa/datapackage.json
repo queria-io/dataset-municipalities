@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_kanagawa",
+  "title": {
+    "ja": "神奈川県のオープンデータ",
+    "en": "Open data of Kanagawa Prefecture"
+  },
+  "description": {
+    "ja": "神奈川県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n幼稚園は公立学校名簿の市町村立分です。介護サービスは県指定の事業所をサービス別に収録しているため、同じ事業所が複数行に現れることがあります。\n\n出典：神奈川県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kanagawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe kindergarten list covers municipal kindergartens. A prefecture-designated care provider may appear once for each service it offers.\n\nSource: Kanagawa Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "神奈川県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kanagawa Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "140007"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "神奈川県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b569-e5ec-7ec3-be28-f69b739060b1",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

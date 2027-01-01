@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "hokkaido_kitahiroshima",
+  "title": {
+    "ja": "北広島市のオープンデータ",
+    "en": "Open data of Kitahiroshima City, Hokkaido"
+  },
+  "description": {
+    "ja": "北海道北広島市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：北広島市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n北海道北広島市の地番参考図は、北広島市が公開する [北広島市 地番図（画地ポリゴン）と大字コード表](https://www.harp.lg.jp/opendata/dataset/2061.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 大字コードに同じ配布元の大字名を付け、本番と枝番を連結して地番を作り、座標を経緯度に変換しました。",
+    "en": "Open data published by Kitahiroshima City, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kitahiroshima City, Hokkaido (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nThe parcel number reference map of Kitahiroshima City, Hokkaido, is the [Kitahiroshima City Parcel Map (parcel polygons) and Oaza Code Table](https://www.harp.lg.jp/opendata/dataset/2061.html) published by Kitahiroshima City ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. The oaza name from the same publisher is added to the oaza code, the lot number is made by concatenating the main number and the branch number, and the coordinates are converted to longitude and latitude."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "北広島市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Kitahiroshima City, Hokkaido"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "012343"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "北広島市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4f6-07e0-70f2-9646-2a9a9a12958f",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

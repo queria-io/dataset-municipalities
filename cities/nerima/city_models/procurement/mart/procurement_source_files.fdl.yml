@@ -1,0 +1,67 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: procurement.source_files
+title:
+  ja: 調達情報の取り込み結果
+  en: Procurement import results
+description:
+  ja: |-
+    調達情報の取り込みの結果です。1 行は、カタログの 1 リソースです。取り込んだ行数と、取り込めなかった理由の列があります。
+
+    - `status` は ok・skipped・error のいずれかです。リンク切れは error、中身が別の期間のリソースと同じものは skipped（reason=duplicate_content）です
+    - 随意契約の `period_label` は、表の表題から取った期間です。リソース名の期間と違うことがあります
+  en: |-
+    Results of importing procurement data. Each row is one resource in the catalog, with the number of rows imported and the reason when it could not be imported.
+
+    - `status` is one of ok, skipped, or error. A broken link is error, and a resource whose content is identical to a resource of another period is skipped (reason=duplicate_content).
+    - For negotiated contracts, `period_label` is the period taken from the table heading. It can differ from the period in the resource name.
+topics:
+  - 東京都
+  - 調達
+sources:
+  - t131202d0000000114
+columns:
+  - name: package_name
+    title:
+      ja: データセットID
+      en: Dataset ID
+  - name: org_name
+    title:
+      ja: 提供組織名
+      en: Providing organization name
+  - name: kind
+    title:
+      ja: 種別
+      en: Type
+    description: private_contracts / planned_works / planned_goods
+  - name: category
+    title:
+      ja: 区分
+      en: Category
+  - name: period_label
+    title:
+      ja: 公表対象期間
+      en: Period covered by the announcement
+  - name: resource_name
+    title:
+      ja: リソース名
+      en: Resource name
+  - name: url
+    title:
+      ja: 取得元URL
+      en: Source URL
+  - name: status
+    title:
+      ja: 結果
+      en: Result
+  - name: reason
+    title:
+      ja: 理由
+      en: Reason
+  - name: rows
+    title:
+      ja: 行数
+      en: Row count
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieval date and time

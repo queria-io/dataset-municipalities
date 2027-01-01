@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "okutama",
+  "title": {
+    "ja": "奥多摩町のオープンデータ",
+    "en": "Open data of Okutama Town"
+  },
+  "description": {
+    "ja": "東京都奥多摩町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：奥多摩町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Okutama Town, Tokyo Metropolis. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Okutama Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "東京都",
+      "奥多摩町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Tokyo Metropolis",
+      "Okutama Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "133086"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "奥多摩町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b55d-f14d-77fd-ae63-efb10e302c10",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

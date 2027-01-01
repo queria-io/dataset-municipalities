@@ -1,0 +1,82 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "shibuya",
+  "title": {
+    "ja": "渋谷区のオープンデータ",
+    "en": "Open data of Shibuya Ward"
+  },
+  "description": {
+    "ja": "東京都渋谷区が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「自治体標準オープンデータセット」（ods）のほかのスキーマには、渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している全レイヤーを、分野ごとに持ちます（人口・人流・保健医療・福祉・子育て・防災・環境・安全・交通・施設・財政・区民意識調査）。列名は英語にそろえ、列の title に区が付けた列名を残します。どのアイテムをどのテーブルに入れたかは meta.arcgis_items にあります。出典は SHIBUYA OPEN DATA（CC BY 4.0）です。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：渋谷区（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n東京23区の地番参考図は、東京都主税局が公開する [東京都23区 地番参考データ（令和8年1月1日時点）](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 列名と座標形式を統一し、自己接触する輪郭は境界線と面積を保てる場合に補正しています。 地番は GIS 表示用の列を使い、本番が省かれているときは検索用の列から本番を補っています。検索用の列にも本番が無い筆は、枝番だけで収録しています。",
+    "en": "Open data published by Shibuya Ward, Tokyo Metropolis. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nBesides the Standard Open Dataset (ods), the other schemas have every layer that Shibuya Ward publishes on SHIBUYA OPEN DATA (ArcGIS), by field (population, people flow, health, welfare, childcare, disaster prevention, environment, public safety, transport, facilities, finance and the residents' survey). Column names are in English, and each column's title keeps the name the ward gave it. meta.arcgis_items shows which item went to which table. The source is SHIBUYA OPEN DATA (CC BY 4.0).\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nThe dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.\n\nSource: Shibuya Ward (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nThe parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved. Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "東京都",
+      "渋谷区",
+      "人口",
+      "人流",
+      "保健医療",
+      "福祉",
+      "子育て",
+      "防災",
+      "環境",
+      "交通",
+      "区民意識調査",
+      "GIS"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Tokyo Metropolis",
+      "Shibuya Ward",
+      "population",
+      "people flow",
+      "health care",
+      "welfare",
+      "childcare",
+      "disaster prevention",
+      "environment",
+      "transport",
+      "resident surveys",
+      "GIS"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "131130"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "渋谷区",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "synonyms": [
+    "渋谷区",
+    "しぶや",
+    "SHIBUYA OPEN DATA",
+    "渋谷区オープンデータ"
+  ],
+  "sources": [
+    {
+      "id": "arcgis",
+      "title": "SHIBUYA OPEN DATA",
+      "url": "https://city-shibuya-data.opendata.arcgis.com/"
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b62b-27ad-7ce2-828a-d8fe87af61a4",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

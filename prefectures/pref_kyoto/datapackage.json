@@ -6,8 +6,8 @@
     "en": "Open data of Kyoto Prefecture"
   },
   "description": {
-    "ja": "京都府が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：京都府（各ファイルの URL は checks.source にあります）。Queria が加工したものです。",
-    "en": "Open data published by Kyoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kyoto Prefecture (the URL of each file is in checks.source). Processed by Queria."
+    "ja": "京都府が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：京都府（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kyoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kyoto Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
   },
   "topics": {
     "ja": [

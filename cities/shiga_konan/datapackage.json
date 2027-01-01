@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "shiga_konan",
+  "title": {
+    "ja": "湖南市のオープンデータ",
+    "en": "Open data of Konan City, Shiga"
+  },
+  "description": {
+    "ja": "滋賀県湖南市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：湖南市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Konan City, Shiga. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Konan City, Shiga (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "滋賀県",
+      "湖南市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Shiga Prefecture",
+      "Konan City, Shiga"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "252115"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "湖南市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b58c-2da9-722f-9087-d35f3acfa1f8",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

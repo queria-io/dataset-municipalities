@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "rikubetsu",
+  "title": {
+    "ja": "陸別町のオープンデータ",
+    "en": "Open data of Rikubetsu Town"
+  },
+  "description": {
+    "ja": "北海道陸別町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：陸別町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Rikubetsu Town, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Rikubetsu Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "陸別町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Rikubetsu Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "016489"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "陸別町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b580-dd5f-7846-bc04-2ef10199b677",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

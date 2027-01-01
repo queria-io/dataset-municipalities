@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "nishiokoppe",
+  "title": {
+    "ja": "西興部村のオープンデータ",
+    "en": "Open data of Nishiokoppe Village"
+  },
+  "description": {
+    "ja": "北海道西興部村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：西興部村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Nishiokoppe Village, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Nishiokoppe Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "西興部村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Nishiokoppe Village"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "015628"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "西興部村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b554-ec4c-7863-bc51-0018d938428d",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

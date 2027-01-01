@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: ckan_ods
+title:
+  ja: CKAN のアーカイブ（定義書の列名）
+  en: CKAN archive (column names of the specification)
+description: ckan のテーブルを、定義書どおりの列名・並びで並べたテーブルです

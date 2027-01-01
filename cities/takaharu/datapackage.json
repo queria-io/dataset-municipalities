@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "takaharu",
+  "title": {
+    "ja": "高原町のオープンデータ",
+    "en": "Open data of Takaharu Town"
+  },
+  "description": {
+    "ja": "宮崎県高原町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：高原町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Takaharu Town, Miyazaki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Takaharu Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "宮崎県",
+      "高原町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Miyazaki Prefecture",
+      "Takaharu Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "453617"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "高原町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b598-8a5e-7412-9b84-6e3169518af8",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "gujo",
+  "title": {
+    "ja": "郡上市のオープンデータ",
+    "en": "Open data of Gujo City"
+  },
+  "description": {
+    "ja": "岐阜県郡上市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：郡上市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Gujo City, Gifu Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Gujo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岐阜県",
+      "郡上市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gifu Prefecture",
+      "Gujo City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "212199"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "郡上市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4e5-1194-7a60-82b5-f27e682d6912",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

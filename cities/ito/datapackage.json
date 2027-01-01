@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "ito",
+  "title": {
+    "ja": "伊東市のオープンデータ",
+    "en": "Open data of Ito City"
+  },
+  "description": {
+    "ja": "静岡県伊東市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：伊東市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n伊東市が公開する[伊東市 地番図（令和8年1月1日時点）](https://opendata.pref.shizuoka.jp/dataset/12868.html)（CC BY 4.0）を Queria が加工したものです。 同梱の大字界から町字を付け、世界測地系第VIII系の形状を経緯度に変換しました。",
+    "en": "Open data published by Ito City, Shizuoka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Ito City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed the [Ito City Parcel Map](https://opendata.pref.shizuoka.jp/dataset/12868.html) as of January 1, 2026, published by Ito City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying oaza boundaries, and parcel geometry was converted from Japan Plane Rectangular Coordinate System Zone VIII to longitude and latitude."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "静岡県",
+      "伊東市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Shizuoka Prefecture",
+      "Ito City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "222089"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "伊東市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b502-647d-745a-b07e-c37b22e0ca0a",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

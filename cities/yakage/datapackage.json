@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "yakage",
+  "title": {
+    "ja": "矢掛町のオープンデータ",
+    "en": "Open data of Yakage Town"
+  },
+  "description": {
+    "ja": "岡山県矢掛町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：矢掛町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Yakage Town, Okayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Yakage Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岡山県",
+      "矢掛町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Okayama Prefecture",
+      "Yakage Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "334618"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "矢掛町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5a8-ed61-7efb-ba63-c493dea888b0",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

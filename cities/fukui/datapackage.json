@@ -1,0 +1,71 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "fukui",
+  "title": {
+    "ja": "福井市のオープンデータ",
+    "en": "Open data of Fukui City"
+  },
+  "description": {
+    "ja": "福井県福井市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nstats スキーマに、町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は福井市オープンデータパークの「町丁別 人口・世帯数」「全域・地区別 人口・世帯数」「町丁別 年齢別人口」で、クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：福井市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Fukui City, Fukui Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe stats schema has the number of households and the population by sex by town, and the population by town and 5-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are \"Population and Households by Town\", \"Population and Households of the City and by District\" and \"Population by Town and Age\" of the Fukui City Open Data Park, used under the Creative Commons Attribution 2.1 Japan license (CC BY 2.1 JP) and processed by Queria.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Fukui City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福井県",
+      "福井市",
+      "人口",
+      "世帯",
+      "年齢別人口",
+      "町丁"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukui Prefecture",
+      "Fukui City",
+      "population",
+      "households",
+      "population by age",
+      "neighborhoods"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "182010"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-2.1-JP"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "福井市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "sources": [
+    {
+      "id": "town-population",
+      "title": "福井市オープンデータパーク（人口・統計）",
+      "url": "https://www.city.fukui.lg.jp/sisei/tokei/opendata/p018979.html"
+    },
+    {
+      "id": "town-population-past",
+      "title": "福井市オープンデータパーク（過去の毎月人口データ）",
+      "url": "https://www.city.fukui.lg.jp/sisei/tokei/opendata/opendatajinkou.html"
+    }
+  ],
+  "update_frequency": "monthly",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4de-021e-7539-a38d-e8a8baa94724",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

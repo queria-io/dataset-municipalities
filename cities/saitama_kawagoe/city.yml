@@ -1,4 +1,4 @@
-# 川越市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 川越市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、町丁別の世帯数と男女別人口、町丁別の年齢別人口を持ちます。時点は各年の 1 月 1 日で、世帯数と男女別人口には最新の時点もあります。出典は埼玉県オープンデータポータルサイトで川越市が公開する「人口統計」「住民基本台帳人口」「地域・年齢別人口」で、公共データ利用規約（第1.0版）に従い、Queria が加工して作成しました。
 topics:

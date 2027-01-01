@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "tsubata",
+  "title": {
+    "ja": "津幡町のオープンデータ",
+    "en": "Open data of Tsubata Town"
+  },
+  "description": {
+    "ja": "石川県津幡町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：津幡町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tsubata Town, Ishikawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Tsubata Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "石川県",
+      "津幡町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Ishikawa Prefecture",
+      "Tsubata Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "173614"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "津幡町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5a2-2149-7358-86de-717e8bb9fd00",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

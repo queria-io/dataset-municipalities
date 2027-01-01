@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "hachimantai",
+  "title": {
+    "ja": "八幡平市のオープンデータ",
+    "en": "Open data of Hachimantai City"
+  },
+  "description": {
+    "ja": "岩手県八幡平市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：八幡平市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Hachimantai City, Iwate Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Hachimantai City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岩手県",
+      "八幡平市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Iwate Prefecture",
+      "Hachimantai City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "032140"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "八幡平市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4e8-43ca-745e-8f55-72ede66b4743",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

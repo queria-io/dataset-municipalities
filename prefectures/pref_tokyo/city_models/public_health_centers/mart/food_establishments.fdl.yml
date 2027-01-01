@@ -1,0 +1,149 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: public_health_centers.food_establishments
+title:
+  ja: 食品関係営業台帳
+  en: Food business register
+description:
+  ja: '東京都保健医療局「食品関係営業台帳」の食品衛生法の営業許可・届出の一覧です。1 行が 1 施設・1 つの営業の種類です。
+
+
+    - 東京都が設置する保健所の管轄（八王子市・町田市を除く多摩地域と島しょ）だけで、23 区・八王子市・町田市は含みません
+
+    - 1 つの施設が複数の行に分かれます。施設の数は `count(DISTINCT (name, address))` で数えてください
+
+    - 位置は所在地から Queria が求めたものです'
+  en: 'A list of the business licenses and notifications under the Food Sanitation
+    Act from the "Food Business Register" of the Bureau of Public Health and Medical
+    Care, Tokyo Metropolitan Government. Each row is one facility and one type of
+    business.
+
+
+    - It covers only the jurisdictions of the public health centers established by
+    the Tokyo Metropolitan Government (the Tama area except Hachioji City and Machida
+    City, and the islands). The 23 wards, Hachioji City, and Machida City are not
+    included
+
+    - One facility is split into several rows. Count facilities with `count(DISTINCT
+    (name, address))`
+
+    - The location was obtained by Queria from the address'
+topics:
+- 東京都
+- 食品衛生
+- 営業許可
+- 飲食店
+- 施設
+- GIS
+sources:
+- shokuhineigyokyokadaicho
+columns:
+- name: source_as_of
+  title:
+    ja: 台帳の時点
+    en: Register as of date
+  description:
+    ja: 配布ページが示す「○年○月○日現在」
+    en: The "as of" date ("○年○月○日現在") shown on the distribution page
+- name: permit_type
+  title:
+    ja: 区分
+    en: Category
+  description:
+    ja: 許可 または 届出。食品衛生法の改正で、2021年6月以降に届出だけで足りる業種がある
+    en: 許可 (permit) or 届出 (notification). Under the amendment of the Food Sanitation
+      Act, from June 2021 there are business types for which a notification alone
+      is sufficient
+- name: name
+  title:
+    ja: 屋号
+    en: Trade name
+- name: address
+  title:
+    ja: 営業所所在地
+    en: Business premises address
+- name: business_type
+  title:
+    ja: 営業の種類
+    en: Type of business
+  description:
+    ja: 飲食店営業(一般飲食店)・菓子製造業(パン製造業) のように、業種と細分を括弧で併記する
+    en: Business type with its subdivision in parentheses, as in 飲食店営業(一般飲食店) or 菓子製造業(パン製造業)
+- name: application_type
+  title:
+    ja: 申請区分
+    en: Application category
+  description:
+    ja: 新規 / 継続 など。届出の行は空
+    en: 新規 (new) / 継続 (renewal), etc. Empty for notification rows
+- name: phone_number
+  title:
+    ja: 営業所電話番号
+    en: Business premises phone number
+- name: permit_date
+  title:
+    ja: 許可日
+    en: Permit date
+  description:
+    ja: 許可は初回許可日、届出は届出年月日
+    en: First permit date for permits, and notification date for notifications
+- name: operator_name
+  title:
+    ja: 営業者氏名
+    en: Business operator name
+- name: operator_address
+  title:
+    ja: 営業者住所
+    en: Business operator address
+- name: operator_phone_number
+  title:
+    ja: 営業者電話番号
+    en: Business operator phone number
+- name: representative_name
+  title:
+    ja: 法人代表者氏名
+    en: Corporate representative name
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 所在地から求めた 5 桁の市区町村コード
+    en: 5-digit Municipality code derived from the address
+  entity: jp.city
+- name: geo_latitude
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: 所在地から求めた十進度（JGD2011）
+    en: Decimal degrees derived from the address (JGD2011)
+- name: geo_longitude
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: 所在地から求めた十進度（JGD2011）
+    en: Decimal degrees derived from the address (JGD2011)
+- name: geo_source
+  title:
+    ja: 座標の由来
+    en: Origin of coordinates
+  description:
+    ja: abr（所在地から求めた）または空
+    en: abr (derived from the address) or empty
+- name: geo_level
+  title:
+    ja: 座標の粒度
+    en: Granularity of coordinates
+  description:
+    ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    en: Granularity of the coordinates. source for values from the original source,
+      and 町字 (town or aza) to 住居番号 (residence number) for values derived from the
+      address
+- name: geometry
+  title:
+    ja: ジオメトリ
+    en: Geometry
+  description:
+    ja: geo_lat / geo_lon の POINT。座標が無い行は NULL
+    en: POINT of geo_lat / geo_lon. NULL for rows without coordinates

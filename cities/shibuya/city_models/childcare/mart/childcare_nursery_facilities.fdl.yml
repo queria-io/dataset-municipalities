@@ -1,0 +1,182 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: childcare.nursery_facilities
+title:
+  ja: 保育施設一覧
+  en: Childcare facilities
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「保育施設一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: row_number
+  title: 'No'
+- name: name
+  title:
+    ja: 名称
+    en: Name
+- name: name_kana
+  title:
+    ja: 名称_カナ
+    en: 'Name: kana'
+- name: name_en
+  title:
+    ja: 名称_英字
+    en: 'Name: alphabetic'
+- name: type
+  title:
+    ja: 種別
+    en: Type
+- name: address_local_government_code
+  title:
+    ja: 所在地_全国地方公共団体コード
+    en: 'Address: local government code'
+- name: full_address
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
+- name: prefecture
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
+- name: city
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
+- name: street_address
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
+- name: city_block
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
+- name: building_name
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: access
+  title:
+    ja: アクセス方法
+    en: Access method
+- name: phone_number
+  title:
+    ja: 電話番号
+    en: Phone number
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+- name: organization_name
+  title:
+    ja: 団体名
+    en: Organization name
+- name: capacity_total
+  title:
+    ja: 収容定員_合計
+    en: 'Capacity: total'
+- name: capacity_age_0
+  title:
+    ja: 収容定員_0歳児
+    en: 'Capacity: age 0'
+- name: capacity_age_1
+  title:
+    ja: 収容定員_1歳児
+    en: 'Capacity: age 1'
+- name: capacity_age_2
+  title:
+    ja: 収容定員_2歳児
+    en: 'Capacity: age 2'
+- name: capacity_age_3
+  title:
+    ja: 収容定員_3歳児
+    en: 'Capacity: age 3'
+- name: capacity_age_4
+  title:
+    ja: 収容定員_4歳児
+    en: 'Capacity: age 4'
+- name: capacity_age_5
+  title:
+    ja: 収容定員_5歳児
+    en: 'Capacity: age 5'
+- name: accepted_ages
+  title:
+    ja: 受入年齢
+    en: Accepted ages
+- name: available_days
+  title:
+    ja: 利用可能曜日
+    en: Available days of the week
+- name: start_time
+  title:
+    ja: 開始時間
+    en: Start time
+- name: end_time
+  title:
+    ja: 終了時間
+    en: End time
+- name: extended_care_start_time
+  title:
+    ja: 延長保育開始時間
+    en: Extended childcare start time
+- name: extended_care_end_time
+  title:
+    ja: 延長保育終了時間
+    en: Extended childcare end time
+- name: availability_notes
+  title:
+    ja: 利用可能日時特記事項
+    en: Special notes on available dates and times
+- name: temporary_care
+  title:
+    ja: 一時保育制度
+    en: Temporary childcare program
+- name: temporary_care_eligibility
+  title:
+    ja: 一時保育利用対象
+    en: Eligibility for temporary childcare
+- name: temporary_care_hours
+  title:
+    ja: 一時保育利用日時
+    en: Days and hours of temporary childcare
+- name: url
+  title: URL
+- name: image_url
+  title:
+    ja: 画像URL
+    en: Image URL
+- name: image_license
+  title:
+    ja: 画像_ライセンス
+    en: 'Image: license'
+- name: notes
+  title:
+    ja: 備考
+    en: Remarks
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

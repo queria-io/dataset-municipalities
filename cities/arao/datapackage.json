@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "arao",
+  "title": {
+    "ja": "荒尾市のオープンデータ",
+    "en": "Open data of Arao City"
+  },
+  "description": {
+    "ja": "熊本県荒尾市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：荒尾市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Arao City, Kumamoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Arao City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "熊本県",
+      "荒尾市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kumamoto Prefecture",
+      "Arao City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "432041"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "荒尾市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4bb-c667-7982-a2da-edb36e5d138c",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "eiheiji",
+  "title": {
+    "ja": "永平寺町のオープンデータ",
+    "en": "Open data of Eiheiji Town"
+  },
+  "description": {
+    "ja": "福井県永平寺町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：永平寺町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Eiheiji Town, Fukui Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Eiheiji Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福井県",
+      "永平寺町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukui Prefecture",
+      "Eiheiji Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "183229"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "永平寺町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4d2-66b6-7e57-96e3-1f1c513cf1e6",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

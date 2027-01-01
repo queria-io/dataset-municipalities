@@ -1,0 +1,73 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "saitama",
+  "title": {
+    "ja": "さいたま市のオープンデータ",
+    "en": "Open data of Saitama City"
+  },
+  "description": {
+    "ja": "埼玉県さいたま市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nstats スキーマに、住民基本台帳による町丁別の世帯数と人口（2013 年から各年 1 月 1 日、ほかに最新の月初）と、町丁別・各歳別の人口（各年 1 月 1 日）を持ちます。出典は埼玉県オープンデータポータルサイトの「【さいたま市】町名別人口表（時系列結果）」と「【さいたま市】町丁字別年齢別人口・世帯数」で、公共データ利用規約（第1.0版）に従い、Queria が加工して作成しました。\n\n出典：さいたま市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Saitama City, Saitama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe stats schema has the number of households and the population by town from the resident register (January 1 of each year from 2013, and the latest month start), and the population by town and single year of age (January 1 of each year). The sources are \"Population by Town (time series)\" and \"Population by Town and Age and Households\" of Saitama City on the Saitama Prefecture Open Data Portal, used under the Public Data License 1.0 and processed by Queria.\n\nSource: Saitama City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "埼玉県",
+      "さいたま市",
+      "人口",
+      "世帯",
+      "住民基本台帳",
+      "年齢別人口",
+      "町丁"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Saitama Prefecture",
+      "Saitama City",
+      "population",
+      "households",
+      "Basic Resident Register",
+      "population by age",
+      "neighborhoods"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "111007"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "JP-PDL-1.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "さいたま市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "sources": [
+    {
+      "id": "town-population",
+      "title": "【さいたま市】町名別人口表（時系列結果）（埼玉県オープンデータポータルサイト）",
+      "url": "https://opendata.pref.saitama.lg.jp/datasets/978"
+    },
+    {
+      "id": "town-population-by-age",
+      "title": "【さいたま市】町丁字別年齢別人口・世帯数（埼玉県オープンデータポータルサイト）",
+      "url": "https://opendata.pref.saitama.lg.jp/datasets/3314"
+    }
+  ],
+  "update_frequency": "monthly",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b586-53cc-7585-8747-bc1b7d1fcea7",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

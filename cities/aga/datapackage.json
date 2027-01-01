@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "aga",
+  "title": {
+    "ja": "阿賀町のオープンデータ",
+    "en": "Open data of Aga Town"
+  },
+  "description": {
+    "ja": "新潟県阿賀町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：阿賀町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\nこのデータベースは以下の著作物を改変して利用しています。[県内公共施設での公衆無線LANサービス提供状況](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html)、新潟県、[クリエイティブ・コモンズ・ライセンス 表示 4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。Queriaが阿賀町の行を抽出し、列名を統一しました。",
+    "en": "Open data published by Aga Town, Niigata Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Aga Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "新潟県",
+      "阿賀町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Niigata Prefecture",
+      "Aga Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "153851"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "阿賀町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4ac-2e36-77a7-b285-f7548a787878",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

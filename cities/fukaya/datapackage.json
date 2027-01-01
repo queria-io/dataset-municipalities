@@ -1,0 +1,50 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "fukaya",
+  "title": {
+    "ja": "深谷市のオープンデータ",
+    "en": "Open data of Fukaya City"
+  },
+  "description": {
+    "ja": "埼玉県深谷市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n深谷市が公共データ利用規約1.0で公開する地番参考図 (https://opendata.pref.saitama.lg.jp/datasets/1923) の大字名称と地番の列を読み取り、Queria が列と座標形式を統一しました。\n\n出典：深谷市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Fukaya City, Saitama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe parcel number reference map that Fukaya City publishes under the Public Data License 1.0 (https://opendata.pref.saitama.lg.jp/datasets/1923). Queria read the columns of oaza names and lot numbers and standardized the columns and the coordinate format.\n\nSource: Fukaya City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "埼玉県",
+      "深谷市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Saitama Prefecture",
+      "Fukaya City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "112186"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "JP-PDL-1.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "深谷市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4d7-9f95-7dcf-af69-04178b4634cb",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

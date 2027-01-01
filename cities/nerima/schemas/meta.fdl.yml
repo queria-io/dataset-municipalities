@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: meta
+title:
+  ja: 取り込み記録
+  en: Import log

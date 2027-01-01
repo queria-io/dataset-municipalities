@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "genkai",
+  "title": {
+    "ja": "玄海町のオープンデータ",
+    "en": "Open data of Genkai Town"
+  },
+  "description": {
+    "ja": "佐賀県玄海町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：玄海町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Genkai Town, Saga Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Genkai Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "佐賀県",
+      "玄海町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Saga Prefecture",
+      "Genkai Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "413879"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "玄海町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4e1-9345-7ae2-aca2-e29ff9a94cc9",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

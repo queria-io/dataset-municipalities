@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "fukui_echizen_city",
+  "title": {
+    "ja": "越前市のオープンデータ",
+    "en": "Open data of Echizen City, Fukui"
+  },
+  "description": {
+    "ja": "福井県越前市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：越前市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Echizen City, Fukui. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Echizen City, Fukui (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福井県",
+      "越前市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukui Prefecture",
+      "Echizen City, Fukui"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "182095"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "越前市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4d8-7c94-7686-bd77-203423ba9b62",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

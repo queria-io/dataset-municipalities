@@ -1,0 +1,72 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "sapporo",
+  "title": {
+    "ja": "札幌市のオープンデータ",
+    "en": "Open data of Sapporo City"
+  },
+  "description": {
+    "ja": "北海道札幌市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nstats スキーマに、町名・条丁目別の世帯数と人口（1998 年 10 月から 2003 年 4 月までは 4 月と 10 月、2003 年 7 月から 3 か月ごと）と、町名・条丁目別の年齢（5 歳階級）別人口（1998 年から毎年 10 月 1 日現在）を持ちます。出典は DATA-SMART CITY SAPPORO（札幌市、CC BY 4.0）です。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：札幌市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sapporo City, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe stats schema has the number of households and the population by town and chome (April and October from October 1998 to April 2003, and every three months since July 2003) and the population by 5-year age group, town and chome (as of October 1 of each year since 1998). The source is DATA-SMART CITY SAPPORO of Sapporo City (CC BY 4.0).\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Sapporo City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "札幌市",
+      "人口",
+      "世帯",
+      "住民基本台帳",
+      "年齢階級",
+      "町丁目"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Sapporo City",
+      "population",
+      "households",
+      "Basic Resident Register",
+      "age groups",
+      "neighborhoods"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "011002"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "札幌市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "sources": [
+    {
+      "id": "town-population",
+      "title": "町名・条丁目別世帯数及び男女別人口（住民基本台帳人口）（札幌市）",
+      "url": "https://ckan.pf-sapporo.jp/dataset/juuki_8"
+    },
+    {
+      "id": "town-population-by-age",
+      "title": "町名、条丁目別年齢（5歳階級）別人口（住民基本台帳人口）（札幌市）",
+      "url": "https://ckan.pf-sapporo.jp/dataset/juuki_9"
+    }
+  ],
+  "update_frequency": "quarterly",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b58a-062f-711e-a0d3-69c4d3d1864e",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,154 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster_prevention.evacuation_sites
+title:
+  ja: 避難所・避難場所・一時集合場所一覧
+  en: Evacuation shelters, evacuation areas and temporary assembly points
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「避難所・避難場所・一時集合場所一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: row_number
+  title: 'No'
+- name: name
+  title:
+    ja: 名称
+    en: Name
+- name: name_kana
+  title:
+    ja: 名称_カナ
+    en: 'Name: kana'
+- name: name_en
+  title:
+    ja: 名称_英字
+    en: 'Name: alphabetic'
+- name: address_local_government_code
+  title:
+    ja: 所在地_全国地方公共団体コード
+    en: 'Address: local government code'
+- name: full_address
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
+- name: prefecture
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
+- name: city
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
+- name: street_address
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
+- name: city_block
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
+- name: building_name
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: phone_number
+  title:
+    ja: 電話番号
+    en: Phone number
+- name: city_local_government_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+- name: hazard_flood
+  title:
+    ja: 災害種別_洪水
+    en: Disaster type, flood
+- name: hazard_landslide
+  title:
+    ja: 災害種別_崖崩れ_土石流及び地滑り
+    en: 'Disaster type: slope failure, debris flow, and landslide'
+- name: hazard_storm_surge
+  title:
+    ja: 災害種別_高潮
+    en: Disaster type, storm surge
+- name: hazard_earthquake
+  title:
+    ja: 災害種別_地震
+    en: Disaster type, earthquake
+- name: hazard_tsunami
+  title:
+    ja: 災害種別_津波
+    en: Disaster type, tsunami
+- name: hazard_large_fire
+  title:
+    ja: 災害種別_大規模な火事
+    en: Disaster type, large-scale fire
+- name: hazard_inland_flood
+  title:
+    ja: 災害種別_内水氾濫
+    en: Disaster type, inland flooding
+- name: hazard_volcano
+  title:
+    ja: 災害種別_火山現象
+    en: Disaster type, volcanic phenomena
+- name: area_square_meters
+  title:
+    ja: 面積
+    en: Area
+- name: site_type
+  title:
+    ja: 場所種別
+    en: Site type
+- name: also_designated_shelter
+  title:
+    ja: 指定避難所との重複
+    en: Overlap with designated evacuation shelters
+- name: target_chome
+  title:
+    ja: 対象となる町丁目
+    en: Covered block areas (chome)
+- name: target_neighborhood_associations
+  title:
+    ja: 対象となる町会_自治会
+    en: Covered neighborhood associations and residents' associations
+- name: image_url
+  title:
+    ja: 画像URL
+    en: Image URL
+- name: image_license
+  title:
+    ja: 画像_ライセンス
+    en: 'Image: license'
+- name: url
+  title: URL
+- name: notes
+  title:
+    ja: 備考
+    en: Remarks
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

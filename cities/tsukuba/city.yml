@@ -1,4 +1,4 @@
-# つくば市だけのテーブル（city_models の city・ckan・ckan_ods と ods.parkings）の説明。scripts/generate.py が tabledoc.yml に足す
+# つくば市だけのテーブル（city_models の city・ckan・ckan_ods と ods.parkings）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   city スキーマに、市の HP から取った人口（地区・性別・年齢階級別）と施設の一覧（英語の列名）、オープンデータの一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）を持ちます。ckan・ckan_ods スキーマは、つくば市オープンデータカタログ（CKAN）から取ったテーブルのアーカイブです。ods スキーマには、上の項目のほかに駅前広場駐車場の一覧（parkings）も持ちます。出典はつくば市公式ウェブサイトのオープンデータとつくば市オープンデータカタログ（つくば市、CC BY 4.0）です。
 description_en: >-

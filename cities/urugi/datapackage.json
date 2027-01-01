@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "urugi",
+  "title": {
+    "ja": "売木村のオープンデータ",
+    "en": "Open data of Urugi Village"
+  },
+  "description": {
+    "ja": "長野県売木村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：売木村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n売木村の出典は三遠南信地域連携ビジョン推進会議の[市町村立保育園（こども園を除く）](https://sena-opendata.jp/dataset/detail/20)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。\n\n売木村の出典は三遠南信地域連携ビジョン推進会議の[病院](https://sena-opendata.jp/dataset/detail/11)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。",
+    "en": "Open data published by Urugi Village, Nagano Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Urugi Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nUrugi Village data comes from [Municipal nursery schools (excluding certified childcare centers)](https://sena-opendata.jp/dataset/detail/20) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records.\n\nUrugi Village data comes from [Hospitals](https://sena-opendata.jp/dataset/detail/11) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "長野県",
+      "売木村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Nagano Prefecture",
+      "Urugi Village"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "204129"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-2.1-JP"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "売木村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5a6-0544-713d-82fa-0c749bc8798e",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

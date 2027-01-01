@@ -1,4 +1,4 @@
-# 岐阜市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 岐阜市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は岐阜市の「岐阜市統計書」の「町丁別世帯数及び人口」で、公共データ利用規約（第1.0版）（PDL1.0）に従い、Queria が加工して作成しました。
 topics:

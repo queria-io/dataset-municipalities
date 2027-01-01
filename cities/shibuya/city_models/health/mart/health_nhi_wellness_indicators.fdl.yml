@@ -1,0 +1,41 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: health.nhi_wellness_indicators
+title:
+  ja: 国民健康保険 ウェルネス推進の指標
+  en: 'National Health Insurance: wellness promotion indicators'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「国民健康保険 ウェルネス推進の指標」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+- name: record_type
+  title:
+    ja: レコード種別
+    en: Record type
+- name: aggregation_unit
+  title:
+    ja: 集計単位
+    en: Aggregation unit
+- name: attribute
+  title:
+    ja: 属性
+    en: Attribute
+- name: value
+  title:
+    ja: 値
+    en: Value
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: transport
+title:
+  ja: 交通
+  en: Transportation

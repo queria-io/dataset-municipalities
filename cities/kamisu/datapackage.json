@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kamisu",
+  "title": {
+    "ja": "神栖市のオープンデータ",
+    "en": "Open data of Kamisu City"
+  },
+  "description": {
+    "ja": "茨城県神栖市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：神栖市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n神栖市が公開する[地番図データ（2026年1月1日時点）](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 原典の大字と小字を保持し、丁目は区切りなし、それ以外の小字には字を挟んで町字を表示します。 座標を経緯度に変換し、小数点以下10桁で出力します。 地番図は神栖市の参考資料で、登記、求積、権利関係の確認には使用できません。",
+    "en": "Open data published by Kamisu City, Ibaraki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kamisu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed the [Kamisu City Parcel Map](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) as of January 1, 2026, published by Kamisu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). The town names retain the oaza and koaza from the source. Chome names are joined directly; other koaza names are joined using the character aza. Coordinates were converted to longitude and latitude and written to 10 decimal places. The map is a city reference and cannot be used for land registration, area measurement, or verification of property rights."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "茨城県",
+      "神栖市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Ibaraki Prefecture",
+      "Kamisu City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "082325"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "神栖市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b50e-32a8-75c1-8760-b1619c0efa92",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

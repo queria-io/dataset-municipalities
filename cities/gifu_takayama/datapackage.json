@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "gifu_takayama",
+  "title": {
+    "ja": "高山市のオープンデータ",
+    "en": "Open data of Takayama City, Gifu"
+  },
+  "description": {
+    "ja": "岐阜県高山市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：高山市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Takayama City, Gifu. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Takayama City, Gifu (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岐阜県",
+      "高山市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gifu Prefecture",
+      "Takayama City, Gifu"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "212032"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "高山市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4e1-bfcb-76aa-bff9-b71fee5de95d",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

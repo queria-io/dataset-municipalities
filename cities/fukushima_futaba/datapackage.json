@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "fukushima_futaba",
+  "title": {
+    "ja": "双葉町のオープンデータ",
+    "en": "Open data of Futaba Town, Fukushima"
+  },
+  "description": {
+    "ja": "福島県双葉町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：双葉町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\nこのデータベースは以下のデータを改変して利用しています。役所情報、福島県、クリエイティブ・コモンズ・ライセンス 表示 2.1 日本（http://creativecommons.org/licenses/by/2.1/jp/）。[帰還支援アプリの配布資料](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html)は2017年2月6日更新で、現在の施設状況と異なる場合があります。\n\nこのデータベースは以下のデータを改変して利用しています。保育所・幼稚園等、福島県、クリエイティブ・コモンズ・ライセンス 表示 2.1 日本（http://creativecommons.org/licenses/by/2.1/jp/）。[帰還支援アプリの配布資料](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html)は2017年2月6日更新で、現在の施設状況と異なる場合があります。",
+    "en": "Open data published by Futaba Town, Fukushima. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Futaba Town, Fukushima (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nAdapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.\n\nAdapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福島県",
+      "双葉町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukushima Prefecture",
+      "Futaba Town, Fukushima"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "075469"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-2.1-JP"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "双葉町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4dd-d9a8-7824-9264-b33317488d77",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

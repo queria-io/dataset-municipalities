@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: population
+title:
+  ja: 人口と世帯
+  en: Population and households

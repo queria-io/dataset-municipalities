@@ -1,0 +1,31 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster_prevention.evacuation_areas
+title:
+  ja: 避難場所エリア
+  en: Evacuation area boundaries
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「避難場所エリア」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+columns:
+- name: feature_id
+  title: FID
+- name: evacuation_site_number
+  title:
+    ja: 避難場所番
+    en: Evacuation area number
+- name: evacuation_site_name
+  title:
+    ja: 避難場所名
+    en: Evacuation area name
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

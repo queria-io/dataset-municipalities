@@ -1,0 +1,45 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: childcare.facility_users
+title:
+  ja: 子育て関連施設の利用状況
+  en: Use of child-rearing facilities
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「子育て関連施設の利用状況」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+- name: facility_name
+  title:
+    ja: 施設名
+    en: Facility name
+- name: division
+  title:
+    ja: 区分
+    en: Category
+- name: target
+  title:
+    ja: 対象
+    en: Target
+- name: month
+  title:
+    ja: 月
+    en: Month
+- name: users
+  title:
+    ja: 利用者数
+    en: Number of users
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

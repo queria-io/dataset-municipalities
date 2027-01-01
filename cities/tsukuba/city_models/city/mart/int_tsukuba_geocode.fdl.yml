@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: city.int_tsukuba_geocode
+description: 施設の所在地ごとの geocoder の結果。緯度経度は市の一覧の値ではなく、所在地から求めた加工の結果。
+hidden: true

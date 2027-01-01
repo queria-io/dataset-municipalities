@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: resident_survey
+title:
+  ja: 区民意識調査
+  en: Resident awareness survey

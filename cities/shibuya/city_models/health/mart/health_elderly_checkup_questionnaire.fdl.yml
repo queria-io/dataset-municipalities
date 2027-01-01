@@ -1,0 +1,39 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: health.elderly_checkup_questionnaire
+title:
+  ja: 後期高齢者医療保険 健診質問票回答結果
+  en: 'Medical insurance for people aged 75 and over: health checkup questionnaire
+    results'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「後期高齢者医療保険 健診質問票回答結果」です。列の title
+  は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: question_text
+  title:
+    ja: 設問文
+    en: Question text
+- name: year
+  title:
+    ja: 年
+    en: Year
+- name: choice
+  title:
+    ja: 選択肢
+    en: Choice
+- name: answers
+  title:
+    ja: 回答数
+    en: Number of answers
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

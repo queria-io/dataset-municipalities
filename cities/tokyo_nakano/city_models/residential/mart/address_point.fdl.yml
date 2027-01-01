@@ -1,0 +1,69 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: residential.address_point
+title:
+  ja: 建物と対応する住居番号点
+  en: Residence number points matched to buildings
+description:
+  ja: |-
+    中野区の住居番号点のうち、点に重なる建物の形状と住居番号・補助番号が、双方で一意に対応する点です。町丁目と街区の表示名は収録していません。
+  en: |-
+    The residence number points of Nakano Ward for which the building shape that overlaps the point and the residence number and auxiliary number correspond one-to-one in both directions. The display names of the town (chome) and the block are not included.
+sources:
+- residential_register
+columns:
+- name: town_code
+  title:
+    ja: 町丁目コード
+    en: Block area (chome) code
+  description:
+    ja: 住居表示台帳図で中野区が使う町丁目コードです。
+    en: Block area (chome) code used by Nakano City in the residential address register maps
+- name: source_block_number
+  title:
+    ja: 台帳の街区番号
+    en: Block number in the register
+  description:
+    ja: 住居表示台帳図で中野区が使う内部番号です。表示上の街区符号とは一致しない場合があります。
+    en: Internal number used by Nakano City in the residential address register maps. It may not match the displayed block code
+- name: residence_number
+  title:
+    ja: 住居番号
+    en: Residence number
+  description:
+    ja: 住居表示の「号」の番号です。
+    en: Number of the 号 (go) in the residential address indication
+- name: residence_suffix
+  title:
+    ja: 補助番号
+    en: Supplementary number
+  description:
+    ja: 同じ住居番号を区別するために中野区が付ける番号です。補助番号がない場合はNULLです。
+    en: Number assigned by Nakano City to distinguish identical residence numbers. NULL if there is no supplementary number
+- name: easting
+  title:
+    ja: 東向き座標
+    en: Easting
+  description:
+    ja: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+    en: Easting in JGD2011 Japan Plane Rectangular Coordinate System Zone IX (EPSG:6677). The unit is meters
+- name: northing
+  title:
+    ja: 北向き座標
+    en: Northing
+  description:
+    ja: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。
+    en: Northing in JGD2011 Japan Plane Rectangular Coordinate System Zone IX (EPSG:6677). The unit is meters
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: JGD2011（EPSG:6668）の経度です。
+    en: Longitude in JGD2011 (EPSG:6668)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: JGD2011（EPSG:6668）の緯度です。
+    en: Latitude in JGD2011 (EPSG:6668)

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "ishikawa_kahoku",
+  "title": {
+    "ja": "かほく市のオープンデータ",
+    "en": "Open data of Kahoku City, Ishikawa"
+  },
+  "description": {
+    "ja": "石川県かほく市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：かほく市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\nかほく市のAED設置箇所の出典は[石川中央都市圏オープンデータ](https://portal-data.city.kanazawa.ishikawa.jp/)です。Queria が加工しました。",
+    "en": "Open data published by Kahoku City, Ishikawa. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kahoku City, Ishikawa (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nAED locations in Kahoku are from the [Ishikawa Central Urban Area Open Data portal](https://portal-data.city.kanazawa.ishikawa.jp/). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "石川県",
+      "かほく市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Ishikawa Prefecture",
+      "Kahoku City, Ishikawa"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "172090"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "かほく市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b500-d6c7-787b-a165-0a962082f92c",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,113 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster_prevention.evacuation_bases
+title:
+  ja: 避難拠点
+  en: Evacuation bases
+description:
+  ja: |-
+    練馬区が公開する「避難拠点」です。区立小中学校に設置される避難拠点の名称・所在地・位置を持ちます。
+
+    - 所在地は「東京都練馬区」を含みません
+    - 災害対策基本法の指定緊急避難場所は、metro_tokyo.ods.evacuation_spaces にあります
+    - 地図に表示するときは、Queria が付与した geo_lat・geo_lon を使ってください
+  en: |-
+    The "Evacuation Bases" published by Nerima Ward. It has the name, address, and location of the evacuation bases set up in ward-run elementary and junior high schools.
+
+    - The address does not include "東京都練馬区" (Nerima Ward, Tokyo)
+    - The designated emergency evacuation sites under the Disaster Countermeasures Basic Act are in metro_tokyo.ods.evacuation_spaces
+    - To show them on a map, use geo_lat and geo_lon, which Queria added
+topics:
+  - 練馬区
+  - 東京都
+  - 防災
+  - 避難
+  - 学校
+  - GIS
+sources:
+  - hinankyoten
+columns:
+  - name: name
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 学校名の略称（「旭丘小」など）
+      en: Abbreviated school name (such as "旭丘小")
+  - name: address
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 原典の表記のまま。都道府県名と区名を含まない
+      en: As written in the source. Does not include the prefecture or ward name
+  - name: latitude
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 原典の値
+      en: Value from the source
+  - name: longitude
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 原典の値
+      en: Value from the source
+  - name: geo_latitude
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: 地図表示用の緯度（Queria が付与）。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude for map display (added by Queria). The source value or a value derived from the address. See geo_source for its origin
+  - name: geo_longitude
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_lat と対になる経度
+      en: Assigned by Queria. Longitude paired with geo_lat
+  - name: geo_source
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典のまま、source_swapped=緯度と経度を入れ替えた値、abr=住所から求めた値
+      en: source=as in the source, source_swapped=value with latitude and longitude swapped, abr=value derived from the address
+  - name: geo_level
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所からは residential_detail〜machiaza
+      en: Granularity of the coordinates. source for values from the source data, and residential_detail〜machiaza for values derived from addresses
+  - name: geometry
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: Queria が付与。geo_lat / geo_lon から作った POINT。座標が無い行は NULL
+      en: Added by Queria. POINT created from geo_lat / geo_lon. NULL for rows without coordinates
+  - name: extras
+    title:
+      ja: 追加列
+      en: Additional columns
+    description:
+      ja: 標準列にマッピングできなかった原典の列（JSON）
+      en: Source columns that could not be mapped to standard columns (JSON)
+  - name: source_title
+    title:
+      ja: 原典のデータセット名
+      en: Dataset name in the source
+  - name: source_url
+    title:
+      ja: 取得元URL
+      en: Source URL
+  - name: source_page
+    title:
+      ja: 公開ページ
+      en: Public page
+    description:
+      ja: 練馬区サイト上の、このデータの公開ページ
+      en: Public page of this data on the Nerima City website

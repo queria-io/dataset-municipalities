@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "hasami",
+  "title": {
+    "ja": "波佐見町のオープンデータ",
+    "en": "Open data of Hasami Town"
+  },
+  "description": {
+    "ja": "長崎県波佐見町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：波佐見町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Hasami Town, Nagasaki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Hasami Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "長崎県",
+      "波佐見町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Nagasaki Prefecture",
+      "Hasami Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "423238"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "波佐見町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4ec-9c6f-71e8-b212-5eb03b806125",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
