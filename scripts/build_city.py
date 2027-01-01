@@ -18,8 +18,9 @@ import re
 import subprocess
 import time
 import tempfile
+from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 
@@ -29,6 +30,7 @@ from dbt.cli.main import dbtRunner
 
 from municipalities import (
     catalog,
+    dms,
     file_dates,
     gsi_evacuation,
     hokkaido_hospital,
@@ -38,21 +40,28 @@ from municipalities import (
     judge,
     land_number_crosswalk,
     license_lookup,
+    monthly,
     national_keys,
     notices,
     observations,
     operation_changes,
     operation_signals,
+    owner_checks,
     ownership,
     rejected_sources,
     roadside_land_value,
     parcel,
+    polling_place,
+    prefecture_layouts,
     private_home,
+    private_owner,
     published,
     read,
     readability,
     registry,
+    tky2jgd,
     town_population,
+    versions,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -250,6 +259,35 @@ def filter_source_rows(rows: list[list[str]], rule: dict) -> list[list[str]]:
     return [rows[0], *selected]
 
 
+def combine_files(parts: list[tuple[str, judge.Result]]) -> judge.Result:
+    """One result for an item its publisher splits into several files. The same issue is counted once,
+    over all of them. A file without rows would silently drop part of the item, so it fails."""
+    if empty := [url for url, result in parts if not result.rows]:
+        raise ValueError(f"No standard rows in part of the item: {', '.join(empty)}")
+    counts = Counter()
+    for _, result in parts:
+        for issue in result.issues:
+            counts[replace(issue, count=0)] += issue.count
+    return judge.Result([replace(issue, count=count) for issue, count in counts.items()], parts[0][1].header,
+                        [row | {"_source_url": url} for url, result in parts for row in result.rows])
+
+
+def judge_rows(item: dict, aliases: dict[str, str], rows: list[list[str]], publisher: str,
+               modified: str, today: date, *, layout: str = "", **options) -> judge.Result:
+    """Judge a table as published. A reviewed layout supplies the corrected rows separately."""
+    result = judge.judge(item, item["columns"], aliases, rows, publisher, modified, today, **options)
+    if layout not in polling_place.LAYOUTS:
+        return result
+    arranged = judge.judge(item, item["columns"], aliases, polling_place.LAYOUTS[layout](rows),
+                           publisher, modified, today).rows
+    if not arranged:
+        raise ValueError(f"No standard rows after rearranging {layout}")
+    # Rows of another unit can differ only in the columns that the layout reads
+    issues = [i for i in result.issues if i.label != "duplicate_row"]
+    return judge.Result(issues + [judge.Issue("rearranged_layout", count=len(arranged), fixed=True)],
+                        result.header, [r | {"_fixes": [*r["_fixes"], "rearranged_layout"]} for r in arranged])
+
+
 def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | None = None,
                ) -> tuple[catalog.Source | None, judge.Result | None]:
     """The item's file and the result of judging it. files gets a table file read here, by item,
@@ -377,6 +415,8 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     gsi_source = gsi_evacuation.municipality_prefix(source.url)
     try:
         data = read.download(source.url, source.format)
+        if member := entry.get("archive_member"):
+            data = parcel.zip_member(data, member)
         if "care_addresses" in entry:
             table = hokkaido_tables.care_table(data, tuple(entry["care_addresses"]))
         elif source.format == "HTML":
@@ -387,7 +427,7 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
             table = read.read(data, source.format, sheet=sheet)
         else:
             table = read.read(data, source.format)
-        if "layout" in entry:
+        if "layout" in entry and entry["layout"] not in polling_place.LAYOUTS:
             table = read.Table(hokkaido_tables.select(table.rows, entry["layout"]), table.encoding)
     except Exception as e:  # a broken link or a file no reader understands is judged, not fatal
         if catalog.refuses(m.get("portal", ""), e):
@@ -395,7 +435,10 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
-        if (entry.keys() & {"row_filter", "delimiter", "care_addresses", "layout"}
+        if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months",
+                            "empty_row_metadata", "wrong_codes"}
+                or entry.get("prefecture_layout")
+                or (entry and isinstance(e, read.EmptyResponse))
                 or ((gsi_source or source.format == "HTML") and m["lg_code"] in listed)):
             raise  # A broken configured source must not replace the published data.
         log.warning("%s: %s not read (%s)", item["id"], source.url, e)
@@ -408,8 +451,9 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
     if gsi_source:
         # The GSI common ID identifies the facility. NO is just the row number.
         aliases = gsi_evacuation.ALIASES | aliases
-    header_at = judge.find_header(rows, item["columns"], aliases if item["id"] == "open_data_list" else None)
-    selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases, require_match=mismatched_file)
+    header_at = judge.find_header(rows, item["columns"], aliases, item=item)
+    selected = ownership.select_rows(m["lg_code"], rows, header_at, aliases | item.get("alternate_headers", {}),
+                                     require_match=mismatched_file)
     if selected is not rows:
         log.info("%s %s: selected %d of %d lines by publisher", m["lg_code"], item["id"], len(selected), len(rows))
         if not selected:
@@ -419,19 +463,89 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         # A preview or readability report on the entire regional file would
         # attribute other publishers' records to this municipality.
         files[item["id"]] = ReadFile(source.format, data, rows)
+    if pair := entry.get("coordinate_headers"):
+        if len(pair) != 2 or [aliases.get(h) for h in pair] != ["緯度", "経度"]:
+            raise ValueError("Expected explicit latitude and longitude aliases")
+        item = item | {"coordinate_headers": pair}
+    if summaries := entry.get("summary_rows"):
+        item = item | {"summary_rows": summaries}
     if entry.get("polling_coordinates"):
         item = item | {"polling_coordinates": True}
-    result = judge.judge(item, item["columns"], aliases, selected, m["lg_code"], source.modified, today,
-                         inspect_inventory=observations.record_file_list)
+    if entry.get("continued_names"):
+        item = item | {"continued_names": True}
+    item = item | {key: entry[key] for key in ("empty_row_metadata", "wrong_codes") if key in entry}
+    layout = entry.get("layout", "")
+    result = judge_rows(item, aliases, selected, m["lg_code"], source.modified, today, layout=layout,
+                        inspect_inventory=observations.record_file_list)
+
+    def rearranged(data, original, measured):
+        arranged = prefecture_layouts.arrange(m["lg_code"], item["id"], data, original)
+        fixed = judge_rows(item, aliases, arranged, m["lg_code"], source.modified, today)
+        if not fixed.rows:
+            raise ValueError("No rows after rearranging the prefecture file")
+        issues = measured.issues + [judge.Issue("rearranged_layout", count=len(fixed.rows), fixed=True)]
+        return judge.Result(issues, fixed.header,
+                            [r | {"_fixes": [*r["_fixes"], "rearranged_layout"]} for r in fixed.rows])
+
+    if entry.get("prefecture_layout"):
+        result = rearranged(data, selected, result)
+    if "previous_months" in entry:
+        if (entry.keys() & {"additional_urls", "row_filter", "layout", "delimiter", "sheet", "prefecture_layout"}
+                or source.format != "CSV"):
+            raise ValueError("Expected monthly CSV files with a common header")
+        parts = [(source.url, result)]
+        for url in monthly.previous_urls(entry):
+            if not ownership.matches_file(m["lg_code"], url):
+                raise ValueError("Unexpected publisher in monthly URL")
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            previous = read.read(data, source.format).rows
+            if not rows:
+                raise ValueError("Missing monthly header")
+            ignored = set(entry.get("monthly_extra_columns", []))
+            if ignored.intersection(rows[0]) or any(h in aliases or h in names for h in ignored):
+                raise ValueError("Monthly extra columns must be unmapped and absent from the latest file")
+            if (not previous or [h for h in previous[0] if h not in ignored] != rows[0] or header_at != 0):
+                raise ValueError(f"Unexpected monthly header: {url}")
+            selected = ownership.select_rows(m["lg_code"], previous, 0, aliases | item.get("alternate_headers", {}))
+            parts.append((url, judge.judge(item, item["columns"], aliases, selected, m["lg_code"], "", today)))
+        combined = combine_files(parts)
+        result = replace(combined, rows=monthly.distinct_rows(combined.rows, combined.header))
+    elif urls := entry.get("additional_urls"):
+        parts = [(source.url, result)]
+        for url in urls:
+            time.sleep(1)
+            observations.stage("download", url)
+            data = read.download(url, source.format)
+            observations.stage("normalize")
+            original = read.read(data, source.format).rows
+            part = judge_rows(item, aliases, original, m["lg_code"], source.modified, today, layout=layout)
+            if entry.get("prefecture_layout"):
+                part = rearranged(data, original, part)
+            parts.append((url, part))
+        result = combine_files(parts)
     if "row_filter" in entry and not result.rows:
         raise ValueError("No standard rows after filtering the shared file")
+    if "empty_row_metadata" in entry and not result.rows:
+        raise ValueError(f"No data rows in the configured file: {source.url}")
     if "delimiter" in entry and not result.rows:
         raise ValueError(f"No standard rows in the configured delimited file: {source.url}")
     if source.format == "HTML" and not result.rows:
         raise ValueError(f"No standard rows in the configured HTML table: {source.url}")
     if gsi_source and m["lg_code"] in listed and not result.rows:
         raise ValueError(f"No standard evacuation site rows in the configured GSI CSV: {source.url}")
+    # Derive identifiers from the source coordinates before changing their notation or datum.
     key_issues = national_keys.assign(item, m["lg_code"], result.rows)
+    in_degrees, issues = dms.convert_rows(result.rows, m["lg_code"])
+    result = judge.Result(result.issues + issues, result.header, in_degrees)
+    if parameters := entry.get("tky2jgd_parameters"):
+        converted, issues = tky2jgd.convert_rows(result.rows, (ROOT / "items" / parameters).read_bytes(),
+                                                 item["row_name"], entry.get("tky2jgd_unconverted", ()),
+                                                 entry.get("tky2jgd_only", ()), entry.get("tky2jgd_codes", ()),
+                                                 entry.get("tky2jgd_dms_only", False))
+        result = judge.Result(result.issues + issues, result.header, converted)
     return source, judge.Result(result.issues + key_issues, result.header, result.rows)
 
 
@@ -453,8 +567,15 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
                     text(x.not_run), text(x.forced_zero).lower()] for x in score.levels]
         rules += [[lg_code, item, urls[item], r.rule_id, text(r.level), text(r.run).lower(),
                    text(r.passed).lower(), r.severity, text(r.violations)] for r in score.rules]
+        owners = owner_checks.columns(file.rows) if item == private_owner.ITEM else None
+        by_sheet = {}
+        if owners is not None and file.format == "XLSX":
+            sheets = {v.sheet for v in score.violations if v.sheet and ("'" in v.description or '"' in v.description)}
+            by_sheet = owner_checks.sheet_columns(file.data, sheets)
         violations += [[lg_code, item, urls[item], v.rule_id, v.sheet, v.cell_range,
-                        private_home.hide_quoted(item, v.description)]
+                        owner_checks.hide_quoted(by_sheet.get(v.sheet, owners), v.cell_range, v.description)
+                        if owners is not None
+                        else private_home.hide_quoted(item, v.description)]
                        for v in score.violations]
     write_parquet("checks_readability", ["lg_code", "item", "url", "level", "score", "passed", "total",
                                          "not_run", "forced_zero"], levels)
@@ -467,10 +588,17 @@ def write_readability(lg_code: str, urls: dict[str, str], files: dict[str, ReadF
 def write_original_rows(lg_code: str, urls: dict[str, str], files: dict[str, ReadFile]) -> None:
     """checks.original_rows: the first rows of each table file as they were read, before the header
     was looked for or the columns were aligned, so that a reader can compare them with the aligned table.
-    A private home is left out."""
-    rows = [[lg_code, item, urls[item], text(n), private_home.hide_cells(item, cells)]
-            for item, file in files.items() if file.format in ORIGINAL_FORMATS
-            for n, cells in enumerate(file.rows[:ORIGINAL_ROWS], 1)]
+    Names in private homes and cultural property owner columns are left out."""
+    rows = []
+    for item, file in files.items():
+        if file.format not in ORIGINAL_FORMATS:
+            continue
+        preview = file.rows[:ORIGINAL_ROWS]
+        owners = owner_checks.columns(preview) if item == private_owner.ITEM else None
+        for n, cells in enumerate(preview, 1):
+            masked = (owner_checks.hide_cells(owners, n, cells) if owners is not None
+                      else private_home.hide_cells(item, cells))
+            rows.append([lg_code, item, urls[item], text(n), masked])
     write_parquet("checks_original_rows", ["lg_code", "item", "url", "row_number", "cells"], rows,
                   lists=("cells",))
 
@@ -545,21 +673,6 @@ def text(value) -> str | None:
     return None if value is None else str(value)
 
 
-def comparison_base(work: str) -> str | None:
-    """Read only the immutable apply base. Do not persist the working path or remote."""
-    try:
-        status = json.loads(subprocess.check_output(
-            ["fdl", "status", work, "--json"], timeout=15, stderr=subprocess.DEVNULL))
-    except (OSError, subprocess.SubprocessError, ValueError):
-        return None
-    if not isinstance(status, dict) or status.get("ref") != "refs/heads/apply":
-        return None
-    base = status.get("base")
-    if isinstance(base, str) and re.fullmatch("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", base):
-        return base
-    return None
-
-
 def check_disappeared(con, checks):
     """Use the last nonempty coverage, not a catalog miss on an unchecked item."""
     if not any(check.outcome in ("empty", "not_found") for check in checks.values()):
@@ -597,7 +710,7 @@ def audit_previous_ids(dataset: str, results: list, *, read_sources: bool = Fals
                   and ("ods_no" in item or item["id"] == "town_population")]
     if not candidates and not read_sources and not checks:
         return
-    base = comparison_base(work) if candidates and checks else None
+    base = versions.building() if candidates and checks else None
     metadata = ("ducklake:" + work).replace("'", "''")
     data_path = data_path.replace("'", "''")
     tables = tuple(dict.fromkeys(table for item, _, _ in candidates for table in id_history.table_names(item)))
@@ -747,9 +860,10 @@ def write_tables(m: dict, results: list) -> None:
         names = [c["name"] for c in item["columns"]]
         if "ods_no" in item:
             names.append("national_key")
+        hide = private_owner.hide if item["id"] == private_owner.ITEM else private_home.hide
         write_parquet(f"ods_{item['id']}", names + ["出典URL", "直した箇所"],
                       ([r[n] for n in names] + [r.get("_source_url", source.url), r["_fixes"]]
-                       for r in (private_home.hide(item["id"], r) for r in (result.rows if result else []))))
+                       for r in (hide(item["id"], r) for r in (result.rows if result else []))))
         log.info(json.dumps({"item": item["id"], "file": source and source.resource_name,
                              "issues": [i.label for i in found],
                              "rows": len(result.rows) if result else 0}, ensure_ascii=False))

@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: notices
+description:
+  ja: 公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページです（全国分は municipal_notices）。
+  en: The bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website (the nationwide data is in municipal_notices).
+hidden: true

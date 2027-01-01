@@ -39,7 +39,7 @@ def name_codes(name: str, prefecture: str = "") -> frozenset[str]:
 
 
 @functools.lru_cache(maxsize=4096)
-def _codes(value: str) -> frozenset[str]:
+def code_candidates(value: str) -> frozenset[str]:
     """Five digits can mean a missing check digit or a lost initial zero."""
     value = judge.normalize(value).removesuffix(".0")
     if not re.fullmatch("[0-9]{4,6}", value):
@@ -48,6 +48,17 @@ def _codes(value: str) -> frozenset[str]:
     if len(value) <= 5:
         candidates.add(judge.check_digit(value.zfill(5)))
     return frozenset(c for c in candidates if c in _index()[1])
+
+
+def ward_city(code: str) -> str:
+    """The designated city of a ward's code, "" for any other code.
+
+    Cities take the first code of a block from 100 on and their wards the following ones
+    (141003 横浜市, 141011 鶴見区). The registry has no wards. Tokyo's 23 are municipalities.
+    """
+    if not re.fullmatch("[0-9]{2}1[0-9]{3}", code) or code[:2] == "13" or code in _index()[1]:
+        return ""
+    return max((c for c in _index()[1] if c[:3] == code[:3] and c < code), default="")
 
 
 def _municipalities(codes: frozenset[str]) -> set[str]:
@@ -94,9 +105,15 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     for old, new in aliases.items():
         if judge.normalize(old) in fields:
             fields.setdefault(new, fields[judge.normalize(old)])
+    # A heading with other punctuation or form instructions counts only without an exact one.
+    variants = {judge.header_key(h): i for i, h in enumerate(rows[header_at])}
+    for old, new in aliases.items():
+        if judge.header_key(old) in variants:
+            variants.setdefault(judge.header_key(new), variants[judge.header_key(old)])
 
     def indices(*names):
-        return [fields[n] for n in names if n in fields]
+        found = [fields.get(n, variants.get(judge.header_key(n))) for n in names]
+        return [i for i in found if i is not None]
 
     publishers = indices("地方公共団体名", "情報の管理主体_地方公共団体名")
     identifiers = indices("全国地方公共団体コード", "情報の管理主体_全国地方公共団体コード",
@@ -119,9 +136,11 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
 
         # The publisher's own code settles the row, even when the name column holds a slip
         # or the place of the facility.
-        ids = without_sample(_codes(first(identifiers)))
+        ids = without_sample(code_candidates(first(identifiers)))
         if ids == {code}:
             return True
+        # Five digits that also spell another municipality's code prove neither of them
+        ambiguous = len(ids) > 1 and code in ids
         # Prefer the publisher's explicit name even if its published code needs
         # review. Legacy tables use 市区町村名 alongside the old code column.
         pref = first(prefectures)
@@ -132,11 +151,14 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
             return False
         if len(names) == 1:
             return True
-        if ids:
+        if ids and not ambiguous:
             return False
         if names:
             return None
-        places = _municipalities(name_codes(first(locations), pref) or _codes(first(location_ids)))
+        places = _municipalities(name_codes(first(locations), pref) or code_candidates(first(location_ids)))
+        if ambiguous:
+            # The place chooses between the candidates. A facility elsewhere may still be managed by either.
+            places = places & ids or {c for c in ids if pref and _index()[1][c] == judge.normalize(pref)}
         if places and code not in places:
             return False
         # A town name that other prefectures also have does not say whose row it is
@@ -145,6 +167,11 @@ def select_rows(code: str, rows: list[list[str]], header_at: int, aliases: dict[
     body = rows[header_at + 1:]
     choices = [belongs(row) for row in body]
     if False not in choices and not require_match:
+        return rows
+    # When a file names no publisher column and only locates facilities by address,
+    # an own-municipality list whose majority sits inside the city can still manage
+    # a few facilities outside (e.g. seaside special-needs schools).
+    if not (publishers or identifiers or legacy) and not require_match and choices.count(True) > choices.count(False):
         return rows
     # In a mixed table never fill in an unidentifiable row with the target code.
     kept = [row for row, ours in zip(body, choices, strict=True) if ours]

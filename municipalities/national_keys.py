@@ -129,7 +129,10 @@ def assign(item: dict, publisher: str, rows: list[dict]) -> list[Issue]:
     # them by their other fields, then by an accepted coordinate pair when
     # it is the only difference. Ordinals retain any indistinguishable rows.
     if any(count > 1 for count in key_counts.values()):
-        columns = [col["name"] for col in item["columns"] if col["name"] not in {"緯度", "経度"}]
+        excluded = {"緯度", "経度"}
+        if item["id"] == "cultural_property":
+            excluded.add("所有者等")
+        columns = [col["name"] for col in item["columns"] if col["name"] not in excluded]
         collisions = [
             (row, row["national_key"] + ":" + _digest(tuple(_value(row, col) for col in columns)))
             for row in rows if key_counts[row["national_key"]] > 1

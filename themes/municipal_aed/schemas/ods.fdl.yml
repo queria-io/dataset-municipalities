@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: ods
+title:
+  ja: 自治体標準オープンデータセット
+  en: Standard Open Dataset for Local Governments

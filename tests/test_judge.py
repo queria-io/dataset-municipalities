@@ -78,6 +78,40 @@ def test_drops_sample_rows_left_in_a_file():
     assert [r["名称"] for r in result.rows] == ["○○家住宅"]
 
 
+def test_drops_sample_rows_with_renketsu_column():
+    polling_columns = [
+        {"name": "全国地方公共団体コード", "requirement": "推奨", "format": "文字列"},
+        {"name": "名称", "requirement": "必須", "format": "文字列"},
+        {"name": "連結表記", "requirement": "必須", "format": "文字列"},
+    ]
+    rows = [
+        ["全国地方公共団体コード", "名称", "連結表記"],
+        ["011002", "○○投票所", "北海道札幌市厚別区青葉町一丁目○-○　○○ビル1階"],
+        ["032140", "大更コミュニティセンター", "岩手県八幡平市"],
+    ]
+    result = judge.judge(ITEM, polling_columns, {}, rows, "032140", "2026-11-01", TODAY)
+    assert labels(result) == ["example_row"]
+    assert [r["名称"] for r in result.rows] == ["大更コミュニティセンター"]
+
+
+def test_drops_template_description_rows():
+    sd_columns = [
+        {"name": "学校ID", "requirement": "必須", "format": "文字列"},
+        {"name": "学校所在地_市区町村名", "requirement": "必須", "format": "文字列"},
+        {"name": "学校所在地_全国地方公共団体コード", "requirement": "推奨", "format": "文字列"},
+        {"name": "学校名称", "requirement": "必須", "format": "文字列"},
+    ]
+    sd_item = {"row_name": "学校名称", "identifiers": ["情報の管理主体_全国地方公共団体コード"]}
+    rows = [
+        ["学校ID", "学校所在地_市区町村名", "学校所在地_全国地方公共団体コード", "学校名称"],
+        ["学校を一意に特定するためのID。", "学校所在地の市町村名。", "学校所在地の全国地方公共団体コード（6桁）を記載。", "学校の正式名称を記載。"],
+        ["ES005", "日立市", "082023", "仲町小学校"],
+    ]
+    result = judge.judge(sd_item, sd_columns, {}, rows, "082023", "2026-11-01", TODAY)
+    assert labels(result) == ["example_row"]
+    assert [r["学校名称"] for r in result.rows] == ["仲町小学校"]
+
+
 def test_only_code_issues_make_stage_2():
     rows = [
         ["全国地方公共団体コード", "名称", "所在地_連結表記", "緯度", "経度"],
@@ -94,6 +128,26 @@ def test_stale_does_not_lower_the_stage():
     result = run(rows, modified="2024-01-01")
     assert labels(result) == ["stale"]
     assert judge.stage(True, result.issues, LABELS) == 3
+
+
+def test_a_further_venue_takes_the_name_of_the_event_above_it():
+    item = {"row_name": "名称", "identifiers": []}
+    rows = [
+        ["名称", "所在地_連結表記", "収容人数"],
+        ["催し", "○○市中央1", "10"],
+        ["", "○○市中央2", ""],
+        ["", "", ""],
+        ["別の催し", "○○市中央3", "30"],
+    ]
+    args = COLUMNS, {}, rows, "252018", "", TODAY
+
+    result = judge.judge(item | {"continued_names": True}, *args)
+
+    assert [r["名称"] for r in result.rows] == ["催し", "催し", "別の催し"]
+    assert [r["収容人数"] for r in result.rows] == ["10", "", "30"]
+    assert [r["_fixes"] for r in result.rows] == [[], ["continued_row"], []]
+    assert [i.count for i in result.issues if i.label == "continued_row"] == [1]
+    assert [r["名称"] for r in judge.judge(item, *args).rows] == ["催し", "", "別の催し"]
 
 
 def test_another_layout_gets_one_label_and_no_rows():
@@ -275,3 +329,136 @@ def test_capacity_column_ignores_totals_examples_and_empty_facility_rows():
         result = judge.judge(item, item["columns"], item["aliases"], rows, "", "", TODAY)
         assert [r["想定収容人数"] for r in result.rows] == ["395", "319"]
         assert any(i.column == "想定収容人数" and i.original == "収容人数" for i in result.issues)
+
+
+def test_komae_event_skips_only_rows_without_any_event_information(monkeypatch):
+    from scripts import build_city
+
+    item = next(item for item in build_city.load_items() if item["id"] == "event")
+    csv_text = (
+        "都道府県コード又は市区町村コード,NO,都道府県名,市区町村名,イベント名,"
+        "開始日,終了日,開始時間,終了時間,場所名称,住所,補足情報\n"
+        "132195,41,東京都,狛江市,催し,2026-01-05,2026-01-05,10:00,11:00,公民館,○○市中央,\n"
+        "132195,42,東京都,狛江市,　,,,,,,,\n"
+        "132195,43,東京都,狛江市,,,,,,,,記録がある行\n"
+    )
+    monkeypatch.setattr(build_city.read, "download", lambda *args: csv_text.encode())
+    monkeypatch.setattr(build_city.file_dates, "enrich", lambda code, source: source)
+
+    _, result = build_city.judge_item({"lg_code": "132195"}, item, TODAY)
+
+    assert [row["イベント名"] for row in result.rows] == ["催し", ""]
+    assert [issue.count for issue in result.issues if issue.label == "metadata_only_row"] == [1]
+
+
+def test_fixes_mismatched_other_city_code_when_publisher_name_matches():
+    columns = COLUMNS + [
+        {"name": "地方公共団体名", "requirement": "任意", "format": "文字列"},
+        {"name": "所在地_全国地方公共団体コード", "requirement": "推奨", "format": "文字列"},
+        {"name": "所在地_都道府県", "requirement": "推奨", "format": "文字列"},
+    ]
+    rows = [
+        ["全国地方公共団体コード", "地方公共団体名", "名称", "所在地_全国地方公共団体コード", "所在地_都道府県", "所在地_連結表記", "緯度", "経度"],
+        ["442011", "大分県大分市", "施設A", "442011", "大分県", "大分県大分市1", "33.2", "131.6"],
+        ["442020", "大分県大分市", "施設B", "442020", "大分県", "大分県別府市1", "33.2", "131.6"],
+        ["442020", "大分県別府市", "施設C", "442020", "大分県", "大分県別府市2", "33.2", "131.6"],
+    ]
+    result = judge.judge(ITEM, columns, {}, rows, "442011", "2026-11-01", TODAY)
+    assert [r["全国地方公共団体コード"] for r in result.rows] == ["442011", "442011", "442020"]
+    assert [r["所在地_全国地方公共団体コード"] for r in result.rows] == ["442011", "442020", "442020"]
+    assert result.rows[1]["_fixes"] == ["invalid_lg_code"]
+    assert result.rows[2]["_fixes"] == []
+    assert [(i.label, i.column, i.count, i.fixed) for i in result.issues] == [
+        ("invalid_lg_code", "全国地方公共団体コード", 1, True),
+    ]
+    assert judge.stage(True, result.issues, LABELS | {"invalid_lg_code": {"requirement": "共通コード"}}) == 2
+
+
+def test_legacy_municipality_name_fixes_dragged_code_only_in_legacy_format():
+    columns = COLUMNS + [
+        {"name": "地方公共団体名", "requirement": "任意", "format": "文字列"},
+        {"name": "所在地_都道府県", "requirement": "推奨", "format": "文字列"},
+        {"name": "所在地_市区町村", "requirement": "推奨", "format": "文字列"},
+    ]
+    aliases = {"都道府県コード又は市区町村コード": "全国地方公共団体コード", "都道府県名": "所在地_都道府県", "市区町村名": "所在地_市区町村"}
+    legacy_rows = [
+        ["都道府県コード又は市区町村コード", "都道府県名", "市区町村名", "名称", "所在地_連結表記"],
+        ["222119", "静岡県", "富士市", "東小学校", "静岡県富士市1"],
+    ]
+    legacy_res = judge.judge(ITEM, columns, aliases, legacy_rows, "222101", "2026-11-01", TODAY)
+    assert legacy_res.rows[0]["全国地方公共団体コード"] == "222101"
+    assert legacy_res.rows[0]["_fixes"] == ["invalid_lg_code"]
+
+    modern_rows = [
+        ["全国地方公共団体コード", "所在地_都道府県", "所在地_市区町村", "名称", "所在地_連結表記"],
+        ["222119", "静岡県", "富士市", "東小学校", "静岡県富士市1"],
+    ]
+    modern_res = judge.judge(ITEM, columns, aliases, modern_rows, "222101", "2026-11-01", TODAY)
+    assert modern_res.rows[0]["全国地方公共団体コード"] == "222119"
+
+
+def test_prefecture_publisher_and_ambiguous_name_are_not_rewritten():
+    columns = COLUMNS + [
+        {"name": "地方公共団体名", "requirement": "任意", "format": "文字列"},
+        {"name": "所在地_都道府県", "requirement": "推奨", "format": "文字列"},
+    ]
+    rows = [
+        ["全国地方公共団体コード", "地方公共団体名", "名称", "所在地_都道府県", "所在地_連結表記"],
+        ["132063", "府中市", "施設A", "", "○○市1"],
+    ]
+    # Ambiguous without prefecture; disambiguated when prefecture is given.
+    assert judge.judge(ITEM, columns, {}, rows, "132063", "2026-11-01", TODAY).rows[0]["全国地方公共団体コード"] == "132063"
+    rows[1][0] = "342084"
+    assert judge.judge(ITEM, columns, {}, rows, "132063", "2026-11-01", TODAY).rows[0]["全国地方公共団体コード"] == "342084"
+    rows[1][3] = "東京都"
+    assert judge.judge(ITEM, columns, {}, rows, "132063", "2026-11-01", TODAY).rows[0]["全国地方公共団体コード"] == "132063"
+    # Prefecture publisher must never overwrite municipal codes.
+    pref_rows = [
+        ["全国地方公共団体コード", "地方公共団体名", "名称", "所在地_連結表記"],
+        ["131016", "東京都", "施設B", "東京都千代田区1"],
+    ]
+    assert judge.judge(ITEM, columns, {}, pref_rows, "130001", "2026-11-01", TODAY).rows[0]["全国地方公共団体コード"] == "131016"
+
+
+def test_drops_version_rows_without_location():
+    rows = [
+        ["投票区名", "名称", "連結表記", "緯度", "経度"],
+        ["第1投票所", "虎ノ門いきいきプラザ", "○○市中央1-2-3", "35.667896", "139.748736"],
+        ["第2投票所", "Ver202505", "○○市中央1-2-4", "35.66", "139.74"],
+        ["投票所一覧", "Ver202505", "", "", ""],
+        ["", "バージョン2", "", "", ""],
+    ]
+    cols = [
+        {"name": "投票区名", "requirement": "推奨", "format": "文字列"},
+        {"name": "名称", "requirement": "必須", "format": "文字列"},
+        {"name": "連結表記", "requirement": "必須", "format": "文字列"},
+        {"name": "緯度", "requirement": "推奨", "format": "文字列"},
+        {"name": "経度", "requirement": "推奨", "format": "文字列"},
+    ]
+    result = judge.judge({"row_name": "名称", "identifiers": ["緯度", "経度"]}, cols, {}, rows, "131032", "", TODAY)
+    assert [r["名称"] for r in result.rows] == ["虎ノ門いきいきプラザ", "Ver202505"]
+    assert judge.Issue("version_row", column="名称", count=2, fixed=True) in result.issues
+
+
+def test_keeps_codes_of_the_publishers_wards_and_of_associations():
+    columns = COLUMNS + [{"name": "地方公共団体名", "requirement": "任意", "format": "文字列"}]
+    rows = [
+        ["全国地方公共団体コード", "地方公共団体名", "名称", "所在地_連結表記"],
+        ["141011", "横浜市", "区の施設", "○○市中央1-2-3"],
+        ["141313", "横浜市", "川崎市の区のコードの施設", "○○市中央1-2-4"],
+        ["148016", "横浜市", "組合の施設", "○○市中央1-2-5"],
+        ["１４１００３", "横浜市", "全角の施設", "○○市中央1-2-6"],
+    ]
+    rows[3][0] = judge.check_digit("14801")
+    result = judge.judge(ITEM, columns, {}, rows, "141003", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in result.rows] == ["141011", "141003", rows[3][0], "141003"]
+    assert [r["_fixes"] for r in result.rows] == [[], ["invalid_lg_code"], [], ["invalid_lg_code"]]
+
+
+def test_reviewed_wrong_codes_are_replaced_without_a_name_column():
+    rows = [["全国地方公共団体コード", "名称", "所在地_連結表記"], ["116734", "施設A", "○○市中央1-2-3"]]
+    plain = judge.judge(ITEM, COLUMNS, {}, rows, "112259", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in plain.rows] == ["116734"]
+    result = judge.judge(ITEM | {"wrong_codes": ["116734"]}, COLUMNS, {}, rows, "112259", "", TODAY)
+    assert [r["全国地方公共団体コード"] for r in result.rows] == ["112259"]
+    assert judge.Issue("invalid_lg_code", column="全国地方公共団体コード", count=1, fixed=True) in result.issues

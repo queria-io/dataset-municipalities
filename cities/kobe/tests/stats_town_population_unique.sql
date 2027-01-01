@@ -6,14 +6,14 @@
    妙法寺字兀山・妙法寺字円満林（須磨区）、山田町下谷上字二ツ樋・山田町下谷上字梅木谷・山田町原野字樋詰（北区） #}
 
 select 'row_order' as key, as_of_date, row_order::varchar as value, count(*) as n
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 group by as_of_date, row_order
 having count(*) > 1
 
 union all
 
 select 'name', as_of_date, city_code || row_type || coalesce(street_address, ''), count(*)
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 where not (
     (city_code = '28107' and street_address in ('妙法寺字兀山', '妙法寺字円満林'))
     or (city_code = '28109' and street_address in ('山田町下谷上字二ツ樋', '山田町下谷上字梅木谷', '山田町原野字樋詰'))
@@ -25,7 +25,7 @@ union all
 
 {# 同名の字 5 つが、全時点で 2 行（妙法寺字円満林は 2025年12月31日から 3 行）であること。ある時点で 0 行でも検出する。 #}
 select 'name (known)', d.as_of_date, k.city_code || k.street_address, count(t.row_order)
-from (select distinct as_of_date from {{ ref('town_population') }}) as d
+from (select distinct as_of_date from {{ ref('stats_town_population') }}) as d
 cross join (
     values
         ('28107', '妙法寺字兀山'),
@@ -34,7 +34,7 @@ cross join (
         ('28109', '山田町下谷上字梅木谷'),
         ('28109', '山田町原野字樋詰')
 ) as k(city_code, street_address)
-left join {{ ref('town_population') }} as t
+left join {{ ref('stats_town_population') }} as t
     on t.as_of_date = d.as_of_date and t.city_code = k.city_code and t.street_address = k.street_address
 group by d.as_of_date, k.city_code, k.street_address
 having count(t.row_order) != case

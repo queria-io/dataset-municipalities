@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 from time import time
@@ -14,15 +13,8 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from municipalities import versions  # noqa: E402
 from scripts import build_city, build_theme, prepare_city  # noqa: E402
-
-
-def apply_head(dataset: str) -> str:
-    store = build_theme.open_store(f"{build_theme.PUBLIC_DATASETS}/{dataset}/")
-    head = build_theme.repo.head(store, "refs/heads/apply")
-    if not head:
-        raise ValueError("no apply parent")
-    return head.id
 
 
 def sha256(file: Path) -> str:
@@ -62,9 +54,9 @@ def inventory(directory: Path, dataset: str, expected_rows: int) -> dict:
     return files
 
 
-def save(output: Path, path: str, parent: str, apply: str, started: int, count: int) -> None:
+def save(output: Path, path: str, parent: str, started: int, count: int) -> None:
     files = inventory(build_city.BUILD, Path(path).name, count)
-    manifest = dict(path=path, parent=parent, apply=apply, started=started, rows=count,
+    manifest = dict(path=path, parent=parent, started=started, rows=count,
                     sha=os.environ["GITHUB_SHA"], run=int(os.environ["GITHUB_RUN_ID"]), files=files)
     with ZipFile(output, "x") as archive:
         archive.writestr("manifest.json", json.dumps(manifest))
@@ -81,8 +73,8 @@ def validate(directory: Path, path: str, sha: str, run: int) -> dict:
     dataset = Path(path).name
     if inventory(directory, dataset, info["rows"]) != info["files"]:
         raise ValueError("table mismatch")
-    if not info["parent"] or apply_head(dataset) != info["apply"]:
-        raise ValueError("apply moved")
+    if not info["parent"]:
+        raise ValueError("no parent version")
     build_theme.public_source(dataset, info["parent"])
     return info
 
@@ -99,13 +91,12 @@ def restore(directory: Path, path: str, sha: str, run: int) -> dict:
 
 
 def build(directory: Path, sha: str, run: int) -> None:
-    """Called by build-fdl.sh after cloning apply. Never go through main.py or collect()."""
+    """Called by build-fdl.sh after it makes the working catalog. Never go through main.py or collect()."""
     path = Path.cwd().relative_to(ROOT).as_posix()
     dataset = Path(path).name
     info = validate(directory, path, sha, run)
-    status = json.loads(subprocess.check_output(["fdl", "status", os.environ["FDL_WORKING"], "--json"]))
-    if (status["base"], status["ref"], status["remote"].rstrip("/")) != (
-        info["apply"], "refs/heads/apply", f"{build_theme.PUBLIC_DATASETS}/{dataset}"
+    if (versions.building(), os.environ["FDL_REMOTE"].rstrip("/")) != (
+        info["parent"], f"{build_theme.PUBLIC_DATASETS}/{dataset}"
     ):
         raise ValueError("wrong working catalog")
     # Keep the same ID comparison against the actual working catalog as a fresh build.
@@ -125,8 +116,6 @@ def build(directory: Path, sha: str, run: int) -> None:
     finally:
         build_city.BUILD.unlink()
     build_theme.public_source(dataset, info["parent"])
-    if apply_head(dataset) != info["apply"]:
-        raise ValueError("apply moved during build")
 
 
 if __name__ == "__main__":

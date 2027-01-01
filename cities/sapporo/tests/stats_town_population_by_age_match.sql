@@ -4,7 +4,7 @@
 
 select a.as_of_date, a.city_code, a.street_address, a.population_total as by_age, t.population_total as by_town
 from {{ ref('town_population_by_age') }} as a
-left join {{ ref('town_population') }} as t
+left join {{ ref('stats_town_population') }} as t
     on t.as_of_date = a.as_of_date and t.city_code = a.city_code and t.street_address = a.street_address
     and t.row_type = '町丁目'
 where a.row_type = '町丁目' and a.age_group = '総数'

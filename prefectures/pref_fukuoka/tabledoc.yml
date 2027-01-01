@@ -7,9 +7,13 @@ description:
   ja: |-
     福岡県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    病院名簿は2015年4月1日時点の資料です。
+
     出典：福岡県（各ファイルの URL は checks.source にあります）。Queria が加工したものです。
   en: |-
     Open data published by Fukuoka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The hospital directory is dated April 1, 2015.
 
     Source: Fukuoka Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:

@@ -11,6 +11,8 @@ description:
 
     地番参考図は、福岡市の「地番現況図（字図）」（2026年1月1日時点）を加工し、区名と町丁目名を結合して町字を表示しています。 福岡市が公開する各区のファイルを、クリエイティブ・コモンズ 表示 2.1 日本の条件で利用しています。 地番参考図の配布案内は checks.source に、区別ZIPのURLは ods.chiban の出典URLにあります。 https://www.city.fukuoka.lg.jp/zaisei/shisanzei/life/tibangennkyouzuwebmapkoukai.html
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：福岡市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Fukuoka City, Fukuoka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
@@ -18,6 +20,8 @@ description:
     The stats schema has the number of households and the population by sex of each official town (chome and aza) from the resident register of Japanese nationals, as of the end of September in 1996–2000, the end of every month from April 2001 to December 2023, and the end of September from 2024, and the population by five-year age group as of the end of September from 1996. The source is the open data of Fukuoka City (BODIK, Creative Commons Attribution).
 
     The parcel number reference map is based on Fukuoka City's "Parcel Status Map (Aza Map)" (as of January 1, 2026). The ward name and the town or block name are joined to show the town or block. The files of each ward published by Fukuoka City are used under the terms of Creative Commons Attribution 2.1 Japan. The distribution notice for the parcel number reference map is in checks.source, and the URLs of the ZIP files by ward are in the source URL of ods.chiban. https://www.city.fukuoka.lg.jp/zaisei/shisanzei/life/tibangennkyouzuwebmapkoukai.html
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Fukuoka City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:

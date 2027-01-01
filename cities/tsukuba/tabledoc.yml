@@ -9,11 +9,15 @@ description:
 
     city スキーマに、市の HP から取った人口（地区・性別・年齢階級別）と施設の一覧（英語の列名）、オープンデータの一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）を持ちます。ckan・ckan_ods スキーマは、つくば市オープンデータカタログ（CKAN）から取ったテーブルのアーカイブです。ods スキーマには、上の項目のほかに駅前広場駐車場の一覧（parkings）も持ちます。出典はつくば市公式ウェブサイトのオープンデータとつくば市オープンデータカタログ（つくば市、CC BY 4.0）です。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：つくば市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Tsukuba City, Ibaraki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The city schema has the population by district, sex and age group and the lists of facilities taken from the city website (with English column names), every page of the open data list (open_data_pages), every file on those pages (open_data_files), and the files retrieved (source_files). The ckan and ckan_ods schemas are an archive of the tables taken from the Tsukuba City open data catalog (CKAN). Besides the items above, the ods schema also has the list of station plaza parking lots (parkings). The source is the open data on the Tsukuba City official website and the Tsukuba City open data catalog (Tsukuba City, CC BY 4.0).
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Tsukuba City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:

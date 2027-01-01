@@ -1,13 +1,16 @@
-# 練馬区だけのテーブル（city_models の population・disaster_prevention・meta）の説明。scripts/generate.py が tabledoc.yml に足す
+# 練馬区だけのテーブル（city_models の population・disaster_prevention・procurement・meta）の説明。scripts/generate.py が tabledoc.yml に足す
 description: |-
-  population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、disaster_prevention スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を持ちます。出典は練馬区オープンデータサイト（CC BY 4.0）です。
+  population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、disaster_prevention スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を、procurement スキーマに随意契約の締結状況と工事・物品の発注予定を持ちます。出典は練馬区オープンデータサイトと東京都オープンデータカタログ（CC BY 4.0）です。
 image: cover.png
-topics: [人口, 世帯, 町丁目, 防災, 避難, GIS]
+topics: [人口, 世帯, 町丁目, 防災, 避難, GIS, 調達, 随意契約, 発注予定]
 synonyms: [練馬区, ねりま, 練馬区オープンデータ, 住民基本台帳人口, 避難拠点, 防災井戸]
 sources:
   - id: opendatasite
     title: 練馬区オープンデータサイト
     url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/index.html
+  - id: t131202d0000000114
+    title: 調達情報（練馬区）
+    url: https://catalog.data.metro.tokyo.lg.jp/dataset/t131202d0000000114
   - id: riyoukiyaku
     title: 練馬区オープンデータ利用規約
     url: https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/index.files/riyoukiyaku.pdf
@@ -35,9 +38,13 @@ schemas:
     title:
       ja: 防災設備
       en: Disaster prevention facilities
+  - name: procurement
+    title:
+      ja: 調達情報
+      en: Procurement
   - name: meta
     title:
       ja: 取り込み記録
       en: Import log
 description_en: >-
-  The population schema has the monthly numbers of households and population from the resident register (summary table, by town and block, and by age, from April 2016), and the disaster_prevention schema has the lists of evacuation bases, homecoming support stations, emergency water supply stations, and disaster wells. The source is the Nerima Ward Open Data Site (CC BY 4.0).
+  The population schema has the monthly numbers of households and population from the resident register (summary table, by town and block, and by age, from April 2016), and the disaster_prevention schema has the lists of evacuation bases, homecoming support stations, emergency water supply stations, and disaster wells, and the procurement schema has the negotiated contracts and the planned orders for works and goods. The sources are the Nerima Ward Open Data Site and the Tokyo Open Data Catalog (CC BY 4.0).

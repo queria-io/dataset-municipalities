@@ -9,11 +9,15 @@ description:
 
     stats スキーマに、町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は福井市オープンデータパークの「町丁別 人口・世帯数」「全域・地区別 人口・世帯数」「町丁別 年齢別人口」で、クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：福井市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Fukui City, Fukui Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The stats schema has the number of households and the population by sex by town, and the population by town and 5-year age group, at the point nearest to January 1 of each year and at the latest point. The sources are "Population and Households by Town", "Population and Households of the City and by District" and "Population by Town and Age" of the Fukui City Open Data Park, used under the Creative Commons Attribution 2.1 Japan license (CC BY 2.1 JP) and processed by Queria.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Fukui City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:

@@ -9,6 +9,8 @@ description:
 
     stats スキーマに、町丁・大字別の世帯数と男女別人口、町丁・大字別の 5 歳階級別の年齢別人口を、各年の 3 月末の時点で持ちます。2023 年より前の時点は、3 月 31 日現在か 4 月 1 日現在かを確認できていません。出典は福山市オープンデータの「町別人口」で、クリエイティブ・コモンズ 表示（CC BY、版の記載なし）に従い、Queria が加工して作成しました。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     「固定資産税路線価」も収録します。元のファイルと利用条件は各行に記録します。
 
     出典：福山市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
@@ -20,6 +22,8 @@ description:
     Open data published by Fukuyama City, Hiroshima Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The stats schema has the number of households and the population by sex by town (cho, chome and oaza), and the population by town and five-year age group, at the end of March of each year. For points before 2023, it is not confirmed whether the values are as of March 31 or April 1. The source is "Population by Town" of the Fukuyama City open data, used under Creative Commons Attribution (CC BY, no version stated) and processed by Queria.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     The dataset also includes Fixed Asset Tax Roadside Land Values. Each row records its source file and license.
 

@@ -17,7 +17,7 @@ from (
 ) as a
 full outer join (
     select as_of_date, city_code, row_type, street_address, population_total
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where not (row_type = '区' and as_of_date in (date '1989-09-30', date '1990-09-30'))
 ) as t
     on t.as_of_date = a.as_of_date

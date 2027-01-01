@@ -1,0 +1,37 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "municipal_public_wireless_lan",
+  "title": {
+    "ja": "公衆無線LANアクセスポイント一覧（全国の自治体）",
+    "en": "Public Wireless LAN Access Point List (all municipalities)"
+  },
+  "description": {
+    "ja": "各自治体が公開した「公衆無線LANアクセスポイント一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一し、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\nどの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。\n\nこのデータベースは以下の著作物を改変して利用しています。[県内公共施設での公衆無線LANサービス提供状況](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html)、新潟県、[クリエイティブ・コモンズ・ライセンス 表示 4.0国際](https://creativecommons.org/licenses/by/4.0/deed.ja)。Queriaが阿賀町の行を抽出し、列名を統一しました。",
+    "en": "A dataset that combines the \"Public Wireless LAN Access Point List\" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's \"Standard Open Dataset for Local Governments\", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).\n\nWhich municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.\n\nSource: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.\n\nQueria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "公衆無線LANアクセスポイント一覧"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Public Wireless LAN Access Point List"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "JP"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b541-9e4e-70ab-b6d5-d5dc85b8915b",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

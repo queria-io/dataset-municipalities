@@ -16,7 +16,7 @@ with by_ward as (
         sum(population_male) filter (where row_type = '町丁') as town_male,
         sum(population_female) filter (where row_type = '区') as ward_female,
         sum(population_female) filter (where row_type = '町丁') as town_female
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     group by as_of_date, city_code
 )
 

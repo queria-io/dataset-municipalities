@@ -7,10 +7,14 @@ Run it after changing municipalities.csv, names.csv or items/. It writes
   cities/<dataset>/  each municipality's dbt project, profile and description
   prefectures/<dataset>/  the same for each prefecture
   themes/<dataset>/  each item's dataset of every municipality's rows
+  descriptions/      the descriptions of models/ for the datasets published as FDL v2 only
+A dataset with a datapackage.json is published as FDL v2 only, and is described there and in *.fdl.yml.
+The others are described in tabledoc.yml and *.tabledoc.yml.
 The files it writes are committed; edit this script, not them.
 """
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -44,6 +48,55 @@ def dump(doc: dict) -> str:
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
+
+
+def is_v2(base: Path) -> bool:
+    return (base / "datapackage.json").exists()
+
+
+def fdl_doc(doc: dict) -> dict:
+    """A description for tabledoc in the words of FDL v2: the kinds of codes have the country, and a period without an end no `end`."""
+    doc = {k: v for k, v in doc.items() if k != "$schema"}
+    if "columns" in doc:
+        doc["columns"] = [c | ({"entity": f"jp.{c['entity']}"} if "entity" in c else {}) for c in doc["columns"]]
+    if "temporal_coverage" in doc:
+        doc["temporal_coverage"] = {k: v for k, v in doc["temporal_coverage"].items() if v is not None}
+    return doc
+
+
+def fdl_file(kind: str, name: str, doc: dict) -> str:
+    return dump({"$schema": f"https://fdl.queria.io/schemas/{kind}/v1.json", kind: name} | fdl_doc(doc))
+
+
+def describe(base: Path, doc: dict) -> None:
+    """Write the description of a dataset."""
+    if not is_v2(base):
+        write(base / "tabledoc.yml", dump(doc))
+        return
+    # The ID stays the same for as long as the dataset exists
+    held = json.loads((base / "datapackage.json").read_text())["fdl:id"]
+    package = {"$schema": "https://fdl.queria.io/schemas/dataset/v1.json"} | fdl_doc(doc) | {
+        "repository": "https://github.com/queria-io/dataset-municipalities", "fdl:id": held, "fdl:dbt": {"manifest": "target/manifest.json", "sql": True}}
+    for schema in package.pop("schemas", []):
+        name = schema["name"]
+        write(base / f"schemas/{name}.fdl.yml", fdl_file("schema", name, {k: v for k, v in schema.items() if k != "name"}))
+    write(base / "datapackage.json", json.dumps(package, ensure_ascii=False, indent=2) + "\n")
+
+
+def describe_table(base: Path, folder: str, table: str, doc: dict) -> None:
+    """Write the description of a table of the ods schema of one dataset."""
+    if is_v2(base):
+        write(base / f"{folder}/{table}.fdl.yml", fdl_file("table", f"ods.{table}", doc))
+    else:
+        write(base / f"{folder}/{table}.tabledoc.yml", dump(doc))
+
+
+def shared_descriptions() -> None:
+    """descriptions/: the tables of models/ for FDL v2. dbt reads every yml file in models/, so they are not there."""
+    for path in sorted((ROOT / "models").glob("*/mart/*.tabledoc.yml")):
+        schema, table = path.parent.parent.name, path.name.removesuffix(".tabledoc.yml")
+        write(ROOT / f"descriptions/{schema}/{table}.fdl.yml",
+              fdl_file("table", f"{schema}.{table}", yaml.safe_load(path.read_text())))
 
 
 def items() -> list[dict]:
@@ -167,7 +220,7 @@ def item_models(item: dict) -> None:
         for m in registry.targets():
             if registry.applies(item, m["lg_code"]):
                 city_dir = ROOT / registry.directory(m) / m["dataset"]
-                write(city_dir / f"ods/{registry.table(item)}.tabledoc.yml", dump(doc))
+                describe_table(city_dir, "ods", registry.table(item), doc)
     else:
         write(base / f"mart/{registry.table(item)}.tabledoc.yml", dump(doc))
     if item.get("city_only"):
@@ -200,7 +253,7 @@ def theme(item: dict, table_doc: dict) -> None:
           f"select * from read_parquet('build/{i}.parquet')\n")
     write(models / f"stg/stg_{i}.sql", HEADER + f"select * from {{{{ ref('raw_{i}') }}}}\n")
     write(models / f"mart/{registry.table(item)}.sql", HEADER + f"select * from {{{{ ref('stg_{i}') }}}}\n")
-    write(models / f"mart/{registry.table(item)}.tabledoc.yml", dump(table_doc))
+    describe_table(base, "models/ods/mart", registry.table(item), table_doc)
     doc = {
         "$schema": "https://tabledoc.queria.io/schemas/dataset/v1.json",
         "name": name,
@@ -250,7 +303,7 @@ def theme(item: dict, table_doc: dict) -> None:
         for page, attribution in attributions.items():
             doc["description"]["ja"] += "\n\n" + attribution.strip()
             doc["description"]["en"] += "\n\n" + attributions_en[page].strip()
-    write(base / "tabledoc.yml", dump(doc))
+    describe(base, doc)
     write(base / "main.py", f'''"""{item['name']}の全国のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
 import runpy
@@ -325,7 +378,7 @@ models:
             META_TYPE: "'sqlite'"
             DATA_INLINING_ROW_LIMIT: 0
 """)
-    write(base / ".dbtignore", "*.tabledoc.yml\n")
+    write(base / ".dbtignore", "*.tabledoc.yml\n" + ("*.fdl.yml\n" if is_v2(base) else ""))
 
 
 PREFECTURES_EN = {
@@ -462,7 +515,7 @@ def city(m: dict, all_items: list[dict]) -> None:
     for name_to_hide in ("checks", "notices"):
         schemas.setdefault(name_to_hide, {"name": name_to_hide, "description": hidden[name_to_hide]})["hidden"] = True
     doc["schemas"] = list(schemas.values())
-    write(base / "tabledoc.yml", dump(doc))
+    describe(base, doc)
     fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
     write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 
@@ -475,6 +528,8 @@ sys.path.insert(0, "../..")
     link = base / "models"
     if not link.exists():
         link.symlink_to("../../models")
+    if is_v2(base) and not (base / "descriptions").exists():
+        (base / "descriptions").symlink_to("../../descriptions")
 
 
 def main() -> None:
@@ -483,6 +538,7 @@ def main() -> None:
         item_models(item)
         if item.get("ods_no"):
             write(ROOT / f"shacl/{item['id']}.shacl.ttl", shacl.shapes(item, item["columns"]))
+    shared_descriptions()
     catalog_items = [i for i in all_items if "city_codes" not in i]
     for m in registry.targets():
         city(m, catalog_items)

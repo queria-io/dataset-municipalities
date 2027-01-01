@@ -15,6 +15,9 @@ def test_a_city_of_a_catalog_that_refuses_hosted_runners_is_left_out_of_the_grou
     grouped = {c for g in _groups(out) for c in g.split()}
     assert "cities/abiko" not in grouped and "cities/abiko" in out["local"].split()
     assert "cities/abashiri" in grouped
+    # A site+ portal covers the files registered from it for other municipalities
+    assert {"prefectures/pref_ibaraki", "cities/ami"} <= set(out["local"].split())
+    assert "prefectures/pref_ibaraki" not in grouped
 
 
 def test_a_city_with_a_domestic_schedule_is_left_out_of_hosted_runs_and_manual_notices():

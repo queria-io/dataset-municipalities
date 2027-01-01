@@ -4,14 +4,14 @@
    区の合計にはこの行も含まれる。本来の名前は原典から分からないので 2 行とも残す）。その 1 時点だけ除く。 #}
 
 select 'row_order' as key, as_of_date, row_order::varchar as value, count(*) as n
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 group by as_of_date, row_order
 having count(*) > 1
 
 union all
 
 select 'name', as_of_date, city_code || row_type || coalesce(street_address, ''), count(*)
-from {{ ref('town_population') }}
+from {{ ref('stats_town_population') }}
 where not (as_of_date = date '2002-07-31' and city_code = '40131' and street_address = '美和台新町')
 group by as_of_date, city_code, row_type, street_address
 having count(*) > 1

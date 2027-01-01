@@ -39,6 +39,10 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+class EmptyResponse(OSError):
+    """The server answered without a file, as some do for clients they hold back (HTTP 202)."""
+
+
 @observations.track_download
 def download(url: str, format: str = "") -> bytes:
     if format == "HTML":
@@ -55,7 +59,12 @@ def download(url: str, format: str = "") -> bytes:
         gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
         return data
     try:
-        return _fetch(url)
+        data = _fetch(url)
+        if not data:
+            raise EmptyResponse(f"Empty response: {url}")
+        if format in ("CSV", "XLSX") and urllib.parse.urlsplit(url).path.lower().endswith(".zip"):
+            return _zipped_component(data, format.lower(), url)
+        return data
     except urllib.error.HTTPError as e:
         # dataeye serves an uploaded file at /resource_download/<id> and a linked one at /resource_link/<id>
         if e.code == 404 and "/resource_download/" in url:
@@ -91,7 +100,9 @@ def _zipped_component(data: bytes, extension: str, url: str) -> bytes:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = [m for m in archive.infolist() if not m.is_dir()]
         if len(members) != 1 or not members[0].filename.lower().endswith(f".{extension}"):
-            raise ValueError(f"Expected one .{extension} file in the Shapefile component: {url}")
+            raise ValueError(f"Expected one .{extension} file in the archive: {url}")
+        if extension in ("csv", "xlsx") and members[0].file_size > 100_000_000:
+            raise ValueError(f"Table exceeds 100 MB: {url}")
         return archive.read(members[0])
 
 
@@ -117,7 +128,14 @@ def _xls(data: bytes, sheet_name: str) -> list[list[str]]:
 
     workbook = xlrd.open_workbook(file_contents=data)
     sheet = workbook.sheet_by_name(sheet_name) if sheet_name else workbook.sheet_by_index(0)
-    return [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    rows = [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    # The designation date in older inventories is often an Excel date. A plain
+    # number in the same column is not evidence of a date or a particular epoch.
+    for j in {j for row in rows[:20] for j, h in enumerate(row) if h.strip() == "指定年月日"}:
+        for i, row in enumerate(rows):
+            if sheet.cell_type(i, j) == xlrd.XL_CELL_DATE:
+                row[j] = xlrd.xldate_as_datetime(float(row[j]), workbook.datemode).date().isoformat()
+    return rows
 
 
 def read_legacy_workbook(data: bytes, sheet: str) -> Table:

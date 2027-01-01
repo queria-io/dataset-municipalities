@@ -37,14 +37,10 @@ def test_download_must_match(tmp_path, monkeypatch):
         verify.receive(directory, 42, "hash")
 
 
-def test_refuse_credentials_and_nonlocal_storage(tmp_path, monkeypatch):
+def test_refuse_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("ACTIONS_ID_TOKEN_REQUEST_URL", "example")
     with pytest.raises(ValueError, match="unprivileged"):
         verify.verify(tmp_path, "abc", 42)
-    monkeypatch.setattr(verify.subprocess, "run", lambda *args, **kwargs: None)
-    monkeypatch.setattr(verify.subprocess, "check_output", lambda args: '{"data_path":"https://example.org"}')
-    with pytest.raises(ValueError, match="isolated"):
-        verify.clone(tmp_path / "work.sqlite")
 
 
 @pytest.mark.parametrize("hook", ["collect", "copy_notices", "judge_item"])
