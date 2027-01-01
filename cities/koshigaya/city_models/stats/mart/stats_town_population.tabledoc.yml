@@ -33,38 +33,86 @@ sources:
   - town-population-by-age
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+      en: Year (Western calendar) of as_of_date. The same year can have two reference dates. To narrow to one reference date per year, select by as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年の 1 月 1 日と、最新の時点の 1 日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年の 1 月 1 日と、最新の時点の 1 日）
+      en: Reference date of the count (January 1 of each year, and day 1 for the latest date)
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）
+      en: Order of the row within that reference date (starting at 1)
   - name: city_code
-    title: 市区町村コード
-    description: 越谷市の全国地方公共団体コードの上5桁（11222）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 越谷市の全国地方公共団体コードの上5桁（11222）
+      en: First 5 digits of the local government code of Koshigaya City (11222)
   - name: city_and_county
-    title: 市区町村
-    description: 越谷市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 越谷市
+      en: 越谷市 (Koshigaya City)
   - name: row_type
-    title: 行の区分
-    description: 市（市の合計）/ 地区（地区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（市の合計）/ 地区（地区の合計）/ 町丁
+      en: 市 (city total) / 地区 (district total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 地区・町丁の名前。市の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 地区・町丁の名前。市の行は NULL
+      en: Name of the district or block area. NULL for city rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

@@ -28,20 +28,44 @@ sources:
   - sb-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の年平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の年平均
+      en: Reference year (Western calendar). Values are annual averages for January to December
   - name: item
-    title: 項目
-    description: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+      en: Item name made by joining the headings of the original source with "／". Includes higher-level items
   - name: unit
-    title: 単位
-    description: value の単位。円・人・世帯・歳・％
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: value の単位。円・人・世帯・歳・％
+      en: Unit of value. 円 (yen), 人 (persons), 世帯 (households), 歳 (years of age), ％
   - name: value
-    title: 実数
-    description: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+    title:
+      ja: 実数
+      en: Actual value
+    description:
+      ja: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+      en: Annual average of monthly amounts, numbers of persons, etc. per household. Empty where not applicable
   - name: nominal_growth_rate
-    title: 対前年名目増加率
-    description: ％。1976 年から。該当なしは空
+    title:
+      ja: 対前年名目増加率
+      en: Year-over-year nominal growth rate
+    description:
+      ja: ％。1976 年から。該当なしは空
+      en: ％. From 1976. Empty where not applicable
   - name: real_growth_rate
-    title: 対前年実質増加率
-    description: ％。物価の変動を除いた増加率。該当なしは空
+    title:
+      ja: 対前年実質増加率
+      en: Year-over-year real growth rate
+    description:
+      ja: ％。物価の変動を除いた増加率。該当なしは空
+      en: ％. Growth rate excluding price changes. Empty where not applicable

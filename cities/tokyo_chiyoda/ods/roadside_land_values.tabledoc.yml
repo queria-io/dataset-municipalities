@@ -12,27 +12,51 @@ topics:
 - 固定資産税路線価
 columns:
 - name: local_government_code
-  description: 全国地方公共団体コード（6桁）
+  description:
+    ja: 全国地方公共団体コード（6桁）
+    en: Local government code (6 digits)
   entity: city
 - name: fiscal_year
-  description: 固定資産税路線価の年度（西暦）
+  description:
+    ja: 固定資産税路線価の年度（西暦）
+    en: Fiscal year (Western calendar) of the fixed asset tax roadside land value
 - name: price_survey_date
-  description: 価格調査基準日。基準年度の前年の1月1日
+  description:
+    ja: 価格調査基準日。基準年度の前年の1月1日
+    en: Base date of the price survey. January 1 of the year before the base fiscal year
 - name: adjustment_date
-  description: 価格に反映されている時点修正の基準日。空欄は、時点修正前の価格か、配布資料から修正の有無を確認できない価格
+  description:
+    ja: 価格に反映されている時点修正の基準日。空欄は、時点修正前の価格か、配布資料から修正の有無を確認できない価格
+    en: Base date of the time adjustment reflected in the price. Blank means a price before time adjustment, or a price for which the distributed materials do not allow confirming whether it was adjusted
 - name: road_number
-  description: 原典の路線番号。原典に無い配布元は空欄
+  description:
+    ja: 原典の路線番号。原典に無い配布元は空欄
+    en: Route number in the source. Blank for distributors whose source has none
 - name: line_id
-  description: 原典が線ごとに付けた識別子。原典に無い配布元は空欄
+  description:
+    ja: 原典が線ごとに付けた識別子。原典に無い配布元は空欄
+    en: Identifier assigned to each line by the source. Blank for distributors whose source has none
 - name: price
-  description: 固定資産税路線価（1㎡あたりの円）
+  description:
+    ja: 固定資産税路線価（1㎡あたりの円）
+    en: Fixed asset tax roadside land value (yen per 1㎡)
 - name: is_land_readjustment
-  description: 土地区画整理事業の区域を対象にした別図の線であること
+  description:
+    ja: 土地区画整理事業の区域を対象にした別図の線であること
+    en: Whether the line is from a separate map covering a land readjustment project area
 - name: geometry
-  description: 道路区間の線
+  description:
+    ja: 道路区間の線
+    en: Line of the road section
 - name: source_license
-  description: 配布データの利用条件
+  description:
+    ja: 配布データの利用条件
+    en: Terms of use of the distributed data
 - name: source_url
-  description: 元のファイルの URL
+  description:
+    ja: 元のファイルの URL
+    en: URL of the source file
 - name: corrections
-  description: この行で Queria が直した箇所のラベルのコード
+  description:
+    ja: この行で Queria が直した箇所のラベルのコード
+    en: Label codes for the places Queria fixed in this row

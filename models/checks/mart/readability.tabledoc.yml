@@ -13,33 +13,51 @@ description:
     harunobu leaves the rules it could not run out of the level's score. A file with many rules in not_run may score higher than it should. The rules are for national government bodies and do not cover local governments.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: url
-    title: 採点したファイルの URL
+    title:
+      ja: 採点したファイルの URL
+      en: URL of the scored file
   - name: level
-    title: レベル
+    title:
+      ja: レベル
+      en: Level
     description:
       ja: 1 から 3。1 は機械が読める形か、2 は値をそのまま使えるか、3 はほかのデータとつなげられるかを見ます
       en: 1 to 3. Level 1 checks whether a machine can read the file, 2 whether the values can be used as they are, and 3 whether the data can be linked with other data
   - name: score
-    title: 点
+    title:
+      ja: 点
+      en: Score
     description:
       ja: harunobu が付けた 100 点満点の点。harunobu はシートや表ごとに減点するので、表の多いファイルでは同じルールの違反を表の数だけ数えます。実行できたルールが無いときは空
       en: The score out of 100 given by harunobu. harunobu takes points off for each sheet or table, so in a file with several tables a broken rule counts once for each table. Empty when no rule of the level ran
   - name: passed
-    title: 満たしたルールの数
+    title:
+      ja: 満たしたルールの数
+      en: Number of rules passed
     description:
       ja: 実行できたすべての表で満たしたルールの数
       en: The rules met in every table they ran on
   - name: total
-    title: 実行できたルールの数
+    title:
+      ja: 実行できたルールの数
+      en: Number of rules that could be run
     description:
       ja: いずれかの表で実行できたルールの数。total と not_run を足すと、そのレベルのルールの数になります
       en: The rules that ran on some table. total and not_run add up to the rules of the level
   - name: not_run
-    title: 実行できなかったルールの数
+    title:
+      ja: 実行できなかったルールの数
+      en: Number of rules that could not be run
   - name: forced_zero
-    title: 致命的なルールを満たさず 0 点になったか
+    title:
+      ja: 致命的なルールを満たさず 0 点になったか
+      en: Whether the score became 0 for failing a critical rule

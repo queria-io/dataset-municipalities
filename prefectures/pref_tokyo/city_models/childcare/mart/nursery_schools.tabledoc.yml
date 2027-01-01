@@ -23,45 +23,99 @@ sources:
   - t000054
 columns:
   - name: source_edition
-    title: 取込時点
-    description: 取り込んだ「社会福祉施設等一覧」の時点（YYYY-MM）
+    title:
+      ja: 取込時点
+      en: Time of data capture
+    description:
+      ja: 取り込んだ「社会福祉施設等一覧」の時点（YYYY-MM）
+      en: Reference point in time of the imported "社会福祉施設等一覧" (list of social welfare facilities) (YYYY-MM)
   - name: establisher_type
-    title: 設置
-    description: 設置主体の区分（区市町村立・私立等）
+    title:
+      ja: 設置
+      en: Establisher
+    description:
+      ja: 設置主体の区分（区市町村立・私立等）
+      en: Category of the establishing entity (区市町村立 (run by a ward, city, town, or village), 私立 (private), etc.)
   - name: name
-    title: 施設名
+    title:
+      ja: 施設名
+      en: Facility name
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
     entity: postal_code
   - name: address
-    title: 所在地
-    description: 都道府県名を含まない所在地（「千代田区外神田…」形式）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 都道府県名を含まない所在地（「千代田区外神田…」形式）
+      en: Address without the prefecture name (in the form "千代田区外神田…")
   - name: longitude
-    title: 経度
-    description: 十進度（JGD2011）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度（JGD2011）
+      en: Decimal degrees (JGD2011)
   - name: latitude
-    title: 緯度
-    description: 十進度（JGD2011）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度（JGD2011）
+      en: Decimal degrees (JGD2011)
   - name: crs
-    title: 座標系
-    description: 元データに記載された座標系（JGD2011）
+    title:
+      ja: 座標系
+      en: Coordinate system
+    description:
+      ja: 元データに記載された座標系（JGD2011）
+      en: Coordinate system stated in the source data (JGD2011)
   - name: geo_latitude
-    title: 緯度（地図表示用）
-    description: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+    title:
+      ja: 緯度（地図表示用）
+      en: Latitude (for map display)
+    description:
+      ja: Queria が付与した緯度。原典の値か住所から求めた値。由来は geo_source
+      en: Latitude assigned by Queria. Either the value from the original source or one derived from the address. geo_source indicates the origin
   - name: geo_longitude
-    title: 経度（地図表示用）
-    description: Queria が付与。geo_lat と対になる経度
+    title:
+      ja: 経度（地図表示用）
+      en: Longitude (for map display)
+    description:
+      ja: Queria が付与。geo_lat と対になる経度
+      en: Assigned by Queria. Longitude paired with geo_lat
   - name: geo_source
-    title: 座標の由来
-    description: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+    title:
+      ja: 座標の由来
+      en: Origin of coordinates
+    description:
+      ja: source=原典 / source_swapped=緯度経度を入れ替え / abr=住所から / NULL=なし
+      en: source=original source / source_swapped=latitude and longitude swapped / abr=from the address / NULL=none
   - name: geo_level
-    title: 座標の粒度
-    description: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+    title:
+      ja: 座標の粒度
+      en: Granularity of coordinates
+    description:
+      ja: 座標の粒度。原典由来は source、住所から求めたものは町字〜住居番号
+      en: Granularity of the coordinates. source for values from the original source, and 町字 (town or aza) to 住居番号 (residence number) for values derived from the address
   - name: geometry
-    title: ジオメトリ
-    description: geo_lat / geo_lon の POINT。座標が無い行は NULL
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: geo_lat / geo_lon の POINT。座標が無い行は NULL
+      en: POINT of geo_lat / geo_lon. NULL for rows without coordinates
   - name: phone_number
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: capacity
-    title: 認可定員
-    description: 認可定員（人）。元データの '-' や空欄は NULL
+    title:
+      ja: 認可定員
+      en: Licensed capacity
+    description:
+      ja: 認可定員（人）。元データの '-' や空欄は NULL
+      en: Authorized capacity (persons). '-' and blank values in the source data are NULL

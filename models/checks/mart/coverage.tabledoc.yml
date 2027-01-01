@@ -19,17 +19,31 @@ description:
     - 3: Matches the specification, and the common codes are also filled in
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: stage
-    title: 段階
+    title:
+      ja: 段階
+      en: Stage
   - name: stale
-    title: 最終更新から 1 年以上たっているか
+    title:
+      ja: 最終更新から 1 年以上たっているか
+      en: Whether 1 year or more has passed since the last update
   - name: url
-    title: 判定したファイルの URL
+    title:
+      ja: 判定したファイルの URL
+      en: URL of the assessed file
   - name: modified
-    title: ファイルの最終更新日
+    title:
+      ja: ファイルの最終更新日
+      en: Last update date of the file
   - name: rows
-    title: 直したあとの行数
+    title:
+      ja: 直したあとの行数
+      en: Number of rows after correction

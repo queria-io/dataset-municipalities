@@ -23,47 +23,107 @@ sources:
 - residential_register
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
-  description: 検査数字を含む6桁のコードです。中野区は131148です。
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 検査数字を含む6桁のコードです。中野区は131148です。
+    en: 6-digit code including the check digit. Nakano City is 131148
 - name: town_name
-  title: 町丁目名
-  description: 街区符号表示点が示す町丁目名です。丁目の漢数字は算用数字に統一しています。
+  title:
+    ja: 町丁目名
+    en: Town and chome name
+  description:
+    ja: 街区符号表示点が示す町丁目名です。丁目の漢数字は算用数字に統一しています。
+    en: Block area name indicated by the block code display point. Kanji numerals for chome are unified to Arabic numerals
 - name: block_number
-  title: 街区符号
-  description: 住居表示の「番」の番号です。例えば「中野四丁目8番1号」の「8」です。
+  title:
+    ja: 街区符号
+    en: Street block number
+  description:
+    ja: 住居表示の「番」の番号です。例えば「中野四丁目8番1号」の「8」です。
+    en: Number of the 番 (ban) in the residential address indication. For example, the "8" in "中野四丁目8番1号"
 - name: residence_number
-  title: 住居番号
-  description: 住居表示の「号」の番号です。例えば「中野四丁目8番1号」の「1」です。
+  title:
+    ja: 住居番号
+    en: Residence number
+  description:
+    ja: 住居表示の「号」の番号です。例えば「中野四丁目8番1号」の「1」です。
+    en: Number of the 号 (go) in the residential address indication. For example, the "1" in "中野四丁目8番1号"
 - name: residence_branch_number
-  title: 補助番号
-  description: 同じ住居番号の中で建物や住戸を区別する番号です。補助番号のない住所はNULLです。
+  title:
+    ja: 補助番号
+    en: Supplementary number
+  description:
+    ja: 同じ住居番号の中で建物や住戸を区別する番号です。補助番号のない住所はNULLです。
+    en: Number that distinguishes buildings or dwelling units within the same residence number. NULL for addresses without a supplementary number
 - name: longitude
-  title: 経度
-  description: JGD2011（EPSG:6668）の経度です。
+  title:
+    ja: 経度
+    en: Longitude
+  description:
+    ja: JGD2011（EPSG:6668）の経度です。
+    en: Longitude in JGD2011 (EPSG:6668)
 - name: latitude
-  title: 緯度
-  description: JGD2011（EPSG:6668）の緯度です。
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: JGD2011（EPSG:6668）の緯度です。
+    en: Latitude in JGD2011 (EPSG:6668)
 - name: source_block_id
-  title: 配布元の街区識別子
-  description: 台帳の町丁目コードと内部の街区番号をコロンで連結した値です。中野区内で街区の照合に使います。
+  title:
+    ja: 配布元の街区識別子
+    en: Distributor's block identifier
+  description:
+    ja: 台帳の町丁目コードと内部の街区番号をコロンで連結した値です。中野区内で街区の照合に使います。
+    en: Value concatenating the block area code in the register and the internal block number with a colon. Used for matching blocks within Nakano City
 - name: frontage_hull_wkt
-  title: フロンテージ区切り点の凸包
-  description: 街区のフロンテージ区切り点を囲む最小の凸形状をWKTで表したものです。
+  title:
+    ja: フロンテージ区切り点の凸包
+    en: Convex hull of frontage division points
+  description:
+    ja: 街区のフロンテージ区切り点を囲む最小の凸形状をWKTで表したものです。
+    en: Smallest convex shape enclosing the frontage division points of the block, expressed in WKT
 - name: frontage_hull_crs
-  title: 凸包の座標参照系
-  description: JGD2011平面直角座標系第IX系（EPSG:6677）です。凸包の座標の単位はメートルです。
+  title:
+    ja: 凸包の座標参照系
+    en: Coordinate reference system of the convex hull
+  description:
+    ja: JGD2011平面直角座標系第IX系（EPSG:6677）です。凸包の座標の単位はメートルです。
+    en: JGD2011 Japan Plane Rectangular Coordinate System Zone IX (EPSG:6677). The unit of the convex hull coordinates is meters
 - name: candidate_town_names
-  title: 街区の町丁目名の候補
-  description: 台帳上で同じ町丁目コードを使う街区符号表示点に記された町丁目名です。別の住居表示データの街区代表点との照合に使います。
+  title:
+    ja: 街区の町丁目名の候補
+    en: Candidate block area names for the block
+  description:
+    ja: 台帳上で同じ町丁目コードを使う街区符号表示点に記された町丁目名です。別の住居表示データの街区代表点との照合に使います。
+    en: Block area names written on the block code display points that use the same block area code in the register. Used for matching with block representative points in other residential address data
 - name: source_url
-  title: 出典URL
-  description: 元の住居表示台帳図の配布ページです。
+  title:
+    ja: 出典URL
+    en: Source URL
+  description:
+    ja: 元の住居表示台帳図の配布ページです。
+    en: Distribution page of the original residential address register maps
 - name: license
-  title: ライセンス
-  description: 元の住居表示台帳図の利用条件です。
+  title:
+    ja: ライセンス
+    en: License
+  description:
+    ja: 元の住居表示台帳図の利用条件です。
+    en: Terms of use of the original residential address register maps
 - name: license_url
-  title: ライセンスURL
-  description: クリエイティブ・コモンズ表示4.0国際の利用条件を確認できるページです。
+  title:
+    ja: ライセンスURL
+    en: License URL
+  description:
+    ja: クリエイティブ・コモンズ表示4.0国際の利用条件を確認できるページです。
+    en: Page where the terms of use of Creative Commons Attribution 4.0 International can be checked
 - name: source_date
-  title: 配布元のデータ作成基準日
-  description: 中野区が4つの配布ファイルに共通して記載するデータ作成基準日です。
+  title:
+    ja: 配布元のデータ作成基準日
+    en: Distributor's data reference date
+  description:
+    ja: 中野区が4つの配布ファイルに共通して記載するデータ作成基準日です。
+    en: Data reference date that Nakano City states in common for the four distributed files

@@ -38,22 +38,48 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の平均
+      en: Reference year (Western calendar). Values are averages for January to December
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: age_group
-    title: 年齢階級
-    description: 総数・15～24歳・25～34歳・35～44歳・45～54歳・55～64歳・65歳以上
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数・15～24歳・25～34歳・35～44歳・45～54歳・55～64歳・65歳以上
+      en: 総数 (total), 15～24歳, 25～34歳, 35～44歳, 45～54歳, 55～64歳, 65歳以上 (age groups)
   - name: item
-    title: 区分
-    description: 15歳以上人口・労働力人口・就業者数・完全失業者数・非労働力人口・労働力人口比率・就業率・完全失業率
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 15歳以上人口・労働力人口・就業者数・完全失業者数・非労働力人口・労働力人口比率・就業率・完全失業率
+      en: 15歳以上人口 (population aged 15 and over), 労働力人口 (labor force), 就業者数 (employed persons), 完全失業者数 (unemployed persons), 非労働力人口 (not in labor force), 労働力人口比率 (labor force participation rate), 就業率 (employment rate), 完全失業率 (unemployment rate)
   - name: unit
-    title: 単位
-    description: 千人または %
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 千人または %
+      en: 千人 (thousand persons) or %
   - name: value
-    title: 値
+    title:
+      ja: 値
+      en: Value
   - name: report_year
-    title: 表の年
-    description: 値を取った「東京の労働力」の年平均の表の年
+    title:
+      ja: 表の年
+      en: Year of the table
+    description:
+      ja: 値を取った「東京の労働力」の年平均の表の年
+      en: Year of the annual average table of "東京の労働力" from which the value was taken

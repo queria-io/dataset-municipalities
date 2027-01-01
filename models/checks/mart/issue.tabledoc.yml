@@ -13,17 +13,31 @@ description:
     For a difference with fixed set to true, Queria corrected it in the table of the ods schema. The original file is not changed.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: label
-    title: ラベルのコード
+    title:
+      ja: ラベルのコード
+      en: Label code
   - name: column_name
-    title: 列名
+    title:
+      ja: 列名
+      en: Column name
   - name: count
-    title: 件数
+    title:
+      ja: 件数
+      en: Count
   - name: message
-    title: 文言
+    title:
+      ja: 文言
+      en: Message
   - name: fixed
-    title: Queria が直したか
+    title:
+      ja: Queria が直したか
+      en: Whether Queria fixed it

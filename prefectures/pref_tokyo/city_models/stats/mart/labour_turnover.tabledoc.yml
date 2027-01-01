@@ -28,25 +28,55 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+      en: 5人以上 (5 or more employees) / 30人以上 (30 or more employees). 5人以上 includes establishments with 30 or more employees
   - name: industry_code
-    title: 産業符号
-    description: 原典の産業符号。TL は調査産業計、英字 1 字は大分類。labour_employment の産業符号と同じ
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字 1 字は大分類。labour_employment の産業符号と同じ
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major industry division. Same as the industry symbols of labour_employment
   - name: industry_name
-    title: 産業
+    title:
+      ja: 産業
+      en: Industry
   - name: hiring_rate
-    title: 入職率
-    description: 前月末の常用労働者数に対する、月中に採用・転入などで増えた労働者数の割合（％）。年平均の行は各月の平均
+    title:
+      ja: 入職率
+      en: Accession rate
+    description:
+      ja: 前月末の常用労働者数に対する、月中に採用・転入などで増えた労働者数の割合（％）。年平均の行は各月の平均
+      en: Ratio of the number of workers added during the month through hiring, transfers in, etc. to the number of regular employees at the end of the previous month (％). Annual average rows are the average of the months
   - name: separation_rate
-    title: 離職率
-    description: 前月末の常用労働者数に対する、月中に退職・転出などで減った労働者数の割合（％）。年平均の行は各月の平均
+    title:
+      ja: 離職率
+      en: Separation rate
+    description:
+      ja: 前月末の常用労働者数に対する、月中に退職・転出などで減った労働者数の割合（％）。年平均の行は各月の平均
+      en: Ratio of the number of workers removed during the month through separations, transfers out, etc. to the number of regular employees at the end of the previous month (％). Annual average rows are the average of the months

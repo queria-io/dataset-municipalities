@@ -24,44 +24,100 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+      en: 5〜29人 (5-29 employees) / 30〜99人 (30-99) / 100〜499人 (100-499) / 500人以上 (500 or more). The classes do not overlap
   - name: general_cash_earnings
-    title: 現金給与総額（一般労働者）
-    description: 一般労働者 1 人平均の月間現金給与総額（円）。きまって支給する給与と特別に支払われた給与の合計
+    title:
+      ja: 現金給与総額（一般労働者）
+      en: Total cash earnings (general workers)
+    description:
+      ja: 一般労働者 1 人平均の月間現金給与総額（円）。きまって支給する給与と特別に支払われた給与の合計
+      en: Average monthly total cash earnings per general worker (yen). Sum of contractual cash earnings and special cash earnings
   - name: general_contractual_earnings
-    title: きまって支給する給与（一般労働者）
-    description: 円。所定内給与と所定外給与の合計
+    title:
+      ja: きまって支給する給与（一般労働者）
+      en: Contractual cash earnings (general workers)
+    description:
+      ja: 円。所定内給与と所定外給与の合計
+      en: Yen. Sum of scheduled and non-scheduled cash earnings
   - name: general_scheduled_earnings
-    title: 所定内給与（一般労働者）
-    description: 円
+    title:
+      ja: 所定内給与（一般労働者）
+      en: Scheduled cash earnings (general workers)
+    description:
+      ja: 円
+      en: yen
   - name: general_overtime_earnings
-    title: 所定外給与（一般労働者）
-    description: 円
+    title:
+      ja: 所定外給与（一般労働者）
+      en: Non-scheduled cash earnings (general workers)
+    description:
+      ja: 円
+      en: yen
   - name: general_special_earnings
-    title: 特別に支払われた給与（一般労働者）
-    description: 円。賞与などを含む
+    title:
+      ja: 特別に支払われた給与（一般労働者）
+      en: Special cash earnings (general workers)
+    description:
+      ja: 円。賞与などを含む
+      en: Yen. Includes bonuses, etc.
   - name: part_time_cash_earnings
-    title: 現金給与総額（パートタイム労働者）
-    description: パートタイム労働者 1 人平均の月間現金給与総額（円）
+    title:
+      ja: 現金給与総額（パートタイム労働者）
+      en: Total cash earnings (part-time workers)
+    description:
+      ja: パートタイム労働者 1 人平均の月間現金給与総額（円）
+      en: Average monthly total cash earnings per part-time worker (yen)
   - name: part_time_contractual_earnings
-    title: きまって支給する給与（パートタイム労働者）
-    description: 円。所定内給与と所定外給与の合計
+    title:
+      ja: きまって支給する給与（パートタイム労働者）
+      en: Contractual cash earnings (part-time workers)
+    description:
+      ja: 円。所定内給与と所定外給与の合計
+      en: Yen. Sum of scheduled and non-scheduled cash earnings
   - name: part_time_scheduled_earnings
-    title: 所定内給与（パートタイム労働者）
-    description: 円
+    title:
+      ja: 所定内給与（パートタイム労働者）
+      en: Scheduled cash earnings (part-time workers)
+    description:
+      ja: 円
+      en: yen
   - name: part_time_overtime_earnings
-    title: 所定外給与（パートタイム労働者）
-    description: 円
+    title:
+      ja: 所定外給与（パートタイム労働者）
+      en: Non-scheduled cash earnings (part-time workers)
+    description:
+      ja: 円
+      en: yen
   - name: part_time_special_earnings
-    title: 特別に支払われた給与（パートタイム労働者）
-    description: 円。賞与などを含む
+    title:
+      ja: 特別に支払われた給与（パートタイム労働者）
+      en: Special cash earnings (part-time workers)
+    description:
+      ja: 円。賞与などを含む
+      en: Yen. Includes bonuses, etc.

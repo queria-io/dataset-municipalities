@@ -14,32 +14,62 @@ description:
 primary_key: [url, retrieved_at]
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: kind
-    title: 種類
-    description: tender_result（入札結果）
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: tender_result（入札結果）
+      en: tender_result (bid result)
   - name: url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: title
-    title: 題名
-    description: リンクの文字か、PDF から読んだ題名
+    title:
+      ja: 題名
+      en: Title
+    description:
+      ja: リンクの文字か、PDF から読んだ題名
+      en: Link text or title read from the PDF
   - name: page_url
-    title: 載っていたページの URL
+    title:
+      ja: 載っていたページの URL
+      en: URL of the page where it appeared
   - name: sha256
-    title: ファイルの SHA-256
-    description: ファイルの本体を指す
+    title:
+      ja: ファイルの SHA-256
+      en: File SHA-256
+    description:
+      ja: ファイルの本体を指す
+      en: Identifies the file contents
     asset: true
   - name: bytes
-    title: サイズ（バイト）
+    title:
+      ja: サイズ（バイト）
+      en: Size (bytes)
   - name: media_type
-    title: メディアタイプ
-    description: サーバーが返した Content-Type
+    title:
+      ja: メディアタイプ
+      en: Media type
+    description:
+      ja: サーバーが返した Content-Type
+      en: Content-Type returned by the server
   - name: retrieved_at
-    title: 取得した日時
+    title:
+      ja: 取得した日時
+      en: Retrieval date and time
   - name: etag
     title: ETag
-    description: サーバーが返した ETag。次に確かめ直すときに使う
+    description:
+      ja: サーバーが返した ETag。次に確かめ直すときに使う
+      en: ETag returned by the server. Used at the next recheck
   - name: last_modified
     title: Last-Modified
-    description: サーバーが返した Last-Modified
+    description:
+      ja: サーバーが返した Last-Modified
+      en: Last-Modified returned by the server

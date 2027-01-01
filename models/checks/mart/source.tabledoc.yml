@@ -9,21 +9,39 @@ description:
     The file found in the catalog and checked for each item. Each row is one item. An item whose file was not found has no row.
 columns:
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: item
-    title: 項目
+    title:
+      ja: 項目
+      en: Item
   - name: title
-    title: カタログのデータセット名
+    title:
+      ja: カタログのデータセット名
+      en: Dataset name in the catalog
   - name: file_name
-    title: ファイル名
+    title:
+      ja: ファイル名
+      en: File name
   - name: url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: page_url
-    title: カタログのページの URL
+    title:
+      ja: カタログのページの URL
+      en: Catalog page URL
   - name: format
-    title: 形式
+    title:
+      ja: 形式
+      en: Format
   - name: license
-    title: カタログに書かれたライセンス
+    title:
+      ja: カタログに書かれたライセンス
+      en: License written in the catalog
   - name: modified
-    title: 最終更新日
+    title:
+      ja: 最終更新日
+      en: Last update date

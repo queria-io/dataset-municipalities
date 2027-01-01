@@ -23,23 +23,49 @@ sources:
   - t000003
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年1月1日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年1月1日）
+      en: Reference date of the count (January 1 of each year)
   - name: area_code
-    title: 地域コード
-    description: 全国地方公共団体コードの上 5 桁。集計行と支庁は都が付すコード
+    title:
+      ja: 地域コード
+      en: Area code
+    description:
+      ja: 全国地方公共団体コードの上 5 桁。集計行と支庁は都が付すコード
+      en: First 5 digits of the Local government code. Aggregate rows and subprefectures use codes assigned by the Tokyo Metropolitan Government
     entity: city
   - name: area_name
-    title: 地域
+    title:
+      ja: 地域
+      en: Area
   - name: area_type
-    title: 地域区分
-    description: 総数 / 地域区分（区部・市部・町村部・郡部・島部）/ 支庁 / 区市町村。地域コードから導出
+    title:
+      ja: 地域区分
+      en: Area classification
+    description:
+      ja: 総数 / 地域区分（区部・市部・町村部・郡部・島部）/ 支庁 / 区市町村。地域コードから導出
+      en: '総数 (total) / 地域区分 (area division: 区部 wards, 市部 cities, 町村部 towns and villages, 郡部 districts, 島部 islands) / 支庁 (subprefecture) / 区市町村 (ward or municipality). Derived from the area code'
   - name: nationality
-    title: 国籍・地域
-    description: 原典の区分名（総数・その他を含む 24 区分）
+    title:
+      ja: 国籍・地域
+      en: Nationality or region
+    description:
+      ja: 原典の区分名（総数・その他を含む 24 区分）
+      en: Category name in the original source (24 categories including 総数 (total) and その他 (other))
   - name: population
-    title: 外国人人口
-    description: 2012年までは外国人登録者数、2013年からは住民基本台帳上の人口（人）
+    title:
+      ja: 外国人人口
+      en: Foreign population
+    description:
+      ja: 2012年までは外国人登録者数、2013年からは住民基本台帳上の人口（人）
+      en: Number of registered foreigners through 2012, and population on the Basic Resident Register from 2013 (persons)

@@ -24,6 +24,10 @@ columns:
 - name: 地番
 - name: 形状
 - name: source_url
-  description: 元のファイルの URL
+  description:
+    ja: 元のファイルの URL
+    en: URL of the source file
 - name: corrections
-  description: この行で Queria が直した箇所のラベルのコード
+  description:
+    ja: この行で Queria が直した箇所のラベルのコード
+    en: Label codes for the places Queria fixed in this row

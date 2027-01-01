@@ -11,17 +11,37 @@ sources:
 - residential_register
 columns:
 - name: town_code
-  title: 町丁目コード
-  description: 住居表示台帳図で中野区が使う町丁目コードです。
+  title:
+    ja: 町丁目コード
+    en: Block area (chome) code
+  description:
+    ja: 住居表示台帳図で中野区が使う町丁目コードです。
+    en: Block area (chome) code used by Nakano City in the residential address register maps
 - name: town_name
-  title: 町丁目名
-  description: 街区符号レイヤーの表示名から取り出した町丁目名です。丁目の漢数字は算用数字に統一しています。
+  title:
+    ja: 町丁目名
+    en: Town and chome name
+  description:
+    ja: 街区符号レイヤーの表示名から取り出した町丁目名です。丁目の漢数字は算用数字に統一しています。
+    en: Block area name extracted from the display name in the block code layer. Kanji numerals for chome are unified to Arabic numerals
 - name: block_number
-  title: 表示上の街区符号
-  description: 住居表示の「番」の番号です。
+  title:
+    ja: 表示上の街区符号
+    en: Displayed block code
+  description:
+    ja: 住居表示の「番」の番号です。
+    en: Number of the 番 (ban) in the residential address indication
 - name: easting
-  title: 東向き座標
-  description: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+  title:
+    ja: 東向き座標
+    en: Easting
+  description:
+    ja: JGD2011平面直角座標系第IX系（EPSG:6677）の東向き座標。単位はメートルです。
+    en: Easting in JGD2011 Japan Plane Rectangular Coordinate System Zone IX (EPSG:6677). The unit is meters
 - name: northing
-  title: 北向き座標
-  description: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。
+  title:
+    ja: 北向き座標
+    en: Northing
+  description:
+    ja: JGD2011平面直角座標系第IX系（EPSG:6677）の北向き座標。単位はメートルです。
+    en: Northing in JGD2011 Japan Plane Rectangular Coordinate System Zone IX (EPSG:6677). The unit is meters

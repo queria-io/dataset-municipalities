@@ -27,33 +27,69 @@ sources:
   - chouchoubetu
 columns:
   - name: survey_month
-    title: 調査年月
-    description: 各月1日時点
+    title:
+      ja: 調査年月
+      en: Survey year and month
+    description:
+      ja: 各月1日時点
+      en: As of day 1 of each month
   - name: town
-    title: 町丁目
-    description: 原典の表記のまま。丁目の数字は全角
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 原典の表記のまま。丁目の数字は全角
+      en: As written in the source. Chome digits are full-width
     entity: small_area
   - name: area_level
-    title: 地域階層
-    description: 総数=区全体、町域計=町ごとの合計、丁目=丁目単位
+    title:
+      ja: 地域階層
+      en: Area level
+    description:
+      ja: 総数=区全体、町域計=町ごとの合計、丁目=丁目単位
+      en: 総数=whole ward, 町域計=total for each town, 丁目=by chome
   - name: town_name
-    title: 町名
+    title:
+      ja: 町名
+      en: Town name
   - name: chome
-    title: 丁目
-    description: 原典の表記のまま（全角数字）
+    title:
+      ja: 丁目
+      en: Chome
+    description:
+      ja: 原典の表記のまま（全角数字）
+      en: As written in the source (full-width digits)
   - name: chome_number
-    title: 丁目（数値）
-    description: Queria が付与。丁目を半角の整数にした値。町域計と総数の行は NULL
+    title:
+      ja: 丁目（数値）
+      en: Chome (numeric)
+    description:
+      ja: Queria が付与。丁目を半角の整数にした値。町域計と総数の行は NULL
+      en: Added by Queria. Chome converted to a half-width integer. NULL for 町域計 and 総数 rows
   - name: households
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: total
-    title: 人口（計）
+    title:
+      ja: 人口（計）
+      en: Population (total)
   - name: source_url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
   - name: source_page
-    title: 公開ページ
-    description: 練馬区サイト上の、このデータの公開ページ
+    title:
+      ja: 公開ページ
+      en: Public page
+    description:
+      ja: 練馬区サイト上の、このデータの公開ページ
+      en: Public page of this data on the Nerima City website

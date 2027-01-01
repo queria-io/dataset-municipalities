@@ -28,44 +28,100 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+      en: Year (Western calendar) of as_of_date. The same year can have two reference dates. To narrow to one reference date per year, select by as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の調査年月日。各年の 1 月 1 日に最も近い時点と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の調査年月日。各年の 1 月 1 日に最も近い時点と、最新の時点）
+      en: Reference date of the count (survey date in the source; the date closest to January 1 of each year, and the latest date)
   - name: row_order
-    title: 行番号
-    description: その時点の市・学区・町丁の順番（1 から）。同じ市・学区・町丁の年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の市・学区・町丁の順番（1 から）。同じ市・学区・町丁の年齢の行は同じ番号
+      en: Order of the city, school district, or block area within that reference date (starting at 1). Age rows of the same city, school district, or block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 大津市の全国地方公共団体コードの上5桁（25201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 大津市の全国地方公共団体コードの上5桁（25201）
+      en: First 5 digits of the local government code of Otsu City (25201)
   - name: city_and_county
-    title: 市区町村
-    description: 大津市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 大津市
+      en: 大津市 (Otsu City)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 学区（学区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 学区（学区の合計）/ 町丁
+      en: 市 (citywide total) / 学区 (school district total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 学区・町丁の名前。全市の行は NULL。2 つの学区に分かれる町丁は「町丁名（学区名）」
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 学区・町丁の名前。全市の行は NULL。2 つの学区に分かれる町丁は「町丁名（学区名）」
+      en: Name of the school district or block area. NULL for citywide rows. Block areas split between 2 school districts are written as "町丁名（学区名）" (block area name (school district name))
   - name: age_group
-    title: 年齢階級
-    description: 総数 / 0～4歳 から 80～84歳（5 歳階級。「～」は全角） / 85歳以上
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数 / 0～4歳 から 80～84歳（5 歳階級。「～」は全角） / 85歳以上
+      en: 総数 (total) / 0～4歳 to 80～84歳 (5-year age groups; "～" is full-width) / 85歳以上 (85 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と 85歳以上は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と 85歳以上は NULL
+      en: Upper age limit (years of age). NULL for 総数 and 85歳以上
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿の町丁は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿の町丁は NULL
+      en: Total of males and females (persons). NULL for suppressed block areas
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿の町丁は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿の町丁は NULL
+      en: Male population (persons). NULL for suppressed block areas
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿の町丁は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿の町丁は NULL
+      en: Female population (persons). NULL for suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

@@ -36,38 +36,86 @@ sources:
   - terms-of-use
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の「○年○月○日現在」）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の「○年○月○日現在」）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+      en: Reference date of the count ("○年○月○日現在" (as of year, month, day) in the source). December 31 of each year; for the latest year, the latest month-end when there is no end of December
   - name: row_order
-    title: 行番号
-    description: その集計時点での行の順番（1 から）。市・区・本区・支所・出張所の合計の行（原典の行政区別のシートの順）の次に、町丁目の行（区ごとのシートの順）が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での行の順番（1 から）。市・区・本区・支所・出張所の合計の行（原典の行政区別のシートの順）の次に、町丁目の行（区ごとのシートの順）が続く
+      en: Order of the row for that reference date (starting at 1). Total rows of the city, wards, main ward areas, branch offices, and sub-branch offices (in the order of the source sheet by administrative district), followed by chome-level block area rows (in the order of the sheets by ward)
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（東灘区 28101、灘区 28102、兵庫区 28105、長田区 28106、須磨区 28107、垂水区 28108、北区 28109、中央区 28110、西区 28111）。市の合計の行は神戸市の 28100。本区・支所・出張所の行と町丁目の行は属する区のコード
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（東灘区 28101、灘区 28102、兵庫区 28105、長田区 28106、須磨区 28107、垂水区 28108、北区 28109、中央区 28110、西区 28111）。市の合計の行は神戸市の 28100。本区・支所・出張所の行と町丁目の行は属する区のコード
+      en: First 5 digits of the local government code of the ward (東灘区 (Higashinada Ward) 28101, 灘区 (Nada Ward) 28102, 兵庫区 (Hyogo Ward) 28105, 長田区 (Nagata Ward) 28106, 須磨区 (Suma Ward) 28107, 垂水区 (Tarumi Ward) 28108, 北区 (Kita Ward) 28109, 中央区 (Chuo Ward) 28110, 西区 (Nishi Ward) 28111). City total rows have 28100 of Kobe City. Rows for main ward areas (本区), branch offices (支所), and sub-branch offices (出張所), and chome-level block area rows have the code of the ward they belong to
   - name: city_and_county
-    title: 市区名
-    description: 行が属する区の名前。市の合計の行は神戸市
+    title:
+      ja: 市区名
+      en: City or ward name
+    description:
+      ja: 行が属する区の名前。市の合計の行は神戸市
+      en: Name of the ward to which the row belongs. 神戸市 (Kobe City) for city total rows
   - name: row_type
-    title: 行の区分
-    description: 市 / 区 / 本区 / 支所・出張所 / 町丁目
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市 / 区 / 本区 / 支所・出張所 / 町丁目
+      en: 市 (city) / 区 (ward) / 本区 (main ward area) / 支所・出張所 (branch office or sub-branch office) / 町丁目 (chome-level block area)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（区の名前は含まない。全角の数字と括弧は半角、空白は除く）。市と区の合計の行は NULL、本区の行は「本区」、支所・出張所の行は名前
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（区の名前は含まない。全角の数字と括弧は半角、空白は除く）。市と区の合計の行は NULL、本区の行は「本区」、支所・出張所の行は名前
+      en: Name of the chome-level block area (ward name not included; full-width digits and parentheses converted to half-width, and spaces removed). NULL for city and ward total rows, "本区" for main ward area rows, and the office name for branch office and sub-branch office rows
   - name: household_total
-    title: 世帯数
-    description: 秘匿の町丁目は NULL
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 秘匿の町丁目は NULL
+      en: NULL for suppressed chome-level block areas
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。外国人住民を含む。秘匿の町丁目は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。外国人住民を含む。秘匿の町丁目は NULL
+      en: Total of males and females (persons). Includes foreign residents. NULL for suppressed chome-level block areas
   - name: population_male
-    title: 人口（男）
-    description: 秘匿の町丁目は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 秘匿の町丁目は NULL
+      en: NULL for suppressed chome-level block areas
   - name: population_female
-    title: 人口（女）
-    description: 秘匿の町丁目は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 秘匿の町丁目は NULL
+      en: NULL for suppressed chome-level block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだ Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだ Excel の URL
+      en: URL of the Excel file from which the values of the row were imported

@@ -29,29 +29,65 @@ sources:
   - ss-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: month
-    title: 月
-    description: 対象月（1〜12）
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）
+      en: Target month (1〜12)
   - name: index_type
-    title: 指数の種類
-    description: original（原指数）または seasonally_adjusted（季節調整済指数）
+    title:
+      ja: 指数の種類
+      en: Index type
+    description:
+      ja: original（原指数）または seasonally_adjusted（季節調整済指数）
+      en: original (original index) or seasonally_adjusted (seasonally adjusted index)
   - name: item_code
-    title: 品目番号
-    description: 原典の品目番号。K1D000000I は第3次産業総合
+    title:
+      ja: 品目番号
+      en: Item number
+    description:
+      ja: 原典の品目番号。K1D000000I は第3次産業総合
+      en: Item number in the original source. K1D000000I is the overall tertiary industry
   - name: item_name
-    title: 品目名
-    description: 業種名（日本語）
+    title:
+      ja: 品目名
+      en: Item name
+    description:
+      ja: 業種名（日本語）
+      en: Industry name (in Japanese)
   - name: item_name_en
-    title: 品目名（英語）
-    description: 業種名（英語）
+    title:
+      ja: 品目名（英語）
+      en: Item name (English)
+    description:
+      ja: 業種名（英語）
+      en: Industry name (English)
   - name: item_class
-    title: 品目階層
-    description: 0 = 総合、1〜5 = 大分類から細々分類、11・12 = 再編集系列
+    title:
+      ja: 品目階層
+      en: Item level
+    description:
+      ja: 0 = 総合、1〜5 = 大分類から細々分類、11・12 = 再編集系列
+      en: 0 = overall, 1〜5 = from major groups to the most detailed classification, 11・12 = reorganized series
   - name: weight
-    title: ウェイト
-    description: 第3次産業総合を 10000 としたウェイト
+    title:
+      ja: ウェイト
+      en: Weight
+    description:
+      ja: 第3次産業総合を 10000 としたウェイト
+      en: Weight with the overall tertiary industry as 10000
   - name: index_value
-    title: 指数
-    description: 平成27年（2015年）= 100
+    title:
+      ja: 指数
+      en: Index
+    description:
+      ja: 平成27年（2015年）= 100
+      en: 2015 = 100
