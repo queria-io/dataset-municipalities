@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "nishio",
+  "title": {
+    "ja": "西尾市のオープンデータ",
+    "en": "Open data of Nishio City"
+  },
+  "description": {
+    "ja": "愛知県西尾市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：西尾市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Nishio City, Aichi Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Nishio City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "愛知県",
+      "西尾市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Aichi Prefecture",
+      "Nishio City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "232131"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "西尾市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b554-e8fb-7782-bd2c-5f1cce70ee26",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

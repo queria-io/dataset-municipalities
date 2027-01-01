@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "sagara",
+  "title": {
+    "ja": "相良村のオープンデータ",
+    "en": "Open data of Sagara Village"
+  },
+  "description": {
+    "ja": "熊本県相良村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：相良村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sagara Village, Kumamoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Sagara Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "熊本県",
+      "相良村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kumamoto Prefecture",
+      "Sagara Village"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "435104"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "相良村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b586-4927-733d-808b-44f977fdf19f",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

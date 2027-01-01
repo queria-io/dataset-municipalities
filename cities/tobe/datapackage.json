@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "tobe",
+  "title": {
+    "ja": "砥部町のオープンデータ",
+    "en": "Open data of Tobe Town"
+  },
+  "description": {
+    "ja": "愛媛県砥部町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：砥部町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tobe Town, Ehime Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Tobe Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "愛媛県",
+      "砥部町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Ehime Prefecture",
+      "Tobe Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "384020"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "砥部町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b59c-1f7a-7e2d-b99b-4c17e51f06f5",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

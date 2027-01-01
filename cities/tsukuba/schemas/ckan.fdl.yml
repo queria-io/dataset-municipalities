@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: ckan
+title:
+  ja: CKAN のアーカイブ
+  en: CKAN archive
+description: つくば市オープンデータカタログ（CKAN）から取ったテーブルです。CKAN は年 1 回ほどしか更新されないので、最新は市の HP から取った city と ods を見てください

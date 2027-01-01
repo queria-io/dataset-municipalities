@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_kumamoto",
+  "title": {
+    "ja": "熊本県のオープンデータ",
+    "en": "Open data of Kumamoto Prefecture"
+  },
+  "description": {
+    "ja": "熊本県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n医療機関は2026年1月1日時点の救急医療機関一覧に基づきます。くまもとフリーWi-Fiは県の団体コードが付く行を収録しています。\n\n出典：熊本県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kumamoto Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe emergency medical directory is dated January 1, 2026. The Kumamoto Free Wi-Fi list includes records with the prefectural code.\n\nSource: Kumamoto Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "熊本県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kumamoto Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "430005"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "熊本県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b56a-0c15-747a-8420-0961821d320c",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

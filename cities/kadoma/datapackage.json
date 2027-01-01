@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kadoma",
+  "title": {
+    "ja": "門真市のオープンデータ",
+    "en": "Open data of Kadoma City"
+  },
+  "description": {
+    "ja": "大阪府門真市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：門真市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kadoma City, Osaka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kadoma City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "大阪府",
+      "門真市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Osaka Prefecture",
+      "Kadoma City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "272230"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "門真市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b508-a3e8-7430-aac6-fab26b70c766",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

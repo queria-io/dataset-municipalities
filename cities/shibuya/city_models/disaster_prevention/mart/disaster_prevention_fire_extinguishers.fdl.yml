@@ -1,0 +1,107 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster_prevention.fire_extinguishers
+title:
+  ja: 消火器の設置場所一覧
+  en: Fire extinguisher locations
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「消火器の設置場所一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: row_number
+  title: 'No'
+- name: address_local_government_code
+  title:
+    ja: 所在地_全国地方公共団体コード
+    en: 'Address: local government code'
+- name: full_address
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
+- name: prefecture
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
+- name: city
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
+- name: street_address
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
+- name: city_block
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
+- name: building_name
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: installation_category
+  title:
+    ja: 所在地_設置区分
+    en: 'Location: installation category'
+- name: police_station
+  title:
+    ja: 所在地_管轄警察署
+    en: 'Location: police station with jurisdiction'
+- name: neighborhood_association
+  title:
+    ja: 所在地_町会
+    en: 'Location: neighborhood association'
+- name: location_symbol
+  title:
+    ja: 所在地_記号
+    en: 'Location: symbol'
+- name: type_powder
+  title:
+    ja: 種別_粉末
+    en: 'Type: powder'
+- name: type_neutral
+  title:
+    ja: 種別_中性
+    en: 'Type: neutral'
+- name: type_pressurized
+  title:
+    ja: 種別_加圧
+    en: 'Type: cartridge-operated'
+- name: type_stored_pressure
+  title:
+    ja: 種別_蓄圧
+    en: 'Type: stored-pressure'
+- name: manufactured_year
+  title:
+    ja: 製造年
+    en: Year manufactured
+- name: installed_year
+  title:
+    ja: 設置年
+    en: Year installed
+- name: notes
+  title:
+    ja: 備考
+    en: Remarks
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

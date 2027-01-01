@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "chikushino",
+  "title": {
+    "ja": "筑紫野市のオープンデータ",
+    "en": "Open data of Chikushino City"
+  },
+  "description": {
+    "ja": "福岡県筑紫野市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：筑紫野市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Chikushino City, Fukuoka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Chikushino City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福岡県",
+      "筑紫野市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukuoka Prefecture",
+      "Chikushino City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "402176"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "筑紫野市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4cc-76c0-72fd-9326-42e7cd9ac1af",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

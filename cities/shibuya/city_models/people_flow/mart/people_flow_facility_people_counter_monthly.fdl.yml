@@ -1,0 +1,87 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: people_flow.facility_people_counter_monthly
+title:
+  ja: 主な施設利用概況（人数カウンター、月ごとの公開分）
+  en: Use of major facilities (people counters, monthly releases)
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「主な施設利用概況（人数カウンター、月ごとの公開分）」です。列の
+  title は区が付けた列名です。複数のレイヤーを縦に積んでいて、arcgis_item_id で元のレイヤーを分けます。
+sources:
+- arcgis
+primary_key:
+- arcgis_item_id
+- object_id
+columns:
+- name: recorded_at
+  title:
+    ja: 日時
+    en: Date and time
+- name: date
+  title:
+    ja: 日付
+    en: Date
+- name: time
+  title:
+    ja: 時刻
+    en: Time
+- name: time_2
+  title:
+    ja: 時刻2
+    en: Time 2
+- name: facility_name
+  title:
+    ja: 施設名称
+    en: Facility name
+- name: entries
+  title:
+    ja: 入館数
+    en: Number of entries
+- name: exits
+  title:
+    ja: 退館数
+    en: Number of exits
+- name: occupancy
+  title:
+    ja: 滞留数
+    en: Number of persons staying
+- name: average_occupancy
+  title:
+    ja: 平均滞留人数
+    en: Average number of persons staying
+- name: average_stay_minutes
+  title:
+    ja: 平均滞留時間
+    en: Average length of stay
+- name: max_occupancy
+  title:
+    ja: 最大滞留人数
+    en: Maximum number of persons staying
+- name: max_occupancy_time
+  title:
+    ja: 最大滞留時刻
+    en: Time of maximum occupancy
+- name: facility_code
+  title:
+    ja: 施設コード
+    en: Facility code
+- name: object_id
+  title: ObjectId
+- name: entries_2
+  title:
+    ja: 入館
+    en: Entries
+- name: exits_2
+  title:
+    ja: 退館
+    en: Exits
+- name: occupancy_2
+  title:
+    ja: 滞留
+    en: Staying
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

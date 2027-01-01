@@ -1,0 +1,104 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster_prevention.cool_share_spots
+title:
+  ja: クールシェアスポット
+  en: Cool share spots
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「クールシェアスポット」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: source_id
+  title: ID
+- name: facility_name
+  title:
+    ja: 施設名称
+    en: Facility name
+- name: facility_name_kana
+  title:
+    ja: 施設名称_カナ
+    en: 'Facility name: kana'
+- name: full_address
+  title:
+    ja: 所在地_連結表記
+    en: 'Location: full address'
+- name: prefecture
+  title:
+    ja: 所在地_都道府県
+    en: 'Address: prefecture'
+- name: city
+  title:
+    ja: 所在地_市区町村
+    en: 'Address: municipality'
+- name: street_address
+  title:
+    ja: 所在地_町字
+    en: 'Address: town or aza'
+- name: city_block
+  title:
+    ja: 所在地_番地以下
+    en: 'Address: street number and below'
+- name: building_name
+  title:
+    ja: 建物名等_方書_
+    en: Building name etc. (room number)
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: open_from
+  title:
+    ja: 開設開始日
+    en: Opening period start date
+- name: open_until
+  title:
+    ja: 開設終了日
+    en: Opening period end date
+- name: open_period_notes
+  title:
+    ja: 開設期間_備考
+    en: 'Opening period: notes'
+- name: available_hours
+  title:
+    ja: 利用可能時間
+    en: Available hours
+- name: usage_place
+  title:
+    ja: 利用場所
+    en: Place of use
+- name: url_facility_1
+  title:
+    ja: URL_施設1
+    en: 'URL: facility 1'
+- name: url_facility_2
+  title:
+    ja: URL_施設2
+    en: 'URL: facility 2'
+- name: department
+  title:
+    ja: 所管
+    en: Department in charge
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

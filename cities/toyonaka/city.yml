@@ -1,4 +1,4 @@
-# 豊中市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 豊中市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、町丁目別の世帯数と男女別人口（2013 年 4 月末から）、町丁目別・年齢別の人口（2008 年 4 月から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は豊中市の「住民基本台帳世帯人口数調査」と「年齢別人口【町丁目別・校区別等】」で、クリエイティブ・コモンズ 表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
 topics:

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kurashiki",
+  "title": {
+    "ja": "倉敷市のオープンデータ",
+    "en": "Open data of Kurashiki City"
+  },
+  "description": {
+    "ja": "岡山県倉敷市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nstats スキーマに、町丁別の世帯数と男女別人口、町丁別・年齢階級別の人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は倉敷市の「町名別5歳区切り人口（3ヵ月ごと更新）」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：倉敷市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kurashiki City, Okayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe stats schema has the number of households and the population by sex by town, and the population by town and age group, at the point nearest to January 1 of each year and at the latest point. The source is \"Population by Town and Five-Year Age Group (updated every three months)\" of Kurashiki City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Kurashiki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岡山県",
+      "倉敷市",
+      "人口",
+      "世帯",
+      "住民基本台帳",
+      "年齢別人口",
+      "町丁"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Okayama Prefecture",
+      "Kurashiki City",
+      "population",
+      "households",
+      "Basic Resident Register",
+      "population by age",
+      "neighborhoods"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "332020"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "倉敷市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "sources": [
+    {
+      "id": "town-population",
+      "title": "町名別5歳区切り人口（3ヵ月ごと更新）（倉敷市）",
+      "url": "https://www.city.kurashiki.okayama.jp/cityinfo/statistics/1002688/1012466/index.html"
+    }
+  ],
+  "update_frequency": "quarterly",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b52a-0ea6-7fa2-8056-b50be6fe13d6",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

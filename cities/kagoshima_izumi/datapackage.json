@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kagoshima_izumi",
+  "title": {
+    "ja": "出水市のオープンデータ",
+    "en": "Open data of Izumi City, Kagoshima"
+  },
+  "description": {
+    "ja": "鹿児島県出水市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：出水市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Izumi City, Kagoshima. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Izumi City, Kagoshima (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "鹿児島県",
+      "出水市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kagoshima Prefecture",
+      "Izumi City, Kagoshima"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "462080"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "出水市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b509-483f-78dd-bf53-b480a7f17c5a",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

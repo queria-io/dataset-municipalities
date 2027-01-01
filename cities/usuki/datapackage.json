@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "usuki",
+  "title": {
+    "ja": "臼杵市のオープンデータ",
+    "en": "Open data of Usuki City"
+  },
+  "description": {
+    "ja": "大分県臼杵市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：臼杵市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Usuki City, Oita Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Usuki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "大分県",
+      "臼杵市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Oita Prefecture",
+      "Usuki City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "442062"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "臼杵市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5a6-4aba-7767-9059-ff9b276ae073",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

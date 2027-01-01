@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "zentsuji",
+  "title": {
+    "ja": "善通寺市のオープンデータ",
+    "en": "Open data of Zentsuji City"
+  },
+  "description": {
+    "ja": "香川県善通寺市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：善通寺市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n善通寺市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する[地番図（2026年1月1日時点）](https://opendata.pref.kagawa.lg.jp/dataset/701.html)を Queria が加工したものです。 大字名と小字名をつなぎ、市の地番表記を保持して、JGD2000平面直角第IV系から経緯度に変換しました。 境界と面積を保てる輪郭の自己接触を補正しました。",
+    "en": "Open data published by Zentsuji City, Kagawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Zentsuji City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "香川県",
+      "善通寺市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kagawa Prefecture",
+      "Zentsuji City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "372048"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "善通寺市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5af-f030-7418-9746-5e8bcc571f95",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

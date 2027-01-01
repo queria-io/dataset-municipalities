@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "sakaide",
+  "title": {
+    "ja": "坂出市のオープンデータ",
+    "en": "Open data of Sakaide City"
+  },
+  "description": {
+    "ja": "香川県坂出市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n坂出市が CC BY 4.0 で公開する2026年1月時点の地番図 (https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html) の表示地番と大字名を使い、Queria が列と座標形式を統一しました。\n\n出典：坂出市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sakaide City, Kagawa Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nQueria used the displayed lot numbers and oaza names of the parcel map as of January 2026 that Sakaide City publishes under CC BY 4.0 (https://www.city.sakaide.lg.jp/soshiki/dx-suishin/opendata.html), and standardized the columns and the coordinate format.\n\nSource: Sakaide City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "香川県",
+      "坂出市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Kagawa Prefecture",
+      "Sakaide City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "372030"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "坂出市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b588-2db8-7e99-ade8-22f5e58a3ea3",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

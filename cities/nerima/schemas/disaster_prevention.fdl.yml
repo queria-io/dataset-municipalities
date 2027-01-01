@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: disaster_prevention
+title:
+  ja: 防災設備
+  en: Disaster prevention facilities

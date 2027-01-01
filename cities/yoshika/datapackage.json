@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "yoshika",
+  "title": {
+    "ja": "吉賀町のオープンデータ",
+    "en": "Open data of Yoshika Town"
+  },
+  "description": {
+    "ja": "島根県吉賀町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：吉賀町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Yoshika Town, Shimane Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Yoshika Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "島根県",
+      "吉賀町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Shimane Prefecture",
+      "Yoshika Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "325058"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "吉賀町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5ad-c168-7ee2-9f77-4dcd3e984b50",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

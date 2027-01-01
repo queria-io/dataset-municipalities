@@ -1,0 +1,37 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: health.elderly_medical_costs_by_disease
+title:
+  ja: 後期高齢者医療保険 疾病別医療費
+  en: 'Medical insurance for people aged 75 and over: medical expenses by disease'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「後期高齢者医療保険 疾病別医療費」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: year
+  title:
+    ja: 年
+    en: Year
+- name: target
+  title:
+    ja: 対象
+    en: Target
+- name: main_disease
+  title:
+    ja: 最大医療資源傷病名
+    en: Disease using the most medical resources
+- name: medical_cost_per_insured_yen
+  title:
+    ja: 被保険者一人あたりの医療費_円_
+    en: Medical costs per insured person (yen)
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

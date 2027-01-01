@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "hyogo_tatsuno",
+  "title": {
+    "ja": "たつの市のオープンデータ",
+    "en": "Open data of Tatsuno City, Hyogo"
+  },
+  "description": {
+    "ja": "兵庫県たつの市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nたつの市が CC BY 4.0 で公開する地番参考図 (https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html) の土地筆と大字・小字の対応表を結合し、Queria が列と座標形式を統一しました。\n\n出典：たつの市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tatsuno City, Hyogo. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nQueria joined the land parcels of the parcel number reference map that Tatsuno City publishes under CC BY 4.0 (https://www.city.tatsuno.lg.jp/soshiki/1005/gyomu/3/3/10742.html) with the correspondence table of oaza and koaza, and standardized the columns and the coordinate format.\n\nSource: Tatsuno City, Hyogo (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "兵庫県",
+      "たつの市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hyogo Prefecture",
+      "Tatsuno City, Hyogo"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "282294"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "たつの市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4f8-904b-7ec6-8fbc-a2f1b3399c43",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

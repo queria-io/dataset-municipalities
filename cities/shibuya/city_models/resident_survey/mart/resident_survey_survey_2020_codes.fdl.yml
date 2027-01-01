@@ -1,0 +1,35 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: resident_survey.survey_2020_codes
+title:
+  ja: 令和2年度 区民意識調査 コード表
+  en: 'Resident awareness survey, fiscal 2020: code table'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「令和2年度 区民意識調査 コード表」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+columns:
+- name: question_choice_id
+  title:
+    ja: 質問ID_選択肢ID
+    en: Question ID and choice ID
+- name: question_id
+  title:
+    ja: 質問ID
+    en: Question ID
+- name: choice_id
+  title:
+    ja: 選択肢ID
+    en: Choice ID
+- name: question_choice_text
+  title:
+    ja: 質問内容_選択肢内容
+    en: Question content and choice content
+- name: feature_id
+  title: FID
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: city
+title:
+  ja: 市の HP のオープンデータ
+  en: Open data from the city website
+description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）

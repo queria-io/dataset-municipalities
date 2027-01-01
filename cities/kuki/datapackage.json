@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kuki",
+  "title": {
+    "ja": "久喜市のオープンデータ",
+    "en": "Open data of Kuki City"
+  },
+  "description": {
+    "ja": "埼玉県久喜市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：久喜市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n久喜市が公開する[久喜市 地番現況図（令和8年1月1日）](https://opendata.pref.saitama.lg.jp/datasets/3493)（CC BY）を Queria が加工したものです。 字名コードを同梱の大字界と照合し、数字で始まる地番の町字・地番・座標形式をそろえました。",
+    "en": "Open data published by Kuki City, Saitama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kuki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed the [Kuki City Parcel Map](https://opendata.pref.saitama.lg.jp/datasets/3493) as of January 1, 2026, published by Kuki City under a Creative Commons Attribution license. Aza codes were matched to the accompanying oaza boundaries. For lots with numbers beginning with a digit, town names, lot numbers, and coordinate formats were standardized."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "埼玉県",
+      "久喜市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Saitama Prefecture",
+      "Kuki City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "112321"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "久喜市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b526-9de7-7fee-b605-194b758b3af4",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

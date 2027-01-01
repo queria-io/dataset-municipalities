@@ -51,7 +51,9 @@ def test_a_dataset_with_a_datapackage_is_described_for_fdl_v2(tmp_path, monkeypa
     assert package["temporal_coverage"] == {"start": "2003-04-01"}
     assert "schemas" not in package
     assert not (base / "tabledoc.yml").exists()
-    checks = yaml.safe_load((base / "schemas/checks.fdl.yml").read_text())
+    # 全部の市区町村に共通のスキーマは descriptions/ で説明する
+    assert not (base / "schemas").exists()
+    checks = yaml.safe_load((generate.Path(generate.__file__).resolve().parents[1] / "descriptions/checks.fdl.yml").read_text())
     assert (checks["schema"], checks["hidden"]) == ("checks", True)
     assert "*.fdl.yml" in (base / ".dbtignore").read_text().splitlines()
 

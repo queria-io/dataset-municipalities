@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "nagano_sakae",
+  "title": {
+    "ja": "栄村のオープンデータ",
+    "en": "Open data of Sakae Village, Nagano"
+  },
+  "description": {
+    "ja": "長野県栄村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：栄村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sakae Village, Nagano. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Sakae Village, Nagano (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "長野県",
+      "栄村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Nagano Prefecture",
+      "Sakae Village, Nagano"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "206024"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "栄村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b545-1165-795a-8758-f00b15500bc7",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,34 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: catalog.groups
+title:
+  ja: 分野分類
+  en: Categories
+description:
+  ja: |-
+    東京都オープンデータカタログの分野分類（16 分類）の一覧です。
+  en: |-
+    A list of the categories (16 categories) of the Tokyo Open Data Catalog.
+topics:
+  - 東京都
+  - オープンデータ
+  - カタログ
+  - メタデータ
+sources:
+  - catalog
+columns:
+  - name: group_code
+    title:
+      ja: グループコード
+      en: Group code
+  - name: title
+    title:
+      ja: 分野名
+      en: Field name
+  - name: description
+    title:
+      ja: 説明
+      en: Description
+  - name: dataset_count
+    title:
+      ja: データセット数
+      en: Number of datasets

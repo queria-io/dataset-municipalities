@@ -1,0 +1,176 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: facilities.food_business_licenses
+title:
+  ja: 食品等営業許可・届出一覧
+  en: Food business permits and notifications
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「食品等営業許可・届出一覧」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: city_and_county
+  title:
+    ja: 地方公共団体名
+    en: Local government name
+- name: row_number
+  title: 'No'
+- name: permit_number
+  title:
+    ja: 許可番号
+    en: Permit number
+- name: business_status
+  title:
+    ja: 営業ステータス
+    en: Business status
+- name: facility_name
+  title:
+    ja: 施設名称
+    en: Facility name
+- name: facility_name_kana
+  title:
+    ja: 施設名称_カナ
+    en: 'Facility name: kana'
+- name: facility_name_en
+  title:
+    ja: 施設名称_英字
+    en: 'Facility name: alphabetic'
+- name: facility_name_has_gaiji
+  title:
+    ja: 施設名称_外字包含フラグ
+    en: 'Facility name: external character (gaiji) flag'
+- name: full_address
+  title:
+    ja: 施設所在地_連結表記
+    en: 'Facility location: full address'
+- name: address_local_government_code
+  title:
+    ja: 施設所在地_全国地方公共団体コード
+    en: 'Facility location: Local government code'
+- name: prefecture
+  title:
+    ja: 施設所在地_都道府県
+    en: 'Facility location: prefecture'
+- name: city
+  title:
+    ja: 施設所在地_市区町村
+    en: 'Facility location: municipality'
+- name: street_address
+  title:
+    ja: 施設所在地_町字
+    en: 'Facility location: town and aza'
+- name: city_block
+  title:
+    ja: 施設所在地_番地
+    en: 'Facility location: lot number'
+- name: building_name
+  title:
+    ja: 施設所在地_方書
+    en: 'Facility location: building name and room'
+- name: postal_code
+  title:
+    ja: 施設郵便番号
+    en: Facility postal code
+- name: latitude
+  title:
+    ja: 緯度
+    en: Latitude
+- name: longitude
+  title:
+    ja: 経度
+    en: Longitude
+- name: phone_number
+  title:
+    ja: 施設電話番号
+    en: Facility phone number
+- name: business_kind
+  title:
+    ja: 営業の種類もしくは営業の形態
+    en: Type or form of business
+- name: business_type
+  title:
+    ja: 業態
+    en: Business type
+- name: permit_conditions
+  title:
+    ja: 許可条件
+    en: Permit conditions
+- name: operator_legal_form
+  title:
+    ja: 運営者法人格
+    en: Legal form of operator
+- name: legal_entity_name
+  title:
+    ja: 法人名
+    en: Corporation name
+- name: legal_entity_name_has_gaiji
+  title:
+    ja: 法人名_外字包含フラグ
+    en: 'Corporation name: external character (gaiji) flag'
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate number
+- name: legal_entity_address
+  title:
+    ja: 法人住所_連結表記
+    en: 'Corporate address: full address'
+- name: legal_entity_building_name
+  title:
+    ja: 法人住所_方書
+    en: 'Corporate address: building name and room'
+- name: legal_entity_phone_number
+  title:
+    ja: 法人電話番号
+    en: Corporate phone number
+- name: legal_entity_address_has_gaiji
+  title:
+    ja: 法人住所_外字包含フラグ
+    en: 'Corporate address: external character (gaiji) flag'
+- name: application_type
+  title:
+    ja: 申請区分
+    en: Application category
+- name: permit_or_notification
+  title:
+    ja: 許可あるいは届出
+    en: Permit or notification
+- name: first_permit_date
+  title:
+    ja: 初回許可日
+    en: Date of first permit
+- name: permit_decided_on
+  title:
+    ja: 許可決定日
+    en: Date of permit decision
+- name: permit_started_on
+  title:
+    ja: 許可開始日もしくは届出受理日
+    en: Permit start date or notification acceptance date
+- name: permit_expires_on
+  title:
+    ja: 許可満了日
+    en: Permit expiry date
+- name: closed_on
+  title:
+    ja: 廃業日
+    en: Business closure date
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

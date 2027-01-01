@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "shimonita",
+  "title": {
+    "ja": "下仁田町のオープンデータ",
+    "en": "Open data of Shimonita Town"
+  },
+  "description": {
+    "ja": "群馬県下仁田町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：下仁田町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Shimonita Town, Gunma Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Shimonita Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "群馬県",
+      "下仁田町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gunma Prefecture",
+      "Shimonita Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "103829"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "下仁田町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5b1-fb2d-79f7-8a37-572d694d9be9",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

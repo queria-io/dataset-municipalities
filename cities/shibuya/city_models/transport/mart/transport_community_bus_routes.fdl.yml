@@ -1,0 +1,29 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: transport.community_bus_routes
+title:
+  ja: ハチ公バス路線
+  en: Hachiko Bus routes
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「ハチ公バス路線」です。列の title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: route_id
+  title: route_id
+- name: route_name
+  title: route_name
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

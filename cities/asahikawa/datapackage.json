@@ -1,0 +1,63 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "asahikawa",
+  "title": {
+    "ja": "旭川市のオープンデータ",
+    "en": "Open data of Asahikawa City"
+  },
+  "description": {
+    "ja": "北海道旭川市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n地番参考図は、旭川市が公開する「あさひかわデジタルマップ」の「字界（住所）」と「土地（面）」（2026年1月1日時点）を、クリエイティブ・コモンズ 表示 2.1 日本の条件で利用し、町字と地番の列を統一したものです。\nhttps://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html\n\nstats スキーマに、住民基本台帳による町丁別の世帯数と人口を、各年の 1 月 1 日と、オープンデータのメタデータに載る最新の時点で持ちます。男女別の値はありません。出典は旭川市のオープンデータ「旭川市の世帯数及び人口」で、クリエイティブ・コモンズ 表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：旭川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Asahikawa City, Hokkaido. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe parcel number reference map uses the \"Aza boundaries (addresses)\" and \"Land (polygons)\" of the \"Asahikawa Digital Map\" published by Asahikawa City (as of January 1, 2026) under the terms of Creative Commons Attribution 2.1 Japan, with the town and lot number columns standardized. https://www.city.asahikawa.hokkaido.jp/700/735/755/756/d083431.html\n\nThe stats schema has the number of households and the population of each town block from the Basic Resident Register, at January 1 of each year and at the latest point listed in the open data metadata, without a breakdown by sex. The source is \"Households and Population of Asahikawa City\" of the Asahikawa City open data, used under Creative Commons Attribution 2.1 Japan (CC BY 2.1 JP) and processed by Queria.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Asahikawa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "北海道",
+      "旭川市",
+      "人口",
+      "世帯",
+      "町丁"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hokkaido",
+      "Asahikawa City",
+      "population",
+      "households",
+      "neighborhoods"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "012041"
+  ],
+  "licenses": [
+    "CC-BY-4.0",
+    "CC-BY-2.1-JP"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "旭川市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "sources": [
+    {
+      "id": "town-population",
+      "title": "旭川市の世帯数及び人口（オープンデータ）（旭川市）",
+      "url": "https://www.city.asahikawa.hokkaido.jp/700/jouhouseisaku/jouhouseisaku004/d056285.html"
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4bd-2259-71ed-ad27-ea16f2a0202b",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,4 +1,4 @@
-# 福岡市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 福岡市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、公称町（町丁字）別の世帯数と男女別人口（日本人の住民基本台帳）を、1996〜2000 年の各年 9 月末、2001 年 4 月から 2023 年 12 月の毎月末、2024 年以降の各年 9 月末の値で、5 歳階級別の人口を 1996 年から各年 9 月末の値で持ちます。出典は福岡市オープンデータ（BODIK、クリエイティブ・コモンズ 表示）です。
 

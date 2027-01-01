@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: environment
+title:
+  ja: 環境とごみ
+  en: Environment and waste

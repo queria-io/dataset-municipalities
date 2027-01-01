@@ -1,0 +1,122 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: stats.town_population_by_age
+title:
+  ja: 町丁別・各歳別の人口（住民基本台帳）
+  en: Population by town and single year of age (resident register)
+description:
+  ja: |-
+    さいたま市の「町丁字別年齢別人口」です。住民基本台帳による町丁ごとの各歳別・男女別の人口で、各年 1 月 1 日現在の値のうち、埼玉県オープンデータポータルサイトに載っている年です。1 行が 1 時点の 1 町丁の 1 つの年齢の行で、行ごとに出典の CSV の URL を持ちます。
+
+    - 年齢は `0歳` から `99歳` の各歳、`100歳以上`、`年齢不詳` で、どの町丁にも 102 行がそろいます。`age_group` が `0歳` の形の行は `age_from` と `age_to` が同じ年齢で、`100歳以上` は `age_to` が NULL、`年齢不詳` は `age_from` と `age_to` が NULL です。原典に総数の行は無いので、総数は年齢の行の和（`age_group` ごとの合計）で求めてください
+    - 区の合計の行は原典に無く、`row_type` は `町丁` だけです。町丁の丁目は町丁の 1 行です（西大宮1丁目）。町丁の名前は `town_population` と同じ規則（空白を除き、数字は半角）にそろえています
+    - 原典は、一部の町丁を近隣の町丁に繰り入れています。繰り入れた町丁はこの表に行が無く、繰り入れ先の町丁の人口にその分が含まれます。そのため、町丁の年齢の和が `town_population` の同じ時点・同じ町丁の人口より大きい町丁があり、`town_population` にあってこの表に行が無い町丁があります。区ごとの和は `town_population` の町丁の和と一致します
+    - 人口は `town_population` と同じ基準です
+  en: |-
+    The "Population by Town and Age" published by Saitama City. It has the population by single year of age and sex of each town from the resident register, at January 1 of the years published on the Saitama Prefecture Open Data Portal. Each row is one age of one town at one point in time, with the URL of the source CSV file.
+
+    - The ages are each year from `0歳` to `99歳`, `100歳以上` (100 and over) and `年齢不詳` (age unknown), and every town has 102 rows. A row whose `age_group` is like `0歳` has the same `age_from` and `age_to`, `100歳以上` has NULL `age_to`, and `年齢不詳` has NULL `age_from` and `age_to`. The source has no total row, so sum the age rows to get the total (the sum of each `age_group`)
+    - The source has no total row of a ward, and `row_type` is always `町丁`. A chome is one town row (西大宮1丁目). Town names follow the same rules as `town_population` (spaces are removed and digits are half-width)
+    - The source adds some towns to a neighboring town. The added towns have no rows in this table, and their population is included in the town they were added to. So some towns have an age sum larger than the population of the same town and the same point in `town_population`, and some towns of `town_population` have no rows in this table. The sum of each ward matches the sum of the towns of `town_population`
+    - The population has the same basis as `town_population`
+topics:
+  - 埼玉県
+  - さいたま市
+  - 人口
+  - 年齢別人口
+  - 住民基本台帳
+  - 町丁
+sources:
+  - town-population-by-age
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
+  - name: as_of_date
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年の 1 月 1 日）
+      en: Reference date of the count (January 1 of each year)
+  - name: row_order
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の町丁の原典での順番（1 から）。同じ町丁の年齢の行は同じ値
+      en: Order of the block area in the source for that reference date (starting at 1). Age rows of the same block area have the same value
+  - name: city_code
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（西区 11101 から岩槻区 11110）
+      en: First 5 digits of the local government code of the ward (西区 (Nishi Ward) 11101 to 岩槻区 (Iwatsuki Ward) 11110)
+  - name: city_and_county
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
+  - name: row_type
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 町丁（すべての行）
+      en: 町丁 (block area) (all rows)
+  - name: street_address
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。西大宮1丁目）
+      en: Name of the block area (including chome; 西大宮1丁目)
+  - name: age_group
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 0歳 から 99歳 の各歳 / 100歳以上 / 年齢不詳
+      en: Each single year of age from 0歳 to 99歳 / 100歳以上 (100 and over) / 年齢不詳 (age unknown)
+  - name: age_from
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢（歳）。年齢不詳は NULL
+      en: Age (years). NULL for 年齢不詳
+  - name: age_to
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 各歳は年齢（歳）。100歳以上・年齢不詳は NULL
+      en: Age (years) for single years of age. NULL for 100歳以上 and 年齢不詳
+  - name: population_total
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
+  - name: population_male
+    title:
+      ja: 人口（男）
+      en: Population (male)
+  - name: population_female
+    title:
+      ja: 人口（女）
+      en: Population (female)
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その時点の値を載せている CSV の URL
+      en: URL of the CSV that contains the values for that reference date

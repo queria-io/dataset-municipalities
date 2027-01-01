@@ -1,0 +1,36 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: population.working_age_population_map
+title:
+  ja: 国勢調査 生産年齢人口（町丁目の地図）
+  en: 'Population Census: working-age population (map by town and chome)'
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「国勢調査 生産年齢人口（町丁目の地図）」です。列の title
+  は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: feature_id
+  title: FID
+- name: chome_name
+  title: S_NAME
+- name: population_0_14
+  title: pop14minus
+- name: population_15_64
+  title: pop15to64
+- name: population_65_and_over
+  title: pop65plus
+- name: object_id
+  title: ObjectId
+- name: geometry
+  title:
+    ja: 形
+    en: Shape
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

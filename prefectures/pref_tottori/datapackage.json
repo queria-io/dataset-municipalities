@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_tottori",
+  "title": {
+    "ja": "鳥取県のオープンデータ",
+    "en": "Open data of Tottori Prefecture"
+  },
+  "description": {
+    "ja": "鳥取県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nイベントと地域・年齢別人口は県の団体コード310000の行に限ります。\n\n出典：鳥取県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tottori Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nEvents and population by age include only records with prefectural code 310000.\n\nSource: Tottori Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "鳥取県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Tottori Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "310000"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "鳥取県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b57e-7385-70bb-beaf-e9828eeac4bf",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: public_health_centers
+title:
+  ja: 保健所台帳
+  en: Public health center registers

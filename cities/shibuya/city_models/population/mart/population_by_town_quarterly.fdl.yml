@@ -1,0 +1,72 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: population.by_town_quarterly
+title:
+  ja: 渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）
+  en: Population of Shibuya City by town and chome, resident type, age group and sex
+    (quarterly)
+description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「渋谷区の人口（町丁目・住民種別・年齢幅・性別・四半期ごと）」です。列の
+  title は区が付けた列名です。
+sources:
+- arcgis
+primary_key:
+- object_id
+columns:
+- name: data_month
+  title:
+    ja: データ年月
+    en: Data year and month
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+- name: city
+  title:
+    ja: 市区町村
+    en: Municipality
+- name: chome_name
+  title:
+    ja: 町丁目
+    en: Block area (chome)
+- name: chome_code
+  title:
+    ja: 町丁目コード
+    en: Block area (chome) code
+- name: resident_type
+  title:
+    ja: 住民種別
+    en: Resident type
+- name: age_range
+  title:
+    ja: 年齢幅
+    en: Age range
+- name: population_total
+  title:
+    ja: 人口_合計
+    en: 'Population: total'
+- name: population_female
+  title:
+    ja: 人口_女性
+    en: 'Population: female'
+- name: population_male
+  title:
+    ja: 人口_男性
+    en: 'Population: male'
+- name: population_other_sex
+  title:
+    ja: 人口_その他の性別
+    en: 'Population: other sex'
+- name: object_id
+  title: ObjectId
+- name: arcgis_item_id
+  title:
+    ja: ArcGIS のアイテム ID
+    en: ArcGIS item ID
+  description:
+    ja: https://www.arcgis.com/home/item.html?id=<この値> が元のレイヤーのページ
+    en: https://www.arcgis.com/home/item.html?id=<this value> is the page of the source
+      layer

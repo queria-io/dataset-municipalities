@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_wakayama",
+  "title": {
+    "ja": "和歌山県のオープンデータ",
+    "en": "Open data of Wakayama Prefecture"
+  },
+  "description": {
+    "ja": "和歌山県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：和歌山県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Wakayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Wakayama Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "和歌山県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Wakayama Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "300004"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "和歌山県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b580-a8c1-7ab9-848c-be9f8d321f13",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_saitama",
+  "title": {
+    "ja": "埼玉県のオープンデータ",
+    "en": "Open data of Saitama Prefecture"
+  },
+  "description": {
+    "ja": "埼玉県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：埼玉県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Saitama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Saitama Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "埼玉県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Saitama Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "110001"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "埼玉県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b57d-98c0-7117-bb76-501cb81b7d6b",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

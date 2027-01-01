@@ -1,4 +1,4 @@
-# 豊田市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 豊田市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、町丁字別の世帯数と男女別人口（2013 年 6 月から）、町丁字別・1 歳ごとの年齢別人口（2013 年 6 月から）を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は豊田市の「町丁字別人口・世帯数」と「町丁字別年齢別人口（各歳）」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
 topics:

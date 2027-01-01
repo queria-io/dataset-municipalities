@@ -1,4 +1,4 @@
-# 函館市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 函館市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は函館市の「函館市の人口【住民基本台帳人口】」の町別人口表と町別 5 歳階級別人口表で、クリエイティブ・コモンズ表示 2.1 日本ライセンス（CC BY 2.1 JP）に従い、Queria が加工して作成しました。
 topics:

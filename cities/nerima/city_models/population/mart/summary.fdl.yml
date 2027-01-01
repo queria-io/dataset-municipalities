@@ -1,0 +1,69 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: population.summary
+title:
+  ja: 世帯と人口（総括表）
+  en: Households and population (summary)
+description:
+  ja: |-
+    練馬区が公開する「世帯と人口（総括表）」です。住民基本台帳による区全体の世帯数・総人口・日本人の人口・外国人の人口を月次で持ち、1 行が調査年月 × 統計項目 × 区分（男・女・計）です。2016 年 4 月からです。
+
+    - 2021 年 10〜12 月は原典に無く、行がありません
+    - 世帯数は区分を持ちません
+  en: |-
+    The "Households and Population (Summary Table)" published by Nerima Ward. It has the monthly number of households, total population, Japanese population, and foreign population of the whole ward from the resident register, and each row is one survey month, statistical item, and category (male, female, total). It starts in April 2016.
+
+    - October to December 2021 is not in the original and has no rows
+    - The number of households has no category
+topics:
+  - 練馬区
+  - 東京都
+  - 人口
+  - 世帯
+  - 住民基本台帳
+  - 時系列
+sources:
+  - soukatuhyou
+columns:
+  - name: survey_month
+    title:
+      ja: 調査年月
+      en: Survey year and month
+    description:
+      ja: 各月1日時点
+      en: As of day 1 of each month
+  - name: item
+    title:
+      ja: 統計項目
+      en: Statistical item
+    description:
+      ja: 世帯数 / 総人口 / 日本人の人口 / 外国人の人口
+      en: 世帯数 (number of households) / 総人口 (total population) / 日本人の人口 (Japanese population) / 外国人の人口 (foreign population)
+  - name: category
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 男 / 女 / 計。世帯数の行は NULL
+      en: 男 (male) / 女 (female) / 計 (total). NULL for household count rows
+  - name: value
+    title:
+      ja: 数値
+      en: Value
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 世帯 または 人
+      en: 世帯 (households) or 人 (persons)
+  - name: source_url
+    title:
+      ja: 取得元URL
+      en: Source URL
+  - name: source_page
+    title:
+      ja: 公開ページ
+      en: Public page
+    description:
+      ja: 練馬区サイト上の、このデータの公開ページ
+      en: Public page of this data on the Nerima City website

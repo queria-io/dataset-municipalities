@@ -1,0 +1,46 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "pref_miyazaki",
+  "title": {
+    "ja": "宮崎県のオープンデータ",
+    "en": "Open data of Miyazaki Prefecture"
+  },
+  "description": {
+    "ja": "宮崎県が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n介護サービスは令和6年度の介護サービス提供事業所一覧に基づきます。\n\n出典：宮崎県（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Miyazaki Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe care service directory covers fiscal year 2024.\n\nSource: Miyazaki Prefecture (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "宮崎県"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Miyazaki Prefecture"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "450006"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "宮崎県",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b56a-2ed8-7b69-bb0d-22b294a8bf60",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

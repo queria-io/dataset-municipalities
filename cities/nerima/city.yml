@@ -1,4 +1,4 @@
-# 練馬区だけのテーブル（city_models の population・disaster_prevention・procurement・meta）の説明。scripts/generate.py が tabledoc.yml に足す
+# 練馬区だけのテーブル（city_models の population・disaster_prevention・procurement・meta）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   population スキーマに住民基本台帳による世帯と人口の月次の値（総括表・町丁目別・年齢別、2016 年 4 月から）を、disaster_prevention スキーマに避難拠点・帰宅支援ステーション・災害時給水ステーション・防災井戸の一覧を、procurement スキーマに随意契約の締結状況と工事・物品の発注予定を持ちます。出典は練馬区オープンデータサイトと東京都オープンデータカタログ（CC BY 4.0）です。
 image: cover.png

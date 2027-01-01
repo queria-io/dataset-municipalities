@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "higashishirakawa",
+  "title": {
+    "ja": "東白川村のオープンデータ",
+    "en": "Open data of Higashishirakawa Village"
+  },
+  "description": {
+    "ja": "岐阜県東白川村が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：東白川村（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Higashishirakawa Village, Gifu Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Higashishirakawa Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岐阜県",
+      "東白川村"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Gifu Prefecture",
+      "Higashishirakawa Village"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "215074"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "東白川村",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4f0-5ebd-78e2-b76f-d5c228a00c60",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

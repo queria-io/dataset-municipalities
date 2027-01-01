@@ -68,8 +68,8 @@ def fdl_file(kind: str, name: str, doc: dict) -> str:
     return dump({"$schema": f"https://fdl.queria.io/schemas/{kind}/v1.json", kind: name} | fdl_doc(doc))
 
 
-def describe(base: Path, doc: dict) -> None:
-    """Write the description of a dataset."""
+def describe(base: Path, doc: dict, shared: list[dict] = ()) -> None:
+    """Write the description of a dataset. The shared schemas are described in descriptions/ for FDL v2."""
     if not is_v2(base):
         write(base / "tabledoc.yml", dump(doc))
         return
@@ -78,6 +78,8 @@ def describe(base: Path, doc: dict) -> None:
     package = {"$schema": "https://fdl.queria.io/schemas/dataset/v1.json"} | fdl_doc(doc) | {
         "repository": "https://github.com/queria-io/dataset-municipalities", "fdl:id": held, "fdl:dbt": {"manifest": "target/manifest.json", "sql": True}}
     for schema in package.pop("schemas", []):
+        if schema in shared:
+            continue
         name = schema["name"]
         write(base / f"schemas/{name}.fdl.yml", fdl_file("schema", name, {k: v for k, v in schema.items() if k != "name"}))
     write(base / "datapackage.json", json.dumps(package, ensure_ascii=False, indent=2) + "\n")
@@ -97,6 +99,9 @@ def shared_descriptions() -> None:
         schema, table = path.parent.parent.name, path.name.removesuffix(".tabledoc.yml")
         write(ROOT / f"descriptions/{schema}/{table}.fdl.yml",
               fdl_file("table", f"{schema}.{table}", yaml.safe_load(path.read_text())))
+    for schema in city_schemas():
+        write(ROOT / f"descriptions/{schema['name']}.fdl.yml",
+              fdl_file("schema", schema["name"], {k: v for k, v in schema.items() if k != "name"}))
 
 
 def items() -> list[dict]:
@@ -427,6 +432,24 @@ def name_en(m: dict) -> str:
     return f"{result}, {prefecture}" if unique else result
 
 
+def city_schemas() -> list[dict]:
+    """The schemas every municipality has. What the hidden ones hold is said here, not in the dataset description."""
+    return [
+        ods_schema(),
+        {"name": "checks", "description": lang(
+            "公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。"
+            "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。",
+            "The result of comparing each published file with the specification (the stage and the differences from the specification). "
+            "The stage is decided by the published file, not by the rows after Queria's corrections.",
+        ), "hidden": True},
+        {"name": "notices", "description": lang(
+            "公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページです（全国分は municipal_notices）。",
+            "The bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website "
+            "(the nationwide data is in municipal_notices).",
+        ), "hidden": True},
+    ]
+
+
 def city(m: dict, all_items: list[dict]) -> None:
     name = m["dataset"]
     scoped_items = [item for item in all_items if item.get("sources_only") and registry.applies(item, m["lg_code"])]
@@ -439,23 +462,6 @@ def city(m: dict, all_items: list[dict]) -> None:
     place_en = name_en(m) if prefecture else f"{name_en(m)}, {prefecture_en(m['prefecture'])}"
     if not prefecture and ", " in name_en(m):
         place_en = f"{name_en(m)}"
-    # What the hidden schemas hold is said on the schemas, not in the dataset description.
-    hidden = {
-        "checks": lang(
-            "公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。"
-            "段階は公開されたファイルで決め、Queria が直したあとの行では決めません。",
-            "The result of comparing each published file with the specification (the stage and the differences from the specification). "
-            "The stage is decided by the published file, not by the rows after Queria's corrections.",
-        ),
-        "notices": lang(
-            "市区町村のデータセットと同じ形のテーブルです。都道府県の公式サイトはまだ巡回していないため、行がありません。",
-            "The same tables as in the municipality datasets. They have no rows because the websites of prefectures are not crawled yet.",
-        ) if prefecture else lang(
-            "公式サイトを巡回して集めた入札公告・入札結果・プロポーザル・補助金と助成のページです（全国分は municipal_notices）。",
-            "The bid notices, bid results, proposals, and subsidy and grant pages collected by crawling the official website "
-            "(the nationwide data is in municipal_notices).",
-        ),
-    }
     # The summary comes first and the paragraph on the source last. What a municipality
     # adds (city.yml, its scoped items) goes between them.
     summary = lang(
@@ -464,9 +470,9 @@ def city(m: dict, all_items: list[dict]) -> None:
         "arranged with the column names and order of the specification.",
     )
     credit = lang(
-        f"出典：{m['name']}（各ファイルの URL は checks.source に{'' if prefecture else '、巡回したページの URL は notices.notice に'}あります）。"
+        f"出典：{m['name']}（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。"
         "Queria が加工したものです。",
-        f"Source: {name_en(m)} (the URL of each file is in checks.source{'' if prefecture else ', and the URL of each crawled page is in notices.notice'}). "
+        f"Source: {name_en(m)} (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). "
         "Processed by Queria.",
     )
     middle = {
@@ -514,11 +520,12 @@ def city(m: dict, all_items: list[dict]) -> None:
     doc["topics"] = dataset_topics(
         doc["topics"], {m["prefecture"]: prefecture_en(m["prefecture"]), m["name"]: name_en(m)}
         | {item["name"]: item["name_en"] for item in all_items})
-    schemas = {"ods": ods_schema()} | {schema["name"]: schema for schema in doc.get("schemas", [])}
-    for name_to_hide in ("checks", "notices"):
-        schemas.setdefault(name_to_hide, {"name": name_to_hide, "description": hidden[name_to_hide]})["hidden"] = True
+    ods, *hidden = city_schemas()
+    schemas = {"ods": ods} | {schema["name"]: schema for schema in doc.get("schemas", [])}
+    for schema in hidden:
+        schemas.setdefault(schema["name"], schema)["hidden"] = True
     doc["schemas"] = list(schemas.values())
-    describe(base, doc)
+    describe(base, doc, shared=city_schemas())
     fetch = ('sys.path.insert(0, ".")\nrunpy.run_path("fetch.py", run_name="__main__")\n') if (base / "fetch.py").exists() else ""
     write(base / "main.py", f'''"""{m['name']}のデータセットを作る。shared/scripts/build-fdl.sh がこのディレクトリで実行する"""
 

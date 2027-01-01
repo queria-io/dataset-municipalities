@@ -1,0 +1,87 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: stats.household_budget_by_expenditure_septile
+title:
+  ja: 都民のくらしむき 生計支出7分位階層別の家計支出（全世帯）
+  en: "Tokyo Household Budget Survey: monthly household expenditure by living expenditure septile (all households)"
+description:
+  ja: |-
+    東京都生計分析調査（都民のくらしむき）の年報の生計支出 7 分位階層別の表（2012 年からは第 2 表、2006〜2011 年は第 3 表）で、東京都内の全世帯の 1 世帯当たり年平均 1 か月間の生計支出を、生計支出の 7 分位階層（第 1 階層〜第 7 階層）と都平均で、用途別・品目別に持ちます。1 行が 1 年・1 階層・1 項目で、2006 年からです。
+
+    - 7 分位階層は、世帯を生計支出の少ない方から順に並べて 7 等分したもので、第 1 階層が最も少なく、第 7 階層が最も多い階層です。年間収入で分けた階層は household_budget_by_income_septile にあり、同じ番号の階層でも世帯の集まりが違います
+    - 項目は原典の見出しを「／」で連結したもので、上位の項目を含みます（「生計支出／消費支出／食料／外食」など）。同じ年の項目を足さないでください。世帯数分布・調査世帯数・世帯人員・有業人員・世帯主平均年齢も項目として入り、単位は unit 列にあります。平均年間収入の項目はありません
+    - 世帯数分布は、都内の世帯を 10,000 とした各階層の世帯の数です
+    - share（構成比）は消費支出を 100 とした割合です。「現物総額」で始まる項目だけは現物総額を 100 とした割合です。growth_rate（対前年増加率）は都平均だけにあります
+    - 「（再掲）」を含む項目（「生計支出／（再掲）教育関係費」など）は 2012 年からです
+    - 2006〜2018 年は、現物総額（品目別の現物で受け取った額）の項目が入っています。2018 年は項目だけがあり、値は空です
+    - 2025 年の年報から、被服の項目名が「男子用・婦人用」から「男性用・女性用」に変わりました（洋服・シャツ・セーター類・下着類）。「めん類」は 2006〜2014 年だけで、2015 年からは「麺類」です。諸雑費の「その他の諸雑費」は 2006〜2009 年だけで、2010 年からは「他の諸雑費」です
+  en: |-
+    The table by living expenditure septile in the annual report of the Tokyo Family Income and Expenditure Survey (Tomin no Kurashimuki): Table 2 from 2012, Table 3 for 2006-2011. It gives the annual average monthly living expenditure per household for all households in Tokyo, by living expenditure septile (classes 1 to 7) and the Tokyo average, by purpose and item, from 2006. Each row is one year, one septile, and one item.
+
+    - Septiles divide households into seven equal groups ordered by living expenditure. Class 1 (第1階層) spends the least and class 7 (第7階層) the most. Classes divided by annual income are in household_budget_by_income_septile; classes with the same number in the two tables are different groups of households.
+    - Item names are the headings of the source joined with "／", and include higher-level items (for example "生計支出／消費支出／食料／外食"). Do not sum items of the same year. Household distribution, number of surveyed households, household size, number of earners, and average age of the household head are also included as items, with units in the unit column. Average annual income is not included.
+    - Household distribution is the number of households in each class, with the households in Tokyo set to 10,000.
+    - share is the ratio with consumption expenditure set to 100. Only for items starting with "現物総額" (total in-kind amount), it is the ratio with the total in-kind amount set to 100. growth_rate (year-on-year growth rate) exists only for the Tokyo average.
+    - Items containing "（再掲）" (regrouped totals, for example "生計支出／（再掲）教育関係費") are available from 2012.
+    - For 2006-2018, items for the total in-kind amount (the amount received in kind by item) are included. For 2018 these items have no values.
+    - From the 2025 annual report, clothing item names changed from "男子用・婦人用" to "男性用・女性用" (suits, shirts, sweaters, and underwear). "めん類" appears only in 2006-2014, and "麺類" from 2015. "その他の諸雑費" (other miscellaneous expenses) appears only in 2006-2009, and "他の諸雑費" from 2010.
+topics:
+  - 東京都
+  - 家計
+  - 家計調査
+  - 生計支出
+  - 消費支出
+  - 支出階層
+  - 世帯
+  - 時系列
+sources:
+  - sb-index
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の年平均
+      en: Reference year (Western calendar). Values are annual averages for January to December
+  - name: expenditure_septile
+    title:
+      ja: 生計支出7分位階層
+      en: Living expenditure septile
+    description:
+      ja: 都平均、第1階層〜第7階層。第1階層が生計支出の最も少ない階層
+      en: Tokyo average (都平均) and the 1st to 7th classes (第1階層〜第7階層). The 1st class has the lowest living expenditure
+  - name: item
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+      en: Item name made by joining the headings of the original source with "／". Includes higher-level items
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: value の単位。円・人・世帯・歳・万分比
+      en: Unit of value. 円 (yen), 人 (persons), 世帯 (households), 歳 (years of age), 万分比 (per ten thousand)
+  - name: value
+    title:
+      ja: 実数
+      en: Actual value
+    description:
+      ja: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+      en: Annual average of monthly amounts, numbers of persons, etc. per household. Empty where not applicable
+  - name: share
+    title:
+      ja: 構成比
+      en: Composition ratio
+    description:
+      ja: ％。消費支出を100とした割合（現物総額の項目は現物総額を100とした割合）。該当なしは空
+      en: Percent. Share with consumption expenditure as 100 (for items of the total in kind, share with the total in kind as 100). Empty when not applicable
+  - name: growth_rate
+    title:
+      ja: 対前年増加率
+      en: Year-over-year growth rate
+    description:
+      ja: ％。都平均だけ。該当なしは空
+      en: ％. Tokyo average only. Empty where not applicable

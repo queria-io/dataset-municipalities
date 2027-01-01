@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "iwade",
+  "title": {
+    "ja": "岩出市のオープンデータ",
+    "en": "Open data of Iwade City"
+  },
+  "description": {
+    "ja": "和歌山県岩出市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：岩出市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Iwade City, Wakayama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Iwade City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "和歌山県",
+      "岩出市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Wakayama Prefecture",
+      "Iwade City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "302091"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "岩出市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b504-0ff3-79e2-9df9-9aa9af797bbb",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

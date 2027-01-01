@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "tabuse",
+  "title": {
+    "ja": "田布施町のオープンデータ",
+    "en": "Open data of Tabuse Town"
+  },
+  "description": {
+    "ja": "山口県田布施町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：田布施町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Tabuse Town, Yamaguchi Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Tabuse Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "山口県",
+      "田布施町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Yamaguchi Prefecture",
+      "Tabuse Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "353434"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "田布施町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b596-eb42-7bc9-8a01-92a8fae52f5f",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "takizawa",
+  "title": {
+    "ja": "滝沢市のオープンデータ",
+    "en": "Open data of Takizawa City"
+  },
+  "description": {
+    "ja": "岩手県滝沢市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：滝沢市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Takizawa City, Iwate Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Takizawa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "岩手県",
+      "滝沢市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Iwate Prefecture",
+      "Takizawa City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "032166"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "滝沢市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b599-afb2-7726-9ef7-767de9af345c",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

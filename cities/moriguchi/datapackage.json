@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "moriguchi",
+  "title": {
+    "ja": "守口市のオープンデータ",
+    "en": "Open data of Moriguchi City"
+  },
+  "description": {
+    "ja": "大阪府守口市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：守口市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Moriguchi City, Osaka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Moriguchi City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "大阪府",
+      "守口市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Osaka Prefecture",
+      "Moriguchi City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "272094"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "守口市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b53e-1c20-7a85-8f37-51b2e846e28f",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

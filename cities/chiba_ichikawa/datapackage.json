@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "chiba_ichikawa",
+  "title": {
+    "ja": "市川市のオープンデータ",
+    "en": "Open data of Ichikawa City, Chiba"
+  },
+  "description": {
+    "ja": "千葉県市川市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：市川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n市川市が公開する[市川市 地籍図（令和8年1月1日時点）](https://www.city.ichikawa.lg.jp/page/4744.html)（CC BY 4.0）を Queria が加工したものです。 同梱の字コード表で町字を補い、地番と座標形式をそろえました。",
+    "en": "Open data published by Ichikawa City, Chiba. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Ichikawa City, Chiba (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nQueria processed the [Ichikawa City cadastral map](https://www.city.ichikawa.lg.jp/page/4744.html) as of January 1, 2026, published by Ichikawa City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). Town names were added from the accompanying aza code table, and lot numbers and coordinate formats were standardized."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "千葉県",
+      "市川市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Chiba Prefecture",
+      "Ichikawa City, Chiba"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "122033"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "市川市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4c6-b289-7f4d-96ee-f731b65d55ad",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

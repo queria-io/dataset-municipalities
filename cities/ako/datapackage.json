@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "ako",
+  "title": {
+    "ja": "赤穂市のオープンデータ",
+    "en": "Open data of Ako City"
+  },
+  "description": {
+    "ja": "兵庫県赤穂市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：赤穂市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Ako City, Hyogo Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Ako City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "兵庫県",
+      "赤穂市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Hyogo Prefecture",
+      "Ako City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "282120"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "赤穂市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4b6-5d24-71cd-b4d6-f9cc7b274133",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,0 +1,88 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: procurement.planned_goods
+title:
+  ja: 物品買入れの発注予定
+  en: Planned procurement of goods
+description:
+  ja: '都内の区市町村が公表した、物品買入れ契約（一般競争入札）の発注予定です。1 行は 1 件で、種目・件名・納入場所・納期・概要・入札時期の列があります。今は練馬区だけを収録しています。
+
+
+    - 区市町村は半期ごとに同じファイルを差し替えて公表するため、公開中の最新の半期だけを収録しています（`period_label`）'
+  en: 'Planned orders for goods purchase contracts (open competitive bidding), published
+    by municipalities in Tokyo. Each row is one item, with category, title, delivery
+    location, delivery deadline, summary, and bidding period. Currently only Nerima
+    Ward is included.
+
+
+    - Municipalities replace the same file every half year, so only the latest half-year
+    currently published is included (see `period_label`).'
+topics:
+- 東京都
+- 練馬区
+- 発注予定
+- 物品
+- 入札
+- 調達
+sources:
+- t131202d0000000114
+columns:
+- name: org_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: org_name
+  title:
+    ja: 地方公共団体名
+    en: Local government name
+- name: category
+  title:
+    ja: 区分
+    en: Category
+- name: period_label
+  title:
+    ja: 公表対象期間
+    en: Period covered by the announcement
+- name: item_type
+  title:
+    ja: 種目
+    en: Species
+- name: title
+  title:
+    ja: 件名
+    en: Subject
+- name: delivery_place
+  title:
+    ja: 納入場所
+    en: Delivery location
+- name: delivery_deadline
+  title:
+    ja: 納期
+    en: Delivery deadline
+  description:
+    ja: 原典の表記（「令和9年3月」）
+    en: Notation as in the original source ("令和9年3月")
+- name: summary
+  title:
+    ja: 概要
+    en: Summary
+- name: bidding_method
+  title:
+    ja: 入札方法（予定）
+    en: Bidding method (planned)
+- name: bidding_timing
+  title:
+    ja: 入札時期（予定）
+    en: Bidding timing (planned)
+- name: note
+  title:
+    ja: 備考
+    en: Remarks
+- name: source_resource
+  title:
+    ja: リソース名
+    en: Resource name
+- name: source_url
+  title:
+    ja: 取得元URL
+    en: Source URL

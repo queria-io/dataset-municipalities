@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "sukagawa",
+  "title": {
+    "ja": "須賀川市のオープンデータ",
+    "en": "Open data of Sukagawa City"
+  },
+  "description": {
+    "ja": "福島県須賀川市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：須賀川市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Sukagawa City, Fukushima Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Sukagawa City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福島県",
+      "須賀川市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukushima Prefecture",
+      "Sukagawa City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "072079"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "須賀川市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b595-bef5-7874-a4f8-a4b5e644fb81",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

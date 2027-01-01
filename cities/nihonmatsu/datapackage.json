@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "nihonmatsu",
+  "title": {
+    "ja": "二本松市のオープンデータ",
+    "en": "Open data of Nihonmatsu City"
+  },
+  "description": {
+    "ja": "福島県二本松市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：二本松市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Nihonmatsu City, Fukushima Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Nihonmatsu City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福島県",
+      "二本松市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukushima Prefecture",
+      "Nihonmatsu City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "072109"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "二本松市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b552-20d9-7446-a3a3-0334afa2f7f3",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

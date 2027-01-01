@@ -1,4 +1,4 @@
-# 東京都だけのテーブル（city_models の catalog・childcare・construction・disaster・public_health_centers・stats・industry）の説明。scripts/generate.py が tabledoc.yml に足す
+# 東京都だけのテーブル（city_models の catalog・childcare・construction・disaster・public_health_centers・stats・industry）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   catalog スキーマに東京都オープンデータカタログに登録された全データセットのメタデータを、childcare スキーマに都内の認可保育所と児童館を、construction スキーマに 23 区内の都道の路上工事と都営地下鉄のエレベーター点検・工事日程を、disaster スキーマに町丁目別の地震の地域危険度を、public_health_centers スキーマに保健所台帳の食品関係営業と環境衛生施設を、stats スキーマに住民基本台帳による世帯と人口・町丁別の世帯数と人口・外国人人口・毎月勤労統計調査・東京の労働力・都民のくらしむきを、industry スキーマに第3次産業活動指数を持ちます。出典は東京都オープンデータカタログ、東京都福祉局、東京都建設局、東京都交通局、東京都都市整備局、東京都保健医療局、東京都総務局統計部（CC BY 4.0）です。
 image: cover.png

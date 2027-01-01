@@ -1,0 +1,48 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "uenohara",
+  "title": {
+    "ja": "上野原市のオープンデータ",
+    "en": "Open data of Uenohara City"
+  },
+  "description": {
+    "ja": "山梨県上野原市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：上野原市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Uenohara City, Yamanashi Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nSource: Uenohara City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "山梨県",
+      "上野原市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Yamanashi Prefecture",
+      "Uenohara City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "192121"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "上野原市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b5a4-3aba-78ff-a20d-20783ccdbd77",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

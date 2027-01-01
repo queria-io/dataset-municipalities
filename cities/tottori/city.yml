@@ -1,4 +1,4 @@
-# 鳥取市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 鳥取市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、町丁別の世帯数と男女別人口、町丁別・5 歳階級別の男女別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は鳥取市公式ウェブサイトの「町別世帯数・人口」（https://www.city.tottori.lg.jp/page/1012.html）と「町別世帯数、年齢(5歳階級)別人口」（https://www.city.tottori.lg.jp/page/1020.html）で、公共データ利用規約（第1.0版）（PDL1.0）に従い、Queria が加工して作成しました。
 topics:

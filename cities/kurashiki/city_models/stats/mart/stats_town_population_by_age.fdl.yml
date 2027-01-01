@@ -1,0 +1,130 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: stats.town_population_by_age
+title:
+  ja: 町丁別・年齢別の人口
+  en: Population by town and age
+description:
+  ja: |-
+    倉敷市の「町名別5歳区切り人口」の年齢階級別の人口です。住民基本台帳による町丁（町または丁目）ごとの値で、各年の 1 月 1 日に最も近い時点と最新の時点を持ちます。1 行が 1 時点の、全市・地区・小地区・町丁のいずれかの、総数または 1 つの年齢階級の行で、行ごとに出典の CSV の URL を持ちます。
+
+    - `row_type`・`street_address`・行の順は、町丁別の世帯数と人口（`town_population`）と同じ決まりです。区分をまたいで足すと同じ人口を重ねて数えるので、使う区分を 1 つ選びます。年齢ごとの人口を見るときは `age_group` が `総数` の行を除きます
+    - 年齢階級は時点によって違います。`75歳以上` を 1 つにまとめた時点と、`100歳以上` まで 5 歳ごとに分けた時点があります。時点をまたいで比べるときは、75 歳以上を `age_from >= 75` で合計します
+    - 総数の行は `age_from` と `age_to` が NULL、`75歳以上`・`100歳以上` は `age_to` が NULL です
+    - 原典に年齢の男女別の値は無いため、`population_male`・`population_female` は NULL です。男女別の人口は `town_population` にあります
+    - どの時点も、総数の行は同じ時点の町丁別の世帯数と人口と一致します。秘匿はありません
+  en: |-
+    The population by age group in "Population by Town and Five-Year Age Group" of Kurashiki City, from the Basic Resident Register, by town or chome, at the point nearest to January 1 of each year and at the latest point. Each row is the total or one age group of the city, a district, a sub-district or a town, at one point in time, with the URL of the source CSV.
+
+    - `row_type`, `street_address` and the order of rows follow the same rules as households and population by town (`town_population`). Adding rows of different types counts the same people more than once, so choose one type. To see the population by age, exclude the rows whose `age_group` is `総数`
+    - The age groups differ between points. Some points have a single `75歳以上` group, and others have five-year groups up to `100歳以上`. To compare points, sum the ages 75 and over with `age_from >= 75`
+    - The total row has NULL `age_from` and `age_to`, and `75歳以上` and `100歳以上` have NULL `age_to`
+    - The source has no values by sex for age groups, so `population_male` and `population_female` are NULL. The population by sex is in `town_population`
+    - At every point, the total rows equal the households and population by town of the same point. There is no suppression
+topics:
+  - 岡山県
+  - 倉敷市
+  - 人口
+  - 年齢別人口
+  - 町丁
+  - 時系列
+sources:
+  - town-population
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+      en: Year (Western calendar) of as_of_date. The same year can have two reference dates. To narrow to one reference date per year, select by as_of_date
+  - name: as_of_date
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い時点と、最新の時点）
+      en: Reference date of the count (as of month-end in the source; the date closest to January 1 of each year, and the latest date)
+  - name: row_order
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の市・地区・町丁の順番（1 から）。同じ市・地区・町丁の年齢の行は同じ番号
+      en: Order of the city, district, or block area within that reference date (starting at 1). Age rows of the same city, district, or block area share the same number
+  - name: city_code
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 倉敷市の全国地方公共団体コードの上5桁（33202）
+      en: First 5 digits of the local government code of Kurashiki City (33202)
+  - name: city_and_county
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 倉敷市
+      en: 倉敷市 (Kurashiki City)
+  - name: row_type
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 地区 / 小地区 / 町丁
+      en: 市 (citywide total) / 地区 (district) / 小地区 (sub-district) / 町丁 (block area)
+  - name: street_address
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 地区・小地区・町丁の名前。全市の行は NULL。空白を除き数字を半角にそろえた名前
+      en: Name of the district, sub-district, or block area. NULL for citywide rows. Names with spaces removed and digits normalized to half-width
+  - name: age_group
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数 / 0～4歳 などの 5 歳階級（「～」は全角） / 75歳以上 または 100歳以上
+      en: 総数 (total) / 5-year age groups such as 0～4歳 ("～" is full-width) / 75歳以上 or 100歳以上
+  - name: age_from
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
+  - name: age_to
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と「〜歳以上」は NULL
+      en: Upper age limit (years of age). NULL for 総数 and "〜歳以上" (that age and over)
+  - name: population_total
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
+  - name: population_male
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 原典に年齢の男女別が無いため NULL
+      en: NULL because the source has no breakdown of ages by sex
+  - name: population_female
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 原典に年齢の男女別が無いため NULL
+      en: NULL because the source has no breakdown of ages by sex
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せている CSV の URL
+      en: URL of the CSV that contains the values of the row

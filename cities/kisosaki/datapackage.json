@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "kisosaki",
+  "title": {
+    "ja": "木曽岬町のオープンデータ",
+    "en": "Open data of Kisosaki Town"
+  },
+  "description": {
+    "ja": "三重県木曽岬町が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：木曽岬町（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
+    "en": "Open data published by Kisosaki Town, Mie Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Kisosaki Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "三重県",
+      "木曽岬町"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Mie Prefecture",
+      "Kisosaki Town"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "243035"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "木曽岬町",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b51a-8569-7c9c-9a5f-817009860f4c",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

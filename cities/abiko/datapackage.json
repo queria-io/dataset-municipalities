@@ -1,0 +1,49 @@
+{
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "name": "abiko",
+  "title": {
+    "ja": "我孫子市のオープンデータ",
+    "en": "Open data of Abiko City"
+  },
+  "description": {
+    "ja": "千葉県我孫子市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\n出典：我孫子市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。\n\n我孫子市の地番参考図は、我孫子市が[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)で公開する [地番参考図（2025年1月1日時点）](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html)を Queria が加工したものです。 原典の大字名と小字名を使い、筆界をJGD2011の平面直角座標第IX系から経緯度に変換しています。 地番欄が空の区画と、意味を確認できなかった「LS-」付きの番号を除きました。 境界と面積を保てる自己接触は補正し、補正後も自己交差が残る37筆を除きました。 [配布ファイル](https://opendata.pref.chiba.lg.jp/datasets/3657)",
+    "en": "Open data published by Abiko City, Chiba Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nSource: Abiko City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.\n\nThe parcel reference map of Abiko City uses its [Parcel Reference Map as of January 1, 2025](https://www.city.abiko.chiba.jp/kurashi/zeikin/property/tibanzu_opendata.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and processed by Queria. Queria combines the source oaza and koaza names and converts the geometry from JGD2011 Japan Plane Rectangular CS IX to longitude and latitude. Features without lot numbers and labels with an unverified \"LS-\" prefix were excluded. Queria repaired self-touching contours where their boundaries and area could be preserved and excluded 37 parcels with remaining self-intersections. [Download files](https://opendata.pref.chiba.lg.jp/datasets/3657)"
+  },
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "千葉県",
+      "我孫子市"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Chiba Prefecture",
+      "Abiko City"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "122220"
+  ],
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "contributors": [
+    {
+      "id": "publisher",
+      "title": "我孫子市",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "image": "cover.png",
+  "repository": "https://github.com/queria-io/dataset-municipalities",
+  "fdl:id": "01a2b4ac-35ef-7a0b-9f71-3068b727f5c8",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

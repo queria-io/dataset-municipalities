@@ -1,4 +1,4 @@
-# 北九州市だけのテーブル（city_models の stats）の説明。scripts/generate.py が tabledoc.yml に足す
+# 北九州市だけのテーブル（city_models の stats）の説明。scripts/generate.py が datapackage.json に足す
 description: |-
   stats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口、町丁別・年齢 5 歳階級別の人口を、1989 年 9 月末から、各年の 1 月 1 日に最も近い時点（1999 年までは前年の 9 月末、2000 年からは 3 月末）と最新の時点で持ちます。出典は北九州市のオープンデータ「各月町・世帯・男女・年齢別」（区ごと）と「各月年齢・区・男女別」で、クリエイティブ・コモンズ 表示（CC BY）に従い、Queria が加工して作成しました。
 topics:
