@@ -9,12 +9,22 @@
     "ja": "各自治体が公開した「医療機関一覧」を、デジタル庁「自治体標準オープンデータセット」の定義書の列名・並びに統一し、全国分を 1 つのテーブルにまとめたデータセットです。都道府県・市区町村ごとのデータセット（pref_tokyo・kurume など）から作っています。\n\nどの自治体が公開しているか、ファイルが定義書とどう違うかは open_data_coverage にあります。\n\n出典：各自治体が公開したオープンデータ（行ごとの URL は source_url の列にあります）。Queria が加工したものです。\n\n売木村の出典は三遠南信地域連携ビジョン推進会議の[病院](https://sena-opendata.jp/dataset/detail/11)（2022年4月時点、[CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)）です。Queriaが売木村の行を抽出し、加工しました。",
     "en": "A dataset that combines the \"Medical Institution List\" published by each municipality, arranged with the column names and order of the specification of the Digital Agency's \"Standard Open Dataset for Local Governments\", for all of Japan in one table. It is built from the datasets of each prefecture and municipality (such as pref_tokyo and kurume).\n\nWhich municipalities publish the data, and how each file differs from the specification, are in open_data_coverage.\n\nSource: Open data published by each municipality (the URL of each row is in the source_url column). Processed by Queria.\n\nUrugi Village data comes from [Hospitals](https://sena-opendata.jp/dataset/detail/11) (April 2022, [CC BY 2.1 JP](https://creativecommons.org/licenses/by/2.1/jp/)) by the San-En-Nanshin Regional Cooperation Vision Promotion Council. Queria extracted and processed the village's records."
   },
-  "topics": [
-    "自治体標準オープンデータセット",
-    "オープンデータ",
-    "医療機関一覧"
-  ],
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "医療機関一覧"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Medical Institution List"
+    ]
+  },
   "language": "ja",
+  "spatial_coverage": [
+    "JP"
+  ],
   "licenses": [
     "CC-BY-4.0",
     "CC-BY-2.1-JP"

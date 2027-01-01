@@ -21,11 +21,19 @@ description:
 
     Queria processed Makubetsu Town’s parcel boundaries, separating town names and lot numbers from the source field and preserving the source longitude and latitude. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) [Source](https://www2.wagmap.jp/makubetsu/OpenDataDetail?lid=23&mids=6)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 幕別町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 幕別町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Makubetsu Town
 language: ja
+spatial_coverage:
+- 016438
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

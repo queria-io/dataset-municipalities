@@ -21,11 +21,19 @@ description:
 
     Adapted from [Fukushima Prefecture’s return support data](https://www.pref.fukushima.lg.jp/sec/11045a/open-data-kikan.html) under CC BY 2.1 JP (http://creativecommons.org/licenses/by/2.1/jp/). Last updated February 6, 2017. Facilities may have changed.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 飯舘村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 飯舘村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Iitate Village
 language: ja
+spatial_coverage:
+- '075647'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

@@ -21,11 +21,19 @@ description:
 
     Queria processed the [parcel reference map](https://data.bodik.jp/dataset/423076_tibansankouzu) published by Nagayo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The published go names and numeric lot and branch numbers were retained. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 長崎県
-- 長与町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 長崎県
+  - 長与町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nagasaki Prefecture
+  - Nagayo Town
 language: ja
+spatial_coverage:
+- '423076'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

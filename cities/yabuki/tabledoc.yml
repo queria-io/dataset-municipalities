@@ -21,11 +21,19 @@ description:
 
     Queria processed Yabuki Town's parcel reference map as of January 1, 2026, published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria retained numbered parcels with valid source and output geometries, repairing self-touching rings where the boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福島県
-- 矢吹町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福島県
+  - 矢吹町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukushima Prefecture
+  - Yabuki Town
 language: ja
+spatial_coverage:
+- '074667'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

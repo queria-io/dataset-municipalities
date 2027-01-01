@@ -17,10 +17,17 @@ description:
 
     Source: Aichi Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 愛知県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 愛知県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Aichi Prefecture
 language: ja
+spatial_coverage:
+- '230006'
 licenses:
 - CC-BY-4.0
 - CC-BY-2.1-JP

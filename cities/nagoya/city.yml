@@ -16,6 +16,8 @@ sources:
 update_frequency: yearly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the registered population by school district and town, as of January 1 of each year since 2006. The source is "Statistics Nagoya" of Nagoya City (CC BY 4.0).

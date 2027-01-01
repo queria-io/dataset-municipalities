@@ -25,11 +25,19 @@ description:
 
     Queria processed the [registered parcel data](https://data.bodik.jp/dataset/403822_tk2026) published by Mizumaki Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the bundled oaza boundaries to add oaza names and extracted lot numbers from the parcel keys. Features marked N were excluded, and coordinates were converted to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 水巻町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 水巻町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Mizumaki Town
 language: ja
+spatial_coverage:
+- '403822'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

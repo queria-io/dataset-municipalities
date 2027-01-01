@@ -13,11 +13,19 @@ description:
 
     Source: Kato City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 兵庫県
-- 加東市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 兵庫県
+  - 加東市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hyogo Prefecture
+  - Kato City
 language: ja
+spatial_coverage:
+- '282286'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -21,11 +21,19 @@ description:
 
     Queria processed the [Nagaokakyo City parcel reference map as of January 1, 2026](https://www.city.nagaokakyo.lg.jp/0000012991.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added town names using the city's code list, excluded features without parcel numbers such as roads and waterways and those without an identified town, and converted coordinates to longitude and latitude. The city's specification notes that the source includes some areas outside Nagaokakyo.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 京都府
-- 長岡京市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 京都府
+  - 長岡京市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kyoto Prefecture
+  - Nagaokakyo City
 language: ja
+spatial_coverage:
+- '262099'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,11 +17,19 @@ description:
 
     Queria processed the [parcel reference map](https://www.town.shiriuchi.hokkaido.jp/chosei/johokokai/opendata.html) published by Shiriuchi Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria matched oaza codes to names using town records and combined numeric main and branch lot numbers. Self-touching contours were repaired where their boundaries and area could be preserved. Coordinates were converted from JGD2000 Japan Plane Rectangular CS XI using the supplied projection definition.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 知内町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 知内町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Shiriuchi Town
 language: ja
+spatial_coverage:
+- '013331'
 licenses:
 - CC-BY-4.0
 contributors:

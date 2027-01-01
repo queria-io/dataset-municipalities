@@ -21,11 +21,19 @@ description:
 
     Queria processed the [Nakama parcel map as of January 1, 2026](https://data.bodik.jp/dataset/402150_tibanzu), published under [CC BY 2.1 Japan](https://creativecommons.org/licenses/by/2.1/jp/). Queria used the town names and lot numbers on the parcel polygons and included numeric lot numbers and their branches. Coordinates were converted to longitude and latitude from JGD2000 Japan Plane Rectangular Zone II, as documented in the [city's guidance and code table](https://www.city.nakama.lg.jp/soshiki/11/19316.html). Self-touching rings were repaired where the boundary and area could be preserved. The name encoded with a private-use character was normalized to 大辻町 using the [city's address statistics](https://www.city.nakama.lg.jp/uploaded/attachment/13199.pdf#page=5).
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 中間市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 中間市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Nakama City
 language: ja
+spatial_coverage:
+- '402150'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

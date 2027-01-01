@@ -17,11 +17,19 @@ description:
 
     Queria adapted [Public Wi-Fi Services at Public Facilities](https://www.pref.niigata.lg.jp/sec/ict/1356846452997.html) by Niigata Prefecture ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) by selecting Aga Town records and standardizing column names.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 新潟県
-- 阿賀町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 新潟県
+  - 阿賀町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Niigata Prefecture
+  - Aga Town
 language: ja
+spatial_coverage:
+- '153851'
 licenses:
 - CC-BY-4.0
 contributors:

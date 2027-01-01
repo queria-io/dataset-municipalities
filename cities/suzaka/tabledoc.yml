@@ -21,11 +21,19 @@ description:
 
     Queria processed [Suzaka City's parcel reference map as of January 1, 2026](https://www.city.suzaka.nagano.jp/soshiki/1021/1572.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names by comparing lot numbers grouped by city town code and by town name in the Digital Agency's [Address Base Registry](https://dataset.address-br.digital.go.jp/). Lot numbers and boundaries come from Suzaka City. The Digital Agency's parcel master used for comparison is based on the Ministry of Justice's [cadastral map data](https://front.geospatial.jp/moj-chizu-xml-readme/), as described in the [ABR terms of use](https://www.digital.go.jp/policies/base_registry_address_tos). Queria retained numeric lot numbers and katakana branch numbers and converted the coordinates from JGD2011 Japan Plane Rectangular CS VIII to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 長野県
-- 須坂市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 長野県
+  - 須坂市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nagano Prefecture
+  - Suzaka City
 language: ja
+spatial_coverage:
+- '202070'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -21,11 +21,19 @@ description:
 
     Queria processed Itami City's January 2026 parcel reference map, published under [Creative Commons Attribution](https://opendefinition.org/licenses/cc-by/). Town names come from town polygons covering each parcel. Identical lot records with the same management keys were deduplicated, and coordinates converted to longitude and latitude. [Source](https://www.geospatial.jp/ckan/dataset/chiban_2026)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 兵庫県
-- 伊丹市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 兵庫県
+  - 伊丹市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hyogo Prefecture
+  - Itami City
 language: ja
+spatial_coverage:
+- '282073'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

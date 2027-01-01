@@ -21,7 +21,14 @@ description:
 
     Source: Official websites of prefectures and municipalities (the URL of each row is in the url column of the files table).
 topics:
-- 入札
-- 都道府県
-- 市区町村
+  ja:
+    - 入札
+    - 都道府県
+    - 市区町村
+  en:
+    - bidding
+    - prefectures
+    - municipalities
 language: ja
+spatial_coverage:
+- JP

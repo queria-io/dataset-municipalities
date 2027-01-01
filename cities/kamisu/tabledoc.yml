@@ -17,11 +17,19 @@ description:
 
     Queria processed the [Kamisu City Parcel Map](https://www.city.kamisu.ibaraki.jp/opendata/1003203/1014174.html) as of January 1, 2026, published by Kamisu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja). The town names retain the oaza and koaza from the source. Chome names are joined directly; other koaza names are joined using the character aza. Coordinates were converted to longitude and latitude and written to 10 decimal places. The map is a city reference and cannot be used for land registration, area measurement, or verification of property rights.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 茨城県
-- 神栖市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 茨城県
+  - 神栖市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Ibaraki Prefecture
+  - Kamisu City
 language: ja
+spatial_coverage:
+- 082325
 licenses:
 - CC-BY-4.0
 contributors:

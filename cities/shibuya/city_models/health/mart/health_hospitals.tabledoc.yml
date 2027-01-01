@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 病院一覧
+title:
+  ja: 病院一覧
+  en: Hospitals
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「病院一覧」です。列の title は区が付けた列名です。
 sources:
 - arcgis

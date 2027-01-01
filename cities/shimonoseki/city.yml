@@ -23,6 +23,8 @@ sources:
 update_frequency: monthly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex by town, and the population by town, sex and five-year age group, at the point near January 1 of each year and at the latest point. The sources are the Excel files of the pages of Shimonoseki City for the population by five-year age group by town, the population and households by town, and the city population by age, which the city registers in the Yamaguchi Prefecture Open Data Catalog under Creative Commons Attribution (CC BY), processed by Queria. There are no household counts at points before 2018. The population includes foreign residents (the city's table of population and households by district notes that the foreign population is included). For the points in 2015 and 2016, this is not confirmed by a note in the source.

@@ -13,11 +13,19 @@ description:
 
     Source: Shirakawa Town, Gifu (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 岐阜県
-- 白川町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 岐阜県
+  - 白川町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Gifu Prefecture
+  - Shirakawa Town, Gifu
 language: ja
+spatial_coverage:
+- '215066'
 licenses:
 - CC-BY-4.0
 contributors:

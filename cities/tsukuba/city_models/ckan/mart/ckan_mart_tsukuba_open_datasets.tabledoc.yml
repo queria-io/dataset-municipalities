@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 オープンデータ一覧（CKAN のアーカイブ）
+title:
+  ja: つくば市 オープンデータ一覧（CKAN のアーカイブ）
+  en: Tsukuba City list of open data (CKAN archive)
 description: CKAN（つくば市オープンデータカタログ）から取った表のアーカイブです。最新は city の同じ名前の表を見てください。つくば市が公開するオープンデータの一覧。1行が1データで、データ名称・分類・掲載ページの URL・ライセンス・最終更新日を持つ。
 topics:
   - オープンデータ

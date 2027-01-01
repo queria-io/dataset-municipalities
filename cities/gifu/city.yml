@@ -16,6 +16,8 @@ sources:
 update_frequency: yearly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town (cho and chome) from the resident register, at the point nearest to January 1 of each year and at the latest point. The source is "Households and Population by Town" in the Gifu City Statistical Yearbook, used under the Public Data License (Version 1.0) (PDL1.0) and processed by Queria.

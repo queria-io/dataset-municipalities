@@ -29,21 +29,39 @@ description:
 
     The parcel number reference map of the 23 wards of Tokyo is the [Tokyo 23 Wards Parcel Number Reference Data (as of January 1, Reiwa 8)](https://catalog.data.metro.tokyo.lg.jp/dataset/t000005d0000000016) published by the Bureau of Taxation, Tokyo Metropolitan Government ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)), processed by Queria. Column names and the coordinate format are standardized, and a contour that touches itself is corrected when the boundary line and the area can be preserved. Lot numbers come from the column prepared for map display. Where that column omits the main number, it is filled in from the column prepared for search. Parcels without a main number in either column keep only the branch number.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 東京都
-- 渋谷区
-- 人口
-- 人流
-- 保健医療
-- 福祉
-- 子育て
-- 防災
-- 環境
-- 交通
-- 区民意識調査
-- GIS
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 東京都
+  - 渋谷区
+  - 人口
+  - 人流
+  - 保健医療
+  - 福祉
+  - 子育て
+  - 防災
+  - 環境
+  - 交通
+  - 区民意識調査
+  - GIS
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokyo Metropolis
+  - Shibuya Ward
+  - population
+  - people flow
+  - health care
+  - welfare
+  - childcare
+  - disaster prevention
+  - environment
+  - transport
+  - resident surveys
+  - GIS
 language: ja
+spatial_coverage:
+- '131130'
 licenses:
 - CC-BY-4.0
 contributors:
@@ -67,33 +85,61 @@ schemas:
     ja: 自治体標準オープンデータセット
     en: Standard Open Dataset for Local Governments
 - name: population
-  title: 人口と世帯
+  title:
+    ja: 人口と世帯
+    en: Population and households
 - name: people_flow
-  title: 人流と施設の利用者
+  title:
+    ja: 人流と施設の利用者
+    en: People flow and facility users
 - name: health
-  title: 保健と医療
+  title:
+    ja: 保健と医療
+    en: Health and medical care
 - name: welfare
-  title: 介護と福祉
+  title:
+    ja: 介護と福祉
+    en: Long-term care and welfare
 - name: childcare
-  title: 子育て
+  title:
+    ja: 子育て
+    en: Child rearing
 - name: disaster_prevention
-  title: 防災
+  title:
+    ja: 防災
+    en: Disaster prevention
 - name: environment
-  title: 環境とごみ
+  title:
+    ja: 環境とごみ
+    en: Environment and waste
 - name: public_safety
-  title: 安全と治安
+  title:
+    ja: 安全と治安
+    en: Safety and public order
 - name: transport
-  title: 交通
+  title:
+    ja: 交通
+    en: Transportation
 - name: facilities
-  title: 施設
+  title:
+    ja: 施設
+    en: Facilities
 - name: finance
-  title: 財政
+  title:
+    ja: 財政
+    en: Public finance
 - name: resident_survey
-  title: 区民意識調査
+  title:
+    ja: 区民意識調査
+    en: Resident awareness survey
 - name: catalog
-  title: オープンデータの一覧
+  title:
+    ja: オープンデータの一覧
+    en: List of open data
 - name: meta
-  title: 取り込み記録
+  title:
+    ja: 取り込み記録
+    en: Import log
 - name: checks
   description:
     ja: 公開されたファイルを定義書と照らした結果（段階と定義書との違い）です。段階は公開されたファイルで決め、Queria が直したあとの行では決めません。

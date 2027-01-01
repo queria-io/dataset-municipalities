@@ -17,11 +17,19 @@ description:
 
     Queria processed [Zentsuji City's parcel map as of January 1, 2026](https://opendata.pref.kagawa.lg.jp/dataset/701.html), published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria combined town and subdivision names, preserved the city’s lot-number notation, and converted coordinates from JGD2000 Japan Plane Rectangular CS IV to longitude and latitude. Self-touching rings were repaired where the parcel boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 香川県
-- 善通寺市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 香川県
+  - 善通寺市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kagawa Prefecture
+  - Zentsuji City
 language: ja
+spatial_coverage:
+- '372048'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -13,10 +13,17 @@ description:
 
     Source: Yamaguchi Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山口県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山口県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamaguchi Prefecture
 language: ja
+spatial_coverage:
+- '350001'
 licenses:
 - CC-BY-4.0
 contributors:

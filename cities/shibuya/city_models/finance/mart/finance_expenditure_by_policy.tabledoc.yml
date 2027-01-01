@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 政策別の歳出決算額
+title:
+  ja: 政策別の歳出決算額
+  en: Settled expenditure by policy
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「政策別の歳出決算額」です。列の title は区が付けた列名です。
 sources:
 - arcgis

@@ -21,11 +21,19 @@ description:
 
     Adapted from the [Handa City parcel map](https://www.city.handa.lg.jp/opendata/1005557/1005561/1004329.html) as of January 1, 2026 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We combined the town and block names and the components of each lot number, converted coordinates to longitude and latitude, omitted shapes without town and lot numbers and repaired self-touching rings.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 愛知県
-- 半田市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 愛知県
+  - 半田市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Aichi Prefecture
+  - Handa City
 language: ja
+spatial_coverage:
+- '232050'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

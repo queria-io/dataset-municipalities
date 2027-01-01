@@ -13,10 +13,17 @@ description:
 
     Source: Shizuoka Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 静岡県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 静岡県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Shizuoka Prefecture
 language: ja
+spatial_coverage:
+- '220001'
 licenses:
 - CC-BY-4.0
 contributors:

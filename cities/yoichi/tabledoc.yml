@@ -13,11 +13,19 @@ description:
 
     Source: Yoichi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 余市町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 余市町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Yoichi Town
 language: ja
+spatial_coverage:
+- 014087
 licenses:
 - CC-BY-4.0
 contributors:

@@ -1,6 +1,8 @@
 # pipelines/arcgis.py の models() が書いたファイル
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 駐輪場の入出庫台数記録（サイカパーキング運営の駐輪場）
+title:
+  ja: 駐輪場の入出庫台数記録（サイカパーキング運営の駐輪場）
+  en: Bicycle parking entries and exits (lots operated by Saika Parking)
 description: 渋谷区が SHIBUYA OPEN DATA（ArcGIS）で公開している「駐輪場の入出庫台数記録（サイカパーキング運営の駐輪場）」です。列の title は区が付けた列名です。
 sources:
 - arcgis

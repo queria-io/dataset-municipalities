@@ -21,11 +21,19 @@ description:
 
     Queria processed [Tomakomai City's parcel reference map as of January 1, 2026 and its town code table](https://www.harp.lg.jp/opendata/dataset/2084.html), both published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria assigned town names using the city's town and subdivision codes and converted boundaries with numeric parcel numbers from Japan Plane Rectangular CS XII on a global geodetic datum to longitude and latitude. Self-touching rings were corrected where the parcel boundary and area could be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 苫小牧市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 苫小牧市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Tomakomai City
 language: ja
+spatial_coverage:
+- '012131'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

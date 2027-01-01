@@ -9,17 +9,32 @@
     "ja": "福岡県久留米市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。\n\nstats スキーマに、住民基本台帳による町丁別の世帯数と男女別人口を、各年の 1 月 1 日と最新の時点で持ちます。出典は久留米市のオープンデータ「町別人口及び世帯数（久留米市）」で、クリエイティブ・コモンズ 表示（CC BY）に従い、Queria が加工して作成しました。\n\n「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。\n\n「住居表示と土地の地番の対照表」も収録します。元のファイルと利用条件は各行に記録します。\n\n出典：久留米市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。",
     "en": "Open data published by Kurume City, Fukuoka Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.\n\nThe stats schema has the number of households and the population by sex of each town from the resident register, at January 1 of each year and at the latest point. The source is \"Population and Households by Town (Kurume City)\" of the Kurume City open data, used under Creative Commons Attribution (CC BY) and processed by Queria.\n\nThe dataset also includes Population and households by town or district. Each row records its source file and license.\n\nThe dataset also includes Residential addresses and land numbers. Each row records its source file and license.\n\nSource: Kurume City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria."
   },
-  "topics": [
-    "自治体標準オープンデータセット",
-    "オープンデータ",
-    "福岡県",
-    "久留米市",
-    "人口",
-    "世帯",
-    "住民基本台帳",
-    "町丁"
-  ],
+  "topics": {
+    "ja": [
+      "自治体標準オープンデータセット",
+      "オープンデータ",
+      "福岡県",
+      "久留米市",
+      "人口",
+      "世帯",
+      "住民基本台帳",
+      "町丁"
+    ],
+    "en": [
+      "standard municipal open datasets",
+      "open data",
+      "Fukuoka Prefecture",
+      "Kurume City",
+      "population",
+      "households",
+      "Basic Resident Register",
+      "neighborhoods"
+    ]
+  },
   "language": "ja",
+  "spatial_coverage": [
+    "402036"
+  ],
   "licenses": [
     "CC-BY-4.0",
     "CC-BY-2.1-JP"

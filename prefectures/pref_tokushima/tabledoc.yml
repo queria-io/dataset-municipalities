@@ -17,10 +17,17 @@ description:
 
     Source: Tokushima Prefecture (the URL of each file is in checks.source). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 徳島県
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 徳島県
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tokushima Prefecture
 language: ja
+spatial_coverage:
+- '360007'
 licenses:
 - CC-BY-4.0
 contributors:

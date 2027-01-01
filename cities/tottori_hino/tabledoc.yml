@@ -13,11 +13,19 @@ description:
 
     Source: Hino Town, Tottori (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 鳥取県
-- 日野町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 鳥取県
+  - 日野町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Tottori Prefecture
+  - Hino Town, Tottori
 language: ja
+spatial_coverage:
+- '314021'
 licenses:
 - CC-BY-4.0
 contributors:

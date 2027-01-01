@@ -21,11 +21,19 @@ description:
 
     Queria processed the [Imizu parcel reference map as of January 1, 2026](https://opendata.city.imizu.toyama.jp/dataset/cadastral_map_data), published by Imizu City under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria added oaza names from the included table and converted the coordinates to longitude and latitude. The dataset includes numeric main and branch lot numbers and excludes labels for roads and waterways, as well as labels with letters or kana that have not been verified as lot numbers. Self-touching rings were split into outer and inner rings where the boundary and area could be preserved. The map shows the approximate arrangement of lot numbers. It cannot be used to establish boundaries or rights, calculate areas, or provide evidence for applications.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 富山県
-- 射水市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 富山県
+  - 射水市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Toyama Prefecture
+  - Imizu City
 language: ja
+spatial_coverage:
+- '162116'
 licenses:
 - CC-BY-4.0
 contributors:

@@ -17,11 +17,19 @@ description:
 
     Queria processed [Funagata's parcel number reference map](https://www.town.funagata.yamagata.jp/s012/opendata/010/010/20230711101613.html), published by the town under [CC BY 4.0](https://www.town.funagata.yamagata.jp/s005/opendata/010/20210818131801.html). Town names come from the code list on the same page. Coordinates were converted from JGD2000 Japan Plane Rectangular CS X using the archive's projection definition. Self-touching rings were repaired where the boundary and area could be preserved. Twenty parcels with remaining self-intersections were excluded.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 山形県
-- 舟形町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 山形県
+  - 舟形町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Yamagata Prefecture
+  - Funagata Town
 language: ja
+spatial_coverage:
+- '063631'
 licenses:
 - CC-BY-4.0
 contributors:

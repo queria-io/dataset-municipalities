@@ -13,11 +13,19 @@ description:
 
     Source: Miki Town, Kagawa (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 香川県
-- 三木町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 香川県
+  - 三木町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Kagawa Prefecture
+  - Miki Town, Kagawa
 language: ja
+spatial_coverage:
+- '373419'
 licenses:
 - CC-BY-4.0
 contributors:

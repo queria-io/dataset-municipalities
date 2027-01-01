@@ -17,6 +17,8 @@ sources:
 update_frequency: yearly
 schemas:
 - name: stats
-  title: 世帯と人口
+  title:
+    ja: 世帯と人口
+    en: Households and population
 description_en: >-
   The stats schema has the number of households and the population by sex of each town (cho and chome) from the resident register, and the population by town and five-year age group, from the end of March 2013, at the point nearest to January 1 of each year and at the latest point. The source is "Population of Amagasaki City (Households and Population by Town and Age, End of March data)" of Amagasaki City, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.

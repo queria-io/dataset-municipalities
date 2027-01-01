@@ -1,0 +1,68 @@
+# データセットのトピックの英語。scripts/generate.py が読む。
+# 都道府県・市区町村の名前と items.yml の項目の名前は、ここに書かない。
+エレベーター: elevators
+オープンデータ: open data
+カタログ: catalog
+メタデータ: metadata
+世帯: households
+世帯数: number of households
+交通: transport
+人口: population
+人流: people flow
+介護: long-term care
+住居番号: residence numbers
+住居表示: residential addresses
+住所: addresses
+住民基本台帳: Basic Resident Register
+保健医療: health care
+保育所: childcare centers
+児童館: children's centers
+入職率: accession rate
+公共施設: public facilities
+公称町: official town names
+公簿人口: registered population
+公衆無線LAN: public Wi-Fi
+労働時間: working hours
+区民意識調査: resident surveys
+営業許可: business permits
+固定資産税: fixed asset tax
+地価: land prices
+地番: lot numbers
+外国人: foreign nationals
+多摩地域: Tama area
+子育て: childcare
+学区: school districts
+学校: schools
+年齢別人口: population by age
+年齢階級: age groups
+投票所: polling places
+施設: facilities
+消防水利: firefighting water sources
+環境: environment
+生活衛生: environmental health
+産業: industry
+町丁: neighborhoods
+町丁字: neighborhoods
+町丁目: neighborhoods
+福祉: welfare
+自治体標準オープンデータセット: standard municipal open datasets
+賃金: wages
+賃金指数: wage indices
+賞与: bonuses
+路上工事: roadworks
+路線価: roadside land values
+道路工事: roadworks
+避難: evacuation
+避難場所: evacuation sites
+防災: disaster prevention
+雇用: employment
+離職率: separation rate
+食品衛生: food sanitation
+飲食店: restaurants
+駐輪場: bicycle parking
+調達: procurement
+随意契約: negotiated contracts
+発注予定: planned orders
+家計: household finances
+地震: earthquakes
+地域危険度: community earthquake risk

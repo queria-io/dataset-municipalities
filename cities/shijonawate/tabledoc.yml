@@ -17,11 +17,19 @@ description:
 
     Source: Shijonawate City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大阪府
-- 四條畷市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大阪府
+  - 四條畷市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Osaka Prefecture
+  - Shijonawate City
 language: ja
+spatial_coverage:
+- '272299'
 licenses:
 - CC-BY-4.0
 contributors:

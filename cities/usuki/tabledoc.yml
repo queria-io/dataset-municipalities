@@ -13,11 +13,19 @@ description:
 
     Source: Usuki City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 大分県
-- 臼杵市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 大分県
+  - 臼杵市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Oita Prefecture
+  - Usuki City
 language: ja
+spatial_coverage:
+- '442062'
 licenses:
 - CC-BY-4.0
 contributors:

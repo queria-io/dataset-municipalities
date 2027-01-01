@@ -21,11 +21,19 @@ description:
 
     The parcel reference map of Soka City uses the city's [Parcel Map Data](https://opendata.pref.saitama.lg.jp/datasets/3688) as of January 1, 2026, published under the Public Data License 1.0 and processed by Queria. Queria links the lot numbers to the polygons using the enclosed table and obtains town names from the oaza boundaries. All source assignments are kept when a polygon has more than one lot number. Queria excludes features without lot numbers and repairs self-touching contours where their boundaries and area can be preserved.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 草加市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 草加市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Soka City
 language: ja
+spatial_coverage:
+- '112216'
 licenses:
 - CC-BY-4.0
 - id: JP-PDL-1.0

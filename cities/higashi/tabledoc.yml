@@ -13,11 +13,19 @@ description:
 
     Source: Higashi Village (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 沖縄県
-- 東村
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 沖縄県
+  - 東村
+  en:
+  - standard municipal open datasets
+  - open data
+  - Okinawa Prefecture
+  - Higashi Village
 language: ja
+spatial_coverage:
+- '473031'
 licenses:
 - CC-BY-4.0
 contributors:

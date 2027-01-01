@@ -13,11 +13,19 @@ description:
 
     Source: Shimoichi Town (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 奈良県
-- 下市町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 奈良県
+  - 下市町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Nara Prefecture
+  - Shimoichi Town
 language: ja
+spatial_coverage:
+- '294438'
 licenses:
 - CC-BY-4.0
 contributors:

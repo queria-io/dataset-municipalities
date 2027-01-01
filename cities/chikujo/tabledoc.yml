@@ -17,11 +17,19 @@ description:
 
     Queria processed the [Chikujo parcel reference map as of January 1, 2026](https://data.bodik.jp/dataset/406473_chiban20260101), published by Chikujo Town under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Queria used the town's specification to map oaza codes to names and excluded areas without a lot number, road and waterway polygons, and areas with undetermined boundaries that carry multiple lot numbers. The coordinates were converted to longitude and latitude. The map shows the lot number arrangement for reference and cannot be used to establish rights or calculate areas.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 福岡県
-- 築上町
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 福岡県
+  - 築上町
+  en:
+  - standard municipal open datasets
+  - open data
+  - Fukuoka Prefecture
+  - Chikujo Town
 language: ja
+spatial_coverage:
+- '406473'
 licenses:
 - CC-BY-4.0
 contributors:

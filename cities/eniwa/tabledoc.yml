@@ -17,11 +17,19 @@ description:
 
     Queria processed Eniwa City's parcel boundaries as of January 1, 2026, published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Town names and numeric lot numbers come from the source. Coordinates were converted to longitude and latitude. Self-touching rings were repaired where the boundary and area could be preserved. [Source](https://www.harp.lg.jp/opendata/dataset/2256.html)
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 北海道
-- 恵庭市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 北海道
+  - 恵庭市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Hokkaido
+  - Eniwa City
 language: ja
+spatial_coverage:
+- 012319
 licenses:
 - CC-BY-4.0
 contributors:

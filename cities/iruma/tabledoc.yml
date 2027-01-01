@@ -17,11 +17,19 @@ description:
 
     Queria processed [Iruma City's parcel reference map](https://opendata.pref.saitama.lg.jp/datasets/3366) under the [Saitama Open Data Portal terms (Public Data License 1.0)](https://opendata.pref.saitama.lg.jp/pages/terms). Queria polygonized the boundary lines and retained faces that entirely contain an annotation line with an unambiguous town and numeric lot number. A comparison with published cadastral parcels identified JGD2000 Japan Plane Rectangular CS IX as the source coordinate system. Queria applied version 4.0.0 of the [Geospatial Information Authority of Japan's correction parameters for the 2011 Tohoku earthquake](https://www.gsi.go.jp/sokuchikijun/sokuchikijun41012.html) to transform the coordinates to JGD2011 and converted them to longitude and latitude.
 topics:
-- 自治体標準オープンデータセット
-- オープンデータ
-- 埼玉県
-- 入間市
+  ja:
+  - 自治体標準オープンデータセット
+  - オープンデータ
+  - 埼玉県
+  - 入間市
+  en:
+  - standard municipal open datasets
+  - open data
+  - Saitama Prefecture
+  - Iruma City
 language: ja
+spatial_coverage:
+- '112259'
 licenses:
 - CC-BY-4.0
 contributors:
