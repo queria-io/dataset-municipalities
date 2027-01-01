@@ -11,28 +11,56 @@ sources:
 - residential_register
 columns:
 - name: layer_id
-  title: レイヤーID
-  description: 中野区のオープンデータカタログがレイヤーに付ける識別子です。
+  title:
+    ja: レイヤーID
+    en: Layer ID
+  description:
+    ja: 中野区のオープンデータカタログがレイヤーに付ける識別子です。
+    en: Identifier that the Nakano City open data catalog assigns to the layer
 - name: layer_name
-  title: レイヤー名
-  description: 街区符号、建物、フロンテージ区切り、住居番号のいずれかです。
+  title:
+    ja: レイヤー名
+    en: Layer name
+  description:
+    ja: 街区符号、建物、フロンテージ区切り、住居番号のいずれかです。
+    en: One of block code, building, frontage division, or residence number
 - name: url
-  title: 取得元URL
-  description: 中野区が公開する配布ファイルのURLです。
+  title:
+    ja: 取得元URL
+    en: Source URL
+  description:
+    ja: 中野区が公開する配布ファイルのURLです。
+    en: URL of the distributed file published by Nakano City
 - name: sha256
   title: SHA-256
-  description: ダウンロードしたファイルのSHA-256です。
+  description:
+    ja: ダウンロードしたファイルのSHA-256です。
+    en: SHA-256 of the downloaded file
 - name: bytes
-  title: ファイルサイズ
-  description: ダウンロードしたファイルのバイト数です。
+  title:
+    ja: ファイルサイズ
+    en: File size
+  description:
+    ja: ダウンロードしたファイルのバイト数です。
+    en: Number of bytes of the downloaded file
 - name: last_modified
-  title: HTTP最終更新時刻
-  description: 配布サーバーのLast-Modifiedヘッダーです。台帳の調査時点や番号の付定日とは異なります。
+  title:
+    ja: HTTP最終更新時刻
+    en: HTTP last modified time
+  description:
+    ja: 配布サーバーのLast-Modifiedヘッダーです。台帳の調査時点や番号の付定日とは異なります。
+    en: Last-Modified header of the distribution server. It differs from the survey date of the register and the date the numbers were assigned
 - name: etag
   title: HTTP ETag
-  description: 配布ファイルの変更確認に使うHTTPヘッダーの値です。
+  description:
+    ja: 配布ファイルの変更確認に使うHTTPヘッダーの値です。
+    en: Value of the HTTP header used to check for changes to the distributed file
 - name: catalog_date
-  title: カタログ掲載のデータ作成基準日
-  description: 中野区の配布一覧がレイヤーごとに表示する日付です。
+  title:
+    ja: カタログ掲載のデータ作成基準日
+    en: Data reference date listed in the catalog
+  description:
+    ja: 中野区の配布一覧がレイヤーごとに表示する日付です。
+    en: Date that the Nakano City distribution list displays for each layer
 primary_key:
 - layer_id

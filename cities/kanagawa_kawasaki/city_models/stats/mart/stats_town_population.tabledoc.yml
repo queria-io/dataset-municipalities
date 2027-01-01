@@ -31,35 +31,77 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（1996〜2004 年は各年の 3 月末、2005 年から各年の 12 月末、ほかに最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（1996〜2004 年は各年の 3 月末、2005 年から各年の 12 月末、ほかに最新の時点）
+      en: Reference date of the count (end of March of each year for 1996〜2004, end of December of each year from 2005, and also the latest date)
   - name: row_order
-    title: 行番号
-    description: その時点の原典での行の順番（1 から）。区の合計の行の次に、その区の町丁の行が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の原典での行の順番（1 から）。区の合計の行の次に、その区の町丁の行が続く
+      en: Order of the row in the source for that reference date (starting at 1). Each ward total row is followed by the block area rows of that ward
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（川崎区 14131 から麻生区 14137）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（川崎区 14131 から麻生区 14137）
+      en: First 5 digits of the local government code of the ward (川崎区 (Kawasaki Ward) 14131 to 麻生区 (Asao Ward) 14137)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁
+      en: 区 (ward total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目を含む。旭町１丁目）。区の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。旭町１丁目）。区の合計の行は NULL
+      en: Name of the block area (including chome; 旭町１丁目). NULL for ward total rows
   - name: household_total
-    title: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿（X）・なし（－）は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿（X）・なし（－）は NULL
+      en: Total of males and females (persons). NULL for suppressed (X) and none (－) values
   - name: population_male
-    title: 人口（男）
+    title:
+      ja: 人口（男）
+      en: Population (male)
   - name: population_female
-    title: 人口（女）
+    title:
+      ja: 人口（女）
+      en: Population (female)
   - name: source_url
-    title: 出典 URL
-    description: その時点の値を載せている Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その時点の値を載せている Excel の URL
+      en: URL of the Excel file that contains the values for that reference date

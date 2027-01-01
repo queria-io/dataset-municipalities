@@ -32,44 +32,100 @@ sources:
   - copyright
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）
+      en: Year (Western calendar) of as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の「○年○月○日現在」）。各年の 1 月 1 日に最も近い時点と、最新の時点
+      en: Reference date ("○年○月○日現在" in the source, meaning as of that date). The date closest to January 1 of each year, and the latest date
   - name: row_order
-    title: 行番号
-    description: その集計時点での行の順番（1 から）。`town_population` の `row_order` と同じ。同じ行の階級の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での行の順番（1 から）。`town_population` の `row_order` と同じ。同じ行の階級の行は同じ番号
+      en: Order of the row for that reference date (starting at 1). Same as `row_order` in `town_population`. Age group rows of the same row share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（青葉区 04101、宮城野区 04102、若林区 04103、太白区 04104、泉区 04105）。市の合計の行は仙台市の 04100
+      en: First 5 digits of the Local government code of the ward (青葉区 04101, 宮城野区 04102, 若林区 04103, 太白区 04104, 泉区 04105). City total rows have 04100 for 仙台市
   - name: city_and_county
-    title: 市区名
-    description: 行が属する区の名前。市の合計の行は仙台市
+    title:
+      ja: 市区名
+      en: City or ward name
+    description:
+      ja: 行が属する区の名前。市の合計の行は仙台市
+      en: Name of the ward the row belongs to. 仙台市 in city total rows
   - name: row_type
-    title: 行の区分
-    description: 市 / 区 / 町丁目 / 字
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市 / 区 / 町丁目 / 字
+      en: 市 (city) / 区 (ward) / 町丁目 (block area (chome)) / 字 (aza)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（区の名前は含まない）。字の行は大字の名前に字を付けた原典の名前。市と区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（区の名前は含まない）。字の行は大字の名前に字を付けた原典の名前。市と区の合計の行は NULL
+      en: Name of the block area (chome) (without the ward name). Aza rows have the source name, which is the oaza name followed by the aza. NULL in city and ward total rows
   - name: age_group
-    title: 年齢階級
-    description: 総数（全年齢の合計）、2007 年 10 月 1 日まで 0歳 から 19歳 の 1 歳階級と 20～24歳 から 95～99歳 の 5 歳階級と 100歳以上、2008 年 4 月 1 日から 0歳 から 99歳 の 1 歳階級と 100歳以上
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数（全年齢の合計）、2007 年 10 月 1 日まで 0歳 から 19歳 の 1 歳階級と 20～24歳 から 95～99歳 の 5 歳階級と 100歳以上、2008 年 4 月 1 日から 0歳 から 99歳 の 1 歳階級と 100歳以上
+      en: 総数 (total of all ages); up to October 1, 2007, 1-year age groups from 0歳 to 19歳, 5-year age groups from 20～24歳 to 95～99歳, and 100歳以上; from April 1, 2008, 1-year age groups from 0歳 to 99歳 and 100歳以上
   - name: age_from
-    title: 年齢（下限）
-    description: 階級の下限の年齢。総数の行は NULL
+    title:
+      ja: 年齢（下限）
+      en: Age (lower limit)
+    description:
+      ja: 階級の下限の年齢。総数の行は NULL
+      en: Lower age limit of the group. NULL for 総数 rows
   - name: age_to
-    title: 年齢（上限）
-    description: 階級の上限の年齢。1 歳階級は下限と同じ。100歳以上と総数の行は NULL
+    title:
+      ja: 年齢（上限）
+      en: Age (upper limit)
+    description:
+      ja: 階級の上限の年齢。1 歳階級は下限と同じ。100歳以上と総数の行は NULL
+      en: Upper age limit of the class. Same as the lower limit for 1-year classes. NULL in 100歳以上 (100 and over) and 総数 (total) rows
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。外国人住民を含む。秘匿の町丁目の階級は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。外国人住民を含む。秘匿の町丁目の階級は NULL
+      en: Sum of males and females (persons). Includes foreign residents. NULL for classes of suppressed block areas (chome)
   - name: population_male
-    title: 人口（男）
-    description: 秘匿の町丁目の階級は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 秘匿の町丁目の階級は NULL
+      en: NULL for classes of suppressed block areas (chome)
   - name: population_female
-    title: 人口（女）
-    description: 秘匿の町丁目の階級は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 秘匿の町丁目の階級は NULL
+      en: NULL for classes of suppressed block areas (chome)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだ Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだ Excel の URL
+      en: URL of the Excel file from which the values of the row were imported

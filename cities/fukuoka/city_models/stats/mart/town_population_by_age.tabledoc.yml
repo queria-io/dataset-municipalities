@@ -38,44 +38,100 @@ sources:
   - population-age-xls
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年 9 月末）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年 9 月末）
+      en: Reference date of the count (end of September of each year)
   - name: row_order
-    title: 行番号
-    description: その集計時点での町丁の順番（1 から）。同じ町丁の階級の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での町丁の順番（1 から）。同じ町丁の階級の行は同じ番号
+      en: Order of the block area within that reference date (starting at 1). Age group rows of the same block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、西区 40135、城南区 40136、早良区 40137）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（東区 40131、博多区 40132、中央区 40133、南区 40134、西区 40135、城南区 40136、早良区 40137）
+      en: First 5 digits of the local government code of the ward (東区 (Higashi Ward) 40131, 博多区 (Hakata Ward) 40132, 中央区 (Chuo Ward) 40133, 南区 (Minami Ward) 40134, 西区 (Nishi Ward) 40135, 城南区 (Jonan Ward) 40136, 早良区 (Sawara Ward) 40137)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 町丁（公称町）。この表に区の合計の行はない
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 町丁（公称町）。この表に区の合計の行はない
+      en: 町丁 (official block area). This table has no ward total rows
   - name: street_address
-    title: 町丁
-    description: 公称町の名前（原典のまま。区の名前は含まない）。人口の少ない町丁をまとめた行は「・」でつなぐ
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 公称町の名前（原典のまま。区の名前は含まない）。人口の少ない町丁をまとめた行は「・」でつなぐ
+      en: Name of the official block area (as in the source; ward name not included). Rows that combine block areas with small populations join the names with "・"
   - name: age_group
-    title: 年齢階級
-    description: 0～4歳 から 95～99歳 の 5 歳階級、100歳以上、総数（全年齢の合計）
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 0～4歳 から 95～99歳 の 5 歳階級、100歳以上、総数（全年齢の合計）
+      en: 5-year age groups from 0～4歳 to 95～99歳, 100歳以上, and 総数 (total of all ages)
   - name: age_from
-    title: 年齢（下限）
-    description: 階級の下限の年齢。総数の行は NULL
+    title:
+      ja: 年齢（下限）
+      en: Age (lower limit)
+    description:
+      ja: 階級の下限の年齢。総数の行は NULL
+      en: Lower age limit of the group. NULL for 総数 rows
   - name: age_to
-    title: 年齢（上限）
-    description: 階級の上限の年齢。100歳以上と総数の行は NULL
+    title:
+      ja: 年齢（上限）
+      en: Age (upper limit)
+    description:
+      ja: 階級の上限の年齢。100歳以上と総数の行は NULL
+      en: Upper age limit of the group. NULL for 100歳以上 and 総数 rows
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿の町丁の階級は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿の町丁の階級は NULL
+      en: Total of males and females (persons). NULL for age groups of suppressed block areas
   - name: population_male
-    title: 人口（男）
-    description: 秘匿の町丁の階級は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 秘匿の町丁の階級は NULL
+      en: NULL for age groups of suppressed block areas
   - name: population_female
-    title: 人口（女）
-    description: 秘匿の町丁の階級は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 秘匿の町丁の階級は NULL
+      en: NULL for age groups of suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだファイル（Excel または CSV）の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだファイル（Excel または CSV）の URL
+      en: URL of the file (Excel or CSV) from which the values of the row were imported

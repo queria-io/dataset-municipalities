@@ -16,10 +16,18 @@ sources:
   - catalog
 columns:
   - name: group_code
-    title: グループコード
+    title:
+      ja: グループコード
+      en: Group code
   - name: title
-    title: 分野名
+    title:
+      ja: 分野名
+      en: Field name
   - name: description
-    title: 説明
+    title:
+      ja: 説明
+      en: Description
   - name: dataset_count
-    title: データセット数
+    title:
+      ja: データセット数
+      en: Number of datasets

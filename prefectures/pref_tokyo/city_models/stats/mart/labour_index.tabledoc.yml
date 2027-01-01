@@ -34,31 +34,69 @@ sources:
   - mk-index
 columns:
   - name: index_type
-    title: 指数の種類
-    description: 名目賃金指数（現金給与総額）/ 名目賃金指数（きまって支給する給与）/ 名目賃金指数（所定内給与）/ 実質賃金指数（現金給与総額）/ 実質賃金指数（きまって支給する給与）/ 労働時間指数（総実労働時間）/ 労働時間指数（所定内労働時間）/ 労働時間指数（所定外労働時間）/ 常用雇用指数
+    title:
+      ja: 指数の種類
+      en: Index type
+    description:
+      ja: 名目賃金指数（現金給与総額）/ 名目賃金指数（きまって支給する給与）/ 名目賃金指数（所定内給与）/ 実質賃金指数（現金給与総額）/ 実質賃金指数（きまって支給する給与）/ 労働時間指数（総実労働時間）/ 労働時間指数（所定内労働時間）/ 労働時間指数（所定外労働時間）/ 常用雇用指数
+      en: 名目賃金指数（現金給与総額） (nominal wage index, total cash earnings) / 名目賃金指数（きまって支給する給与） (nominal wage index, contractual cash earnings) / 名目賃金指数（所定内給与） (nominal wage index, scheduled cash earnings) / 実質賃金指数（現金給与総額） (real wage index, total cash earnings) / 実質賃金指数（きまって支給する給与） (real wage index, contractual cash earnings) / 労働時間指数（総実労働時間） (hours worked index, total actual hours) / 労働時間指数（所定内労働時間） (hours worked index, scheduled hours) / 労働時間指数（所定外労働時間） (hours worked index, non-scheduled hours) / 常用雇用指数 (regular employment index)
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+      en: 5人以上 (5 or more employees) / 30人以上 (30 or more employees). 5人以上 includes establishments with 30 or more employees
   - name: industry_code
-    title: 産業符号
-    description: 原典の産業符号。TL は調査産業計、英字 1 字は大分類。labour_employment の産業符号と同じ
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字 1 字は大分類。labour_employment の産業符号と同じ
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major industry division. Same as the industry symbols of labour_employment
   - name: industry_name
-    title: 産業
+    title:
+      ja: 産業
+      en: Industry
   - name: base_year
-    title: 基準年
-    description: 指数を 100 とする年（その年の平均）。2010 / 2015 / 2020
+    title:
+      ja: 基準年
+      en: Base year
+    description:
+      ja: 指数を 100 とする年（その年の平均）。2010 / 2015 / 2020
+      en: Year in which the index is set to 100 (average of that year). 2010 / 2015 / 2020
   - name: index_value
-    title: 指数
-    description: 基準年の平均を 100 とする指数
+    title:
+      ja: 指数
+      en: Index
+    description:
+      ja: 基準年の平均を 100 とする指数
+      en: Index with the base year average as 100
   - name: change_rate
-    title: 前年比・前年同月比
-    description: 年平均の行は前年比、月次の行は前年同月比（％）。基準年の切り替えをまたいでも比べられるように原典が計算した値
+    title:
+      ja: 前年比・前年同月比
+      en: Year-over-year change or change from the same month of the previous year
+    description:
+      ja: 年平均の行は前年比、月次の行は前年同月比（％）。基準年の切り替えをまたいでも比べられるように原典が計算した値
+      en: Change from the previous year for annual average rows, and from the same month of the previous year for monthly rows (％). Value calculated by the original source so that it can be compared even across base year switches

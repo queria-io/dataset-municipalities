@@ -27,44 +27,100 @@ sources:
   - open-data-catalog
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（2011 年の 3 月末と 12 月末）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。同じ年に 2 つの時点があることがある（2011 年の 3 月末と 12 月末）。年ごとに 1 時点に絞るときは as_of_date で選ぶ
+      en: Year (Western calendar) of as_of_date. The same year can have two reference dates (the end of March and the end of December 2011). To narrow to one reference date per year, select by as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点。原典は 3・6・9・12 月末）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末現在。各年の 1 月 1 日に最も近い月末と、最新の時点。原典は 3・6・9・12 月末）
+      en: Reference date of the count (as of month-end in the source; the month-end closest to January 1 of each year, and the latest date. The source is as of the end of March, June, September, and December (3, 6, 9, 12))
   - name: row_order
-    title: 行番号
-    description: その時点の市・町丁の順番（1 から）。同じ市・町丁の年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の市・町丁の順番（1 から）。同じ市・町丁の年齢の行は同じ番号
+      en: Order of the city or block area within that reference date (starting at 1). Age rows of the same city or block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 八王子市の全国地方公共団体コードの上5桁（13201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 八王子市の全国地方公共団体コードの上5桁（13201）
+      en: First 5 digits of the local government code of Hachioji City (13201)
   - name: city_and_county
-    title: 市区町村
-    description: 八王子市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 八王子市
+      en: 八王子市 (Hachioji City)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 町丁
+      en: 市 (citywide total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前。全市の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前。全市の行は NULL
+      en: Name of the block area. NULL for citywide rows
   - name: age_group
-    title: 年齢階級
-    description: 総数 / 0～4歳 から 95～99歳（5 歳階級。「～」は全角） / 100歳以上
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数 / 0～4歳 から 95～99歳（5 歳階級。「～」は全角） / 100歳以上
+      en: 総数 (total) / 0～4歳 to 95～99歳 (5-year age groups; "～" is full-width) / 100歳以上 (100 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と 100歳以上は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と 100歳以上は NULL
+      en: Upper age limit (years of age). NULL for 総数 and 100歳以上
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

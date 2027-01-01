@@ -11,9 +11,15 @@ description:
     the municipality was not measured.
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: jp.city
 - name: item_numbers
-  title: 照合条件に合うデータセット名があった項目の番号
+  title:
+    ja: 照合条件に合うデータセット名があった項目の番号
+    en: Numbers of items that had a dataset name meeting the matching conditions
 - name: measured_at
-  title: カタログを調査した日
+  title:
+    ja: カタログを調査した日
+    en: Date the catalog was surveyed

@@ -33,38 +33,86 @@ sources:
   - town-population-by-age
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各年 10 月 1 日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各年 10 月 1 日）
+      en: Reference date of the count (October 1 of each year)
   - name: row_order
-    title: 行番号
-    description: その時点の原典での行の順番（1 から）。先頭が市の合計の行で、区の合計の行の次にその区の町丁目の行が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の原典での行の順番（1 から）。先頭が市の合計の行で、区の合計の行の次にその区の町丁目の行が続く
+      en: Order of the row in the source data as of that point in time (starting from 1). The city total row comes first, and each ward total row is followed by the block area (chome) rows of that ward
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（中央区 01101 から清田区 01110）。市の合計の行は札幌市の 01100
+      en: First 5 digits of the local government code of the ward (中央区 (Chuo Ward) 01101 to 清田区 (Kiyota Ward) 01110). City total rows have 01100 of Sapporo City
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前。市の合計の行は札幌市
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前。市の合計の行は札幌市
+      en: Name of the ward to which the row belongs. 札幌市 (Sapporo City) for city total rows
   - name: row_type
-    title: 行の区分
-    description: 市（市の合計）/ 区（区の合計）/ 町丁目
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（市の合計）/ 区（区の合計）/ 町丁目
+      en: 市 (city total) / 区 (ward total) / 町丁目 (block area (chome))
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（全角の数字・括弧を半角にし、空白を除いた形）。市・区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（全角の数字・括弧を半角にし、空白を除いた形）。市・区の合計の行は NULL
+      en: Name of the block area (chome) (full-width digits and parentheses converted to half-width, and spaces removed). NULL in city and ward total rows
   - name: age_group
-    title: 年齢階級
-    description: 総数・0～4歳・5～9歳・…・95～99歳・100歳以上（全角の波ダッシュ）
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数・0～4歳・5～9歳・…・95～99歳・100歳以上（全角の波ダッシュ）
+      en: 総数・0～4歳・5～9歳・…・95～99歳・100歳以上 (total and age groups; with a full-width wave dash)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢階級の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢階級の下限（歳）。総数は NULL
+      en: Lower limit of the age group (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢階級の上限（歳）。100歳以上と総数は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢階級の上限（歳）。100歳以上と総数は NULL
+      en: Upper limit of the age group (years of age). NULL for 100歳以上 and 総数
   - name: population_total
-    title: 人口
-    description: 年齢階級の人口（人）。住民基本台帳人口。原典が秘匿（x）とする 5 歳階級は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 年齢階級の人口（人）。住民基本台帳人口。原典が秘匿（x）とする 5 歳階級は NULL
+      en: Population of the age group (persons). Basic Resident Register population. NULL for 5-year age groups that the source suppresses (x)
   - name: source_url
-    title: 出典 URL
-    description: その時点の CSV の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その時点の CSV の URL
+      en: URL of the CSV for that point in time

@@ -28,44 +28,100 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）
+      en: Year (Western calendar) of as_of_date
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の年度末（3 月末）現在と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の年度末（3 月末）現在と、最新の時点）
+      en: Reference date of the count (as of the end of the fiscal year (end of March) in the source and the latest time point)
   - name: row_order
-    title: 行番号
-    description: その時点の行（全市・地域・地区・町丁）の順番（1 から）。同じ行の総数と年齢ごとの行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行（全市・地域・地区・町丁）の順番（1 から）。同じ行の総数と年齢ごとの行は同じ番号
+      en: Order of the row (citywide, area, district, block area) within that time point (from 1). The total row and by-age rows of the same line have the same number
   - name: city_code
-    title: 市区町村コード
-    description: 富山市の全国地方公共団体コードの上5桁（16201）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 富山市の全国地方公共団体コードの上5桁（16201）
+      en: First 5 digits of the local government code of Toyama City (16201)
   - name: city_and_county
-    title: 市区町村
-    description: 富山市
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 富山市
+      en: 富山市 (Toyama City)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 地域 / 地区 / 町丁。town_population と同じ
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 地域 / 地区 / 町丁。town_population と同じ
+      en: 市 (city, citywide total) / 地域 (area) / 地区 (district) / 町丁 (block area). Same as town_population
   - name: street_address
-    title: 町丁
-    description: 地域・地区・町丁の名前。全市の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 地域・地区・町丁の名前。全市の行は NULL
+      en: Name of the area, district, or block area. NULL for citywide rows
   - name: age_group
-    title: 年齢
-    description: 総数 / 0歳 から 100歳 / 101歳以上
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 総数 / 0歳 から 100歳 / 101歳以上
+      en: 総数 (total) / 0歳 through 100歳 / 101歳以上 (101 and over)
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）。総数は NULL
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）。総数は NULL
+      en: Lower age limit (years of age). NULL for 総数
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。総数と上限の無い階級（101歳以上）は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。総数と上限の無い階級（101歳以上）は NULL
+      en: Upper age limit (years). NULL for the total and for the open-ended group (101歳以上)
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。原典が公表しない町丁の年齢ごとの行は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。原典が公表しない町丁の年齢ごとの行は NULL
+      en: Total of males and females (persons). NULL for by-age rows of block areas that the source does not publish
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+      en: Male population (persons). NULL for by-age rows of block areas that the source does not publish
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。原典が公表しない町丁の年齢ごとの行は NULL
+      en: Female population (persons). NULL for by-age rows of block areas that the source does not publish
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

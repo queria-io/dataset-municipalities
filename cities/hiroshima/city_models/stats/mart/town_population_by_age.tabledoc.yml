@@ -35,44 +35,100 @@ sources:
   - town-population-by-age
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月末。2003 年は 3 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末。2003 年は 3 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+      en: 'Reference date of the count (month-end in the source: end of March and end of December in 2003, then end of December of each year, and the latest date)'
   - name: row_order
-    title: 行番号
-    description: その時点の町丁目の順番（1 から）。同じ町丁目の年齢の行は同じ番号
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の町丁目の順番（1 から）。同じ町丁目の年齢の行は同じ番号
+      en: Order of the chome-level block area within that reference date (starting at 1). Age rows of the same chome-level block area share the same number
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（中区 34101 から佐伯区 34108）
+      en: First 5 digits of the local government code of the ward (中区 (Naka Ward) 34101 to 佐伯区 (Saeki Ward) 34108)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 町丁目
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 町丁目
+      en: Block area (chome)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（丁目を含む。江波二本松一丁目）
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（丁目を含む。江波二本松一丁目）
+      en: Name of the chome-level block area (including chome; 江波二本松一丁目)
   - name: age_group
-    title: 年齢
-    description: 2022 年 12 月末までは 0歳 から 99歳 と 100歳以上、2023 年 12 月末からは 0歳 から 104歳 と 105歳以上
+    title:
+      ja: 年齢
+      en: Age
+    description:
+      ja: 2022 年 12 月末までは 0歳 から 99歳 と 100歳以上、2023 年 12 月末からは 0歳 から 104歳 と 105歳以上
+      en: 0歳 to 99歳 and 100歳以上 through the end of December 2022, and 0歳 to 104歳 and 105歳以上 from the end of December 2023
   - name: age_from
-    title: 年齢の下限
-    description: 年齢の下限（歳）
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 年齢の下限（歳）
+      en: Lower age limit (years of age)
   - name: age_to
-    title: 年齢の上限
-    description: 年齢の上限（歳）。上限の無い階級は NULL
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 年齢の上限（歳）。上限の無い階級は NULL
+      en: Upper age limit (years of age). NULL for the open-ended group
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿（x）は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿（x）は NULL
+      en: Total of males and females (persons). NULL for suppressed values (x)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿（x）は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿（x）は NULL
+      en: Male population (persons). NULL for suppressed values (x)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿（x）は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿（x）は NULL
+      en: Female population (persons). NULL for suppressed values (x)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

@@ -30,67 +30,143 @@ sources:
   - t000018
 columns:
   - name: period
-    title: 公表の期間
-    description: 一覧の月（YYYY-MM）
+    title:
+      ja: 公表の期間
+      en: Publication period
+    description:
+      ja: 一覧の月（YYYY-MM）
+      en: Month of the list (YYYY-MM)
   - name: line_number
-    title: 行番号
-    description: 原本の CSV の行番号（見出しが 1 行目）
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: 原本の CSV の行番号（見出しが 1 行目）
+      en: Line number in the original CSV (the header is line 1)
   - name: railway_id
-    title: 路線 ID
+    title:
+      ja: 路線 ID
+      en: Route ID
   - name: railway_code
-    title: 路線コード
-    description: A・I・S・E など
+    title:
+      ja: 路線コード
+      en: Line code
+    description:
+      ja: A・I・S・E など
+      en: Such as A, I, S, E
   - name: railway_name
-    title: 路線名
+    title:
+      ja: 路線名
+      en: Route name
   - name: railway_name_en
-    title: 路線名（英語）
+    title:
+      ja: 路線名（英語）
+      en: Line name (English)
   - name: station_id
-    title: 駅 ID
+    title:
+      ja: 駅 ID
+      en: Station ID
   - name: station_code
-    title: 駅ナンバリング
-    description: A-02 など
+    title:
+      ja: 駅ナンバリング
+      en: Station numbering
+    description:
+      ja: A-02 など
+      en: Such as A-02
   - name: station_order
-    title: 駅の並び
+    title:
+      ja: 駅の並び
+      en: Station order
   - name: station_name
-    title: 駅名
+    title:
+      ja: 駅名
+      en: Station name
   - name: station_name_en
-    title: 駅名（英語）
+    title:
+      ja: 駅名（英語）
+      en: Station name (English)
   - name: elevator_id
-    title: エレベーター ID
-    description: 駅ナンバリングと番号（A-02_01 など）
+    title:
+      ja: エレベーター ID
+      en: Elevator ID
+    description:
+      ja: 駅ナンバリングと番号（A-02_01 など）
+      en: Station numbering and number (such as A-02_01)
   - name: floors
-    title: 停止階
-    description: 1F～B1F など
+    title:
+      ja: 停止階
+      en: Floors served
+    description:
+      ja: 1F～B1F など
+      en: Such as 1F～B1F
   - name: location
-    title: 設置場所
-    description: A3地上出入口～改札口 など
+    title:
+      ja: 設置場所
+      en: Installation location
+    description:
+      ja: A3地上出入口～改札口 など
+      en: Such as A3地上出入口～改札口
   - name: latitude
-    title: 緯度
-    description: 設置場所の緯度。原典で緯度と経度が逆の行は入れ替えた
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 設置場所の緯度。原典で緯度と経度が逆の行は入れ替えた
+      en: Latitude of the installation location. Rows with latitude and longitude reversed in the source have been swapped
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: weight_limit
-    title: 重量制限
-    description: 原典の値（項目定義書に単位の記載は無い）
+    title:
+      ja: 重量制限
+      en: Weight limit
+    description:
+      ja: 原典の値（項目定義書に単位の記載は無い）
+      en: Value in the source (the data item definition document states no unit)
   - name: time_of_day
-    title: 点検の時間帯
-    description: 原典のまま（daytime など）
+    title:
+      ja: 点検の時間帯
+      en: Inspection time of day
+    description:
+      ja: 原典のまま（daytime など）
+      en: As in the source (daytime, etc.)
   - name: inspection_date
-    title: 点検日
-    description: 更新工事で長い期間使えないときは空
+    title:
+      ja: 点検日
+      en: Inspection date
+    description:
+      ja: 更新工事で長い期間使えないときは空
+      en: Empty when out of service for a long period due to renewal work
   - name: start_time
-    title: 点検の開始時刻
-    description: 10:00 のような時刻、または「終車」
+    title:
+      ja: 点検の開始時刻
+      en: Inspection start time
+    description:
+      ja: 10:00 のような時刻、または「終車」
+      en: Time such as 10:00, or "終車" (last train)
   - name: end_time
-    title: 点検の終了時刻
-    description: 16:00 のような時刻、または「始発」
+    title:
+      ja: 点検の終了時刻
+      en: Inspection end time
+    description:
+      ja: 16:00 のような時刻、または「始発」
+      en: Time such as 16:00, or "始発" (first train)
   - name: barrier_free_route
-    title: バリアフリー 1 ルート
+    title:
+      ja: バリアフリー 1 ルート
+      en: Barrier-free route (1 route)
   - name: source_url
-    title: 出典 URL
+    title:
+      ja: 出典 URL
+      en: Source URL
   - name: source_sha256
-    title: 原本
-    description: 行を取った CSV の sha256。source_files の sha256
+    title:
+      ja: 原本
+      en: Original document
+    description:
+      ja: 行を取った CSV の sha256。source_files の sha256
+      en: sha256 of the CSV the row was taken from. sha256 in source_files
 primary_key:
   - period
   - line_number

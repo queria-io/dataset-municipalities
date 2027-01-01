@@ -23,29 +23,55 @@ sources:
   - t000018
 columns:
   - name: table_name
-    title: テーブル
-    description: road_works または elevator_inspections
+    title:
+      ja: テーブル
+      en: Table
+    description:
+      ja: road_works または elevator_inspections
+      en: road_works or elevator_inspections
   - name: package_id
-    title: カタログのデータセット ID
+    title:
+      ja: カタログのデータセット ID
+      en: Dataset ID in the catalog
   - name: resource_name
-    title: リソース名
+    title:
+      ja: リソース名
+      en: Resource name
   - name: source_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: page_url
-    title: カタログのページの URL
+    title:
+      ja: カタログのページの URL
+      en: Catalog page URL
   - name: period
-    title: 期間
-    description: リソースの期間の始まりの月（YYYY-MM）
+    title:
+      ja: 期間
+      en: Period
+    description:
+      ja: リソースの期間の始まりの月（YYYY-MM）
+      en: Starting month of the resource period (YYYY-MM)
   - name: sha256
-    title: 原本
-    description: ファイルの sha256。原本はアセットとして保存している
+    title:
+      ja: 原本
+      en: Original document
+    description:
+      ja: ファイルの sha256。原本はアセットとして保存している
+      en: sha256 of the file. The original is saved as an asset
     asset: true
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: first_seen_at
-    title: 初めて取得した日時
+    title:
+      ja: 初めて取得した日時
+      en: First retrieval date and time
   - name: last_seen_at
-    title: 最後に掲載を確認した日時
+    title:
+      ja: 最後に掲載を確認した日時
+      en: Date and time posting was last confirmed
 primary_key:
   - source_url
   - sha256

@@ -10,20 +10,34 @@ description:
     top page could not be opened or whose bid and subsidy pages were not found.
 columns:
 - name: local_government_code
-  title: 全国地方公共団体コード
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
   entity: jp.city
 - name: top
-  title: 公式サイトの URL
+  title:
+    ja: 公式サイトの URL
+    en: Official website URL
 - name: pages
-  title: 開いたページ数
+  title:
+    ja: 開いたページ数
+    en: Number of pages opened
 - name: seconds
-  title: かかった秒数
+  title:
+    ja: かかった秒数
+    en: Seconds taken
 - name: error
-  title: 集まらなかった理由
-  description: '「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403
-    で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML
-    ではない、empty＝中身が空）、no section found（入札・補助金のページが見つからない）'
+  title:
+    ja: 集まらなかった理由
+    en: Reason nothing was collected
+  description:
+    ja: "「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない、empty＝中身が空）、no section found（入札・補助金のページが見つからない）"
+    en: "\"top page not opened: <status>\" (the top page could not be opened. The status is refused = refused by robots.txt or with 401 or 403, no_response = no response, not_found = 404 or the host name cannot be resolved, error = other HTTP error, skipped = not HTML, empty = no content), no section found (no tender or subsidy page was found)"
 - name: notices
-  title: 集まった件数
+  title:
+    ja: 集まった件数
+    en: Number of notices collected
 - name: crawled_at
-  title: 巡回した日
+  title:
+    ja: 巡回した日
+    en: Crawl date

@@ -36,38 +36,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: 集計時点の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点の年（西暦）
+      en: Year of the reference date (Western calendar)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（各月末日）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（各月末日）。各年 12 月 31 日、最新の年は 12 月末が無いとき最新の月末
+      en: Reference date of the count (last day of each month). December 31 of each year; for the latest year, the latest month-end when there is no end of December
   - name: row_order
-    title: 行番号
-    description: その集計時点での原典の行の順番（1 から）。市の行、18 区の合計の行、区ごとの町丁目の行と続き、町丁目の直後にその下の丁目の行が続く
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その集計時点での原典の行の順番（1 から）。市の行、18 区の合計の行、区ごとの町丁目の行と続き、町丁目の直後にその下の丁目の行が続く
+      en: Order of the row in the source for that reference date (starting at 1). The city row, then the total rows of the 18 wards, then the chome-level block area rows of each ward, with the rows of the chome under a chome-level block area following immediately after it
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（鶴見区 14101 から都筑区 14118）。市の合計の行は横浜市の 14100
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（鶴見区 14101 から都筑区 14118）。市の合計の行は横浜市の 14100
+      en: First 5 digits of the local government code of the ward (鶴見区 (Tsurumi Ward) 14101 to 都筑区 (Tsuzuki Ward) 14118). City total rows have 14100 of Yokohama City
   - name: city_and_county
-    title: 市区名
-    description: 行が属する区の名前。市の合計の行は横浜市
+    title:
+      ja: 市区名
+      en: City or ward name
+    description:
+      ja: 行が属する区の名前。市の合計の行は横浜市
+      en: Name of the ward to which the row belongs. 横浜市 (Yokohama City) for city total rows
   - name: row_type
-    title: 行の区分
-    description: 市 / 区 / 町丁目 / 丁目（町丁目の下の丁目と未表示の行）
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市 / 区 / 町丁目 / 丁目（町丁目の下の丁目と未表示の行）
+      en: 市 (city) / 区 (ward) / 町丁目 (chome-level block area) / 丁目 (rows for chome and for 未表示 (not indicated) under a chome-level block area)
   - name: street_address
-    title: 町丁目
-    description: 町丁目の名前（区の名前は含まない）。丁目の行は親の町丁目の名前に丁目をつなげた値（栄町通1丁目、根岸町未表示）。市と区の合計の行は NULL
+    title:
+      ja: 町丁目
+      en: Block area (chome)
+    description:
+      ja: 町丁目の名前（区の名前は含まない）。丁目の行は親の町丁目の名前に丁目をつなげた値（栄町通1丁目、根岸町未表示）。市と区の合計の行は NULL
+      en: Name of the chome-level block area (ward name not included). For 丁目 rows, the name of the parent chome-level block area joined with the chome (栄町通1丁目, 根岸町未表示). NULL for city and ward total rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数。秘匿の町丁目は NULL
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数。秘匿の町丁目は NULL
+      en: Number of households. NULL for suppressed chome-level block areas
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿の町丁目は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿の町丁目は NULL
+      en: Total of males and females (persons). NULL for suppressed chome-level block areas
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）。秘匿の町丁目は NULL
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）。秘匿の町丁目は NULL
+      en: Male population (persons). NULL for suppressed chome-level block areas
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）。秘匿の町丁目は NULL
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）。秘匿の町丁目は NULL
+      en: Female population (persons). NULL for suppressed chome-level block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を取り込んだ Excel の URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を取り込んだ Excel の URL
+      en: URL of the Excel file from which the values of the row were imported

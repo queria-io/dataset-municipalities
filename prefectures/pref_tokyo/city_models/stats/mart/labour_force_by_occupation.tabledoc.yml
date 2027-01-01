@@ -30,17 +30,37 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の平均
+      en: Reference year (Western calendar). Values are averages for January to December
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: occupation
-    title: 職業
-    description: 専門的・技術的職業従事者・事務従事者・販売従事者・サービス職業従事者・生産工程従事者・運搬・清掃・包装等従事者・その他
+    title:
+      ja: 職業
+      en: Occupation
+    description:
+      ja: 専門的・技術的職業従事者・事務従事者・販売従事者・サービス職業従事者・生産工程従事者・運搬・清掃・包装等従事者・その他
+      en: 専門的・技術的職業従事者 (professional and engineering workers), 事務従事者 (clerical workers), 販売従事者 (sales workers), サービス職業従事者 (service workers), 生産工程従事者 (manufacturing process workers), 運搬・清掃・包装等従事者 (carrying, cleaning, packaging and related workers), その他 (other)
   - name: value
-    title: 就業者数
-    description: 千人
+    title:
+      ja: 就業者数
+      en: Number of employed persons
+    description:
+      ja: 千人
+      en: Thousand persons
   - name: report_year
-    title: 表の年
-    description: 値を取った「東京の労働力」の年平均の表の年
+    title:
+      ja: 表の年
+      en: Year of the table
+    description:
+      ja: 値を取った「東京の労働力」の年平均の表の年
+      en: Year of the annual average table of "東京の労働力" from which the value was taken

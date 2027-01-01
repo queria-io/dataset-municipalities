@@ -28,23 +28,51 @@ sources:
   - rd-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: quarter
-    title: 四半期
-    description: 1 が 1〜3 月、2 が 4〜6 月、3 が 7〜9 月、4 が 10〜12 月。値は 3 か月の平均
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: 1 が 1〜3 月、2 が 4〜6 月、3 が 7〜9 月、4 が 10〜12 月。値は 3 か月の平均
+      en: 1 is January-March, 2 is April-June, 3 is July-September, and 4 is October-December. Values are 3-month averages
   - name: area
-    title: 地域
-    description: 東京都・南関東・全国
+    title:
+      ja: 地域
+      en: Area
+    description:
+      ja: 東京都・南関東・全国
+      en: 東京都 (Tokyo), 南関東 (Southern Kanto), 全国 (nationwide)
   - name: sex
-    title: 男女
-    description: 男女計・男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男女計・男・女
+      en: 男女計 (both sexes), 男 (male), 女 (female)
   - name: unemployment_rate
-    title: 完全失業率
-    description: ％。労働力人口に占める完全失業者の割合
+    title:
+      ja: 完全失業率
+      en: Unemployment rate
+    description:
+      ja: ％。労働力人口に占める完全失業者の割合
+      en: ％. Share of unemployed persons in the labor force
   - name: report_year
-    title: 表の年
-    description: 値を取った「東京の労働力」の四半期平均の表の年
+    title:
+      ja: 表の年
+      en: Year of the table
+    description:
+      ja: 値を取った「東京の労働力」の四半期平均の表の年
+      en: Year of the quarterly average table of "東京の労働力" from which the value was taken
   - name: report_quarter
-    title: 表の四半期
-    description: 値を取った表の四半期（1〜4）
+    title:
+      ja: 表の四半期
+      en: Quarter of the table
+    description:
+      ja: 値を取った表の四半期（1〜4）
+      en: Quarter (1-4) of the table from which the value was taken

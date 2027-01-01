@@ -23,47 +23,107 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5〜29人 / 30〜99人 / 100〜499人 / 500人以上。区分は重ならない
+      en: 5〜29人 (5-29 employees) / 30〜99人 (30-99) / 100〜499人 (100-499) / 500人以上 (500 or more). The classes do not overlap
   - name: cash_earnings
-    title: 現金給与総額
-    description: 1 人平均の月間現金給与総額（円）。税・社会保険料を引く前の額
+    title:
+      ja: 現金給与総額
+      en: Total cash earnings
+    description:
+      ja: 1 人平均の月間現金給与総額（円）。税・社会保険料を引く前の額
+      en: Average monthly total cash earnings per person (yen). Amount before deducting taxes and social insurance premiums
   - name: cash_earnings_male
-    title: 現金給与総額（男）
-    description: 円
+    title:
+      ja: 現金給与総額（男）
+      en: Total cash earnings (male)
+    description:
+      ja: 円
+      en: yen
   - name: cash_earnings_female
-    title: 現金給与総額（女）
-    description: 円
+    title:
+      ja: 現金給与総額（女）
+      en: Total cash earnings (female)
+    description:
+      ja: 円
+      en: yen
   - name: contractual_earnings
-    title: きまって支給する給与
-    description: きまって支給する給与（円）。所定内給与と所定外給与の合計
+    title:
+      ja: きまって支給する給与
+      en: Contractual cash earnings
+    description:
+      ja: きまって支給する給与（円）。所定内給与と所定外給与の合計
+      en: Contractual cash earnings (yen). Sum of scheduled and non-scheduled cash earnings
   - name: contractual_earnings_male
-    title: きまって支給する給与（男）
-    description: 円
+    title:
+      ja: きまって支給する給与（男）
+      en: Contractual cash earnings (male)
+    description:
+      ja: 円
+      en: yen
   - name: contractual_earnings_female
-    title: きまって支給する給与（女）
-    description: 円
+    title:
+      ja: きまって支給する給与（女）
+      en: Contractual cash earnings (female)
+    description:
+      ja: 円
+      en: yen
   - name: scheduled_earnings
-    title: 所定内給与
-    description: きまって支給する給与のうち所定外給与以外のもの（円）
+    title:
+      ja: 所定内給与
+      en: Scheduled cash earnings
+    description:
+      ja: きまって支給する給与のうち所定外給与以外のもの（円）
+      en: Contractual cash earnings other than non-scheduled cash earnings (yen)
   - name: overtime_earnings
-    title: 所定外給与
-    description: 時間外・休日・深夜の労働に支給される給与（円）
+    title:
+      ja: 所定外給与
+      en: Non-scheduled cash earnings
+    description:
+      ja: 時間外・休日・深夜の労働に支給される給与（円）
+      en: Pay for overtime, holiday, and late-night work (yen)
   - name: special_earnings
-    title: 特別に支払われた給与
-    description: 賞与など、一時的・突発的な理由で支払われた給与（円）
+    title:
+      ja: 特別に支払われた給与
+      en: Special cash earnings
+    description:
+      ja: 賞与など、一時的・突発的な理由で支払われた給与（円）
+      en: Pay given for temporary or unexpected reasons, such as bonuses (yen)
   - name: special_earnings_male
-    title: 特別に支払われた給与（男）
-    description: 円
+    title:
+      ja: 特別に支払われた給与（男）
+      en: Special cash earnings (male)
+    description:
+      ja: 円
+      en: yen
   - name: special_earnings_female
-    title: 特別に支払われた給与（女）
-    description: 円
+    title:
+      ja: 特別に支払われた給与（女）
+      en: Special cash earnings (female)
+    description:
+      ja: 円
+      en: yen

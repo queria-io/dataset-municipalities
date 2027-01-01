@@ -36,23 +36,51 @@ sources:
   - sb-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）。値は 1〜12 月の年平均
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）。値は 1〜12 月の年平均
+      en: Reference year (Western calendar). Values are annual averages for January to December
   - name: expenditure_septile
-    title: 生計支出7分位階層
-    description: 都平均、第1階層〜第7階層。第1階層が生計支出の最も少ない階層
+    title:
+      ja: 生計支出7分位階層
+      en: Living expenditure septile
+    description:
+      ja: 都平均、第1階層〜第7階層。第1階層が生計支出の最も少ない階層
+      en: Tokyo average (都平均) and the 1st to 7th classes (第1階層〜第7階層). The 1st class has the lowest living expenditure
   - name: item
-    title: 項目
-    description: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 原典の見出しを「／」で連結した項目名。上位の項目を含む
+      en: Item name made by joining the headings of the original source with "／". Includes higher-level items
   - name: unit
-    title: 単位
-    description: value の単位。円・人・世帯・歳・万分比
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: value の単位。円・人・世帯・歳・万分比
+      en: Unit of value. 円 (yen), 人 (persons), 世帯 (households), 歳 (years of age), 万分比 (per ten thousand)
   - name: value
-    title: 実数
-    description: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+    title:
+      ja: 実数
+      en: Actual value
+    description:
+      ja: 1世帯当たり年平均1か月間の金額・人数など。該当なしは空
+      en: Annual average of monthly amounts, numbers of persons, etc. per household. Empty where not applicable
   - name: share
-    title: 構成比
-    description: ％。消費支出を100とした割合（現物総額の項目は現物総額を100とした割合）。該当なしは空
+    title:
+      ja: 構成比
+      en: Composition ratio
+    description:
+      ja: ％。消費支出を100とした割合（現物総額の項目は現物総額を100とした割合）。該当なしは空
+      en: Percent. Share with consumption expenditure as 100 (for items of the total in kind, share with the total in kind as 100). Empty when not applicable
   - name: growth_rate
-    title: 対前年増加率
-    description: ％。都平均だけ。該当なしは空
+    title:
+      ja: 対前年増加率
+      en: Year-over-year growth rate
+    description:
+      ja: ％。都平均だけ。該当なしは空
+      en: ％. Tokyo average only. Empty where not applicable

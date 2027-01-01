@@ -37,38 +37,86 @@ sources:
   - town-population
 columns:
   - name: year
-    title: 年
-    description: as_of_date の年（西暦）。2006 年は 1 月末と 12 月末の 2 時点あるので、年ごとに 1 時点に絞るときは as_of_date で選ぶ。2007 年からは年の時点が 1 つで、12 月末（最新の時点が 12 月より前の年は、その時点）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: as_of_date の年（西暦）。2006 年は 1 月末と 12 月末の 2 時点あるので、年ごとに 1 時点に絞るときは as_of_date で選ぶ。2007 年からは年の時点が 1 つで、12 月末（最新の時点が 12 月より前の年は、その時点）
+      en: Year (Western calendar) of as_of_date. 2006 has two reference dates, the end of January and the end of December, so to narrow to one reference date per year, select by as_of_date. From 2007 there is one reference date per year, the end of December (for a year whose latest date is before December, that date)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の月末。2006 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の月末。2006 年は 1 月末と 12 月末、以降は各年の 12 月末と、最新の時点）
+      en: 'Reference date of the count (month-end in the source: end of January and end of December in 2006, then end of December of each year, and the latest date)'
   - name: row_order
-    title: 行番号
-    description: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁目と丁目の行が原典の順に続く。丁目に分けた町は、町の合計の行、丁目に入らない行、丁目の行の順
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の行の順番（1 から）。区の合計の行の次に、その区の町丁目と丁目の行が原典の順に続く。丁目に分けた町は、町の合計の行、丁目に入らない行、丁目の行の順
+      en: Order of the row within that reference date (starting at 1). Each ward total row is followed, in source order, by the rows of the chome-level block areas and chome of that ward. A town divided into chome is ordered as the town total row, rows not belonging to any chome, then chome rows
   - name: city_code
-    title: 市区町村コード
-    description: 区の全国地方公共団体コードの上5桁（堺区 27141 から美原区 27147）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 区の全国地方公共団体コードの上5桁（堺区 27141 から美原区 27147）
+      en: First 5 digits of the local government code of the ward (堺区 (Sakai Ward) 27141 to 美原区 (Mihara Ward) 27147)
   - name: city_and_county
-    title: 区
-    description: 行が属する区の名前
+    title:
+      ja: 区
+      en: Ward
+    description:
+      ja: 行が属する区の名前
+      en: Name of the ward to which the row belongs
   - name: row_type
-    title: 行の区分
-    description: 区（区の合計）/ 町丁目（丁目に分けない町、丁目に分けた町の合計、合計の無い丁目）/ 丁目（丁目に分けた町の丁目と、丁目に入らない行）
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 区（区の合計）/ 町丁目（丁目に分けない町、丁目に分けた町の合計、合計の無い丁目）/ 丁目（丁目に分けた町の丁目と、丁目に入らない行）
+      en: 区 (ward total) / 町丁目 (towns not divided into chome, totals of towns divided into chome, and chome without a total) / 丁目 (chome of towns divided into chome, and rows not belonging to any chome)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目の行は番号を含む。浅香山町1丁）。丁目に入らない行は「日置荘北町(丁目なし)」。区の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目の行は番号を含む。浅香山町1丁）。丁目に入らない行は「日置荘北町(丁目なし)」。区の合計の行は NULL
+      en: Name of the block area (chome rows include the number; 浅香山町1丁). Rows not belonging to any chome are written as "日置荘北町(丁目なし)". NULL for ward total rows
   - name: household_total
-    title: 世帯数
-    description: 世帯数
+    title:
+      ja: 世帯数
+      en: Number of households
+    description:
+      ja: 世帯数
+      en: Number of households
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）
+      en: Total of males and females (persons)
   - name: population_male
-    title: 人口（男）
-    description: 男の人口（人）
+    title:
+      ja: 人口（男）
+      en: Population (male)
+    description:
+      ja: 男の人口（人）
+      en: Male population (persons)
   - name: population_female
-    title: 人口（女）
-    description: 女の人口（人）
+    title:
+      ja: 人口（女）
+      en: Population (female)
+    description:
+      ja: 女の人口（人）
+      en: Female population (persons)
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL
+      en: URL of the file that contains the values of the row

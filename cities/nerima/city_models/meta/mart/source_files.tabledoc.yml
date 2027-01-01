@@ -22,42 +22,92 @@ sources:
   - opendatasite
 columns:
   - name: schema_name
-    title: スキーマ
-    description: population または bosai
+    title:
+      ja: スキーマ
+      en: Schema
+    description:
+      ja: population または bosai
+      en: population or bosai
   - name: dataset_id
-    title: 種別ID
-    description: 出力先のテーブル名
+    title:
+      ja: 種別ID
+      en: Type ID
+    description:
+      ja: 出力先のテーブル名
+      en: Destination table name
   - name: dataset_title
-    title: 原典のデータセット名
+    title:
+      ja: 原典のデータセット名
+      en: Dataset name in the source
   - name: category
-    title: 区分
-    description: 同じテーブルに複数のファイルを寄せている種別で、その行がどちらの出どころかを表す
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 同じテーブルに複数のファイルを寄せている種別で、その行がどちらの出どころかを表す
+      en: For types that gather multiple files into the same table, indicates which of them the row comes from
   - name: status
-    title: 取り込みの結果
-    description: ok=取り込めた／degraded=二重の行を解消できない月が残った／skipped=様式不一致／failed=取得失敗
+    title:
+      ja: 取り込みの結果
+      en: Import result
+    description:
+      ja: ok=取り込めた／degraded=二重の行を解消できない月が残った／skipped=様式不一致／failed=取得失敗
+      en: ok=imported／degraded=months with unresolved duplicate rows remain／skipped=format mismatch／failed=retrieval failed
   - name: reason
-    title: 理由
-    description: status が ok 以外のときの内容
+    title:
+      ja: 理由
+      en: Reason
+    description:
+      ja: status が ok 以外のときの内容
+      en: Details when status is not ok
   - name: encoding
-    title: 文字コード
-    description: 判定した文字コード。練馬区はファイルによって UTF-8 と CP932 が混在する
+    title:
+      ja: 文字コード
+      en: Character encoding
+    description:
+      ja: 判定した文字コード。練馬区はファイルによって UTF-8 と CP932 が混在する
+      en: Detected character encoding. Nerima City has a mix of UTF-8 and CP932 depending on the file
   - name: row_count
-    title: 行数
+    title:
+      ja: 行数
+      en: Row count
   - name: dropped_rows
-    title: 落とした行数
-    description: 重複として落とした行数。世帯と人口の3系列のみ
+    title:
+      ja: 落とした行数
+      en: Number of dropped rows
+    description:
+      ja: 重複として落とした行数。世帯と人口の3系列のみ
+      en: Number of rows dropped as duplicates. Only for the 3 series of households and population
   - name: resolved_months
-    title: 裏取りした調査年月
-    description: 同一キーの行が2組あり、月次個別ファイルと一致する側に絞った調査年月
+    title:
+      ja: 裏取りした調査年月
+      en: Survey months verified against other files
+    description:
+      ja: 同一キーの行が2組あり、月次個別ファイルと一致する側に絞った調査年月
+      en: Survey months in which there were two sets of rows with the same key and they were narrowed to the one matching the separate monthly files
   - name: unresolved_months
-    title: 裏取りできなかった調査年月
-    description: 2組のまま残した調査年月。値の根拠が無いまま片方を選ばないため
+    title:
+      ja: 裏取りできなかった調査年月
+      en: Survey months that could not be verified
+    description:
+      ja: 2組のまま残した調査年月。値の根拠が無いまま片方を選ばないため
+      en: Survey months left as two sets, so as not to choose one without grounds for the values
   - name: file_label
-    title: リンク文字列
-    description: 公開ページでこのファイルに付いていた表示名
+    title:
+      ja: リンク文字列
+      en: Link text
+    description:
+      ja: 公開ページでこのファイルに付いていた表示名
+      en: Display name given to this file on the public page
   - name: url
-    title: 取得元URL
+    title:
+      ja: 取得元URL
+      en: Source URL
   - name: page
-    title: 公開ページ
+    title:
+      ja: 公開ページ
+      en: Public page
   - name: retrieved_at
-    title: 取得時刻
+    title:
+      ja: 取得時刻
+      en: Retrieval time

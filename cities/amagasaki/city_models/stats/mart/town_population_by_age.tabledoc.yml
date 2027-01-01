@@ -32,38 +32,86 @@ sources:
   - license
 columns:
   - name: year
-    title: 年
-    description: 集計時点（`as_of_date`）の年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計時点（`as_of_date`）の年（西暦）
+      en: Year (Western calendar) of the reference date (`as_of_date`)
   - name: as_of_date
-    title: 現在日
-    description: 集計時点（原典の日付。毎年 3 月 31 日）
+    title:
+      ja: 現在日
+      en: Reference date
+    description:
+      ja: 集計時点（原典の日付。毎年 3 月 31 日）
+      en: Reference date of the count (date in the source; March 31 of each year)
   - name: row_order
-    title: 行番号
-    description: その時点の全市の合計・地区の合計・町丁の行の順番（1 から）。同じ行の年齢の行は同じ番号で、`town_population` の `row_order` と同じ
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: その時点の全市の合計・地区の合計・町丁の行の順番（1 から）。同じ行の年齢の行は同じ番号で、`town_population` の `row_order` と同じ
+      en: Order of the citywide total, district total, and block area rows within that reference date (starting at 1). Age rows of the same row share the same number, which matches `row_order` in `town_population`
   - name: city_code
-    title: 市区町村コード
-    description: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 尼崎市の全国地方公共団体コードの上5桁（28202）。全行で同じ
+      en: First 5 digits of the local government code of Amagasaki City (28202). Same in all rows
   - name: city_and_county
-    title: 市区町村名
-    description: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 尼崎市。全行で同じ（地区は行政区ではないため、地区の名前は `street_address` に持つ）
+      en: 尼崎市 (Amagasaki City). Same in all rows (districts are not administrative wards, so district names are held in `street_address`)
   - name: row_type
-    title: 行の区分
-    description: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+    title:
+      ja: 行の区分
+      en: Row type
+    description:
+      ja: 市（全市の合計）/ 地区（地区の合計）/ 町丁
+      en: 市 (citywide total) / 地区 (district total) / 町丁 (block area)
   - name: street_address
-    title: 町丁
-    description: 町丁の名前（丁目を含む。東本町1丁目）。`town_population` と同じ名前。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+    title:
+      ja: 町丁
+      en: Block area
+    description:
+      ja: 町丁の名前（丁目を含む。東本町1丁目）。`town_population` と同じ名前。地区の合計の行は地区の名前（中央地区）、全市の合計の行は NULL
+      en: Name of the block area (including chome; 東本町1丁目). Same names as in `town_population`. District total rows have the district name (中央地区), and the citywide total row is NULL
   - name: age_group
-    title: 年齢階級
-    description: 総数 / 0～4歳 から 70～74歳 の 5 歳階級（全角の「～」）/ 75歳以上
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 総数 / 0～4歳 から 70～74歳 の 5 歳階級（全角の「～」）/ 75歳以上
+      en: 総数 (total) / 5-year age groups from 0～4歳 to 70～74歳 (with the full-width "～") / 75歳以上 (75 and over)
   - name: age_from
-    title: 年齢（下限）
-    description: 年齢階級の下限（歳）。総数は NULL
+    title:
+      ja: 年齢（下限）
+      en: Age (lower limit)
+    description:
+      ja: 年齢階級の下限（歳）。総数は NULL
+      en: Lower limit of the age group (years of age). NULL for 総数
   - name: age_to
-    title: 年齢（上限）
-    description: 年齢階級の上限（歳）。75歳以上、総数は NULL
+    title:
+      ja: 年齢（上限）
+      en: Age (upper limit)
+    description:
+      ja: 年齢階級の上限（歳）。75歳以上、総数は NULL
+      en: Upper limit of the age group (years of age). NULL for 75歳以上 and 総数
   - name: population_total
-    title: 人口
-    description: 男女の合計（人）。秘匿された町丁は NULL
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 男女の合計（人）。秘匿された町丁は NULL
+      en: Total of males and females (persons). NULL for suppressed block areas
   - name: source_url
-    title: 出典 URL
-    description: その行の値を載せているファイルの URL（時点ごとの Excel）
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: その行の値を載せているファイルの URL（時点ごとの Excel）
+      en: URL of the file that contains the values of the row (an Excel file for each reference date)

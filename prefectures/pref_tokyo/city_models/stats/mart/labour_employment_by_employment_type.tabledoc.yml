@@ -26,43 +26,97 @@ sources:
   - mk-index
 columns:
   - name: year
-    title: 年
-    description: 対象年（西暦）
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 対象年（西暦）
+      en: Target year (calendar year)
   - name: period_type
-    title: 期間区分
-    description: 月次 / 年平均
+    title:
+      ja: 期間区分
+      en: Period type
+    description:
+      ja: 月次 / 年平均
+      en: 月次 (monthly) / 年平均 (annual average)
   - name: month
-    title: 月
-    description: 対象月（1〜12）。年平均の行は NULL
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 対象月（1〜12）。年平均の行は NULL
+      en: Reference month (1-12). NULL for annual average rows
   - name: establishment_size
-    title: 事業所規模
-    description: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+    title:
+      ja: 事業所規模
+      en: Establishment size
+    description:
+      ja: 5人以上 / 30人以上。5人以上は30人以上の事業所を含む
+      en: 5人以上 (5 or more employees) / 30人以上 (30 or more employees). 5人以上 includes establishments with 30 or more employees
   - name: industry_code
-    title: 産業符号
-    description: 原典の産業符号。TL は調査産業計、英字1字は日本標準産業分類の大分類
+    title:
+      ja: 産業符号
+      en: Industry code
+    description:
+      ja: 原典の産業符号。TL は調査産業計、英字1字は日本標準産業分類の大分類
+      en: Industry symbol in the original source. TL is all industries covered by the survey, and a single letter is a major division of the Japan Standard Industrial Classification
   - name: industry_name
-    title: 産業
+    title:
+      ja: 産業
+      en: Industry
   - name: general_employees_start
-    title: 前月末労働者数（一般労働者）
-    description: 一般労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+    title:
+      ja: 前月末労働者数（一般労働者）
+      en: Employees at end of previous month (general workers)
+    description:
+      ja: 一般労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of general workers at the end of the previous month (persons). Annual average rows are the average of the months
   - name: general_employees_added
-    title: 増加労働者数（一般労働者）
-    description: 本月中に増えた一般労働者数（人）。年平均の行は各月の平均
+    title:
+      ja: 増加労働者数（一般労働者）
+      en: Employees added (general workers)
+    description:
+      ja: 本月中に増えた一般労働者数（人）。年平均の行は各月の平均
+      en: Number of general workers added during the month (persons). Annual average rows are the average of the months
   - name: general_employees_removed
-    title: 減少労働者数（一般労働者）
-    description: 本月中に減った一般労働者数（人）。年平均の行は各月の平均
+    title:
+      ja: 減少労働者数（一般労働者）
+      en: Employees separated (general workers)
+    description:
+      ja: 本月中に減った一般労働者数（人）。年平均の行は各月の平均
+      en: Number of general workers removed during the month (persons). Annual average rows are the average of the months
   - name: general_employees
-    title: 本月末労働者数（一般労働者）
-    description: 一般労働者の本月末の人数の推計（人）。年平均の行は各月の平均
+    title:
+      ja: 本月末労働者数（一般労働者）
+      en: Employees at end of current month (general workers)
+    description:
+      ja: 一般労働者の本月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of general workers at the end of the month (persons). Annual average rows are the average of the months
   - name: part_time_employees_start
-    title: 前月末労働者数（パートタイム労働者）
-    description: パートタイム労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+    title:
+      ja: 前月末労働者数（パートタイム労働者）
+      en: Employees at end of previous month (part-time workers)
+    description:
+      ja: パートタイム労働者の前月末の人数の推計（人）。年平均の行は各月の平均
+      en: Estimated number of part-time workers at the end of the previous month (persons). Annual average rows are the average of the months
   - name: part_time_employees_added
-    title: 増加労働者数（パートタイム労働者）
-    description: 人
+    title:
+      ja: 増加労働者数（パートタイム労働者）
+      en: Employees added (part-time workers)
+    description:
+      ja: 人
+      en: persons
   - name: part_time_employees_removed
-    title: 減少労働者数（パートタイム労働者）
-    description: 人
+    title:
+      ja: 減少労働者数（パートタイム労働者）
+      en: Employees separated (part-time workers)
+    description:
+      ja: 人
+      en: persons
   - name: part_time_employees
-    title: 本月末労働者数（パートタイム労働者）
-    description: 人
+    title:
+      ja: 本月末労働者数（パートタイム労働者）
+      en: Employees at end of current month (part-time workers)
+    description:
+      ja: 人
+      en: persons
