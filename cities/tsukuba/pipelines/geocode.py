@@ -1,19 +1,19 @@
 """施設の所在地を Queria の geocoder（https://geocoder.queria.io）で座標と市区町村コードにする。
 
 所在地ごとに 1 回だけ問い合わせ、25 件ずつの一括変換（POST /v1/forward/batch）で呼ぶ。
-API キーは環境変数 QUERIA_API_KEY で渡す。
+Sync は GitHub OIDC を使う。ローカル実行時だけ QUERIA_API_KEY を使う。
 
 dbt の intermediate のモデル int_tsukuba_geocode から呼ぶ。
 """
 
 import json
 import logging
-import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request
 
 from shared.fetch import request
+from shared.scripts import queria_token
 
 logger = logging.getLogger("pipelines")
 
@@ -24,11 +24,13 @@ BATCH = 25
 INTERVAL = 60 / 280
 WORKERS = 8
 
-def batch(addresses: list[str], key: str) -> list[dict]:
+def batch(addresses: list[str]) -> list[dict]:
     body = json.dumps({"addresses": addresses}).encode()
-    headers = {"Content-Type": "application/json", "User-Agent": USER_AGENT} | (
-        {"Authorization": f"Bearer {key}"} if key else {}
-    )
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+        "Authorization": f"Bearer {queria_token.geocoder_token()}",
+    }
     items = request(
         Request(ENDPOINT, data=body, headers=headers), lambda r: json.load(r)["results"]
     )
@@ -49,14 +51,14 @@ def batch(addresses: list[str], key: str) -> list[dict]:
 
 
 def geocode(addresses: list[str]) -> list[dict]:
-    key = os.environ.get("QUERIA_API_KEY")
-    if not key:
-        raise RuntimeError("QUERIA_API_KEY が無い（geocoder の API キー）")
+    if addresses:
+        # 認証に失敗したら全バッチをキューに積む前に止める。
+        queria_token.geocoder_token()
     chunks = [addresses[i : i + BATCH] for i in range(0, len(addresses), BATCH)]
     with ThreadPoolExecutor(WORKERS) as pool:
         futures = []
         for chunk in chunks:
-            futures.append(pool.submit(batch, chunk, key))
+            futures.append(pool.submit(batch, chunk))
             time.sleep(INTERVAL)
         rows = [row for f in futures for row in f.result()]
     logger.info(

@@ -69,8 +69,6 @@ jobs:
       batches: ${{ matrix.batches }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-      # つくば市（cities/tsukuba）の住所を Queria の geocoder で座標にする
-      QUERIA_API_KEY: ${{ secrets.QUERIA_API_KEY }}
 
   local:
     needs: plan
