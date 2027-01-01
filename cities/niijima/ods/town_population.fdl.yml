@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: ods.town_population
 title:
   ja: 町丁・地区別の人口と世帯数
   en: Population and households by town or district
@@ -12,7 +13,7 @@ topics:
 - 町丁・地区別の人口と世帯数
 columns:
 - name: local_government_code
-  entity: city
+  entity: jp.city
 - name: reference_date
 - name: area_name
 - name: source_area_code

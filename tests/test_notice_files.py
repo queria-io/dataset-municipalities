@@ -113,7 +113,7 @@ def test_save_writes_the_file_under_its_hash_and_asks_with_the_etag(tmp_path, mo
 @pytest.mark.parametrize("folder", ["notices", "notice_files"])
 def test_the_description_files_are_yaml(folder):
     root = Path(__file__).resolve().parent.parent / folder
-    files = [*root.glob("tabledoc.yml"), *root.rglob("*.tabledoc.yml"), *root.rglob("*.fdl.yml")]
+    files = [*root.glob("datapackage.json"), *root.glob("tabledoc.yml"), *root.rglob("*.tabledoc.yml"), *root.rglob("*.fdl.yml")]
     assert len(files) > 1
     for file in files:
         assert isinstance(yaml.safe_load(file.read_text(encoding="utf-8")), dict), file
