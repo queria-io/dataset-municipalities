@@ -1,0 +1,43 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: notices.crawls
+title:
+  ja: 巡回の結果
+  en: Crawl results
+description:
+  ja: 都道府県・市区町村ごとの巡回の結果です。1 行が 1 つの都道府県・市区町村です。集まった件数が 0 の都道府県・市区町村は、トップページが開けなかったか、入札・補助金のページが見つからなかったものです。
+  en: The crawl result for each prefecture or municipality. Each row is one prefecture
+    or municipality. A prefecture or municipality with 0 collected items is one whose
+    top page could not be opened or whose bid and subsidy pages were not found.
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: top
+  title:
+    ja: 公式サイトの URL
+    en: Official website URL
+- name: pages
+  title:
+    ja: 開いたページ数
+    en: Number of pages opened
+- name: seconds
+  title:
+    ja: かかった秒数
+    en: Seconds taken
+- name: error
+  title:
+    ja: 集まらなかった理由
+    en: Reason nothing was collected
+  description:
+    ja: "「top page not opened: 状態」（トップページが開けない。状態は refused＝robots.txt か 401・403 で断られた、no_response＝応答が無い、not_found＝404 か名前が引けない、error＝ほかの HTTP エラー、skipped＝HTML ではない、empty＝中身が空）、no section found（入札・補助金のページが見つからない）"
+    en: "\"top page not opened: <status>\" (the top page could not be opened. The status is refused = refused by robots.txt or with 401 or 403, no_response = no response, not_found = 404 or the host name cannot be resolved, error = other HTTP error, skipped = not HTML, empty = no content), no section found (no tender or subsidy page was found)"
+- name: notices
+  title:
+    ja: 集まった件数
+    en: Number of notices collected
+- name: crawled_at
+  title:
+    ja: 巡回した日
+    en: Crawl date

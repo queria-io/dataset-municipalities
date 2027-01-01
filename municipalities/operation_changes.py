@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal
 from functools import cache
 
-from municipalities import id_history, judge, national_keys, private_home, registry
+from municipalities import id_history, judge, national_keys, private_home, private_owner, registry
 
 # A statistical symbol is not evidence that a numeric column has become text.
 MARKERS = frozenset(("", "-", "−", "―", "‐", "—", "...", "・", "X", "x", "*", "**", "***", "秘匿",
@@ -57,6 +57,8 @@ def _profile(item, rows, columns, same_url):
     for row in rows:
         if same_url and item["id"] in private_home.ITEMS:
             row = private_home.hide(item["id"], row)
+        elif same_url and item["id"] == private_owner.ITEM:
+            row = private_owner.hide(item["id"], row)
         values = {}
         for name, kind in columns.items():
             value = _value(id_history.value(row, name), kind)

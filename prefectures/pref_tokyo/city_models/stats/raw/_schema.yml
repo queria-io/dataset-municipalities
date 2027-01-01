@@ -57,3 +57,19 @@ models:
   - name: raw_household_budget_source
   - name: raw_household_budget_by_income
   - name: raw_household_budget_by_income_source
+  - name: raw_household_budget_by_age
+  - name: raw_household_budget_by_age_source
+  - name: raw_household_budget_by_size
+  - name: raw_household_budget_by_size_source
+  - name: raw_household_budget_by_type
+  - name: raw_household_budget_by_type_source
+  - name: raw_household_budget_by_tenure
+  - name: raw_household_budget_by_tenure_source
+  - name: raw_household_budget_by_occupation
+  - name: raw_household_budget_by_occupation_source
+  - name: raw_household_budget_by_income_septile
+  - name: raw_household_budget_by_income_septile_source
+  - name: raw_household_budget_by_expenditure_septile
+  - name: raw_household_budget_by_expenditure_septile_source
+  - name: raw_household_budget_workers_by_age
+  - name: raw_household_budget_workers_by_age_source

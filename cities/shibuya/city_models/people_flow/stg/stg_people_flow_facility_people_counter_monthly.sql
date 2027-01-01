@@ -17,6 +17,5 @@ select
     "入館" as entries_2,
     "退館" as exits_2,
     "滞留" as occupancy_2,
-    "ObjectId2" as object_id_2,
     _arcgis_item as arcgis_item_id
 from {{ ref('raw_people_flow_facility_people_counter_monthly') }}

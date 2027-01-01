@@ -12,7 +12,6 @@ CSV は 1行 = 年 × 指標（実数・対前年名目増加率・対前年実�
 https://www.toukei.metro.tokyo.lg.jp/seikei/sb-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -20,6 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from shared.fetch import fetch, replacing
 
@@ -64,7 +64,7 @@ def _parse(text: str) -> list[dict]:
 
     値は原典の文字列のまま（「-」は該当なし、空欄は原典に値がないセル）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows or not rows[0] or not rows[0][0].startswith("実数"):
         raise ValueError("ヘッダーを認識できません")
     if not any(row and row[0].startswith("長期時系列表１") for row in rows):

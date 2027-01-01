@@ -94,7 +94,6 @@ def saved(city, tmp_path, monkeypatch):
 
     monkeypatch.setenv("GITHUB_SHA", "abc")
     monkeypatch.setenv("GITHUB_RUN_ID", "23")
-    monkeypatch.setattr(bundle, "apply_head", lambda _: "apply1")
     monkeypatch.setattr(build_theme, "public_source", lambda dataset, version: ("version", "", ""))
 
     def notices(code, *, required):
@@ -119,8 +118,8 @@ def test_build_saved_inputs_without_fetch(saved, tmp_path, monkeypatch):
     monkeypatch.chdir(target)
     monkeypatch.setattr(bundle, "ROOT", tmp_path)
     monkeypatch.setenv("FDL_WORKING", "work.sqlite")
-    status = dict(base="other", ref="refs/heads/apply", remote=build_theme.PUBLIC_DATASETS + "/abashiri/")
-    monkeypatch.setattr(bundle.subprocess, "check_output", lambda *args: json.dumps(status))
+    monkeypatch.setenv("FDL_REMOTE", build_theme.PUBLIC_DATASETS + "/abashiri/")
+    monkeypatch.setattr(bundle.versions, "building", lambda: "other")
     for hook in ("collect", "copy_notices", "judge_item"):
         monkeypatch.setattr(build_city, hook, lambda *_: pytest.fail("unexpected fetch"))
     calls = []
@@ -128,7 +127,7 @@ def test_build_saved_inputs_without_fetch(saved, tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="working catalog"):
         bundle.build(tmp_path, "abc", 23)
     assert not calls
-    status["base"] = "apply1"
+    monkeypatch.setattr(bundle.versions, "building", lambda: "version")
     bundle.build(tmp_path, "abc", 23)
     assert calls == [(tmp_path / "ods_aed.parquet").read_bytes()]
     assert not Path("build").is_symlink()
@@ -147,8 +146,8 @@ def test_reject_stale_or_incomplete(saved, tmp_path, monkeypatch):
         with pytest.raises(ValueError, match="time"):
             bundle.validate(*args)
     with monkeypatch.context() as patch:
-        patch.setattr(bundle, "apply_head", lambda _: "other")
-        with pytest.raises(ValueError, match="apply moved"):
+        patch.setattr(build_theme, "public_source", lambda *_: (_ for _ in ()).throw(ValueError("version moved")))
+        with pytest.raises(ValueError, match="version moved"):
             bundle.validate(*args)
     (tmp_path / "checks_source.parquet").write_bytes((tmp_path / "notices_notice.parquet").read_bytes())
     with pytest.raises(ValueError, match="table mismatch"):

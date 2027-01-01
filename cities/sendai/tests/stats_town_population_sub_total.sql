@@ -16,7 +16,7 @@ with ordered as (
         max(row_order) filter (where row_type = '町丁目') over (
             partition by as_of_date, city_code order by row_order rows between unbounded preceding and current row
         ) as parent_order
-    from {{ ref('town_population') }}
+    from {{ ref('stats_town_population') }}
     where row_type in ('町丁目', '字')
 ),
 

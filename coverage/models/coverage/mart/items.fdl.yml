@@ -1,0 +1,23 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: coverage.items
+title:
+  ja: 項目
+  en: Items
+description:
+  ja: |-
+    判定している自治体標準オープンデータセットの項目です。1 行が 1 つの項目です。
+  en: |-
+    The items of the Standard Open Dataset for Local Governments that are checked. Each row is one item.
+columns:
+  - name: item
+    title:
+      ja: 項目
+      en: Item
+  - name: ods_no
+    title:
+      ja: デジタル庁の一覧での番号
+      en: Number in the Digital Agency list
+  - name: name
+    title:
+      ja: 項目名
+      en: Item name

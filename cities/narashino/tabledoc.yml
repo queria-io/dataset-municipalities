@@ -7,9 +7,13 @@ description:
   ja: |-
     千葉県習志野市が公開しているオープンデータです。自治体標準オープンデータセットの項目を、定義書の列名と並びにそろえて収録しています。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：習志野市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
   en: |-
     Open data published by Narashino City, Chiba Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Narashino City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 topics:
@@ -20,6 +24,7 @@ topics:
 language: ja
 licenses:
 - CC-BY-4.0
+- CC-BY-2.1-JP
 contributors:
 - id: publisher
   title: 習志野市

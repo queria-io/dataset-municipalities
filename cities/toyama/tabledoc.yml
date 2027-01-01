@@ -9,6 +9,8 @@ description:
 
     stats スキーマに、町丁別の世帯数と男女別人口、町丁別・1 歳ごとの年齢別人口を、各年の 1 月 1 日に最も近い時点と最新の時点で持ちます。出典は富山市の「富山市町丁別人口・世帯集計表」と「町丁別・年齢別人口」で、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）に従い、Queria が加工して作成しました。
 
+    「町丁・地区別の人口と世帯数」も収録します。元のファイルと利用条件は各行に記録します。
+
     出典：富山市（各ファイルの URL は checks.source に、巡回したページの URL は notices.notice にあります）。Queria が加工したものです。
 
     富山市が公開する[地番参考図（2026年1月1日時点）](https://opdt.city.toyama.lg.jp/dataset/chiban) （[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)）を Queria が加工したものです。 原典の大字と小字から町字名を付け、数字の本番・枝番で構成される地番を収録しました。 筆の座標をJGD2000平面直角座標系第VII系から経緯度に変換しました。境界線と面積を保てる自己接触の輪郭は補正しました。 市によると、一部の地域は未作図です。参考図は筆界や権利関係の確認、求積、公的な証明を目的とした申請には使えません。
@@ -16,6 +18,8 @@ description:
     Open data published by Toyama City, Toyama Prefecture. It has the items of the Standard Open Dataset for Local Governments, arranged with the column names and order of the specification.
 
     The stats schema has the number of households and the population by sex by town, and the population by town and single year of age, at the point nearest to January 1 of each year and at the latest point. The sources are "Households and Population by Town" and "Population by Town and Age" of the Toyama City Open Data Catalog, used under the Creative Commons Attribution 4.0 International license (CC BY 4.0) and processed by Queria.
+
+    The dataset also includes Population and households by town or district. Each row records its source file and license.
 
     Source: Toyama City (the URL of each file is in checks.source, and the URL of each crawled page is in notices.notice). Processed by Queria.
 

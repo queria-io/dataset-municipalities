@@ -1,0 +1,76 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: notices.sources
+title:
+  ja: 見に行くページの一覧
+  en: Pages to watch
+description:
+  ja: '入札公告・入札結果・プロポーザル・補助金と助成の一覧が載っているページを、都道府県・市区町村と種類ごとにまとめた表です。1 行が、1 つの都道府県・市区町村の
+    1 つの種類の 1 ページです。毎週このページだけを開き、前の週に無かった件を `notices` テーブルに追加します。
+
+
+    どの都道府県・市区町村にも 4 つの種類の行があります。一覧のページが見つかっていない種類は、`url` が空の行が 1 つあり、`status` に理由が入ります。ページの一覧は、毎月の公式サイト全体の巡回で作り直します。
+
+
+    出典：各都道府県・市区町村の公式サイト。Queria が巡回して集めたものです。'
+  en: 'The pages that list bid notices, bid results, proposals, and subsidies and
+    grants, by prefecture or municipality and type. Each row is one page for one type
+    in one prefecture or municipality. Only these pages are opened every week, and
+    the items that were not there the week before are added to the `notices` table.
+
+
+    Every prefecture or municipality has rows for all four types. A type with no known
+    list page has one row with an empty `url` and the reason in `status`. The list
+    of pages is rebuilt by the monthly crawl of the whole official websites.
+
+
+    Source: Official websites of prefectures and municipalities. Collected by Queria''s
+    crawler.'
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: kind
+  title:
+    ja: 種類
+    en: Kind
+  description:
+    ja: tender_notice（入札公告）、tender_result（入札結果）、proposal（プロポーザル・公募）、subsidy（補助金・助成）
+    en: tender_notice (tender announcement), tender_result (bid result), proposal (proposal or open call), subsidy (subsidies and grants)
+- name: url
+  title:
+    ja: ページの URL
+    en: Page URL
+  description:
+    ja: 一覧のページ。見つかっていない種類は空
+    en: List page. Empty for types not found
+- name: title
+  title:
+    ja: ページの題名
+    en: Page title
+- name: notices
+  title:
+    ja: 載っていた件数
+    en: Number of notices listed
+  description:
+    ja: 最後に確認したとき、このページにあったこの種類の件数
+    en: Number of notices of this type on the page at the last check
+- name: status
+  title:
+    ja: 確認の結果
+    en: Check result
+  description:
+    ja: "ok（開けて、件が載っていた）、no_notices（開けたが、この種類の件が無かった）、not_opened（開けなかった）。url が空の行は、no_list_page（一覧のページが見つかっていない）、top_page_not_opened（トップページが開けない）、no_section_found（入札・補助金のページが見つからない）"
+    en: "ok (opened and notices were listed), no_notices (opened but had no notices of this type), not_opened (could not be opened). Rows with an empty url are no_list_page (list page not found), top_page_not_opened (the top page could not be opened), or no_section_found (no tender or subsidy page found)"
+- name: found_at
+  title:
+    ja: 一覧に加えた日
+    en: Date added to the list
+  description:
+    ja: このページを初めて一覧に加えた日。url が空の行は空
+    en: Date this page was first added to the list. Empty for rows with an empty url
+- name: checked_at
+  title:
+    ja: 最後に確認した日
+    en: Date last checked

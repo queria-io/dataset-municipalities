@@ -15,6 +15,9 @@ def test_a_city_of_a_catalog_that_refuses_hosted_runners_is_left_out_of_the_grou
     grouped = {c for g in _groups(out) for c in g.split()}
     assert "cities/abiko" not in grouped and "cities/abiko" in out["local"].split()
     assert "cities/abashiri" in grouped
+    # A site+ portal covers the files registered from it for other municipalities
+    assert {"prefectures/pref_ibaraki", "cities/ami"} <= set(out["local"].split())
+    assert "prefectures/pref_ibaraki" not in grouped
 
 
 def test_a_city_with_a_domestic_schedule_is_left_out_of_hosted_runs_and_manual_notices():
@@ -152,3 +155,12 @@ def test_cities_with_a_file_registered_from_a_local_catalog():
     - {lg_code: '131016', page_url: https://a.example/datasets/3, url: https://b.example/3.csv}
 '''
     assert groups.registered_from({"https://a.example"}, items) == {"112186", "122319"}
+
+
+def test_a_manual_run_builds_only_the_national_datasets_asked_for():
+    import os
+
+    out = dict(line.split("=", 1) for line in subprocess.run(
+        [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True,
+        env=os.environ | {"DIRECTORIES": "themes/municipal_aed"}).stdout.splitlines())
+    assert json.loads(out["themes"]) == ["themes/municipal_aed"]

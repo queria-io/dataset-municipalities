@@ -6,6 +6,7 @@ matched dataset titles to items (catalog_item_discovery). Nothing is read again 
 a status is derived only needs open_data_coverage to be built again.
 """
 
+import csv
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -53,9 +54,23 @@ def derive(labels: Iterable[str], effects: dict[str, str], *, found: bool, searc
     return ("malformed" if malformed else "table"), conformance, marks
 
 
+def website_survey() -> dict[tuple[str, str], str]:
+    """Dated findings for specific items. Never extend an absence to future items."""
+    findings = {}
+    with (ROOT / "coverage/reference/website-survey.csv").open(encoding="utf-8", newline="") as source:
+        for row in csv.DictReader(source):
+            for item in row["items"].split():
+                key = (row["lg_code"], item)
+                if key in findings or row["status"] not in {"listed", "document", "not_found"}:
+                    raise ValueError(f"Invalid website survey entry: {key}")
+                findings[key] = row["status"]
+    return findings
+
+
 def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
          checks: dict[tuple[str, str], bool], issues: dict[tuple[str, str], set[str]],
          searched: set[tuple[str, str]], discovery: dict[str, set[int]],
+         websites: dict[tuple[str, str], str] | None = None,
          malformed: frozenset[tuple[str, str]] = frozenset()) -> list[tuple[str, str, str, str | None, list[str]]]:
     """(local_government_code, item, status, conformance, marks) for every entity and item.
 
@@ -81,5 +96,7 @@ def rows(entities: list[str], items: list[dict], effects: dict[str, str], *,
                 has_definition="ods_no" in item,
                 malformed=key in malformed,
             )
+            if status == "unchecked" and websites:
+                status = websites.get(key, status)
             out.append((code, item["id"], status, conformance, marks))
     return out

@@ -31,9 +31,52 @@
   fixable: true
   requirement: レコードの単位
   effect: aligned
+- code: separator_row
+  text: 表の途中に見出しの繰り返しや、文化財の名称や位置など対象を識別する情報が空欄の行があります（{count} 行）
+  fix: 見出しや区切りの行を除き、続きの情報は対象と同じ行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: empty_facility_row
+  text: 施設の名称や所在地など、必須の列がすべて空欄の行があります（{count} 行）
+  fix: 見出しや区切りの行を除き、施設の行には名称や所在地を記入する
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: version_row
+  text: ファイルのバージョンだけを書いた行が含まれています（{count} 行）
+  fix: バージョンの行を消し、施設の行だけにする
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: metadata_only_row
+  text: 行番号や自治体の情報だけが入力された行があります（{count} 行）
+  fix: イベントや施設などの情報がない行を消す
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: rearranged_layout
+  text: 定義書と違う形の表から、列と行を定義書の様式に組み替えました（{count} 行）
+  fix: 施設 1 件を 1 行にし、名称と所在地を別の列に書く
+  fixable: true
+  requirement: 項目の統一
+  effect: different
+- code: capacity_unknown
+  text: 想定収容人数に「-」が入っています（{count} 件）
+  fix: 人数が分からないときは空欄にする
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: flag
 - code: duplicate_row
   text: 同じ内容の行が複数あります（{count} 行）
   fix: 同じ内容の行を 1 行にまとめる
+  fixable: true
+  requirement: レコードの単位
+  effect: aligned
+- code: continued_row
+  text: 上の行と同じ{column}が空欄になっている行があります（{count} 行）
+  fix: 会場ごとの行にも{column}を入れる
   fixable: true
   requirement: レコードの単位
   effect: aligned
@@ -61,6 +104,13 @@
   fixable: true
   requirement: 項目の統一
   effect: aligned
+- code: supplemented_column
+  text: 標準の列がないか空欄のため、同じ意味の別の列から値を補いました（{count} 行）
+  fix: 対応する標準の列に値を記入する
+  fixable: true
+  requirement: 項目の統一
+  affects_stage: false
+  effect: none
 - code: date_format
   text: 「{column}」の日付が YYYY-MM-DD の形ではありません（{count} 件）
   fix: 「{column}」の日付を 2026-04-01 のように YYYY-MM-DD の形で書く
@@ -103,6 +153,12 @@
   fixable: false
   requirement: 項目の統一
   effect: flag
+- code: parcel_main_number_filled
+  text: 枝番だけで書かれた「{column}」に、原典の別の列から本番を {count} 件補いました
+  fix: 「{column}」に、本番から枝番までを省かずに入れる
+  fixable: true
+  requirement: 項目の統一
+  effect: aligned
 - code: parcel_town_filled
   text: 過去の地番図で地番と形状が一致する筆の「{column}」を {count} 件補いました
   fix: すべての筆に「{column}」を入れる
@@ -141,6 +197,24 @@
   fixable: true
   requirement: 共通コード
   effect: aligned
+- code: tokyo_datum
+  text: 緯度・経度が旧日本測地系です（{count} 行）。Queria は世界測地系に変換しました
+  fix: 緯度・経度を世界測地系（JGD2011 か WGS84）の値にする
+  fixable: true
+  requirement: 共通コード
+  effect: aligned
+- code: coordinate_dms
+  text: 緯度・経度が度分秒を続けた数で書かれています（{count} 行）。Queria は 10 進数の度に変換しました
+  fix: 緯度・経度を 10 進数の度で書く
+  fixable: true
+  requirement: 共通コード
+  effect: aligned
+- code: coordinate_outside_area
+  text: 緯度・経度が自治体から離れた場所を指しています（{count} 行）。Queria は空欄にしました
+  fix: 緯度・経度を施設の位置の値に直す。度分秒の値は 10 進数の度に変換する
+  fixable: false
+  requirement: 共通コード
+  effect: flag
 - code: national_key_missing_id
   text: 「{column}」に空欄がある {count} 行は、原典の行の値から全国共通のキーを作りました
   fix: 「{column}」の空いている欄に値を入れる
@@ -163,6 +237,12 @@
   affects_stage: false
 - code: private_home
   text: 個人の氏名を含む {count} 行は、氏名を「個人宅」に置き換えました
+  fixable: true
+  requirement: レコードの単位
+  effect: none
+  affects_stage: false
+- code: private_owner
+  text: 文化財の所有者等に個人の氏名などを含む {count} 行は、氏名などを「個人」に置き換えました
   fixable: true
   requirement: レコードの単位
   effect: none

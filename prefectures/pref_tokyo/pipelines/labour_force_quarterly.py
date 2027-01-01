@@ -14,7 +14,6 @@ hd（10〜12月）から、CSV は各ページの先頭のリンクから解決�
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -22,6 +21,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from pipelines.labour_force import INDEX_URL, _parse, _table_name
 from shared.fetch import fetch, replacing
@@ -76,7 +76,7 @@ def download_labour_force_quarterly(dest_dir: str) -> None:
             raise RuntimeError(f"CSV のリンクを見つけられません: {page_url}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        table = _table_name(list(csv.reader(text.splitlines())))
+        table = _table_name(csv_rows(text))
         if table != _TABLE:
             raise RuntimeError(f"{url} は {_TABLE} ではありません（{table}）")
         parsed = _parse_quarter(text, year, quarter)

@@ -5,8 +5,12 @@ title:
 description:
   ja: |-
     つくば市が公開する人口統計を、全期間分まとめたテーブルです。基準日ごとに、地区・性別・年齢階級別の人口を収録しています。市全体から地区までの人口の推移を比較できます。
+
+    市全体の人口は国勢調査（e_stat.census の population_and_households_by_city_2025）を基準にしてください。この表は数え方が違い、2025年10月1日は国勢調査より約7,000人少なくなります。
   en: |-
     The population statistics published by Tsukuba City, combined for all periods. For each reference date, it has the population by district, sex, and age group. You can compare how the population changed from the whole city down to each district.
+
+    For the population of the whole city, use the census (population_and_households_by_city_2025 in e_stat.census) as the reference. This table counts people differently and is about 7,000 lower than the census on October 1, 2025.
 topics:
   - 人口
   - つくば市

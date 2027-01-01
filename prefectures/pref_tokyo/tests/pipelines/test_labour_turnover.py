@@ -1,9 +1,8 @@
 """毎月勤労統計調査の年報 第12表（産業別労働異動率）を産業ごとの行に分ける処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import _table_name
 from pipelines.labour_turnover import _parse
 
@@ -77,5 +76,5 @@ def test_parse_rejects_unknown_header():
 
 
 def test_table_name_reads_title_row():
-    rows = list(csv.reader(_CSV.splitlines()))
+    rows = csv_rows(_CSV)
     assert _table_name(rows) == "第12-1表"

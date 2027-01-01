@@ -4,13 +4,14 @@
 データセットのページに置かれた添付ファイルの一覧から正規表現で対象を選ぶ。
 """
 
-import csv
 import re
 import time
 import unicodedata
 import urllib.parse
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+from municipalities.read import csv_rows
 
 # 素の urllib は名乗らないと 403 を返すホストがあるため、必ず UA を付ける
 USER_AGENT = "dataset-nerima (+https://github.com/queria-io/dataset-nerima)"
@@ -79,7 +80,7 @@ def decode(data: bytes) -> tuple[str, str]:
 def read_rows(data: bytes) -> tuple[list[list[str]], str]:
     """CSV のバイト列を (行のリスト, エンコーディング名) にする。"""
     text, encoding = decode(data)
-    return list(csv.reader(text.splitlines())), encoding
+    return csv_rows(text), encoding
 
 
 def page_files(page_url: str, html: str) -> list[tuple[str, str, str]]:

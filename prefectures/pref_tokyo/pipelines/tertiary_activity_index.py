@@ -11,13 +11,13 @@ CSV のファイル名は公表のたびに変わるので、東京都オープ�
 https://www.toukei.metro.tokyo.lg.jp/ssisuu/ss-index.htm
 """
 
-import csv
 import json
 import logging
 import re
 from datetime import UTC, datetime
 from pathlib import Path
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from shared.fetch import fetch, replacing
 
@@ -75,7 +75,7 @@ def _month_columns(header: list[str]) -> dict[int, tuple[int, int]]:
 
 def _parse(text: str, index_type: str) -> list[dict]:
     """CSV から業種 × 月の行を取り出す。値は原典の文字列のまま（「―」は該当なし）。"""
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows or not rows[0] or not rows[0][0].startswith("品目階層"):
         raise ValueError("見出しを認識できません")
     months = _month_columns(rows[0])

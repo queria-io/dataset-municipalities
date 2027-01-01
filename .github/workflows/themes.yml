@@ -18,6 +18,10 @@ on:
     # 毎週月曜 06:00 JST
     - cron: "0 21 * * 0"
   workflow_dispatch:
+    inputs:
+      directories:
+        description: 作るテーマ（例 themes/municipal_aed、空白区切り）。空なら全部
+        default: ""
 
 concurrency:
   group: themes
@@ -33,6 +37,8 @@ jobs:
         with:
           persist-credentials: false
       - id: themes
+        env:
+          DIRECTORIES: ${{ inputs.directories }}
         run: python3 scripts/groups.py | grep '^themes=' >> "$GITHUB_OUTPUT"
 
   # テーマごとに 1 つの job にする。1 つの job で全テーマを順に回すと、1 テーマ 15〜30 分かかるので

@@ -337,6 +337,12 @@ def _chiban_text(
     return "-".join(p for p in parts if p not in ("", "0")) if len(parts) > 1 else parts[0]
 
 
+def _main_number(value: str, reference: object) -> str:
+    """The leading number of the reference, for a parcel number that starts at its branch number."""
+    match = re.match(r"\d+", normalize_chiban(_text(reference))) if value.startswith("-") else None
+    return match[0] if match else ""
+
+
 def _has_parcel_number(value: str, non_parcel_prefixes: tuple[str, ...]) -> bool:
     return bool(re.search(r"\d", value)) and not value.startswith(non_parcel_prefixes)
 
@@ -991,6 +997,7 @@ def judge(item: dict, data: bytes, format: str, publisher: str, crs: str = "",
     town_chome_without_separator omits that separator before a suffix ending in 丁目.
     chiban_zero_padding strips leading zeroes from components stored at a fixed width.
     chiban_prefix prepends a source column to the number without a separator.
+    chiban_main_number names the column whose leading number completes a label that starts at the branch number.
     chiban_empty_value marks a source value as blank when preserving empty components.
     chiban_keep_empty_components preserves the separators for blank components before the last nonempty component.
     town_fallback fills blank towns by exact key for a specific source checksum.
@@ -1194,6 +1201,8 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     empty_value = layout.get("chiban_empty_value", "")
     prefix_column = layout.get("chiban_prefix")
     prefix_index = fields.index(prefix_column) if prefix_column else None
+    main_number_column = layout.get("chiban_main_number")
+    main_number_index = fields.index(main_number_column) if main_number_column else None
     out = []
     unmapped_towns = 0
     invalid_geometries = 0
@@ -1240,6 +1249,8 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
             value = normalize_chiban(prefix) + "-".join(filter(None, parts))
         else:
             value = normalize_chiban(original)
+        main_number = _main_number(value, record[main_number_index]) if main_number_index is not None else ""
+        value = main_number + value
         if (not _has_parcel_number(value, non_parcel_prefixes)
                 or parcel_number_pattern and not parcel_number_pattern.fullmatch(value)
                 or non_parcel_pattern and non_parcel_pattern.fullmatch(value)):
@@ -1273,7 +1284,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
                 name = town_separator.join(components)
         else:
             name = _text(record[i_town[0]])
-        fixes = ["chiban_format"] if normalized_combined or value != original else []
+        fixes = ["chiban_format"] if normalized_combined or value != main_number + original else []
+        if main_number:
+            fixes.append("parcel_main_number_filled")
         if name in town_name_replacements:
             name = town_name_replacements[name]
             fixes.append("parcel_town_name_normalized")
@@ -1308,6 +1321,9 @@ def _judge_records(names: list[str], data: bytes, publisher: str, crs: str, layo
     changed = sum("chiban_format" in r["_fixes"] for r in out)
     if changed:
         issues.append(Issue("chiban_format", column="地番", count=changed, fixed=True))
+    completed = sum("parcel_main_number_filled" in r["_fixes"] for r in out)
+    if completed:
+        issues.append(Issue("parcel_main_number_filled", column="地番", count=completed, fixed=True))
     if unmapped_towns:
         issues.append(Issue("parcel_town_unmapped", column="町字", count=unmapped_towns))
     if undecodable_numbers:

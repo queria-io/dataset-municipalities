@@ -42,6 +42,13 @@ def test_normalized_multiset_ignores_order_dates_presentation_and_corrections():
     assert check(ITEMS["aed"], [AED | {"名称": "個人宅"}], [AED | {"名称": "見本宅"}])["OP-20"] == 0
 
 
+def test_comparison_uses_published_owner_values_in_both_versions():
+    item = ITEMS["cultural_property"]
+    old = {"source_url": URL, "所有者等": "見本太郎"}
+    assert check(item, [old], [old | {"所有者等": "個人"}])["OP-20"] == 0
+    assert check(item, [old], [old | {"所有者等": "見本保存会"}])["OP-20"] == 1
+
+
 def test_date_regression_does_not_assert_a_correction():
     assert check(ITEMS["population"], [POP], [POP | {"調査年月日": "2025/9/30"}]) == {
         "OP-08": 0, "OP-10": 0, "OP-17": 1, "OP-20": 1,

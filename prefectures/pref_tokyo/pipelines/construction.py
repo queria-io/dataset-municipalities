@@ -20,7 +20,6 @@
   https://catalog.data.metro.tokyo.lg.jp/dataset/t000018d0000000051
 """
 
-import csv
 import json
 import logging
 import os
@@ -32,6 +31,7 @@ from pathlib import Path
 
 import duckdb
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from shared.fetch import fetch, replacing, write_atomic
 
@@ -132,7 +132,7 @@ def csv_resources(package: dict) -> list[dict]:
 
 def parse(text: str, columns: dict[str, str]) -> list[dict]:
     """CSV を出力の列名の行にする。値は原典の文字列のまま。すべて空の行は捨てる。"""
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("CSV が空です")
     header = [name.strip() for name in rows[0]]

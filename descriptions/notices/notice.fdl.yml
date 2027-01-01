@@ -1,0 +1,80 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: notices.notice
+title:
+  ja: 入札・プロポーザル・補助金のページ
+  en: Pages of bids, proposals, and subsidies
+description:
+  ja: |-
+    市区町村の公式サイトを巡回して集めた、入札公告・入札結果・プロポーザル・補助金と助成のページとリンクです。1 行が 1 件です。
+
+    種類は、ページの題名かリンクの文字を `rule` 列のキーワードで判定しています。要綱・様式・申請書などは含めません。題名だけで判定しているため、別の種類が混ざることがあります。申し込みや入札の前に、`url` のページで市区町村の公式の情報を確認してください。
+
+    出典：各市区町村の公式サイト（行ごとの URL は `url` の列にあります）。Queria が巡回して集めたものです。
+  en: |-
+    The pages and links of bid notices, bid results, proposals, and subsidies and grants collected by crawling the official websites of municipalities. Each row is one item.
+
+    The type is determined by the keywords in the `rule` column, applied to the title of the page or the text of the link. Guidelines, forms, and application documents are not included. Because the type is determined from the title only, items of other types may be mixed in. Before you apply or bid, check the official information of the municipality on the page at `url`.
+
+    Source: Official websites of municipalities (the URL of each row is in the `url` column). Collected by Queria's crawler.
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: kind
+  title:
+    ja: 種類
+    en: Kind
+  description:
+    ja: tender_notice（入札公告）、tender_result（入札結果）、proposal（プロポーザル・公募）、subsidy（補助金・助成）
+    en: tender_notice (tender announcement), tender_result (bid result), proposal (proposal or open call), subsidy (subsidies and grants)
+- name: page_type
+  title:
+    ja: 行の元
+    en: Source of the row
+  description:
+    ja: item（その件のページ）、list（何件かをまとめた一覧のページ）、link（一覧のページにあるリンク）、pdf（一覧のページにある、番号だけの公告の PDF。題名は PDF の本文から取った件名）
+    en: item (page for the notice), list (list page summarizing several notices), link (link on a list page), pdf (PDF of a number-only announcement on a list page. The title is the subject taken from the PDF body)
+- name: title
+  title:
+    ja: 題名
+    en: Title
+- name: url
+  title: URL
+- name: page_url
+  title:
+    ja: 見つけたページの URL
+    en: URL of the page found
+- name: breadcrumb
+  title:
+    ja: パンくず
+    en: Breadcrumbs
+  description:
+    ja: 見つけたページのパンくずリスト
+    en: Breadcrumb list of the page found
+- name: published
+  title:
+    ja: 更新日
+    en: Update date
+  description:
+    ja: ページに書かれた更新日・掲載日。item と list の行だけ
+    en: Update date or posting date written on the page. Only for item and list rows
+- name: deadline
+  title:
+    ja: 締切日
+    en: Deadline
+  description:
+    ja: ページの「提出期限」「受付期間」などに続く日付。item の行だけで、書かれていなければ空
+    en: Date following "提出期限" (submission deadline), "受付期間" (acceptance period), etc. on the page. Only for item rows, and empty if not written
+- name: rule
+  title:
+    ja: 判定した規則
+    en: Rule used for classification
+  description:
+    ja: 種類を決めたキーワード（種類:キーワード）
+    en: Keyword that determined the type (type:keyword)
+- name: crawled_at
+  title:
+    ja: 巡回した日
+    en: Crawl date

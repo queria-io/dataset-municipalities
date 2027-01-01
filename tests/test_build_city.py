@@ -31,6 +31,16 @@ def test_a_municipality_takes_any_file_of_its_organization(monkeypatch):
     assert build_city.find(chiyoda, CHIBAN).resource_name == "split"
 
 
+def test_a_municipality_takes_the_files_of_its_departments_on_dataeye(monkeypatch):
+    aed = replace(package("own", "https://hiroshima-opendata.dataeye.jp/datasets/1", "2026-02-01"),
+                  organization="150", organization_name="三原市保健福祉部")
+    monkeypatch.setattr(build_city.catalog, "packages", lambda portal, org, item: [aed])
+    mihara = {"lg_code": "342041", "portal": "https://hiroshima-opendata.dataeye.jp", "portal_organization": "81"}
+    assert build_city.find(mihara, CHIBAN).resource_name == "own"
+    # A search that is not limited to the organization keeps only its own files.
+    assert build_city.find(mihara | {"portal": "https://catalog.example.jp"}, CHIBAN) is None
+
+
 AED = {"id": "aed", "keywords": ["AED"], "excludes": [], "columns": [{"name": "名称"}]}
 LABELS = {"document_only": {"requirement": "項目の統一"}, "not_vector": {"requirement": "項目の統一"}}
 
@@ -210,3 +220,28 @@ def test_report_is_optional_and_uses_the_dataset_directory(monkeypatch, tmp_path
     build_city.report_sources(helper, None)
     build_city.report_sources(helper, "partial")
     assert calls == [["python3", str(helper), "partial", "cities/example"]]
+
+
+def test_csv_member_is_used_for_rows_preview_and_scoring(monkeypatch):
+    import io
+    import zipfile
+    from datetime import date
+
+    data = "名称\n公園\n".encode()
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("folder/places.csv", data)
+        z.writestr("other.csv", "名称\n学校\n")
+    monkeypatch.setattr(build_city.read, "download", lambda *args: archive.getvalue())
+    entry = {"lg_code": "432164", "title": "指定緊急避難場所一覧", "format": "CSV",
+             "license": "CC BY 4.0", "url": "https://example.jp/data.zip",
+             "page_url": "https://example.jp/data", "archive_member": "places.csv"}
+    item = {"id": "evacuation_space", "row_name": "名称", "identifiers": [], "sources": [entry],
+            "columns": [{"name": "名称", "requirement": "必須", "format": "文字列"}]}
+    files = {}
+    _, result = build_city.judge_item({"lg_code": "432164"}, item, date(2026, 12, 29), files)
+    assert [row["名称"] for row in result.rows] == ["公園"]
+    assert files["evacuation_space"].data == data
+    entry["archive_member"] = "missing.csv"
+    with pytest.raises(ValueError, match="Expected one ZIP member"):
+        build_city.judge_item({"lg_code": "432164"}, item, date(2026, 12, 29))

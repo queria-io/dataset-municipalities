@@ -74,8 +74,6 @@ columns:
   title:
     ja: 滞留
     en: Staying
-- name: object_id_2
-  title: ObjectId2
 - name: arcgis_item_id
   title:
     ja: ArcGIS のアイテム ID

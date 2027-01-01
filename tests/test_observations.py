@@ -219,9 +219,9 @@ def test_id_comparison_attaches_only_to_its_check(records, monkeypatch, tmp_path
     work.touch()
     monkeypatch.setenv("FDL_WORKING", str(work))
     monkeypatch.setenv("FDL_DATA_PATH", str(tmp_path))
-    monkeypatch.setattr(build_city.subprocess, "check_output", lambda *a, **kw: json.dumps({
-        "base": base, "ref": "refs/heads/apply", "remote": "private"
-    }))
+    monkeypatch.chdir(tmp_path)
+    Path(".fdl").mkdir()
+    Path(".fdl/parent.json").write_text(json.dumps({"fdl:commit": base, "name": "private"}))
     monkeypatch.setattr(build_city.duckdb, "connect", lambda: nullcontext(SimpleNamespace(execute=lambda *_: None)))
     monkeypatch.setattr(build_city.published, "columns", lambda *_: {})
     source = SimpleNamespace(url="https://example.org/private-aed.csv")
@@ -382,6 +382,16 @@ def test_record_public_counts_without_exposing_home_data(records):
     assert archive.valid(ready)
     for invalid in ({"OP-24": 1}, {"OP-07": -1}, {"OP-14": True}, {"OP-04": 2}, {"OP-18": 1}, ["OP-03"]):
         assert not archive.valid(ready | {"operations": invalid})
+
+
+def test_owner_correction_records_presence_only(records):
+    rows = [{"所有者等": "見本太郎"}, {"所有者等": "見本氏"}]
+    with observations.observe("012041", "cultural_property") as check:
+        check.finish(SimpleNamespace(url="https://example.org"), judge.Result([], [], rows), searched=True)
+    ready = records()[-1]
+    assert ready["operations"]["OP-04"] == 1
+    assert "見本" not in str(ready) and "private_owner" not in str(ready)
+    assert archive.valid(ready)
 
 
 def test_operational_labels_are_interpreted_only_where_applicable():

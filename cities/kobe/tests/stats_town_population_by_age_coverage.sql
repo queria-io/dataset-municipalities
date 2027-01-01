@@ -8,7 +8,7 @@ with by_age as (
 ),
 
 by_town as (
-    select distinct as_of_date from {{ ref('town_population') }}
+    select distinct as_of_date from {{ ref('stats_town_population') }}
 )
 
 select t.as_of_date, a.wards

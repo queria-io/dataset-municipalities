@@ -1,0 +1,43 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: coverage.municipalities
+title:
+  ja: 自治体
+  en: Municipalities
+description:
+  ja: 全国の都道府県・市区町村と、そのデータセットの名前です。1 行が 1 つの都道府県か市区町村です。判定の対象にしていない自治体は、dataset が NULL
+    です。
+  en: The prefectures and municipalities of Japan and the names of their datasets.
+    Each row is one prefecture or municipality. For a municipality that is not checked,
+    dataset is NULL.
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: name
+  title:
+    ja: 市区町村名
+    en: Municipality name
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+- name: level
+  title:
+    ja: 自治体の種類
+    en: Type of local government
+  description:
+    ja: 都道府県は prefecture、市区町村は municipality
+    en: prefecture for prefectures, municipality for municipalities
+- name: dataset
+  title:
+    ja: データセットの名前
+    en: Dataset name
+- name: checked_on
+  title:
+    ja: 調査日
+    en: Survey date
+  description:
+    ja: 公開されているファイルを取得して判定した日（日本時間）。判定していない自治体は空
+    en: Date (Japan time) the published files were retrieved and assessed. Empty for municipalities not assessed

@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -38,6 +39,10 @@ def _feature_service(url: str) -> bytes:
             return json.dumps({"type": "FeatureCollection", "features": features}).encode()
 
 
+class EmptyResponse(OSError):
+    """The server answered without a file, as some do for clients they hold back (HTTP 202)."""
+
+
 @observations.track_download
 def download(url: str, format: str = "") -> bytes:
     if format == "HTML":
@@ -54,7 +59,12 @@ def download(url: str, format: str = "") -> bytes:
         gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
         return data
     try:
-        return _fetch(url)
+        data = _fetch(url)
+        if not data:
+            raise EmptyResponse(f"Empty response: {url}")
+        if format in ("CSV", "XLSX") and urllib.parse.urlsplit(url).path.lower().endswith(".zip"):
+            return _zipped_component(data, format.lower(), url)
+        return data
     except urllib.error.HTTPError as e:
         # dataeye serves an uploaded file at /resource_download/<id> and a linked one at /resource_link/<id>
         if e.code == 404 and "/resource_download/" in url:
@@ -90,7 +100,9 @@ def _zipped_component(data: bytes, extension: str, url: str) -> bytes:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = [m for m in archive.infolist() if not m.is_dir()]
         if len(members) != 1 or not members[0].filename.lower().endswith(f".{extension}"):
-            raise ValueError(f"Expected one .{extension} file in the Shapefile component: {url}")
+            raise ValueError(f"Expected one .{extension} file in the archive: {url}")
+        if extension in ("csv", "xlsx") and members[0].file_size > 100_000_000:
+            raise ValueError(f"Table exceeds 100 MB: {url}")
         return archive.read(members[0])
 
 
@@ -116,7 +128,14 @@ def _xls(data: bytes, sheet_name: str) -> list[list[str]]:
 
     workbook = xlrd.open_workbook(file_contents=data)
     sheet = workbook.sheet_by_name(sheet_name) if sheet_name else workbook.sheet_by_index(0)
-    return [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    rows = [[_cell(v) for v in sheet.row_values(i)] for i in range(sheet.nrows)]
+    # The designation date in older inventories is often an Excel date. A plain
+    # number in the same column is not evidence of a date or a particular epoch.
+    for j in {j for row in rows[:20] for j, h in enumerate(row) if h.strip() == "指定年月日"}:
+        for i, row in enumerate(rows):
+            if sheet.cell_type(i, j) == xlrd.XL_CELL_DATE:
+                row[j] = xlrd.xldate_as_datetime(float(row[j]), workbook.datemode).date().isoformat()
+    return rows
 
 
 def read_legacy_workbook(data: bytes, sheet: str) -> Table:
@@ -128,13 +147,55 @@ def read_legacy_workbook(data: bytes, sheet: str) -> Table:
     return Table([[_cell(value) for value in row] for row in rows], "")
 
 
+# A sheet named after a year or a month: 2026年4月（更新含む）, 令和6年度, R6
+PERIOD_SHEET = re.compile(r"(令和|平成|[RH])?\s*\d{1,4}\s*年度?(\s*\d{1,2}\s*月)?(（[^）]*）)?|\d{1,2}\s*月(（[^）]*）)?|[RH]\d{1,2}")
+
+
 def _xlsx(data: bytes, sheet_name: str) -> list[list[str]]:
     import openpyxl
 
+    def rows(sheet) -> list[list[str]]:
+        return [[_cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+
     workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
     try:
-        sheet = workbook[sheet_name] if sheet_name else workbook.worksheets[0]
-        return [[_cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+        if sheet_name:
+            return rows(workbook[sheet_name])
+        first, *others = workbook.worksheets
+        if not PERIOD_SHEET.fullmatch(first.title.strip()):
+            return rows(first)
+        periods = [s for s in others if s.sheet_state == "visible" and PERIOD_SHEET.fullmatch(s.title.strip())]
+        return _joined(rows(first), [rows(s) for s in periods])
+    finally:
+        workbook.close()
+
+
+def _joined(first: list[list[str]], others: list[list[list[str]]]) -> list[list[str]]:
+    """One table split into sheets by period. A sheet is added under the first one's columns when its
+    first row with a value names only columns the first one has; another table is left out."""
+    def header_row(rows: list[list[str]]) -> int:
+        return next((i for i, row in enumerate(rows) if any(cell.strip() for cell in row)), len(rows))
+
+    header = next(iter(first[header_row(first):]), [])
+    named = {name: i for i, name in enumerate(header) if name.strip()}
+
+    def aligned(rows: list[list[str]]) -> list[list[str]]:
+        head = header_row(rows)
+        names = next(iter(rows[head:]), [])
+        if any(n.strip() and n not in named for n in names):
+            return []
+        at = {n: i for i, n in enumerate(names) if n.strip()}
+        return [[row[at[h]] if h in at else "" for h in header] for row in rows[head + 1:]]
+
+    return first + [row for rows in others for row in aligned(rows)]
+
+
+def sheet_names(data: bytes) -> list[str]:
+    import openpyxl
+
+    workbook = openpyxl.load_workbook(io.BytesIO(data), read_only=True)
+    try:
+        return workbook.sheetnames
     finally:
         workbook.close()
 
@@ -160,6 +221,11 @@ def _geojson(data: bytes) -> list[list[str]]:
     return [header] + [row(f) for f in features]
 
 
+def csv_rows(text: str, *, quotechar: str = '"', delimiter: str = ",") -> list[list[str]]:
+    """Let the CSV reader find record boundaries and keep line breaks inside quoted fields."""
+    return list(csv.reader(io.StringIO(text, newline=""), quotechar=quotechar, delimiter=delimiter))
+
+
 def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
          html_header: list[str] | None = None, delimiter: str = ",") -> Table:
     if format == "HTML":
@@ -172,4 +238,4 @@ def read(data: bytes, format: str, *, sheet: str = "", quotechar: str = '"',
     if format in ("XLS", "XLSX"):
         return Table(_xls(data, sheet), "")
     text, encoding = _decode(data)
-    return Table([row for row in csv.reader(io.StringIO(text, newline=""), quotechar=quotechar, delimiter=delimiter)], encoding)
+    return Table(csv_rows(text, quotechar=quotechar, delimiter=delimiter), encoding)

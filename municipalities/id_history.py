@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from urllib.parse import unquote, urlsplit
 
-from municipalities import judge, national_keys, private_home, registry
+from municipalities import judge, national_keys, private_home, private_owner, registry
 
 
 def value(row, field):
@@ -125,7 +125,9 @@ def compare(item, columns, before, after, *, after_url=None):
     ids = national_keys.id_fields(item)
     if not ids:
         return {"status": "no_defined_id"}
-    fields = tuple(field for field in columns if field not in ids)
+    # Do not use a personal name to match records without an address.
+    fields = tuple(field for field in columns if field not in ids
+                   and not (item["id"] == private_owner.ITEM and field == "所有者等"))
     before_ids, old, old_unidentified = index_rows(item, fields, before)
     after_ids, new, new_unidentified = index_rows(item, fields, after)
     totals = dict.fromkeys(("matched", "unchanged", "missing_id", "duplicate_id", "ambiguous_matches", "format_only"), 0)

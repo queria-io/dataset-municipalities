@@ -1,9 +1,8 @@
 """毎月勤労統計調査の年報 第5表（夏・冬季賞与）から産業ごとの行を取り出す処理のテスト。"""
 
-import csv
-
 import pytest
 
+from municipalities.read import csv_rows
 from pipelines.labour_bonus import _HEADER, _parse
 from pipelines.labour_earnings import _table_name
 
@@ -53,5 +52,5 @@ def test_parse_rejects_unknown_header():
 
 
 def test_table_name_reads_title_row():
-    rows = list(csv.reader(_CSV.splitlines()))
+    rows = csv_rows(_CSV)
     assert _table_name(rows) == "第5表"

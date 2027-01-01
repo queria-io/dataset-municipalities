@@ -19,7 +19,6 @@ CSV は 1行 = 年（「実数／平成27年」「対前年増減数／令和７
 https://www.toukei.metro.tokyo.lg.jp/roudou/rd-index.htm
 """
 
-import csv
 import json
 import logging
 import re
@@ -28,6 +27,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from municipalities.read import csv_rows
 from pipelines.labour_earnings import USER_AGENT
 from pipelines.labour_force import INDEX_URL
 from shared.fetch import fetch, replacing
@@ -91,7 +91,7 @@ def _parse(text: str, report_year: int) -> list[dict]:
 
     値は原典の文字列のまま（「…」は該当なし）。
     """
-    rows = list(csv.reader(text.splitlines()))
+    rows = csv_rows(text)
     if not rows:
         raise ValueError("空のファイルです")
     headers = [_normalize(h) for h in rows[0]]
@@ -142,7 +142,7 @@ def download_labour_force_unemployment_rate(dest_dir: str) -> None:
             raise RuntimeError(f"参考表の CSV を1つに決められません: {page_url} {links}")
         url = urljoin(page_url, links[0])
         text = _get(url)
-        if not _is_reference_table(list(csv.reader(text.splitlines()))):
+        if not _is_reference_table(csv_rows(text)):
             raise RuntimeError(f"{url} は参考表ではありません")
         parsed = _parse(text, report_year)
         if not parsed:

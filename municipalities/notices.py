@@ -251,6 +251,7 @@ def crawl(lg_code: str, top: str) -> Crawl:
     status, base, page = open_page(top, html_only=True)
     if not page:
         # The status tells a site that refuses the crawler from one that did not answer
+        status = "empty" if status == "open" else status
         return Crawl(lg_code, top, 0, round(time.monotonic() - started), f"top page not opened: {status}", [])
     own = host(base)
     links = [(u, t) for u, t in anchors(base, page) if host(u) == own]

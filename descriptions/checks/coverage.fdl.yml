@@ -1,0 +1,50 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: checks.coverage
+title:
+  ja: 項目ごとの段階
+  en: Stage by item
+description:
+  ja: |-
+    項目ごとに、公開されたファイルの段階を判定した結果です。1 行が 1 つの項目です。
+
+    - 0: カタログにファイルが無い
+    - 1: レコードの単位・項目の統一に定義書と違う箇所がある
+    - 2: 定義書どおりで、共通コード（団体コード・緯度経度など）だけが定義書と違う
+    - 3: 定義書どおりで、共通コードも埋まっている
+  en: |-
+    The result of determining the stage of the published file for each item. Each row is one item.
+
+    - 0: The catalog has no file
+    - 1: The unit of records or the uniformity of items differs from the specification
+    - 2: Matches the specification except that the common codes (local government code, latitude and longitude, and so on) differ from the specification
+    - 3: Matches the specification, and the common codes are also filled in
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  entity: jp.city
+- name: item
+  title:
+    ja: 項目
+    en: Item
+- name: stage
+  title:
+    ja: 段階
+    en: Stage
+- name: stale
+  title:
+    ja: 最終更新から 1 年以上たっているか
+    en: Whether 1 year or more has passed since the last update
+- name: url
+  title:
+    ja: 判定したファイルの URL
+    en: URL of the assessed file
+- name: modified
+  title:
+    ja: ファイルの最終更新日
+    en: Last update date of the file
+- name: rows
+  title:
+    ja: 直したあとの行数
+    en: Number of rows after correction

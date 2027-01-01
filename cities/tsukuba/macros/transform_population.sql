@@ -2,7 +2,8 @@
 {% macro transform_population(source_table, source_path=false) %}
 WITH renamed AS (
     SELECT
-        "全国地方公共団体コード" as local_government_code,
+        {# 先頭の 0 が落ちたファイル（2026-10-01）があるので 6 桁にそろえる #}
+        lpad("全国地方公共団体コード", 6, '0') as local_government_code,
         "地域コード" as area_code,
         "地方公共団体名" as local_government_name,
         "調査年月日"::date as reference_date,
