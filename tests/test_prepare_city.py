@@ -15,7 +15,7 @@ def test_only_standard_hosted_targets(path):
 
 
 def test_local_excluded():
-    name = next(iter(prepare_city.groups.local_cities()))
+    name = next(iter(prepare_city.groups.cities_of("local")))
     assert not prepare_city.eligible("cities/" + name)
 
 

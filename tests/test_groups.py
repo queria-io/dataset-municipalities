@@ -39,15 +39,18 @@ def test_a_prefecture_with_a_workflow_of_its_own_is_left_out_of_the_groups():
 def test_apply_limits_timeouts_to_small_batches_and_keeps_all_targets():
     from pathlib import Path
 
+    from scripts.groups import cities_of
+
     out = dict(line.split("=", 1) for line in subprocess.run(
         [sys.executable, "scripts/groups.py"], capture_output=True, text=True, check=True).stdout.splitlines())
     groups = [group.split() for group in _groups(out)]
     assert 0 < len(groups) <= 256
     assert all(1 <= len(group) <= 10 for group in groups)
-    local = set(out["local"].split())
+    left_out = set(out["local"].split()) | {"cities/tokyo_nakano", "prefectures/pref_tokyo"}
+    left_out |= {f"{parent}/{name}" for parent in ("prefectures", "cities") for name in cities_of("none")}
     expected = [
         d.as_posix() for parent in ("prefectures", "cities") for d in sorted(Path(parent).iterdir())
-        if d.is_dir() and d.as_posix() not in local | {"cities/tokyo_nakano", "prefectures/pref_tokyo"}
+        if d.is_dir() and d.as_posix() not in left_out
     ]
     assert sorted(d for group in groups for d in group) == sorted(expected)
 
@@ -65,6 +68,14 @@ def test_a_manual_run_with_directories_builds_only_those():
     assert [d for g in _groups(out) for d in g.split()] == ["cities/abashiri"]
     assert out["local"] == "cities/abiko"
     assert out["coverage"] == "true"
+
+
+def test_a_city_of_a_catalog_whose_robots_txt_disallows_downloads_is_not_built_anywhere():
+    for directories in ("", "cities/abiko cities/koshigaya cities/saitama_kawagoe"):
+        out = _plan({"DIRECTORIES": directories})
+        listed = {d for g in _groups(out) for d in g.split()} | set(out["local"].split())
+        assert "cities/abiko" in listed
+        assert not {"cities/koshigaya", "cities/saitama_kawagoe"} & listed
 
 
 def test_a_push_builds_only_the_cities_whose_files_changed(monkeypatch):
