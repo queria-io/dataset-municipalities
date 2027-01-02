@@ -43,6 +43,10 @@ class EmptyResponse(OSError):
     """The server answered without a file, as some do for clients they hold back (HTTP 202)."""
 
 
+class GsiUnavailable(OSError):
+    """The server of the national evacuation site files gave no file."""
+
+
 @observations.track_download
 def download(url: str, format: str = "") -> bytes:
     if format == "HTML":
@@ -55,7 +59,7 @@ def download(url: str, format: str = "") -> bytes:
     if prefix := gsi_evacuation.municipality_prefix(url):
         data = site.get_bytes(url, same_origin=True)
         if not data:
-            raise OSError(f"Unable to read GSI CSV for municipality {prefix}")
+            raise GsiUnavailable(f"Unable to read GSI CSV for municipality {prefix}")
         gsi_evacuation.validate_publisher(read(data, "CSV").rows, prefix)
         return data
     try:
