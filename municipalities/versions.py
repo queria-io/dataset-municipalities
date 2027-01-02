@@ -30,21 +30,27 @@ def read(url: str) -> dict:
         return json.load(response)
 
 
-def latest(dataset: str) -> str:
-    """The ID of the latest version."""
-    entries = [r for r in read(f"{PUBLIC_DATASETS}/{dataset}/datapackage.json")["resources"] if "fdl:commit" in r]
+def version(dataset: str, commit: str | None = None) -> Version:
+    """Read a catalog from the package index, including legacy commit paths."""
+    root = f"{PUBLIC_DATASETS}/{dataset}"
+    if commit is not None:
+        check_id(commit)
+    entries = [r for r in read(f"{root}/datapackage.json")["resources"] if "fdl:commit" in r
+               and (commit is None or r["fdl:commit"] == commit)]
     if not entries:
         raise ValueError(f"{dataset}: no published version")
-    return check_id(entries[-1]["fdl:commit"])
-
-
-def version(dataset: str, commit: str | None = None) -> Version:
-    """A version, the latest one by default, with the DuckLake catalog of its tables."""
-    root = f"{PUBLIC_DATASETS}/{dataset}"
-    commit = check_id(commit) if commit else latest(dataset)
-    manifest = read(f"{root}/commits/{commit}.json")
+    entry = entries[-1]
+    commit = check_id(entry["fdl:commit"])
+    legacy = f"commits/{commit}.json"
+    path = entry.get("path", legacy)
+    if path not in (legacy, f"datapackage-{commit}.json"):
+        raise ValueError("unexpected manifest path")
+    manifest = read(f"{root}/{path}")
+    if manifest.get("fdl:commit", commit) != commit:
+        raise ValueError("unexpected manifest commit")
     catalog = manifest["fdl:ducklakeCatalog"]
-    return Version(commit, manifest.get("fdl:parent"), f"{root}/{catalog['path']}", catalog["dataPath"])
+    return Version(commit, manifest.get("fdl:parent"), f"{root}/{catalog['path']}",
+                   catalog.get("dataPath", f"{root}/tables/"))
 
 
 def building() -> str | None:

@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.request import Request, urlopen
 
 import duckdb
-from fdl import catalog
+from fdl import build
 
 from municipalities import versions
 from scripts import build_city, build_theme, city_bundle, reuse_city
@@ -41,8 +41,7 @@ def clone(work: Path) -> Path:
     request = Request(version.catalog, headers={"User-Agent": versions.USER_AGENT})
     with urlopen(request, timeout=60) as source, published.open("xb") as target:
         shutil.copyfileobj(source, target)
-    catalog.pin_files(published, version.data_path)
-    catalog.convert(published, work, data_path=f"{data}/")
+    build.start(work, data=data, published=version.data_path, source=published)
     state = city_bundle.ROOT / TARGET / ".fdl"
     state.mkdir()
     (state / "parent.json").write_text(json.dumps({"fdl:commit": version.id}))

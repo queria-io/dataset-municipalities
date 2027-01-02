@@ -357,7 +357,7 @@ def test_previous_coverage_required_for_disappearance(records):
                 ('museum', 'https://example.org', 5), ('evacuation_space', 'https://hinanmap.gsi.go.jp/file.csv', 8)
         """)
         build_city.check_disappeared(con, checks)
-    logs = [archived(1) | r for r in records()]
+    logs = [archived(1) | r | {"at": f"2026-12-31T00:00:{i:02d}Z"} for i, r in enumerate(records())]
     cities = index.checked_cities(map(json.dumps, reversed(logs)))
     history = {r["item"]: r for r in index.recent(cities["012041"])}
     assert history.keys() == {"population", "aed", "school"}

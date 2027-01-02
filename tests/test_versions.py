@@ -34,3 +34,15 @@ def test_version_the_build_started_from(tmp_path, monkeypatch):
     for content, expected in (("{}", None), ('{"fdl:commit": "x"}', None), (json.dumps({"fdl:commit": FIRST}), FIRST)):
         (tmp_path / ".fdl/parent.json").write_text(content)
         assert versions.building() == expected
+
+
+def test_native_manifest_and_default_data_path(monkeypatch):
+    root = f"{versions.PUBLIC_DATASETS}/uji"
+    files = {
+        f"{root}/datapackage.json": {"resources": [{"fdl:commit": SECOND, "path": f"datapackage-{SECOND}.json"}]},
+        f"{root}/datapackage-{SECOND}.json": {
+            "fdl:commit": SECOND, "fdl:parent": FIRST, "fdl:ducklakeCatalog": {"path": f"commits/{SECOND}.db"}
+        },
+    }
+    monkeypatch.setattr(versions, "read", files.__getitem__)
+    assert versions.version("uji") == (SECOND, FIRST, f"{root}/commits/{SECOND}.db", f"{root}/tables/")
