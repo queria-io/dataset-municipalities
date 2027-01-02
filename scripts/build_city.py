@@ -19,7 +19,8 @@ import subprocess
 import time
 import tempfile
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -118,21 +119,52 @@ def listed_source(entry: dict) -> catalog.Source:
                           license=entry.get("license", ""))
 
 
-def published_item_rows(item: dict, url: str) -> list[dict]:
-    """The rows published from url, for a source marked keep_published because its publisher withdrew the file.
-    Fails when there are none, so the published table is never replaced with an empty one."""
+@contextmanager
+def previous_build() -> Iterator[duckdb.DuckDBPyConnection]:
+    """A connection with the last published version attached as previous."""
     work, data_path = (os.environ[name].replace("'", "''") for name in ("FDL_WORKING", "FDL_DATA_PATH"))
     with duckdb.connect() as con:
         con.execute("LOAD ducklake; LOAD sqlite; INSTALL httpfs; LOAD httpfs")
         con.execute(f"ATTACH 'ducklake:{work}' AS previous (DATA_PATH '{data_path}', "
                     "OVERRIDE_DATA_PATH true, META_TYPE 'sqlite', READ_ONLY)")
+        yield con
+
+
+@dataclass(frozen=True)
+class Carried(judge.Result):
+    """The rows of the last published version, used because the file could not be downloaded this time."""
+
+
+def published_item_rows(item: dict, url: str) -> list[dict]:
+    """The rows published from url, for a source marked keep_published because its publisher withdrew the file
+    and for one whose server does not answer.
+    Fails when there are none, so the published table is never replaced with an empty one."""
+    with previous_build() as con:
         available = published.columns(con, "ods", id_history.table_names(item))
         rows = [row for row in id_history.published_rows(con, "previous", item, available) or []
                 if row["source_url"] == url]
     if not rows:
         raise ValueError(f"No published {item['id']} rows to keep from {url}")
     return [{column["name"]: row[column["name"]] for column in item["columns"]}
+            | ({"national_key": row["national_key"]} if "national_key" in row else {})
             | {"_source_url": url, "_fixes": row["corrections"]} for row in rows]
+
+
+def carry_checks(items: list[str]) -> None:
+    """Replace the checks of the items with those of the last published version, which judged the same rows."""
+    if not items:
+        return
+    with previous_build() as con:
+        for check in ("source", "issue", "coverage", "readability", "readability_rule", "readability_violation",
+                      "original_rows"):
+            file = BUILD / f"checks_{check}.parquet"
+            con.execute("CREATE OR REPLACE TEMP TABLE merged AS SELECT * FROM read_parquet(?) "
+                        "WHERE NOT list_contains(?, item)", [str(file), items])
+            columns = [name for name, *_ in con.execute("DESCRIBE merged").fetchall()]
+            selection = ", ".join("local_government_code" if name == "lg_code" else f'"{name}"' for name in columns)
+            con.execute(f"INSERT INTO merged SELECT {selection} FROM previous.checks.{check} "
+                        "WHERE list_contains(?, item)", [items])
+            con.execute(f"COPY merged TO '{file}' (FORMAT parquet)")
 
 
 def download_parcel_input(entry: dict, format: str) -> bytes:
@@ -435,6 +467,11 @@ def judge_item(m: dict, item: dict, today: date, files: dict[str, ReadFile] | No
         if mismatched_file:
             observations.reject_publisher()
             return None, None
+        if isinstance(e, read.GsiUnavailable):
+            # One server holds these files for every municipality, so its outage must not stop their other items.
+            kept = Carried([], names, published_item_rows(item, source.url))
+            log.warning("%s: %s not read (%s). The published rows are kept", item["id"], source.url, e)
+            return source, kept
         if (entry.keys() & {"archive_member", "row_filter", "delimiter", "care_addresses", "layout", "additional_urls", "previous_months",
                             "empty_row_metadata", "wrong_codes"}
                 or entry.get("prefecture_layout")
@@ -786,7 +823,7 @@ def source_state(results: list, previous: set[str] | None) -> str | None:
             complete = False
             continue
         attempted.add(item["id"])
-        if not result or not result.rows or labels & {"unreachable", "other_format", "missing_column",
+        if isinstance(result, Carried) or not result or not result.rows or labels & {"unreachable", "other_format", "missing_column",
                                                     "parcel_invalid_shape_excluded", "parcel_dbf_undecodable"}:
             complete = False
     if not attempted:
@@ -874,6 +911,7 @@ def write_tables(m: dict, results: list) -> None:
                                    "fixed"], issues)
     write_parquet("checks_coverage", ["lg_code", "item", "stage", "stale", "url", "modified", "rows"],
                   coverage)
+    carry_checks([item["id"] for item, _, result in results if isinstance(result, Carried)])
 
 
 def main() -> None:
